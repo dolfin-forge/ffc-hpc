@@ -10,62 +10,6 @@
 
 namespace dolfin { namespace Heat {
 
-/// This is the finite element for which the form is generated,
-/// providing the information neccessary to do assembly.
-
-class FiniteElement : public dolfin::NewFiniteElement
-{
-public:
-
-  FiniteElement() : dolfin::NewFiniteElement(), tensordims(0)
-  {
-    // Do nothing
-  }
-
-  ~FiniteElement()
-  {
-    if ( tensordims ) delete [] tensordims;
-  }
-
-  inline unsigned int spacedim() const
-  {
-    return 3;
-  }
-
-  inline unsigned int shapedim() const
-  {
-    return 2;
-  }
-
-  inline unsigned int tensordim(unsigned int i) const
-  {
-    dolfin_error("Element is scalar.");
-    return 0;
-  }
-
-  inline unsigned int rank() const
-  {
-    return 0;
-  }
-
-  // FIXME: Only works for nodal basis
-  inline unsigned int dof(unsigned int i, const Cell& cell, const Mesh& mesh) const
-  {
-    return cell.nodeID(i);
-  }
-
-  // FIXME: Only works for nodal basis
-  inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
-  {
-    return cell.node(i).coord();
-  }
-
-private:
-
-  unsigned int* tensordims;
-
-};
-
 /// This class contains the form to be evaluated, including
 /// contributions from the interior and boundary of the domain.
 
@@ -73,8 +17,119 @@ class BilinearForm : public dolfin::BilinearForm
 {
 public:
 
-  BilinearForm(const real& c0) : dolfin::BilinearForm(), c0(c0)
+  class TestElement : public dolfin::NewFiniteElement
   {
+  public:
+
+    TestElement() : dolfin::NewFiniteElement(), tensordims(0)
+    {
+      // Do nothing
+    }
+
+    ~TestElement()
+    {
+      if ( tensordims ) delete [] tensordims;
+    }
+
+    inline unsigned int spacedim() const
+    {
+      return 3;
+    }
+
+    inline unsigned int shapedim() const
+    {
+      return 2;
+    }
+
+    inline unsigned int tensordim(unsigned int i) const
+    {
+      dolfin_error("Element is scalar.");
+      return 0;
+    }
+
+    inline unsigned int rank() const
+    {
+      return 0;
+    }
+
+    // FIXME: Only works for nodal basis
+    inline unsigned int dof(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    {
+      return cell.nodeID(i);
+    }
+
+    // FIXME: Only works for nodal basis
+    inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    {
+      return cell.node(i).coord();
+    }
+
+  private:
+
+    unsigned int* tensordims;
+
+  };
+
+  class TrialElement : public dolfin::NewFiniteElement
+  {
+  public:
+
+    TrialElement() : dolfin::NewFiniteElement(), tensordims(0)
+    {
+      // Do nothing
+    }
+
+    ~TrialElement()
+    {
+      if ( tensordims ) delete [] tensordims;
+    }
+
+    inline unsigned int spacedim() const
+    {
+      return 3;
+    }
+
+    inline unsigned int shapedim() const
+    {
+      return 2;
+    }
+
+    inline unsigned int tensordim(unsigned int i) const
+    {
+      dolfin_error("Element is scalar.");
+      return 0;
+    }
+
+    inline unsigned int rank() const
+    {
+      return 0;
+    }
+
+    // FIXME: Only works for nodal basis
+    inline unsigned int dof(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    {
+      return cell.nodeID(i);
+    }
+
+    // FIXME: Only works for nodal basis
+    inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    {
+      return cell.node(i).coord();
+    }
+
+  private:
+
+    unsigned int* tensordims;
+
+  };
+
+  BilinearForm(const real& c0) : dolfin::BilinearForm(0), c0(c0)
+  {
+    // Create finite element for test space
+    _test = new TestElement();
+
+    // Create finite element for trial space
+    _trial = new TrialElement();
   }
 
   bool interior(real* block) const
@@ -113,12 +168,173 @@ class LinearForm : public dolfin::LinearForm
 {
 public:
 
-  LinearForm(const NewFunction& w0, const NewFunction& w1, const real& c0) : dolfin::LinearForm(), c0(c0)
+  class TestElement : public dolfin::NewFiniteElement
   {
+  public:
+
+    TestElement() : dolfin::NewFiniteElement(), tensordims(0)
+    {
+      // Do nothing
+    }
+
+    ~TestElement()
+    {
+      if ( tensordims ) delete [] tensordims;
+    }
+
+    inline unsigned int spacedim() const
+    {
+      return 3;
+    }
+
+    inline unsigned int shapedim() const
+    {
+      return 2;
+    }
+
+    inline unsigned int tensordim(unsigned int i) const
+    {
+      dolfin_error("Element is scalar.");
+      return 0;
+    }
+
+    inline unsigned int rank() const
+    {
+      return 0;
+    }
+
+    // FIXME: Only works for nodal basis
+    inline unsigned int dof(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    {
+      return cell.nodeID(i);
+    }
+
+    // FIXME: Only works for nodal basis
+    inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    {
+      return cell.node(i).coord();
+    }
+
+  private:
+
+    unsigned int* tensordims;
+
+  };
+
+  class FunctionElement_0 : public dolfin::NewFiniteElement
+  {
+  public:
+
+    FunctionElement_0() : dolfin::NewFiniteElement(), tensordims(0)
+    {
+      // Do nothing
+    }
+
+    ~FunctionElement_0()
+    {
+      if ( tensordims ) delete [] tensordims;
+    }
+
+    inline unsigned int spacedim() const
+    {
+      return 3;
+    }
+
+    inline unsigned int shapedim() const
+    {
+      return 2;
+    }
+
+    inline unsigned int tensordim(unsigned int i) const
+    {
+      dolfin_error("Element is scalar.");
+      return 0;
+    }
+
+    inline unsigned int rank() const
+    {
+      return 0;
+    }
+
+    // FIXME: Only works for nodal basis
+    inline unsigned int dof(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    {
+      return cell.nodeID(i);
+    }
+
+    // FIXME: Only works for nodal basis
+    inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    {
+      return cell.node(i).coord();
+    }
+
+  private:
+
+    unsigned int* tensordims;
+
+  };
+
+  class FunctionElement_1 : public dolfin::NewFiniteElement
+  {
+  public:
+
+    FunctionElement_1() : dolfin::NewFiniteElement(), tensordims(0)
+    {
+      // Do nothing
+    }
+
+    ~FunctionElement_1()
+    {
+      if ( tensordims ) delete [] tensordims;
+    }
+
+    inline unsigned int spacedim() const
+    {
+      return 3;
+    }
+
+    inline unsigned int shapedim() const
+    {
+      return 2;
+    }
+
+    inline unsigned int tensordim(unsigned int i) const
+    {
+      dolfin_error("Element is scalar.");
+      return 0;
+    }
+
+    inline unsigned int rank() const
+    {
+      return 0;
+    }
+
+    // FIXME: Only works for nodal basis
+    inline unsigned int dof(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    {
+      return cell.nodeID(i);
+    }
+
+    // FIXME: Only works for nodal basis
+    inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    {
+      return cell.node(i).coord();
+    }
+
+  private:
+
+    unsigned int* tensordims;
+
+  };
+
+  LinearForm(const NewFunction& w0, const NewFunction& w1, const real& c0) : dolfin::LinearForm(2), c0(c0)
+  {
+    // Create finite element for test space
+    _test = new TestElement();
+        
     // Add functions
-    init(2, 3);
-    add(w0);
-    add(w1);
+    add(w0, new FunctionElement_0());
+    add(w1, new FunctionElement_1());
   }
 
   bool interior(real* block) const
