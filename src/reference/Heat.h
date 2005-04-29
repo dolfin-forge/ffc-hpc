@@ -157,7 +157,7 @@ public:
         
 private:
 
-  real& c0;
+  const real& c0;
 
 };
 
@@ -327,7 +327,7 @@ public:
 
   };
 
-  LinearForm(const NewFunction& w0, const NewFunction& w1, const real& c0) : dolfin::LinearForm(2), c0(c0)
+  LinearForm(NewFunction& w0, NewFunction& w1, const real& c0) : dolfin::LinearForm(2), c0(c0)
   {
     // Create finite element for test space
     _test = new TestElement();
@@ -357,7 +357,7 @@ public:
         
 private:
 
-  real& c0;
+  const real& c0;
 
 };
 

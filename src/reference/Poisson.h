@@ -269,7 +269,7 @@ public:
 
   };
 
-  LinearForm(const NewFunction& w0) : dolfin::LinearForm(1)
+  LinearForm(NewFunction& w0) : dolfin::LinearForm(1)
   {
     // Create finite element for test space
     _test = new TestElement();
