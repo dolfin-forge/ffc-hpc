@@ -4,7 +4,7 @@
 #ifndef __POISSONSYSTEM_H
 #define __POISSONSYSTEM_H
 
-#include <dolfin/NewFiniteElement.h>
+#include <dolfin/FiniteElement.h>
 #include <dolfin/LinearForm.h>
 #include <dolfin/BilinearForm.h>
 
@@ -17,11 +17,11 @@ class BilinearForm : public dolfin::BilinearForm
 {
 public:
 
-  class TestElement : public dolfin::NewFiniteElement
+  class TestElement : public dolfin::FiniteElement
   {
   public:
 
-    TestElement() : dolfin::NewFiniteElement(), tensordims(0)
+    TestElement() : dolfin::FiniteElement(), tensordims(0)
     {
       tensordims = new unsigned int [1];
       tensordims[0] = 2;
@@ -71,11 +71,11 @@ public:
 
   };
 
-  class TrialElement : public dolfin::NewFiniteElement
+  class TrialElement : public dolfin::FiniteElement
   {
   public:
 
-    TrialElement() : dolfin::NewFiniteElement(), tensordims(0)
+    TrialElement() : dolfin::FiniteElement(), tensordims(0)
     {
       tensordims = new unsigned int [1];
       tensordims[0] = 2;
@@ -192,11 +192,11 @@ class LinearForm : public dolfin::LinearForm
 {
 public:
 
-  class TestElement : public dolfin::NewFiniteElement
+  class TestElement : public dolfin::FiniteElement
   {
   public:
 
-    TestElement() : dolfin::NewFiniteElement(), tensordims(0)
+    TestElement() : dolfin::FiniteElement(), tensordims(0)
     {
       tensordims = new unsigned int [1];
       tensordims[0] = 2;
@@ -246,11 +246,11 @@ public:
 
   };
 
-  class FunctionElement_0 : public dolfin::NewFiniteElement
+  class FunctionElement_0 : public dolfin::FiniteElement
   {
   public:
 
-    FunctionElement_0() : dolfin::NewFiniteElement(), tensordims(0)
+    FunctionElement_0() : dolfin::FiniteElement(), tensordims(0)
     {
       tensordims = new unsigned int [1];
       tensordims[0] = 2;
@@ -300,7 +300,7 @@ public:
 
   };
 
-  LinearForm(NewFunction& w0) : dolfin::LinearForm(1)
+  LinearForm(Function& w0) : dolfin::LinearForm(1)
   {
     // Create finite element for test space
     _test = new TestElement();
@@ -323,9 +323,9 @@ public:
     block[0] = 8.333333333333318e-02*G0_0 + 4.166666666666659e-02*G0_1 + 4.166666666666658e-02*G0_2;
     block[1] = 4.166666666666659e-02*G0_0 + 8.333333333333318e-02*G0_1 + 4.166666666666659e-02*G0_2;
     block[2] = 4.166666666666658e-02*G0_0 + 4.166666666666659e-02*G0_1 + 8.333333333333316e-02*G0_2;
-    block[3] = 8.333333333333318e-02*G0_3 + 4.166666666666659e-02*G0_4 + 4.166666666666658e-02*G0_5;
+    block[3] = 8.333333333333318e-02*G0_3 + 4.166666666666659e-02*G0_4 + 4.166666666666657e-02*G0_5;
     block[4] = 4.166666666666659e-02*G0_3 + 8.333333333333318e-02*G0_4 + 4.166666666666659e-02*G0_5;
-    block[5] = 4.166666666666658e-02*G0_3 + 4.166666666666659e-02*G0_4 + 8.333333333333316e-02*G0_5;
+    block[5] = 4.166666666666657e-02*G0_3 + 4.166666666666659e-02*G0_4 + 8.333333333333316e-02*G0_5;
 
     return true;
   }
