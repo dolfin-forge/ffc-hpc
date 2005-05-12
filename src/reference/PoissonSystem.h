@@ -66,6 +66,18 @@ public:
       return cell.node(i % 3).coord();
     }
 
+    // FIXME: New version replacing dof()
+    void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
+    {
+      dofs[0] = cell.nodeID(0);
+      dofs[1] = cell.nodeID(1);
+      dofs[2] = cell.nodeID(2);
+      int offset = mesh.noNodes();
+      dofs[3] = offset + cell.nodeID(0);
+      dofs[4] = offset + cell.nodeID(1);
+      dofs[5] = offset + cell.nodeID(2);
+    }
+
   private:
 
     unsigned int* tensordims;
@@ -118,6 +130,18 @@ public:
     inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
     {
       return cell.node(i % 3).coord();
+    }
+
+    // FIXME: New version replacing dof()
+    void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
+    {
+      dofs[0] = cell.nodeID(0);
+      dofs[1] = cell.nodeID(1);
+      dofs[2] = cell.nodeID(2);
+      int offset = mesh.noNodes();
+      dofs[3] = offset + cell.nodeID(0);
+      dofs[4] = offset + cell.nodeID(1);
+      dofs[5] = offset + cell.nodeID(2);
     }
 
   private:
@@ -241,6 +265,18 @@ public:
       return cell.node(i % 3).coord();
     }
 
+    // FIXME: New version replacing dof()
+    void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
+    {
+      dofs[0] = cell.nodeID(0);
+      dofs[1] = cell.nodeID(1);
+      dofs[2] = cell.nodeID(2);
+      int offset = mesh.noNodes();
+      dofs[3] = offset + cell.nodeID(0);
+      dofs[4] = offset + cell.nodeID(1);
+      dofs[5] = offset + cell.nodeID(2);
+    }
+
   private:
 
     unsigned int* tensordims;
@@ -293,6 +329,18 @@ public:
     inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
     {
       return cell.node(i % 3).coord();
+    }
+
+    // FIXME: New version replacing dof()
+    void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
+    {
+      dofs[0] = cell.nodeID(0);
+      dofs[1] = cell.nodeID(1);
+      dofs[2] = cell.nodeID(2);
+      int offset = mesh.noNodes();
+      dofs[3] = offset + cell.nodeID(0);
+      dofs[4] = offset + cell.nodeID(1);
+      dofs[5] = offset + cell.nodeID(2);
     }
 
   private:

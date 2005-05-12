@@ -65,6 +65,14 @@ public:
       return cell.node(i).coord();
     }
 
+    // FIXME: New version replacing dof()
+    void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
+    {
+      dofs[0] = cell.nodeID(0);
+      dofs[1] = cell.nodeID(1);
+      dofs[2] = cell.nodeID(2);
+    }
+
   private:
 
     unsigned int* tensordims;
@@ -116,6 +124,14 @@ public:
     inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
     {
       return cell.node(i).coord();
+    }
+
+    // FIXME: New version replacing dof()
+    void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
+    {
+      dofs[0] = cell.nodeID(0);
+      dofs[1] = cell.nodeID(1);
+      dofs[2] = cell.nodeID(2);
     }
 
   private:
@@ -216,6 +232,14 @@ public:
       return cell.node(i).coord();
     }
 
+    // FIXME: New version replacing dof()
+    void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
+    {
+      dofs[0] = cell.nodeID(0);
+      dofs[1] = cell.nodeID(1);
+      dofs[2] = cell.nodeID(2);
+    }
+
   private:
 
     unsigned int* tensordims;
@@ -269,6 +293,14 @@ public:
       return cell.node(i).coord();
     }
 
+    // FIXME: New version replacing dof()
+    void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
+    {
+      dofs[0] = cell.nodeID(0);
+      dofs[1] = cell.nodeID(1);
+      dofs[2] = cell.nodeID(2);
+    }
+
   private:
 
     unsigned int* tensordims;
@@ -320,6 +352,14 @@ public:
     inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
     {
       return cell.node(i).coord();
+    }
+
+    // FIXME: New version replacing dof()
+    void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
+    {
+      dofs[0] = cell.nodeID(0);
+      dofs[1] = cell.nodeID(1);
+      dofs[2] = cell.nodeID(2);
     }
 
   private:
