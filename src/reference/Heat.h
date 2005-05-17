@@ -5,6 +5,7 @@
 #ifndef __HEAT_H
 #define __HEAT_H
 
+#include <dolfin/AffineMap.h>
 #include <dolfin/FiniteElement.h>
 #include <dolfin/LinearForm.h>
 #include <dolfin/BilinearForm.h>
@@ -135,14 +136,14 @@ public:
     _trial = new TrialElement();
   }
 
-  bool interior(real* block) const
+  void eval(real block[], const AffineMap& map) const
   {
     // Compute geometry tensors
-    real G0_ = det;
-    real G1_0_0 = det*c0*(g00*g00 + g01*g01);
-    real G1_0_1 = det*c0*(g00*g10 + g01*g11);
-    real G1_1_0 = det*c0*(g10*g00 + g11*g01);
-    real G1_1_1 = det*c0*(g10*g10 + g11*g11);
+    real G0_ = map.det;
+    real G1_0_0 = map.det*c0*(map.g00*map.g00 + map.g01*map.g01);
+    real G1_0_1 = map.det*c0*(map.g00*map.g10 + map.g01*map.g11);
+    real G1_1_0 = map.det*c0*(map.g10*map.g00 + map.g11*map.g01);
+    real G1_1_1 = map.det*c0*(map.g10*map.g10 + map.g11*map.g11);
 
     // Compute element tensor
     block[0] = 8.333333333333318e-02*G0_ + 4.999999999999998e-01*G1_0_0 + 4.999999999999997e-01*G1_0_1 + 4.999999999999997e-01*G1_1_0 + 4.999999999999996e-01*G1_1_1;
@@ -155,7 +156,6 @@ public:
     block[7] = 4.166666666666659e-02*G0_ + 4.999999999999997e-01*G1_0_1;
     block[8] = 8.333333333333316e-02*G0_ + 4.999999999999996e-01*G1_1_1;
 
-    return true;
   }
         
 private:
@@ -343,22 +343,21 @@ public:
     add(w1, new FunctionElement_1());
   }
 
-  bool interior(real* block) const
+  void eval(real block[], const AffineMap& map) const
   {
     // Compute geometry tensors
-    real G0_0 = det*w[0][0];
-    real G0_1 = det*w[0][1];
-    real G0_2 = det*w[0][2];
-    real G1_0 = det*c0*w[1][0];
-    real G1_1 = det*c0*w[1][1];
-    real G1_2 = det*c0*w[1][2];
+    real G0_0 = map.det*w[0][0];
+    real G0_1 = map.det*w[0][1];
+    real G0_2 = map.det*w[0][2];
+    real G1_0 = map.det*c0*w[1][0];
+    real G1_1 = map.det*c0*w[1][1];
+    real G1_2 = map.det*c0*w[1][2];
 
     // Compute element tensor
     block[0] = 8.333333333333318e-02*G0_0 + 4.166666666666659e-02*G0_1 + 4.166666666666658e-02*G0_2 + 8.333333333333318e-02*G1_0 + 4.166666666666659e-02*G1_1 + 4.166666666666658e-02*G1_2;
     block[1] = 4.166666666666659e-02*G0_0 + 8.333333333333318e-02*G0_1 + 4.166666666666659e-02*G0_2 + 4.166666666666659e-02*G1_0 + 8.333333333333318e-02*G1_1 + 4.166666666666659e-02*G1_2;
     block[2] = 4.166666666666658e-02*G0_0 + 4.166666666666659e-02*G0_1 + 8.333333333333316e-02*G0_2 + 4.166666666666658e-02*G1_0 + 4.166666666666659e-02*G1_1 + 8.333333333333316e-02*G1_2;
 
-    return true;
   }
         
 private:
