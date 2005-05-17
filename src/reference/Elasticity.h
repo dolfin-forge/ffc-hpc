@@ -54,19 +54,6 @@ public:
       return 1;
     }
 
-    // FIXME: Only works for nodal basis
-    inline unsigned int dof(unsigned int i, const Cell& cell, const Mesh& mesh) const
-    {
-      return (i/4) * mesh.noNodes() + cell.nodeID(i % 4);
-    }
-
-    // FIXME: Only works for nodal basis
-    inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
-    {
-      return cell.node(i % 4).coord();
-    }
-
-    // FIXME: New version replacing dof()
     void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
     {
       dofs[0] = cell.nodeID(0);
@@ -83,6 +70,12 @@ public:
       dofs[9] = offset + cell.nodeID(1);
       dofs[10] = offset + cell.nodeID(2);
       dofs[11] = offset + cell.nodeID(3);
+    }
+
+    // FIXME: Only works for nodal basis
+    inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    {
+      return cell.node(i % 4).coord();
     }
 
   private:
@@ -127,19 +120,6 @@ public:
       return 1;
     }
 
-    // FIXME: Only works for nodal basis
-    inline unsigned int dof(unsigned int i, const Cell& cell, const Mesh& mesh) const
-    {
-      return (i/4) * mesh.noNodes() + cell.nodeID(i % 4);
-    }
-
-    // FIXME: Only works for nodal basis
-    inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
-    {
-      return cell.node(i % 4).coord();
-    }
-
-    // FIXME: New version replacing dof()
     void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
     {
       dofs[0] = cell.nodeID(0);
@@ -156,6 +136,12 @@ public:
       dofs[9] = offset + cell.nodeID(1);
       dofs[10] = offset + cell.nodeID(2);
       dofs[11] = offset + cell.nodeID(3);
+    }
+
+    // FIXME: Only works for nodal basis
+    inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    {
+      return cell.node(i % 4).coord();
     }
 
   private:
