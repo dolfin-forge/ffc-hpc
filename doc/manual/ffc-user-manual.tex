@@ -6,6 +6,8 @@
 \usepackage{fancyhdr}
 \usepackage{psfrag}
 \usepackage{amsmath}
+\usepackage{makeidx}
+\makeindex
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{12pt}
@@ -83,7 +85,7 @@ In preparation.
 
 \subsection{The reference triangle}
 
-The reference triangle (Figure \ref{fig:reference_triangle})
+The \index{reference triangle} (Figure \ref{fig:reference_triangle})
 is defined by the following three vertices:
 \begin{equation}
   \begin{split}
@@ -138,7 +140,7 @@ The vertices of each edge are ordered following the counter-clockwise orientatio
 
 \subsection{The reference tetrahedron}
 
-The reference tetrahedron (Figure \ref{fig:reference_tetrahedron})
+The \index{reference tetrahedron} (Figure \ref{fig:reference_tetrahedron})
 is defined by the following four vertices:
 \begin{equation}
   \begin{split}
@@ -222,5 +224,10 @@ as the ordering of edges on the reference triangle.
     \label{fig:reference_tetrahedron_entities}
   \end{center}
 \end{figure}
+
+%--- New chapter ---
+\cleardoublepage
+\printindex
+%\section{Reference elements}
 
 \end{document}
