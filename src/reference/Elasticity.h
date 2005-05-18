@@ -5,7 +5,6 @@
 #ifndef __ELASTICITY_H
 #define __ELASTICITY_H
 
-#include <dolfin/AffineMap.h>
 #include <dolfin/FiniteElement.h>
 #include <dolfin/LinearForm.h>
 #include <dolfin/BilinearForm.h>
@@ -18,7 +17,7 @@ namespace dolfin { namespace Elasticity {
 class BilinearForm : public dolfin::BilinearForm
 {
 public:
-
+    
   class TestElement : public dolfin::FiniteElement
   {
   public:
@@ -73,10 +72,32 @@ public:
       dofs[11] = offset + cell.nodeID(3);
     }
 
-    // FIXME: Only works for nodal basis
-    inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
     {
-      return cell.node(i % 4).coord();
+      points[0] = map(0.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[1] = map(1.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[2] = map(0.000000000000000e+00, 1.000000000000000e+00, 0.000000000000000e+00);
+      points[3] = map(0.000000000000000e+00, 0.000000000000000e+00, 1.000000000000000e+00);
+      points[4] = map(0.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[5] = map(1.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[6] = map(0.000000000000000e+00, 1.000000000000000e+00, 0.000000000000000e+00);
+      points[7] = map(0.000000000000000e+00, 0.000000000000000e+00, 1.000000000000000e+00);
+      points[8] = map(0.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[9] = map(1.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[10] = map(0.000000000000000e+00, 1.000000000000000e+00, 0.000000000000000e+00);
+      points[11] = map(0.000000000000000e+00, 0.000000000000000e+00, 1.000000000000000e+00);
+      components[0] = 0;
+      components[1] = 0;
+      components[2] = 0;
+      components[3] = 0;
+      components[4] = 1;
+      components[5] = 1;
+      components[6] = 1;
+      components[7] = 1;
+      components[8] = 2;
+      components[9] = 2;
+      components[10] = 2;
+      components[11] = 2;
     }
 
   private:
@@ -84,7 +105,7 @@ public:
     unsigned int* tensordims;
 
   };
-
+    
   class TrialElement : public dolfin::FiniteElement
   {
   public:
@@ -139,10 +160,32 @@ public:
       dofs[11] = offset + cell.nodeID(3);
     }
 
-    // FIXME: Only works for nodal basis
-    inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
     {
-      return cell.node(i % 4).coord();
+      points[0] = map(0.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[1] = map(1.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[2] = map(0.000000000000000e+00, 1.000000000000000e+00, 0.000000000000000e+00);
+      points[3] = map(0.000000000000000e+00, 0.000000000000000e+00, 1.000000000000000e+00);
+      points[4] = map(0.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[5] = map(1.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[6] = map(0.000000000000000e+00, 1.000000000000000e+00, 0.000000000000000e+00);
+      points[7] = map(0.000000000000000e+00, 0.000000000000000e+00, 1.000000000000000e+00);
+      points[8] = map(0.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[9] = map(1.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[10] = map(0.000000000000000e+00, 1.000000000000000e+00, 0.000000000000000e+00);
+      points[11] = map(0.000000000000000e+00, 0.000000000000000e+00, 1.000000000000000e+00);
+      components[0] = 0;
+      components[1] = 0;
+      components[2] = 0;
+      components[3] = 0;
+      components[4] = 1;
+      components[5] = 1;
+      components[6] = 1;
+      components[7] = 1;
+      components[8] = 2;
+      components[9] = 2;
+      components[10] = 2;
+      components[11] = 2;
     }
 
   private:

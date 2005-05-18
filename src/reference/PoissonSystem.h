@@ -5,7 +5,6 @@
 #ifndef __POISSONSYSTEM_H
 #define __POISSONSYSTEM_H
 
-#include <dolfin/AffineMap.h>
 #include <dolfin/FiniteElement.h>
 #include <dolfin/LinearForm.h>
 #include <dolfin/BilinearForm.h>
@@ -18,7 +17,7 @@ namespace dolfin { namespace PoissonSystem {
 class BilinearForm : public dolfin::BilinearForm
 {
 public:
-
+    
   class TestElement : public dolfin::FiniteElement
   {
   public:
@@ -66,10 +65,20 @@ public:
       dofs[5] = offset + cell.nodeID(2);
     }
 
-    // FIXME: Only works for nodal basis
-    inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
     {
-      return cell.node(i % 3).coord();
+      points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
+      points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
+      points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
+      points[3] = map(0.000000000000000e+00, 0.000000000000000e+00);
+      points[4] = map(1.000000000000000e+00, 0.000000000000000e+00);
+      points[5] = map(0.000000000000000e+00, 1.000000000000000e+00);
+      components[0] = 0;
+      components[1] = 0;
+      components[2] = 0;
+      components[3] = 1;
+      components[4] = 1;
+      components[5] = 1;
     }
 
   private:
@@ -77,7 +86,7 @@ public:
     unsigned int* tensordims;
 
   };
-
+    
   class TrialElement : public dolfin::FiniteElement
   {
   public:
@@ -125,10 +134,20 @@ public:
       dofs[5] = offset + cell.nodeID(2);
     }
 
-    // FIXME: Only works for nodal basis
-    inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
     {
-      return cell.node(i % 3).coord();
+      points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
+      points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
+      points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
+      points[3] = map(0.000000000000000e+00, 0.000000000000000e+00);
+      points[4] = map(1.000000000000000e+00, 0.000000000000000e+00);
+      points[5] = map(0.000000000000000e+00, 1.000000000000000e+00);
+      components[0] = 0;
+      components[1] = 0;
+      components[2] = 0;
+      components[3] = 1;
+      components[4] = 1;
+      components[5] = 1;
     }
 
   private:
@@ -202,7 +221,7 @@ public:
 class LinearForm : public dolfin::LinearForm
 {
 public:
-
+    
   class TestElement : public dolfin::FiniteElement
   {
   public:
@@ -250,10 +269,20 @@ public:
       dofs[5] = offset + cell.nodeID(2);
     }
 
-    // FIXME: Only works for nodal basis
-    inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
     {
-      return cell.node(i % 3).coord();
+      points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
+      points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
+      points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
+      points[3] = map(0.000000000000000e+00, 0.000000000000000e+00);
+      points[4] = map(1.000000000000000e+00, 0.000000000000000e+00);
+      points[5] = map(0.000000000000000e+00, 1.000000000000000e+00);
+      components[0] = 0;
+      components[1] = 0;
+      components[2] = 0;
+      components[3] = 1;
+      components[4] = 1;
+      components[5] = 1;
     }
 
   private:
@@ -261,7 +290,7 @@ public:
     unsigned int* tensordims;
 
   };
-
+    
   class FunctionElement_0 : public dolfin::FiniteElement
   {
   public:
@@ -309,10 +338,20 @@ public:
       dofs[5] = offset + cell.nodeID(2);
     }
 
-    // FIXME: Only works for nodal basis
-    inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
     {
-      return cell.node(i % 3).coord();
+      points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
+      points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
+      points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
+      points[3] = map(0.000000000000000e+00, 0.000000000000000e+00);
+      points[4] = map(1.000000000000000e+00, 0.000000000000000e+00);
+      points[5] = map(0.000000000000000e+00, 1.000000000000000e+00);
+      components[0] = 0;
+      components[1] = 0;
+      components[2] = 0;
+      components[3] = 1;
+      components[4] = 1;
+      components[5] = 1;
     }
 
   private:
@@ -333,12 +372,12 @@ public:
   void eval(real block[], const AffineMap& map) const
   {
     // Compute geometry tensors
-    real G0_0 = map.det*w[0][0];
-    real G0_1 = map.det*w[0][1];
-    real G0_2 = map.det*w[0][2];
-    real G0_3 = map.det*w[0][3];
-    real G0_4 = map.det*w[0][4];
-    real G0_5 = map.det*w[0][5];
+    real G0_0 = map.det*c[0][0];
+    real G0_1 = map.det*c[0][1];
+    real G0_2 = map.det*c[0][2];
+    real G0_3 = map.det*c[0][3];
+    real G0_4 = map.det*c[0][4];
+    real G0_5 = map.det*c[0][5];
 
     // Compute element tensor
     block[0] = 8.333333333333318e-02*G0_0 + 4.166666666666659e-02*G0_1 + 4.166666666666658e-02*G0_2;

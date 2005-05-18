@@ -5,7 +5,6 @@
 #ifndef __NAVIERSTOKES_H
 #define __NAVIERSTOKES_H
 
-#include <dolfin/AffineMap.h>
 #include <dolfin/FiniteElement.h>
 #include <dolfin/LinearForm.h>
 #include <dolfin/BilinearForm.h>
@@ -18,7 +17,7 @@ namespace dolfin { namespace NavierStokes {
 class BilinearForm : public dolfin::BilinearForm
 {
 public:
-
+    
   class TestElement : public dolfin::FiniteElement
   {
   public:
@@ -73,10 +72,32 @@ public:
       dofs[11] = offset + cell.nodeID(3);
     }
 
-    // FIXME: Only works for nodal basis
-    inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
     {
-      return cell.node(i % 4).coord();
+      points[0] = map(0.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[1] = map(1.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[2] = map(0.000000000000000e+00, 1.000000000000000e+00, 0.000000000000000e+00);
+      points[3] = map(0.000000000000000e+00, 0.000000000000000e+00, 1.000000000000000e+00);
+      points[4] = map(0.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[5] = map(1.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[6] = map(0.000000000000000e+00, 1.000000000000000e+00, 0.000000000000000e+00);
+      points[7] = map(0.000000000000000e+00, 0.000000000000000e+00, 1.000000000000000e+00);
+      points[8] = map(0.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[9] = map(1.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[10] = map(0.000000000000000e+00, 1.000000000000000e+00, 0.000000000000000e+00);
+      points[11] = map(0.000000000000000e+00, 0.000000000000000e+00, 1.000000000000000e+00);
+      components[0] = 0;
+      components[1] = 0;
+      components[2] = 0;
+      components[3] = 0;
+      components[4] = 1;
+      components[5] = 1;
+      components[6] = 1;
+      components[7] = 1;
+      components[8] = 2;
+      components[9] = 2;
+      components[10] = 2;
+      components[11] = 2;
     }
 
   private:
@@ -84,7 +105,7 @@ public:
     unsigned int* tensordims;
 
   };
-
+    
   class TrialElement : public dolfin::FiniteElement
   {
   public:
@@ -139,10 +160,32 @@ public:
       dofs[11] = offset + cell.nodeID(3);
     }
 
-    // FIXME: Only works for nodal basis
-    inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
     {
-      return cell.node(i % 4).coord();
+      points[0] = map(0.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[1] = map(1.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[2] = map(0.000000000000000e+00, 1.000000000000000e+00, 0.000000000000000e+00);
+      points[3] = map(0.000000000000000e+00, 0.000000000000000e+00, 1.000000000000000e+00);
+      points[4] = map(0.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[5] = map(1.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[6] = map(0.000000000000000e+00, 1.000000000000000e+00, 0.000000000000000e+00);
+      points[7] = map(0.000000000000000e+00, 0.000000000000000e+00, 1.000000000000000e+00);
+      points[8] = map(0.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[9] = map(1.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[10] = map(0.000000000000000e+00, 1.000000000000000e+00, 0.000000000000000e+00);
+      points[11] = map(0.000000000000000e+00, 0.000000000000000e+00, 1.000000000000000e+00);
+      components[0] = 0;
+      components[1] = 0;
+      components[2] = 0;
+      components[3] = 0;
+      components[4] = 1;
+      components[5] = 1;
+      components[6] = 1;
+      components[7] = 1;
+      components[8] = 2;
+      components[9] = 2;
+      components[10] = 2;
+      components[11] = 2;
     }
 
   private:
@@ -150,7 +193,7 @@ public:
     unsigned int* tensordims;
 
   };
-
+    
   class FunctionElement_0 : public dolfin::FiniteElement
   {
   public:
@@ -205,10 +248,32 @@ public:
       dofs[11] = offset + cell.nodeID(3);
     }
 
-    // FIXME: Only works for nodal basis
-    inline const Point coord(unsigned int i, const Cell& cell, const Mesh& mesh) const
+    void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
     {
-      return cell.node(i % 4).coord();
+      points[0] = map(0.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[1] = map(1.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[2] = map(0.000000000000000e+00, 1.000000000000000e+00, 0.000000000000000e+00);
+      points[3] = map(0.000000000000000e+00, 0.000000000000000e+00, 1.000000000000000e+00);
+      points[4] = map(0.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[5] = map(1.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[6] = map(0.000000000000000e+00, 1.000000000000000e+00, 0.000000000000000e+00);
+      points[7] = map(0.000000000000000e+00, 0.000000000000000e+00, 1.000000000000000e+00);
+      points[8] = map(0.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[9] = map(1.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
+      points[10] = map(0.000000000000000e+00, 1.000000000000000e+00, 0.000000000000000e+00);
+      points[11] = map(0.000000000000000e+00, 0.000000000000000e+00, 1.000000000000000e+00);
+      components[0] = 0;
+      components[1] = 0;
+      components[2] = 0;
+      components[3] = 0;
+      components[4] = 1;
+      components[5] = 1;
+      components[6] = 1;
+      components[7] = 1;
+      components[8] = 2;
+      components[9] = 2;
+      components[10] = 2;
+      components[11] = 2;
     }
 
   private:
@@ -232,42 +297,42 @@ public:
   void eval(real block[], const AffineMap& map) const
   {
     // Compute geometry tensors
-    real G0_0_0_0 = map.det*w[0][0]*map.g00;
-    real G0_0_0_1 = map.det*w[0][0]*map.g10;
-    real G0_0_0_2 = map.det*w[0][0]*map.g20;
-    real G0_0_1_0 = map.det*w[0][1]*map.g00;
-    real G0_0_1_1 = map.det*w[0][1]*map.g10;
-    real G0_0_1_2 = map.det*w[0][1]*map.g20;
-    real G0_0_2_0 = map.det*w[0][2]*map.g00;
-    real G0_0_2_1 = map.det*w[0][2]*map.g10;
-    real G0_0_2_2 = map.det*w[0][2]*map.g20;
-    real G0_0_3_0 = map.det*w[0][3]*map.g00;
-    real G0_0_3_1 = map.det*w[0][3]*map.g10;
-    real G0_0_3_2 = map.det*w[0][3]*map.g20;
-    real G0_1_4_0 = map.det*w[0][4]*map.g01;
-    real G0_1_4_1 = map.det*w[0][4]*map.g11;
-    real G0_1_4_2 = map.det*w[0][4]*map.g21;
-    real G0_1_5_0 = map.det*w[0][5]*map.g01;
-    real G0_1_5_1 = map.det*w[0][5]*map.g11;
-    real G0_1_5_2 = map.det*w[0][5]*map.g21;
-    real G0_1_6_0 = map.det*w[0][6]*map.g01;
-    real G0_1_6_1 = map.det*w[0][6]*map.g11;
-    real G0_1_6_2 = map.det*w[0][6]*map.g21;
-    real G0_1_7_0 = map.det*w[0][7]*map.g01;
-    real G0_1_7_1 = map.det*w[0][7]*map.g11;
-    real G0_1_7_2 = map.det*w[0][7]*map.g21;
-    real G0_2_8_0 = map.det*w[0][8]*map.g02;
-    real G0_2_8_1 = map.det*w[0][8]*map.g12;
-    real G0_2_8_2 = map.det*w[0][8]*map.g22;
-    real G0_2_9_0 = map.det*w[0][9]*map.g02;
-    real G0_2_9_1 = map.det*w[0][9]*map.g12;
-    real G0_2_9_2 = map.det*w[0][9]*map.g22;
-    real G0_2_10_0 = map.det*w[0][10]*map.g02;
-    real G0_2_10_1 = map.det*w[0][10]*map.g12;
-    real G0_2_10_2 = map.det*w[0][10]*map.g22;
-    real G0_2_11_0 = map.det*w[0][11]*map.g02;
-    real G0_2_11_1 = map.det*w[0][11]*map.g12;
-    real G0_2_11_2 = map.det*w[0][11]*map.g22;
+    real G0_0_0_0 = map.det*c[0][0]*map.g00;
+    real G0_0_0_1 = map.det*c[0][0]*map.g10;
+    real G0_0_0_2 = map.det*c[0][0]*map.g20;
+    real G0_0_1_0 = map.det*c[0][1]*map.g00;
+    real G0_0_1_1 = map.det*c[0][1]*map.g10;
+    real G0_0_1_2 = map.det*c[0][1]*map.g20;
+    real G0_0_2_0 = map.det*c[0][2]*map.g00;
+    real G0_0_2_1 = map.det*c[0][2]*map.g10;
+    real G0_0_2_2 = map.det*c[0][2]*map.g20;
+    real G0_0_3_0 = map.det*c[0][3]*map.g00;
+    real G0_0_3_1 = map.det*c[0][3]*map.g10;
+    real G0_0_3_2 = map.det*c[0][3]*map.g20;
+    real G0_1_4_0 = map.det*c[0][4]*map.g01;
+    real G0_1_4_1 = map.det*c[0][4]*map.g11;
+    real G0_1_4_2 = map.det*c[0][4]*map.g21;
+    real G0_1_5_0 = map.det*c[0][5]*map.g01;
+    real G0_1_5_1 = map.det*c[0][5]*map.g11;
+    real G0_1_5_2 = map.det*c[0][5]*map.g21;
+    real G0_1_6_0 = map.det*c[0][6]*map.g01;
+    real G0_1_6_1 = map.det*c[0][6]*map.g11;
+    real G0_1_6_2 = map.det*c[0][6]*map.g21;
+    real G0_1_7_0 = map.det*c[0][7]*map.g01;
+    real G0_1_7_1 = map.det*c[0][7]*map.g11;
+    real G0_1_7_2 = map.det*c[0][7]*map.g21;
+    real G0_2_8_0 = map.det*c[0][8]*map.g02;
+    real G0_2_8_1 = map.det*c[0][8]*map.g12;
+    real G0_2_8_2 = map.det*c[0][8]*map.g22;
+    real G0_2_9_0 = map.det*c[0][9]*map.g02;
+    real G0_2_9_1 = map.det*c[0][9]*map.g12;
+    real G0_2_9_2 = map.det*c[0][9]*map.g22;
+    real G0_2_10_0 = map.det*c[0][10]*map.g02;
+    real G0_2_10_1 = map.det*c[0][10]*map.g12;
+    real G0_2_10_2 = map.det*c[0][10]*map.g22;
+    real G0_2_11_0 = map.det*c[0][11]*map.g02;
+    real G0_2_11_1 = map.det*c[0][11]*map.g12;
+    real G0_2_11_2 = map.det*c[0][11]*map.g22;
 
     // Compute element tensor
     block[0] = -1.666666666666662e-02*G0_0_0_0 - 1.666666666666662e-02*G0_0_0_1 - 1.666666666666662e-02*G0_0_0_2 - 8.333333333333309e-03*G0_0_1_0 - 8.333333333333309e-03*G0_0_1_1 - 8.333333333333309e-03*G0_0_1_2 - 8.333333333333307e-03*G0_0_2_0 - 8.333333333333307e-03*G0_0_2_1 - 8.333333333333307e-03*G0_0_2_2 - 8.333333333333311e-03*G0_0_3_0 - 8.333333333333311e-03*G0_0_3_1 - 8.333333333333311e-03*G0_0_3_2 - 1.666666666666662e-02*G0_1_4_0 - 1.666666666666662e-02*G0_1_4_1 - 1.666666666666662e-02*G0_1_4_2 - 8.333333333333309e-03*G0_1_5_0 - 8.333333333333309e-03*G0_1_5_1 - 8.333333333333309e-03*G0_1_5_2 - 8.333333333333312e-03*G0_1_6_0 - 8.333333333333312e-03*G0_1_6_1 - 8.333333333333311e-03*G0_1_6_2 - 8.333333333333311e-03*G0_1_7_0 - 8.333333333333311e-03*G0_1_7_1 - 8.333333333333311e-03*G0_1_7_2 - 1.666666666666662e-02*G0_2_8_0 - 1.666666666666662e-02*G0_2_8_1 - 1.666666666666662e-02*G0_2_8_2 - 8.333333333333309e-03*G0_2_9_0 - 8.333333333333309e-03*G0_2_9_1 - 8.333333333333309e-03*G0_2_9_2 - 8.333333333333312e-03*G0_2_10_0 - 8.333333333333312e-03*G0_2_10_1 - 8.333333333333311e-03*G0_2_10_2 - 8.333333333333311e-03*G0_2_11_0 - 8.333333333333311e-03*G0_2_11_1 - 8.333333333333311e-03*G0_2_11_2;
