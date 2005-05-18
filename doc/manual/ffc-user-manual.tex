@@ -171,13 +171,14 @@ The same convention gives an ordering for vertices of each edge:
 \end{equation}
 
 The edges of each face are ordered following the convention that the
-edges of face $f^i$ are given by
-$e^{i+1 \mod 4}$, $e^{i+2 \mod 4}$, $e^{i+3 \mod 4}$:
+vertices of face $f^i$ are given by
+$v^{i+1 \mod 4}$, $v^{i+2 \mod 4}$, $v^{i+3 \mod 4}$, which gives
+the following ordering of edges:
 \begin{equation}
   \begin{split}
-    f^0 &= (e^1, e^2, e^3), \\
-    f^1 &= (e^2, e^3, e^0), \\
-    f^2 &= (e^3, e^0, e^1), \\
+    f^0 &= (e^5, e^4, e^0), \\
+    f^1 &= (e^3, e^1, e^5), \\
+    f^2 &= (e^2, e^4, e^3), \\
     f^3 &= (e^0, e^1, e^2).
   \end{split}
 \end{equation}
