@@ -1,0 +1,15 @@
+# Copyright (c) 2004 Anders Logg (logg@tti-c.org)
+# Licensed under the GNU GPL Version 2
+#
+# The bilinear form for the nonlinear term in the
+# Navier-Stokes equations with fixed convective velocity.
+#
+# Compile this form with FFC: ffc NavierStokes.form
+
+element = FiniteElement("Vector Lagrange", "tetrahedron", 1)
+
+v = BasisFunction(element)
+u = BasisFunction(element)
+w = Function(element)
+
+a = v[i]*w[j]*u[i].dx(j)*dx
