@@ -85,7 +85,7 @@ In preparation.
 
 \subsection{The reference triangle}
 
-The \index{reference triangle} (Figure \ref{fig:reference_triangle})
+The reference~triangle\index{reference triangle} (Figure \ref{fig:reference_triangle})
 is defined by the following three vertices:
 \begin{equation}
   \begin{split}
@@ -97,14 +97,13 @@ is defined by the following three vertices:
 Note that this corresponds to a counter-clockwise orientation of the vertices in the plane.
 
 The edges of the reference triangle are ordered following the convention that edge $e^i$ should be
-opposite to vertex $v^i$ for $i=0,1,2$.
-
-The vertices of each edge are ordered following the counter-clockwise orientation of the triangle:
+opposite to vertex $v^i$ for $i=0,1,2$, with the vertices of each edge ordered to give a
+counter-clockwise orientation of the triangle in the plane:
 \begin{equation}
   \begin{split}
-    e^0 &= (v^1, v^2), \\
-    e^1 &= (v^2, v^0), \\
-    e^2 &= (v^0, v^1).
+    e^0 &: (v^1, v^2), \\
+    e^1 &: (v^2, v^0), \\
+    e^2 &: (v^0, v^1).
   \end{split}
 \end{equation}
 
@@ -140,7 +139,7 @@ The vertices of each edge are ordered following the counter-clockwise orientatio
 
 \subsection{The reference tetrahedron}
 
-The \index{reference tetrahedron} (Figure \ref{fig:reference_tetrahedron})
+The reference~tetrahedron\index{reference tetrahedron} (Figure \ref{fig:reference_tetrahedron})
 is defined by the following four vertices:
 \begin{equation}
   \begin{split}
@@ -152,38 +151,45 @@ is defined by the following four vertices:
 \end{equation}
 
 The faces of the reference tetrahedron are ordered following the convention that face $f^i$ should be
-opposite to vertex $v^i$ for $i=0,1,2,3$.
+opposite to vertex $v^i$ for $i=0,1,2,3$, with the vertices of each face ordered to give a
+counter-clockwise orientation of each face as seen from the outside of the tetrahedron and
+the first vertex of face $f^i$ given by vertex $v^{i + 1 \mod 4}$:
+\begin{equation}
+  \begin{split}
+    f^0 &: (v^1, v^3, v^2), \\
+    f^1 &: (v^2, v^3, v^0), \\
+    f^2 &: (v^3, v^1, v^0), \\
+    f^3 &: (v^0, v^1, v^2).
+  \end{split}
+\end{equation}
 
 The edges of the reference tetrahedron are ordered following the convention that edges $e^0, e^1, e^2$
 should correspond to the edges of the reference triangle. Edges $e^3, e^4, e^5$ all ending up at vertex 
-$v^3$ are ordered based on their first vertex ($v^0, v^1, v^2$).
-
-The same convention gives an ordering for vertices of each edge:
+$v^3$ are ordered based on their first vertex:
 \begin{equation}
   \begin{split}
-    e^0 &= (v^1, v^2), \\
-    e^1 &= (v^2, v^0), \\
-    e^2 &= (v^0, v^1), \\
-    e^3 &= (v^0, v^3), \\
-    e^4 &= (v^1, v^3), \\
-    e^5 &= (v^2, v^3).
+    e^0 &: (v^1, v^2), \\
+    e^1 &: (v^2, v^0), \\
+    e^2 &: (v^0, v^1), \\
+    e^3 &: (v^0, v^3), \\
+    e^4 &: (v^1, v^3), \\
+    e^5 &: (v^2, v^3).
   \end{split}
 \end{equation}
 
-The edges of each face are ordered following the convention that the
-vertices of face $f^i$ are given by
-$v^{i+1 \mod 4}$, $v^{i+2 \mod 4}$, $v^{i+3 \mod 4}$, which gives
-the following ordering of edges:
+The ordering of vertices on faces implicitly defines an ordering of edges
+on faces by identifying an edge on a face with the opposite vertex on the face:
 \begin{equation}
   \begin{split}
-    f^0 &= (e^5, e^4, e^0), \\
-    f^1 &= (e^3, e^1, e^5), \\
-    f^2 &= (e^2, e^4, e^3), \\
-    f^3 &= (e^0, e^1, e^2).
+    f^0 &: (e^5, e^0, e^4), \\
+    f^1 &: (e^3, e^1, e^5), \\
+    f^2 &: (e^2, e^3, e^4), \\
+    f^3 &: (e^0, e^1, e^2).
   \end{split}
 \end{equation}
-Note that the ordering of edges on $f^3 = (e^0, e^1, e^2)$ is the same
-as the ordering of edges on the reference triangle.
+Note that the ordering of edges on $f^3$ is the same
+as the ordering of edges on the reference triangle. Also note that the internal ordering
+of vertices on edges does not always follow the orientation of the face (which is not possible).
 
 \begin{figure}[htbp]
   \begin{center}
