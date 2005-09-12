@@ -1,27 +1,207 @@
 \chapter{Form language}
 
+\ffc{} uses a flexible and extensible language to define and process
+multilinear forms. In this chapter, we give the details of this form
+language and present a number of examples to illustrate the use of the
+form language in applications.
+
+%------------------------------------------------------------------------------
+\section{Overview}
+
+A form is expressed using a combination of basic data types and
+operators. As discussed in Chapter \ref{sec:introduction}, \ffc{}
+compiles a given multilinear form
+\begin{equation}
+  a : V_1 \times V_2 \times \cdots \times V_r \rightarrow \R
+\end{equation}
+into code that can be used to compute the corresponding tensor
+\begin{equation}
+  A_i = a(\varphi_{i_1}^1, \varphi_{i_2}^2, \ldots, \varphi_{i_r}^r).
+\end{equation}
+
+In the form language, a multilinear form is defined by first
+specifying the set of function spaces,
+$V_1, V_2, \ldots, V_r$, and then expressing the multilinear form in
+terms of the basis functions of these functions spaces.
+
+A function space is defined in the form language through a
+\texttt{FiniteElement}, and a corresponding basis function is
+represented as a \texttt{BasisFunction}. The following code defines a
+pair of basis functions \texttt{v} and \texttt{u} for a first-order
+Lagrange finite element on triangles:
+\begin{code}
+  element = FiniteElement(``Lagrange'', ``triangle'', 1)
+  v = BasisFunction(element)
+  u = BasisFunction(element)
+\end{code}
+The two basis functions can now be used to define a bilinear form:
+\begin{code}
+  a = v*D(u,0)*dx
+\end{code}
+which corresponds to the bilinear form
+\begin{equation}
+  a(v, u) = \int_{\Omega} v \, \frac{\partial u}{\partial x_0} \dx.
+\end{equation}
+Note the order of argument list to the multilinear form is determined
+by the order in which basis functions are declared, not by the order
+in which they appear in the form. Thus, both \texttt{a = v*D(u,0)*dx}
+and \texttt{a = D(u,0)*v*dx} define the same multilinear form.
+
+%------------------------------------------------------------------------------
+\section{The form language as a Python extension}
+
+The \ffc{} form language is built on top of Python.
+This is true both when calling \ffc{} as a compiler from the
+command-line or when calling the \ffc{} compiler from within a Python
+program. By adding a collection of basic data types and operators, a
+form can be specified in a language that is close to the mathematical
+notation. Since the form language is built on top of Python, any
+Python code is valid in the definition of a form (but not all Python
+code defines a multilinear form).
+
 %------------------------------------------------------------------------------
 \section{Basic data types}
 
 \subsection{\texttt{FiniteElement}}
 
-In preparation.
+The data type \texttt{FiniteElement} represents a finite element on a
+triangle or tetrahedron. A \texttt{FiniteElement} is declared by
+specifying the type of element, the underlying shape,
+the polynomial order and, optionall, number of vector components.
+\small
+\begin{code}
+  element = FiniteElement(type, shape, <degree>, <num\_components>)
+\end{code}
+\normalsize
+
+The argument \texttt{type} is a string and possible values include:
+\begin{itemize}
+\item
+  \texttt{``Lagrange''}, representing a standard Lagrange
+  finite element for continuous piecewise polynomial functions;
+\item
+  \texttt{``Discontinuous Lagrange''}, representing a discontinuous
+  Lagrange finite element for discontinuous piecewise polynomial functions;
+\item
+  \texttt{``Vector Lagrange''}, representing a standard vector Lagrange
+  finite element for continuous piecewise polynomial vector-valued functions;  
+\item
+  \texttt{``Discontinuous Lagrange''}, representing a discontinuous
+  Lagrange finite element for discontinuous piecewise polynomial
+  vector-valued functions.
+\end{itemize}
+
+The argument \texttt{shape} is a string and possible values include:
+\begin{itemize}
+\item
+  \texttt{``triangle''}, representing a triangle in $\R^2$;
+\item
+  \texttt{``tetrahedron''}, representing a tetrahedron in $\R^3$.
+\end{itemize}
+
+The argument \texttt{order} is an integer specifiying the polynomial
+order of the finite element. Note that the minimal order for Lagrange
+finite elements is \texttt{1}, whereas the minimal order for
+discontinuous Lagrange finite elements is \texttt{0}.
+
+The argument \texttt{num\_components} is optional and specifies the
+number of vector components for a vector-valued element. If not
+specified, the number of vector components is assumed to be the same
+the dimension of the underlying shape.
+
+Note that more than one \texttt{FiniteElement} can be declared and
+used in the definition of a form. The following example declares two
+elements, one linear and one quadratic Lagrange finite element:
+\begin{code}
+  P1 = FiniteElement(``Lagrange'', ``tetrahedron'', 1)
+  P2 = FiniteElement(``Lagrange'', ``tetrahedron'', 2)
+\end{code}
 
 \subsection{\texttt{BasisFunction}}
 
-In preparation.
+The data type \texttt{BasisFunction} represents a basis function on a
+given finite element. A \texttt{BasisFunction} must be declared from a
+previously declared \texttt{FiniteElement}:
+\begin{code}
+  v = BasisFunction(element)
+\end{code}
+Note that more than one \texttt{BasisFunction} can be declared from
+the same \texttt{FiniteElement}.
 
 \subsection{\texttt{Function}}
 
-In preparation.
+The data type \texttt{Function} represents a function belonginig to a
+given finite element space, i.e., a linear combination of basis
+functions of the finite element space. A \texttt{Function} must be
+declared from a previously declared \texttt{FiniteElement}:
+\begin{code}
+  f = Function(element)
+\end{code}
+
+Note that more than one \texttt{BasisFunction} can be declared from
+the same \texttt{FiniteElement}. The following example declares two
+\texttt{BasisFunction}s and one \texttt{Function} from the same
+\texttt{FiniteElement}:
+\begin{code}
+  v = BasisFunction(element)
+  u = BasisFunction(element)
+  f = Function(element)
+\end{code}
+
+\texttt{Function} is used to represent user-defined functions,
+including right-hand sides, variable coefficients and stabilization
+terms. \ffc{} treats each \texttt{Function} as a linear combination of
+basis functions with unknown coefficients. It is the responsibility of
+the user or the system for which the form is compiled to supply the
+values of the coefficients at run-time. In the case of \dolfin{}, the
+coefficients are automatically computed from a given user-defined
+function during the assembly of a form.
+
+Note that the order in which \texttt{Function}s are declared is
+important. The code generated by \ffc{} accepts as arguments a list of
+functions that should correspond to the \texttt{Function}s appearing
+in the form in the order they have been declared.
 
 \subsection{\texttt{Constant}}
 
-In preparation.
+The data type \texttt{Constant} represents a constant scalar value
+that is unknown at compile-time. A \texttt{Constant} is declared
+without any arguments:
+\begin{code}
+  c = Constant()
+\end{code}
+
+Just as with \texttt{Function}s, it is the responsibility of the user
+or the system for which the form is compiled to supply the value of
+the constant at run-time. In the case of \dolfin{}, a constant is
+automatically assigned a value from a given user-defind variable.
+
+Note that the order in which \texttt{Constant}s are declared is
+important. The code generated by \ffc{} accepts as arguments a list of
+constants that should correspond to the \texttt{Constant}s appearing
+in the form in the order they have been declared.
 
 \subsection{\texttt{Index}}
 
-In preparation.
+The data type \texttt{Index} represents an index used for subscripting
+derivatives or taking components of vector-valued functions.
+If an \texttt{Index} is declared without any arguments,
+\begin{code}
+  i = Index()
+\end{code}
+a \textit{free} \texttt{Index} is created, representing an index \texttt{range}
+determined by the context; if used to subscribt a vector-valued
+\texttt{BasisFunction} or a \texttt{Function}, the range is given by
+the number of vector dimension, and if used the subscript a
+derivative, the range is given by the dimension of the underlying
+shape of the finite element space. As we shall see below, indices can
+be a powerful tool when used to define forms in tensor notation.
+
+An \texttt{Index} can also be \textit{fixed}, meaning that the value
+of the index remains constant:
+\begin{code}
+  i = Index(0)
+\end{code}
 
 %------------------------------------------------------------------------------
 \section{Scalar operators}
@@ -70,6 +250,84 @@ In preparation.
 In preparation.
 
 %------------------------------------------------------------------------------
+\section{User-defined operators}
+
+Write functions.
+
+%------------------------------------------------------------------------------
 \section{Examples}
 
-In preparation.
+\subsection{The mass matrix}
+
+\begin{code}
+element = FiniteElement("Lagrange", "triangle", 1)
+
+v = BasisFunction(element)
+u = BasisFunction(element)
+    
+a = v*u*dx
+\end{code}
+
+\subsection{Poisson's equation}
+
+\begin{code}
+element = FiniteElement("Lagrange", "triangle", 1)
+
+v = BasisFunction(element)
+u = BasisFunction(element)
+f = Function(element)
+
+a = dot(grad(v), grad(u))*dx
+L = v*f*dx
+\end{code}
+
+\subsection{Vector-value Poisson}
+
+\begin{code}
+element = FiniteElement("Vector Lagrange", "triangle", 1)
+
+v = BasisFunction(element)
+u = BasisFunction(element)
+f = Function(element)
+
+a = v[i].dx(j)*u[i].dx(j)*dx
+L = v[i]*f[i]*dx
+\end{code}
+
+\subsection{The strain-strain term of linear elasticity}
+
+\begin{code}
+element = FiniteElement("Vector Lagrange", "tetrahedron", 1)
+
+v = BasisFunction(element)
+u = BasisFunction(element)
+
+a = (v[i].dx(j) + v[j].dx(i)) * (u[i].dx(j) + u[j].dx(i)) * dx
+\end{code}
+
+\subsection{The nonlinear term of Navier--Stokes}
+
+\begin{code}
+  element = FiniteElement("Vector Lagrange", "tetrahedron", 1)
+
+v = BasisFunction(element)
+u = BasisFunction(element)
+w = Function(element)
+
+a = v[i]*w[j]*u[i].dx(j)*dx
+\end{code}
+
+\subsection{The heat equation}
+
+\begin{code}
+element = FiniteElement("Lagrange", "triangle", 1)
+
+v  = BasisFunction(element) # Test function
+u1 = BasisFunction(element) # Value at t_n
+u0 = Function(element)      # Value at t_n-1
+f  = Function(element)      # Heat source
+k  = Constant()             # Time step (constant)
+
+a = u1*v*dx + k*u1.dx(i)*v.dx(i)*dx
+L = u0*v*dx + k*f*v*dx
+\end{code}
