@@ -47,6 +47,29 @@ by the order in which basis functions are declared, not by the order
 in which they appear in the form. Thus, both \texttt{a = v*D(u,0)*dx}
 and \texttt{a = D(u,0)*v*dx} define the same multilinear form.
 
+The arity of a multilinear form is determined by the number of basis
+functions appearing in the definition of the form. Thus,
+\texttt{a = v*u*dx} defines a \textit{bilinear form}, namely
+$a(v, u) = \int_{\Omega} vu \dx$, whereas \texttt{L = v*dx} defines
+a \texttt{linear form}.
+
+Not every expression is a valid multilinear form. The following list
+explains some of the basic rules that must be obeyed in the definition
+of a form:
+\begin{itemize}
+\item
+  A form must be linear in each of it's arguments; otherwise it is not
+  a multilinear form. Thus, \texttt{a = v*v*u*dx} is not a valid
+  form, since it is quadratic in \texttt{v}.
+\item
+  The value of a form must be a scalar. Thus, if \texttt{v} is a
+  vector-valued basis function (see below), then \texttt{L = v*dx} is
+  not a valid form, since the value of the form is not a scalar.
+\item
+  The integrand of a form must be integrated exactly once. Thus,
+  neither \texttt{a = v*u} or \texttt{a = v*u*dx*dx} are valid forms.
+\end{itemize}
+
 %------------------------------------------------------------------------------
 \section{The form language as a Python extension}
 
@@ -203,46 +226,203 @@ of the index remains constant:
   i = Index(0)
 \end{code}
 
+\fixme{Write about predefined indices}
+
+\subsection{\texttt{Identity}}
+
+The data type \texttt{Identity} represents an $n\times n$ unit matrix
+of given size $n$.  An \texttt{Identity} is declared by specifying the
+dimension $n$:
+\begin{code}
+  I = Identity(n)
+\end{code}
+
 %------------------------------------------------------------------------------
 \section{Scalar operators}
 
+The basic operators used to define a form are scalar addition,
+subtraction and multiplication. Note the absence of division
+which is intentionall left out (but see the comment below).
+
 \subsection{Scalar addition: \texttt{+}}
 
-In preparation.
+Scalar addition is supported for all scalar-valued basic data types,
+thus including \texttt{BasisFunction}, \texttt{Function},
+\texttt{Constant} and expressions involving these data types.
+
+In addition, unary plus is supported for all basis data types.
 
 \subsection{Scalar subtraction: \texttt{-}}
 
-In preparation.
+Scalar subtraction is supported for all scalar-valued basic data types,
+thus including \texttt{BasisFunction}, \texttt{Function},
+\texttt{Constant} and expressions involving these data types.
+
+In addition, unary minus is supported for all basis data types.
 
 \subsection{Scalar multiplication: \texttt{*}}
 
-In preparation.
+Scalar multiplication is supported for all scalar-valued basic data types,
+thus including \texttt{BasisFunction}, \texttt{Function},
+\texttt{Constant} and expressions involving these data types.
+
+\subsection{Scalar division: \texttt{/}}.
+
+Division is not allowed in the definition of a form. This is because
+division by a \texttt{BasisFunction} in the definition of a form does
+not result in a valid multilinear form, since a multilinear form must
+be linear in each of its arguments. Division by \texttt{Function}s and
+\texttt{Constant}s may be implemented in future versions of \ffc{}.
 
 %------------------------------------------------------------------------------
 \section{Vector operators}
 
-\subsection{Scalar product: \texttt{dot}}
+Vectors are defined in the form language using Python's built-in
+\texttt{list} type. This means that all list operations such as
+slicing, list comprehension etc. are supported. There is one exception
+to this rule, namely vector-valued \texttt{BasisFunction}s and
+\texttt{Function}s, which are not \texttt{list}s (but can be made into
+\texttt{list}s using the operator \texttt{vec} discussed below).
+The operators listed below support all objects which logically
+vectors, thus including both Python \texttt{list}s and vector-valued
+expressions.
 
-In preparation.
+\subsection{Component access: \texttt{v[]}}
 
-\subsection{Vector product: \texttt{cross}}
+Brackets \texttt{[]} are used to pick a given component of a logically
+vector-valued expression. Thus, if \texttt{v} is a vector-valued
+\texttt{BasisFunction}, then \texttt{v[0]} represents a function
+corresponding to the first component of (the values of) \texttt{v}.
 
-In preparation.
+\subsection{Vectorization: \texttt{vec(v)}}
+
+The operator \texttt{vec} is used to create a Python \texttt{list}
+object from a logically vector-valued expression. This operator has no
+effect on expressions which are already \texttt{list}s. Thus,
+\texttt{vec(v)} returns a list of the components of the vector-valued
+\texttt{BasisFunction} \texttt{v}. This can be used to define forms in
+terms of standard Python \texttt{list} operators or Python Numeric
+\texttt{array} operators. This operator does not have to be used if
+the form is defined only in terms of the basic operators of the form
+language.
+
+\subsection{Scalar product: \texttt{dot(v, w)}}
+
+The operator \texttt{dot} accepts as arguments two logically
+vector-valued expressions and returns the scalar product (dot product)
+of the two vectors.
+
+\subsection{Vector product: \texttt{cross(v, w)}}
+
+The operator \texttt{cross} accepts as arguments two logically
+vector-valued expressions and returns a vector which is the cross
+product (vector product) of the two vectors. This operators is only
+defined for vectors of length three.
+
+\subsection{Matrix product: \texttt{mult(A, B}}
+
+The operator \texttt{mult} accepts as arguments two matrices (or more
+generally, tensors) and returns the matrix (tensor) product.
+
+\subsection{Transpose: \texttt{transp(A)}}
+
+The operator \texttt{transp} accept as argument a matrix and return
+the transpose of the given matrix.
+
+\subsection{Trace: \texttt{trace(A)}}
+
+The operator \texttt{trace} accepts as argument a square matrix \texttt{A}
+and returns its trace, i.e., the sum of its diagonal elements,
+\begin{equation}
+  \mbox{\texttt{trace}(A)} \leftrightarrow \mathrm{trace}(A) = \sum_i A_{ii}.
+\end{equation}
+
+\subsection{Rank: \texttt{rank(v)}}
+
+The operator \texttt{rank} returns the rank of the given argument. The
+rank of an expression is defined as the number of times the operator
+\texttt{[]} can be applied to the expression before a scalar is
+obtained. Thus, the rank of a scalar i zero, the rank of a vector is
+one and the rank of a matrix is two.
+
+\subsection{Vector length: \texttt{len(v)}}
+
+The operator \texttt{len} accepts as argument a logically
+vector-valued expression and returns its length (the number of vector
+components).
 
 %------------------------------------------------------------------------------
 \section{Differential operators}
 
-\subsection{Gadient: \texttt{grad}}
+\subsection{Scalar partial derivative: \texttt{D}(v, i)}
+
+The basic differential operator is the scalar partial derivative
+\texttt{D}. This differential operator accepts as arguments a scalar
+or logically vector-valued expression \texttt{v} together with a
+coordinate direction \texttt{i} and returns the partial derivative of
+the expression in the given coordinate direction. For \texttt{v} and
+\texttt{w} scalar- or vector-valued, the following examples illustrate
+valid use of this basic differential operator:
+\begin{code}
+  i = Index()
+  D(v, i)
+  D(v + w, 0)
+  D(v*w, i)
+\end{code}
+
+Alternatively, the member function \texttt{.dx} can be used. For
+\texttt{v} an expression, the two expressions \texttt{D(v, i)} and
+\texttt{v.dx(i)} are equivalent (but note that only the operator
+\texttt{D} works on vector-valued expressions that are defined in
+terms of Python lists).
+
+\subsection{Gradient: \texttt{grad}(v)}
+
+The operator \texttt{grad} accepts as argument an expression
+\texttt{v} and returns its gradient. If \texttt{v} is scalar, the
+result is a vector containing the partial derivatives in the
+coordinate directions,
+\begin{equation}
+  \mbox{\texttt{grad(v)}} \leftrightarrow \mathrm{grad(v)} = \nabla v = 
+  (\frac{\partial v}{\partial x_0}, \frac{\partial v}{\partial x_1},
+  \ldots, \frac{\partial v}{\partial x_{d-1}}).
+\end{equation}
+If \texttt{v} is logicall vector-valued, the result is a matrix with
+columns given by the gradient of each component:
+\begin{equation}
+  \mbox{\texttt{grad(v)}}[i][j] \leftrightarrow
+  \left(\mathrm{grad(v)}\right)_{ij} =
+  \left(\nabla v\right)_{ij} =
+  \frac{\partial v_i}{\partial x_j}.
+\end{equation}
+Thus, if \texttt{v} is scalar-valued, then \texttt{grad(grad(v))}
+returns the Hessian of \texttt{v}.
+
+\subsection{Divergence: \texttt{div}(v)}
+
+The operator \texttt{div} accepts as argument a logically
+vector-valued expression and returns its divergence, i.e.,
+\begin{equation}
+  \mbox{div(v)} \leftrightarrow \mathrm{div}(v) = \nabla \cdot v =
+  \sum_i \frac{\partial v_i}{\partial x_i}.
+\end{equation}
+Note that the length of the vector \texttt{v} must be equal to the
+dimension of the underlying shape of the \texttt{FiniteElement} the
+function space for \texttt{v}.
+
+\subsection{Rotation: \texttt{rot}(v)}
 
 In preparation.
 
-\subsection{Divergence: \texttt{div}}
+Alternative name is curl.
 
-In preparation.
+%------------------------------------------------------------------------------
+\section{Integrals}
 
-\subsection{Rotation: \texttt{rot}}
+\subsection{Integration over the interior: \texttt{*dx}}
 
-In preparation.
+\subsection{Integration over the boundary: \texttt{*ds}}
+
 
 %------------------------------------------------------------------------------
 \section{Tensor notation}
