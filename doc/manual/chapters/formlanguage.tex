@@ -226,7 +226,11 @@ of the index remains constant:
   i = Index(0)
 \end{code}
 
-\fixme{Write about predefined indices}
+When using the command-line interface to \ffc{}, a sequence of free
+indices are automatically declared for convenience: \texttt{i},
+\texttt{j}, \texttt{k}, \texttt{l}, \texttt{m}, \texttt{n}. Note
+however that a user is free to declare new indices with other names or
+even reuse these variables for other things than indices.
 
 \subsection{\texttt{Identity}}
 
@@ -310,14 +314,23 @@ language.
 
 The operator \texttt{dot} accepts as arguments two logically
 vector-valued expressions and returns the scalar product (dot product)
-of the two vectors.
+of the two vectors,
+\begin{equation}
+  \mbox{\texttt{dot(v, w)}} \leftrightarrow v \cdot w =
+  \sum_{i=0}^{n-1} v_i w_i.
+\end{equation}
+Note that this operator is only defined for vectors of equal length.
 
 \subsection{Vector product: \texttt{cross(v, w)}}
 
 The operator \texttt{cross} accepts as arguments two logically
 vector-valued expressions and returns a vector which is the cross
-product (vector product) of the two vectors. This operators is only
-defined for vectors of length three.
+product (vector product) of the two vectors.
+\begin{equation}
+  \mbox{\texttt{cross(v, w)}} \leftrightarrow v \times w
+  (v_1 w_2 - v_2 w_1, v_2 w_0 - v_0 w_2, v_0 w_1 - v_1 w_0).
+\end{equation}
+Note that this operator is only defined for vectors of length three.
 
 \subsection{Matrix product: \texttt{mult(A, B}}
 
@@ -327,14 +340,17 @@ generally, tensors) and returns the matrix (tensor) product.
 \subsection{Transpose: \texttt{transp(A)}}
 
 The operator \texttt{transp} accept as argument a matrix and return
-the transpose of the given matrix.
+the transpose of the given matrix,
+\begin{equation}
+  \mbox{\texttt{transp(A)[i][j]}} \leftrightarrow (A^{\top})_{ij} = A_{ji}.
+\end{equation}
 
 \subsection{Trace: \texttt{trace(A)}}
 
 The operator \texttt{trace} accepts as argument a square matrix \texttt{A}
 and returns its trace, i.e., the sum of its diagonal elements,
 \begin{equation}
-  \mbox{\texttt{trace}(A)} \leftrightarrow \mathrm{trace}(A) = \sum_i A_{ii}.
+  \mbox{\texttt{trace}(A)} \leftrightarrow \mathrm{trace}(A) = \sum_{i=0}^n A_{ii}.
 \end{equation}
 
 \subsection{Rank: \texttt{rank(v)}}
@@ -360,15 +376,10 @@ The basic differential operator is the scalar partial derivative
 \texttt{D}. This differential operator accepts as arguments a scalar
 or logically vector-valued expression \texttt{v} together with a
 coordinate direction \texttt{i} and returns the partial derivative of
-the expression in the given coordinate direction. For \texttt{v} and
-\texttt{w} scalar- or vector-valued, the following examples illustrate
-valid use of this basic differential operator:
-\begin{code}
-  i = Index()
-  D(v, i)
-  D(v + w, 0)
-  D(v*w, i)
-\end{code}
+the expression in the given coordinate direction,
+\begin{equation}
+  \mbox{\texttt{D(v, i)}} \leftrightarrow \frac{\partial v}{\partial x_i}.
+\end{equation}
 
 Alternatively, the member function \texttt{.dx} can be used. For
 \texttt{v} an expression, the two expressions \texttt{D(v, i)} and
@@ -387,7 +398,7 @@ coordinate directions,
   (\frac{\partial v}{\partial x_0}, \frac{\partial v}{\partial x_1},
   \ldots, \frac{\partial v}{\partial x_{d-1}}).
 \end{equation}
-If \texttt{v} is logicall vector-valued, the result is a matrix with
+If \texttt{v} is logically vector-valued, the result is a matrix with
 columns given by the gradient of each component:
 \begin{equation}
   \mbox{\texttt{grad(v)}}[i][j] \leftrightarrow
@@ -401,7 +412,7 @@ returns the Hessian of \texttt{v}.
 \subsection{Divergence: \texttt{div}(v)}
 
 The operator \texttt{div} accepts as argument a logically
-vector-valued expression and returns its divergence, i.e.,
+vector-valued expression and returns its divergence,
 \begin{equation}
   \mbox{div(v)} \leftrightarrow \mathrm{div}(v) = \nabla \cdot v =
   \sum_i \frac{\partial v_i}{\partial x_i}.
@@ -412,102 +423,287 @@ function space for \texttt{v}.
 
 \subsection{Rotation: \texttt{rot}(v)}
 
-In preparation.
+The operator \texttt{rot} accepts as argument a logically
+vector-valued expression returns its rotation,
+\begin{equation}
+  \mbox{rot(v)} \leftrightarrow \mathrm{rot}(v) = \nabla \times v
+  = (\frac{\partial v_2}{\partial x_1} - \frac{\partial v_1}{\partial x_2},
+  \frac{\partial v_0}{\partial x_2} - \frac{\partial v_2}{\partial x_0},
+  \frac{\partial v_1}{\partial x_0} - \frac{\partial v_0}{\partial x_1}).
+\end{equation}
+Note that this operator is only defined for vectors of length three.
 
-Alternative name is curl.
+Alternatively, the name \texttt{curl} can be used for this operator.
 
 %------------------------------------------------------------------------------
 \section{Integrals}
 
+Each term of a valid form expression must be a scalar-valued
+expression integrated exactly once. Integrals are expressed through
+multiplication with a measure, representing either an integral over
+the interior of the domain $\Omega$ or the boundary $\partial \Omega$
+of $\Omega$.
+
 \subsection{Integration over the interior: \texttt{*dx}}
+
+A measure for integration over the interior of $\Omega$ is created as
+follows:
+\begin{code}
+  dx = Integral(``interior'')
+\end{code}
+If \texttt{v} is a scalar-valued expression, then the integral of
+\texttt{v} over the interior of $\Omega$ is written as \texttt{v*dx}.
+
+When using the command-line interface to \ffc{}, the measure
+\texttt{dx} is automaticall declared as an integral over the interior
+of $\Omega$. Note however that a user is free to declare measures with
+other names or even reuse the variable \texttt{dx} for something else.
 
 \subsection{Integration over the boundary: \texttt{*ds}}
 
+A measure for integration over the boundary of $\Omega$ is created as
+follows:
+\begin{code}
+  ds = Integral(``boundary'')
+\end{code}
+If \texttt{v} is a scalar-valued expression, then the integral of
+\texttt{v} over the boundary of $\Omega$ is written as \texttt{v*ds}.
+
+When using the command-line interface to \ffc{}, the measure
+\texttt{ds} is automaticall declared as an integral over the boundary
+of $\Omega$. Note however that a user is free to declare measures with
+other names or even reuse the variable \texttt{ds} for something else.
+
+At this point, complete support has not been added to \ffc{} for
+boundary integrals, which means that all boundary integrals are
+currently evaluated to zero.
 
 %------------------------------------------------------------------------------
-\section{Tensor notation}
+\section{Index notation}
 
-In preparation.
+\ffc{} supports index notation, which may often be convenient way to
+express forms. The basic principle of index notation is that summation
+is implicit over indices repeated twice in each term of an expression.
+The following examples illustrate the index notation, assuming that
+each of the variables \texttt{i} and \texttt{j} have been declared as
+a free \texttt{Index}:
+\begin{eqnarray}
+  \mbox{\texttt{v[i]*u[i]}} &\leftrightarrow& \sum_{i=0}^{n-1} v_i u_i, \\
+  \mbox{\texttt{D(v, i)*D(u, i)}} &\leftrightarrow&
+  \sum_{i=0}^{d-1}
+  \frac{\partial v}{\partial x_i} 
+  \frac{\partial u}{\partial x_i} = \nabla v \cdot \nabla u, \\
+  \mbox{\texttt{D(v[i], i)}} &\leftrightarrow& \sum_{i=0}^{d-1}
+  \frac{\partial v_i}{\partial x_i} = \nabla \cdot v, \\
+  \mbox{\texttt{D(v[i], j)*D(u[i], j)}} &\leftrightarrow&
+  \sum_{i=0}^{n-1} \sum_{j=0}^{d-1}
+  \frac{\partial v_i}{\partial x_j} \frac{\partial u_i}{\partial x_j}.
+\end{eqnarray}
 
 %------------------------------------------------------------------------------
 \section{User-defined operators}
 
-Write functions.
+A user may defined new operators, using standard Python syntax. As an
+example, consider the strain operator $\epsilon$ of linear elasticity,
+defined by
+\begin{equation}
+  \epsilon(v) = \frac{1}{2} (\nabla v + (\nabla v)^{\top}).
+\end{equation}
+This operator can be implemented as a function using the Python \texttt{def}
+keyword:
+\begin{code}
+  def epsilon(v):
+      return 0.5 * (grad(v) + transp(grad(v)))
+\end{code}
+Alternatively, using the shorthand \texttt{lambda} notation, the
+strain operator may be defined as follows:
+\begin{code}
+  epsilon = lambda v: 0.5 * (grad(v) + transp(grad(v)))
+\end{code}
 
 %------------------------------------------------------------------------------
 \section{Examples}
 
+The following examples illustrate basic usage of the form language for
+the definition of a collection of standard multilinear forms. We
+assume that \texttt{dx} has been declared as an integral over the
+interior of $\Omega$ and that each of \texttt{i} and \texttt{j} have
+been declared as a free \texttt{Index}, which is always the case if
+the command-line interface is used. The examples presented below can
+all be found in the subdirectory \texttt{src/demo} of the \ffc{}
+source tree.
+
 \subsection{The mass matrix}
 
+As a first example, consider the bilinear form corresponding to a
+mass matrix,
+\begin{equation}
+  a(v, u) = \int_{\Omega} v u \dx,
+\end{equation}
+which can be implemented in \ffc{} as follows:
 \begin{code}
-element = FiniteElement("Lagrange", "triangle", 1)
+  element = FiniteElement("Lagrange", "triangle", 1)
 
-v = BasisFunction(element)
-u = BasisFunction(element)
+  v = BasisFunction(element)
+  u = BasisFunction(element)
     
-a = v*u*dx
+  a = v*u*dx
 \end{code}
+
+This example is implemented in the file \texttt{Mass.form} in the
+collection of demonstration forms included with the \ffc{} source
+distribution.
 
 \subsection{Poisson's equation}
 
+The bilinear and linear forms form for Poisson's equation,
+\begin{eqnarray}
+  a(v, u) &=& \int_{\Omega} \nabla v \cdot \nabla u \dx, \\
+  L(v)    &=& \int_{\Omega} v f \dx,
+\end{eqnarray}
+can be implemented as follows:
 \begin{code}
-element = FiniteElement("Lagrange", "triangle", 1)
+  element = FiniteElement("Lagrange", "triangle", 1)
 
-v = BasisFunction(element)
-u = BasisFunction(element)
-f = Function(element)
-
-a = dot(grad(v), grad(u))*dx
-L = v*f*dx
+  v = BasisFunction(element)
+  u = BasisFunction(element)
+  f = Function(element)
+  
+  a = dot(grad(v), grad(u))*dx
+  L = v*f*dx
+\end{code}
+Alternatively, index notation can be used to express the scalar
+product:
+\begin{code}
+  a = D(v, i)*D(u, i)*dx
 \end{code}
 
-\subsection{Vector-value Poisson}
+This example is implemented in the file \texttt{Poisson.form} in the
+collection of demonstration forms included with the \ffc{} source
+distribution.
 
+\subsection{Vector-valued Poisson}
+
+The bilinear and linear forms for a system of (independent) Poisson
+equations,
+\begin{eqnarray}
+  a(v, u) &=& \int_{\Omega} \nabla v \cdot \nabla u \dx, \\
+  L(v)    &=& \int_{\Omega} v \cdot f \dx,
+\end{eqnarray}
+with $v$, $u$ and $f$ vector-valued can be implemented as follows:
 \begin{code}
-element = FiniteElement("Vector Lagrange", "triangle", 1)
-
-v = BasisFunction(element)
-u = BasisFunction(element)
-f = Function(element)
-
-a = v[i].dx(j)*u[i].dx(j)*dx
-L = v[i]*f[i]*dx
+  element = FiniteElement(``Vector Lagrange'', ``triangle'', 1)
+  
+  v = BasisFunction(element)
+  u = BasisFunction(element)
+  f = Function(element)
+  
+  a = dot(grad(v),grad(u))*dx
+  L = dot(v,f)*dx
 \end{code}
+Alternatively, index notation may be used:
+\begin{code}
+  a = D(v[i],j)*D(u[i],j)*dx
+  L = v[i]*f[i]*dx
+\end{code}
+
+This example is implemented in the file \texttt{PoissonSystem.form} in
+the collection of demonstration forms included with the \ffc{} source
+distribution.
 
 \subsection{The strain-strain term of linear elasticity}
 
+The strain-strain term of linear elasticity,
+\begin{equation}
+  a(v, u) = \int_{\Omega} \epsilon(v) : \epsilon(u) \dx,
+\end{equation}
+where
+\begin{equation}
+  \epsilon(v) = \frac{1}{2}(\nabla v + (\nabla v)^{\top})
+\end{equation}
+can be implemented as follows:
 \begin{code}
-element = FiniteElement("Vector Lagrange", "tetrahedron", 1)
+  element = FiniteElement("Vector Lagrange", "tetrahedron", 1)
+  
+  v = BasisFunction(element)
+  u = BasisFunction(element)
+  
+  def epsilon(v):
+      return 0.5*(grad(v) + trans(grad(v)))
 
-v = BasisFunction(element)
-u = BasisFunction(element)
-
-a = (v[i].dx(j) + v[j].dx(i)) * (u[i].dx(j) + u[j].dx(i)) * dx
+  a = dot(epsilon(v), epsilon(u))*dx
 \end{code}
+Alternatively, index notation can be used to express the form:
+\begin{code}
+  a = 0.25*(v[i].dx(j) + v[j].dx(i)) * \\
+           (u[i].dx(j) + u[j].dx(i)) * dx
+\end{code}
+
+This example is implemented in the file \texttt{Elasticity.form} in
+the collection of demonstration forms included with the \ffc{} source
+distribution.
 
 \subsection{The nonlinear term of Navier--Stokes}
 
+The bilinear form for fixed-point interation on the nonlinear term of
+the incompressible Navier--Stokes equations
+\begin{equation}
+  a(v, u) = \int_{\Omega} v \cdot (w \cdot \nabla) u \dx,
+\end{equation}
+with $w$ the frozen velocity from a previous iteration, can be
+conveniently implemented using index notation as follows:
 \begin{code}
   element = FiniteElement("Vector Lagrange", "tetrahedron", 1)
+  
+  v = BasisFunction(element)
+  u = BasisFunction(element)
+  w = Function(element)
 
-v = BasisFunction(element)
-u = BasisFunction(element)
-w = Function(element)
-
-a = v[i]*w[j]*u[i].dx(j)*dx
+  a = v[i]*w[j]*u[i].dx(j)*dx
 \end{code}
+
+This example is implemented in the file \texttt{NavierStokes.form} in
+the collection of demonstration forms included with the \ffc{} source
+distribution.
 
 \subsection{The heat equation}
 
+Discretizing the heat equation,
+\begin{equation}
+  \dot{u} - \nabla \cdot (c \nabla u) = f,
+\end{equation}
+in time using the $\mathrm{dG}(0)$ method (backward Euler), we
+obtain the following variational problem for the discrete solution $U
+= U(x, t)$: Find $U_n = U(\cdot, t_n)$ with
+$U_{n-1} = U(\cdot, t_{n-1})$ given such that
+\begin{equation}
+  \frac{1}{k} \int_{\Omega} v (U_n - U_{n-1}) \dx +
+  \int_{\Omega} c \nabla v \cdot \nabla U_n \dx =
+  \int_{\Omega} v f \dx
+\end{equation}
+for all test functions $v$. In the example below, we implement this
+variational problem with piecewise linear test and trial functions,
+but other choices are possible (just choose another finite element).
+
+Rewriting the variational problem in the standard form $a(v, u) =
+L(v)$ for all $v$, we obtain the following pair of bilinear and linear
+forms:
+\begin{eqnarray}
+  a(v, U_n) &=& \int_{\Omega} v U_n \dx +
+  \int_{\Omega} c \nabla v \cdot \nabla U_n \dx, \\
+  L(v) = \int_{\Omega} v U_{n-1}) \dx + \int_{\Omega} v f \dx,
+\end{eqnarray}
+which can be implemented as follows:
 \begin{code}
-element = FiniteElement("Lagrange", "triangle", 1)
+  element = FiniteElement("Lagrange", "triangle", 1)
 
-v  = BasisFunction(element) # Test function
-u1 = BasisFunction(element) # Value at t_n
-u0 = Function(element)      # Value at t_n-1
-f  = Function(element)      # Heat source
-k  = Constant()             # Time step (constant)
+  v  = BasisFunction(element) # Test function
+  u1 = BasisFunction(element) # Value at t_n
+  u0 = Function(element)      # Value at t_n-1
+  c  = Function(element)      # Heat conductivity
+  f  = Function(element)      # Heat source
+  k  = Constant()             # Time step
 
-a = u1*v*dx + k*u1.dx(i)*v.dx(i)*dx
-L = u0*v*dx + k*f*v*dx
+  a = u1*v*dx + k*c*dot(grad(v), grad(v))*dx
+  L = u0*v*dx + k*f*v*dx
 \end{code}
