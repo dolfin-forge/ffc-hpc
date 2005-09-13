@@ -36,29 +36,33 @@ Lagrange finite element on triangles:
 \end{code}
 The two basis functions can now be used to define a bilinear form:
 \begin{code}
-  a = v*D(u,0)*dx
+  a = v*D(u, 0)*dx
 \end{code}
-which corresponds to the bilinear form
+corresponding to the mathematical notation
 \begin{equation}
   a(v, u) = \int_{\Omega} v \, \frac{\partial u}{\partial x_0} \dx.
 \end{equation}
-Note the order of argument list to the multilinear form is determined
+Note the order of the argument list of the multilinear form is determined
 by the order in which basis functions are declared, not by the order
-in which they appear in the form. Thus, both \texttt{a = v*D(u,0)*dx}
-and \texttt{a = D(u,0)*v*dx} define the same multilinear form.
+in which they appear in the form. Thus, both \texttt{a = v*D(u, 0)*dx}
+and \texttt{a = D(u, 0)*v*dx} define the same multilinear form.
 
 The arity of a multilinear form is determined by the number of basis
 functions appearing in the definition of the form. Thus,
 \texttt{a = v*u*dx} defines a \textit{bilinear form}, namely
-$a(v, u) = \int_{\Omega} vu \dx$, whereas \texttt{L = v*dx} defines
-a \texttt{linear form}.
+$a(v, u) = \int_{\Omega} v \, u \dx$, whereas \texttt{L = v*dx} defines
+a \textit{linear form}, namely $L(v) = \int_{\Omega} v \, f \dx$.
+
+In the case of a bilinear form, the first of the two basis functions
+is referred to as the \textit{test function} and the second is
+referred to as the \textit{trial function}.
 
 Not every expression is a valid multilinear form. The following list
 explains some of the basic rules that must be obeyed in the definition
 of a form:
 \begin{itemize}
 \item
-  A form must be linear in each of it's arguments; otherwise it is not
+  A form must be linear in each of its arguments; otherwise it is not
   a multilinear form. Thus, \texttt{a = v*v*u*dx} is not a valid
   form, since it is quadratic in \texttt{v}.
 \item
@@ -67,30 +71,36 @@ of a form:
   not a valid form, since the value of the form is not a scalar.
 \item
   The integrand of a form must be integrated exactly once. Thus,
-  neither \texttt{a = v*u} or \texttt{a = v*u*dx*dx} are valid forms.
+  neither \texttt{a = v*u} nor \texttt{a = v*u*dx*dx} are valid forms.
 \end{itemize}
 
 %------------------------------------------------------------------------------
 \section{The form language as a Python extension}
+\index{Python}
 
-The \ffc{} form language is built on top of Python.
-This is true both when calling \ffc{} as a compiler from the
-command-line or when calling the \ffc{} compiler from within a Python
-program. By adding a collection of basic data types and operators, a
-form can be specified in a language that is close to the mathematical
-notation. Since the form language is built on top of Python, any
-Python code is valid in the definition of a form (but not all Python
-code defines a multilinear form).
+The \ffc{} form language is built on top of Python.  This is true both
+when calling \ffc{} as a compiler from the command-line or when
+calling the \ffc{} compiler from within a Python program. Through the
+addition of a collection of basic data types and operators, \ffc{}
+allows a form to be specified in a language that is close to the
+mathematical notation. Since the form language is built on top of
+Python, any Python code is valid in the definition of a form (but not
+all Python code defines a multilinear form). In particular, comments
+(lines starting with \texttt{\#}) and functions (keyword \texttt{def},
+see Section \ref{sec:user-defined} below) are allowed in the definition
+of a form.
 
 %------------------------------------------------------------------------------
 \section{Basic data types}
 
 \subsection{\texttt{FiniteElement}}
+\index{finite elements}
+\index{texttt{FiniteElement}}
 
 The data type \texttt{FiniteElement} represents a finite element on a
 triangle or tetrahedron. A \texttt{FiniteElement} is declared by
-specifying the type of element, the underlying shape,
-the polynomial order and, optionall, number of vector components.
+specifying the type of element, the underlying shape, the polynomial
+order and, optionally, the number of vector components:
 \small
 \begin{code}
   element = FiniteElement(type, shape, <degree>, <num\_components>)
@@ -109,7 +119,7 @@ The argument \texttt{type} is a string and possible values include:
   \texttt{``Vector Lagrange''}, representing a standard vector Lagrange
   finite element for continuous piecewise polynomial vector-valued functions;  
 \item
-  \texttt{``Discontinuous Lagrange''}, representing a discontinuous
+  \texttt{``Discontinuous vector Lagrange''}, representing a discontinuous
   Lagrange finite element for discontinuous piecewise polynomial
   vector-valued functions.
 \end{itemize}
@@ -122,15 +132,15 @@ The argument \texttt{shape} is a string and possible values include:
   \texttt{``tetrahedron''}, representing a tetrahedron in $\R^3$.
 \end{itemize}
 
-The argument \texttt{order} is an integer specifiying the polynomial
+The argument \texttt{order} is an integer specifying the polynomial
 order of the finite element. Note that the minimal order for Lagrange
-finite elements is \texttt{1}, whereas the minimal order for
-discontinuous Lagrange finite elements is \texttt{0}.
+finite elements is one, whereas the minimal order for
+discontinuous Lagrange finite elements is zero.
 
 The argument \texttt{num\_components} is optional and specifies the
 number of vector components for a vector-valued element. If not
 specified, the number of vector components is assumed to be the same
-the dimension of the underlying shape.
+the dimension $d$ of the underlying shape.
 
 Note that more than one \texttt{FiniteElement} can be declared and
 used in the definition of a form. The following example declares two
@@ -141,6 +151,8 @@ elements, one linear and one quadratic Lagrange finite element:
 \end{code}
 
 \subsection{\texttt{BasisFunction}}
+\index{basis functions}
+\index{\texttt{BasisFunction}}
 
 The data type \texttt{BasisFunction} represents a basis function on a
 given finite element. A \texttt{BasisFunction} must be declared from a
@@ -152,8 +164,10 @@ Note that more than one \texttt{BasisFunction} can be declared from
 the same \texttt{FiniteElement}.
 
 \subsection{\texttt{Function}}
+\index{functions}
+\index{\texttt{Function}}
 
-The data type \texttt{Function} represents a function belonginig to a
+The data type \texttt{Function} represents a function belonging to a
 given finite element space, i.e., a linear combination of basis
 functions of the finite element space. A \texttt{Function} must be
 declared from a previously declared \texttt{FiniteElement}:
@@ -186,6 +200,8 @@ functions that should correspond to the \texttt{Function}s appearing
 in the form in the order they have been declared.
 
 \subsection{\texttt{Constant}}
+\index{constants}
+\index{\texttt{Constant}}
 
 The data type \texttt{Constant} represents a constant scalar value
 that is unknown at compile-time. A \texttt{Constant} is declared
@@ -197,7 +213,7 @@ without any arguments:
 Just as with \texttt{Function}s, it is the responsibility of the user
 or the system for which the form is compiled to supply the value of
 the constant at run-time. In the case of \dolfin{}, a constant is
-automatically assigned a value from a given user-defind variable.
+automatically assigned a value from a given user-defined variable.
 
 Note that the order in which \texttt{Constant}s are declared is
 important. The code generated by \ffc{} accepts as arguments a list of
@@ -205,6 +221,8 @@ constants that should correspond to the \texttt{Constant}s appearing
 in the form in the order they have been declared.
 
 \subsection{\texttt{Index}}
+\index{indices}
+\index{\texttt{Index}}
 
 The data type \texttt{Index} represents an index used for subscripting
 derivatives or taking components of vector-valued functions.
@@ -212,11 +230,11 @@ If an \texttt{Index} is declared without any arguments,
 \begin{code}
   i = Index()
 \end{code}
-a \textit{free} \texttt{Index} is created, representing an index \texttt{range}
-determined by the context; if used to subscribt a vector-valued
-\texttt{BasisFunction} or a \texttt{Function}, the range is given by
-the number of vector dimension, and if used the subscript a
-derivative, the range is given by the dimension of the underlying
+a \textit{free} \texttt{Index} is created, representing an
+\textit{index range} determined by the context; if used to subscript a
+vector-valued \texttt{BasisFunction} or a \texttt{Function}, the range
+is given by the number of vector dimensions $n$, and if used to subscript
+a derivative, the range is given by the dimension $d$ of the underlying
 shape of the finite element space. As we shall see below, indices can
 be a powerful tool when used to define forms in tensor notation.
 
@@ -233,6 +251,8 @@ however that a user is free to declare new indices with other names or
 even reuse these variables for other things than indices.
 
 \subsection{\texttt{Identity}}
+\index{identity matrix}
+\index{\texttt{Identity}}
 
 The data type \texttt{Identity} represents an $n\times n$ unit matrix
 of given size $n$.  An \texttt{Identity} is declared by specifying the
@@ -243,34 +263,39 @@ dimension $n$:
 
 %------------------------------------------------------------------------------
 \section{Scalar operators}
+\index{scalar operators}
 
 The basic operators used to define a form are scalar addition,
 subtraction and multiplication. Note the absence of division
-which is intentionall left out (but see the comment below).
+which is intentionally left out (but see the comment below).
 
 \subsection{Scalar addition: \texttt{+}}
+\index{addition}
 
 Scalar addition is supported for all scalar-valued basic data types,
 thus including \texttt{BasisFunction}, \texttt{Function},
 \texttt{Constant} and expressions involving these data types.
 
-In addition, unary plus is supported for all basis data types.
+In addition, unary plus is supported for all basic data types.
 
 \subsection{Scalar subtraction: \texttt{-}}
+\index{subtraction}
 
 Scalar subtraction is supported for all scalar-valued basic data types,
 thus including \texttt{BasisFunction}, \texttt{Function},
 \texttt{Constant} and expressions involving these data types.
 
-In addition, unary minus is supported for all basis data types.
+In addition, unary minus is supported for all basic data types.
 
 \subsection{Scalar multiplication: \texttt{*}}
+\index{multiplication}
 
 Scalar multiplication is supported for all scalar-valued basic data types,
 thus including \texttt{BasisFunction}, \texttt{Function},
 \texttt{Constant} and expressions involving these data types.
 
-\subsection{Scalar division: \texttt{/}}.
+\subsection{Scalar division: \texttt{/}}
+\index{division}
 
 Division is not allowed in the definition of a form. This is because
 division by a \texttt{BasisFunction} in the definition of a form does
@@ -280,6 +305,7 @@ be linear in each of its arguments. Division by \texttt{Function}s and
 
 %------------------------------------------------------------------------------
 \section{Vector operators}
+\index{vector operators}
 
 Vectors are defined in the form language using Python's built-in
 \texttt{list} type. This means that all list operations such as
@@ -287,34 +313,29 @@ slicing, list comprehension etc. are supported. There is one exception
 to this rule, namely vector-valued \texttt{BasisFunction}s and
 \texttt{Function}s, which are not \texttt{list}s (but can be made into
 \texttt{list}s using the operator \texttt{vec} discussed below).
-The operators listed below support all objects which logically
+The operators listed below support all objects which are logically
 vectors, thus including both Python \texttt{list}s and vector-valued
 expressions.
 
-\subsection{Component access: \texttt{v[]}}
+\subsection{Component access: \texttt{v[i]}}
+\index{component access}
+\index{subscripting}
 
 Brackets \texttt{[]} are used to pick a given component of a logically
 vector-valued expression. Thus, if \texttt{v} is a vector-valued
-\texttt{BasisFunction}, then \texttt{v[0]} represents a function
+expression, then \texttt{v[0]} represents a function
 corresponding to the first component of (the values of) \texttt{v}.
-
-\subsection{Vectorization: \texttt{vec(v)}}
-
-The operator \texttt{vec} is used to create a Python \texttt{list}
-object from a logically vector-valued expression. This operator has no
-effect on expressions which are already \texttt{list}s. Thus,
-\texttt{vec(v)} returns a list of the components of the vector-valued
-\texttt{BasisFunction} \texttt{v}. This can be used to define forms in
-terms of standard Python \texttt{list} operators or Python Numeric
-\texttt{array} operators. This operator does not have to be used if
-the form is defined only in terms of the basic operators of the form
-language.
+Similarly, if \texttt{i} is an \texttt{Index} (free or fixed), then
+\texttt{v[i]} represents a function corresponding to component
+\texttt{i} of (the values of) \texttt{v}.
 
 \subsection{Scalar product: \texttt{dot(v, w)}}
+\index{scalar product}
+\index{\texttt{dot}}
 
 The operator \texttt{dot} accepts as arguments two logically
 vector-valued expressions and returns the scalar product (dot product)
-of the two vectors,
+of the two vectors:
 \begin{equation}
   \mbox{\texttt{dot(v, w)}} \leftrightarrow v \cdot w =
   \sum_{i=0}^{n-1} v_i w_i.
@@ -322,84 +343,116 @@ of the two vectors,
 Note that this operator is only defined for vectors of equal length.
 
 \subsection{Vector product: \texttt{cross(v, w)}}
+\index{vector product}
+\index{cross product}
+\index{\texttt{cross}}
 
 The operator \texttt{cross} accepts as arguments two logically
 vector-valued expressions and returns a vector which is the cross
-product (vector product) of the two vectors.
+product (vector product) of the two vectors:
 \begin{equation}
-  \mbox{\texttt{cross(v, w)}} \leftrightarrow v \times w
+  \mbox{\texttt{cross(v, w)}} \leftrightarrow v \times w =
   (v_1 w_2 - v_2 w_1, v_2 w_0 - v_0 w_2, v_0 w_1 - v_1 w_0).
 \end{equation}
 Note that this operator is only defined for vectors of length three.
 
-\subsection{Matrix product: \texttt{mult(A, B}}
+\subsection{Matrix product: \texttt{mult(A, B)}}
+\index{matrix product}
 
 The operator \texttt{mult} accepts as arguments two matrices (or more
 generally, tensors) and returns the matrix (tensor) product.
 
 \subsection{Transpose: \texttt{transp(A)}}
+\index{transpose}
+\index{\texttt{transp}}
 
 The operator \texttt{transp} accept as argument a matrix and return
-the transpose of the given matrix,
+the transpose of the given matrix:
 \begin{equation}
   \mbox{\texttt{transp(A)[i][j]}} \leftrightarrow (A^{\top})_{ij} = A_{ji}.
 \end{equation}
 
 \subsection{Trace: \texttt{trace(A)}}
+\index{trace}
+\index{\texttt{trace}}
 
 The operator \texttt{trace} accepts as argument a square matrix \texttt{A}
-and returns its trace, i.e., the sum of its diagonal elements,
+and returns its trace, i.e., the sum of its diagonal elements:
 \begin{equation}
-  \mbox{\texttt{trace}(A)} \leftrightarrow \mathrm{trace}(A) = \sum_{i=0}^n A_{ii}.
+  \mbox{\texttt{trace}(A)} \leftrightarrow \mathrm{trace}(A) = \sum_{i=0}^{n-1} A_{ii}.
 \end{equation}
 
-\subsection{Rank: \texttt{rank(v)}}
-
-The operator \texttt{rank} returns the rank of the given argument. The
-rank of an expression is defined as the number of times the operator
-\texttt{[]} can be applied to the expression before a scalar is
-obtained. Thus, the rank of a scalar i zero, the rank of a vector is
-one and the rank of a matrix is two.
-
 \subsection{Vector length: \texttt{len(v)}}
+\index{vector length}
+\index{\texttt{len}}
 
 The operator \texttt{len} accepts as argument a logically
 vector-valued expression and returns its length (the number of vector
 components).
 
+\subsection{Rank: \texttt{rank(v)}}
+\index{vector rank}
+\index{\texttt{rank}}
+
+The operator \texttt{rank} returns the rank of the given argument. The
+rank of an expression is defined as the number of times the operator
+\texttt{[]} can be applied to the expression before a scalar is
+obtained. Thus, the rank of a scalar is zero, the rank of a vector is
+one and the rank of a matrix is two.
+
+\subsection{Vectorization: \texttt{vec(v)}}
+\index{vectorization}
+\index{\texttt{vec}}
+
+The operator \texttt{vec} is used to create a Python \texttt{list}
+object from a logically vector-valued expression. This operator has no
+effect on expressions which are already \texttt{list}s. Thus, if
+\texttt{v} is a vector-valued \texttt{BasisFunction}, then
+\texttt{vec(v)} returns a list of the components of \texttt{v}. This
+can be used to define forms in terms of standard Python \texttt{list}
+operators or Python Numeric \texttt{array} operators.
+
+The operator \texttt{vec} does not have to be used if the form is
+defined only in terms of the basic operators of the form language.
+
 %------------------------------------------------------------------------------
 \section{Differential operators}
+\index{differential operators}
 
 \subsection{Scalar partial derivative: \texttt{D}(v, i)}
+\index{partial derivative}
+\index{\texttt{D}}
 
 The basic differential operator is the scalar partial derivative
 \texttt{D}. This differential operator accepts as arguments a scalar
 or logically vector-valued expression \texttt{v} together with a
 coordinate direction \texttt{i} and returns the partial derivative of
-the expression in the given coordinate direction,
+the expression in the given coordinate direction:
 \begin{equation}
   \mbox{\texttt{D(v, i)}} \leftrightarrow \frac{\partial v}{\partial x_i}.
 \end{equation}
 
-Alternatively, the member function \texttt{.dx} can be used. For
+Alternatively, the member function \texttt{dx} can be used. For
 \texttt{v} an expression, the two expressions \texttt{D(v, i)} and
-\texttt{v.dx(i)} are equivalent (but note that only the operator
+\texttt{v.dx(i)} are equivalent, but note that only the operator
 \texttt{D} works on vector-valued expressions that are defined in
-terms of Python lists).
+terms of Python lists.
 
 \subsection{Gradient: \texttt{grad}(v)}
+\index{gradient}
+\index{\texttt{grad}}
 
 The operator \texttt{grad} accepts as argument an expression
 \texttt{v} and returns its gradient. If \texttt{v} is scalar, the
 result is a vector containing the partial derivatives in the
-coordinate directions,
+coordinate directions:
 \begin{equation}
   \mbox{\texttt{grad(v)}} \leftrightarrow \mathrm{grad(v)} = \nabla v = 
   (\frac{\partial v}{\partial x_0}, \frac{\partial v}{\partial x_1},
   \ldots, \frac{\partial v}{\partial x_{d-1}}).
 \end{equation}
 If \texttt{v} is logically vector-valued, the result is a matrix with
-columns given by the gradient of each component:
+rows given by the gradients of each component:
 \begin{equation}
   \mbox{\texttt{grad(v)}}[i][j] \leftrightarrow
   \left(\mathrm{grad(v)}\right)_{ij} =
@@ -407,26 +460,33 @@ columns given by the gradient of each component:
   \frac{\partial v_i}{\partial x_j}.
 \end{equation}
 Thus, if \texttt{v} is scalar-valued, then \texttt{grad(grad(v))}
-returns the Hessian of \texttt{v}.
+returns the Hessian of \texttt{v}, and if \texttt{v} is vector-valued,
+then \texttt{grad(v)} is the Jacobian of \texttt{v}.
+\index{Hessian}\index{Jacobian}
 
 \subsection{Divergence: \texttt{div}(v)}
+\index{divergence}
+\index{\texttt{div}}
 
 The operator \texttt{div} accepts as argument a logically
-vector-valued expression and returns its divergence,
+vector-valued expression and returns its divergence:
 \begin{equation}
-  \mbox{div(v)} \leftrightarrow \mathrm{div}(v) = \nabla \cdot v =
-  \sum_i \frac{\partial v_i}{\partial x_i}.
+  \mbox{\texttt{div(v)}} \leftrightarrow \mathrm{div}(v) = \nabla \cdot v =
+  \sum_{i=0}^{d-1} \frac{\partial v_i}{\partial x_i}.
 \end{equation}
-Note that the length of the vector \texttt{v} must be equal to the
-dimension of the underlying shape of the \texttt{FiniteElement} the
-function space for \texttt{v}.
+Note that the length $n$ of the vector \texttt{v} must be equal to the
+dimension $d$ of the underlying shape of the \texttt{FiniteElement}
+defining the function space for~\texttt{v}.
 
 \subsection{Rotation: \texttt{rot}(v)}
+\index{rotation}
+\index{\texttt{rot}}
+\index{\texttt{curl}}
 
 The operator \texttt{rot} accepts as argument a logically
-vector-valued expression returns its rotation,
+vector-valued expression and returns its rotation:
 \begin{equation}
-  \mbox{rot(v)} \leftrightarrow \mathrm{rot}(v) = \nabla \times v
+  \mbox{\texttt{rot(v)}} \leftrightarrow \mathrm{rot}(v) = \nabla \times v
   = (\frac{\partial v_2}{\partial x_1} - \frac{\partial v_1}{\partial x_2},
   \frac{\partial v_0}{\partial x_2} - \frac{\partial v_2}{\partial x_0},
   \frac{\partial v_1}{\partial x_0} - \frac{\partial v_0}{\partial x_1}).
@@ -437,6 +497,7 @@ Alternatively, the name \texttt{curl} can be used for this operator.
 
 %------------------------------------------------------------------------------
 \section{Integrals}
+\index{integrals}
 
 Each term of a valid form expression must be a scalar-valued
 expression integrated exactly once. Integrals are expressed through
@@ -445,6 +506,7 @@ the interior of the domain $\Omega$ or the boundary $\partial \Omega$
 of $\Omega$.
 
 \subsection{Integration over the interior: \texttt{*dx}}
+\index{interior measure}
 
 A measure for integration over the interior of $\Omega$ is created as
 follows:
@@ -455,11 +517,12 @@ If \texttt{v} is a scalar-valued expression, then the integral of
 \texttt{v} over the interior of $\Omega$ is written as \texttt{v*dx}.
 
 When using the command-line interface to \ffc{}, the measure
-\texttt{dx} is automaticall declared as an integral over the interior
+\texttt{dx} is automatically declared as an integral over the interior
 of $\Omega$. Note however that a user is free to declare measures with
 other names or even reuse the variable \texttt{dx} for something else.
 
 \subsection{Integration over the boundary: \texttt{*ds}}
+\index{boundary measure}
 
 A measure for integration over the boundary of $\Omega$ is created as
 follows:
@@ -470,7 +533,7 @@ If \texttt{v} is a scalar-valued expression, then the integral of
 \texttt{v} over the boundary of $\Omega$ is written as \texttt{v*ds}.
 
 When using the command-line interface to \ffc{}, the measure
-\texttt{ds} is automaticall declared as an integral over the boundary
+\texttt{ds} is automatically declared as an integral over the boundary
 of $\Omega$. Note however that a user is free to declare measures with
 other names or even reuse the variable \texttt{ds} for something else.
 
@@ -480,30 +543,38 @@ currently evaluated to zero.
 
 %------------------------------------------------------------------------------
 \section{Index notation}
+\index{index notation}
 
-\ffc{} supports index notation, which may often be convenient way to
+\ffc{} supports index notation, which is often a convenient way to
 express forms. The basic principle of index notation is that summation
 is implicit over indices repeated twice in each term of an expression.
 The following examples illustrate the index notation, assuming that
 each of the variables \texttt{i} and \texttt{j} have been declared as
 a free \texttt{Index}:
 \begin{eqnarray}
-  \mbox{\texttt{v[i]*u[i]}} &\leftrightarrow& \sum_{i=0}^{n-1} v_i u_i, \\
-  \mbox{\texttt{D(v, i)*D(u, i)}} &\leftrightarrow&
+  \mbox{\texttt{v[i]*w[i]}} &\leftrightarrow& \sum_{i=0}^{n-1} v_i w_i, \\
+  \mbox{\texttt{D(v, i)*D(w, i)}} &\leftrightarrow&
   \sum_{i=0}^{d-1}
   \frac{\partial v}{\partial x_i} 
-  \frac{\partial u}{\partial x_i} = \nabla v \cdot \nabla u, \\
+  \frac{\partial w}{\partial x_i} = \nabla v \cdot \nabla w, \\
   \mbox{\texttt{D(v[i], i)}} &\leftrightarrow& \sum_{i=0}^{d-1}
   \frac{\partial v_i}{\partial x_i} = \nabla \cdot v, \\
-  \mbox{\texttt{D(v[i], j)*D(u[i], j)}} &\leftrightarrow&
+  \mbox{\texttt{D(v[i], j)*D(w[i], j)}} &\leftrightarrow&
   \sum_{i=0}^{n-1} \sum_{j=0}^{d-1}
-  \frac{\partial v_i}{\partial x_j} \frac{\partial u_i}{\partial x_j}.
+  \frac{\partial v_i}{\partial x_j} \frac{\partial w_i}{\partial x_j}.
 \end{eqnarray}
+
+Index notation is used internally by \ffc{} to represent multilinear
+forms and in most cases, \ffc{} is capable of generating an efficient
+tensor representation of any given expression. However, in some cases
+index notation might generate more efficient code.
 
 %------------------------------------------------------------------------------
 \section{User-defined operators}
+\label{sec:user-defined}
+\index{user-defined operators}
 
-A user may defined new operators, using standard Python syntax. As an
+A user may define new operators, using standard Python syntax. As an
 example, consider the strain operator $\epsilon$ of linear elasticity,
 defined by
 \begin{equation}
@@ -513,27 +584,31 @@ This operator can be implemented as a function using the Python \texttt{def}
 keyword:
 \begin{code}
   def epsilon(v):
-      return 0.5 * (grad(v) + transp(grad(v)))
+      return 0.5*(grad(v) + transp(grad(v)))
 \end{code}
 Alternatively, using the shorthand \texttt{lambda} notation, the
 strain operator may be defined as follows:
 \begin{code}
-  epsilon = lambda v: 0.5 * (grad(v) + transp(grad(v)))
+  epsilon = lambda v: 0.5*(grad(v) + transp(grad(v)))
 \end{code}
+\index{def}\index{lambda}
 
 %------------------------------------------------------------------------------
 \section{Examples}
+\index{examples}
 
 The following examples illustrate basic usage of the form language for
 the definition of a collection of standard multilinear forms. We
 assume that \texttt{dx} has been declared as an integral over the
-interior of $\Omega$ and that each of \texttt{i} and \texttt{j} have
+interior of $\Omega$ and that both \texttt{i} and \texttt{j} have
 been declared as a free \texttt{Index}, which is always the case if
-the command-line interface is used. The examples presented below can
-all be found in the subdirectory \texttt{src/demo} of the \ffc{}
-source tree.
+the command-line interface is used.
+
+ The examples presented below can all be found in the subdirectory
+\texttt{src/demo} of the \ffc{} source tree.
 
 \subsection{The mass matrix}
+\index{mass matrix}
 
 As a first example, consider the bilinear form corresponding to a
 mass matrix,
@@ -555,6 +630,7 @@ collection of demonstration forms included with the \ffc{} source
 distribution.
 
 \subsection{Poisson's equation}
+\index{Poisson's equation}
 
 The bilinear and linear forms form for Poisson's equation,
 \begin{eqnarray}
@@ -583,11 +659,12 @@ collection of demonstration forms included with the \ffc{} source
 distribution.
 
 \subsection{Vector-valued Poisson}
+\index{vector-valued Poisson}
 
 The bilinear and linear forms for a system of (independent) Poisson
 equations,
 \begin{eqnarray}
-  a(v, u) &=& \int_{\Omega} \nabla v \cdot \nabla u \dx, \\
+  a(v, u) &=& \int_{\Omega} \nabla v : \nabla u \dx, \\
   L(v)    &=& \int_{\Omega} v \cdot f \dx,
 \end{eqnarray}
 with $v$, $u$ and $f$ vector-valued can be implemented as follows:
@@ -598,12 +675,12 @@ with $v$, $u$ and $f$ vector-valued can be implemented as follows:
   u = BasisFunction(element)
   f = Function(element)
   
-  a = dot(grad(v),grad(u))*dx
-  L = dot(v,f)*dx
+  a = dot(grad(v), grad(u))*dx
+  L = dot(v, f)*dx
 \end{code}
 Alternatively, index notation may be used:
 \begin{code}
-  a = D(v[i],j)*D(u[i],j)*dx
+  a = D(v[i], j)*D(u[i], j)*dx
   L = v[i]*f[i]*dx
 \end{code}
 
@@ -612,6 +689,9 @@ the collection of demonstration forms included with the \ffc{} source
 distribution.
 
 \subsection{The strain-strain term of linear elasticity}
+\index{elasticity}
+\index{linear elasticity}
+\index{strain}
 
 The strain-strain term of linear elasticity,
 \begin{equation}
@@ -629,14 +709,14 @@ can be implemented as follows:
   u = BasisFunction(element)
   
   def epsilon(v):
-      return 0.5*(grad(v) + trans(grad(v)))
+      return 0.5*(grad(v) + transp(grad(v)))
 
   a = dot(epsilon(v), epsilon(u))*dx
 \end{code}
-Alternatively, index notation can be used to express the form:
+Alternatively, index notation can be used to define the form:
 \begin{code}
-  a = 0.25*(v[i].dx(j) + v[j].dx(i)) * \\
-           (u[i].dx(j) + u[j].dx(i)) * dx
+  a = 0.25*(D(v[i], j) + D(v[j], i))* \\
+           (D(u[i], j) + D(u[j], i))*dx
 \end{code}
 
 This example is implemented in the file \texttt{Elasticity.form} in
@@ -644,9 +724,11 @@ the collection of demonstration forms included with the \ffc{} source
 distribution.
 
 \subsection{The nonlinear term of Navier--Stokes}
+\index{Navier-Stokes}
+\index{fixed-point iteration}
 
-The bilinear form for fixed-point interation on the nonlinear term of
-the incompressible Navier--Stokes equations
+The bilinear form for fixed-point iteration on the nonlinear term of
+the incompressible Navier--Stokes equations,
 \begin{equation}
   a(v, u) = \int_{\Omega} v \cdot (w \cdot \nabla) u \dx,
 \end{equation}
@@ -659,7 +741,7 @@ conveniently implemented using index notation as follows:
   u = BasisFunction(element)
   w = Function(element)
 
-  a = v[i]*w[j]*u[i].dx(j)*dx
+  a = v[i]*w[j]*D(u[i], j)*dx
 \end{code}
 
 This example is implemented in the file \texttt{NavierStokes.form} in
@@ -667,6 +749,9 @@ the collection of demonstration forms included with the \ffc{} source
 distribution.
 
 \subsection{The heat equation}
+\index{heat equation}
+\index{time-stepping}
+\index{backward Euler}
 
 Discretizing the heat equation,
 \begin{equation}
@@ -674,24 +759,25 @@ Discretizing the heat equation,
 \end{equation}
 in time using the $\mathrm{dG}(0)$ method (backward Euler), we
 obtain the following variational problem for the discrete solution $U
-= U(x, t)$: Find $U_n = U(\cdot, t_n)$ with
-$U_{n-1} = U(\cdot, t_{n-1})$ given such that
+= U(x, t)$: Find $U^n = U(\cdot, t_n)$ with
+$U^{n-1} = U(\cdot, t_{n-1})$ given such that
 \begin{equation}
-  \frac{1}{k} \int_{\Omega} v (U_n - U_{n-1}) \dx +
-  \int_{\Omega} c \nabla v \cdot \nabla U_n \dx =
-  \int_{\Omega} v f \dx
+  \frac{1}{k_n} \int_{\Omega} v \, (U^n - U^{n-1}) \dx +
+  \int_{\Omega} c \, \nabla v \cdot \nabla U^n \dx =
+  \int_{\Omega} v \, f^n \dx
 \end{equation}
-for all test functions $v$. In the example below, we implement this
-variational problem with piecewise linear test and trial functions,
-but other choices are possible (just choose another finite element).
+for all test functions $v$, where $k = t_n - t_{n-1}$ denotes the time
+step . In the example below, we implement this variational problem
+with piecewise linear test and trial functions, but other choices are
+possible (just choose another finite element).
 
 Rewriting the variational problem in the standard form $a(v, u) =
 L(v)$ for all $v$, we obtain the following pair of bilinear and linear
 forms:
 \begin{eqnarray}
-  a(v, U_n) &=& \int_{\Omega} v U_n \dx +
-  \int_{\Omega} c \nabla v \cdot \nabla U_n \dx, \\
-  L(v) = \int_{\Omega} v U_{n-1}) \dx + \int_{\Omega} v f \dx,
+  a(v, U^n) &=& \int_{\Omega} v \, U^n \dx +
+  k_n \int_{\Omega} c \, \nabla v \cdot \nabla U^n \dx, \\
+  L(v) &=& \int_{\Omega} v U^{n-1} \dx + k_n \int_{\Omega} v \, f^n \dx,
 \end{eqnarray}
 which can be implemented as follows:
 \begin{code}
@@ -704,6 +790,6 @@ which can be implemented as follows:
   f  = Function(element)      # Heat source
   k  = Constant()             # Time step
 
-  a = u1*v*dx + k*c*dot(grad(v), grad(v))*dx
-  L = u0*v*dx + k*f*v*dx
+  a = v*u1*dx + k*c*dot(grad(v), grad(u1))*dx
+  L = v*u0*dx + k*v*f*dx
 \end{code}
