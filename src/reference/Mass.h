@@ -5,6 +5,11 @@
 #ifndef __MASS_H
 #define __MASS_H
 
+#include <dolfin/Mesh.h>
+#include <dolfin/Cell.h>
+#include <dolfin/Point.h>
+#include <dolfin/Vector.h>
+#include <dolfin/AffineMap.h>
 #include <dolfin/FiniteElement.h>
 #include <dolfin/LinearForm.h>
 #include <dolfin/BilinearForm.h>
@@ -70,6 +75,12 @@ public:
       components[2] = 0;
     }
 
+    void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+    {
+      // FIXME: Temporary fix for Lagrange elements
+      values[0] = x(vertex);
+    }
+
   private:
 
     unsigned int* tensordims;
@@ -126,6 +137,12 @@ public:
       components[0] = 0;
       components[1] = 0;
       components[2] = 0;
+    }
+
+    void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+    {
+      // FIXME: Temporary fix for Lagrange elements
+      values[0] = x(vertex);
     }
 
   private:

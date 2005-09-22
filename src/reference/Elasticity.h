@@ -5,6 +5,11 @@
 #ifndef __ELASTICITY_H
 #define __ELASTICITY_H
 
+#include <dolfin/Mesh.h>
+#include <dolfin/Cell.h>
+#include <dolfin/Point.h>
+#include <dolfin/Vector.h>
+#include <dolfin/AffineMap.h>
 #include <dolfin/FiniteElement.h>
 #include <dolfin/LinearForm.h>
 #include <dolfin/BilinearForm.h>
@@ -100,6 +105,16 @@ public:
       components[11] = 2;
     }
 
+    void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+    {
+      // FIXME: Temporary fix for Lagrange elements
+      values[0] = x(vertex);
+      int offset = mesh.noNodes();
+      values[1] = x(offset + vertex);
+      offset = offset + mesh.noNodes();
+      values[2] = x(offset + vertex);
+    }
+
   private:
 
     unsigned int* tensordims;
@@ -186,6 +201,16 @@ public:
       components[9] = 2;
       components[10] = 2;
       components[11] = 2;
+    }
+
+    void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+    {
+      // FIXME: Temporary fix for Lagrange elements
+      values[0] = x(vertex);
+      int offset = mesh.noNodes();
+      values[1] = x(offset + vertex);
+      offset = offset + mesh.noNodes();
+      values[2] = x(offset + vertex);
     }
 
   private:
