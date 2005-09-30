@@ -404,7 +404,7 @@ public:
   {
     // Create finite element for test space
     _test = new TestElement();
-        
+
     // Add functions
     add(w0, new FunctionElement_0());
   }

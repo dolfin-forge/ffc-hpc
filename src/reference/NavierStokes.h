@@ -324,7 +324,7 @@ public:
 
     // Create finite element for trial space
     _trial = new TrialElement();
-        
+
     // Add functions
     add(w0, new FunctionElement_0());
   }

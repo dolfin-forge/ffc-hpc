@@ -222,7 +222,7 @@ public:
 
     // Create finite element for trial space
     _trial = new TrialElement();
-        
+
     // Add functions
     add(w0, new FunctionElement_0());
   }
@@ -255,7 +255,7 @@ public:
     block[7] = 4.166666666666659e-02*G0_ + 1.666666666666665e-01*G1_0_0_1 + 1.666666666666666e-01*G1_1_0_1 + 1.666666666666665e-01*G1_2_0_1;
     block[8] = 8.333333333333316e-02*G0_ + 1.666666666666665e-01*G1_0_1_1 + 1.666666666666665e-01*G1_1_1_1 + 1.666666666666665e-01*G1_2_1_1;
   }
-        
+
 private:
 
   const real& c0;
@@ -465,7 +465,7 @@ public:
   {
     // Create finite element for test space
     _test = new TestElement();
-        
+
     // Add functions
     add(w0, new FunctionElement_0());
     add(w1, new FunctionElement_1());
@@ -483,7 +483,7 @@ public:
     block[1] = 4.166666666666659e-02*G0_0 + 8.333333333333318e-02*G0_1 + 4.166666666666659e-02*G0_2;
     block[2] = 4.166666666666658e-02*G0_0 + 4.166666666666659e-02*G0_1 + 8.333333333333316e-02*G0_2;
   }
-        
+
 private:
 
   const real& c0;
