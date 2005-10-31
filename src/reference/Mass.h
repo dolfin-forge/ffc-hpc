@@ -22,42 +22,55 @@ namespace dolfin { namespace Mass {
 class BilinearForm : public dolfin::BilinearForm
 {
 public:
-    
+  
   class TestElement : public dolfin::FiniteElement
   {
   public:
-
-    TestElement() : dolfin::FiniteElement(), tensordims(0)
+  
+    TestElement() : dolfin::FiniteElement(), tensordims(0), subelements(0)
     {
-      // Do nothing
+      // Element is scalar, don't need to initialize tensordims
+  
+      // Element is simple, don't need to initialize subelements
     }
-
+  
     ~TestElement()
     {
       if ( tensordims ) delete [] tensordims;
+      if ( subelements )
+      {
+        for (unsigned int i = 0; i < elementdim(); i++)
+          delete subelements[i];
+        delete [] subelements;
+      }
     }
-
+  
     inline unsigned int spacedim() const
     {
       return 20;
     }
-
+  
     inline unsigned int shapedim() const
     {
       return 3;
     }
-
+  
     inline unsigned int tensordim(unsigned int i) const
     {
       dolfin_error("Element is scalar.");
       return 0;
     }
-
+  
+    inline unsigned int elementdim() const
+    {
+      return 1;
+    }
+  
     inline unsigned int rank() const
     {
       return 0;
     }
-
+  
     void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
     {
       static unsigned int edge_reordering[2][2] = {{0, 1}, {1, 0}};
@@ -90,7 +103,7 @@ public:
       dofs[18] = offset + cell.faceID(2);
       dofs[19] = offset + cell.faceID(3);
     }
-
+  
     void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
     {
       points[0] = map(0.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
@@ -134,54 +147,73 @@ public:
       components[18] = 0;
       components[19] = 0;
     }
-
+  
     void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
       values[0] = x(vertex);
     }
-
+  
+    const FiniteElement& operator[] (unsigned int i) const
+    {
+      return *this;
+    }
+    
   private:
-
+  
     unsigned int* tensordims;
-
+    FiniteElement** subelements;
+  
   };
     
   class TrialElement : public dolfin::FiniteElement
   {
   public:
-
-    TrialElement() : dolfin::FiniteElement(), tensordims(0)
+  
+    TrialElement() : dolfin::FiniteElement(), tensordims(0), subelements(0)
     {
-      // Do nothing
+      // Element is scalar, don't need to initialize tensordims
+  
+      // Element is simple, don't need to initialize subelements
     }
-
+  
     ~TrialElement()
     {
       if ( tensordims ) delete [] tensordims;
+      if ( subelements )
+      {
+        for (unsigned int i = 0; i < elementdim(); i++)
+          delete subelements[i];
+        delete [] subelements;
+      }
     }
-
+  
     inline unsigned int spacedim() const
     {
       return 20;
     }
-
+  
     inline unsigned int shapedim() const
     {
       return 3;
     }
-
+  
     inline unsigned int tensordim(unsigned int i) const
     {
       dolfin_error("Element is scalar.");
       return 0;
     }
-
+  
+    inline unsigned int elementdim() const
+    {
+      return 1;
+    }
+  
     inline unsigned int rank() const
     {
       return 0;
     }
-
+  
     void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
     {
       static unsigned int edge_reordering[2][2] = {{0, 1}, {1, 0}};
@@ -214,7 +246,7 @@ public:
       dofs[18] = offset + cell.faceID(2);
       dofs[19] = offset + cell.faceID(3);
     }
-
+  
     void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
     {
       points[0] = map(0.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00);
@@ -258,19 +290,25 @@ public:
       components[18] = 0;
       components[19] = 0;
     }
-
+  
     void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
       values[0] = x(vertex);
     }
-
+  
+    const FiniteElement& operator[] (unsigned int i) const
+    {
+      return *this;
+    }
+    
   private:
-
+  
     unsigned int* tensordims;
-
+    FiniteElement** subelements;
+  
   };
-
+  
   BilinearForm() : dolfin::BilinearForm(0)
   {
     // Create finite element for test space

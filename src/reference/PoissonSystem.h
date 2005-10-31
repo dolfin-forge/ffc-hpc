@@ -22,43 +22,56 @@ namespace dolfin { namespace PoissonSystem {
 class BilinearForm : public dolfin::BilinearForm
 {
 public:
-    
+  
   class TestElement : public dolfin::FiniteElement
   {
   public:
-
-    TestElement() : dolfin::FiniteElement(), tensordims(0)
+  
+    TestElement() : dolfin::FiniteElement(), tensordims(0), subelements(0)
     {
       tensordims = new unsigned int [1];
       tensordims[0] = 2;
+  
+      // Element is simple, don't need to initialize subelements
     }
-
+  
     ~TestElement()
     {
       if ( tensordims ) delete [] tensordims;
+      if ( subelements )
+      {
+        for (unsigned int i = 0; i < elementdim(); i++)
+          delete subelements[i];
+        delete [] subelements;
+      }
     }
-
+  
     inline unsigned int spacedim() const
     {
       return 6;
     }
-
+  
     inline unsigned int shapedim() const
     {
       return 2;
     }
-
+  
     inline unsigned int tensordim(unsigned int i) const
     {
       dolfin_assert(i < 1);
       return tensordims[i];
     }
-
+  
+    inline unsigned int elementdim() const
+    {
+      return 1;
+    }
+  
     inline unsigned int rank() const
     {
       return 1;
     }
-
+  
     void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
     {
       dofs[0] = cell.nodeID(0);
@@ -69,7 +82,7 @@ public:
       dofs[4] = offset + cell.nodeID(1);
       dofs[5] = offset + cell.nodeID(2);
     }
-
+  
     void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
     {
       points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
@@ -85,7 +98,7 @@ public:
       components[4] = 1;
       components[5] = 1;
     }
-
+  
     void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
@@ -93,49 +106,68 @@ public:
       int offset = mesh.noNodes();
       values[1] = x(offset + vertex);
     }
-
+  
+    const FiniteElement& operator[] (unsigned int i) const
+    {
+      return *this;
+    }
+    
   private:
-
+  
     unsigned int* tensordims;
-
+    FiniteElement** subelements;
+  
   };
     
   class TrialElement : public dolfin::FiniteElement
   {
   public:
-
-    TrialElement() : dolfin::FiniteElement(), tensordims(0)
+  
+    TrialElement() : dolfin::FiniteElement(), tensordims(0), subelements(0)
     {
       tensordims = new unsigned int [1];
       tensordims[0] = 2;
+  
+      // Element is simple, don't need to initialize subelements
     }
-
+  
     ~TrialElement()
     {
       if ( tensordims ) delete [] tensordims;
+      if ( subelements )
+      {
+        for (unsigned int i = 0; i < elementdim(); i++)
+          delete subelements[i];
+        delete [] subelements;
+      }
     }
-
+  
     inline unsigned int spacedim() const
     {
       return 6;
     }
-
+  
     inline unsigned int shapedim() const
     {
       return 2;
     }
-
+  
     inline unsigned int tensordim(unsigned int i) const
     {
       dolfin_assert(i < 1);
       return tensordims[i];
     }
-
+  
+    inline unsigned int elementdim() const
+    {
+      return 1;
+    }
+  
     inline unsigned int rank() const
     {
       return 1;
     }
-
+  
     void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
     {
       dofs[0] = cell.nodeID(0);
@@ -146,7 +178,7 @@ public:
       dofs[4] = offset + cell.nodeID(1);
       dofs[5] = offset + cell.nodeID(2);
     }
-
+  
     void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
     {
       points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
@@ -162,7 +194,7 @@ public:
       components[4] = 1;
       components[5] = 1;
     }
-
+  
     void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
@@ -170,13 +202,19 @@ public:
       int offset = mesh.noNodes();
       values[1] = x(offset + vertex);
     }
-
+  
+    const FiniteElement& operator[] (unsigned int i) const
+    {
+      return *this;
+    }
+    
   private:
-
+  
     unsigned int* tensordims;
-
+    FiniteElement** subelements;
+  
   };
-
+  
   BilinearForm() : dolfin::BilinearForm(0)
   {
     // Create finite element for test space
@@ -245,43 +283,56 @@ public:
 class LinearForm : public dolfin::LinearForm
 {
 public:
-    
+  
   class TestElement : public dolfin::FiniteElement
   {
   public:
-
-    TestElement() : dolfin::FiniteElement(), tensordims(0)
+  
+    TestElement() : dolfin::FiniteElement(), tensordims(0), subelements(0)
     {
       tensordims = new unsigned int [1];
       tensordims[0] = 2;
+  
+      // Element is simple, don't need to initialize subelements
     }
-
+  
     ~TestElement()
     {
       if ( tensordims ) delete [] tensordims;
+      if ( subelements )
+      {
+        for (unsigned int i = 0; i < elementdim(); i++)
+          delete subelements[i];
+        delete [] subelements;
+      }
     }
-
+  
     inline unsigned int spacedim() const
     {
       return 6;
     }
-
+  
     inline unsigned int shapedim() const
     {
       return 2;
     }
-
+  
     inline unsigned int tensordim(unsigned int i) const
     {
       dolfin_assert(i < 1);
       return tensordims[i];
     }
-
+  
+    inline unsigned int elementdim() const
+    {
+      return 1;
+    }
+  
     inline unsigned int rank() const
     {
       return 1;
     }
-
+  
     void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
     {
       dofs[0] = cell.nodeID(0);
@@ -292,7 +343,7 @@ public:
       dofs[4] = offset + cell.nodeID(1);
       dofs[5] = offset + cell.nodeID(2);
     }
-
+  
     void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
     {
       points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
@@ -308,7 +359,7 @@ public:
       components[4] = 1;
       components[5] = 1;
     }
-
+  
     void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
@@ -316,49 +367,68 @@ public:
       int offset = mesh.noNodes();
       values[1] = x(offset + vertex);
     }
-
+  
+    const FiniteElement& operator[] (unsigned int i) const
+    {
+      return *this;
+    }
+    
   private:
-
+  
     unsigned int* tensordims;
-
+    FiniteElement** subelements;
+  
   };
     
   class FunctionElement_0 : public dolfin::FiniteElement
   {
   public:
-
-    FunctionElement_0() : dolfin::FiniteElement(), tensordims(0)
+  
+    FunctionElement_0() : dolfin::FiniteElement(), tensordims(0), subelements(0)
     {
       tensordims = new unsigned int [1];
       tensordims[0] = 2;
+  
+      // Element is simple, don't need to initialize subelements
     }
-
+  
     ~FunctionElement_0()
     {
       if ( tensordims ) delete [] tensordims;
+      if ( subelements )
+      {
+        for (unsigned int i = 0; i < elementdim(); i++)
+          delete subelements[i];
+        delete [] subelements;
+      }
     }
-
+  
     inline unsigned int spacedim() const
     {
       return 6;
     }
-
+  
     inline unsigned int shapedim() const
     {
       return 2;
     }
-
+  
     inline unsigned int tensordim(unsigned int i) const
     {
       dolfin_assert(i < 1);
       return tensordims[i];
     }
-
+  
+    inline unsigned int elementdim() const
+    {
+      return 1;
+    }
+  
     inline unsigned int rank() const
     {
       return 1;
     }
-
+  
     void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
     {
       dofs[0] = cell.nodeID(0);
@@ -369,7 +439,7 @@ public:
       dofs[4] = offset + cell.nodeID(1);
       dofs[5] = offset + cell.nodeID(2);
     }
-
+  
     void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
     {
       points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
@@ -385,7 +455,7 @@ public:
       components[4] = 1;
       components[5] = 1;
     }
-
+  
     void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
@@ -393,13 +463,19 @@ public:
       int offset = mesh.noNodes();
       values[1] = x(offset + vertex);
     }
-
+  
+    const FiniteElement& operator[] (unsigned int i) const
+    {
+      return *this;
+    }
+    
   private:
-
+  
     unsigned int* tensordims;
-
+    FiniteElement** subelements;
+  
   };
-
+  
   LinearForm(Function& w0) : dolfin::LinearForm(1)
   {
     // Create finite element for test space

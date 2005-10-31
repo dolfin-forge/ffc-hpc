@@ -22,43 +22,58 @@ namespace dolfin { namespace Stokes {
 class BilinearForm : public dolfin::BilinearForm
 {
 public:
-    
+  
   class TestElement : public dolfin::FiniteElement
   {
   public:
-
-    TestElement() : dolfin::FiniteElement(), tensordims(0)
+  
+    TestElement() : dolfin::FiniteElement(), tensordims(0), subelements(0)
     {
       tensordims = new unsigned int [1];
       tensordims[0] = 3;
+  
+      subelements = new FiniteElement* [2];
+      subelements[0] = new SubElement_0();
+      subelements[1] = new SubElement_1();
     }
-
+  
     ~TestElement()
     {
       if ( tensordims ) delete [] tensordims;
+      if ( subelements )
+      {
+        for (unsigned int i = 0; i < elementdim(); i++)
+          delete subelements[i];
+        delete [] subelements;
+      }
     }
-
+  
     inline unsigned int spacedim() const
     {
       return 15;
     }
-
+  
     inline unsigned int shapedim() const
     {
       return 2;
     }
-
+  
     inline unsigned int tensordim(unsigned int i) const
     {
       dolfin_assert(i < 1);
       return tensordims[i];
     }
-
+  
+    inline unsigned int elementdim() const
+    {
+      return 2;
+    }
+  
     inline unsigned int rank() const
     {
       return 1;
     }
-
+  
     void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
     {
       dofs[0] = cell.nodeID(0);
@@ -81,7 +96,7 @@ public:
       dofs[13] = offset + cell.nodeID(1);
       dofs[14] = offset + cell.nodeID(2);
     }
-
+  
     void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
     {
       points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
@@ -115,7 +130,7 @@ public:
       components[13] = 2;
       components[14] = 2;
     }
-
+  
     void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
@@ -125,49 +140,269 @@ public:
       offset = offset + mesh.noNodes() + mesh.noEdges();
       values[2] = x(offset + vertex);
     }
-
+  
+    const FiniteElement& operator[] (unsigned int i) const
+    {
+      return subelements[i];
+    }
+    
   private:
-
+    
+    class SubElement_0 : public dolfin::FiniteElement
+    {
+    public:
+    
+      SubElement_0() : dolfin::FiniteElement(), tensordims(0), subelements(0)
+      {
+        tensordims = new unsigned int [1];
+        tensordims[0] = 2;
+    
+        // Element is simple, don't need to initialize subelements
+      }
+    
+      ~SubElement_0()
+      {
+        if ( tensordims ) delete [] tensordims;
+        if ( subelements )
+        {
+          for (unsigned int i = 0; i < elementdim(); i++)
+            delete subelements[i];
+          delete [] subelements;
+        }
+      }
+    
+      inline unsigned int spacedim() const
+      {
+        return 12;
+      }
+    
+      inline unsigned int shapedim() const
+      {
+        return 2;
+      }
+    
+      inline unsigned int tensordim(unsigned int i) const
+      {
+        dolfin_assert(i < 1);
+        return tensordims[i];
+      }
+    
+      inline unsigned int elementdim() const
+      {
+        return 1;
+      }
+    
+      inline unsigned int rank() const
+      {
+        return 1;
+      }
+    
+      void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
+      {
+        dofs[0] = cell.nodeID(0);
+        dofs[1] = cell.nodeID(1);
+        dofs[2] = cell.nodeID(2);
+        int offset = mesh.noNodes();
+        dofs[3] = offset + cell.edgeID(0);
+        dofs[4] = offset + cell.edgeID(1);
+        dofs[5] = offset + cell.edgeID(2);
+        offset = offset + mesh.noEdges();
+        dofs[6] = offset + cell.nodeID(0);
+        dofs[7] = offset + cell.nodeID(1);
+        dofs[8] = offset + cell.nodeID(2);
+        offset = offset + mesh.noNodes();
+        dofs[9] = offset + cell.edgeID(0);
+        dofs[10] = offset + cell.edgeID(1);
+        dofs[11] = offset + cell.edgeID(2);
+      }
+    
+      void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
+      {
+        points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
+        points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
+        points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
+        points[3] = map(5.000000000000000e-01, 5.000000000000000e-01);
+        points[4] = map(0.000000000000000e+00, 5.000000000000000e-01);
+        points[5] = map(5.000000000000000e-01, 0.000000000000000e+00);
+        points[6] = map(0.000000000000000e+00, 0.000000000000000e+00);
+        points[7] = map(1.000000000000000e+00, 0.000000000000000e+00);
+        points[8] = map(0.000000000000000e+00, 1.000000000000000e+00);
+        points[9] = map(5.000000000000000e-01, 5.000000000000000e-01);
+        points[10] = map(0.000000000000000e+00, 5.000000000000000e-01);
+        points[11] = map(5.000000000000000e-01, 0.000000000000000e+00);
+        components[0] = 0;
+        components[1] = 0;
+        components[2] = 0;
+        components[3] = 0;
+        components[4] = 0;
+        components[5] = 0;
+        components[6] = 1;
+        components[7] = 1;
+        components[8] = 1;
+        components[9] = 1;
+        components[10] = 1;
+        components[11] = 1;
+      }
+    
+      void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+      {
+        // FIXME: Temporary fix for Lagrange elements
+        values[0] = x(vertex);
+        int offset = mesh.noNodes() + mesh.noEdges();
+        values[1] = x(offset + vertex);
+      }
+    
+      const FiniteElement& operator[] (unsigned int i) const
+      {
+        return *this;
+      }
+      
+    private:
+    
+      unsigned int* tensordims;
+      FiniteElement** subelements;
+    
+    };
+      
+    class SubElement_1 : public dolfin::FiniteElement
+    {
+    public:
+    
+      SubElement_1() : dolfin::FiniteElement(), tensordims(0), subelements(0)
+      {
+        // Element is scalar, don't need to initialize tensordims
+    
+        // Element is simple, don't need to initialize subelements
+      }
+    
+      ~SubElement_1()
+      {
+        if ( tensordims ) delete [] tensordims;
+        if ( subelements )
+        {
+          for (unsigned int i = 0; i < elementdim(); i++)
+            delete subelements[i];
+          delete [] subelements;
+        }
+      }
+    
+      inline unsigned int spacedim() const
+      {
+        return 3;
+      }
+    
+      inline unsigned int shapedim() const
+      {
+        return 2;
+      }
+    
+      inline unsigned int tensordim(unsigned int i) const
+      {
+        dolfin_error("Element is scalar.");
+        return 0;
+      }
+    
+      inline unsigned int elementdim() const
+      {
+        return 1;
+      }
+    
+      inline unsigned int rank() const
+      {
+        return 0;
+      }
+    
+      void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
+      {
+        dofs[0] = cell.nodeID(0);
+        dofs[1] = cell.nodeID(1);
+        dofs[2] = cell.nodeID(2);
+      }
+    
+      void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
+      {
+        points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
+        points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
+        points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
+        components[0] = 0;
+        components[1] = 0;
+        components[2] = 0;
+      }
+    
+      void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+      {
+        // FIXME: Temporary fix for Lagrange elements
+        values[0] = x(vertex);
+      }
+    
+      const FiniteElement& operator[] (unsigned int i) const
+      {
+        return *this;
+      }
+      
+    private:
+    
+      unsigned int* tensordims;
+      FiniteElement** subelements;
+    
+    };
+    
     unsigned int* tensordims;
-
+    FiniteElement** subelements;
+  
   };
     
   class TrialElement : public dolfin::FiniteElement
   {
   public:
-
-    TrialElement() : dolfin::FiniteElement(), tensordims(0)
+  
+    TrialElement() : dolfin::FiniteElement(), tensordims(0), subelements(0)
     {
       tensordims = new unsigned int [1];
       tensordims[0] = 3;
+  
+      subelements = new FiniteElement* [2];
+      subelements[0] = new SubElement_0();
+      subelements[1] = new SubElement_1();
     }
-
+  
     ~TrialElement()
     {
       if ( tensordims ) delete [] tensordims;
+      if ( subelements )
+      {
+        for (unsigned int i = 0; i < elementdim(); i++)
+          delete subelements[i];
+        delete [] subelements;
+      }
     }
-
+  
     inline unsigned int spacedim() const
     {
       return 15;
     }
-
+  
     inline unsigned int shapedim() const
     {
       return 2;
     }
-
+  
     inline unsigned int tensordim(unsigned int i) const
     {
       dolfin_assert(i < 1);
       return tensordims[i];
     }
-
+  
+    inline unsigned int elementdim() const
+    {
+      return 2;
+    }
+  
     inline unsigned int rank() const
     {
       return 1;
     }
-
+  
     void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
     {
       dofs[0] = cell.nodeID(0);
@@ -190,7 +425,7 @@ public:
       dofs[13] = offset + cell.nodeID(1);
       dofs[14] = offset + cell.nodeID(2);
     }
-
+  
     void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
     {
       points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
@@ -224,7 +459,7 @@ public:
       components[13] = 2;
       components[14] = 2;
     }
-
+  
     void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
@@ -234,13 +469,218 @@ public:
       offset = offset + mesh.noNodes() + mesh.noEdges();
       values[2] = x(offset + vertex);
     }
-
+  
+    const FiniteElement& operator[] (unsigned int i) const
+    {
+      return subelements[i];
+    }
+    
   private:
-
+    
+    class SubElement_0 : public dolfin::FiniteElement
+    {
+    public:
+    
+      SubElement_0() : dolfin::FiniteElement(), tensordims(0), subelements(0)
+      {
+        tensordims = new unsigned int [1];
+        tensordims[0] = 2;
+    
+        // Element is simple, don't need to initialize subelements
+      }
+    
+      ~SubElement_0()
+      {
+        if ( tensordims ) delete [] tensordims;
+        if ( subelements )
+        {
+          for (unsigned int i = 0; i < elementdim(); i++)
+            delete subelements[i];
+          delete [] subelements;
+        }
+      }
+    
+      inline unsigned int spacedim() const
+      {
+        return 12;
+      }
+    
+      inline unsigned int shapedim() const
+      {
+        return 2;
+      }
+    
+      inline unsigned int tensordim(unsigned int i) const
+      {
+        dolfin_assert(i < 1);
+        return tensordims[i];
+      }
+    
+      inline unsigned int elementdim() const
+      {
+        return 1;
+      }
+    
+      inline unsigned int rank() const
+      {
+        return 1;
+      }
+    
+      void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
+      {
+        dofs[0] = cell.nodeID(0);
+        dofs[1] = cell.nodeID(1);
+        dofs[2] = cell.nodeID(2);
+        int offset = mesh.noNodes();
+        dofs[3] = offset + cell.edgeID(0);
+        dofs[4] = offset + cell.edgeID(1);
+        dofs[5] = offset + cell.edgeID(2);
+        offset = offset + mesh.noEdges();
+        dofs[6] = offset + cell.nodeID(0);
+        dofs[7] = offset + cell.nodeID(1);
+        dofs[8] = offset + cell.nodeID(2);
+        offset = offset + mesh.noNodes();
+        dofs[9] = offset + cell.edgeID(0);
+        dofs[10] = offset + cell.edgeID(1);
+        dofs[11] = offset + cell.edgeID(2);
+      }
+    
+      void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
+      {
+        points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
+        points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
+        points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
+        points[3] = map(5.000000000000000e-01, 5.000000000000000e-01);
+        points[4] = map(0.000000000000000e+00, 5.000000000000000e-01);
+        points[5] = map(5.000000000000000e-01, 0.000000000000000e+00);
+        points[6] = map(0.000000000000000e+00, 0.000000000000000e+00);
+        points[7] = map(1.000000000000000e+00, 0.000000000000000e+00);
+        points[8] = map(0.000000000000000e+00, 1.000000000000000e+00);
+        points[9] = map(5.000000000000000e-01, 5.000000000000000e-01);
+        points[10] = map(0.000000000000000e+00, 5.000000000000000e-01);
+        points[11] = map(5.000000000000000e-01, 0.000000000000000e+00);
+        components[0] = 0;
+        components[1] = 0;
+        components[2] = 0;
+        components[3] = 0;
+        components[4] = 0;
+        components[5] = 0;
+        components[6] = 1;
+        components[7] = 1;
+        components[8] = 1;
+        components[9] = 1;
+        components[10] = 1;
+        components[11] = 1;
+      }
+    
+      void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+      {
+        // FIXME: Temporary fix for Lagrange elements
+        values[0] = x(vertex);
+        int offset = mesh.noNodes() + mesh.noEdges();
+        values[1] = x(offset + vertex);
+      }
+    
+      const FiniteElement& operator[] (unsigned int i) const
+      {
+        return *this;
+      }
+      
+    private:
+    
+      unsigned int* tensordims;
+      FiniteElement** subelements;
+    
+    };
+      
+    class SubElement_1 : public dolfin::FiniteElement
+    {
+    public:
+    
+      SubElement_1() : dolfin::FiniteElement(), tensordims(0), subelements(0)
+      {
+        // Element is scalar, don't need to initialize tensordims
+    
+        // Element is simple, don't need to initialize subelements
+      }
+    
+      ~SubElement_1()
+      {
+        if ( tensordims ) delete [] tensordims;
+        if ( subelements )
+        {
+          for (unsigned int i = 0; i < elementdim(); i++)
+            delete subelements[i];
+          delete [] subelements;
+        }
+      }
+    
+      inline unsigned int spacedim() const
+      {
+        return 3;
+      }
+    
+      inline unsigned int shapedim() const
+      {
+        return 2;
+      }
+    
+      inline unsigned int tensordim(unsigned int i) const
+      {
+        dolfin_error("Element is scalar.");
+        return 0;
+      }
+    
+      inline unsigned int elementdim() const
+      {
+        return 1;
+      }
+    
+      inline unsigned int rank() const
+      {
+        return 0;
+      }
+    
+      void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
+      {
+        dofs[0] = cell.nodeID(0);
+        dofs[1] = cell.nodeID(1);
+        dofs[2] = cell.nodeID(2);
+      }
+    
+      void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
+      {
+        points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
+        points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
+        points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
+        components[0] = 0;
+        components[1] = 0;
+        components[2] = 0;
+      }
+    
+      void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+      {
+        // FIXME: Temporary fix for Lagrange elements
+        values[0] = x(vertex);
+      }
+    
+      const FiniteElement& operator[] (unsigned int i) const
+      {
+        return *this;
+      }
+      
+    private:
+    
+      unsigned int* tensordims;
+      FiniteElement** subelements;
+    
+    };
+    
     unsigned int* tensordims;
-
+    FiniteElement** subelements;
+  
   };
-
+  
   BilinearForm() : dolfin::BilinearForm(0)
   {
     // Create finite element for test space
@@ -506,43 +946,58 @@ public:
 class LinearForm : public dolfin::LinearForm
 {
 public:
-    
+  
   class TestElement : public dolfin::FiniteElement
   {
   public:
-
-    TestElement() : dolfin::FiniteElement(), tensordims(0)
+  
+    TestElement() : dolfin::FiniteElement(), tensordims(0), subelements(0)
     {
       tensordims = new unsigned int [1];
       tensordims[0] = 3;
+  
+      subelements = new FiniteElement* [2];
+      subelements[0] = new SubElement_0();
+      subelements[1] = new SubElement_1();
     }
-
+  
     ~TestElement()
     {
       if ( tensordims ) delete [] tensordims;
+      if ( subelements )
+      {
+        for (unsigned int i = 0; i < elementdim(); i++)
+          delete subelements[i];
+        delete [] subelements;
+      }
     }
-
+  
     inline unsigned int spacedim() const
     {
       return 15;
     }
-
+  
     inline unsigned int shapedim() const
     {
       return 2;
     }
-
+  
     inline unsigned int tensordim(unsigned int i) const
     {
       dolfin_assert(i < 1);
       return tensordims[i];
     }
-
+  
+    inline unsigned int elementdim() const
+    {
+      return 2;
+    }
+  
     inline unsigned int rank() const
     {
       return 1;
     }
-
+  
     void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
     {
       dofs[0] = cell.nodeID(0);
@@ -565,7 +1020,7 @@ public:
       dofs[13] = offset + cell.nodeID(1);
       dofs[14] = offset + cell.nodeID(2);
     }
-
+  
     void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
     {
       points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
@@ -599,7 +1054,7 @@ public:
       components[13] = 2;
       components[14] = 2;
     }
-
+  
     void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
@@ -609,49 +1064,267 @@ public:
       offset = offset + mesh.noNodes() + mesh.noEdges();
       values[2] = x(offset + vertex);
     }
-
+  
+    const FiniteElement& operator[] (unsigned int i) const
+    {
+      return subelements[i];
+    }
+    
   private:
-
+    
+    class SubElement_0 : public dolfin::FiniteElement
+    {
+    public:
+    
+      SubElement_0() : dolfin::FiniteElement(), tensordims(0), subelements(0)
+      {
+        tensordims = new unsigned int [1];
+        tensordims[0] = 2;
+    
+        // Element is simple, don't need to initialize subelements
+      }
+    
+      ~SubElement_0()
+      {
+        if ( tensordims ) delete [] tensordims;
+        if ( subelements )
+        {
+          for (unsigned int i = 0; i < elementdim(); i++)
+            delete subelements[i];
+          delete [] subelements;
+        }
+      }
+    
+      inline unsigned int spacedim() const
+      {
+        return 12;
+      }
+    
+      inline unsigned int shapedim() const
+      {
+        return 2;
+      }
+    
+      inline unsigned int tensordim(unsigned int i) const
+      {
+        dolfin_assert(i < 1);
+        return tensordims[i];
+      }
+    
+      inline unsigned int elementdim() const
+      {
+        return 1;
+      }
+    
+      inline unsigned int rank() const
+      {
+        return 1;
+      }
+    
+      void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
+      {
+        dofs[0] = cell.nodeID(0);
+        dofs[1] = cell.nodeID(1);
+        dofs[2] = cell.nodeID(2);
+        int offset = mesh.noNodes();
+        dofs[3] = offset + cell.edgeID(0);
+        dofs[4] = offset + cell.edgeID(1);
+        dofs[5] = offset + cell.edgeID(2);
+        offset = offset + mesh.noEdges();
+        dofs[6] = offset + cell.nodeID(0);
+        dofs[7] = offset + cell.nodeID(1);
+        dofs[8] = offset + cell.nodeID(2);
+        offset = offset + mesh.noNodes();
+        dofs[9] = offset + cell.edgeID(0);
+        dofs[10] = offset + cell.edgeID(1);
+        dofs[11] = offset + cell.edgeID(2);
+      }
+    
+      void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
+      {
+        points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
+        points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
+        points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
+        points[3] = map(5.000000000000000e-01, 5.000000000000000e-01);
+        points[4] = map(0.000000000000000e+00, 5.000000000000000e-01);
+        points[5] = map(5.000000000000000e-01, 0.000000000000000e+00);
+        points[6] = map(0.000000000000000e+00, 0.000000000000000e+00);
+        points[7] = map(1.000000000000000e+00, 0.000000000000000e+00);
+        points[8] = map(0.000000000000000e+00, 1.000000000000000e+00);
+        points[9] = map(5.000000000000000e-01, 5.000000000000000e-01);
+        points[10] = map(0.000000000000000e+00, 5.000000000000000e-01);
+        points[11] = map(5.000000000000000e-01, 0.000000000000000e+00);
+        components[0] = 0;
+        components[1] = 0;
+        components[2] = 0;
+        components[3] = 0;
+        components[4] = 0;
+        components[5] = 0;
+        components[6] = 1;
+        components[7] = 1;
+        components[8] = 1;
+        components[9] = 1;
+        components[10] = 1;
+        components[11] = 1;
+      }
+    
+      void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+      {
+        // FIXME: Temporary fix for Lagrange elements
+        values[0] = x(vertex);
+        int offset = mesh.noNodes() + mesh.noEdges();
+        values[1] = x(offset + vertex);
+      }
+    
+      const FiniteElement& operator[] (unsigned int i) const
+      {
+        return *this;
+      }
+      
+    private:
+    
+      unsigned int* tensordims;
+      FiniteElement** subelements;
+    
+    };
+      
+    class SubElement_1 : public dolfin::FiniteElement
+    {
+    public:
+    
+      SubElement_1() : dolfin::FiniteElement(), tensordims(0), subelements(0)
+      {
+        // Element is scalar, don't need to initialize tensordims
+    
+        // Element is simple, don't need to initialize subelements
+      }
+    
+      ~SubElement_1()
+      {
+        if ( tensordims ) delete [] tensordims;
+        if ( subelements )
+        {
+          for (unsigned int i = 0; i < elementdim(); i++)
+            delete subelements[i];
+          delete [] subelements;
+        }
+      }
+    
+      inline unsigned int spacedim() const
+      {
+        return 3;
+      }
+    
+      inline unsigned int shapedim() const
+      {
+        return 2;
+      }
+    
+      inline unsigned int tensordim(unsigned int i) const
+      {
+        dolfin_error("Element is scalar.");
+        return 0;
+      }
+    
+      inline unsigned int elementdim() const
+      {
+        return 1;
+      }
+    
+      inline unsigned int rank() const
+      {
+        return 0;
+      }
+    
+      void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
+      {
+        dofs[0] = cell.nodeID(0);
+        dofs[1] = cell.nodeID(1);
+        dofs[2] = cell.nodeID(2);
+      }
+    
+      void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
+      {
+        points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
+        points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
+        points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
+        components[0] = 0;
+        components[1] = 0;
+        components[2] = 0;
+      }
+    
+      void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+      {
+        // FIXME: Temporary fix for Lagrange elements
+        values[0] = x(vertex);
+      }
+    
+      const FiniteElement& operator[] (unsigned int i) const
+      {
+        return *this;
+      }
+      
+    private:
+    
+      unsigned int* tensordims;
+      FiniteElement** subelements;
+    
+    };
+    
     unsigned int* tensordims;
-
+    FiniteElement** subelements;
+  
   };
     
   class FunctionElement_0 : public dolfin::FiniteElement
   {
   public:
-
-    FunctionElement_0() : dolfin::FiniteElement(), tensordims(0)
+  
+    FunctionElement_0() : dolfin::FiniteElement(), tensordims(0), subelements(0)
     {
       tensordims = new unsigned int [1];
       tensordims[0] = 2;
+  
+      // Element is simple, don't need to initialize subelements
     }
-
+  
     ~FunctionElement_0()
     {
       if ( tensordims ) delete [] tensordims;
+      if ( subelements )
+      {
+        for (unsigned int i = 0; i < elementdim(); i++)
+          delete subelements[i];
+        delete [] subelements;
+      }
     }
-
+  
     inline unsigned int spacedim() const
     {
       return 12;
     }
-
+  
     inline unsigned int shapedim() const
     {
       return 2;
     }
-
+  
     inline unsigned int tensordim(unsigned int i) const
     {
       dolfin_assert(i < 1);
       return tensordims[i];
     }
-
+  
+    inline unsigned int elementdim() const
+    {
+      return 1;
+    }
+  
     inline unsigned int rank() const
     {
       return 1;
     }
-
+  
     void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
     {
       dofs[0] = cell.nodeID(0);
@@ -670,7 +1343,7 @@ public:
       dofs[10] = offset + cell.edgeID(1);
       dofs[11] = offset + cell.edgeID(2);
     }
-
+  
     void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
     {
       points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
@@ -698,7 +1371,7 @@ public:
       components[10] = 1;
       components[11] = 1;
     }
-
+  
     void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
@@ -706,13 +1379,19 @@ public:
       int offset = mesh.noNodes() + mesh.noEdges();
       values[1] = x(offset + vertex);
     }
-
+  
+    const FiniteElement& operator[] (unsigned int i) const
+    {
+      return *this;
+    }
+    
   private:
-
+  
     unsigned int* tensordims;
-
+    FiniteElement** subelements;
+  
   };
-
+  
   LinearForm(Function& w0) : dolfin::LinearForm(1)
   {
     // Create finite element for test space
