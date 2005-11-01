@@ -143,7 +143,7 @@ public:
   
     const FiniteElement& operator[] (unsigned int i) const
     {
-      return subelements[i];
+      return *subelements[i];
     }
     
   private:
@@ -472,7 +472,7 @@ public:
   
     const FiniteElement& operator[] (unsigned int i) const
     {
-      return subelements[i];
+      return *subelements[i];
     }
     
   private:
@@ -1067,7 +1067,7 @@ public:
   
     const FiniteElement& operator[] (unsigned int i) const
     {
-      return subelements[i];
+      return *subelements[i];
     }
     
   private:

@@ -73,30 +73,30 @@ public:
   
     void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
     {
-      static unsigned int edge_reordering[2][2] = {{0, 1}, {1, 0}};
+      static unsigned int edge_reordering_0[2][2] = {{0, 1}, {1, 0}};
       dofs[0] = cell.nodeID(0);
       dofs[1] = cell.nodeID(1);
       dofs[2] = cell.nodeID(2);
       dofs[3] = cell.nodeID(3);
       int alignment = cell.edgeAlignment(0);
       int offset = mesh.noNodes();
-      dofs[4] = offset + 2*cell.edgeID(0) + edge_reordering[alignment][0];
-      dofs[5] = offset + 2*cell.edgeID(0) + edge_reordering[alignment][1];
+      dofs[4] = offset + 2*cell.edgeID(0) + edge_reordering_0[alignment][0];
+      dofs[5] = offset + 2*cell.edgeID(0) + edge_reordering_0[alignment][1];
       alignment = cell.edgeAlignment(1);
-      dofs[6] = offset + 2*cell.edgeID(1) + edge_reordering[alignment][0];
-      dofs[7] = offset + 2*cell.edgeID(1) + edge_reordering[alignment][1];
+      dofs[6] = offset + 2*cell.edgeID(1) + edge_reordering_0[alignment][0];
+      dofs[7] = offset + 2*cell.edgeID(1) + edge_reordering_0[alignment][1];
       alignment = cell.edgeAlignment(2);
-      dofs[8] = offset + 2*cell.edgeID(2) + edge_reordering[alignment][0];
-      dofs[9] = offset + 2*cell.edgeID(2) + edge_reordering[alignment][1];
+      dofs[8] = offset + 2*cell.edgeID(2) + edge_reordering_0[alignment][0];
+      dofs[9] = offset + 2*cell.edgeID(2) + edge_reordering_0[alignment][1];
       alignment = cell.edgeAlignment(3);
-      dofs[10] = offset + 2*cell.edgeID(3) + edge_reordering[alignment][0];
-      dofs[11] = offset + 2*cell.edgeID(3) + edge_reordering[alignment][1];
+      dofs[10] = offset + 2*cell.edgeID(3) + edge_reordering_0[alignment][0];
+      dofs[11] = offset + 2*cell.edgeID(3) + edge_reordering_0[alignment][1];
       alignment = cell.edgeAlignment(4);
-      dofs[12] = offset + 2*cell.edgeID(4) + edge_reordering[alignment][0];
-      dofs[13] = offset + 2*cell.edgeID(4) + edge_reordering[alignment][1];
+      dofs[12] = offset + 2*cell.edgeID(4) + edge_reordering_0[alignment][0];
+      dofs[13] = offset + 2*cell.edgeID(4) + edge_reordering_0[alignment][1];
       alignment = cell.edgeAlignment(5);
-      dofs[14] = offset + 2*cell.edgeID(5) + edge_reordering[alignment][0];
-      dofs[15] = offset + 2*cell.edgeID(5) + edge_reordering[alignment][1];
+      dofs[14] = offset + 2*cell.edgeID(5) + edge_reordering_0[alignment][0];
+      dofs[15] = offset + 2*cell.edgeID(5) + edge_reordering_0[alignment][1];
       offset = offset + 2*mesh.noEdges();
       dofs[16] = offset + cell.faceID(0);
       dofs[17] = offset + cell.faceID(1);
@@ -216,30 +216,30 @@ public:
   
     void dofmap(int dofs[], const Cell& cell, const Mesh& mesh) const
     {
-      static unsigned int edge_reordering[2][2] = {{0, 1}, {1, 0}};
+      static unsigned int edge_reordering_0[2][2] = {{0, 1}, {1, 0}};
       dofs[0] = cell.nodeID(0);
       dofs[1] = cell.nodeID(1);
       dofs[2] = cell.nodeID(2);
       dofs[3] = cell.nodeID(3);
       int alignment = cell.edgeAlignment(0);
       int offset = mesh.noNodes();
-      dofs[4] = offset + 2*cell.edgeID(0) + edge_reordering[alignment][0];
-      dofs[5] = offset + 2*cell.edgeID(0) + edge_reordering[alignment][1];
+      dofs[4] = offset + 2*cell.edgeID(0) + edge_reordering_0[alignment][0];
+      dofs[5] = offset + 2*cell.edgeID(0) + edge_reordering_0[alignment][1];
       alignment = cell.edgeAlignment(1);
-      dofs[6] = offset + 2*cell.edgeID(1) + edge_reordering[alignment][0];
-      dofs[7] = offset + 2*cell.edgeID(1) + edge_reordering[alignment][1];
+      dofs[6] = offset + 2*cell.edgeID(1) + edge_reordering_0[alignment][0];
+      dofs[7] = offset + 2*cell.edgeID(1) + edge_reordering_0[alignment][1];
       alignment = cell.edgeAlignment(2);
-      dofs[8] = offset + 2*cell.edgeID(2) + edge_reordering[alignment][0];
-      dofs[9] = offset + 2*cell.edgeID(2) + edge_reordering[alignment][1];
+      dofs[8] = offset + 2*cell.edgeID(2) + edge_reordering_0[alignment][0];
+      dofs[9] = offset + 2*cell.edgeID(2) + edge_reordering_0[alignment][1];
       alignment = cell.edgeAlignment(3);
-      dofs[10] = offset + 2*cell.edgeID(3) + edge_reordering[alignment][0];
-      dofs[11] = offset + 2*cell.edgeID(3) + edge_reordering[alignment][1];
+      dofs[10] = offset + 2*cell.edgeID(3) + edge_reordering_0[alignment][0];
+      dofs[11] = offset + 2*cell.edgeID(3) + edge_reordering_0[alignment][1];
       alignment = cell.edgeAlignment(4);
-      dofs[12] = offset + 2*cell.edgeID(4) + edge_reordering[alignment][0];
-      dofs[13] = offset + 2*cell.edgeID(4) + edge_reordering[alignment][1];
+      dofs[12] = offset + 2*cell.edgeID(4) + edge_reordering_0[alignment][0];
+      dofs[13] = offset + 2*cell.edgeID(4) + edge_reordering_0[alignment][1];
       alignment = cell.edgeAlignment(5);
-      dofs[14] = offset + 2*cell.edgeID(5) + edge_reordering[alignment][0];
-      dofs[15] = offset + 2*cell.edgeID(5) + edge_reordering[alignment][1];
+      dofs[14] = offset + 2*cell.edgeID(5) + edge_reordering_0[alignment][0];
+      dofs[15] = offset + 2*cell.edgeID(5) + edge_reordering_0[alignment][1];
       offset = offset + 2*mesh.noEdges();
       dofs[16] = offset + cell.faceID(0);
       dofs[17] = offset + cell.faceID(1);
