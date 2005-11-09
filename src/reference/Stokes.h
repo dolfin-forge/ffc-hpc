@@ -693,22 +693,22 @@ public:
   void eval(real block[], const AffineMap& map) const
   {
     // Compute geometry tensors
-    real G0_0_0 = map.det*map.g00*map.g00 + map.det*map.g01*map.g01;
-    real G0_0_1 = map.det*map.g00*map.g10 + map.det*map.g01*map.g11;
-    real G0_1_0 = map.det*map.g10*map.g00 + map.det*map.g11*map.g01;
-    real G0_1_1 = map.det*map.g10*map.g10 + map.det*map.g11*map.g11;
-    real G1_0_0 = map.det*map.g00*map.g00 + map.det*map.g01*map.g01;
-    real G1_0_1 = map.det*map.g00*map.g10 + map.det*map.g01*map.g11;
-    real G1_1_0 = map.det*map.g10*map.g00 + map.det*map.g11*map.g01;
-    real G1_1_1 = map.det*map.g10*map.g10 + map.det*map.g11*map.g11;
-    real G2_0 = map.det*map.g00;
-    real G2_1 = map.det*map.g10;
-    real G3_0 = map.det*map.g01;
-    real G3_1 = map.det*map.g11;
-    real G4_0 = map.det*map.g00;
-    real G4_1 = map.det*map.g10;
-    real G5_0 = map.det*map.g01;
-    real G5_1 = map.det*map.g11;
+    const real G0_0_0 = map.det*map.g00*map.g00 + map.det*map.g01*map.g01;
+    const real G0_0_1 = map.det*map.g00*map.g10 + map.det*map.g01*map.g11;
+    const real G0_1_0 = map.det*map.g10*map.g00 + map.det*map.g11*map.g01;
+    const real G0_1_1 = map.det*map.g10*map.g10 + map.det*map.g11*map.g11;
+    const real G1_0_0 = map.det*map.g00*map.g00 + map.det*map.g01*map.g01;
+    const real G1_0_1 = map.det*map.g00*map.g10 + map.det*map.g01*map.g11;
+    const real G1_1_0 = map.det*map.g10*map.g00 + map.det*map.g11*map.g01;
+    const real G1_1_1 = map.det*map.g10*map.g10 + map.det*map.g11*map.g11;
+    const real G2_0 = map.det*map.g00;
+    const real G2_1 = map.det*map.g10;
+    const real G3_0 = map.det*map.g01;
+    const real G3_1 = map.det*map.g11;
+    const real G4_0 = map.det*map.g00;
+    const real G4_1 = map.det*map.g10;
+    const real G5_0 = map.det*map.g01;
+    const real G5_1 = map.det*map.g11;
 
     // Compute element tensor
     block[0] = 4.999999999999992e-01*G0_0_0 + 4.999999999999991e-01*G0_0_1 + 4.999999999999991e-01*G0_1_0 + 4.999999999999991e-01*G0_1_1;
@@ -1403,19 +1403,33 @@ public:
 
   void eval(real block[], const AffineMap& map) const
   {
+    // Compute coefficients
+    const real c0_0 = c[0][0];
+    const real c0_1 = c[0][1];
+    const real c0_2 = c[0][2];
+    const real c0_3 = c[0][3];
+    const real c0_4 = c[0][4];
+    const real c0_5 = c[0][5];
+    const real c0_6 = c[0][6];
+    const real c0_7 = c[0][7];
+    const real c0_8 = c[0][8];
+    const real c0_9 = c[0][9];
+    const real c0_10 = c[0][10];
+    const real c0_11 = c[0][11];
+
     // Compute geometry tensors
-    real G0_0 = map.det*c[0][0];
-    real G0_1 = map.det*c[0][1];
-    real G0_2 = map.det*c[0][2];
-    real G0_3 = map.det*c[0][3];
-    real G0_4 = map.det*c[0][4];
-    real G0_5 = map.det*c[0][5];
-    real G1_6 = map.det*c[0][6];
-    real G1_7 = map.det*c[0][7];
-    real G1_8 = map.det*c[0][8];
-    real G1_9 = map.det*c[0][9];
-    real G1_10 = map.det*c[0][10];
-    real G1_11 = map.det*c[0][11];
+    const real G0_0 = map.det*c0_0;
+    const real G0_1 = map.det*c0_1;
+    const real G0_2 = map.det*c0_2;
+    const real G0_3 = map.det*c0_3;
+    const real G0_4 = map.det*c0_4;
+    const real G0_5 = map.det*c0_5;
+    const real G1_6 = map.det*c0_6;
+    const real G1_7 = map.det*c0_7;
+    const real G1_8 = map.det*c0_8;
+    const real G1_9 = map.det*c0_9;
+    const real G1_10 = map.det*c0_10;
+    const real G1_11 = map.det*c0_11;
 
     // Compute element tensor
     block[0] = 1.666666666666665e-02*G0_0 - 2.777777777777774e-03*G0_1 - 2.777777777777775e-03*G0_2 - 1.111111111111110e-02*G0_3;

@@ -388,43 +388,57 @@ public:
 
   void eval(real block[], const AffineMap& map) const
   {
+    // Compute coefficients
+    const real c0_0 = c[0][0];
+    const real c0_1 = c[0][1];
+    const real c0_2 = c[0][2];
+    const real c0_3 = c[0][3];
+    const real c0_4 = c[0][4];
+    const real c0_5 = c[0][5];
+    const real c0_6 = c[0][6];
+    const real c0_7 = c[0][7];
+    const real c0_8 = c[0][8];
+    const real c0_9 = c[0][9];
+    const real c0_10 = c[0][10];
+    const real c0_11 = c[0][11];
+
     // Compute geometry tensors
-    real G0_0_0_0 = map.det*c[0][0]*map.g00;
-    real G0_0_0_1 = map.det*c[0][0]*map.g10;
-    real G0_0_0_2 = map.det*c[0][0]*map.g20;
-    real G0_0_1_0 = map.det*c[0][1]*map.g00;
-    real G0_0_1_1 = map.det*c[0][1]*map.g10;
-    real G0_0_1_2 = map.det*c[0][1]*map.g20;
-    real G0_0_2_0 = map.det*c[0][2]*map.g00;
-    real G0_0_2_1 = map.det*c[0][2]*map.g10;
-    real G0_0_2_2 = map.det*c[0][2]*map.g20;
-    real G0_0_3_0 = map.det*c[0][3]*map.g00;
-    real G0_0_3_1 = map.det*c[0][3]*map.g10;
-    real G0_0_3_2 = map.det*c[0][3]*map.g20;
-    real G0_1_4_0 = map.det*c[0][4]*map.g01;
-    real G0_1_4_1 = map.det*c[0][4]*map.g11;
-    real G0_1_4_2 = map.det*c[0][4]*map.g21;
-    real G0_1_5_0 = map.det*c[0][5]*map.g01;
-    real G0_1_5_1 = map.det*c[0][5]*map.g11;
-    real G0_1_5_2 = map.det*c[0][5]*map.g21;
-    real G0_1_6_0 = map.det*c[0][6]*map.g01;
-    real G0_1_6_1 = map.det*c[0][6]*map.g11;
-    real G0_1_6_2 = map.det*c[0][6]*map.g21;
-    real G0_1_7_0 = map.det*c[0][7]*map.g01;
-    real G0_1_7_1 = map.det*c[0][7]*map.g11;
-    real G0_1_7_2 = map.det*c[0][7]*map.g21;
-    real G0_2_8_0 = map.det*c[0][8]*map.g02;
-    real G0_2_8_1 = map.det*c[0][8]*map.g12;
-    real G0_2_8_2 = map.det*c[0][8]*map.g22;
-    real G0_2_9_0 = map.det*c[0][9]*map.g02;
-    real G0_2_9_1 = map.det*c[0][9]*map.g12;
-    real G0_2_9_2 = map.det*c[0][9]*map.g22;
-    real G0_2_10_0 = map.det*c[0][10]*map.g02;
-    real G0_2_10_1 = map.det*c[0][10]*map.g12;
-    real G0_2_10_2 = map.det*c[0][10]*map.g22;
-    real G0_2_11_0 = map.det*c[0][11]*map.g02;
-    real G0_2_11_1 = map.det*c[0][11]*map.g12;
-    real G0_2_11_2 = map.det*c[0][11]*map.g22;
+    const real G0_0_0_0 = map.det*c0_0*map.g00;
+    const real G0_0_0_1 = map.det*c0_0*map.g10;
+    const real G0_0_0_2 = map.det*c0_0*map.g20;
+    const real G0_0_1_0 = map.det*c0_1*map.g00;
+    const real G0_0_1_1 = map.det*c0_1*map.g10;
+    const real G0_0_1_2 = map.det*c0_1*map.g20;
+    const real G0_0_2_0 = map.det*c0_2*map.g00;
+    const real G0_0_2_1 = map.det*c0_2*map.g10;
+    const real G0_0_2_2 = map.det*c0_2*map.g20;
+    const real G0_0_3_0 = map.det*c0_3*map.g00;
+    const real G0_0_3_1 = map.det*c0_3*map.g10;
+    const real G0_0_3_2 = map.det*c0_3*map.g20;
+    const real G0_1_4_0 = map.det*c0_4*map.g01;
+    const real G0_1_4_1 = map.det*c0_4*map.g11;
+    const real G0_1_4_2 = map.det*c0_4*map.g21;
+    const real G0_1_5_0 = map.det*c0_5*map.g01;
+    const real G0_1_5_1 = map.det*c0_5*map.g11;
+    const real G0_1_5_2 = map.det*c0_5*map.g21;
+    const real G0_1_6_0 = map.det*c0_6*map.g01;
+    const real G0_1_6_1 = map.det*c0_6*map.g11;
+    const real G0_1_6_2 = map.det*c0_6*map.g21;
+    const real G0_1_7_0 = map.det*c0_7*map.g01;
+    const real G0_1_7_1 = map.det*c0_7*map.g11;
+    const real G0_1_7_2 = map.det*c0_7*map.g21;
+    const real G0_2_8_0 = map.det*c0_8*map.g02;
+    const real G0_2_8_1 = map.det*c0_8*map.g12;
+    const real G0_2_8_2 = map.det*c0_8*map.g22;
+    const real G0_2_9_0 = map.det*c0_9*map.g02;
+    const real G0_2_9_1 = map.det*c0_9*map.g12;
+    const real G0_2_9_2 = map.det*c0_9*map.g22;
+    const real G0_2_10_0 = map.det*c0_10*map.g02;
+    const real G0_2_10_1 = map.det*c0_10*map.g12;
+    const real G0_2_10_2 = map.det*c0_10*map.g22;
+    const real G0_2_11_0 = map.det*c0_11*map.g02;
+    const real G0_2_11_1 = map.det*c0_11*map.g12;
+    const real G0_2_11_2 = map.det*c0_11*map.g22;
 
     // Compute element tensor
     block[0] = -1.666666666666662e-02*G0_0_0_0 - 1.666666666666662e-02*G0_0_0_1 - 1.666666666666662e-02*G0_0_0_2 - 8.333333333333307e-03*G0_0_1_0 - 8.333333333333307e-03*G0_0_1_1 - 8.333333333333307e-03*G0_0_1_2 - 8.333333333333307e-03*G0_0_2_0 - 8.333333333333309e-03*G0_0_2_1 - 8.333333333333309e-03*G0_0_2_2 - 8.333333333333311e-03*G0_0_3_0 - 8.333333333333311e-03*G0_0_3_1 - 8.333333333333311e-03*G0_0_3_2 - 1.666666666666662e-02*G0_1_4_0 - 1.666666666666662e-02*G0_1_4_1 - 1.666666666666662e-02*G0_1_4_2 - 8.333333333333309e-03*G0_1_5_0 - 8.333333333333309e-03*G0_1_5_1 - 8.333333333333307e-03*G0_1_5_2 - 8.333333333333309e-03*G0_1_6_0 - 8.333333333333312e-03*G0_1_6_1 - 8.333333333333311e-03*G0_1_6_2 - 8.333333333333311e-03*G0_1_7_0 - 8.333333333333311e-03*G0_1_7_1 - 8.333333333333311e-03*G0_1_7_2 - 1.666666666666662e-02*G0_2_8_0 - 1.666666666666662e-02*G0_2_8_1 - 1.666666666666662e-02*G0_2_8_2 - 8.333333333333309e-03*G0_2_9_0 - 8.333333333333309e-03*G0_2_9_1 - 8.333333333333309e-03*G0_2_9_2 - 8.333333333333307e-03*G0_2_10_0 - 8.333333333333309e-03*G0_2_10_1 - 8.333333333333309e-03*G0_2_10_2 - 8.333333333333311e-03*G0_2_11_0 - 8.333333333333311e-03*G0_2_11_1 - 8.333333333333311e-03*G0_2_11_2;

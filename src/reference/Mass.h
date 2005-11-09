@@ -321,7 +321,7 @@ public:
   void eval(real block[], const AffineMap& map) const
   {
     // Compute geometry tensors
-    real G0_ = map.det;
+    const real G0_ = map.det;
 
     // Compute element tensor
     block[0] = 5.952380952380944e-04*G0_;
