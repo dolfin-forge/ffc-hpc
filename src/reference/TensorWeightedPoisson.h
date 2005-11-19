@@ -522,20 +522,20 @@ public:
 
     // Compute geometry tensors
     const real G0_0_0_0 = map.det*c0_0*map.g00*map.g00 + map.det*c1_0*map.g00*map.g01 + map.det*c2_0*map.g01*map.g00 + map.det*c3_0*map.g01*map.g01;
-    const real G0_0_1_0 = map.det*c0_0*map.g00*map.g10 + map.det*c1_0*map.g00*map.g11 + map.det*c2_0*map.g01*map.g10 + map.det*c3_0*map.g01*map.g11;
+    const real G0_0_0_1 = map.det*c0_0*map.g00*map.g10 + map.det*c1_0*map.g00*map.g11 + map.det*c2_0*map.g01*map.g10 + map.det*c3_0*map.g01*map.g11;
     const real G0_1_0_0 = map.det*c0_0*map.g10*map.g00 + map.det*c1_0*map.g10*map.g01 + map.det*c2_0*map.g11*map.g00 + map.det*c3_0*map.g11*map.g01;
-    const real G0_1_1_0 = map.det*c0_0*map.g10*map.g10 + map.det*c1_0*map.g10*map.g11 + map.det*c2_0*map.g11*map.g10 + map.det*c3_0*map.g11*map.g11;
+    const real G0_1_0_1 = map.det*c0_0*map.g10*map.g10 + map.det*c1_0*map.g10*map.g11 + map.det*c2_0*map.g11*map.g10 + map.det*c3_0*map.g11*map.g11;
 
     // Compute element tensor
-    block[0] = 4.999999999999998e-01*G0_0_0_0 + 4.999999999999997e-01*G0_0_1_0 + 4.999999999999997e-01*G0_1_0_0 + 4.999999999999996e-01*G0_1_1_0;
+    block[0] = 4.999999999999998e-01*G0_0_0_0 + 4.999999999999997e-01*G0_0_0_1 + 4.999999999999997e-01*G0_1_0_0 + 4.999999999999996e-01*G0_1_0_1;
     block[1] = -4.999999999999998e-01*G0_0_0_0 - 4.999999999999997e-01*G0_1_0_0;
-    block[2] = -4.999999999999997e-01*G0_0_1_0 - 4.999999999999996e-01*G0_1_1_0;
-    block[3] = -4.999999999999998e-01*G0_0_0_0 - 4.999999999999997e-01*G0_0_1_0;
+    block[2] = -4.999999999999997e-01*G0_0_0_1 - 4.999999999999996e-01*G0_1_0_1;
+    block[3] = -4.999999999999998e-01*G0_0_0_0 - 4.999999999999997e-01*G0_0_0_1;
     block[4] = 4.999999999999998e-01*G0_0_0_0;
-    block[5] = 4.999999999999997e-01*G0_0_1_0;
-    block[6] = -4.999999999999997e-01*G0_1_0_0 - 4.999999999999996e-01*G0_1_1_0;
+    block[5] = 4.999999999999997e-01*G0_0_0_1;
+    block[6] = -4.999999999999997e-01*G0_1_0_0 - 4.999999999999996e-01*G0_1_0_1;
     block[7] = 4.999999999999997e-01*G0_1_0_0;
-    block[8] = 4.999999999999996e-01*G0_1_1_0;
+    block[8] = 4.999999999999996e-01*G0_1_0_1;
   }
 
 };
