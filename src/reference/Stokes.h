@@ -131,14 +131,14 @@ public:
       components[14] = 2;
     }
   
-    void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+    void vertexeval(real values[], unsigned int vertex, const real x[], const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
-      values[0] = x(vertex);
+      values[0] = x[vertex];
       int offset = mesh.noNodes() + mesh.noEdges();
-      values[1] = x(offset + vertex);
+      values[1] = x[offset + vertex];
       offset = offset + mesh.noNodes() + mesh.noEdges();
-      values[2] = x(offset + vertex);
+      values[2] = x[offset + vertex];
     }
   
     const FiniteElement& operator[] (unsigned int i) const
@@ -244,12 +244,12 @@ public:
         components[11] = 1;
       }
     
-      void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+      void vertexeval(real values[], unsigned int vertex, const real x[], const Mesh& mesh) const
       {
         // FIXME: Temporary fix for Lagrange elements
-        values[0] = x(vertex);
+        values[0] = x[vertex];
         int offset = mesh.noNodes() + mesh.noEdges();
-        values[1] = x(offset + vertex);
+        values[1] = x[offset + vertex];
       }
     
       const FiniteElement& operator[] (unsigned int i) const
@@ -329,10 +329,10 @@ public:
         components[2] = 0;
       }
     
-      void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+      void vertexeval(real values[], unsigned int vertex, const real x[], const Mesh& mesh) const
       {
         // FIXME: Temporary fix for Lagrange elements
-        values[0] = x(vertex);
+        values[0] = x[vertex];
       }
     
       const FiniteElement& operator[] (unsigned int i) const
@@ -460,14 +460,14 @@ public:
       components[14] = 2;
     }
   
-    void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+    void vertexeval(real values[], unsigned int vertex, const real x[], const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
-      values[0] = x(vertex);
+      values[0] = x[vertex];
       int offset = mesh.noNodes() + mesh.noEdges();
-      values[1] = x(offset + vertex);
+      values[1] = x[offset + vertex];
       offset = offset + mesh.noNodes() + mesh.noEdges();
-      values[2] = x(offset + vertex);
+      values[2] = x[offset + vertex];
     }
   
     const FiniteElement& operator[] (unsigned int i) const
@@ -573,12 +573,12 @@ public:
         components[11] = 1;
       }
     
-      void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+      void vertexeval(real values[], unsigned int vertex, const real x[], const Mesh& mesh) const
       {
         // FIXME: Temporary fix for Lagrange elements
-        values[0] = x(vertex);
+        values[0] = x[vertex];
         int offset = mesh.noNodes() + mesh.noEdges();
-        values[1] = x(offset + vertex);
+        values[1] = x[offset + vertex];
       }
     
       const FiniteElement& operator[] (unsigned int i) const
@@ -658,10 +658,10 @@ public:
         components[2] = 0;
       }
     
-      void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+      void vertexeval(real values[], unsigned int vertex, const real x[], const Mesh& mesh) const
       {
         // FIXME: Temporary fix for Lagrange elements
-        values[0] = x(vertex);
+        values[0] = x[vertex];
       }
     
       const FiniteElement& operator[] (unsigned int i) const
@@ -1055,14 +1055,14 @@ public:
       components[14] = 2;
     }
   
-    void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+    void vertexeval(real values[], unsigned int vertex, const real x[], const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
-      values[0] = x(vertex);
+      values[0] = x[vertex];
       int offset = mesh.noNodes() + mesh.noEdges();
-      values[1] = x(offset + vertex);
+      values[1] = x[offset + vertex];
       offset = offset + mesh.noNodes() + mesh.noEdges();
-      values[2] = x(offset + vertex);
+      values[2] = x[offset + vertex];
     }
   
     const FiniteElement& operator[] (unsigned int i) const
@@ -1168,12 +1168,12 @@ public:
         components[11] = 1;
       }
     
-      void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+      void vertexeval(real values[], unsigned int vertex, const real x[], const Mesh& mesh) const
       {
         // FIXME: Temporary fix for Lagrange elements
-        values[0] = x(vertex);
+        values[0] = x[vertex];
         int offset = mesh.noNodes() + mesh.noEdges();
-        values[1] = x(offset + vertex);
+        values[1] = x[offset + vertex];
       }
     
       const FiniteElement& operator[] (unsigned int i) const
@@ -1253,10 +1253,10 @@ public:
         components[2] = 0;
       }
     
-      void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+      void vertexeval(real values[], unsigned int vertex, const real x[], const Mesh& mesh) const
       {
         // FIXME: Temporary fix for Lagrange elements
-        values[0] = x(vertex);
+        values[0] = x[vertex];
       }
     
       const FiniteElement& operator[] (unsigned int i) const
@@ -1372,12 +1372,12 @@ public:
       components[11] = 1;
     }
   
-    void vertexeval(real values[], unsigned int vertex, const Vector& x, const Mesh& mesh) const
+    void vertexeval(real values[], unsigned int vertex, const real x[], const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
-      values[0] = x(vertex);
+      values[0] = x[vertex];
       int offset = mesh.noNodes() + mesh.noEdges();
-      values[1] = x(offset + vertex);
+      values[1] = x[offset + vertex];
     }
   
     const FiniteElement& operator[] (unsigned int i) const
