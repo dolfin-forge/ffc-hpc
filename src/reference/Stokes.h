@@ -145,6 +145,11 @@ public:
     {
       return *subelements[i];
     }
+  
+    FiniteElement& operator[] (unsigned int i)
+    {
+      return *subelements[i];
+    }
     
   private:
     
@@ -256,6 +261,11 @@ public:
       {
         return *this;
       }
+    
+      FiniteElement& operator[] (unsigned int i)
+      {
+        return *this;
+      }
       
     private:
     
@@ -336,6 +346,11 @@ public:
       }
     
       const FiniteElement& operator[] (unsigned int i) const
+      {
+        return *this;
+      }
+    
+      FiniteElement& operator[] (unsigned int i)
       {
         return *this;
       }
@@ -474,6 +489,11 @@ public:
     {
       return *subelements[i];
     }
+  
+    FiniteElement& operator[] (unsigned int i)
+    {
+      return *subelements[i];
+    }
     
   private:
     
@@ -585,6 +605,11 @@ public:
       {
         return *this;
       }
+    
+      FiniteElement& operator[] (unsigned int i)
+      {
+        return *this;
+      }
       
     private:
     
@@ -665,6 +690,11 @@ public:
       }
     
       const FiniteElement& operator[] (unsigned int i) const
+      {
+        return *this;
+      }
+    
+      FiniteElement& operator[] (unsigned int i)
       {
         return *this;
       }
@@ -1069,6 +1099,11 @@ public:
     {
       return *subelements[i];
     }
+  
+    FiniteElement& operator[] (unsigned int i)
+    {
+      return *subelements[i];
+    }
     
   private:
     
@@ -1180,6 +1215,11 @@ public:
       {
         return *this;
       }
+    
+      FiniteElement& operator[] (unsigned int i)
+      {
+        return *this;
+      }
       
     private:
     
@@ -1260,6 +1300,11 @@ public:
       }
     
       const FiniteElement& operator[] (unsigned int i) const
+      {
+        return *this;
+      }
+    
+      FiniteElement& operator[] (unsigned int i)
       {
         return *this;
       }
@@ -1381,6 +1426,11 @@ public:
     }
   
     const FiniteElement& operator[] (unsigned int i) const
+    {
+      return *this;
+    }
+  
+    FiniteElement& operator[] (unsigned int i)
     {
       return *this;
     }

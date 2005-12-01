@@ -101,6 +101,11 @@ public:
     {
       return *this;
     }
+  
+    FiniteElement& operator[] (unsigned int i)
+    {
+      return *this;
+    }
     
   private:
   
