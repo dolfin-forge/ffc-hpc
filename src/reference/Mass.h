@@ -749,6 +749,9 @@ public:
     block[399] = 1.607142857142855e-02*G0_;
   }
 
+  // No contribution from the boundary
+  void eval(real block[], const AffineMap& map, unsigned int boundary) const {}   
+
 };
 
 } }
