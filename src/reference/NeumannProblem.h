@@ -30,7 +30,8 @@ public:
   
     TestElement() : dolfin::FiniteElement(), tensordims(0), subelements(0)
     {
-      // Element is scalar, don't need to initialize tensordims
+      tensordims = new unsigned int [1];
+      tensordims[0] = 2;
   
       // Element is simple, don't need to initialize subelements
     }
@@ -48,7 +49,7 @@ public:
   
     inline unsigned int spacedim() const
     {
-      return 3;
+      return 6;
     }
   
     inline unsigned int shapedim() const
@@ -58,8 +59,8 @@ public:
   
     inline unsigned int tensordim(unsigned int i) const
     {
-      dolfin_error("Element is scalar.");
-      return 0;
+      dolfin_assert(i < 1);
+      return tensordims[i];
     }
   
     inline unsigned int elementdim() const
@@ -69,7 +70,7 @@ public:
   
     inline unsigned int rank() const
     {
-      return 0;
+      return 1;
     }
   
     void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
@@ -77,6 +78,10 @@ public:
       nodes[0] = cell.vertexID(0);
       nodes[1] = cell.vertexID(1);
       nodes[2] = cell.vertexID(2);
+      int offset = mesh.numVertices();
+      nodes[3] = offset + cell.vertexID(0);
+      nodes[4] = offset + cell.vertexID(1);
+      nodes[5] = offset + cell.vertexID(2);
     }
   
     void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
@@ -84,15 +89,23 @@ public:
       points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
       points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
       points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
+      points[3] = map(0.000000000000000e+00, 0.000000000000000e+00);
+      points[4] = map(1.000000000000000e+00, 0.000000000000000e+00);
+      points[5] = map(0.000000000000000e+00, 1.000000000000000e+00);
       components[0] = 0;
       components[1] = 0;
       components[2] = 0;
+      components[3] = 1;
+      components[4] = 1;
+      components[5] = 1;
     }
   
     void vertexeval(real values[], unsigned int vertex, const real x[], const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
       values[0] = x[vertex];
+      int offset = mesh.numVertices();
+      values[1] = x[offset + vertex];
     }
   
     const FiniteElement& operator[] (unsigned int i) const
@@ -107,7 +120,7 @@ public:
   
     FiniteElementSpec spec() const
     {
-      FiniteElementSpec s("Lagrange", "triangle", 1);
+      FiniteElementSpec s("Vector Lagrange", "triangle", 1, 2);
       return s;
     }
     
@@ -124,7 +137,8 @@ public:
   
     TrialElement() : dolfin::FiniteElement(), tensordims(0), subelements(0)
     {
-      // Element is scalar, don't need to initialize tensordims
+      tensordims = new unsigned int [1];
+      tensordims[0] = 2;
   
       // Element is simple, don't need to initialize subelements
     }
@@ -142,7 +156,7 @@ public:
   
     inline unsigned int spacedim() const
     {
-      return 3;
+      return 6;
     }
   
     inline unsigned int shapedim() const
@@ -152,8 +166,8 @@ public:
   
     inline unsigned int tensordim(unsigned int i) const
     {
-      dolfin_error("Element is scalar.");
-      return 0;
+      dolfin_assert(i < 1);
+      return tensordims[i];
     }
   
     inline unsigned int elementdim() const
@@ -163,7 +177,7 @@ public:
   
     inline unsigned int rank() const
     {
-      return 0;
+      return 1;
     }
   
     void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
@@ -171,6 +185,10 @@ public:
       nodes[0] = cell.vertexID(0);
       nodes[1] = cell.vertexID(1);
       nodes[2] = cell.vertexID(2);
+      int offset = mesh.numVertices();
+      nodes[3] = offset + cell.vertexID(0);
+      nodes[4] = offset + cell.vertexID(1);
+      nodes[5] = offset + cell.vertexID(2);
     }
   
     void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
@@ -178,15 +196,23 @@ public:
       points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
       points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
       points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
+      points[3] = map(0.000000000000000e+00, 0.000000000000000e+00);
+      points[4] = map(1.000000000000000e+00, 0.000000000000000e+00);
+      points[5] = map(0.000000000000000e+00, 1.000000000000000e+00);
       components[0] = 0;
       components[1] = 0;
       components[2] = 0;
+      components[3] = 1;
+      components[4] = 1;
+      components[5] = 1;
     }
   
     void vertexeval(real values[], unsigned int vertex, const real x[], const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
       values[0] = x[vertex];
+      int offset = mesh.numVertices();
+      values[1] = x[offset + vertex];
     }
   
     const FiniteElement& operator[] (unsigned int i) const
@@ -201,7 +227,7 @@ public:
   
     FiniteElementSpec spec() const
     {
-      FiniteElementSpec s("Lagrange", "triangle", 1);
+      FiniteElementSpec s("Vector Lagrange", "triangle", 1, 2);
       return s;
     }
     
@@ -228,21 +254,52 @@ public:
     const real G0_0_1 = map.det*map.g00*map.g10 + map.det*map.g01*map.g11;
     const real G0_1_0 = map.det*map.g10*map.g00 + map.det*map.g11*map.g01;
     const real G0_1_1 = map.det*map.g10*map.g10 + map.det*map.g11*map.g11;
+    const real G1_0_0 = map.det*map.g00*map.g00 + map.det*map.g01*map.g01;
+    const real G1_0_1 = map.det*map.g00*map.g10 + map.det*map.g01*map.g11;
+    const real G1_1_0 = map.det*map.g10*map.g00 + map.det*map.g11*map.g01;
+    const real G1_1_1 = map.det*map.g10*map.g10 + map.det*map.g11*map.g11;
 
     // Compute element tensor
     block[0] = 4.999999999999998e-01*G0_0_0 + 4.999999999999997e-01*G0_0_1 + 4.999999999999997e-01*G0_1_0 + 4.999999999999996e-01*G0_1_1;
     block[1] = -4.999999999999998e-01*G0_0_0 - 4.999999999999997e-01*G0_1_0;
     block[2] = -4.999999999999997e-01*G0_0_1 - 4.999999999999996e-01*G0_1_1;
-    block[3] = -4.999999999999998e-01*G0_0_0 - 4.999999999999997e-01*G0_0_1;
-    block[4] = 4.999999999999998e-01*G0_0_0;
-    block[5] = 4.999999999999997e-01*G0_0_1;
-    block[6] = -4.999999999999997e-01*G0_1_0 - 4.999999999999996e-01*G0_1_1;
-    block[7] = 4.999999999999997e-01*G0_1_0;
-    block[8] = 4.999999999999996e-01*G0_1_1;
+    block[3] = 0.000000000000000e+00;
+    block[4] = 0.000000000000000e+00;
+    block[5] = 0.000000000000000e+00;
+    block[6] = -4.999999999999998e-01*G0_0_0 - 4.999999999999997e-01*G0_0_1;
+    block[7] = 4.999999999999998e-01*G0_0_0;
+    block[8] = 4.999999999999997e-01*G0_0_1;
+    block[9] = 0.000000000000000e+00;
+    block[10] = 0.000000000000000e+00;
+    block[11] = 0.000000000000000e+00;
+    block[12] = -4.999999999999997e-01*G0_1_0 - 4.999999999999996e-01*G0_1_1;
+    block[13] = 4.999999999999997e-01*G0_1_0;
+    block[14] = 4.999999999999996e-01*G0_1_1;
+    block[15] = 0.000000000000000e+00;
+    block[16] = 0.000000000000000e+00;
+    block[17] = 0.000000000000000e+00;
+    block[18] = 0.000000000000000e+00;
+    block[19] = 0.000000000000000e+00;
+    block[20] = 0.000000000000000e+00;
+    block[21] = 4.999999999999998e-01*G1_0_0 + 4.999999999999997e-01*G1_0_1 + 4.999999999999997e-01*G1_1_0 + 4.999999999999996e-01*G1_1_1;
+    block[22] = -4.999999999999998e-01*G1_0_0 - 4.999999999999997e-01*G1_1_0;
+    block[23] = -4.999999999999997e-01*G1_0_1 - 4.999999999999996e-01*G1_1_1;
+    block[24] = 0.000000000000000e+00;
+    block[25] = 0.000000000000000e+00;
+    block[26] = 0.000000000000000e+00;
+    block[27] = -4.999999999999998e-01*G1_0_0 - 4.999999999999997e-01*G1_0_1;
+    block[28] = 4.999999999999998e-01*G1_0_0;
+    block[29] = 4.999999999999997e-01*G1_0_1;
+    block[30] = 0.000000000000000e+00;
+    block[31] = 0.000000000000000e+00;
+    block[32] = 0.000000000000000e+00;
+    block[33] = -4.999999999999997e-01*G1_1_0 - 4.999999999999996e-01*G1_1_1;
+    block[34] = 4.999999999999997e-01*G1_1_0;
+    block[35] = 4.999999999999996e-01*G1_1_1;
   }
 
   // No contribution from the boundary
-  void eval(real block[], const AffineMap& map, unsigned int boundary) const {}   
+  void eval(real block[], const AffineMap& map, unsigned int facet) const {}   
 
 };
 
@@ -259,7 +316,8 @@ public:
   
     TestElement() : dolfin::FiniteElement(), tensordims(0), subelements(0)
     {
-      // Element is scalar, don't need to initialize tensordims
+      tensordims = new unsigned int [1];
+      tensordims[0] = 2;
   
       // Element is simple, don't need to initialize subelements
     }
@@ -277,7 +335,7 @@ public:
   
     inline unsigned int spacedim() const
     {
-      return 3;
+      return 6;
     }
   
     inline unsigned int shapedim() const
@@ -287,8 +345,8 @@ public:
   
     inline unsigned int tensordim(unsigned int i) const
     {
-      dolfin_error("Element is scalar.");
-      return 0;
+      dolfin_assert(i < 1);
+      return tensordims[i];
     }
   
     inline unsigned int elementdim() const
@@ -298,7 +356,7 @@ public:
   
     inline unsigned int rank() const
     {
-      return 0;
+      return 1;
     }
   
     void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
@@ -306,6 +364,10 @@ public:
       nodes[0] = cell.vertexID(0);
       nodes[1] = cell.vertexID(1);
       nodes[2] = cell.vertexID(2);
+      int offset = mesh.numVertices();
+      nodes[3] = offset + cell.vertexID(0);
+      nodes[4] = offset + cell.vertexID(1);
+      nodes[5] = offset + cell.vertexID(2);
     }
   
     void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
@@ -313,15 +375,23 @@ public:
       points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
       points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
       points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
+      points[3] = map(0.000000000000000e+00, 0.000000000000000e+00);
+      points[4] = map(1.000000000000000e+00, 0.000000000000000e+00);
+      points[5] = map(0.000000000000000e+00, 1.000000000000000e+00);
       components[0] = 0;
       components[1] = 0;
       components[2] = 0;
+      components[3] = 1;
+      components[4] = 1;
+      components[5] = 1;
     }
   
     void vertexeval(real values[], unsigned int vertex, const real x[], const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
       values[0] = x[vertex];
+      int offset = mesh.numVertices();
+      values[1] = x[offset + vertex];
     }
   
     const FiniteElement& operator[] (unsigned int i) const
@@ -336,7 +406,7 @@ public:
   
     FiniteElementSpec spec() const
     {
-      FiniteElementSpec s("Lagrange", "triangle", 1);
+      FiniteElementSpec s("Vector Lagrange", "triangle", 1, 2);
       return s;
     }
     
@@ -353,7 +423,8 @@ public:
   
     FunctionElement_0() : dolfin::FiniteElement(), tensordims(0), subelements(0)
     {
-      // Element is scalar, don't need to initialize tensordims
+      tensordims = new unsigned int [1];
+      tensordims[0] = 2;
   
       // Element is simple, don't need to initialize subelements
     }
@@ -371,7 +442,7 @@ public:
   
     inline unsigned int spacedim() const
     {
-      return 3;
+      return 6;
     }
   
     inline unsigned int shapedim() const
@@ -381,8 +452,8 @@ public:
   
     inline unsigned int tensordim(unsigned int i) const
     {
-      dolfin_error("Element is scalar.");
-      return 0;
+      dolfin_assert(i < 1);
+      return tensordims[i];
     }
   
     inline unsigned int elementdim() const
@@ -392,7 +463,7 @@ public:
   
     inline unsigned int rank() const
     {
-      return 0;
+      return 1;
     }
   
     void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
@@ -400,6 +471,10 @@ public:
       nodes[0] = cell.vertexID(0);
       nodes[1] = cell.vertexID(1);
       nodes[2] = cell.vertexID(2);
+      int offset = mesh.numVertices();
+      nodes[3] = offset + cell.vertexID(0);
+      nodes[4] = offset + cell.vertexID(1);
+      nodes[5] = offset + cell.vertexID(2);
     }
   
     void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
@@ -407,15 +482,23 @@ public:
       points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
       points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
       points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
+      points[3] = map(0.000000000000000e+00, 0.000000000000000e+00);
+      points[4] = map(1.000000000000000e+00, 0.000000000000000e+00);
+      points[5] = map(0.000000000000000e+00, 1.000000000000000e+00);
       components[0] = 0;
       components[1] = 0;
       components[2] = 0;
+      components[3] = 1;
+      components[4] = 1;
+      components[5] = 1;
     }
   
     void vertexeval(real values[], unsigned int vertex, const real x[], const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
       values[0] = x[vertex];
+      int offset = mesh.numVertices();
+      values[1] = x[offset + vertex];
     }
   
     const FiniteElement& operator[] (unsigned int i) const
@@ -430,7 +513,7 @@ public:
   
     FiniteElementSpec spec() const
     {
-      FiniteElementSpec s("Lagrange", "triangle", 1);
+      FiniteElementSpec s("Vector Lagrange", "triangle", 1, 2);
       return s;
     }
     
@@ -447,7 +530,8 @@ public:
   
     FunctionElement_1() : dolfin::FiniteElement(), tensordims(0), subelements(0)
     {
-      // Element is scalar, don't need to initialize tensordims
+      tensordims = new unsigned int [1];
+      tensordims[0] = 2;
   
       // Element is simple, don't need to initialize subelements
     }
@@ -465,7 +549,7 @@ public:
   
     inline unsigned int spacedim() const
     {
-      return 3;
+      return 6;
     }
   
     inline unsigned int shapedim() const
@@ -475,8 +559,8 @@ public:
   
     inline unsigned int tensordim(unsigned int i) const
     {
-      dolfin_error("Element is scalar.");
-      return 0;
+      dolfin_assert(i < 1);
+      return tensordims[i];
     }
   
     inline unsigned int elementdim() const
@@ -486,7 +570,7 @@ public:
   
     inline unsigned int rank() const
     {
-      return 0;
+      return 1;
     }
   
     void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
@@ -494,6 +578,10 @@ public:
       nodes[0] = cell.vertexID(0);
       nodes[1] = cell.vertexID(1);
       nodes[2] = cell.vertexID(2);
+      int offset = mesh.numVertices();
+      nodes[3] = offset + cell.vertexID(0);
+      nodes[4] = offset + cell.vertexID(1);
+      nodes[5] = offset + cell.vertexID(2);
     }
   
     void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
@@ -501,15 +589,23 @@ public:
       points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
       points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
       points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
+      points[3] = map(0.000000000000000e+00, 0.000000000000000e+00);
+      points[4] = map(1.000000000000000e+00, 0.000000000000000e+00);
+      points[5] = map(0.000000000000000e+00, 1.000000000000000e+00);
       components[0] = 0;
       components[1] = 0;
       components[2] = 0;
+      components[3] = 1;
+      components[4] = 1;
+      components[5] = 1;
     }
   
     void vertexeval(real values[], unsigned int vertex, const real x[], const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
       values[0] = x[vertex];
+      int offset = mesh.numVertices();
+      values[1] = x[offset + vertex];
     }
   
     const FiniteElement& operator[] (unsigned int i) const
@@ -524,7 +620,7 @@ public:
   
     FiniteElementSpec spec() const
     {
-      FiniteElementSpec s("Lagrange", "triangle", 1);
+      FiniteElementSpec s("Vector Lagrange", "triangle", 1, 2);
       return s;
     }
     
@@ -551,40 +647,75 @@ public:
     const real c0_0 = c[0][0];
     const real c0_1 = c[0][1];
     const real c0_2 = c[0][2];
-    const real c1_0 = c[1][0];
-    const real c1_1 = c[1][1];
-    const real c1_2 = c[1][2];
+    const real c0_3 = c[0][3];
+    const real c0_4 = c[0][4];
+    const real c0_5 = c[0][5];
 
     // Compute geometry tensors
     const real G0_0 = map.det*c0_0;
     const real G0_1 = map.det*c0_1;
     const real G0_2 = map.det*c0_2;
+    const real G0_3 = map.det*c0_3;
+    const real G0_4 = map.det*c0_4;
+    const real G0_5 = map.det*c0_5;
 
     // Compute element tensor
-    block[0] = 8.333333333333318e-02*G0_0 + 4.166666666666659e-02*G0_1 + 4.166666666666658e-02*G0_2;
+    block[0] = 8.333333333333318e-02*G0_0 + 4.166666666666659e-02*G0_1 + 4.166666666666657e-02*G0_2;
     block[1] = 4.166666666666659e-02*G0_0 + 8.333333333333318e-02*G0_1 + 4.166666666666659e-02*G0_2;
-    block[2] = 4.166666666666658e-02*G0_0 + 4.166666666666659e-02*G0_1 + 8.333333333333316e-02*G0_2;
+    block[2] = 4.166666666666657e-02*G0_0 + 4.166666666666659e-02*G0_1 + 8.333333333333316e-02*G0_2;
+    block[3] = 8.333333333333318e-02*G0_3 + 4.166666666666659e-02*G0_4 + 4.166666666666657e-02*G0_5;
+    block[4] = 4.166666666666659e-02*G0_3 + 8.333333333333318e-02*G0_4 + 4.166666666666659e-02*G0_5;
+    block[5] = 4.166666666666657e-02*G0_3 + 4.166666666666659e-02*G0_4 + 8.333333333333316e-02*G0_5;
   }
 
-  void eval(real block[], const AffineMap& map, unsigned int boundary) const
+  void eval(real block[], const AffineMap& map, unsigned int facet) const
   {
     // Compute coefficients
-    const real c0_0 = c[0][0];
-    const real c0_1 = c[0][1];
-    const real c0_2 = c[0][2];
     const real c1_0 = c[1][0];
     const real c1_1 = c[1][1];
     const real c1_2 = c[1][2];
+    const real c1_3 = c[1][3];
+    const real c1_4 = c[1][4];
+    const real c1_5 = c[1][5];
 
     // Compute geometry tensors
     const real G0_0 = map.det*c1_0;
     const real G0_1 = map.det*c1_1;
     const real G0_2 = map.det*c1_2;
+    const real G0_3 = map.det*c1_3;
+    const real G0_4 = map.det*c1_4;
+    const real G0_5 = map.det*c1_5;
 
     // Compute element tensor
-    block[0] = 8.333333333333318e-02*G0_0 + 4.166666666666659e-02*G0_1 + 4.166666666666658e-02*G0_2;
-    block[1] = 4.166666666666659e-02*G0_0 + 8.333333333333318e-02*G0_1 + 4.166666666666659e-02*G0_2;
-    block[2] = 4.166666666666658e-02*G0_0 + 4.166666666666659e-02*G0_1 + 8.333333333333316e-02*G0_2;
+    switch ( facet )
+    {  
+    case 0: 
+      block[0] = 0.000000000000000e+00;
+      block[1] = 3.333333333333331e-01*G0_1 + 1.666666666666666e-01*G0_2;
+      block[2] = 1.666666666666666e-01*G0_1 + 3.333333333333330e-01*G0_2;
+      block[3] = 0.000000000000000e+00;
+      block[4] = 3.333333333333331e-01*G0_4 + 1.666666666666666e-01*G0_5;
+      block[5] = 1.666666666666666e-01*G0_4 + 3.333333333333330e-01*G0_5;
+      break; 
+ 
+    case 1: 
+      block[0] = 3.333333333333330e-01*G0_0 + 1.666666666666665e-01*G0_2;
+      block[1] = 0.000000000000000e+00;
+      block[2] = 1.666666666666665e-01*G0_0 + 3.333333333333330e-01*G0_2;
+      block[3] = 3.333333333333330e-01*G0_3 + 1.666666666666665e-01*G0_5;
+      block[4] = 0.000000000000000e+00;
+      block[5] = 1.666666666666665e-01*G0_3 + 3.333333333333330e-01*G0_5;
+      break; 
+ 
+    case 2: 
+      block[0] = 3.333333333333330e-01*G0_0 + 1.666666666666665e-01*G0_1;
+      block[1] = 1.666666666666665e-01*G0_0 + 3.333333333333330e-01*G0_1;
+      block[2] = 0.000000000000000e+00;
+      block[3] = 3.333333333333330e-01*G0_3 + 1.666666666666665e-01*G0_4;
+      block[4] = 1.666666666666665e-01*G0_3 + 3.333333333333330e-01*G0_4;
+      block[5] = 0.000000000000000e+00;
+      break; 
+    } 
   }
 
 };
