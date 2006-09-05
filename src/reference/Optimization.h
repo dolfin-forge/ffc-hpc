@@ -115,10 +115,10 @@ public:
       components[9] = 0;
     }
   
-    void vertexeval(real values[], unsigned int vertex, const real x[], const Mesh& mesh) const
+    void vertexeval(uint vertex_nodes[], unsigned int vertex, const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
-      values[0] = x[vertex];
+      vertex_nodes[0] = vertex;
     }
   
     const FiniteElement& operator[] (unsigned int i) const
@@ -236,10 +236,10 @@ public:
       components[9] = 0;
     }
   
-    void vertexeval(real values[], unsigned int vertex, const real x[], const Mesh& mesh) const
+    void vertexeval(uint vertex_nodes[], unsigned int vertex, const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
-      values[0] = x[vertex];
+      vertex_nodes[0] = vertex;
     }
   
     const FiniteElement& operator[] (unsigned int i) const
@@ -284,62 +284,22 @@ public:
 
     // Compute element tensor
     block[73] = 1.687500000000000e-01*G0_0_1 + 1.687500000000000e-01*G0_1_0 + 3.375000000000000e-01*G0_1_1;
-    block[16] = -3.750000000000000e-02*G0_0_0;
     block[37] = block[73];
     block[85] = -block[73] + 3.375000000000000e-01*G0_1_1;
     block[58] = block[85];
-    block[90] = 0.0;
-    block[11] = 4.250000000000000e-01*G0_0_0;
     block[75] = block[85];
-    block[31] = -block[16] + 7.125000000000000e-01*G0_1_0;
     block[99] = 4.050000000000000e+00*G0_0_0 + 2.025000000000000e+00*G0_0_1 + 2.025000000000000e+00*G0_1_0 + 4.050000000000000e+00*G0_1_1;
     block[78] = -block[73] + -1.350000000000000e+00*G0_0_0 + -1.012500000000000e+00*G0_1_0;
-    block[21] = 8.750000000000001e-02*G0_1_0;
-    block[1] = -block[21] + -8.750000000000001e-02*G0_0_0;
     block[94] = -5.999999999999999e+00*block[73];
-    block[51] = block[16];
-    block[15] = block[16];
-    block[22] = 4.250000000000000e-01*G0_1_1;
     block[86] = block[85];
-    block[41] = -block[16] + -3.000000000000000e-01*G0_1_0;
     block[97] = block[94];
-    block[71] = -block[41] + 3.750000000000000e-01*G0_0_0;
     block[83] = -5.000000000000000e+00*block[73];
-    block[92] = 0.0;
-    block[61] = block[16];
     block[57] = block[85];
     block[74] = block[73];
-    block[13] = -block[16] + 7.125000000000000e-01*G0_0_1;
     block[48] = block[73];
-    block[28] = -3.750000000000000e-02*G0_1_1;
-    block[32] = -block[28] + -3.000000000000000e-01*G0_0_1;
-    block[82] = block[28];
-    block[72] = block[28];
-    block[27] = block[28];
-    block[30] = block[28] + -3.750000000000000e-02*G0_0_0 + -3.750000000000000e-02*G0_0_1 + -3.750000000000000e-02*G0_1_0;
-    block[7] = -block[30] + -7.125000000000000e-01*G0_0_0 + -7.125000000000000e-01*G0_1_0;
-    block[40] = block[30];
-    block[4] = block[30];
-    block[60] = -block[30] + -7.125000000000000e-01*G0_1_0 + -7.125000000000000e-01*G0_1_1;
-    block[5] = -block[30] + 3.000000000000000e-01*G0_0_1 + 3.000000000000000e-01*G0_1_1;
-    block[8] = -block[30] + 3.000000000000000e-01*G0_0_0 + 3.000000000000000e-01*G0_1_0;
-    block[80] = -block[30] + 3.000000000000000e-01*G0_0_0 + 3.000000000000000e-01*G0_0_1;
-    block[62] = -block[32] + 3.750000000000000e-01*G0_1_1;
-    block[50] = -block[30] + 3.000000000000000e-01*G0_1_0 + 3.000000000000000e-01*G0_1_1;
-    block[14] = -block[16] + -3.000000000000000e-01*G0_0_1;
-    block[23] = -block[28] + -3.000000000000000e-01*G0_1_0;
-    block[26] = -block[23] + 3.750000000000000e-01*G0_1_1;
-    block[19] = 0.0;
     block[87] = -block[73] + -1.350000000000000e+00*G0_0_0 + -1.012500000000000e+00*G0_0_1;
-    block[42] = -block[28] + 7.125000000000000e-01*G0_0_1;
-    block[70] = -block[30] + -7.125000000000000e-01*G0_0_0 + -7.125000000000000e-01*G0_0_1;
     block[68] = block[85];
-    block[6] = -block[30] + -7.125000000000000e-01*G0_0_1 + -7.125000000000000e-01*G0_1_1;
-    block[17] = -block[14] + 3.750000000000000e-01*G0_0_0;
-    block[9] = 0.0;
     block[34] = -block[73] + -3.375000000000000e-01*G0_0_0 + 1.012500000000000e+00*G0_0_1;
-    block[24] = -block[28] + 7.125000000000000e-01*G0_1_0;
-    block[25] = -block[24] + -6.375000000000001e-01*G0_1_1;
     block[84] = block[73];
     block[59] = -block[94] + -2.025000000000000e+00*G0_1_1;
     block[69] = -block[59] + -2.025000000000000e+00*G0_0_0;
@@ -359,18 +319,58 @@ public:
     block[65] = -block[46] + -1.012500000000000e+00*G0_0_1 + -1.350000000000000e+00*G0_1_1;
     block[53] = block[46];
     block[47] = block[73];
-    block[91] = 0.0;
+    block[91] = block[59] + -1.012500000000000e+00*G0_0_1 + -1.012500000000000e+00*G0_1_0;
+    block[16] = block[91] + -3.750000000000000e-02*G0_0_0;
+    block[90] = block[91];
+    block[11] = block[91] + 4.250000000000000e-01*G0_0_0;
+    block[31] = -block[16] + 7.125000000000000e-01*G0_1_0;
+    block[21] = block[91] + 8.750000000000001e-02*G0_1_0;
+    block[1] = -block[21] + -8.750000000000001e-02*G0_0_0;
+    block[51] = block[16];
+    block[15] = block[16];
+    block[22] = block[91] + 4.250000000000000e-01*G0_1_1;
+    block[41] = -block[16] + -3.000000000000000e-01*G0_1_0;
+    block[71] = -block[41] + 3.750000000000000e-01*G0_0_0;
+    block[92] = block[91];
+    block[61] = block[16];
+    block[13] = -block[16] + 7.125000000000000e-01*G0_0_1;
+    block[28] = block[91] + -3.750000000000000e-02*G0_1_1;
+    block[32] = -block[28] + -3.000000000000000e-01*G0_0_1;
+    block[82] = block[28];
+    block[72] = block[28];
+    block[27] = block[28];
+    block[30] = block[28] + -3.750000000000000e-02*G0_0_0 + -3.750000000000000e-02*G0_0_1 + -3.750000000000000e-02*G0_1_0;
+    block[7] = -block[30] + -7.125000000000000e-01*G0_0_0 + -7.125000000000000e-01*G0_1_0;
+    block[40] = block[30];
+    block[4] = block[30];
+    block[60] = -block[30] + -7.125000000000000e-01*G0_1_0 + -7.125000000000000e-01*G0_1_1;
+    block[5] = -block[30] + 3.000000000000000e-01*G0_0_1 + 3.000000000000000e-01*G0_1_1;
+    block[8] = -block[30] + 3.000000000000000e-01*G0_0_0 + 3.000000000000000e-01*G0_1_0;
+    block[80] = -block[30] + 3.000000000000000e-01*G0_0_0 + 3.000000000000000e-01*G0_0_1;
+    block[62] = -block[32] + 3.750000000000000e-01*G0_1_1;
+    block[50] = -block[30] + 3.000000000000000e-01*G0_1_0 + 3.000000000000000e-01*G0_1_1;
+    block[14] = -block[16] + -3.000000000000000e-01*G0_0_1;
+    block[23] = -block[28] + -3.000000000000000e-01*G0_1_0;
+    block[26] = -block[23] + 3.750000000000000e-01*G0_1_1;
+    block[19] = block[91];
+    block[42] = -block[28] + 7.125000000000000e-01*G0_0_1;
+    block[70] = -block[30] + -7.125000000000000e-01*G0_0_0 + -7.125000000000000e-01*G0_0_1;
+    block[6] = -block[30] + -7.125000000000000e-01*G0_0_1 + -7.125000000000000e-01*G0_1_1;
+    block[17] = -block[14] + 3.750000000000000e-01*G0_0_0;
+    block[9] = block[91];
+    block[24] = -block[28] + 7.125000000000000e-01*G0_1_0;
+    block[25] = -block[24] + -6.375000000000001e-01*G0_1_1;
     block[66] = -block[54] + 1.687500000000000e+00*G0_1_1;
     block[55] = block[66];
     block[56] = -block[46] + -1.012500000000000e+00*G0_1_0 + -1.350000000000000e+00*G0_1_1;
     block[77] = block[66];
     block[3] = block[30];
-    block[12] = 8.750000000000001e-02*G0_0_1;
+    block[12] = block[91] + 8.750000000000001e-02*G0_0_1;
     block[10] = -block[12] + -8.750000000000001e-02*G0_0_0;
     block[2] = -block[12] + -8.750000000000001e-02*G0_1_1;
     block[49] = block[94];
     block[33] = block[66];
-    block[29] = 0.0;
+    block[29] = block[91];
     block[81] = -block[31] + -6.375000000000001e-01*G0_0_0;
     block[44] = block[66];
     block[63] = block[46];
@@ -489,10 +489,10 @@ public:
       components[9] = 0;
     }
   
-    void vertexeval(real values[], unsigned int vertex, const real x[], const Mesh& mesh) const
+    void vertexeval(uint vertex_nodes[], unsigned int vertex, const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
-      values[0] = x[vertex];
+      vertex_nodes[0] = vertex;
     }
   
     const FiniteElement& operator[] (unsigned int i) const
@@ -610,10 +610,10 @@ public:
       components[9] = 0;
     }
   
-    void vertexeval(real values[], unsigned int vertex, const real x[], const Mesh& mesh) const
+    void vertexeval(uint vertex_nodes[], unsigned int vertex, const Mesh& mesh) const
     {
       // FIXME: Temporary fix for Lagrange elements
-      values[0] = x[vertex];
+      vertex_nodes[0] = vertex;
     }
   
     const FiniteElement& operator[] (unsigned int i) const
