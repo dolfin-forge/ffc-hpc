@@ -11,8 +11,10 @@
 #include <dolfin/AffineMap.h>
 #include <dolfin/FiniteElement.h>
 #include <dolfin/FiniteElementSpec.h>
-#include <dolfin/LinearForm.h>
 #include <dolfin/BilinearForm.h>
+#include <dolfin/LinearForm.h>
+#include <dolfin/Functional.h>
+#include <dolfin/FEM.h>
 
 namespace dolfin { namespace NeumannProblem {
 
@@ -22,19 +24,19 @@ namespace dolfin { namespace NeumannProblem {
 class BilinearForm : public dolfin::BilinearForm
 {
 public:
+
   class TestElement;
 
   class TrialElement;
 
-
   BilinearForm();
+  
 
   void eval(real block[], const AffineMap& map) const;
 
   void eval(real block[], const AffineMap& map, unsigned int facet) const;
 
 };
-
 
 class BilinearForm::TestElement : public dolfin::FiniteElement
 {
@@ -318,21 +320,21 @@ void BilinearForm::eval(real block[], const AffineMap& map, unsigned int facet) 
 class LinearForm : public dolfin::LinearForm
 {
 public:
+
   class TestElement;
 
   class FunctionElement_0;
 
   class FunctionElement_1;
 
-
   LinearForm(Function& w0, Function& w1);
+  
 
   void eval(real block[], const AffineMap& map) const;
 
   void eval(real block[], const AffineMap& map, unsigned int facet) const;
 
 };
-
 
 class LinearForm::TestElement : public dolfin::FiniteElement
 {
@@ -661,8 +663,8 @@ LinearForm::LinearForm(Function& w0, Function& w1) : dolfin::LinearForm(2)
   _test = new TestElement();
 
   // Add functions
-  add(w0, new FunctionElement_0());
-  add(w1, new FunctionElement_1());
+  initFunction(0, w0, new FunctionElement_0());
+  initFunction(1, w1, new FunctionElement_1());
 }
 
 void LinearForm::eval(real block[], const AffineMap& map) const

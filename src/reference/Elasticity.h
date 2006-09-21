@@ -11,8 +11,10 @@
 #include <dolfin/AffineMap.h>
 #include <dolfin/FiniteElement.h>
 #include <dolfin/FiniteElementSpec.h>
-#include <dolfin/LinearForm.h>
 #include <dolfin/BilinearForm.h>
+#include <dolfin/LinearForm.h>
+#include <dolfin/Functional.h>
+#include <dolfin/FEM.h>
 
 namespace dolfin { namespace Elasticity {
 
@@ -22,19 +24,19 @@ namespace dolfin { namespace Elasticity {
 class BilinearForm : public dolfin::BilinearForm
 {
 public:
+
   class TestElement;
 
   class TrialElement;
 
-
   BilinearForm();
+  
 
   void eval(real block[], const AffineMap& map) const;
 
   void eval(real block[], const AffineMap& map, unsigned int facet) const;
 
 };
-
 
 class BilinearForm::TestElement : public dolfin::FiniteElement
 {

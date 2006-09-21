@@ -11,8 +11,10 @@
 #include <dolfin/AffineMap.h>
 #include <dolfin/FiniteElement.h>
 #include <dolfin/FiniteElementSpec.h>
-#include <dolfin/LinearForm.h>
 #include <dolfin/BilinearForm.h>
+#include <dolfin/LinearForm.h>
+#include <dolfin/Functional.h>
+#include <dolfin/FEM.h>
 
 namespace dolfin { namespace NavierStokes {
 
@@ -22,21 +24,21 @@ namespace dolfin { namespace NavierStokes {
 class BilinearForm : public dolfin::BilinearForm
 {
 public:
+
   class TestElement;
 
   class TrialElement;
 
   class FunctionElement_0;
 
-
   BilinearForm(Function& w0);
+  
 
   void eval(real block[], const AffineMap& map) const;
 
   void eval(real block[], const AffineMap& map, unsigned int facet) const;
 
 };
-
 
 class BilinearForm::TestElement : public dolfin::FiniteElement
 {
@@ -431,7 +433,7 @@ BilinearForm::BilinearForm(Function& w0) : dolfin::BilinearForm(1)
   _trial = new TrialElement();
 
   // Add functions
-  add(w0, new FunctionElement_0());
+  initFunction(0, w0, new FunctionElement_0());
 }
 
 void BilinearForm::eval(real block[], const AffineMap& map) const
