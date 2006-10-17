@@ -97,16 +97,16 @@ public:
   {
     static unsigned int edge_reordering_0[2][2] = {{0, 1}, {1, 0}};
     int alignment = cell.edgeAlignment(0);
-    nodes[0] = 2*cell.edgeID(0) + edge_reordering_0[alignment][0];
-    nodes[1] = 2*cell.edgeID(0) + edge_reordering_0[alignment][1];
+    nodes[0] = 2*cell.connections(1)[0] + edge_reordering_0[alignment][0];
+    nodes[1] = 2*cell.connections(1)[0] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(1);
-    nodes[2] = 2*cell.edgeID(1) + edge_reordering_0[alignment][0];
-    nodes[3] = 2*cell.edgeID(1) + edge_reordering_0[alignment][1];
+    nodes[2] = 2*cell.connections(1)[1] + edge_reordering_0[alignment][0];
+    nodes[3] = 2*cell.connections(1)[1] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(2);
-    nodes[4] = 2*cell.edgeID(2) + edge_reordering_0[alignment][0];
-    nodes[5] = 2*cell.edgeID(2) + edge_reordering_0[alignment][1];
-    int offset = 2*mesh.numEdges();
-    nodes[6] = offset + cell.id();
+    nodes[4] = 2*cell.connections(1)[2] + edge_reordering_0[alignment][0];
+    nodes[5] = 2*cell.connections(1)[2] + edge_reordering_0[alignment][1];
+    int offset = 2*mesh.topology().size(1);
+    nodes[6] = offset + cell.index();
   }
 
   void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
@@ -119,7 +119,7 @@ public:
   {
     // FIXME: Temporary fix for Lagrange elements
     vertex_nodes[0] = vertex;
-    int offset = 2*mesh.numEdges();
+    int offset = 2*mesh.topology().size(1);
     vertex_nodes[1] = offset + vertex;
   }
 
@@ -194,14 +194,14 @@ public:
   {
     static unsigned int edge_reordering_0[2][2] = {{0, 1}, {1, 0}};
     int alignment = cell.edgeAlignment(0);
-    nodes[0] = 2*cell.edgeID(0) + edge_reordering_0[alignment][0];
-    nodes[1] = 2*cell.edgeID(0) + edge_reordering_0[alignment][1];
+    nodes[0] = 2*cell.connections(1)[0] + edge_reordering_0[alignment][0];
+    nodes[1] = 2*cell.connections(1)[0] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(1);
-    nodes[2] = 2*cell.edgeID(1) + edge_reordering_0[alignment][0];
-    nodes[3] = 2*cell.edgeID(1) + edge_reordering_0[alignment][1];
+    nodes[2] = 2*cell.connections(1)[1] + edge_reordering_0[alignment][0];
+    nodes[3] = 2*cell.connections(1)[1] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(2);
-    nodes[4] = 2*cell.edgeID(2) + edge_reordering_0[alignment][0];
-    nodes[5] = 2*cell.edgeID(2) + edge_reordering_0[alignment][1];
+    nodes[4] = 2*cell.connections(1)[2] + edge_reordering_0[alignment][0];
+    nodes[5] = 2*cell.connections(1)[2] + edge_reordering_0[alignment][1];
   }
 
   void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
@@ -287,7 +287,7 @@ public:
 
   void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
   {
-    nodes[0] = cell.id();
+    nodes[0] = cell.index();
   }
 
   void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
@@ -385,16 +385,16 @@ public:
   {
     static unsigned int edge_reordering_0[2][2] = {{0, 1}, {1, 0}};
     int alignment = cell.edgeAlignment(0);
-    nodes[0] = 2*cell.edgeID(0) + edge_reordering_0[alignment][0];
-    nodes[1] = 2*cell.edgeID(0) + edge_reordering_0[alignment][1];
+    nodes[0] = 2*cell.connections(1)[0] + edge_reordering_0[alignment][0];
+    nodes[1] = 2*cell.connections(1)[0] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(1);
-    nodes[2] = 2*cell.edgeID(1) + edge_reordering_0[alignment][0];
-    nodes[3] = 2*cell.edgeID(1) + edge_reordering_0[alignment][1];
+    nodes[2] = 2*cell.connections(1)[1] + edge_reordering_0[alignment][0];
+    nodes[3] = 2*cell.connections(1)[1] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(2);
-    nodes[4] = 2*cell.edgeID(2) + edge_reordering_0[alignment][0];
-    nodes[5] = 2*cell.edgeID(2) + edge_reordering_0[alignment][1];
-    int offset = 2*mesh.numEdges();
-    nodes[6] = offset + cell.id();
+    nodes[4] = 2*cell.connections(1)[2] + edge_reordering_0[alignment][0];
+    nodes[5] = 2*cell.connections(1)[2] + edge_reordering_0[alignment][1];
+    int offset = 2*mesh.topology().size(1);
+    nodes[6] = offset + cell.index();
   }
 
   void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
@@ -407,7 +407,7 @@ public:
   {
     // FIXME: Temporary fix for Lagrange elements
     vertex_nodes[0] = vertex;
-    int offset = 2*mesh.numEdges();
+    int offset = 2*mesh.topology().size(1);
     vertex_nodes[1] = offset + vertex;
   }
 
@@ -482,14 +482,14 @@ public:
   {
     static unsigned int edge_reordering_0[2][2] = {{0, 1}, {1, 0}};
     int alignment = cell.edgeAlignment(0);
-    nodes[0] = 2*cell.edgeID(0) + edge_reordering_0[alignment][0];
-    nodes[1] = 2*cell.edgeID(0) + edge_reordering_0[alignment][1];
+    nodes[0] = 2*cell.connections(1)[0] + edge_reordering_0[alignment][0];
+    nodes[1] = 2*cell.connections(1)[0] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(1);
-    nodes[2] = 2*cell.edgeID(1) + edge_reordering_0[alignment][0];
-    nodes[3] = 2*cell.edgeID(1) + edge_reordering_0[alignment][1];
+    nodes[2] = 2*cell.connections(1)[1] + edge_reordering_0[alignment][0];
+    nodes[3] = 2*cell.connections(1)[1] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(2);
-    nodes[4] = 2*cell.edgeID(2) + edge_reordering_0[alignment][0];
-    nodes[5] = 2*cell.edgeID(2) + edge_reordering_0[alignment][1];
+    nodes[4] = 2*cell.connections(1)[2] + edge_reordering_0[alignment][0];
+    nodes[5] = 2*cell.connections(1)[2] + edge_reordering_0[alignment][1];
   }
 
   void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
@@ -575,7 +575,7 @@ public:
 
   void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
   {
-    nodes[0] = cell.id();
+    nodes[0] = cell.index();
   }
 
   void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
@@ -778,16 +778,16 @@ public:
   {
     static unsigned int edge_reordering_0[2][2] = {{0, 1}, {1, 0}};
     int alignment = cell.edgeAlignment(0);
-    nodes[0] = 2*cell.edgeID(0) + edge_reordering_0[alignment][0];
-    nodes[1] = 2*cell.edgeID(0) + edge_reordering_0[alignment][1];
+    nodes[0] = 2*cell.connections(1)[0] + edge_reordering_0[alignment][0];
+    nodes[1] = 2*cell.connections(1)[0] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(1);
-    nodes[2] = 2*cell.edgeID(1) + edge_reordering_0[alignment][0];
-    nodes[3] = 2*cell.edgeID(1) + edge_reordering_0[alignment][1];
+    nodes[2] = 2*cell.connections(1)[1] + edge_reordering_0[alignment][0];
+    nodes[3] = 2*cell.connections(1)[1] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(2);
-    nodes[4] = 2*cell.edgeID(2) + edge_reordering_0[alignment][0];
-    nodes[5] = 2*cell.edgeID(2) + edge_reordering_0[alignment][1];
-    int offset = 2*mesh.numEdges();
-    nodes[6] = offset + cell.id();
+    nodes[4] = 2*cell.connections(1)[2] + edge_reordering_0[alignment][0];
+    nodes[5] = 2*cell.connections(1)[2] + edge_reordering_0[alignment][1];
+    int offset = 2*mesh.topology().size(1);
+    nodes[6] = offset + cell.index();
   }
 
   void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
@@ -800,7 +800,7 @@ public:
   {
     // FIXME: Temporary fix for Lagrange elements
     vertex_nodes[0] = vertex;
-    int offset = 2*mesh.numEdges();
+    int offset = 2*mesh.topology().size(1);
     vertex_nodes[1] = offset + vertex;
   }
 
@@ -875,14 +875,14 @@ public:
   {
     static unsigned int edge_reordering_0[2][2] = {{0, 1}, {1, 0}};
     int alignment = cell.edgeAlignment(0);
-    nodes[0] = 2*cell.edgeID(0) + edge_reordering_0[alignment][0];
-    nodes[1] = 2*cell.edgeID(0) + edge_reordering_0[alignment][1];
+    nodes[0] = 2*cell.connections(1)[0] + edge_reordering_0[alignment][0];
+    nodes[1] = 2*cell.connections(1)[0] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(1);
-    nodes[2] = 2*cell.edgeID(1) + edge_reordering_0[alignment][0];
-    nodes[3] = 2*cell.edgeID(1) + edge_reordering_0[alignment][1];
+    nodes[2] = 2*cell.connections(1)[1] + edge_reordering_0[alignment][0];
+    nodes[3] = 2*cell.connections(1)[1] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(2);
-    nodes[4] = 2*cell.edgeID(2) + edge_reordering_0[alignment][0];
-    nodes[5] = 2*cell.edgeID(2) + edge_reordering_0[alignment][1];
+    nodes[4] = 2*cell.connections(1)[2] + edge_reordering_0[alignment][0];
+    nodes[5] = 2*cell.connections(1)[2] + edge_reordering_0[alignment][1];
   }
 
   void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
@@ -968,7 +968,7 @@ public:
 
   void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
   {
-    nodes[0] = cell.id();
+    nodes[0] = cell.index();
   }
 
   void pointmap(Point points[], unsigned int components[], const AffineMap& map) const

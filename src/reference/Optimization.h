@@ -93,21 +93,21 @@ public:
   void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
   {
     static unsigned int edge_reordering_0[2][2] = {{0, 1}, {1, 0}};
-    nodes[0] = cell.vertexID(0);
-    nodes[1] = cell.vertexID(1);
-    nodes[2] = cell.vertexID(2);
+    nodes[0] = cell.connections(0)[0];
+    nodes[1] = cell.connections(0)[1];
+    nodes[2] = cell.connections(0)[2];
     int alignment = cell.edgeAlignment(0);
     int offset = mesh.numVertices();
-    nodes[3] = offset + 2*cell.edgeID(0) + edge_reordering_0[alignment][0];
-    nodes[4] = offset + 2*cell.edgeID(0) + edge_reordering_0[alignment][1];
+    nodes[3] = offset + 2*cell.connections(1)[0] + edge_reordering_0[alignment][0];
+    nodes[4] = offset + 2*cell.connections(1)[0] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(1);
-    nodes[5] = offset + 2*cell.edgeID(1) + edge_reordering_0[alignment][0];
-    nodes[6] = offset + 2*cell.edgeID(1) + edge_reordering_0[alignment][1];
+    nodes[5] = offset + 2*cell.connections(1)[1] + edge_reordering_0[alignment][0];
+    nodes[6] = offset + 2*cell.connections(1)[1] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(2);
-    nodes[7] = offset + 2*cell.edgeID(2) + edge_reordering_0[alignment][0];
-    nodes[8] = offset + 2*cell.edgeID(2) + edge_reordering_0[alignment][1];
-    offset = offset + 2*mesh.numEdges();
-    nodes[9] = offset + cell.id();
+    nodes[7] = offset + 2*cell.connections(1)[2] + edge_reordering_0[alignment][0];
+    nodes[8] = offset + 2*cell.connections(1)[2] + edge_reordering_0[alignment][1];
+    offset = offset + 2*mesh.topology().size(1);
+    nodes[9] = offset + cell.index();
   }
 
   void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
@@ -214,21 +214,21 @@ public:
   void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
   {
     static unsigned int edge_reordering_0[2][2] = {{0, 1}, {1, 0}};
-    nodes[0] = cell.vertexID(0);
-    nodes[1] = cell.vertexID(1);
-    nodes[2] = cell.vertexID(2);
+    nodes[0] = cell.connections(0)[0];
+    nodes[1] = cell.connections(0)[1];
+    nodes[2] = cell.connections(0)[2];
     int alignment = cell.edgeAlignment(0);
     int offset = mesh.numVertices();
-    nodes[3] = offset + 2*cell.edgeID(0) + edge_reordering_0[alignment][0];
-    nodes[4] = offset + 2*cell.edgeID(0) + edge_reordering_0[alignment][1];
+    nodes[3] = offset + 2*cell.connections(1)[0] + edge_reordering_0[alignment][0];
+    nodes[4] = offset + 2*cell.connections(1)[0] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(1);
-    nodes[5] = offset + 2*cell.edgeID(1) + edge_reordering_0[alignment][0];
-    nodes[6] = offset + 2*cell.edgeID(1) + edge_reordering_0[alignment][1];
+    nodes[5] = offset + 2*cell.connections(1)[1] + edge_reordering_0[alignment][0];
+    nodes[6] = offset + 2*cell.connections(1)[1] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(2);
-    nodes[7] = offset + 2*cell.edgeID(2) + edge_reordering_0[alignment][0];
-    nodes[8] = offset + 2*cell.edgeID(2) + edge_reordering_0[alignment][1];
-    offset = offset + 2*mesh.numEdges();
-    nodes[9] = offset + cell.id();
+    nodes[7] = offset + 2*cell.connections(1)[2] + edge_reordering_0[alignment][0];
+    nodes[8] = offset + 2*cell.connections(1)[2] + edge_reordering_0[alignment][1];
+    offset = offset + 2*mesh.topology().size(1);
+    nodes[9] = offset + cell.index();
   }
 
   void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
@@ -306,22 +306,62 @@ void BilinearForm::eval(real block[], const AffineMap& map) const
 
   // Compute element tensor
   block[73] = 1.687499999999996e-01*G0_0_1 + 1.687499999999996e-01*G0_1_0 + 3.374999999999994e-01*G0_1_1;
+  block[16] = -3.749999999999944e-02*G0_0_0;
   block[37] = block[73];
   block[85] = -block[73] + 3.375000000000001e-01*G0_1_1;
   block[58] = block[85];
+  block[90] = 0.0;
+  block[11] = 4.249999999999997e-01*G0_0_0;
   block[75] = block[85];
+  block[31] = -block[16] + 7.124999999999992e-01*G0_1_0;
   block[99] = 4.049999999999995e+00*G0_0_0 + 2.024999999999998e+00*G0_0_1 + 2.024999999999997e+00*G0_1_0 + 4.049999999999995e+00*G0_1_1;
   block[78] = -block[73] + -1.350000000000000e+00*G0_0_0 + -1.012500000000001e+00*G0_1_0;
+  block[21] = 8.750000000000011e-02*G0_1_0;
+  block[1] = -block[21] + -8.750000000000012e-02*G0_0_0;
   block[94] = -6.000000000000004e+00*block[73];
+  block[51] = block[16];
+  block[15] = block[16];
+  block[22] = 4.249999999999997e-01*G0_1_1;
   block[86] = block[85];
+  block[41] = -block[16] + -2.999999999999993e-01*G0_1_0;
   block[97] = block[94];
+  block[71] = -block[41] + 3.750000000000004e-01*G0_0_0;
   block[83] = -5.000000000000006e+00*block[73];
+  block[92] = 0.0;
+  block[61] = block[16];
   block[57] = block[85];
   block[74] = block[73];
+  block[13] = -block[16] + 7.124999999999998e-01*G0_0_1;
   block[48] = block[73];
+  block[28] = -3.750000000000028e-02*G0_1_1;
+  block[32] = -block[28] + -2.999999999999994e-01*G0_0_1;
+  block[82] = block[28];
+  block[72] = block[28];
+  block[27] = block[28];
+  block[30] = block[28] + -3.749999999999987e-02*G0_0_0 + -3.749999999999995e-02*G0_0_1 + -3.749999999999994e-02*G0_1_0;
+  block[7] = -block[30] + -7.124999999999996e-01*G0_0_0 + -7.124999999999997e-01*G0_1_0;
+  block[40] = block[30];
+  block[4] = block[30];
+  block[60] = -block[30] + -7.124999999999990e-01*G0_1_0 + -7.124999999999992e-01*G0_1_1;
+  block[5] = -block[30] + 2.999999999999997e-01*G0_0_1 + 2.999999999999993e-01*G0_1_1;
+  block[8] = -block[30] + 3.000000000000002e-01*G0_0_0 + 3.000000000000000e-01*G0_1_0;
+  block[80] = -block[30] + 3.000000000000002e-01*G0_0_0 + 3.000000000000001e-01*G0_0_1;
+  block[62] = -block[32] + 3.750000000000003e-01*G0_1_1;
+  block[50] = -block[30] + 2.999999999999995e-01*G0_1_0 + 2.999999999999992e-01*G0_1_1;
+  block[14] = -block[16] + -2.999999999999989e-01*G0_0_1;
+  block[23] = -block[28] + -2.999999999999996e-01*G0_1_0;
+  block[26] = -block[23] + 3.750000000000004e-01*G0_1_1;
+  block[19] = 0.0;
   block[87] = -block[73] + -1.350000000000000e+00*G0_0_0 + -1.012500000000001e+00*G0_0_1;
+  block[42] = -block[28] + 7.124999999999992e-01*G0_0_1;
+  block[70] = -block[30] + -7.124999999999996e-01*G0_0_0 + -7.124999999999995e-01*G0_0_1;
   block[68] = block[85];
+  block[6] = -block[30] + -7.124999999999989e-01*G0_0_1 + -7.124999999999992e-01*G0_1_1;
+  block[17] = -block[14] + 3.750000000000004e-01*G0_0_0;
+  block[9] = 0.0;
   block[34] = -block[73] + -3.374999999999997e-01*G0_0_0 + 1.012499999999998e+00*G0_0_1;
+  block[24] = -block[28] + 7.124999999999991e-01*G0_1_0;
+  block[25] = -block[24] + -6.374999999999997e-01*G0_1_1;
   block[84] = block[73];
   block[59] = -block[94] + -2.024999999999997e+00*G0_1_1;
   block[69] = -block[59] + -2.024999999999998e+00*G0_0_0;
@@ -341,58 +381,18 @@ void BilinearForm::eval(real block[], const AffineMap& map) const
   block[65] = -block[46] + -1.012499999999999e+00*G0_0_1 + -1.349999999999999e+00*G0_1_1;
   block[53] = block[46];
   block[47] = block[73];
-  block[91] = block[59] + -1.012499999999998e+00*G0_0_1 + -1.012500000000000e+00*G0_1_0;
-  block[16] = block[91] + -3.749999999999853e-02*G0_0_0;
-  block[90] = block[91];
-  block[11] = block[91] + 4.250000000000005e-01*G0_0_0;
-  block[31] = -block[16] + 7.124999999999992e-01*G0_1_0;
-  block[21] = block[91] + 8.750000000000087e-02*G0_1_0;
-  block[1] = -block[21] + -8.750000000000012e-02*G0_0_0;
-  block[51] = block[16];
-  block[15] = block[16];
-  block[22] = block[91] + 4.250000000000002e-01*G0_1_1;
-  block[41] = -block[16] + -2.999999999999993e-01*G0_1_0;
-  block[71] = -block[41] + 3.750000000000004e-01*G0_0_0;
-  block[92] = block[91];
-  block[61] = block[16];
-  block[13] = -block[16] + 7.124999999999998e-01*G0_0_1;
-  block[28] = block[91] + -3.749999999999977e-02*G0_1_1;
-  block[32] = -block[28] + -2.999999999999994e-01*G0_0_1;
-  block[82] = block[28];
-  block[72] = block[28];
-  block[27] = block[28];
-  block[30] = block[28] + -3.749999999999987e-02*G0_0_0 + -3.749999999999995e-02*G0_0_1 + -3.749999999999994e-02*G0_1_0;
-  block[7] = -block[30] + -7.124999999999996e-01*G0_0_0 + -7.124999999999997e-01*G0_1_0;
-  block[40] = block[30];
-  block[4] = block[30];
-  block[60] = -block[30] + -7.124999999999990e-01*G0_1_0 + -7.124999999999992e-01*G0_1_1;
-  block[5] = -block[30] + 2.999999999999997e-01*G0_0_1 + 2.999999999999993e-01*G0_1_1;
-  block[8] = -block[30] + 3.000000000000002e-01*G0_0_0 + 3.000000000000000e-01*G0_1_0;
-  block[80] = -block[30] + 3.000000000000002e-01*G0_0_0 + 3.000000000000001e-01*G0_0_1;
-  block[62] = -block[32] + 3.750000000000003e-01*G0_1_1;
-  block[50] = -block[30] + 2.999999999999995e-01*G0_1_0 + 2.999999999999992e-01*G0_1_1;
-  block[14] = -block[16] + -2.999999999999989e-01*G0_0_1;
-  block[23] = -block[28] + -2.999999999999996e-01*G0_1_0;
-  block[26] = -block[23] + 3.750000000000004e-01*G0_1_1;
-  block[19] = block[91];
-  block[42] = -block[28] + 7.124999999999992e-01*G0_0_1;
-  block[70] = -block[30] + -7.124999999999996e-01*G0_0_0 + -7.124999999999995e-01*G0_0_1;
-  block[6] = -block[30] + -7.124999999999989e-01*G0_0_1 + -7.124999999999992e-01*G0_1_1;
-  block[17] = -block[14] + 3.750000000000004e-01*G0_0_0;
-  block[9] = block[91];
-  block[24] = -block[28] + 7.124999999999991e-01*G0_1_0;
-  block[25] = -block[24] + -6.374999999999997e-01*G0_1_1;
+  block[91] = 0.0;
   block[66] = -block[54] + 1.687499999999998e+00*G0_1_1;
   block[55] = block[66];
   block[56] = -block[46] + -1.012500000000000e+00*G0_1_0 + -1.349999999999999e+00*G0_1_1;
   block[77] = block[66];
   block[3] = block[30];
-  block[12] = block[91] + 8.750000000000009e-02*G0_0_1;
+  block[12] = 8.750000000000011e-02*G0_0_1;
   block[10] = -block[12] + -8.750000000000013e-02*G0_0_0;
   block[2] = -block[12] + -8.750000000000001e-02*G0_1_1;
   block[49] = block[94];
   block[33] = block[66];
-  block[29] = block[91];
+  block[29] = 0.0;
   block[81] = -block[31] + -6.374999999999994e-01*G0_0_0;
   block[44] = block[66];
   block[63] = block[46];
@@ -487,21 +487,21 @@ public:
   void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
   {
     static unsigned int edge_reordering_0[2][2] = {{0, 1}, {1, 0}};
-    nodes[0] = cell.vertexID(0);
-    nodes[1] = cell.vertexID(1);
-    nodes[2] = cell.vertexID(2);
+    nodes[0] = cell.connections(0)[0];
+    nodes[1] = cell.connections(0)[1];
+    nodes[2] = cell.connections(0)[2];
     int alignment = cell.edgeAlignment(0);
     int offset = mesh.numVertices();
-    nodes[3] = offset + 2*cell.edgeID(0) + edge_reordering_0[alignment][0];
-    nodes[4] = offset + 2*cell.edgeID(0) + edge_reordering_0[alignment][1];
+    nodes[3] = offset + 2*cell.connections(1)[0] + edge_reordering_0[alignment][0];
+    nodes[4] = offset + 2*cell.connections(1)[0] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(1);
-    nodes[5] = offset + 2*cell.edgeID(1) + edge_reordering_0[alignment][0];
-    nodes[6] = offset + 2*cell.edgeID(1) + edge_reordering_0[alignment][1];
+    nodes[5] = offset + 2*cell.connections(1)[1] + edge_reordering_0[alignment][0];
+    nodes[6] = offset + 2*cell.connections(1)[1] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(2);
-    nodes[7] = offset + 2*cell.edgeID(2) + edge_reordering_0[alignment][0];
-    nodes[8] = offset + 2*cell.edgeID(2) + edge_reordering_0[alignment][1];
-    offset = offset + 2*mesh.numEdges();
-    nodes[9] = offset + cell.id();
+    nodes[7] = offset + 2*cell.connections(1)[2] + edge_reordering_0[alignment][0];
+    nodes[8] = offset + 2*cell.connections(1)[2] + edge_reordering_0[alignment][1];
+    offset = offset + 2*mesh.topology().size(1);
+    nodes[9] = offset + cell.index();
   }
 
   void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
@@ -608,21 +608,21 @@ public:
   void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
   {
     static unsigned int edge_reordering_0[2][2] = {{0, 1}, {1, 0}};
-    nodes[0] = cell.vertexID(0);
-    nodes[1] = cell.vertexID(1);
-    nodes[2] = cell.vertexID(2);
+    nodes[0] = cell.connections(0)[0];
+    nodes[1] = cell.connections(0)[1];
+    nodes[2] = cell.connections(0)[2];
     int alignment = cell.edgeAlignment(0);
     int offset = mesh.numVertices();
-    nodes[3] = offset + 2*cell.edgeID(0) + edge_reordering_0[alignment][0];
-    nodes[4] = offset + 2*cell.edgeID(0) + edge_reordering_0[alignment][1];
+    nodes[3] = offset + 2*cell.connections(1)[0] + edge_reordering_0[alignment][0];
+    nodes[4] = offset + 2*cell.connections(1)[0] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(1);
-    nodes[5] = offset + 2*cell.edgeID(1) + edge_reordering_0[alignment][0];
-    nodes[6] = offset + 2*cell.edgeID(1) + edge_reordering_0[alignment][1];
+    nodes[5] = offset + 2*cell.connections(1)[1] + edge_reordering_0[alignment][0];
+    nodes[6] = offset + 2*cell.connections(1)[1] + edge_reordering_0[alignment][1];
     alignment = cell.edgeAlignment(2);
-    nodes[7] = offset + 2*cell.edgeID(2) + edge_reordering_0[alignment][0];
-    nodes[8] = offset + 2*cell.edgeID(2) + edge_reordering_0[alignment][1];
-    offset = offset + 2*mesh.numEdges();
-    nodes[9] = offset + cell.id();
+    nodes[7] = offset + 2*cell.connections(1)[2] + edge_reordering_0[alignment][0];
+    nodes[8] = offset + 2*cell.connections(1)[2] + edge_reordering_0[alignment][1];
+    offset = offset + 2*mesh.topology().size(1);
+    nodes[9] = offset + cell.index();
   }
 
   void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
