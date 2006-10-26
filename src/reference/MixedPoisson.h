@@ -96,13 +96,13 @@ public:
   void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
   {
     static unsigned int edge_reordering_0[2][2] = {{0, 1}, {1, 0}};
-    int alignment = cell.edgeAlignment(0);
+    int alignment = cell.alignment(1, 0);
     nodes[0] = 2*cell.entities(1)[0] + edge_reordering_0[alignment][0];
     nodes[1] = 2*cell.entities(1)[0] + edge_reordering_0[alignment][1];
-    alignment = cell.edgeAlignment(1);
+    alignment = cell.alignment(1, 1);
     nodes[2] = 2*cell.entities(1)[1] + edge_reordering_0[alignment][0];
     nodes[3] = 2*cell.entities(1)[1] + edge_reordering_0[alignment][1];
-    alignment = cell.edgeAlignment(2);
+    alignment = cell.alignment(1, 2);
     nodes[4] = 2*cell.entities(1)[2] + edge_reordering_0[alignment][0];
     nodes[5] = 2*cell.entities(1)[2] + edge_reordering_0[alignment][1];
     int offset = 2*mesh.topology().size(1);
@@ -193,13 +193,13 @@ public:
   void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
   {
     static unsigned int edge_reordering_0[2][2] = {{0, 1}, {1, 0}};
-    int alignment = cell.edgeAlignment(0);
+    int alignment = cell.alignment(1, 0);
     nodes[0] = 2*cell.entities(1)[0] + edge_reordering_0[alignment][0];
     nodes[1] = 2*cell.entities(1)[0] + edge_reordering_0[alignment][1];
-    alignment = cell.edgeAlignment(1);
+    alignment = cell.alignment(1, 1);
     nodes[2] = 2*cell.entities(1)[1] + edge_reordering_0[alignment][0];
     nodes[3] = 2*cell.entities(1)[1] + edge_reordering_0[alignment][1];
-    alignment = cell.edgeAlignment(2);
+    alignment = cell.alignment(1, 2);
     nodes[4] = 2*cell.entities(1)[2] + edge_reordering_0[alignment][0];
     nodes[5] = 2*cell.entities(1)[2] + edge_reordering_0[alignment][1];
   }
@@ -384,13 +384,13 @@ public:
   void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
   {
     static unsigned int edge_reordering_0[2][2] = {{0, 1}, {1, 0}};
-    int alignment = cell.edgeAlignment(0);
+    int alignment = cell.alignment(1, 0);
     nodes[0] = 2*cell.entities(1)[0] + edge_reordering_0[alignment][0];
     nodes[1] = 2*cell.entities(1)[0] + edge_reordering_0[alignment][1];
-    alignment = cell.edgeAlignment(1);
+    alignment = cell.alignment(1, 1);
     nodes[2] = 2*cell.entities(1)[1] + edge_reordering_0[alignment][0];
     nodes[3] = 2*cell.entities(1)[1] + edge_reordering_0[alignment][1];
-    alignment = cell.edgeAlignment(2);
+    alignment = cell.alignment(1, 2);
     nodes[4] = 2*cell.entities(1)[2] + edge_reordering_0[alignment][0];
     nodes[5] = 2*cell.entities(1)[2] + edge_reordering_0[alignment][1];
     int offset = 2*mesh.topology().size(1);
@@ -481,13 +481,13 @@ public:
   void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
   {
     static unsigned int edge_reordering_0[2][2] = {{0, 1}, {1, 0}};
-    int alignment = cell.edgeAlignment(0);
+    int alignment = cell.alignment(1, 0);
     nodes[0] = 2*cell.entities(1)[0] + edge_reordering_0[alignment][0];
     nodes[1] = 2*cell.entities(1)[0] + edge_reordering_0[alignment][1];
-    alignment = cell.edgeAlignment(1);
+    alignment = cell.alignment(1, 1);
     nodes[2] = 2*cell.entities(1)[1] + edge_reordering_0[alignment][0];
     nodes[3] = 2*cell.entities(1)[1] + edge_reordering_0[alignment][1];
-    alignment = cell.edgeAlignment(2);
+    alignment = cell.alignment(1, 2);
     nodes[4] = 2*cell.entities(1)[2] + edge_reordering_0[alignment][0];
     nodes[5] = 2*cell.entities(1)[2] + edge_reordering_0[alignment][1];
   }
@@ -777,13 +777,13 @@ public:
   void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
   {
     static unsigned int edge_reordering_0[2][2] = {{0, 1}, {1, 0}};
-    int alignment = cell.edgeAlignment(0);
+    int alignment = cell.alignment(1, 0);
     nodes[0] = 2*cell.entities(1)[0] + edge_reordering_0[alignment][0];
     nodes[1] = 2*cell.entities(1)[0] + edge_reordering_0[alignment][1];
-    alignment = cell.edgeAlignment(1);
+    alignment = cell.alignment(1, 1);
     nodes[2] = 2*cell.entities(1)[1] + edge_reordering_0[alignment][0];
     nodes[3] = 2*cell.entities(1)[1] + edge_reordering_0[alignment][1];
-    alignment = cell.edgeAlignment(2);
+    alignment = cell.alignment(1, 2);
     nodes[4] = 2*cell.entities(1)[2] + edge_reordering_0[alignment][0];
     nodes[5] = 2*cell.entities(1)[2] + edge_reordering_0[alignment][1];
     int offset = 2*mesh.topology().size(1);
@@ -874,13 +874,13 @@ public:
   void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
   {
     static unsigned int edge_reordering_0[2][2] = {{0, 1}, {1, 0}};
-    int alignment = cell.edgeAlignment(0);
+    int alignment = cell.alignment(1, 0);
     nodes[0] = 2*cell.entities(1)[0] + edge_reordering_0[alignment][0];
     nodes[1] = 2*cell.entities(1)[0] + edge_reordering_0[alignment][1];
-    alignment = cell.edgeAlignment(1);
+    alignment = cell.alignment(1, 1);
     nodes[2] = 2*cell.entities(1)[1] + edge_reordering_0[alignment][0];
     nodes[3] = 2*cell.entities(1)[1] + edge_reordering_0[alignment][1];
-    alignment = cell.edgeAlignment(2);
+    alignment = cell.alignment(1, 2);
     nodes[4] = 2*cell.entities(1)[2] + edge_reordering_0[alignment][0];
     nodes[5] = 2*cell.entities(1)[2] + edge_reordering_0[alignment][1];
   }
