@@ -23,12 +23,12 @@ mass matrix,
 \end{equation}
 which can be implemented in \ffc{} as follows:
 \begin{code}
- element = FiniteElement("Lagrange", "triangle", 1)
+element = FiniteElement("Lagrange", "triangle", 1)
 
- v = BasisFunction(element)
- U = BasisFunction(element)
+v = BasisFunction(element)
+U = BasisFunction(element)
     
- a = v*U*dx
+a = v*U*dx
 \end{code}
 
 This example is implemented in the file \texttt{Mass.form} in the
@@ -46,19 +46,19 @@ The bilinear and linear forms form for Poisson's equation,
 \end{eqnarray}
 can be implemented as follows:
 \begin{code}
- element = FiniteElement("Lagrange", "triangle", 1)
+element = FiniteElement("Lagrange", "triangle", 1)
 
- v = BasisFunction(element)
- U = BasisFunction(element)
- f = Function(element)
+v = BasisFunction(element)
+U = BasisFunction(element)
+f = Function(element)
   
- a = dot(grad(v), grad(U))*dx
- L = v*f*dx
+a = dot(grad(v), grad(U))*dx
+L = v*f*dx
 \end{code}
 Alternatively, index notation can be used to express the scalar
 product:
 \begin{code}
- a = D(v, i)*D(U, i)*dx
+a = D(v, i)*D(U, i)*dx
 \end{code}
 
 This example is implemented in the file \texttt{Poisson.form} in the
@@ -77,19 +77,19 @@ equations,
 \end{eqnarray}
 with $v$, $U$ and $f$ vector-valued can be implemented as follows:
 \begin{code}
- element = FiniteElement(``Vector Lagrange'', ``triangle'', 1)
+element = FiniteElement(``Vector Lagrange'', ``triangle'', 1)
   
- v = BasisFunction(element)
- U = BasisFunction(element)
- f = Function(element)
+v = BasisFunction(element)
+U = BasisFunction(element)
+f = Function(element)
  
- a = dot(grad(v), grad(U))*dx
- L = dot(v, f)*dx
+a = dot(grad(v), grad(U))*dx
+L = dot(v, f)*dx
 \end{code}
 Alternatively, index notation may be used:
 \begin{code}
- a = D(v[i], j)*D(U[i], j)*dx
- L = v[i]*f[i]*dx
+a = D(v[i], j)*D(U[i], j)*dx
+L = v[i]*f[i]*dx
 \end{code}
 
 This example is implemented in the file \texttt{PoissonSystem.form} in
@@ -112,20 +112,20 @@ where
 \end{equation}
 can be implemented as follows:
 \begin{code}
- element = FiniteElement("Vector Lagrange", "tetrahedron", 1)
+element = FiniteElement("Vector Lagrange", "tetrahedron", 1)
   
- v = BasisFunction(element)
- U = BasisFunction(element)
+v = BasisFunction(element)
+U = BasisFunction(element)
   
- def epsilon(v):
-     return 0.5*(grad(v) + transp(grad(v)))
+def epsilon(v):
+    return 0.5*(grad(v) + transp(grad(v)))
 
- a = dot(epsilon(v), epsilon(U))*dx
+a = dot(epsilon(v), epsilon(U))*dx
 \end{code}
 Alternatively, index notation can be used to define the form:
 \begin{code}
- a = 0.25*(D(v[i], j) + D(v[j], i))* \\
-          (D(U[i], j) + D(U[j], i))*dx
+a = 0.25*(D(v[i], j) + D(v[j], i))* \
+         (D(U[i], j) + D(U[j], i))*dx
 \end{code}
 
 This example is implemented in the file \texttt{Elasticity.form} in
@@ -145,13 +145,13 @@ the incompressible Navier--Stokes equations,
 with $w$ the frozen velocity from a previous iteration, can be
 conveniently implemented using index notation as follows:
 \begin{code}
- element = FiniteElement("Vector Lagrange", "tetrahedron", 1)
+element = FiniteElement("Vector Lagrange", "tetrahedron", 1)
   
- v = BasisFunction(element)
- U = BasisFunction(element)
- w = Function(element)
+v = BasisFunction(element)
+U = BasisFunction(element)
+w = Function(element)
 
- a = v[i]*w[j]*D(U[i], j)*dx
+a = v[i]*w[j]*D(U[i], j)*dx
 \end{code}
 
 This example is implemented in the file \texttt{NavierStokes.form} in
@@ -192,17 +192,17 @@ forms:
 \end{eqnarray}
 which can be implemented as follows:
 \begin{code}
- element = FiniteElement("Lagrange", "triangle", 1)
+element = FiniteElement("Lagrange", "triangle", 1)
 
- v  = BasisFunction(element) # Test function
- U1 = BasisFunction(element) # Value at t_n
- U0 = Function(element)      # Value at t_n-1
- c  = Function(element)      # Heat conductivity
- f  = Function(element)      # Heat source
- k  = Constant()             # Time step
+v  = BasisFunction(element) # Test function
+U1 = BasisFunction(element) # Value at t_n
+U0 = Function(element)      # Value at t_n-1
+c  = Function(element)      # Heat conductivity
+f  = Function(element)      # Heat source
+k  = Constant()             # Time step
 
- a = v*U1*dx + k*c*dot(grad(v), grad(U1))*dx
- L = v*U0*dx + k*v*f*dx
+a = v*U1*dx + k*c*dot(grad(v), grad(U1))*dx
+L = v*U0*dx + k*v*f*dx
 \end{code}
 
 %------------------------------------------------------------------------------
@@ -227,15 +227,15 @@ and linear forms:
 Using a mixed formulation with Taylor-Hood elements, this can be
 implemented as follows:
 \begin{code}
- P2 = FiniteElement("Vector Lagrange", "triangle", 2)
- P1 = FiniteElement("Lagrange", "triangle", 1)
- TH = P2 + P1
+P2 = FiniteElement("Vector Lagrange", "triangle", 2)
+P1 = FiniteElement("Lagrange", "triangle", 1)
+TH = P2 + P1
 
- (v, q) = BasisFunctions(TH)
- (U, P) = BasisFunctions(TH)
-  
- f = Function(P2)
-  
- a = (dot(grad(v), grad(U)) - div(v)*P + q*div(U))*dx
- L = dot(v, f)*dx
+(v, q) = BasisFunctions(TH)
+(U, P) = BasisFunctions(TH)
+ 
+f = Function(P2)
+ 
+a = (dot(grad(v), grad(U)) - div(v)*P + q*div(U))*dx
+L = dot(v, f)*dx
 \end{code}
