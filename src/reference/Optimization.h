@@ -40,6 +40,10 @@ public:
 
   void eval(real block[], const AffineMap& map, unsigned int facet) const;
 
+  bool interior_boundary_contribution() const;
+
+  void eval(real block[], const AffineMap& map, unsigned int facet0, unsigned int facet1) const;
+
 };
 
 class BilinearForm::TestElement : public dolfin::FiniteElement
@@ -412,6 +416,11 @@ bool BilinearForm::boundary_contribution() const { return false; }
 
 void BilinearForm::eval(real block[], const AffineMap& map, unsigned int facet) const {}
 
+// No contribution from interior boundaries
+bool BilinearForm::interior_boundary_contribution() const { return false; }
+
+void BilinearForm::eval(real block[], const AffineMap& map, unsigned int facet0, unsigned int facet1) const {}
+
 /// This class contains the form to be evaluated, including
 /// contributions from the interior and boundary of the domain.
 
@@ -433,6 +442,10 @@ public:
   bool boundary_contribution() const;
 
   void eval(real block[], const AffineMap& map, unsigned int facet) const;
+
+  bool interior_boundary_contribution() const;
+
+  void eval(real block[], const AffineMap& map, unsigned int facet0, unsigned int facet1) const;
 
 };
 
@@ -733,6 +746,11 @@ void LinearForm::eval(real block[], const AffineMap& map) const
 bool LinearForm::boundary_contribution() const { return false; }
 
 void LinearForm::eval(real block[], const AffineMap& map, unsigned int facet) const {}
+
+// No contribution from interior boundaries
+bool LinearForm::interior_boundary_contribution() const { return false; }
+
+void LinearForm::eval(real block[], const AffineMap& map, unsigned int facet0, unsigned int facet1) const {}
 
 } }
 

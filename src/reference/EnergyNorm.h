@@ -39,6 +39,10 @@ public:
 
   void eval(real block[], const AffineMap& map, unsigned int facet) const;
 
+  bool interior_boundary_contribution() const;
+
+  void eval(real block[], const AffineMap& map, unsigned int facet0, unsigned int facet1) const;
+
 };
 
 class Functional::FunctionElement_0 : public dolfin::FiniteElement
@@ -224,6 +228,11 @@ void Functional::eval(real block[], const AffineMap& map) const
 bool Functional::boundary_contribution() const { return false; }
 
 void Functional::eval(real block[], const AffineMap& map, unsigned int facet) const {}
+
+// No contribution from interior boundaries
+bool Functional::interior_boundary_contribution() const { return false; }
+
+void Functional::eval(real block[], const AffineMap& map, unsigned int facet0, unsigned int facet1) const {}
 
 } }
 
