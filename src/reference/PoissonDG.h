@@ -70,7 +70,7 @@ public:
 
   inline unsigned int spacedim() const
   {
-    return 1;
+    return 3;
   }
 
   inline unsigned int shapedim() const
@@ -96,13 +96,19 @@ public:
 
   void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
   {
-    nodes[0] = cell.index();
+    nodes[0] = 3*cell.index() + 0;
+    nodes[1] = 3*cell.index() + 1;
+    nodes[2] = 3*cell.index() + 2;
   }
 
   void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
   {
-    points[0] = map(3.333333333333334e-01, 3.333333333333334e-01);
+    points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
+    points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
+    points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
     components[0] = 0;
+    components[1] = 0;
+    components[2] = 0;
   }
 
   void vertexeval(uint vertex_nodes[], unsigned int vertex, const Mesh& mesh) const
@@ -123,7 +129,7 @@ public:
 
   FiniteElementSpec spec() const
   {
-    FiniteElementSpec s("Discontinuous Lagrange", "triangle", 0);
+    FiniteElementSpec s("Discontinuous Lagrange", "triangle", 1);
     return s;
   }
   
@@ -158,7 +164,7 @@ public:
 
   inline unsigned int spacedim() const
   {
-    return 1;
+    return 3;
   }
 
   inline unsigned int shapedim() const
@@ -184,13 +190,19 @@ public:
 
   void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
   {
-    nodes[0] = cell.index();
+    nodes[0] = 3*cell.index() + 0;
+    nodes[1] = 3*cell.index() + 1;
+    nodes[2] = 3*cell.index() + 2;
   }
 
   void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
   {
-    points[0] = map(3.333333333333334e-01, 3.333333333333334e-01);
+    points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
+    points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
+    points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
     components[0] = 0;
+    components[1] = 0;
+    components[2] = 0;
   }
 
   void vertexeval(uint vertex_nodes[], unsigned int vertex, const Mesh& mesh) const
@@ -211,7 +223,7 @@ public:
 
   FiniteElementSpec spec() const
   {
-    FiniteElementSpec s("Discontinuous Lagrange", "triangle", 0);
+    FiniteElementSpec s("Discontinuous Lagrange", "triangle", 1);
     return s;
   }
   
@@ -255,39 +267,111 @@ void BilinearForm::eval(real block[], const AffineMap& map, unsigned int facet0,
   switch ( facet0*num_facets + facet1 )
   {  
   case 0: 
-    block[0] = 9.999999999999996e-01*G0_;
+    block[0] = 0.000000000000000e+00;
+    block[1] = 0.000000000000000e+00;
+    block[2] = 0.000000000000000e+00;
+    block[3] = 0.000000000000000e+00;
+    block[4] = 3.333333333333331e-01*G0_;
+    block[5] = 1.666666666666666e-01*G0_;
+    block[6] = 0.000000000000000e+00;
+    block[7] = 1.666666666666665e-01*G0_;
+    block[8] = 3.333333333333330e-01*G0_;
       break; 
  
   case 1: 
-    block[0] = 9.999999999999996e-01*G0_;
+    block[0] = 0.000000000000000e+00;
+    block[1] = 0.000000000000000e+00;
+    block[2] = 0.000000000000000e+00;
+    block[3] = 1.666666666666666e-01*G0_;
+    block[4] = 0.000000000000000e+00;
+    block[5] = 3.333333333333330e-01*G0_;
+    block[6] = 3.333333333333330e-01*G0_;
+    block[7] = 0.000000000000000e+00;
+    block[8] = 1.666666666666665e-01*G0_;
       break; 
  
   case 2: 
-    block[0] = 9.999999999999996e-01*G0_;
+    block[0] = 0.000000000000000e+00;
+    block[1] = 0.000000000000000e+00;
+    block[2] = 0.000000000000000e+00;
+    block[3] = 3.333333333333330e-01*G0_;
+    block[4] = 1.666666666666666e-01*G0_;
+    block[5] = 0.000000000000000e+00;
+    block[6] = 1.666666666666665e-01*G0_;
+    block[7] = 3.333333333333330e-01*G0_;
+    block[8] = 0.000000000000000e+00;
       break; 
  
   case 3: 
-    block[0] = 9.999999999999996e-01*G0_;
+    block[0] = 0.000000000000000e+00;
+    block[1] = 1.666666666666665e-01*G0_;
+    block[2] = 3.333333333333330e-01*G0_;
+    block[3] = 0.000000000000000e+00;
+    block[4] = 0.000000000000000e+00;
+    block[5] = 0.000000000000000e+00;
+    block[6] = 0.000000000000000e+00;
+    block[7] = 3.333333333333330e-01*G0_;
+    block[8] = 1.666666666666665e-01*G0_;
       break; 
  
   case 4: 
-    block[0] = 9.999999999999996e-01*G0_;
+    block[0] = 3.333333333333330e-01*G0_;
+    block[1] = 0.000000000000000e+00;
+    block[2] = 1.666666666666665e-01*G0_;
+    block[3] = 0.000000000000000e+00;
+    block[4] = 0.000000000000000e+00;
+    block[5] = 0.000000000000000e+00;
+    block[6] = 1.666666666666665e-01*G0_;
+    block[7] = 0.000000000000000e+00;
+    block[8] = 3.333333333333330e-01*G0_;
       break; 
  
   case 5: 
-    block[0] = 9.999999999999996e-01*G0_;
+    block[0] = 1.666666666666665e-01*G0_;
+    block[1] = 3.333333333333330e-01*G0_;
+    block[2] = 0.000000000000000e+00;
+    block[3] = 0.000000000000000e+00;
+    block[4] = 0.000000000000000e+00;
+    block[5] = 0.000000000000000e+00;
+    block[6] = 3.333333333333330e-01*G0_;
+    block[7] = 1.666666666666665e-01*G0_;
+    block[8] = 0.000000000000000e+00;
       break; 
  
   case 6: 
-    block[0] = 9.999999999999996e-01*G0_;
+    block[0] = 0.000000000000000e+00;
+    block[1] = 3.333333333333330e-01*G0_;
+    block[2] = 1.666666666666665e-01*G0_;
+    block[3] = 0.000000000000000e+00;
+    block[4] = 1.666666666666666e-01*G0_;
+    block[5] = 3.333333333333330e-01*G0_;
+    block[6] = 0.000000000000000e+00;
+    block[7] = 0.000000000000000e+00;
+    block[8] = 0.000000000000000e+00;
       break; 
  
   case 7: 
-    block[0] = 9.999999999999996e-01*G0_;
+    block[0] = 1.666666666666665e-01*G0_;
+    block[1] = 0.000000000000000e+00;
+    block[2] = 3.333333333333330e-01*G0_;
+    block[3] = 3.333333333333330e-01*G0_;
+    block[4] = 0.000000000000000e+00;
+    block[5] = 1.666666666666665e-01*G0_;
+    block[6] = 0.000000000000000e+00;
+    block[7] = 0.000000000000000e+00;
+    block[8] = 0.000000000000000e+00;
       break; 
  
   case 8: 
-    block[0] = 9.999999999999996e-01*G0_;
+    block[0] = 3.333333333333330e-01*G0_;
+    block[1] = 1.666666666666665e-01*G0_;
+    block[2] = 0.000000000000000e+00;
+    block[3] = 1.666666666666665e-01*G0_;
+    block[4] = 3.333333333333331e-01*G0_;
+    block[5] = 0.000000000000000e+00;
+    block[6] = 0.000000000000000e+00;
+    block[7] = 0.000000000000000e+00;
+    block[8] = 0.000000000000000e+00;
       break; 
   } 
 }
