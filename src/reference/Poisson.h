@@ -42,7 +42,7 @@ public:
 
   bool interior_boundary_contribution() const;
 
-  void eval(real block[], const AffineMap& map, unsigned int facet0, unsigned int facet1) const;
+  void eval(real block[], const AffineMap& map0, const AffineMap& map1, unsigned int facet0, unsigned int facet1, unsigned int alignment) const;
 
 };
 
@@ -274,7 +274,7 @@ void BilinearForm::eval(real block[], const AffineMap& map, unsigned int facet) 
 // No contribution from interior boundaries
 bool BilinearForm::interior_boundary_contribution() const { return false; }
 
-void BilinearForm::eval(real block[], const AffineMap& map, unsigned int facet0, unsigned int facet1) const {}
+void BilinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1, unsigned int facet0, unsigned int facet1, unsigned int alignment) const {}
 
 /// This class contains the form to be evaluated, including
 /// contributions from the interior and boundary of the domain.
@@ -300,7 +300,7 @@ public:
 
   bool interior_boundary_contribution() const;
 
-  void eval(real block[], const AffineMap& map, unsigned int facet0, unsigned int facet1) const;
+  void eval(real block[], const AffineMap& map0, const AffineMap& map1, unsigned int facet0, unsigned int facet1, unsigned int alignment) const;
 
 };
 
@@ -530,7 +530,7 @@ void LinearForm::eval(real block[], const AffineMap& map, unsigned int facet) co
 // No contribution from interior boundaries
 bool LinearForm::interior_boundary_contribution() const { return false; }
 
-void LinearForm::eval(real block[], const AffineMap& map, unsigned int facet0, unsigned int facet1) const {}
+void LinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1, unsigned int facet0, unsigned int facet1, unsigned int alignment) const {}
 
 } }
 
