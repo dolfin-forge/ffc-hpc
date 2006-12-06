@@ -34,15 +34,15 @@ public:
 
   bool interior_contribution() const;
 
-  void eval(real block[], const AffineMap& map) const;
+  void eval(real block[], const AffineMap& map, real det) const;
 
   bool boundary_contribution() const;
 
-  void eval(real block[], const AffineMap& map, unsigned int facet) const;
+  void eval(real block[], const AffineMap& map, real det, unsigned int facet) const;
 
   bool interior_boundary_contribution() const;
 
-  void eval(real block[], const AffineMap& map0, const AffineMap& map1, unsigned int facet0, unsigned int facet1, unsigned int alignment) const;
+  void eval(real block[], const AffineMap& map0, const AffineMap& map1, real det, unsigned int facet0, unsigned int facet1, unsigned int alignment) const;
 
 };
 
@@ -314,90 +314,90 @@ BilinearForm::BilinearForm() : dolfin::BilinearForm(0)
 // Contribution from the interior
 bool BilinearForm::interior_contribution() const { return true; }
 
-void BilinearForm::eval(real block[], const AffineMap& map) const
+void BilinearForm::eval(real block[], const AffineMap& map, real det) const
 {
   // Compute geometry tensors
-  const real G0_0_0 = map.det*map.g00*map.g00 + map.det*map.g00*map.g00 + map.det*map.g00*map.g00 + map.det*map.g00*map.g00 + map.det*map.g01*map.g01 + map.det*map.g02*map.g02 + map.det*map.g01*map.g01 + map.det*map.g02*map.g02;
-  const real G0_0_1 = map.det*map.g00*map.g10 + map.det*map.g00*map.g10 + map.det*map.g00*map.g10 + map.det*map.g00*map.g10 + map.det*map.g01*map.g11 + map.det*map.g02*map.g12 + map.det*map.g01*map.g11 + map.det*map.g02*map.g12;
-  const real G0_0_2 = map.det*map.g00*map.g20 + map.det*map.g00*map.g20 + map.det*map.g00*map.g20 + map.det*map.g00*map.g20 + map.det*map.g01*map.g21 + map.det*map.g02*map.g22 + map.det*map.g01*map.g21 + map.det*map.g02*map.g22;
-  const real G0_1_0 = map.det*map.g10*map.g00 + map.det*map.g10*map.g00 + map.det*map.g10*map.g00 + map.det*map.g10*map.g00 + map.det*map.g11*map.g01 + map.det*map.g12*map.g02 + map.det*map.g11*map.g01 + map.det*map.g12*map.g02;
-  const real G0_1_1 = map.det*map.g10*map.g10 + map.det*map.g10*map.g10 + map.det*map.g10*map.g10 + map.det*map.g10*map.g10 + map.det*map.g11*map.g11 + map.det*map.g12*map.g12 + map.det*map.g11*map.g11 + map.det*map.g12*map.g12;
-  const real G0_1_2 = map.det*map.g10*map.g20 + map.det*map.g10*map.g20 + map.det*map.g10*map.g20 + map.det*map.g10*map.g20 + map.det*map.g11*map.g21 + map.det*map.g12*map.g22 + map.det*map.g11*map.g21 + map.det*map.g12*map.g22;
-  const real G0_2_0 = map.det*map.g20*map.g00 + map.det*map.g20*map.g00 + map.det*map.g20*map.g00 + map.det*map.g20*map.g00 + map.det*map.g21*map.g01 + map.det*map.g22*map.g02 + map.det*map.g21*map.g01 + map.det*map.g22*map.g02;
-  const real G0_2_1 = map.det*map.g20*map.g10 + map.det*map.g20*map.g10 + map.det*map.g20*map.g10 + map.det*map.g20*map.g10 + map.det*map.g21*map.g11 + map.det*map.g22*map.g12 + map.det*map.g21*map.g11 + map.det*map.g22*map.g12;
-  const real G0_2_2 = map.det*map.g20*map.g20 + map.det*map.g20*map.g20 + map.det*map.g20*map.g20 + map.det*map.g20*map.g20 + map.det*map.g21*map.g21 + map.det*map.g22*map.g22 + map.det*map.g21*map.g21 + map.det*map.g22*map.g22;
-  const real G1_0_0 = map.det*map.g01*map.g00 + map.det*map.g01*map.g00;
-  const real G1_0_1 = map.det*map.g01*map.g10 + map.det*map.g01*map.g10;
-  const real G1_0_2 = map.det*map.g01*map.g20 + map.det*map.g01*map.g20;
-  const real G1_1_0 = map.det*map.g11*map.g00 + map.det*map.g11*map.g00;
-  const real G1_1_1 = map.det*map.g11*map.g10 + map.det*map.g11*map.g10;
-  const real G1_1_2 = map.det*map.g11*map.g20 + map.det*map.g11*map.g20;
-  const real G1_2_0 = map.det*map.g21*map.g00 + map.det*map.g21*map.g00;
-  const real G1_2_1 = map.det*map.g21*map.g10 + map.det*map.g21*map.g10;
-  const real G1_2_2 = map.det*map.g21*map.g20 + map.det*map.g21*map.g20;
-  const real G2_0_0 = map.det*map.g00*map.g01 + map.det*map.g00*map.g01;
-  const real G2_0_1 = map.det*map.g00*map.g11 + map.det*map.g00*map.g11;
-  const real G2_0_2 = map.det*map.g00*map.g21 + map.det*map.g00*map.g21;
-  const real G2_1_0 = map.det*map.g10*map.g01 + map.det*map.g10*map.g01;
-  const real G2_1_1 = map.det*map.g10*map.g11 + map.det*map.g10*map.g11;
-  const real G2_1_2 = map.det*map.g10*map.g21 + map.det*map.g10*map.g21;
-  const real G2_2_0 = map.det*map.g20*map.g01 + map.det*map.g20*map.g01;
-  const real G2_2_1 = map.det*map.g20*map.g11 + map.det*map.g20*map.g11;
-  const real G2_2_2 = map.det*map.g20*map.g21 + map.det*map.g20*map.g21;
-  const real G3_0_0 = map.det*map.g00*map.g00 + map.det*map.g00*map.g00 + map.det*map.g01*map.g01 + map.det*map.g01*map.g01 + map.det*map.g01*map.g01 + map.det*map.g01*map.g01 + map.det*map.g02*map.g02 + map.det*map.g02*map.g02;
-  const real G3_0_1 = map.det*map.g00*map.g10 + map.det*map.g00*map.g10 + map.det*map.g01*map.g11 + map.det*map.g01*map.g11 + map.det*map.g01*map.g11 + map.det*map.g01*map.g11 + map.det*map.g02*map.g12 + map.det*map.g02*map.g12;
-  const real G3_0_2 = map.det*map.g00*map.g20 + map.det*map.g00*map.g20 + map.det*map.g01*map.g21 + map.det*map.g01*map.g21 + map.det*map.g01*map.g21 + map.det*map.g01*map.g21 + map.det*map.g02*map.g22 + map.det*map.g02*map.g22;
-  const real G3_1_0 = map.det*map.g10*map.g00 + map.det*map.g10*map.g00 + map.det*map.g11*map.g01 + map.det*map.g11*map.g01 + map.det*map.g11*map.g01 + map.det*map.g11*map.g01 + map.det*map.g12*map.g02 + map.det*map.g12*map.g02;
-  const real G3_1_1 = map.det*map.g10*map.g10 + map.det*map.g10*map.g10 + map.det*map.g11*map.g11 + map.det*map.g11*map.g11 + map.det*map.g11*map.g11 + map.det*map.g11*map.g11 + map.det*map.g12*map.g12 + map.det*map.g12*map.g12;
-  const real G3_1_2 = map.det*map.g10*map.g20 + map.det*map.g10*map.g20 + map.det*map.g11*map.g21 + map.det*map.g11*map.g21 + map.det*map.g11*map.g21 + map.det*map.g11*map.g21 + map.det*map.g12*map.g22 + map.det*map.g12*map.g22;
-  const real G3_2_0 = map.det*map.g20*map.g00 + map.det*map.g20*map.g00 + map.det*map.g21*map.g01 + map.det*map.g21*map.g01 + map.det*map.g21*map.g01 + map.det*map.g21*map.g01 + map.det*map.g22*map.g02 + map.det*map.g22*map.g02;
-  const real G3_2_1 = map.det*map.g20*map.g10 + map.det*map.g20*map.g10 + map.det*map.g21*map.g11 + map.det*map.g21*map.g11 + map.det*map.g21*map.g11 + map.det*map.g21*map.g11 + map.det*map.g22*map.g12 + map.det*map.g22*map.g12;
-  const real G3_2_2 = map.det*map.g20*map.g20 + map.det*map.g20*map.g20 + map.det*map.g21*map.g21 + map.det*map.g21*map.g21 + map.det*map.g21*map.g21 + map.det*map.g21*map.g21 + map.det*map.g22*map.g22 + map.det*map.g22*map.g22;
-  const real G4_0_0 = map.det*map.g02*map.g00 + map.det*map.g02*map.g00;
-  const real G4_0_1 = map.det*map.g02*map.g10 + map.det*map.g02*map.g10;
-  const real G4_0_2 = map.det*map.g02*map.g20 + map.det*map.g02*map.g20;
-  const real G4_1_0 = map.det*map.g12*map.g00 + map.det*map.g12*map.g00;
-  const real G4_1_1 = map.det*map.g12*map.g10 + map.det*map.g12*map.g10;
-  const real G4_1_2 = map.det*map.g12*map.g20 + map.det*map.g12*map.g20;
-  const real G4_2_0 = map.det*map.g22*map.g00 + map.det*map.g22*map.g00;
-  const real G4_2_1 = map.det*map.g22*map.g10 + map.det*map.g22*map.g10;
-  const real G4_2_2 = map.det*map.g22*map.g20 + map.det*map.g22*map.g20;
-  const real G5_0_0 = map.det*map.g00*map.g02 + map.det*map.g00*map.g02;
-  const real G5_0_1 = map.det*map.g00*map.g12 + map.det*map.g00*map.g12;
-  const real G5_0_2 = map.det*map.g00*map.g22 + map.det*map.g00*map.g22;
-  const real G5_1_0 = map.det*map.g10*map.g02 + map.det*map.g10*map.g02;
-  const real G5_1_1 = map.det*map.g10*map.g12 + map.det*map.g10*map.g12;
-  const real G5_1_2 = map.det*map.g10*map.g22 + map.det*map.g10*map.g22;
-  const real G5_2_0 = map.det*map.g20*map.g02 + map.det*map.g20*map.g02;
-  const real G5_2_1 = map.det*map.g20*map.g12 + map.det*map.g20*map.g12;
-  const real G5_2_2 = map.det*map.g20*map.g22 + map.det*map.g20*map.g22;
-  const real G6_0_0 = map.det*map.g00*map.g00 + map.det*map.g01*map.g01 + map.det*map.g00*map.g00 + map.det*map.g01*map.g01 + map.det*map.g02*map.g02 + map.det*map.g02*map.g02 + map.det*map.g02*map.g02 + map.det*map.g02*map.g02;
-  const real G6_0_1 = map.det*map.g00*map.g10 + map.det*map.g01*map.g11 + map.det*map.g00*map.g10 + map.det*map.g01*map.g11 + map.det*map.g02*map.g12 + map.det*map.g02*map.g12 + map.det*map.g02*map.g12 + map.det*map.g02*map.g12;
-  const real G6_0_2 = map.det*map.g00*map.g20 + map.det*map.g01*map.g21 + map.det*map.g00*map.g20 + map.det*map.g01*map.g21 + map.det*map.g02*map.g22 + map.det*map.g02*map.g22 + map.det*map.g02*map.g22 + map.det*map.g02*map.g22;
-  const real G6_1_0 = map.det*map.g10*map.g00 + map.det*map.g11*map.g01 + map.det*map.g10*map.g00 + map.det*map.g11*map.g01 + map.det*map.g12*map.g02 + map.det*map.g12*map.g02 + map.det*map.g12*map.g02 + map.det*map.g12*map.g02;
-  const real G6_1_1 = map.det*map.g10*map.g10 + map.det*map.g11*map.g11 + map.det*map.g10*map.g10 + map.det*map.g11*map.g11 + map.det*map.g12*map.g12 + map.det*map.g12*map.g12 + map.det*map.g12*map.g12 + map.det*map.g12*map.g12;
-  const real G6_1_2 = map.det*map.g10*map.g20 + map.det*map.g11*map.g21 + map.det*map.g10*map.g20 + map.det*map.g11*map.g21 + map.det*map.g12*map.g22 + map.det*map.g12*map.g22 + map.det*map.g12*map.g22 + map.det*map.g12*map.g22;
-  const real G6_2_0 = map.det*map.g20*map.g00 + map.det*map.g21*map.g01 + map.det*map.g20*map.g00 + map.det*map.g21*map.g01 + map.det*map.g22*map.g02 + map.det*map.g22*map.g02 + map.det*map.g22*map.g02 + map.det*map.g22*map.g02;
-  const real G6_2_1 = map.det*map.g20*map.g10 + map.det*map.g21*map.g11 + map.det*map.g20*map.g10 + map.det*map.g21*map.g11 + map.det*map.g22*map.g12 + map.det*map.g22*map.g12 + map.det*map.g22*map.g12 + map.det*map.g22*map.g12;
-  const real G6_2_2 = map.det*map.g20*map.g20 + map.det*map.g21*map.g21 + map.det*map.g20*map.g20 + map.det*map.g21*map.g21 + map.det*map.g22*map.g22 + map.det*map.g22*map.g22 + map.det*map.g22*map.g22 + map.det*map.g22*map.g22;
-  const real G7_0_0 = map.det*map.g02*map.g01 + map.det*map.g02*map.g01;
-  const real G7_0_1 = map.det*map.g02*map.g11 + map.det*map.g02*map.g11;
-  const real G7_0_2 = map.det*map.g02*map.g21 + map.det*map.g02*map.g21;
-  const real G7_1_0 = map.det*map.g12*map.g01 + map.det*map.g12*map.g01;
-  const real G7_1_1 = map.det*map.g12*map.g11 + map.det*map.g12*map.g11;
-  const real G7_1_2 = map.det*map.g12*map.g21 + map.det*map.g12*map.g21;
-  const real G7_2_0 = map.det*map.g22*map.g01 + map.det*map.g22*map.g01;
-  const real G7_2_1 = map.det*map.g22*map.g11 + map.det*map.g22*map.g11;
-  const real G7_2_2 = map.det*map.g22*map.g21 + map.det*map.g22*map.g21;
-  const real G8_0_0 = map.det*map.g01*map.g02 + map.det*map.g01*map.g02;
-  const real G8_0_1 = map.det*map.g01*map.g12 + map.det*map.g01*map.g12;
-  const real G8_0_2 = map.det*map.g01*map.g22 + map.det*map.g01*map.g22;
-  const real G8_1_0 = map.det*map.g11*map.g02 + map.det*map.g11*map.g02;
-  const real G8_1_1 = map.det*map.g11*map.g12 + map.det*map.g11*map.g12;
-  const real G8_1_2 = map.det*map.g11*map.g22 + map.det*map.g11*map.g22;
-  const real G8_2_0 = map.det*map.g21*map.g02 + map.det*map.g21*map.g02;
-  const real G8_2_1 = map.det*map.g21*map.g12 + map.det*map.g21*map.g12;
-  const real G8_2_2 = map.det*map.g21*map.g22 + map.det*map.g21*map.g22;
+  const real G0_0_0 = det*map.g00*map.g00 + det*map.g00*map.g00 + det*map.g00*map.g00 + det*map.g00*map.g00 + det*map.g01*map.g01 + det*map.g02*map.g02 + det*map.g01*map.g01 + det*map.g02*map.g02;
+  const real G0_0_1 = det*map.g00*map.g10 + det*map.g00*map.g10 + det*map.g00*map.g10 + det*map.g00*map.g10 + det*map.g01*map.g11 + det*map.g02*map.g12 + det*map.g01*map.g11 + det*map.g02*map.g12;
+  const real G0_0_2 = det*map.g00*map.g20 + det*map.g00*map.g20 + det*map.g00*map.g20 + det*map.g00*map.g20 + det*map.g01*map.g21 + det*map.g02*map.g22 + det*map.g01*map.g21 + det*map.g02*map.g22;
+  const real G0_1_0 = det*map.g10*map.g00 + det*map.g10*map.g00 + det*map.g10*map.g00 + det*map.g10*map.g00 + det*map.g11*map.g01 + det*map.g12*map.g02 + det*map.g11*map.g01 + det*map.g12*map.g02;
+  const real G0_1_1 = det*map.g10*map.g10 + det*map.g10*map.g10 + det*map.g10*map.g10 + det*map.g10*map.g10 + det*map.g11*map.g11 + det*map.g12*map.g12 + det*map.g11*map.g11 + det*map.g12*map.g12;
+  const real G0_1_2 = det*map.g10*map.g20 + det*map.g10*map.g20 + det*map.g10*map.g20 + det*map.g10*map.g20 + det*map.g11*map.g21 + det*map.g12*map.g22 + det*map.g11*map.g21 + det*map.g12*map.g22;
+  const real G0_2_0 = det*map.g20*map.g00 + det*map.g20*map.g00 + det*map.g20*map.g00 + det*map.g20*map.g00 + det*map.g21*map.g01 + det*map.g22*map.g02 + det*map.g21*map.g01 + det*map.g22*map.g02;
+  const real G0_2_1 = det*map.g20*map.g10 + det*map.g20*map.g10 + det*map.g20*map.g10 + det*map.g20*map.g10 + det*map.g21*map.g11 + det*map.g22*map.g12 + det*map.g21*map.g11 + det*map.g22*map.g12;
+  const real G0_2_2 = det*map.g20*map.g20 + det*map.g20*map.g20 + det*map.g20*map.g20 + det*map.g20*map.g20 + det*map.g21*map.g21 + det*map.g22*map.g22 + det*map.g21*map.g21 + det*map.g22*map.g22;
+  const real G1_0_0 = det*map.g01*map.g00 + det*map.g01*map.g00;
+  const real G1_0_1 = det*map.g01*map.g10 + det*map.g01*map.g10;
+  const real G1_0_2 = det*map.g01*map.g20 + det*map.g01*map.g20;
+  const real G1_1_0 = det*map.g11*map.g00 + det*map.g11*map.g00;
+  const real G1_1_1 = det*map.g11*map.g10 + det*map.g11*map.g10;
+  const real G1_1_2 = det*map.g11*map.g20 + det*map.g11*map.g20;
+  const real G1_2_0 = det*map.g21*map.g00 + det*map.g21*map.g00;
+  const real G1_2_1 = det*map.g21*map.g10 + det*map.g21*map.g10;
+  const real G1_2_2 = det*map.g21*map.g20 + det*map.g21*map.g20;
+  const real G2_0_0 = det*map.g00*map.g01 + det*map.g00*map.g01;
+  const real G2_0_1 = det*map.g00*map.g11 + det*map.g00*map.g11;
+  const real G2_0_2 = det*map.g00*map.g21 + det*map.g00*map.g21;
+  const real G2_1_0 = det*map.g10*map.g01 + det*map.g10*map.g01;
+  const real G2_1_1 = det*map.g10*map.g11 + det*map.g10*map.g11;
+  const real G2_1_2 = det*map.g10*map.g21 + det*map.g10*map.g21;
+  const real G2_2_0 = det*map.g20*map.g01 + det*map.g20*map.g01;
+  const real G2_2_1 = det*map.g20*map.g11 + det*map.g20*map.g11;
+  const real G2_2_2 = det*map.g20*map.g21 + det*map.g20*map.g21;
+  const real G3_0_0 = det*map.g00*map.g00 + det*map.g00*map.g00 + det*map.g01*map.g01 + det*map.g01*map.g01 + det*map.g01*map.g01 + det*map.g01*map.g01 + det*map.g02*map.g02 + det*map.g02*map.g02;
+  const real G3_0_1 = det*map.g00*map.g10 + det*map.g00*map.g10 + det*map.g01*map.g11 + det*map.g01*map.g11 + det*map.g01*map.g11 + det*map.g01*map.g11 + det*map.g02*map.g12 + det*map.g02*map.g12;
+  const real G3_0_2 = det*map.g00*map.g20 + det*map.g00*map.g20 + det*map.g01*map.g21 + det*map.g01*map.g21 + det*map.g01*map.g21 + det*map.g01*map.g21 + det*map.g02*map.g22 + det*map.g02*map.g22;
+  const real G3_1_0 = det*map.g10*map.g00 + det*map.g10*map.g00 + det*map.g11*map.g01 + det*map.g11*map.g01 + det*map.g11*map.g01 + det*map.g11*map.g01 + det*map.g12*map.g02 + det*map.g12*map.g02;
+  const real G3_1_1 = det*map.g10*map.g10 + det*map.g10*map.g10 + det*map.g11*map.g11 + det*map.g11*map.g11 + det*map.g11*map.g11 + det*map.g11*map.g11 + det*map.g12*map.g12 + det*map.g12*map.g12;
+  const real G3_1_2 = det*map.g10*map.g20 + det*map.g10*map.g20 + det*map.g11*map.g21 + det*map.g11*map.g21 + det*map.g11*map.g21 + det*map.g11*map.g21 + det*map.g12*map.g22 + det*map.g12*map.g22;
+  const real G3_2_0 = det*map.g20*map.g00 + det*map.g20*map.g00 + det*map.g21*map.g01 + det*map.g21*map.g01 + det*map.g21*map.g01 + det*map.g21*map.g01 + det*map.g22*map.g02 + det*map.g22*map.g02;
+  const real G3_2_1 = det*map.g20*map.g10 + det*map.g20*map.g10 + det*map.g21*map.g11 + det*map.g21*map.g11 + det*map.g21*map.g11 + det*map.g21*map.g11 + det*map.g22*map.g12 + det*map.g22*map.g12;
+  const real G3_2_2 = det*map.g20*map.g20 + det*map.g20*map.g20 + det*map.g21*map.g21 + det*map.g21*map.g21 + det*map.g21*map.g21 + det*map.g21*map.g21 + det*map.g22*map.g22 + det*map.g22*map.g22;
+  const real G4_0_0 = det*map.g02*map.g00 + det*map.g02*map.g00;
+  const real G4_0_1 = det*map.g02*map.g10 + det*map.g02*map.g10;
+  const real G4_0_2 = det*map.g02*map.g20 + det*map.g02*map.g20;
+  const real G4_1_0 = det*map.g12*map.g00 + det*map.g12*map.g00;
+  const real G4_1_1 = det*map.g12*map.g10 + det*map.g12*map.g10;
+  const real G4_1_2 = det*map.g12*map.g20 + det*map.g12*map.g20;
+  const real G4_2_0 = det*map.g22*map.g00 + det*map.g22*map.g00;
+  const real G4_2_1 = det*map.g22*map.g10 + det*map.g22*map.g10;
+  const real G4_2_2 = det*map.g22*map.g20 + det*map.g22*map.g20;
+  const real G5_0_0 = det*map.g00*map.g02 + det*map.g00*map.g02;
+  const real G5_0_1 = det*map.g00*map.g12 + det*map.g00*map.g12;
+  const real G5_0_2 = det*map.g00*map.g22 + det*map.g00*map.g22;
+  const real G5_1_0 = det*map.g10*map.g02 + det*map.g10*map.g02;
+  const real G5_1_1 = det*map.g10*map.g12 + det*map.g10*map.g12;
+  const real G5_1_2 = det*map.g10*map.g22 + det*map.g10*map.g22;
+  const real G5_2_0 = det*map.g20*map.g02 + det*map.g20*map.g02;
+  const real G5_2_1 = det*map.g20*map.g12 + det*map.g20*map.g12;
+  const real G5_2_2 = det*map.g20*map.g22 + det*map.g20*map.g22;
+  const real G6_0_0 = det*map.g00*map.g00 + det*map.g01*map.g01 + det*map.g00*map.g00 + det*map.g01*map.g01 + det*map.g02*map.g02 + det*map.g02*map.g02 + det*map.g02*map.g02 + det*map.g02*map.g02;
+  const real G6_0_1 = det*map.g00*map.g10 + det*map.g01*map.g11 + det*map.g00*map.g10 + det*map.g01*map.g11 + det*map.g02*map.g12 + det*map.g02*map.g12 + det*map.g02*map.g12 + det*map.g02*map.g12;
+  const real G6_0_2 = det*map.g00*map.g20 + det*map.g01*map.g21 + det*map.g00*map.g20 + det*map.g01*map.g21 + det*map.g02*map.g22 + det*map.g02*map.g22 + det*map.g02*map.g22 + det*map.g02*map.g22;
+  const real G6_1_0 = det*map.g10*map.g00 + det*map.g11*map.g01 + det*map.g10*map.g00 + det*map.g11*map.g01 + det*map.g12*map.g02 + det*map.g12*map.g02 + det*map.g12*map.g02 + det*map.g12*map.g02;
+  const real G6_1_1 = det*map.g10*map.g10 + det*map.g11*map.g11 + det*map.g10*map.g10 + det*map.g11*map.g11 + det*map.g12*map.g12 + det*map.g12*map.g12 + det*map.g12*map.g12 + det*map.g12*map.g12;
+  const real G6_1_2 = det*map.g10*map.g20 + det*map.g11*map.g21 + det*map.g10*map.g20 + det*map.g11*map.g21 + det*map.g12*map.g22 + det*map.g12*map.g22 + det*map.g12*map.g22 + det*map.g12*map.g22;
+  const real G6_2_0 = det*map.g20*map.g00 + det*map.g21*map.g01 + det*map.g20*map.g00 + det*map.g21*map.g01 + det*map.g22*map.g02 + det*map.g22*map.g02 + det*map.g22*map.g02 + det*map.g22*map.g02;
+  const real G6_2_1 = det*map.g20*map.g10 + det*map.g21*map.g11 + det*map.g20*map.g10 + det*map.g21*map.g11 + det*map.g22*map.g12 + det*map.g22*map.g12 + det*map.g22*map.g12 + det*map.g22*map.g12;
+  const real G6_2_2 = det*map.g20*map.g20 + det*map.g21*map.g21 + det*map.g20*map.g20 + det*map.g21*map.g21 + det*map.g22*map.g22 + det*map.g22*map.g22 + det*map.g22*map.g22 + det*map.g22*map.g22;
+  const real G7_0_0 = det*map.g02*map.g01 + det*map.g02*map.g01;
+  const real G7_0_1 = det*map.g02*map.g11 + det*map.g02*map.g11;
+  const real G7_0_2 = det*map.g02*map.g21 + det*map.g02*map.g21;
+  const real G7_1_0 = det*map.g12*map.g01 + det*map.g12*map.g01;
+  const real G7_1_1 = det*map.g12*map.g11 + det*map.g12*map.g11;
+  const real G7_1_2 = det*map.g12*map.g21 + det*map.g12*map.g21;
+  const real G7_2_0 = det*map.g22*map.g01 + det*map.g22*map.g01;
+  const real G7_2_1 = det*map.g22*map.g11 + det*map.g22*map.g11;
+  const real G7_2_2 = det*map.g22*map.g21 + det*map.g22*map.g21;
+  const real G8_0_0 = det*map.g01*map.g02 + det*map.g01*map.g02;
+  const real G8_0_1 = det*map.g01*map.g12 + det*map.g01*map.g12;
+  const real G8_0_2 = det*map.g01*map.g22 + det*map.g01*map.g22;
+  const real G8_1_0 = det*map.g11*map.g02 + det*map.g11*map.g02;
+  const real G8_1_1 = det*map.g11*map.g12 + det*map.g11*map.g12;
+  const real G8_1_2 = det*map.g11*map.g22 + det*map.g11*map.g22;
+  const real G8_2_0 = det*map.g21*map.g02 + det*map.g21*map.g02;
+  const real G8_2_1 = det*map.g21*map.g12 + det*map.g21*map.g12;
+  const real G8_2_2 = det*map.g21*map.g22 + det*map.g21*map.g22;
 
   // Compute element tensor
   block[0] = 4.166666666666660e-02*G0_0_0 + 4.166666666666661e-02*G0_0_1 + 4.166666666666660e-02*G0_0_2 + 4.166666666666661e-02*G0_1_0 + 4.166666666666662e-02*G0_1_1 + 4.166666666666661e-02*G0_1_2 + 4.166666666666660e-02*G0_2_0 + 4.166666666666661e-02*G0_2_1 + 4.166666666666660e-02*G0_2_2;
@@ -549,12 +549,12 @@ void BilinearForm::eval(real block[], const AffineMap& map) const
 // No contribution from the boundary
 bool BilinearForm::boundary_contribution() const { return false; }
 
-void BilinearForm::eval(real block[], const AffineMap& map, unsigned int facet) const {}
+void BilinearForm::eval(real block[], const AffineMap& map, real det, unsigned int facet) const {}
 
 // No contribution from interior boundaries
 bool BilinearForm::interior_boundary_contribution() const { return false; }
 
-void BilinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1, unsigned int facet0, unsigned int facet1, unsigned int alignment) const {}
+void BilinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1, real det, unsigned int facet0, unsigned int facet1, unsigned int alignment) const {}
 
 } }
 

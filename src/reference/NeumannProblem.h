@@ -34,15 +34,15 @@ public:
 
   bool interior_contribution() const;
 
-  void eval(real block[], const AffineMap& map) const;
+  void eval(real block[], const AffineMap& map, real det) const;
 
   bool boundary_contribution() const;
 
-  void eval(real block[], const AffineMap& map, unsigned int facet) const;
+  void eval(real block[], const AffineMap& map, real det, unsigned int facet) const;
 
   bool interior_boundary_contribution() const;
 
-  void eval(real block[], const AffineMap& map0, const AffineMap& map1, unsigned int facet0, unsigned int facet1, unsigned int alignment) const;
+  void eval(real block[], const AffineMap& map0, const AffineMap& map1, real det, unsigned int facet0, unsigned int facet1, unsigned int alignment) const;
 
 };
 
@@ -272,17 +272,17 @@ BilinearForm::BilinearForm() : dolfin::BilinearForm(0)
 // Contribution from the interior
 bool BilinearForm::interior_contribution() const { return true; }
 
-void BilinearForm::eval(real block[], const AffineMap& map) const
+void BilinearForm::eval(real block[], const AffineMap& map, real det) const
 {
   // Compute geometry tensors
-  const real G0_0_0 = map.det*map.g00*map.g00 + map.det*map.g01*map.g01;
-  const real G0_0_1 = map.det*map.g00*map.g10 + map.det*map.g01*map.g11;
-  const real G0_1_0 = map.det*map.g10*map.g00 + map.det*map.g11*map.g01;
-  const real G0_1_1 = map.det*map.g10*map.g10 + map.det*map.g11*map.g11;
-  const real G1_0_0 = map.det*map.g00*map.g00 + map.det*map.g01*map.g01;
-  const real G1_0_1 = map.det*map.g00*map.g10 + map.det*map.g01*map.g11;
-  const real G1_1_0 = map.det*map.g10*map.g00 + map.det*map.g11*map.g01;
-  const real G1_1_1 = map.det*map.g10*map.g10 + map.det*map.g11*map.g11;
+  const real G0_0_0 = det*map.g00*map.g00 + det*map.g01*map.g01;
+  const real G0_0_1 = det*map.g00*map.g10 + det*map.g01*map.g11;
+  const real G0_1_0 = det*map.g10*map.g00 + det*map.g11*map.g01;
+  const real G0_1_1 = det*map.g10*map.g10 + det*map.g11*map.g11;
+  const real G1_0_0 = det*map.g00*map.g00 + det*map.g01*map.g01;
+  const real G1_0_1 = det*map.g00*map.g10 + det*map.g01*map.g11;
+  const real G1_1_0 = det*map.g10*map.g00 + det*map.g11*map.g01;
+  const real G1_1_1 = det*map.g10*map.g10 + det*map.g11*map.g11;
 
   // Compute element tensor
   block[0] = 4.999999999999998e-01*G0_0_0 + 4.999999999999997e-01*G0_0_1 + 4.999999999999997e-01*G0_1_0 + 4.999999999999996e-01*G0_1_1;
@@ -326,12 +326,12 @@ void BilinearForm::eval(real block[], const AffineMap& map) const
 // No contribution from the boundary
 bool BilinearForm::boundary_contribution() const { return false; }
 
-void BilinearForm::eval(real block[], const AffineMap& map, unsigned int facet) const {}
+void BilinearForm::eval(real block[], const AffineMap& map, real det, unsigned int facet) const {}
 
 // No contribution from interior boundaries
 bool BilinearForm::interior_boundary_contribution() const { return false; }
 
-void BilinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1, unsigned int facet0, unsigned int facet1, unsigned int alignment) const {}
+void BilinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1, real det, unsigned int facet0, unsigned int facet1, unsigned int alignment) const {}
 
 /// This class contains the form to be evaluated, including
 /// contributions from the interior and boundary of the domain.
@@ -351,15 +351,15 @@ public:
 
   bool interior_contribution() const;
 
-  void eval(real block[], const AffineMap& map) const;
+  void eval(real block[], const AffineMap& map, real det) const;
 
   bool boundary_contribution() const;
 
-  void eval(real block[], const AffineMap& map, unsigned int facet) const;
+  void eval(real block[], const AffineMap& map, real det, unsigned int facet) const;
 
   bool interior_boundary_contribution() const;
 
-  void eval(real block[], const AffineMap& map0, const AffineMap& map1, unsigned int facet0, unsigned int facet1, unsigned int alignment) const;
+  void eval(real block[], const AffineMap& map0, const AffineMap& map1, real det, unsigned int facet0, unsigned int facet1, unsigned int alignment) const;
 
 };
 
@@ -697,7 +697,7 @@ LinearForm::LinearForm(Function& w0, Function& w1) : dolfin::LinearForm(2)
 // Contribution from the interior
 bool LinearForm::interior_contribution() const { return true; }
 
-void LinearForm::eval(real block[], const AffineMap& map) const
+void LinearForm::eval(real block[], const AffineMap& map, real det) const
 {
   // Compute coefficients
   const real c0_0 = c[0][0];
@@ -708,12 +708,12 @@ void LinearForm::eval(real block[], const AffineMap& map) const
   const real c0_5 = c[0][5];
 
   // Compute geometry tensors
-  const real G0_0 = map.det*c0_0;
-  const real G0_1 = map.det*c0_1;
-  const real G0_2 = map.det*c0_2;
-  const real G0_3 = map.det*c0_3;
-  const real G0_4 = map.det*c0_4;
-  const real G0_5 = map.det*c0_5;
+  const real G0_0 = det*c0_0;
+  const real G0_1 = det*c0_1;
+  const real G0_2 = det*c0_2;
+  const real G0_3 = det*c0_3;
+  const real G0_4 = det*c0_4;
+  const real G0_5 = det*c0_5;
 
   // Compute element tensor
   block[0] = 8.333333333333318e-02*G0_0 + 4.166666666666659e-02*G0_1 + 4.166666666666657e-02*G0_2;
@@ -727,7 +727,7 @@ void LinearForm::eval(real block[], const AffineMap& map) const
 // Contribution from the boundary
 bool LinearForm::boundary_contribution() const { return true; }
 
-void LinearForm::eval(real block[], const AffineMap& map, unsigned int facet) const
+void LinearForm::eval(real block[], const AffineMap& map, real det, unsigned int facet) const
 {
   // Compute coefficients
   const real c1_0 = c[1][0];
@@ -738,12 +738,12 @@ void LinearForm::eval(real block[], const AffineMap& map, unsigned int facet) co
   const real c1_5 = c[1][5];
 
   // Compute geometry tensors
-  const real G0_0 = map.det*c1_0;
-  const real G0_1 = map.det*c1_1;
-  const real G0_2 = map.det*c1_2;
-  const real G0_3 = map.det*c1_3;
-  const real G0_4 = map.det*c1_4;
-  const real G0_5 = map.det*c1_5;
+  const real G0_0 = det*c1_0;
+  const real G0_1 = det*c1_1;
+  const real G0_2 = det*c1_2;
+  const real G0_3 = det*c1_3;
+  const real G0_4 = det*c1_4;
+  const real G0_5 = det*c1_5;
 
   // Compute element tensor
   switch ( facet )
@@ -780,7 +780,7 @@ void LinearForm::eval(real block[], const AffineMap& map, unsigned int facet) co
 // No contribution from interior boundaries
 bool LinearForm::interior_boundary_contribution() const { return false; }
 
-void LinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1, unsigned int facet0, unsigned int facet1, unsigned int alignment) const {}
+void LinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1, real det, unsigned int facet0, unsigned int facet1, unsigned int alignment) const {}
 
 } }
 

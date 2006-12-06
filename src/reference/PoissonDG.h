@@ -34,15 +34,15 @@ public:
 
   bool interior_contribution() const;
 
-  void eval(real block[], const AffineMap& map) const;
+  void eval(real block[], const AffineMap& map, real det) const;
 
   bool boundary_contribution() const;
 
-  void eval(real block[], const AffineMap& map, unsigned int facet) const;
+  void eval(real block[], const AffineMap& map, real det, unsigned int facet) const;
 
   bool interior_boundary_contribution() const;
 
-  void eval(real block[], const AffineMap& map0, const AffineMap& map1, unsigned int facet0, unsigned int facet1, unsigned int alignment) const;
+  void eval(real block[], const AffineMap& map0, const AffineMap& map1, real det, unsigned int facet0, unsigned int facet1, unsigned int alignment) const;
 
 };
 
@@ -246,21 +246,21 @@ BilinearForm::BilinearForm() : dolfin::BilinearForm(0)
 // No contribution from the interior
 bool BilinearForm::interior_contribution() const { return false; }
 
-void BilinearForm::eval(real block[], const AffineMap& map) const {}
+void BilinearForm::eval(real block[], const AffineMap& map, real det) const {}
 
 // No contribution from the boundary
 bool BilinearForm::boundary_contribution() const { return false; }
 
-void BilinearForm::eval(real block[], const AffineMap& map, unsigned int facet) const {}
+void BilinearForm::eval(real block[], const AffineMap& map, real det, unsigned int facet) const {}
 
 
 // Contribution from interior boundaries
 bool BilinearForm::interior_boundary_contribution() const { return true; }
 
-void BilinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1, unsigned int facet0, unsigned int facet1, unsigned int alignment) const
+void BilinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1, real det, unsigned int facet0, unsigned int facet1, unsigned int alignment) const
 {
   // Compute geometry tensors
-  const real G0_ = map.det;
+  const real G0_ = det;
 
   // Compute interior facet tensor
   switch ( facet0 )
