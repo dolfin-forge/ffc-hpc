@@ -1012,6 +1012,464 @@ void BilinearForm::eval(real block[], const AffineMap& map0, const AffineMap& ma
   }
 }
 
+/// This class contains the form to be evaluated, including
+/// contributions from the interior and boundary of the domain.
+
+class LinearForm : public dolfin::LinearForm
+{
+public:
+
+  class TestElement;
+
+  class FunctionElement_0;
+
+  LinearForm(Function& w0);
+  
+
+  bool interior_contribution() const;
+
+  void eval(real block[], const AffineMap& map, real det) const;
+
+  bool boundary_contribution() const;
+
+  void eval(real block[], const AffineMap& map, real det, unsigned int facet) const;
+
+  bool interior_boundary_contribution() const;
+
+  void eval(real block[], const AffineMap& map0, const AffineMap& map1, real det, unsigned int facet0, unsigned int facet1, unsigned int alignment) const;
+
+};
+
+class LinearForm::TestElement : public dolfin::FiniteElement
+{
+public:
+
+  TestElement() : dolfin::FiniteElement(), tensordims(0), subelements(0)
+  {
+    // Element is scalar, don't need to initialize tensordims
+
+    // Element is simple, don't need to initialize subelements
+  }
+
+  ~TestElement()
+  {
+    if ( tensordims ) delete [] tensordims;
+    if ( subelements )
+    {
+      for (unsigned int i = 0; i < elementdim(); i++)
+        delete subelements[i];
+      delete [] subelements;
+    }
+  }
+
+  inline unsigned int spacedim() const
+  {
+    return 3;
+  }
+
+  inline unsigned int shapedim() const
+  {
+    return 2;
+  }
+
+  inline unsigned int tensordim(unsigned int i) const
+  {
+    dolfin_error("Element is scalar.");
+    return 0;
+  }
+
+  inline unsigned int elementdim() const
+  {
+    return 1;
+  }
+
+  inline unsigned int rank() const
+  {
+    return 0;
+  }
+
+  void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
+  {
+    nodes[0] = 3*cell.index() + 0;
+    nodes[1] = 3*cell.index() + 1;
+    nodes[2] = 3*cell.index() + 2;
+  }
+
+  void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
+  {
+    points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
+    points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
+    points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
+    components[0] = 0;
+    components[1] = 0;
+    components[2] = 0;
+  }
+
+  void vertexeval(uint vertex_nodes[], unsigned int vertex, const Mesh& mesh) const
+  {
+    // FIXME: Temporary fix for Lagrange elements
+    vertex_nodes[0] = vertex;
+  }
+
+  const FiniteElement& operator[] (unsigned int i) const
+  {
+    return *this;
+  }
+
+  FiniteElement& operator[] (unsigned int i)
+  {
+    return *this;
+  }
+
+  FiniteElementSpec spec() const
+  {
+    FiniteElementSpec s("Discontinuous Lagrange", "triangle", 1);
+    return s;
+  }
+  
+private:
+
+  unsigned int* tensordims;
+  FiniteElement** subelements;
+
+};
+
+class LinearForm::FunctionElement_0 : public dolfin::FiniteElement
+{
+public:
+
+  FunctionElement_0() : dolfin::FiniteElement(), tensordims(0), subelements(0)
+  {
+    // Element is scalar, don't need to initialize tensordims
+
+    // Element is simple, don't need to initialize subelements
+  }
+
+  ~FunctionElement_0()
+  {
+    if ( tensordims ) delete [] tensordims;
+    if ( subelements )
+    {
+      for (unsigned int i = 0; i < elementdim(); i++)
+        delete subelements[i];
+      delete [] subelements;
+    }
+  }
+
+  inline unsigned int spacedim() const
+  {
+    return 3;
+  }
+
+  inline unsigned int shapedim() const
+  {
+    return 2;
+  }
+
+  inline unsigned int tensordim(unsigned int i) const
+  {
+    dolfin_error("Element is scalar.");
+    return 0;
+  }
+
+  inline unsigned int elementdim() const
+  {
+    return 1;
+  }
+
+  inline unsigned int rank() const
+  {
+    return 0;
+  }
+
+  void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
+  {
+    nodes[0] = 3*cell.index() + 0;
+    nodes[1] = 3*cell.index() + 1;
+    nodes[2] = 3*cell.index() + 2;
+  }
+
+  void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
+  {
+    points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
+    points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
+    points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
+    components[0] = 0;
+    components[1] = 0;
+    components[2] = 0;
+  }
+
+  void vertexeval(uint vertex_nodes[], unsigned int vertex, const Mesh& mesh) const
+  {
+    // FIXME: Temporary fix for Lagrange elements
+    vertex_nodes[0] = vertex;
+  }
+
+  const FiniteElement& operator[] (unsigned int i) const
+  {
+    return *this;
+  }
+
+  FiniteElement& operator[] (unsigned int i)
+  {
+    return *this;
+  }
+
+  FiniteElementSpec spec() const
+  {
+    FiniteElementSpec s("Discontinuous Lagrange", "triangle", 1);
+    return s;
+  }
+  
+private:
+
+  unsigned int* tensordims;
+  FiniteElement** subelements;
+
+};
+
+LinearForm::LinearForm(Function& w0) : dolfin::LinearForm(1)
+{
+  // Create finite element for test space
+  _test = new TestElement();
+
+  // Add functions
+  initFunction(0, w0, new FunctionElement_0());
+}
+
+// No contribution from the interior
+bool LinearForm::interior_contribution() const { return false; }
+
+void LinearForm::eval(real block[], const AffineMap& map, real det) const {}
+
+// No contribution from the boundary
+bool LinearForm::boundary_contribution() const { return false; }
+
+void LinearForm::eval(real block[], const AffineMap& map, real det, unsigned int facet) const {}
+
+
+// Contribution from interior boundaries
+bool LinearForm::interior_boundary_contribution() const { return true; }
+
+void LinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1, real det, unsigned int facet0, unsigned int facet1, unsigned int alignment) const
+{
+  // Compute coefficients
+
+  // Compute geometry tensors
+  const real G0_3 = det*c0_3;
+  const real G0_4 = det*c0_4;
+  const real G0_5 = det*c0_5;
+
+  // Compute interior facet tensor
+  switch ( facet0 )
+  {
+  case 0:
+    switch ( facet1 )
+    {
+    case 0:
+      switch ( alignment )
+      {
+      case 0:
+        block[0] = 0.000000000000000e+00;
+        block[1] = 0.000000000000000e+00;
+        block[2] = 0.000000000000000e+00;
+        block[3] = 0.000000000000000e+00;
+        block[4] = 3.333333333333331e-01*G0_4 + 1.666666666666666e-01*G0_5;
+        block[5] = 1.666666666666665e-01*G0_4 + 3.333333333333330e-01*G0_5;
+        break;
+      case 1:
+        block[0] = 0.000000000000000e+00;
+        block[1] = 0.000000000000000e+00;
+        block[2] = 0.000000000000000e+00;
+        block[3] = 0.000000000000000e+00;
+        block[4] = 3.333333333333331e-01*G0_4 + 1.666666666666666e-01*G0_5;
+        block[5] = 1.666666666666665e-01*G0_4 + 3.333333333333330e-01*G0_5;
+        break;
+      }
+      break;
+    case 1:
+      switch ( alignment )
+      {
+      case 0:
+        block[0] = 0.000000000000000e+00;
+        block[1] = 0.000000000000000e+00;
+        block[2] = 0.000000000000000e+00;
+        block[3] = 3.333333333333330e-01*G0_3 + 1.666666666666665e-01*G0_5;
+        block[4] = 0.000000000000000e+00;
+        block[5] = 1.666666666666665e-01*G0_3 + 3.333333333333330e-01*G0_5;
+        break;
+      case 1:
+        block[0] = 0.000000000000000e+00;
+        block[1] = 0.000000000000000e+00;
+        block[2] = 0.000000000000000e+00;
+        block[3] = 3.333333333333330e-01*G0_3 + 1.666666666666665e-01*G0_5;
+        block[4] = 0.000000000000000e+00;
+        block[5] = 1.666666666666665e-01*G0_3 + 3.333333333333330e-01*G0_5;
+        break;
+      }
+      break;
+    case 2:
+      switch ( alignment )
+      {
+      case 0:
+        block[0] = 0.000000000000000e+00;
+        block[1] = 0.000000000000000e+00;
+        block[2] = 0.000000000000000e+00;
+        block[3] = 3.333333333333330e-01*G0_3 + 1.666666666666665e-01*G0_4;
+        block[4] = 1.666666666666665e-01*G0_3 + 3.333333333333331e-01*G0_4;
+        block[5] = 0.000000000000000e+00;
+        break;
+      case 1:
+        block[0] = 0.000000000000000e+00;
+        block[1] = 0.000000000000000e+00;
+        block[2] = 0.000000000000000e+00;
+        block[3] = 3.333333333333330e-01*G0_3 + 1.666666666666665e-01*G0_4;
+        block[4] = 1.666666666666665e-01*G0_3 + 3.333333333333331e-01*G0_4;
+        block[5] = 0.000000000000000e+00;
+        break;
+      }
+      break;
+    }
+    break;
+  case 1:
+    switch ( facet1 )
+    {
+    case 0:
+      switch ( alignment )
+      {
+      case 0:
+        block[0] = 0.000000000000000e+00;
+        block[1] = 0.000000000000000e+00;
+        block[2] = 0.000000000000000e+00;
+        block[3] = 0.000000000000000e+00;
+        block[4] = 3.333333333333331e-01*G0_4 + 1.666666666666666e-01*G0_5;
+        block[5] = 1.666666666666665e-01*G0_4 + 3.333333333333330e-01*G0_5;
+        break;
+      case 1:
+        block[0] = 0.000000000000000e+00;
+        block[1] = 0.000000000000000e+00;
+        block[2] = 0.000000000000000e+00;
+        block[3] = 0.000000000000000e+00;
+        block[4] = 3.333333333333331e-01*G0_4 + 1.666666666666666e-01*G0_5;
+        block[5] = 1.666666666666665e-01*G0_4 + 3.333333333333330e-01*G0_5;
+        break;
+      }
+      break;
+    case 1:
+      switch ( alignment )
+      {
+      case 0:
+        block[0] = 0.000000000000000e+00;
+        block[1] = 0.000000000000000e+00;
+        block[2] = 0.000000000000000e+00;
+        block[3] = 3.333333333333330e-01*G0_3 + 1.666666666666665e-01*G0_5;
+        block[4] = 0.000000000000000e+00;
+        block[5] = 1.666666666666665e-01*G0_3 + 3.333333333333330e-01*G0_5;
+        break;
+      case 1:
+        block[0] = 0.000000000000000e+00;
+        block[1] = 0.000000000000000e+00;
+        block[2] = 0.000000000000000e+00;
+        block[3] = 3.333333333333330e-01*G0_3 + 1.666666666666665e-01*G0_5;
+        block[4] = 0.000000000000000e+00;
+        block[5] = 1.666666666666665e-01*G0_3 + 3.333333333333330e-01*G0_5;
+        break;
+      }
+      break;
+    case 2:
+      switch ( alignment )
+      {
+      case 0:
+        block[0] = 0.000000000000000e+00;
+        block[1] = 0.000000000000000e+00;
+        block[2] = 0.000000000000000e+00;
+        block[3] = 3.333333333333330e-01*G0_3 + 1.666666666666665e-01*G0_4;
+        block[4] = 1.666666666666665e-01*G0_3 + 3.333333333333331e-01*G0_4;
+        block[5] = 0.000000000000000e+00;
+        break;
+      case 1:
+        block[0] = 0.000000000000000e+00;
+        block[1] = 0.000000000000000e+00;
+        block[2] = 0.000000000000000e+00;
+        block[3] = 3.333333333333330e-01*G0_3 + 1.666666666666665e-01*G0_4;
+        block[4] = 1.666666666666665e-01*G0_3 + 3.333333333333331e-01*G0_4;
+        block[5] = 0.000000000000000e+00;
+        break;
+      }
+      break;
+    }
+    break;
+  case 2:
+    switch ( facet1 )
+    {
+    case 0:
+      switch ( alignment )
+      {
+      case 0:
+        block[0] = 0.000000000000000e+00;
+        block[1] = 0.000000000000000e+00;
+        block[2] = 0.000000000000000e+00;
+        block[3] = 0.000000000000000e+00;
+        block[4] = 3.333333333333331e-01*G0_4 + 1.666666666666666e-01*G0_5;
+        block[5] = 1.666666666666665e-01*G0_4 + 3.333333333333330e-01*G0_5;
+        break;
+      case 1:
+        block[0] = 0.000000000000000e+00;
+        block[1] = 0.000000000000000e+00;
+        block[2] = 0.000000000000000e+00;
+        block[3] = 0.000000000000000e+00;
+        block[4] = 3.333333333333331e-01*G0_4 + 1.666666666666666e-01*G0_5;
+        block[5] = 1.666666666666665e-01*G0_4 + 3.333333333333330e-01*G0_5;
+        break;
+      }
+      break;
+    case 1:
+      switch ( alignment )
+      {
+      case 0:
+        block[0] = 0.000000000000000e+00;
+        block[1] = 0.000000000000000e+00;
+        block[2] = 0.000000000000000e+00;
+        block[3] = 3.333333333333330e-01*G0_3 + 1.666666666666665e-01*G0_5;
+        block[4] = 0.000000000000000e+00;
+        block[5] = 1.666666666666665e-01*G0_3 + 3.333333333333330e-01*G0_5;
+        break;
+      case 1:
+        block[0] = 0.000000000000000e+00;
+        block[1] = 0.000000000000000e+00;
+        block[2] = 0.000000000000000e+00;
+        block[3] = 3.333333333333330e-01*G0_3 + 1.666666666666665e-01*G0_5;
+        block[4] = 0.000000000000000e+00;
+        block[5] = 1.666666666666665e-01*G0_3 + 3.333333333333330e-01*G0_5;
+        break;
+      }
+      break;
+    case 2:
+      switch ( alignment )
+      {
+      case 0:
+        block[0] = 0.000000000000000e+00;
+        block[1] = 0.000000000000000e+00;
+        block[2] = 0.000000000000000e+00;
+        block[3] = 3.333333333333330e-01*G0_3 + 1.666666666666665e-01*G0_4;
+        block[4] = 1.666666666666665e-01*G0_3 + 3.333333333333331e-01*G0_4;
+        block[5] = 0.000000000000000e+00;
+        break;
+      case 1:
+        block[0] = 0.000000000000000e+00;
+        block[1] = 0.000000000000000e+00;
+        block[2] = 0.000000000000000e+00;
+        block[3] = 3.333333333333330e-01*G0_3 + 1.666666666666665e-01*G0_4;
+        block[4] = 1.666666666666665e-01*G0_3 + 3.333333333333331e-01*G0_4;
+        block[5] = 0.000000000000000e+00;
+        break;
+      }
+      break;
+    }
+    break;
+  }
+}
+
 } }
 
 #endif
