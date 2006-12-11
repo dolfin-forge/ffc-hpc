@@ -27,9 +27,7 @@ public:
 
   class TestElement;
 
-  class FunctionElement_0;
-
-  LinearForm(Function& w0);
+  LinearForm();
   
 
   bool interior_contribution() const;
@@ -140,107 +138,10 @@ private:
 
 };
 
-class LinearForm::FunctionElement_0 : public dolfin::FiniteElement
-{
-public:
-
-  FunctionElement_0() : dolfin::FiniteElement(), tensordims(0), subelements(0)
-  {
-    // Element is scalar, don't need to initialize tensordims
-
-    // Element is simple, don't need to initialize subelements
-  }
-
-  ~FunctionElement_0()
-  {
-    if ( tensordims ) delete [] tensordims;
-    if ( subelements )
-    {
-      for (unsigned int i = 0; i < elementdim(); i++)
-        delete subelements[i];
-      delete [] subelements;
-    }
-  }
-
-  inline unsigned int spacedim() const
-  {
-    return 3;
-  }
-
-  inline unsigned int shapedim() const
-  {
-    return 2;
-  }
-
-  inline unsigned int tensordim(unsigned int i) const
-  {
-    dolfin_error("Element is scalar.");
-    return 0;
-  }
-
-  inline unsigned int elementdim() const
-  {
-    return 1;
-  }
-
-  inline unsigned int rank() const
-  {
-    return 0;
-  }
-
-  void nodemap(int nodes[], const Cell& cell, const Mesh& mesh) const
-  {
-    nodes[0] = 3*cell.index() + 0;
-    nodes[1] = 3*cell.index() + 1;
-    nodes[2] = 3*cell.index() + 2;
-  }
-
-  void pointmap(Point points[], unsigned int components[], const AffineMap& map) const
-  {
-    points[0] = map(0.000000000000000e+00, 0.000000000000000e+00);
-    points[1] = map(1.000000000000000e+00, 0.000000000000000e+00);
-    points[2] = map(0.000000000000000e+00, 1.000000000000000e+00);
-    components[0] = 0;
-    components[1] = 0;
-    components[2] = 0;
-  }
-
-  void vertexeval(uint vertex_nodes[], unsigned int vertex, const Mesh& mesh) const
-  {
-    // FIXME: Temporary fix for Lagrange elements
-    vertex_nodes[0] = vertex;
-  }
-
-  const FiniteElement& operator[] (unsigned int i) const
-  {
-    return *this;
-  }
-
-  FiniteElement& operator[] (unsigned int i)
-  {
-    return *this;
-  }
-
-  FiniteElementSpec spec() const
-  {
-    FiniteElementSpec s("Discontinuous Lagrange", "triangle", 1);
-    return s;
-  }
-  
-private:
-
-  unsigned int* tensordims;
-  FiniteElement** subelements;
-
-};
-
-LinearForm::LinearForm(Function& w0) : dolfin::LinearForm(1)
+LinearForm::LinearForm() : dolfin::LinearForm(0)
 {
   // Create finite element for test space
   _test = new TestElement();
-
-  // Add functions
-  initFunction(0, w0, new FunctionElement_0());
 }
 
 // No contribution from the interior
@@ -259,15 +160,11 @@ bool LinearForm::interior_boundary_contribution() const { return true; }
 
 void LinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1, real det, unsigned int facet0, unsigned int facet1, unsigned int alignment) const
 {
-  // Compute coefficients
-  const real c0_0 = c[0][0];
-  const real c0_1 = c[0][1];
-  const real c0_2 = c[0][2];
-
   // Compute geometry tensors
-  const real G0_0 = det*c0_0;
-  const real G0_1 = det*c0_1;
-  const real G0_2 = det*c0_2;
+  const real G0_0 = det*map0.g00;
+  const real G0_1 = det*map0.g10;
+  const real G1_0 = det*map1.g00;
+  const real G1_1 = det*map1.g10;
 
   // Compute interior facet tensor
   switch ( facet0 )
@@ -279,20 +176,20 @@ void LinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1
       switch ( alignment )
       {
       case 0:
-        block[0] = 0.000000000000000e+00;
-        block[1] = 3.333333333333331e-01*G0_1 + 1.666666666666666e-01*G0_2;
-        block[2] = 1.666666666666665e-01*G0_1 + 3.333333333333330e-01*G0_2;
-        block[3] = 0.000000000000000e+00;
-        block[4] = 0.000000000000000e+00;
-        block[5] = 0.000000000000000e+00;
+        block[0] = -9.999999999999998e-01*G0_0 - 9.999999999999996e-01*G0_1;
+        block[1] = 9.999999999999998e-01*G0_0;
+        block[2] = 9.999999999999996e-01*G0_1;
+        block[3] = -9.999999999999998e-01*G1_0 - 9.999999999999996e-01*G1_1;
+        block[4] = 9.999999999999998e-01*G1_0;
+        block[5] = 9.999999999999996e-01*G1_1;
         break;
       case 1:
-        block[0] = 0.000000000000000e+00;
-        block[1] = 3.333333333333331e-01*G0_1 + 1.666666666666666e-01*G0_2;
-        block[2] = 1.666666666666665e-01*G0_1 + 3.333333333333330e-01*G0_2;
-        block[3] = 0.000000000000000e+00;
-        block[4] = 0.000000000000000e+00;
-        block[5] = 0.000000000000000e+00;
+        block[0] = -9.999999999999998e-01*G0_0 - 9.999999999999996e-01*G0_1;
+        block[1] = 9.999999999999998e-01*G0_0;
+        block[2] = 9.999999999999996e-01*G0_1;
+        block[3] = -9.999999999999998e-01*G1_0 - 9.999999999999996e-01*G1_1;
+        block[4] = 9.999999999999998e-01*G1_0;
+        block[5] = 9.999999999999996e-01*G1_1;
         break;
       }
       break;
@@ -300,20 +197,20 @@ void LinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1
       switch ( alignment )
       {
       case 0:
-        block[0] = 0.000000000000000e+00;
-        block[1] = 3.333333333333331e-01*G0_1 + 1.666666666666666e-01*G0_2;
-        block[2] = 1.666666666666665e-01*G0_1 + 3.333333333333330e-01*G0_2;
-        block[3] = 0.000000000000000e+00;
-        block[4] = 0.000000000000000e+00;
-        block[5] = 0.000000000000000e+00;
+        block[0] = -9.999999999999998e-01*G0_0 - 9.999999999999996e-01*G0_1;
+        block[1] = 9.999999999999998e-01*G0_0;
+        block[2] = 9.999999999999996e-01*G0_1;
+        block[3] = -9.999999999999998e-01*G1_0 - 9.999999999999996e-01*G1_1;
+        block[4] = 9.999999999999998e-01*G1_0;
+        block[5] = 9.999999999999996e-01*G1_1;
         break;
       case 1:
-        block[0] = 0.000000000000000e+00;
-        block[1] = 3.333333333333331e-01*G0_1 + 1.666666666666666e-01*G0_2;
-        block[2] = 1.666666666666665e-01*G0_1 + 3.333333333333330e-01*G0_2;
-        block[3] = 0.000000000000000e+00;
-        block[4] = 0.000000000000000e+00;
-        block[5] = 0.000000000000000e+00;
+        block[0] = -9.999999999999998e-01*G0_0 - 9.999999999999996e-01*G0_1;
+        block[1] = 9.999999999999998e-01*G0_0;
+        block[2] = 9.999999999999996e-01*G0_1;
+        block[3] = -9.999999999999998e-01*G1_0 - 9.999999999999996e-01*G1_1;
+        block[4] = 9.999999999999998e-01*G1_0;
+        block[5] = 9.999999999999996e-01*G1_1;
         break;
       }
       break;
@@ -321,20 +218,20 @@ void LinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1
       switch ( alignment )
       {
       case 0:
-        block[0] = 0.000000000000000e+00;
-        block[1] = 3.333333333333331e-01*G0_1 + 1.666666666666666e-01*G0_2;
-        block[2] = 1.666666666666665e-01*G0_1 + 3.333333333333330e-01*G0_2;
-        block[3] = 0.000000000000000e+00;
-        block[4] = 0.000000000000000e+00;
-        block[5] = 0.000000000000000e+00;
+        block[0] = -9.999999999999998e-01*G0_0 - 9.999999999999996e-01*G0_1;
+        block[1] = 9.999999999999998e-01*G0_0;
+        block[2] = 9.999999999999996e-01*G0_1;
+        block[3] = -9.999999999999998e-01*G1_0 - 9.999999999999996e-01*G1_1;
+        block[4] = 9.999999999999998e-01*G1_0;
+        block[5] = 9.999999999999996e-01*G1_1;
         break;
       case 1:
-        block[0] = 0.000000000000000e+00;
-        block[1] = 3.333333333333331e-01*G0_1 + 1.666666666666666e-01*G0_2;
-        block[2] = 1.666666666666665e-01*G0_1 + 3.333333333333330e-01*G0_2;
-        block[3] = 0.000000000000000e+00;
-        block[4] = 0.000000000000000e+00;
-        block[5] = 0.000000000000000e+00;
+        block[0] = -9.999999999999998e-01*G0_0 - 9.999999999999996e-01*G0_1;
+        block[1] = 9.999999999999998e-01*G0_0;
+        block[2] = 9.999999999999996e-01*G0_1;
+        block[3] = -9.999999999999998e-01*G1_0 - 9.999999999999996e-01*G1_1;
+        block[4] = 9.999999999999998e-01*G1_0;
+        block[5] = 9.999999999999996e-01*G1_1;
         break;
       }
       break;
@@ -347,20 +244,20 @@ void LinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1
       switch ( alignment )
       {
       case 0:
-        block[0] = 3.333333333333330e-01*G0_0 + 1.666666666666665e-01*G0_2;
-        block[1] = 0.000000000000000e+00;
-        block[2] = 1.666666666666665e-01*G0_0 + 3.333333333333330e-01*G0_2;
-        block[3] = 0.000000000000000e+00;
-        block[4] = 0.000000000000000e+00;
-        block[5] = 0.000000000000000e+00;
+        block[0] = -9.999999999999998e-01*G0_0 - 9.999999999999996e-01*G0_1;
+        block[1] = 9.999999999999998e-01*G0_0;
+        block[2] = 9.999999999999996e-01*G0_1;
+        block[3] = -9.999999999999998e-01*G1_0 - 9.999999999999996e-01*G1_1;
+        block[4] = 9.999999999999998e-01*G1_0;
+        block[5] = 9.999999999999996e-01*G1_1;
         break;
       case 1:
-        block[0] = 3.333333333333330e-01*G0_0 + 1.666666666666665e-01*G0_2;
-        block[1] = 0.000000000000000e+00;
-        block[2] = 1.666666666666665e-01*G0_0 + 3.333333333333330e-01*G0_2;
-        block[3] = 0.000000000000000e+00;
-        block[4] = 0.000000000000000e+00;
-        block[5] = 0.000000000000000e+00;
+        block[0] = -9.999999999999998e-01*G0_0 - 9.999999999999996e-01*G0_1;
+        block[1] = 9.999999999999998e-01*G0_0;
+        block[2] = 9.999999999999996e-01*G0_1;
+        block[3] = -9.999999999999998e-01*G1_0 - 9.999999999999996e-01*G1_1;
+        block[4] = 9.999999999999998e-01*G1_0;
+        block[5] = 9.999999999999996e-01*G1_1;
         break;
       }
       break;
@@ -368,20 +265,20 @@ void LinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1
       switch ( alignment )
       {
       case 0:
-        block[0] = 3.333333333333330e-01*G0_0 + 1.666666666666665e-01*G0_2;
-        block[1] = 0.000000000000000e+00;
-        block[2] = 1.666666666666665e-01*G0_0 + 3.333333333333330e-01*G0_2;
-        block[3] = 0.000000000000000e+00;
-        block[4] = 0.000000000000000e+00;
-        block[5] = 0.000000000000000e+00;
+        block[0] = -9.999999999999998e-01*G0_0 - 9.999999999999996e-01*G0_1;
+        block[1] = 9.999999999999998e-01*G0_0;
+        block[2] = 9.999999999999996e-01*G0_1;
+        block[3] = -9.999999999999998e-01*G1_0 - 9.999999999999996e-01*G1_1;
+        block[4] = 9.999999999999998e-01*G1_0;
+        block[5] = 9.999999999999996e-01*G1_1;
         break;
       case 1:
-        block[0] = 3.333333333333330e-01*G0_0 + 1.666666666666665e-01*G0_2;
-        block[1] = 0.000000000000000e+00;
-        block[2] = 1.666666666666665e-01*G0_0 + 3.333333333333330e-01*G0_2;
-        block[3] = 0.000000000000000e+00;
-        block[4] = 0.000000000000000e+00;
-        block[5] = 0.000000000000000e+00;
+        block[0] = -9.999999999999998e-01*G0_0 - 9.999999999999996e-01*G0_1;
+        block[1] = 9.999999999999998e-01*G0_0;
+        block[2] = 9.999999999999996e-01*G0_1;
+        block[3] = -9.999999999999998e-01*G1_0 - 9.999999999999996e-01*G1_1;
+        block[4] = 9.999999999999998e-01*G1_0;
+        block[5] = 9.999999999999996e-01*G1_1;
         break;
       }
       break;
@@ -389,20 +286,20 @@ void LinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1
       switch ( alignment )
       {
       case 0:
-        block[0] = 3.333333333333330e-01*G0_0 + 1.666666666666665e-01*G0_2;
-        block[1] = 0.000000000000000e+00;
-        block[2] = 1.666666666666665e-01*G0_0 + 3.333333333333330e-01*G0_2;
-        block[3] = 0.000000000000000e+00;
-        block[4] = 0.000000000000000e+00;
-        block[5] = 0.000000000000000e+00;
+        block[0] = -9.999999999999998e-01*G0_0 - 9.999999999999996e-01*G0_1;
+        block[1] = 9.999999999999998e-01*G0_0;
+        block[2] = 9.999999999999996e-01*G0_1;
+        block[3] = -9.999999999999998e-01*G1_0 - 9.999999999999996e-01*G1_1;
+        block[4] = 9.999999999999998e-01*G1_0;
+        block[5] = 9.999999999999996e-01*G1_1;
         break;
       case 1:
-        block[0] = 3.333333333333330e-01*G0_0 + 1.666666666666665e-01*G0_2;
-        block[1] = 0.000000000000000e+00;
-        block[2] = 1.666666666666665e-01*G0_0 + 3.333333333333330e-01*G0_2;
-        block[3] = 0.000000000000000e+00;
-        block[4] = 0.000000000000000e+00;
-        block[5] = 0.000000000000000e+00;
+        block[0] = -9.999999999999998e-01*G0_0 - 9.999999999999996e-01*G0_1;
+        block[1] = 9.999999999999998e-01*G0_0;
+        block[2] = 9.999999999999996e-01*G0_1;
+        block[3] = -9.999999999999998e-01*G1_0 - 9.999999999999996e-01*G1_1;
+        block[4] = 9.999999999999998e-01*G1_0;
+        block[5] = 9.999999999999996e-01*G1_1;
         break;
       }
       break;
@@ -415,20 +312,20 @@ void LinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1
       switch ( alignment )
       {
       case 0:
-        block[0] = 3.333333333333330e-01*G0_0 + 1.666666666666665e-01*G0_1;
-        block[1] = 1.666666666666665e-01*G0_0 + 3.333333333333331e-01*G0_1;
-        block[2] = 0.000000000000000e+00;
-        block[3] = 0.000000000000000e+00;
-        block[4] = 0.000000000000000e+00;
-        block[5] = 0.000000000000000e+00;
+        block[0] = -9.999999999999998e-01*G0_0 - 9.999999999999996e-01*G0_1;
+        block[1] = 9.999999999999998e-01*G0_0;
+        block[2] = 9.999999999999996e-01*G0_1;
+        block[3] = -9.999999999999998e-01*G1_0 - 9.999999999999996e-01*G1_1;
+        block[4] = 9.999999999999998e-01*G1_0;
+        block[5] = 9.999999999999996e-01*G1_1;
         break;
       case 1:
-        block[0] = 3.333333333333330e-01*G0_0 + 1.666666666666665e-01*G0_1;
-        block[1] = 1.666666666666665e-01*G0_0 + 3.333333333333331e-01*G0_1;
-        block[2] = 0.000000000000000e+00;
-        block[3] = 0.000000000000000e+00;
-        block[4] = 0.000000000000000e+00;
-        block[5] = 0.000000000000000e+00;
+        block[0] = -9.999999999999998e-01*G0_0 - 9.999999999999996e-01*G0_1;
+        block[1] = 9.999999999999998e-01*G0_0;
+        block[2] = 9.999999999999996e-01*G0_1;
+        block[3] = -9.999999999999998e-01*G1_0 - 9.999999999999996e-01*G1_1;
+        block[4] = 9.999999999999998e-01*G1_0;
+        block[5] = 9.999999999999996e-01*G1_1;
         break;
       }
       break;
@@ -436,20 +333,20 @@ void LinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1
       switch ( alignment )
       {
       case 0:
-        block[0] = 3.333333333333330e-01*G0_0 + 1.666666666666665e-01*G0_1;
-        block[1] = 1.666666666666665e-01*G0_0 + 3.333333333333331e-01*G0_1;
-        block[2] = 0.000000000000000e+00;
-        block[3] = 0.000000000000000e+00;
-        block[4] = 0.000000000000000e+00;
-        block[5] = 0.000000000000000e+00;
+        block[0] = -9.999999999999998e-01*G0_0 - 9.999999999999996e-01*G0_1;
+        block[1] = 9.999999999999998e-01*G0_0;
+        block[2] = 9.999999999999996e-01*G0_1;
+        block[3] = -9.999999999999998e-01*G1_0 - 9.999999999999996e-01*G1_1;
+        block[4] = 9.999999999999998e-01*G1_0;
+        block[5] = 9.999999999999996e-01*G1_1;
         break;
       case 1:
-        block[0] = 3.333333333333330e-01*G0_0 + 1.666666666666665e-01*G0_1;
-        block[1] = 1.666666666666665e-01*G0_0 + 3.333333333333331e-01*G0_1;
-        block[2] = 0.000000000000000e+00;
-        block[3] = 0.000000000000000e+00;
-        block[4] = 0.000000000000000e+00;
-        block[5] = 0.000000000000000e+00;
+        block[0] = -9.999999999999998e-01*G0_0 - 9.999999999999996e-01*G0_1;
+        block[1] = 9.999999999999998e-01*G0_0;
+        block[2] = 9.999999999999996e-01*G0_1;
+        block[3] = -9.999999999999998e-01*G1_0 - 9.999999999999996e-01*G1_1;
+        block[4] = 9.999999999999998e-01*G1_0;
+        block[5] = 9.999999999999996e-01*G1_1;
         break;
       }
       break;
@@ -457,20 +354,20 @@ void LinearForm::eval(real block[], const AffineMap& map0, const AffineMap& map1
       switch ( alignment )
       {
       case 0:
-        block[0] = 3.333333333333330e-01*G0_0 + 1.666666666666665e-01*G0_1;
-        block[1] = 1.666666666666665e-01*G0_0 + 3.333333333333331e-01*G0_1;
-        block[2] = 0.000000000000000e+00;
-        block[3] = 0.000000000000000e+00;
-        block[4] = 0.000000000000000e+00;
-        block[5] = 0.000000000000000e+00;
+        block[0] = -9.999999999999998e-01*G0_0 - 9.999999999999996e-01*G0_1;
+        block[1] = 9.999999999999998e-01*G0_0;
+        block[2] = 9.999999999999996e-01*G0_1;
+        block[3] = -9.999999999999998e-01*G1_0 - 9.999999999999996e-01*G1_1;
+        block[4] = 9.999999999999998e-01*G1_0;
+        block[5] = 9.999999999999996e-01*G1_1;
         break;
       case 1:
-        block[0] = 3.333333333333330e-01*G0_0 + 1.666666666666665e-01*G0_1;
-        block[1] = 1.666666666666665e-01*G0_0 + 3.333333333333331e-01*G0_1;
-        block[2] = 0.000000000000000e+00;
-        block[3] = 0.000000000000000e+00;
-        block[4] = 0.000000000000000e+00;
-        block[5] = 0.000000000000000e+00;
+        block[0] = -9.999999999999998e-01*G0_0 - 9.999999999999996e-01*G0_1;
+        block[1] = 9.999999999999998e-01*G0_0;
+        block[2] = 9.999999999999996e-01*G0_1;
+        block[3] = -9.999999999999998e-01*G1_0 - 9.999999999999996e-01*G1_1;
+        block[4] = 9.999999999999998e-01*G1_0;
+        block[5] = 9.999999999999996e-01*G1_1;
         break;
       }
       break;
