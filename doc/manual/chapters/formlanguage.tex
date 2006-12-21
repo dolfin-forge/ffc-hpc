@@ -11,48 +11,48 @@ form language in applications.
 \section{Overview}
 
 A form is expressed using a combination of basic data types and
-operators. As discussed in Chapter \ref{sec:introduction}, \ffc{}
+operators. \ffc{}
 compiles a given multilinear form
 \begin{equation}
-  a : V_1 \times V_2 \times \cdots \times V_r \rightarrow \R
+  a : V_h^1 \times V_h^2 \times \cdots \times V_h^r \rightarrow \R
 \end{equation}
 into code that can be used to compute the corresponding tensor
 \begin{equation}
-  A_i = a(\varphi_{i_1}^1, \varphi_{i_2}^2, \ldots, \varphi_{i_r}^r).
+  A_i = a(\phi_{i_1}^1, \phi_{i_2}^2, \ldots, \phi_{i_r}^r).
 \end{equation}
 
 In the form language, a multilinear form is defined by first
 specifying the set of function spaces,
-$V_1, V_2, \ldots, V_r$, and then expressing the multilinear form in
+$V_h^1, V_h^2, \ldots, V_h^r$, and then expressing the multilinear form in
 terms of the basis functions of these functions spaces.
 
 A function space is defined in the form language through a
 \texttt{FiniteElement}, and a corresponding basis function is
 represented as a \texttt{BasisFunction}. The following code defines a
-pair of basis functions \texttt{v} and \texttt{u} for a first-order
+pair of basis functions \texttt{v} and \texttt{U} for a first-order
 Lagrange finite element on triangles:
 \begin{code}
-  element = FiniteElement(``Lagrange'', ``triangle'', 1)
-  v = BasisFunction(element)
-  u = BasisFunction(element)
+element = FiniteElement(``Lagrange'', ``triangle'', 1)
+v = BasisFunction(element)
+U = BasisFunction(element)
 \end{code}
 The two basis functions can now be used to define a bilinear form:
 \begin{code}
-  a = D(u, 0)*v*dx
+a = v*D(U, 0)*dx
 \end{code}
 corresponding to the mathematical notation
 \begin{equation}
-  a(v, u) = \int_{\Omega} \frac{\partial u}{\partial x_0} \, v \dx.
+  a(v, U) = \int_{\Omega} v \, \frac{\partial U}{\partial x_0} \dx.
 \end{equation}
 Note the order of the argument list of the multilinear form is determined
 by the order in which basis functions are declared, not by the order
-in which they appear in the form. Thus, both \texttt{a = D(u, 0)*v*dx}
-and \texttt{a = v*D(u, 0)*dx} define the same multilinear form.
+in which they appear in the form. Thus, both \texttt{a = v*D(U, 0)*dx}
+and \texttt{a = D(U, 0)*v*dx} define the same multilinear form.
 
 The arity of a multilinear form is determined by the number of basis
 functions appearing in the definition of the form. Thus,
-\texttt{a = u*v*dx} defines a \textit{bilinear form}, namely
-$a(v, u) = \int_{\Omega} u \, v \dx$, whereas \texttt{L = v*dx} defines
+\texttt{a = v*U*dx} defines a \textit{bilinear form}, namely
+$a(v, U) = \int_{\Omega} v \, u \dx$, whereas \texttt{L = v*f*dx} defines
 a \textit{linear form}, namely $L(v) = \int_{\Omega} v \, f \dx$.
 
 In the case of a bilinear form, the first of the two basis functions
@@ -65,7 +65,7 @@ of a form:
 \begin{itemize}
 \item
   A form must be linear in each of its arguments; otherwise it is not
-  a multilinear form. Thus, \texttt{a = u*v*v*dx} is not a valid
+  a multilinear form. Thus, \texttt{a = v*v*U*dx} is not a valid
   form, since it is quadratic in \texttt{v}.
 \item
   The value of a form must be a scalar. Thus, if \texttt{v} is a
@@ -73,7 +73,7 @@ of a form:
   not a valid form, since the value of the form is not a scalar.
 \item
   The integrand of a form must be integrated exactly once. Thus,
-  neither \texttt{a = u*v} nor \texttt{a = u*v*dx*dx} are valid forms.
+  neither \texttt{a = v*u} nor \texttt{a = v*u*dx*dx} are valid forms.
 \end{itemize}
 
 %------------------------------------------------------------------------------
@@ -107,7 +107,7 @@ specifying the type of element, the underlying shape, the polynomial
 order and, optionally, the number of vector components:
 \small
 \begin{code}
-  element = FiniteElement(type, shape, <degree>, <num\_components>)
+element = FiniteElement(type, shape, <degree>, <num\_components>)
 \end{code}
 \normalsize
 
@@ -150,8 +150,8 @@ Note that more than one \texttt{FiniteElement} can be declared and
 used in the definition of a form. The following example declares two
 elements, one linear and one quadratic Lagrange finite element:
 \begin{code}
-  P1 = FiniteElement(``Lagrange'', ``tetrahedron'', 1)
-  P2 = FiniteElement(``Lagrange'', ``tetrahedron'', 2)
+P1 = FiniteElement(``Lagrange'', ``tetrahedron'', 1)
+P2 = FiniteElement(``Lagrange'', ``tetrahedron'', 2)
 \end{code}
 
 \subsection{\texttt{MixedElement}}
@@ -164,16 +164,16 @@ element is defined as the direct sum of the function spaces of a
 given list of elements. A \texttt{MixedElement} is declared by
 specifying a \texttt{list} of \texttt{FiniteElement}s:
 \begin{code}
-  mixed_element = FiniteElement([e0, e1, ...])
+mixed_element = FiniteElement([e0, e1, ...])
 \end{code}
 
 Alternatively, a \texttt{MixedElement} can be created as the sum of a sequence of
 \texttt{FiniteElement}s. The following example illustrates how to
 create a Taylor-Hood element (quadratic velocity and linear pressure):
 \begin{code}
-  P1 = FiniteElement("Lagrange", "triangle", 1)
-  P2 = FiniteElement("Vector Lagrange", "triangle", 2)
-  TH = P2 + P1
+P2 = FiniteElement("Vector Lagrange", "triangle", 2)
+P1 = FiniteElement("Lagrange", "triangle", 1)
+TH = P2 + P1
 \end{code}
 
 \subsection{\texttt{BasisFunction}}
@@ -185,26 +185,26 @@ The data type \texttt{BasisFunction} represents a basis function on a
 given finite element. A \texttt{BasisFunction} must be declared from a
 previously declared \texttt{FiniteElement}:
 \begin{code}
-  v = BasisFunction(element)
+v = BasisFunction(element)
 \end{code}
 Note that more than one \texttt{BasisFunction} can be declared from
 the same \texttt{FiniteElement}.
 
 Note that the order in which \texttt{BasisFunction}s are declared is
 important. The order determines the order of arguments to the
-multilinear form. Thus, for a bilinear form $a(v, u)$, the test
-function $v$ should be declared before the trial function $u$:
+multilinear form. Thus, for a bilinear form $a(v, U)$, the test
+function $v$ should be declared before the trial function $U$:
 \begin{code}
-  v = BasisFunction(element)
-  u = BasisFunction(element)
+v = BasisFunction(element)
+U = BasisFunction(element)
 \end{code}
 
 For a \texttt{MixedElement}, the function \texttt{BasisFunctions} can
 be used to construct tuples of \texttt{BasisFunction}s, as illustrated here
 for a mixed Taylor-Hood element:
 \begin{code}
-  (v, q) = BasisFunctions(TH)
-  (u, p) = BasisFunctions(TH)
+(v, q) = BasisFunctions(TH)
+(U, P) = BasisFunctions(TH)
 \end{code}
 
 \subsection{\texttt{Function}}
@@ -213,11 +213,11 @@ for a mixed Taylor-Hood element:
 \index{\texttt{Functions}}
 
 The data type \texttt{Function} represents a function belonging to a
-given finite element space, i.e., a linear combination of basis
+given finite element space, that is, a linear combination of basis
 functions of the finite element space. A \texttt{Function} must be
 declared from a previously declared \texttt{FiniteElement}:
 \begin{code}
-  f = Function(element)
+f = Function(element)
 \end{code}
 
 Note that more than one \texttt{BasisFunction} can be declared from
@@ -225,9 +225,9 @@ the same \texttt{FiniteElement}. The following example declares two
 \texttt{BasisFunction}s and one \texttt{Function} from the same
 \texttt{FiniteElement}:
 \begin{code}
-  v = BasisFunction(element)
-  u = BasisFunction(element)
-  f = Function(element)
+v = BasisFunction(element)
+U = BasisFunction(element)
+f = Function(element)
 \end{code}
 
 \texttt{Function} is used to represent user-defined functions,
@@ -248,7 +248,7 @@ For a \texttt{MixedElement}, the function \texttt{Functions} can
 be used to construct tuples of \texttt{Function}s, as illustrated here
 for a mixed Taylor-Hood element:
 \begin{code}
-  (f, g) = Functions(TH)
+(f, g) = Functions(TH)
 \end{code}
 
 \subsection{\texttt{Constant}}
@@ -259,7 +259,7 @@ The data type \texttt{Constant} represents a constant scalar value
 that is unknown at compile-time. A \texttt{Constant} is declared
 without any arguments:
 \begin{code}
-  c = Constant()
+c = Constant()
 \end{code}
 
 Just as with \texttt{Function}s, it is the responsibility of the user
@@ -280,7 +280,7 @@ The data type \texttt{Index} represents an index used for subscripting
 derivatives or taking components of vector-valued functions.
 If an \texttt{Index} is declared without any arguments,
 \begin{code}
-  i = Index()
+i = Index()
 \end{code}
 a \textit{free} \texttt{Index} is created, representing an
 \textit{index range} determined by the context; if used to subscript a
@@ -293,7 +293,7 @@ be a powerful tool when used to define forms in tensor notation.
 An \texttt{Index} can also be \textit{fixed}, meaning that the value
 of the index remains constant:
 \begin{code}
-  i = Index(0)
+i = Index(0)
 \end{code}
 
 When using the command-line interface to \ffc{}, a sequence of free
@@ -310,7 +310,7 @@ The data type \texttt{Identity} represents an $n\times n$ unit matrix
 of given size $n$.  An \texttt{Identity} is declared by specifying the
 dimension $n$:
 \begin{code}
-  I = Identity(n)
+I = Identity(n)
 \end{code}
 
 %------------------------------------------------------------------------------
@@ -429,7 +429,7 @@ the transpose of the given matrix:
 \index{\texttt{trace}}
 
 The operator \texttt{trace} accepts as argument a square matrix \texttt{A}
-and returns its trace, i.e., the sum of its diagonal elements:
+and returns its trace, that is, the sum of its diagonal elements:
 \begin{equation}
   \mbox{\texttt{trace}(A)} \leftrightarrow \mathrm{trace}(A) = \sum_{i=0}^{n-1} A_{ii}.
 \end{equation}
@@ -471,7 +471,7 @@ defined only in terms of the basic operators of the form language.
 \section{Differential operators}
 \index{differential operators}
 
-\subsection{Scalar partial derivative: \texttt{D}(v, i)}
+\subsection{Scalar partial derivative: \texttt{D(v, i)}}
 \index{partial derivative}
 \index{\texttt{D}}
 
@@ -490,7 +490,7 @@ Alternatively, the member function \texttt{dx} can be used. For
 \texttt{D} works on vector-valued expressions that are defined in
 terms of Python lists.
 
-\subsection{Gradient: \texttt{grad}(v)}
+\subsection{Gradient: \texttt{grad(v)}}
 \index{gradient}
 \index{\texttt{grad}}
 
@@ -516,7 +516,7 @@ returns the Hessian of \texttt{v}, and if \texttt{v} is vector-valued,
 then \texttt{grad(v)} is the Jacobian of \texttt{v}.
 \index{Hessian}\index{Jacobian}
 
-\subsection{Divergence: \texttt{div}(v)}
+\subsection{Divergence: \texttt{div(v)}}
 \index{divergence}
 \index{\texttt{div}}
 
@@ -530,7 +530,7 @@ Note that the length $n$ of the vector \texttt{v} must be equal to the
 dimension $d$ of the underlying shape of the \texttt{FiniteElement}
 defining the function space for~\texttt{v}.
 
-\subsection{Rotation: \texttt{rot}(v)}
+\subsection{Rotation: \texttt{rot(v)}}
 \index{rotation}
 \index{\texttt{rot}}
 \index{\texttt{curl}}
@@ -563,7 +563,7 @@ of $\Omega$.
 A measure for integration over the interior of $\Omega$ is created as
 follows:
 \begin{code}
-  dx = Integral(``interior'')
+dx = Integral(``interior'')
 \end{code}
 If \texttt{v} is a scalar-valued expression, then the integral of
 \texttt{v} over the interior of $\Omega$ is written as \texttt{v*dx}.
@@ -579,7 +579,7 @@ other names or even reuse the variable \texttt{dx} for something else.
 A measure for integration over the boundary of $\Omega$ is created as
 follows:
 \begin{code}
-  ds = Integral(``boundary'')
+ds = Integral(``boundary'')
 \end{code}
 If \texttt{v} is a scalar-valued expression, then the integral of
 \texttt{v} over the boundary of $\Omega$ is written as \texttt{v*ds}.
@@ -635,247 +635,12 @@ defined by
 This operator can be implemented as a function using the Python \texttt{def}
 keyword:
 \begin{code}
-  def epsilon(v):
-      return 0.5*(grad(v) + transp(grad(v)))
+def epsilon(v):
+    return 0.5*(grad(v) + transp(grad(v)))
 \end{code}
 Alternatively, using the shorthand \texttt{lambda} notation, the
 strain operator may be defined as follows:
 \begin{code}
-  epsilon = lambda v: 0.5*(grad(v) + transp(grad(v)))
+epsilon = lambda v: 0.5*(grad(v) + transp(grad(v)))
 \end{code}
 \index{def}\index{lambda}
-
-%------------------------------------------------------------------------------
-\section{Examples}
-\index{examples}
-
-The following examples illustrate basic usage of the form language for
-the definition of a collection of standard multilinear forms. We
-assume that \texttt{dx} has been declared as an integral over the
-interior of $\Omega$ and that both \texttt{i} and \texttt{j} have
-been declared as a free \texttt{Index}, which is always the case if
-the command-line interface is used.
-
- The examples presented below can all be found in the subdirectory
-\texttt{src/demo} of the \ffc{} source tree.
-
-\subsection{The mass matrix}
-\index{mass matrix}
-
-As a first example, consider the bilinear form corresponding to a
-mass matrix,
-\begin{equation}
-  a(v, u) = \int_{\Omega} u \, v \dx,
-\end{equation}
-which can be implemented in \ffc{} as follows:
-\begin{code}
-  element = FiniteElement("Lagrange", "triangle", 1)
-
-  v = BasisFunction(element)
-  u = BasisFunction(element)
-    
-  a = u*v*dx
-\end{code}
-
-This example is implemented in the file \texttt{Mass.form} in the
-collection of demonstration forms included with the \ffc{} source
-distribution.
-
-\subsection{Poisson's equation}
-\index{Poisson's equation}
-
-The bilinear and linear forms form for Poisson's equation,
-\begin{eqnarray}
-  a(v, u) &=& \int_{\Omega} \nabla u \cdot \nabla v \dx, \\
-  L(v)    &=& \int_{\Omega} f \, v \dx,
-\end{eqnarray}
-can be implemented as follows:
-\begin{code}
-  element = FiniteElement("Lagrange", "triangle", 1)
-
-  v = BasisFunction(element)
-  u = BasisFunction(element)
-  f = Function(element)
-  
-  a = dot(grad(u), grad(v))*dx
-  L = f*v*dx
-\end{code}
-Alternatively, index notation can be used to express the scalar
-product:
-\begin{code}
-  a = D(u, i)*D(v, i)*dx
-\end{code}
-
-This example is implemented in the file \texttt{Poisson.form} in the
-collection of demonstration forms included with the \ffc{} source
-distribution.
-
-\subsection{Vector-valued Poisson}
-\index{vector-valued Poisson}
-
-The bilinear and linear forms for a system of (independent) Poisson
-equations,
-\begin{eqnarray}
-  a(v, u) &=& \int_{\Omega} \nabla u : \nabla v \dx, \\
-  L(v)    &=& \int_{\Omega} f \cdot v \dx,
-\end{eqnarray}
-with $v$, $u$ and $f$ vector-valued can be implemented as follows:
-\begin{code}
-  element = FiniteElement(``Vector Lagrange'', ``triangle'', 1)
-  
-  v = BasisFunction(element)
-  u = BasisFunction(element)
-  f = Function(element)
-  
-  a = dot(grad(u), grad(v))*dx
-  L = dot(f, v)*dx
-\end{code}
-Alternatively, index notation may be used:
-\begin{code}
-  a = D(u[i], j)*D(v[i], j)*dx
-  L = f[i]*v[i]*dx
-\end{code}
-
-This example is implemented in the file \texttt{PoissonSystem.form} in
-the collection of demonstration forms included with the \ffc{} source
-distribution.
-
-\subsection{The strain-strain term of linear elasticity}
-\index{elasticity}
-\index{linear elasticity}
-\index{strain}
-
-The strain-strain term of linear elasticity,
-\begin{equation}
-  a(v, u) = \int_{\Omega} \epsilon(u) : \epsilon(v) \dx,
-\end{equation}
-where
-\begin{equation}
-  \epsilon(v) = \frac{1}{2}(\nabla v + (\nabla v)^{\top})
-\end{equation}
-can be implemented as follows:
-\begin{code}
-  element = FiniteElement("Vector Lagrange", "tetrahedron", 1)
-  
-  v = BasisFunction(element)
-  u = BasisFunction(element)
-  
-  def epsilon(v):
-      return 0.5*(grad(v) + transp(grad(v)))
-
-  a = dot(epsilon(u), epsilon(v))*dx
-\end{code}
-Alternatively, index notation can be used to define the form:
-\begin{code}
-  a = 0.25*(D(u[i], j) + D(u[j], i))* \\
-           (D(v[i], j) + D(v[j], i))*dx
-\end{code}
-
-This example is implemented in the file \texttt{Elasticity.form} in
-the collection of demonstration forms included with the \ffc{} source
-distribution.
-
-\subsection{The nonlinear term of Navier--Stokes}
-\index{Navier-Stokes}
-\index{fixed-point iteration}
-
-The bilinear form for fixed-point iteration on the nonlinear term of
-the incompressible Navier--Stokes equations,
-\begin{equation}
-  a(v, u) = \int_{\Omega} ((w \cdot \nabla) u) \cdot v \dx,
-\end{equation}
-with $w$ the frozen velocity from a previous iteration, can be
-conveniently implemented using index notation as follows:
-\begin{code}
-  element = FiniteElement("Vector Lagrange", "tetrahedron", 1)
-  
-  v = BasisFunction(element)
-  u = BasisFunction(element)
-  w = Function(element)
-
-  a = w[j]*D(u[i], j)*v[i]*dx
-\end{code}
-
-This example is implemented in the file \texttt{NavierStokes.form} in
-the collection of demonstration forms included with the \ffc{} source
-distribution.
-
-\subsection{The heat equation}
-\index{heat equation}
-\index{time-stepping}
-\index{backward Euler}
-
-Discretizing the heat equation,
-\begin{equation}
-  \dot{u} - \nabla \cdot (c \nabla u) = f,
-\end{equation}
-in time using the $\mathrm{dG}(0)$ method (backward Euler), we
-obtain the following variational problem for the discrete solution $U
-= U(x, t)$: Find $U^n = U(\cdot, t_n)$ with
-$U^{n-1} = U(\cdot, t_{n-1})$ given such that
-\begin{equation}
-  \frac{1}{k_n} \int_{\Omega} (U^n - U^{n-1}) \, v \dx +
-  \int_{\Omega} c \, \nabla U^n \cdot \nabla v \dx =
-  \int_{\Omega} f^n \, v \dx
-\end{equation}
-for all test functions $v$, where $k = t_n - t_{n-1}$ denotes the time
-step . In the example below, we implement this variational problem
-with piecewise linear test and trial functions, but other choices are
-possible (just choose another finite element).
-
-Rewriting the variational problem in the standard form $a(v, u) =
-L(v)$ for all $v$, we obtain the following pair of bilinear and linear
-forms:
-\begin{eqnarray}
-  a(v, U^n) &=& \int_{\Omega} U^n \, v \dx +
-  k_n \int_{\Omega} c \, \nabla U^n \cdot \nabla v \dx, \\
-  L(v) &=& \int_{\Omega} U^{n-1} \, v \dx + k_n \int_{\Omega} f^n \, v \dx,
-\end{eqnarray}
-which can be implemented as follows:
-\begin{code}
-  element = FiniteElement("Lagrange", "triangle", 1)
-
-  v  = BasisFunction(element) # Test function
-  u1 = BasisFunction(element) # Value at t_n
-  u0 = Function(element)      # Value at t_n-1
-  c  = Function(element)      # Heat conductivity
-  f  = Function(element)      # Heat source
-  k  = Constant()             # Time step
-
-  a = u1*v*dx + k*c*dot(grad(u1), grad(v))*dx
-  L = u0*v*dx + k*f*v*dx
-\end{code}
-
-\subsection{Mixed formulation of Stokes}
-\index{Stokes' equations}
-\index{mixed formulation}
-\index{Taylor-Hood element}
-
-To solve Stokes' equations,
-\begin{eqnarray}
-  - \Delta u + \nabla p &=& f, \\
-  \nabla \cdot u &=& 0,
-\end{eqnarray}
-we write the variational problem in standard form
-$a(v, u) = L(v)$ for all $v$ to obtain the following pair of bilinear
-and linear forms:
-\begin{eqnarray}
-  a(v, u) &=& \int_{\Omega} \nabla u : \nabla v - p \nabla \cdot v +
-  (\nabla \cdot u) \, q \dx, \\
-  L(v) &=& \int_{\Omega} f \cdot v \dx.
-\end{eqnarray}
-Using a mixed formulation with Taylor-Hood elements, this can be
-implemented as follows:
-\begin{code}
-  P1 = FiniteElement("Lagrange", "triangle", 1)
-  P2 = FiniteElement("Vector Lagrange", "triangle", 2)
-  TH = P2 + P1
-
-  (v, q) = BasisFunctions(TH)
-  (u, p) = BasisFunctions(TH)
-  
-  f = Function(P2)
-  
-  a = (dot(grad(u), grad(v)) - p*div(v) + div(u)*q)*dx
-  L = dot(f, v)*dx
-\end{code}
