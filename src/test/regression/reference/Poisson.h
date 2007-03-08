@@ -225,10 +225,7 @@ public:
     case 2:
       return false;
       break;
-    default:
-      return 0;
     }
-    
     return false;
   }
 
@@ -335,10 +332,7 @@ public:
     case 2:
       return false;
       break;
-    default:
-      return 0;
     }
-    
     return false;
   }
 
@@ -427,29 +421,32 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
+    // Extract coordinates
+    const double * const * x = c.coordinates;
+    
     // Compute Jacobian of affine map from reference cell
-    const double J00 = c.coordinates[1][0] - c.coordinates[0][0];
-    const double J01 = c.coordinates[2][0] - c.coordinates[0][0];
-    const double J10 = c.coordinates[1][1] - c.coordinates[0][1];
-    const double J11 = c.coordinates[2][1] - c.coordinates[0][1];
+    const double J_00 = x[1][0] - x[0][0];
+    const double J_01 = x[2][0] - x[0][0];
+    const double J_10 = x[1][1] - x[0][1];
+    const double J_11 = x[2][1] - x[0][1];
       
     // Compute determinant
-    double det = J00*J11 - J01*J10;
+    double det = J_00*J_11 - J_01*J_10;
       
     // Compute inverse of Jacobian
-    const double Jinv00 =  J11 / det;
-    const double Jinv01 = -J01 / det;
-    const double Jinv10 = -J10 / det;
-    const double Jinv11 =  J00 / det;
+    const double Jinv_00 =  J_11 / det;
+    const double Jinv_01 = -J_01 / det;
+    const double Jinv_10 = -J_10 / det;
+    const double Jinv_11 =  J_00 / det;
     
     // Take absolute value of determinant
     det = std::abs(det);
     
     // Compute geometry tensors
-    const double G0_0_0 = det*Jinv00*Jinv00 + det*Jinv01*Jinv01;
-    const double G0_0_1 = det*Jinv00*Jinv10 + det*Jinv01*Jinv11;
-    const double G0_1_0 = det*Jinv10*Jinv00 + det*Jinv11*Jinv01;
-    const double G0_1_1 = det*Jinv10*Jinv10 + det*Jinv11*Jinv11;
+    const double G0_0_0 = det*Jinv_00*Jinv_00 + det*Jinv_01*Jinv_01;
+    const double G0_0_1 = det*Jinv_00*Jinv_10 + det*Jinv_01*Jinv_11;
+    const double G0_1_0 = det*Jinv_10*Jinv_00 + det*Jinv_11*Jinv_01;
+    const double G0_1_1 = det*Jinv_10*Jinv_10 + det*Jinv_11*Jinv_11;
     
     // Compute element tensor
     A[0] = 4.999999999999998e-01*G0_0_0 + 4.999999999999997e-01*G0_0_1 + 4.999999999999997e-01*G0_1_0 + 4.999999999999996e-01*G0_1_1;
@@ -499,7 +496,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "|det(F)|^(1)(dXa0/dx0)(dXa1/dx0) | ((d/dXa0)vi0)*((d/dXa1)vi1)*dX + |det(F)|^(1)(dXa0/dx1)(dXa1/dx1) | ((d/dXa0)vi0)*((d/dXa1)vi1)*dX";
+    return "|det(F)|^(1)(dXa0/dx0)(dXa1/dx0) | ((d/dXa0)vi0)*((d/dXa1)vi1)*dX(0) + |det(F)|^(1)(dXa0/dx1)(dXa1/dx1) | ((d/dXa0)vi0)*((d/dXa1)vi1)*dX(0)";
   }
 
   /// Return the rank of the global tensor (r)
@@ -514,6 +511,24 @@ public:
     return 0;
   }
 
+  /// Return the number of cell integrals
+  virtual unsigned int num_cell_integrals() const
+  {
+    return 1;
+  }
+  
+  /// Return the number of exterior facet integrals
+  virtual unsigned int num_exterior_facet_integrals() const
+  {
+    return 0;
+  }
+  
+  /// Return the number of interior facet integrals
+  virtual unsigned int num_interior_facet_integrals() const
+  {
+    return 0;
+  }
+    
   /// Create a new finite element for argument function i
   virtual ufc::finite_element* create_finite_element(unsigned int i) const
   {
@@ -525,10 +540,7 @@ public:
     case 1:
       return new Poisson_finite_element_1();
       break;
-    default:
-      return 0;
     }
-    
     return 0;
   }
   
@@ -543,10 +555,7 @@ public:
     case 1:
       return new Poisson_dof_map_1();
       break;
-    default:
-      return 0;
     }
-    
     return 0;
   }
 
