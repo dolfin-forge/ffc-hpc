@@ -8,18 +8,18 @@
 
 /// This class defines the interface for a finite element.
 
-class Mass_finite_element_0: public ufc::finite_element
+class MassBilinearForm_finite_element_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  Mass_finite_element_0() : ufc::finite_element()
+  MassBilinearForm_finite_element_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~Mass_finite_element_0()
+  virtual ~MassBilinearForm_finite_element_0()
   {
     // Do nothing
   }
@@ -89,25 +89,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new Mass_finite_element_0();
+    return new MassBilinearForm_finite_element_0();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class Mass_finite_element_1: public ufc::finite_element
+class MassBilinearForm_finite_element_1: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  Mass_finite_element_1() : ufc::finite_element()
+  MassBilinearForm_finite_element_1() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~Mass_finite_element_1()
+  virtual ~MassBilinearForm_finite_element_1()
   {
     // Do nothing
   }
@@ -177,7 +177,7 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new Mass_finite_element_1();
+    return new MassBilinearForm_finite_element_1();
   }
 
 };
@@ -185,7 +185,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class Mass_dof_map_0: public ufc::dof_map
+class MassBilinearForm_dof_map_0: public ufc::dof_map
 {
 private:
 
@@ -194,13 +194,13 @@ private:
 public:
 
   /// Constructor
-  Mass_dof_map_0() : ufc::dof_map()
+  MassBilinearForm_dof_map_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~Mass_dof_map_0()
+  virtual ~MassBilinearForm_dof_map_0()
   {
     // Do nothing
   }
@@ -217,7 +217,7 @@ public:
     switch ( d )
     {
     case 0:
-      return true;
+      return false;
       break;
     case 1:
       return true;
@@ -226,7 +226,7 @@ public:
       return true;
       break;
     case 3:
-      return false;
+      return true;
       break;
     }
     return false;
@@ -281,19 +281,18 @@ public:
     dofs[2] = c.entity_indices[0][2];
     dofs[3] = c.entity_indices[0][3];
     unsigned int offset = m.num_entities[0];
-    dofs[4] = offset + c.entity_indices[1][0];
-    dofs[5] = offset + c.entity_indices[1][0] + 1;
-    dofs[6] = offset + c.entity_indices[1][1];
-    dofs[7] = offset + c.entity_indices[1][1] + 1;
-    dofs[8] = offset + c.entity_indices[1][2];
-    dofs[9] = offset + c.entity_indices[1][2] + 1;
-    dofs[10] = offset + c.entity_indices[1][3];
-    dofs[11] = offset + c.entity_indices[1][3] + 1;
-    dofs[12] = offset + c.entity_indices[1][4];
-    dofs[13] = offset + c.entity_indices[1][4] + 1;
-    dofs[14] = offset + c.entity_indices[1][5];
-    dofs[15] = offset + c.entity_indices[1][5] + 1;
-    unsigned int offset = m.num_entities[0];
+    dofs[4] = offset + 2*c.entity_indices[1][0];
+    dofs[5] = offset + 2*c.entity_indices[1][0] + 1;
+    dofs[6] = offset + 2*c.entity_indices[1][1];
+    dofs[7] = offset + 2*c.entity_indices[1][1] + 1;
+    dofs[8] = offset + 2*c.entity_indices[1][2];
+    dofs[9] = offset + 2*c.entity_indices[1][2] + 1;
+    dofs[10] = offset + 2*c.entity_indices[1][3];
+    dofs[11] = offset + 2*c.entity_indices[1][3] + 1;
+    dofs[12] = offset + 2*c.entity_indices[1][4];
+    dofs[13] = offset + 2*c.entity_indices[1][4] + 1;
+    dofs[14] = offset + 2*c.entity_indices[1][5];
+    dofs[15] = offset + 2*c.entity_indices[1][5] + 1;
     offset = offset + 2*m.num_entities[1];
     dofs[16] = offset + c.entity_indices[2][0];
     dofs[17] = offset + c.entity_indices[2][1];
@@ -315,7 +314,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class Mass_dof_map_1: public ufc::dof_map
+class MassBilinearForm_dof_map_1: public ufc::dof_map
 {
 private:
 
@@ -324,13 +323,13 @@ private:
 public:
 
   /// Constructor
-  Mass_dof_map_1() : ufc::dof_map()
+  MassBilinearForm_dof_map_1() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~Mass_dof_map_1()
+  virtual ~MassBilinearForm_dof_map_1()
   {
     // Do nothing
   }
@@ -347,7 +346,7 @@ public:
     switch ( d )
     {
     case 0:
-      return true;
+      return false;
       break;
     case 1:
       return true;
@@ -356,7 +355,7 @@ public:
       return true;
       break;
     case 3:
-      return false;
+      return true;
       break;
     }
     return false;
@@ -411,19 +410,18 @@ public:
     dofs[2] = c.entity_indices[0][2];
     dofs[3] = c.entity_indices[0][3];
     unsigned int offset = m.num_entities[0];
-    dofs[4] = offset + c.entity_indices[1][0];
-    dofs[5] = offset + c.entity_indices[1][0] + 1;
-    dofs[6] = offset + c.entity_indices[1][1];
-    dofs[7] = offset + c.entity_indices[1][1] + 1;
-    dofs[8] = offset + c.entity_indices[1][2];
-    dofs[9] = offset + c.entity_indices[1][2] + 1;
-    dofs[10] = offset + c.entity_indices[1][3];
-    dofs[11] = offset + c.entity_indices[1][3] + 1;
-    dofs[12] = offset + c.entity_indices[1][4];
-    dofs[13] = offset + c.entity_indices[1][4] + 1;
-    dofs[14] = offset + c.entity_indices[1][5];
-    dofs[15] = offset + c.entity_indices[1][5] + 1;
-    unsigned int offset = m.num_entities[0];
+    dofs[4] = offset + 2*c.entity_indices[1][0];
+    dofs[5] = offset + 2*c.entity_indices[1][0] + 1;
+    dofs[6] = offset + 2*c.entity_indices[1][1];
+    dofs[7] = offset + 2*c.entity_indices[1][1] + 1;
+    dofs[8] = offset + 2*c.entity_indices[1][2];
+    dofs[9] = offset + 2*c.entity_indices[1][2] + 1;
+    dofs[10] = offset + 2*c.entity_indices[1][3];
+    dofs[11] = offset + 2*c.entity_indices[1][3] + 1;
+    dofs[12] = offset + 2*c.entity_indices[1][4];
+    dofs[13] = offset + 2*c.entity_indices[1][4] + 1;
+    dofs[14] = offset + 2*c.entity_indices[1][5];
+    dofs[15] = offset + 2*c.entity_indices[1][5] + 1;
     offset = offset + 2*m.num_entities[1];
     dofs[16] = offset + c.entity_indices[2][0];
     dofs[17] = offset + c.entity_indices[2][1];
@@ -446,18 +444,18 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class Mass_cell_integral_0: public ufc::cell_integral
+class MassBilinearForm_cell_integral_0: public ufc::cell_integral
 {
 public:
 
   /// Constructor
-  Mass_cell_integral_0() : ufc::cell_integral()
+  MassBilinearForm_cell_integral_0() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~Mass_cell_integral_0()
+  virtual ~MassBilinearForm_cell_integral_0()
   {
     // Do nothing
   }
@@ -494,22 +492,25 @@ public:
     // const double d21 = J_02*J_10 - J_00*J_12;
     // const double d22 = J_00*J_11 - J_01*J_10;
       
-    // Compute determinant
-    double det = J_00*d00 + J_10*d10 + J_20*d20;
+    // Compute determinant of Jacobian
+    double detJ = J_00*d00 + J_10*d10 + J_20*d20;
       
     // Compute inverse of Jacobian
-    // const double Jinv_00 = d00 / det;
-    // const double Jinv_01 = d10 / det;
-    // const double Jinv_02 = d20 / det;
-    // const double Jinv_10 = d01 / det;
-    // const double Jinv_11 = d11 / det;
-    // const double Jinv_12 = d21 / det;
-    // const double Jinv_20 = d02 / det;
-    // const double Jinv_21 = d12 / det;
-    // const double Jinv_22 = d22 / det;
+    // const double Jinv_00 = d00 / detJ;
+    // const double Jinv_01 = d10 / detJ;
+    // const double Jinv_02 = d20 / detJ;
+    // const double Jinv_10 = d01 / detJ;
+    // const double Jinv_11 = d11 / detJ;
+    // const double Jinv_12 = d21 / detJ;
+    // const double Jinv_20 = d02 / detJ;
+    // const double Jinv_21 = d12 / detJ;
+    // const double Jinv_22 = d22 / detJ;
     
     // Take absolute value of determinant
-    det = std::abs(det);
+    detJ = std::abs(detJ);
+    
+    // Set scale factor
+    const double det = detJ;
     
     // Compute geometry tensors
     const double G0_ = det;
@@ -934,18 +935,18 @@ public:
 /// sequence of basis functions of Vj and w1, w2, ..., wn are given
 /// fixed functions (coefficients).
 
-class Mass: public ufc::form
+class MassBilinearForm: public ufc::form
 {
 public:
 
   /// Constructor
-  Mass() : ufc::form()
+  MassBilinearForm() : ufc::form()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~Mass()
+  virtual ~MassBilinearForm()
   {
     // Do nothing
   }
@@ -992,10 +993,10 @@ public:
     switch ( i )
     {
     case 0:
-      return new Mass_finite_element_0();
+      return new MassBilinearForm_finite_element_0();
       break;
     case 1:
-      return new Mass_finite_element_1();
+      return new MassBilinearForm_finite_element_1();
       break;
     }
     return 0;
@@ -1007,10 +1008,10 @@ public:
     switch ( i )
     {
     case 0:
-      return new Mass_dof_map_0();
+      return new MassBilinearForm_dof_map_0();
       break;
     case 1:
-      return new Mass_dof_map_1();
+      return new MassBilinearForm_dof_map_1();
       break;
     }
     return 0;
@@ -1019,7 +1020,7 @@ public:
   /// Create a new cell integral on sub domain i
   virtual ufc::cell_integral* create_cell_integral(unsigned int i) const
   {
-    return new Mass_cell_integral_0();
+    return new MassBilinearForm_cell_integral_0();
   }
 
   /// Create a new exterior facet integral on sub domain i

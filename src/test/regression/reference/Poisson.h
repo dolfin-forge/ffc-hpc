@@ -8,18 +8,18 @@
 
 /// This class defines the interface for a finite element.
 
-class Poisson_finite_element_0: public ufc::finite_element
+class PoissonBilinearForm_finite_element_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  Poisson_finite_element_0() : ufc::finite_element()
+  PoissonBilinearForm_finite_element_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~Poisson_finite_element_0()
+  virtual ~PoissonBilinearForm_finite_element_0()
   {
     // Do nothing
   }
@@ -89,25 +89,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new Poisson_finite_element_0();
+    return new PoissonBilinearForm_finite_element_0();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class Poisson_finite_element_1: public ufc::finite_element
+class PoissonBilinearForm_finite_element_1: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  Poisson_finite_element_1() : ufc::finite_element()
+  PoissonBilinearForm_finite_element_1() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~Poisson_finite_element_1()
+  virtual ~PoissonBilinearForm_finite_element_1()
   {
     // Do nothing
   }
@@ -177,7 +177,7 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new Poisson_finite_element_1();
+    return new PoissonBilinearForm_finite_element_1();
   }
 
 };
@@ -185,7 +185,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class Poisson_dof_map_0: public ufc::dof_map
+class PoissonBilinearForm_dof_map_0: public ufc::dof_map
 {
 private:
 
@@ -194,13 +194,13 @@ private:
 public:
 
   /// Constructor
-  Poisson_dof_map_0() : ufc::dof_map()
+  PoissonBilinearForm_dof_map_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~Poisson_dof_map_0()
+  virtual ~PoissonBilinearForm_dof_map_0()
   {
     // Do nothing
   }
@@ -217,13 +217,13 @@ public:
     switch ( d )
     {
     case 0:
-      return true;
+      return false;
       break;
     case 1:
-      return false;
+      return true;
       break;
     case 2:
-      return false;
+      return true;
       break;
     }
     return false;
@@ -292,7 +292,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class Poisson_dof_map_1: public ufc::dof_map
+class PoissonBilinearForm_dof_map_1: public ufc::dof_map
 {
 private:
 
@@ -301,13 +301,13 @@ private:
 public:
 
   /// Constructor
-  Poisson_dof_map_1() : ufc::dof_map()
+  PoissonBilinearForm_dof_map_1() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~Poisson_dof_map_1()
+  virtual ~PoissonBilinearForm_dof_map_1()
   {
     // Do nothing
   }
@@ -324,13 +324,13 @@ public:
     switch ( d )
     {
     case 0:
-      return true;
+      return false;
       break;
     case 1:
-      return false;
+      return true;
       break;
     case 2:
-      return false;
+      return true;
       break;
     }
     return false;
@@ -400,18 +400,18 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class Poisson_cell_integral_0: public ufc::cell_integral
+class PoissonBilinearForm_cell_integral_0: public ufc::cell_integral
 {
 public:
 
   /// Constructor
-  Poisson_cell_integral_0() : ufc::cell_integral()
+  PoissonBilinearForm_cell_integral_0() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~Poisson_cell_integral_0()
+  virtual ~PoissonBilinearForm_cell_integral_0()
   {
     // Do nothing
   }
@@ -430,17 +430,20 @@ public:
     const double J_10 = x[1][1] - x[0][1];
     const double J_11 = x[2][1] - x[0][1];
       
-    // Compute determinant
-    double det = J_00*J_11 - J_01*J_10;
+    // Compute determinant of Jacobian
+    double detJ = J_00*J_11 - J_01*J_10;
       
     // Compute inverse of Jacobian
-    const double Jinv_00 =  J_11 / det;
-    const double Jinv_01 = -J_01 / det;
-    const double Jinv_10 = -J_10 / det;
-    const double Jinv_11 =  J_00 / det;
+    const double Jinv_00 =  J_11 / detJ;
+    const double Jinv_01 = -J_01 / detJ;
+    const double Jinv_10 = -J_10 / detJ;
+    const double Jinv_11 =  J_00 / detJ;
     
     // Take absolute value of determinant
-    det = std::abs(det);
+    detJ = std::abs(detJ);
+    
+    // Set scale factor
+    const double det = detJ;
     
     // Compute geometry tensors
     const double G0_0_0 = det*Jinv_00*Jinv_00 + det*Jinv_01*Jinv_01;
@@ -477,18 +480,18 @@ public:
 /// sequence of basis functions of Vj and w1, w2, ..., wn are given
 /// fixed functions (coefficients).
 
-class Poisson: public ufc::form
+class PoissonBilinearForm: public ufc::form
 {
 public:
 
   /// Constructor
-  Poisson() : ufc::form()
+  PoissonBilinearForm() : ufc::form()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~Poisson()
+  virtual ~PoissonBilinearForm()
   {
     // Do nothing
   }
@@ -535,10 +538,10 @@ public:
     switch ( i )
     {
     case 0:
-      return new Poisson_finite_element_0();
+      return new PoissonBilinearForm_finite_element_0();
       break;
     case 1:
-      return new Poisson_finite_element_1();
+      return new PoissonBilinearForm_finite_element_1();
       break;
     }
     return 0;
@@ -550,10 +553,10 @@ public:
     switch ( i )
     {
     case 0:
-      return new Poisson_dof_map_0();
+      return new PoissonBilinearForm_dof_map_0();
       break;
     case 1:
-      return new Poisson_dof_map_1();
+      return new PoissonBilinearForm_dof_map_1();
       break;
     }
     return 0;
@@ -562,7 +565,576 @@ public:
   /// Create a new cell integral on sub domain i
   virtual ufc::cell_integral* create_cell_integral(unsigned int i) const
   {
-    return new Poisson_cell_integral_0();
+    return new PoissonBilinearForm_cell_integral_0();
+  }
+
+  /// Create a new exterior facet integral on sub domain i
+  virtual ufc::exterior_facet_integral* create_exterior_facet_integral(unsigned int i) const
+  {
+    return 0;
+  }
+
+  /// Create a new interior facet integral on sub domain i
+  virtual ufc::interior_facet_integral* create_interior_facet_integral(unsigned int i) const
+  {
+    return 0;
+  }
+
+};
+
+/// This class defines the interface for a finite element.
+
+class PoissonLinearForm_finite_element_0: public ufc::finite_element
+{
+public:
+
+  /// Constructor
+  PoissonLinearForm_finite_element_0() : ufc::finite_element()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~PoissonLinearForm_finite_element_0()
+  {
+    // Do nothing
+  }
+
+  /// Return a string identifying the finite element
+  virtual const char* signature() const
+  {
+    return "Lagrange finite element of degree 1 on a triangle";
+  }
+
+  /// Return the cell shape
+  virtual ufc::shape cell_shape() const
+  {
+    return ufc::triangle;
+  }
+
+  /// Return the dimension of the finite element function space
+  virtual unsigned int space_dimension() const
+  {
+    return 3;
+  }
+
+  /// Return the rank of the value space
+  virtual unsigned int value_rank() const
+  {
+    return 0;
+  }
+
+  /// Return the dimension of the value space for axis i
+  virtual unsigned int value_dimension(unsigned int i) const
+  {
+    return 1;
+  }
+
+  /// Evaluate basis function i at given point in cell
+  virtual void evaluate_basis(unsigned int i,
+                              double* values,
+                              const double* coordinates,
+                              const ufc::cell& c) const
+  {
+    // Not implemented
+  }
+
+  /// Evaluate linear functional for dof i on the function f
+  virtual double evaluate_dof(unsigned int i,
+                              const ufc::function& f,
+                              const ufc::cell& c) const
+  {
+    // Not implemented
+    return 0.0;
+  }
+
+  /// Interpolate vertex values from dof values
+  virtual void interpolate_vertex_values(double* vertex_values,
+                                         const double* dof_values,
+                                         const ufc::cell & c) const
+  {
+    // Not implemented
+  }
+
+  /// Return the number of sub elements (for a mixed element)
+  virtual unsigned int num_sub_elements() const
+  {
+    return 1;
+  }
+
+  /// Create a new finite element for sub element i (for a mixed element)
+  virtual ufc::finite_element* create_sub_element(unsigned int i) const
+  {
+    return new PoissonLinearForm_finite_element_0();
+  }
+
+};
+
+/// This class defines the interface for a finite element.
+
+class PoissonLinearForm_finite_element_1: public ufc::finite_element
+{
+public:
+
+  /// Constructor
+  PoissonLinearForm_finite_element_1() : ufc::finite_element()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~PoissonLinearForm_finite_element_1()
+  {
+    // Do nothing
+  }
+
+  /// Return a string identifying the finite element
+  virtual const char* signature() const
+  {
+    return "Lagrange finite element of degree 1 on a triangle";
+  }
+
+  /// Return the cell shape
+  virtual ufc::shape cell_shape() const
+  {
+    return ufc::triangle;
+  }
+
+  /// Return the dimension of the finite element function space
+  virtual unsigned int space_dimension() const
+  {
+    return 3;
+  }
+
+  /// Return the rank of the value space
+  virtual unsigned int value_rank() const
+  {
+    return 0;
+  }
+
+  /// Return the dimension of the value space for axis i
+  virtual unsigned int value_dimension(unsigned int i) const
+  {
+    return 1;
+  }
+
+  /// Evaluate basis function i at given point in cell
+  virtual void evaluate_basis(unsigned int i,
+                              double* values,
+                              const double* coordinates,
+                              const ufc::cell& c) const
+  {
+    // Not implemented
+  }
+
+  /// Evaluate linear functional for dof i on the function f
+  virtual double evaluate_dof(unsigned int i,
+                              const ufc::function& f,
+                              const ufc::cell& c) const
+  {
+    // Not implemented
+    return 0.0;
+  }
+
+  /// Interpolate vertex values from dof values
+  virtual void interpolate_vertex_values(double* vertex_values,
+                                         const double* dof_values,
+                                         const ufc::cell & c) const
+  {
+    // Not implemented
+  }
+
+  /// Return the number of sub elements (for a mixed element)
+  virtual unsigned int num_sub_elements() const
+  {
+    return 1;
+  }
+
+  /// Create a new finite element for sub element i (for a mixed element)
+  virtual ufc::finite_element* create_sub_element(unsigned int i) const
+  {
+    return new PoissonLinearForm_finite_element_1();
+  }
+
+};
+
+/// This class defines the interface for a local-to-global mapping of
+/// degrees of freedom (dofs).
+
+class PoissonLinearForm_dof_map_0: public ufc::dof_map
+{
+private:
+
+  unsigned int __global_dimension;
+
+public:
+
+  /// Constructor
+  PoissonLinearForm_dof_map_0() : ufc::dof_map()
+  {
+    __global_dimension = 0;
+  }
+
+  /// Destructor
+  virtual ~PoissonLinearForm_dof_map_0()
+  {
+    // Do nothing
+  }
+
+  /// Return a string identifying the dof map
+  virtual const char* signature() const
+  {
+    return "FFC dof map for Lagrange finite element of degree 1 on a triangle";
+  }
+
+  /// Return true iff mesh entities of topological dimension d are needed
+  virtual bool needs_mesh_entities(unsigned int d) const
+  {
+    switch ( d )
+    {
+    case 0:
+      return false;
+      break;
+    case 1:
+      return true;
+      break;
+    case 2:
+      return true;
+      break;
+    }
+    return false;
+  }
+
+  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  virtual bool init_mesh(const ufc::mesh& m)
+  {
+    __global_dimension = m.num_entities[0];
+    return false;
+  }
+
+  /// Initialize dof map for given cell
+  virtual void init_cell(const ufc::mesh& m,
+                         const ufc::cell& c)
+  {
+    // Do nothing
+  }
+
+  /// Finish initialization of dof map for cells
+  virtual void init_cell_finalize()
+  {
+    // Do nothing
+  }
+
+  /// Return the dimension of the global finite element function space
+  virtual unsigned int global_dimension() const
+  {
+    return __global_dimension;
+  }
+
+  /// Return the dimension of the local finite element function space
+  virtual unsigned int local_dimension() const
+  {
+    return 3;
+  }
+
+  /// Return the number of dofs on a facets of a cell
+  virtual unsigned int num_facet_dofs() const
+  {
+    // Not implemented
+    return 0;
+  }
+
+  /// Tabulate the local-to-global mapping of dofs on a cell
+  virtual void tabulate_dofs(unsigned int* dofs,
+                             const ufc::mesh& m,
+                             const ufc::cell& c) const
+  {
+    dofs[0] = c.entity_indices[0][0];
+    dofs[1] = c.entity_indices[0][1];
+    dofs[2] = c.entity_indices[0][2];
+  }
+
+  /// Tabulate the local-to-global mapping of dofs on a facet of a cell
+  virtual void tabulate_facet_dofs(unsigned int* dofs,
+                                   const ufc::mesh& m,
+                                   const ufc::cell& c,
+                                   unsigned int facet) const
+  {
+    // Not implemented
+  }
+
+};
+
+/// This class defines the interface for a local-to-global mapping of
+/// degrees of freedom (dofs).
+
+class PoissonLinearForm_dof_map_1: public ufc::dof_map
+{
+private:
+
+  unsigned int __global_dimension;
+
+public:
+
+  /// Constructor
+  PoissonLinearForm_dof_map_1() : ufc::dof_map()
+  {
+    __global_dimension = 0;
+  }
+
+  /// Destructor
+  virtual ~PoissonLinearForm_dof_map_1()
+  {
+    // Do nothing
+  }
+
+  /// Return a string identifying the dof map
+  virtual const char* signature() const
+  {
+    return "FFC dof map for Lagrange finite element of degree 1 on a triangle";
+  }
+
+  /// Return true iff mesh entities of topological dimension d are needed
+  virtual bool needs_mesh_entities(unsigned int d) const
+  {
+    switch ( d )
+    {
+    case 0:
+      return false;
+      break;
+    case 1:
+      return true;
+      break;
+    case 2:
+      return true;
+      break;
+    }
+    return false;
+  }
+
+  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  virtual bool init_mesh(const ufc::mesh& m)
+  {
+    __global_dimension = m.num_entities[0];
+    return false;
+  }
+
+  /// Initialize dof map for given cell
+  virtual void init_cell(const ufc::mesh& m,
+                         const ufc::cell& c)
+  {
+    // Do nothing
+  }
+
+  /// Finish initialization of dof map for cells
+  virtual void init_cell_finalize()
+  {
+    // Do nothing
+  }
+
+  /// Return the dimension of the global finite element function space
+  virtual unsigned int global_dimension() const
+  {
+    return __global_dimension;
+  }
+
+  /// Return the dimension of the local finite element function space
+  virtual unsigned int local_dimension() const
+  {
+    return 3;
+  }
+
+  /// Return the number of dofs on a facets of a cell
+  virtual unsigned int num_facet_dofs() const
+  {
+    // Not implemented
+    return 0;
+  }
+
+  /// Tabulate the local-to-global mapping of dofs on a cell
+  virtual void tabulate_dofs(unsigned int* dofs,
+                             const ufc::mesh& m,
+                             const ufc::cell& c) const
+  {
+    dofs[0] = c.entity_indices[0][0];
+    dofs[1] = c.entity_indices[0][1];
+    dofs[2] = c.entity_indices[0][2];
+  }
+
+  /// Tabulate the local-to-global mapping of dofs on a facet of a cell
+  virtual void tabulate_facet_dofs(unsigned int* dofs,
+                                   const ufc::mesh& m,
+                                   const ufc::cell& c,
+                                   unsigned int facet) const
+  {
+    // Not implemented
+  }
+
+};
+
+/// This class defines the interface for the tabulation of the cell
+/// tensor corresponding to the local contribution to a form from
+/// the integral over a cell.
+
+class PoissonLinearForm_cell_integral_0: public ufc::cell_integral
+{
+public:
+
+  /// Constructor
+  PoissonLinearForm_cell_integral_0() : ufc::cell_integral()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~PoissonLinearForm_cell_integral_0()
+  {
+    // Do nothing
+  }
+
+  /// Tabulate the tensor for the contribution from a local cell
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c) const
+  {
+    // Extract coordinates
+    const double * const * x = c.coordinates;
+    
+    // Compute Jacobian of affine map from reference cell
+    const double J_00 = x[1][0] - x[0][0];
+    const double J_01 = x[2][0] - x[0][0];
+    const double J_10 = x[1][1] - x[0][1];
+    const double J_11 = x[2][1] - x[0][1];
+      
+    // Compute determinant of Jacobian
+    double detJ = J_00*J_11 - J_01*J_10;
+      
+    // Compute inverse of Jacobian
+    // const double Jinv_00 =  J_11 / detJ;
+    // const double Jinv_01 = -J_01 / detJ;
+    // const double Jinv_10 = -J_10 / detJ;
+    // const double Jinv_11 =  J_00 / detJ;
+    
+    // Take absolute value of determinant
+    detJ = std::abs(detJ);
+    
+    // Set scale factor
+    const double det = detJ;
+    
+    // Compute geometry tensors
+    const double G0_0 = det*w[0][0];
+    const double G0_1 = det*w[0][1];
+    const double G0_2 = det*w[0][2];
+    
+    // Compute element tensor
+    A[0] = 8.333333333333318e-02*G0_0 + 4.166666666666659e-02*G0_1 + 4.166666666666658e-02*G0_2;
+    A[1] = 4.166666666666659e-02*G0_0 + 8.333333333333318e-02*G0_1 + 4.166666666666659e-02*G0_2;
+    A[2] = 4.166666666666658e-02*G0_0 + 4.166666666666659e-02*G0_1 + 8.333333333333316e-02*G0_2;
+  }
+
+};
+
+/// This class defines the interface for the assembly of the global
+/// tensor corresponding to a form with r + n arguments, that is, a
+/// mapping
+///
+///     a : V1 x V2 x ... Vr x W1 x W2 x ... x Wn -> R
+///
+/// with arguments v1, v2, ..., vr, w1, w2, ..., wn. The rank r
+/// global tensor A is defined by
+///
+///     A = a(V1, V2, ..., Vr, w1, w2, ..., wn),
+///
+/// where each argument Vj represents the application to the
+/// sequence of basis functions of Vj and w1, w2, ..., wn are given
+/// fixed functions (coefficients).
+
+class PoissonLinearForm: public ufc::form
+{
+public:
+
+  /// Constructor
+  PoissonLinearForm() : ufc::form()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~PoissonLinearForm()
+  {
+    // Do nothing
+  }
+
+  /// Return a string identifying the form
+  virtual const char* signature() const
+  {
+    return "|det(F)|^(1)w0_a0 | vi0*va0*dX(0)";
+  }
+
+  /// Return the rank of the global tensor (r)
+  virtual unsigned int rank() const
+  {
+    return 1;
+  }
+
+  /// Return the number of coefficients (n)
+  virtual unsigned int num_coefficients() const
+  {
+    return 1;
+  }
+
+  /// Return the number of cell integrals
+  virtual unsigned int num_cell_integrals() const
+  {
+    return 1;
+  }
+  
+  /// Return the number of exterior facet integrals
+  virtual unsigned int num_exterior_facet_integrals() const
+  {
+    return 0;
+  }
+  
+  /// Return the number of interior facet integrals
+  virtual unsigned int num_interior_facet_integrals() const
+  {
+    return 0;
+  }
+    
+  /// Create a new finite element for argument function i
+  virtual ufc::finite_element* create_finite_element(unsigned int i) const
+  {
+    switch ( i )
+    {
+    case 0:
+      return new PoissonLinearForm_finite_element_0();
+      break;
+    case 1:
+      return new PoissonLinearForm_finite_element_1();
+      break;
+    }
+    return 0;
+  }
+  
+  /// Create a new dof map for argument function i
+  virtual ufc::dof_map* create_dof_map(unsigned int i) const
+  {
+    switch ( i )
+    {
+    case 0:
+      return new PoissonLinearForm_dof_map_0();
+      break;
+    case 1:
+      return new PoissonLinearForm_dof_map_1();
+      break;
+    }
+    return 0;
+  }
+
+  /// Create a new cell integral on sub domain i
+  virtual ufc::cell_integral* create_cell_integral(unsigned int i) const
+  {
+    return new PoissonLinearForm_cell_integral_0();
   }
 
   /// Create a new exterior facet integral on sub domain i
