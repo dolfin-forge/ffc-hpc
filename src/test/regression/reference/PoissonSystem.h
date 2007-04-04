@@ -68,8 +68,32 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    // Not implemented
-    return 0.0;
+    static double values[2];
+    static double coordinates[2];
+    
+    // Nodal coordinates on reference cell
+    static double X[6][2] = {{0, 0}, {1, 0}, {0, 1}, {0, 0}, {1, 0}, {0, 1}};
+    
+    // Components for each dof
+    static unsigned int components[6] = {0, 0, 0, 1, 1, 1};
+    
+    // Extract vertex coordinates
+    const double * const * x = c.coordinates;
+    
+    // Evaluate basis functions for affine mapping
+    const real w0 = 1.0 - X[i][0] - X[i][1];
+    const real w1 = X[i][0];
+    const real w2 = X[i][1];
+    
+    // Compute affine mapping x = F(X)
+    coordinates[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0];
+    coordinates[1] = w0*x[0][1] + w1*x[1][1] + w2*x[2][1];
+    
+    // Evaluate function at coordinates
+    f.evaluate(values, coordinates, c);
+    
+    // Pick component for evaluation
+    return values[components[i]];
   }
 
   /// Interpolate vertex values from dof values
@@ -165,8 +189,32 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    // Not implemented
-    return 0.0;
+    static double values[2];
+    static double coordinates[2];
+    
+    // Nodal coordinates on reference cell
+    static double X[6][2] = {{0, 0}, {1, 0}, {0, 1}, {0, 0}, {1, 0}, {0, 1}};
+    
+    // Components for each dof
+    static unsigned int components[6] = {0, 0, 0, 1, 1, 1};
+    
+    // Extract vertex coordinates
+    const double * const * x = c.coordinates;
+    
+    // Evaluate basis functions for affine mapping
+    const real w0 = 1.0 - X[i][0] - X[i][1];
+    const real w1 = X[i][0];
+    const real w2 = X[i][1];
+    
+    // Compute affine mapping x = F(X)
+    coordinates[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0];
+    coordinates[1] = w0*x[0][1] + w1*x[1][1] + w2*x[2][1];
+    
+    // Evaluate function at coordinates
+    f.evaluate(values, coordinates, c);
+    
+    // Pick component for evaluation
+    return values[components[i]];
   }
 
   /// Interpolate vertex values from dof values
@@ -491,7 +539,7 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
-    // Extract coordinates
+    // Extract vertex coordinates
     const double * const * x = c.coordinates;
     
     // Compute Jacobian of affine map from reference cell
@@ -526,42 +574,42 @@ public:
     const double G1_1_1 = det*Jinv_10*Jinv_10 + det*Jinv_11*Jinv_11;
     
     // Compute element tensor
-    A[0] = 4.999999999999998e-01*G0_0_0 + 4.999999999999997e-01*G0_0_1 + 4.999999999999997e-01*G0_1_0 + 4.999999999999996e-01*G0_1_1;
-    A[1] = -4.999999999999998e-01*G0_0_0 - 4.999999999999997e-01*G0_1_0;
-    A[2] = -4.999999999999997e-01*G0_0_1 - 4.999999999999996e-01*G0_1_1;
-    A[3] = 0.000000000000000e+00;
-    A[4] = 0.000000000000000e+00;
-    A[5] = 0.000000000000000e+00;
-    A[6] = -4.999999999999998e-01*G0_0_0 - 4.999999999999997e-01*G0_0_1;
-    A[7] = 4.999999999999998e-01*G0_0_0;
-    A[8] = 4.999999999999997e-01*G0_0_1;
-    A[9] = 0.000000000000000e+00;
-    A[10] = 0.000000000000000e+00;
-    A[11] = 0.000000000000000e+00;
-    A[12] = -4.999999999999997e-01*G0_1_0 - 4.999999999999996e-01*G0_1_1;
-    A[13] = 4.999999999999997e-01*G0_1_0;
-    A[14] = 4.999999999999996e-01*G0_1_1;
-    A[15] = 0.000000000000000e+00;
-    A[16] = 0.000000000000000e+00;
-    A[17] = 0.000000000000000e+00;
-    A[18] = 0.000000000000000e+00;
-    A[19] = 0.000000000000000e+00;
-    A[20] = 0.000000000000000e+00;
-    A[21] = 4.999999999999998e-01*G1_0_0 + 4.999999999999997e-01*G1_0_1 + 4.999999999999997e-01*G1_1_0 + 4.999999999999996e-01*G1_1_1;
-    A[22] = -4.999999999999998e-01*G1_0_0 - 4.999999999999997e-01*G1_1_0;
-    A[23] = -4.999999999999997e-01*G1_0_1 - 4.999999999999996e-01*G1_1_1;
-    A[24] = 0.000000000000000e+00;
-    A[25] = 0.000000000000000e+00;
-    A[26] = 0.000000000000000e+00;
-    A[27] = -4.999999999999998e-01*G1_0_0 - 4.999999999999997e-01*G1_0_1;
-    A[28] = 4.999999999999998e-01*G1_0_0;
-    A[29] = 4.999999999999997e-01*G1_0_1;
-    A[30] = 0.000000000000000e+00;
-    A[31] = 0.000000000000000e+00;
-    A[32] = 0.000000000000000e+00;
-    A[33] = -4.999999999999997e-01*G1_1_0 - 4.999999999999996e-01*G1_1_1;
-    A[34] = 4.999999999999997e-01*G1_1_0;
-    A[35] = 4.999999999999996e-01*G1_1_1;
+    A[0] = 0.5*G0_0_0 + 0.5*G0_0_1 + 0.5*G0_1_0 + 0.5*G0_1_1;
+    A[1] = -0.5*G0_0_0 - 0.5*G0_1_0;
+    A[2] = -0.5*G0_0_1 - 0.5*G0_1_1;
+    A[3] = 0;
+    A[4] = 0;
+    A[5] = 0;
+    A[6] = -0.5*G0_0_0 - 0.5*G0_0_1;
+    A[7] = 0.5*G0_0_0;
+    A[8] = 0.5*G0_0_1;
+    A[9] = 0;
+    A[10] = 0;
+    A[11] = 0;
+    A[12] = -0.5*G0_1_0 - 0.5*G0_1_1;
+    A[13] = 0.5*G0_1_0;
+    A[14] = 0.5*G0_1_1;
+    A[15] = 0;
+    A[16] = 0;
+    A[17] = 0;
+    A[18] = 0;
+    A[19] = 0;
+    A[20] = 0;
+    A[21] = 0.5*G1_0_0 + 0.5*G1_0_1 + 0.5*G1_1_0 + 0.5*G1_1_1;
+    A[22] = -0.5*G1_0_0 - 0.5*G1_1_0;
+    A[23] = -0.5*G1_0_1 - 0.5*G1_1_1;
+    A[24] = 0;
+    A[25] = 0;
+    A[26] = 0;
+    A[27] = -0.5*G1_0_0 - 0.5*G1_0_1;
+    A[28] = 0.5*G1_0_0;
+    A[29] = 0.5*G1_0_1;
+    A[30] = 0;
+    A[31] = 0;
+    A[32] = 0;
+    A[33] = -0.5*G1_1_0 - 0.5*G1_1_1;
+    A[34] = 0.5*G1_1_0;
+    A[35] = 0.5*G1_1_1;
   }
 
 };
@@ -745,8 +793,32 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    // Not implemented
-    return 0.0;
+    static double values[2];
+    static double coordinates[2];
+    
+    // Nodal coordinates on reference cell
+    static double X[6][2] = {{0, 0}, {1, 0}, {0, 1}, {0, 0}, {1, 0}, {0, 1}};
+    
+    // Components for each dof
+    static unsigned int components[6] = {0, 0, 0, 1, 1, 1};
+    
+    // Extract vertex coordinates
+    const double * const * x = c.coordinates;
+    
+    // Evaluate basis functions for affine mapping
+    const real w0 = 1.0 - X[i][0] - X[i][1];
+    const real w1 = X[i][0];
+    const real w2 = X[i][1];
+    
+    // Compute affine mapping x = F(X)
+    coordinates[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0];
+    coordinates[1] = w0*x[0][1] + w1*x[1][1] + w2*x[2][1];
+    
+    // Evaluate function at coordinates
+    f.evaluate(values, coordinates, c);
+    
+    // Pick component for evaluation
+    return values[components[i]];
   }
 
   /// Interpolate vertex values from dof values
@@ -842,8 +914,32 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    // Not implemented
-    return 0.0;
+    static double values[2];
+    static double coordinates[2];
+    
+    // Nodal coordinates on reference cell
+    static double X[6][2] = {{0, 0}, {1, 0}, {0, 1}, {0, 0}, {1, 0}, {0, 1}};
+    
+    // Components for each dof
+    static unsigned int components[6] = {0, 0, 0, 1, 1, 1};
+    
+    // Extract vertex coordinates
+    const double * const * x = c.coordinates;
+    
+    // Evaluate basis functions for affine mapping
+    const real w0 = 1.0 - X[i][0] - X[i][1];
+    const real w1 = X[i][0];
+    const real w2 = X[i][1];
+    
+    // Compute affine mapping x = F(X)
+    coordinates[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0];
+    coordinates[1] = w0*x[0][1] + w1*x[1][1] + w2*x[2][1];
+    
+    // Evaluate function at coordinates
+    f.evaluate(values, coordinates, c);
+    
+    // Pick component for evaluation
+    return values[components[i]];
   }
 
   /// Interpolate vertex values from dof values
@@ -1168,7 +1264,7 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
-    // Extract coordinates
+    // Extract vertex coordinates
     const double * const * x = c.coordinates;
     
     // Compute Jacobian of affine map from reference cell
@@ -1201,12 +1297,12 @@ public:
     const double G0_5 = det*w[0][5];
     
     // Compute element tensor
-    A[0] = 8.333333333333318e-02*G0_0 + 4.166666666666659e-02*G0_1 + 4.166666666666658e-02*G0_2;
-    A[1] = 4.166666666666659e-02*G0_0 + 8.333333333333318e-02*G0_1 + 4.166666666666659e-02*G0_2;
-    A[2] = 4.166666666666658e-02*G0_0 + 4.166666666666659e-02*G0_1 + 8.333333333333316e-02*G0_2;
-    A[3] = 8.333333333333318e-02*G0_3 + 4.166666666666659e-02*G0_4 + 4.166666666666658e-02*G0_5;
-    A[4] = 4.166666666666659e-02*G0_3 + 8.333333333333318e-02*G0_4 + 4.166666666666659e-02*G0_5;
-    A[5] = 4.166666666666658e-02*G0_3 + 4.166666666666659e-02*G0_4 + 8.333333333333316e-02*G0_5;
+    A[0] = 0.0833333333333332*G0_0 + 0.0416666666666666*G0_1 + 0.0416666666666666*G0_2;
+    A[1] = 0.0416666666666666*G0_0 + 0.0833333333333332*G0_1 + 0.0416666666666666*G0_2;
+    A[2] = 0.0416666666666666*G0_0 + 0.0416666666666666*G0_1 + 0.0833333333333332*G0_2;
+    A[3] = 0.0833333333333332*G0_3 + 0.0416666666666666*G0_4 + 0.0416666666666666*G0_5;
+    A[4] = 0.0416666666666666*G0_3 + 0.0833333333333332*G0_4 + 0.0416666666666666*G0_5;
+    A[5] = 0.0416666666666666*G0_3 + 0.0416666666666666*G0_4 + 0.0833333333333332*G0_5;
   }
 
 };
