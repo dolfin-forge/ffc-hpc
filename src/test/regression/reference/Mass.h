@@ -357,7 +357,53 @@ public:
                                    const ufc::cell& c,
                                    unsigned int facet) const
   {
-    // Not implemented
+    switch ( facet )
+    {
+    case 0:
+      dofs[0] = 1;
+      dofs[1] = 2;
+      dofs[2] = 3;
+      dofs[3] = 4;
+      dofs[4] = 5;
+      dofs[5] = 6;
+      dofs[6] = 7;
+      dofs[7] = 8;
+      dofs[8] = 9;
+      break;
+    case 1:
+      dofs[0] = 0;
+      dofs[1] = 2;
+      dofs[2] = 3;
+      dofs[3] = 4;
+      dofs[4] = 5;
+      dofs[5] = 10;
+      dofs[6] = 11;
+      dofs[7] = 12;
+      dofs[8] = 13;
+      break;
+    case 2:
+      dofs[0] = 0;
+      dofs[1] = 1;
+      dofs[2] = 3;
+      dofs[3] = 6;
+      dofs[4] = 7;
+      dofs[5] = 10;
+      dofs[6] = 11;
+      dofs[7] = 14;
+      dofs[8] = 15;
+      break;
+    case 3:
+      dofs[0] = 0;
+      dofs[1] = 1;
+      dofs[2] = 2;
+      dofs[3] = 8;
+      dofs[4] = 9;
+      dofs[5] = 12;
+      dofs[6] = 13;
+      dofs[7] = 14;
+      dofs[8] = 15;
+      break;
+    }
   }
 
   /// Tabulate the coordinates of all dofs on a cell
@@ -507,7 +553,53 @@ public:
                                    const ufc::cell& c,
                                    unsigned int facet) const
   {
-    // Not implemented
+    switch ( facet )
+    {
+    case 0:
+      dofs[0] = 1;
+      dofs[1] = 2;
+      dofs[2] = 3;
+      dofs[3] = 4;
+      dofs[4] = 5;
+      dofs[5] = 6;
+      dofs[6] = 7;
+      dofs[7] = 8;
+      dofs[8] = 9;
+      break;
+    case 1:
+      dofs[0] = 0;
+      dofs[1] = 2;
+      dofs[2] = 3;
+      dofs[3] = 4;
+      dofs[4] = 5;
+      dofs[5] = 10;
+      dofs[6] = 11;
+      dofs[7] = 12;
+      dofs[8] = 13;
+      break;
+    case 2:
+      dofs[0] = 0;
+      dofs[1] = 1;
+      dofs[2] = 3;
+      dofs[3] = 6;
+      dofs[4] = 7;
+      dofs[5] = 10;
+      dofs[6] = 11;
+      dofs[7] = 14;
+      dofs[8] = 15;
+      break;
+    case 3:
+      dofs[0] = 0;
+      dofs[1] = 1;
+      dofs[2] = 2;
+      dofs[3] = 8;
+      dofs[4] = 9;
+      dofs[5] = 12;
+      dofs[6] = 13;
+      dofs[7] = 14;
+      dofs[8] = 15;
+      break;
+    }
   }
 
   /// Tabulate the coordinates of all dofs on a cell

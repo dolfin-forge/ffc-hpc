@@ -280,7 +280,77 @@ public:
                                    const ufc::cell& c,
                                    unsigned int facet) const
   {
-    // Not implemented
+    switch ( facet )
+    {
+    case 0:
+      dofs[0] = 1;
+      dofs[1] = 2;
+      dofs[2] = 3;
+      dofs[3] = 4;
+      dofs[4] = 5;
+      dofs[5] = 6;
+      dofs[6] = 7;
+      dofs[7] = 8;
+      dofs[8] = 9;
+      dofs[9] = 10;
+      dofs[10] = 11;
+      dofs[11] = 12;
+      dofs[12] = 13;
+      dofs[13] = 14;
+      dofs[14] = 15;
+      break;
+    case 1:
+      dofs[0] = 0;
+      dofs[1] = 2;
+      dofs[2] = 3;
+      dofs[3] = 4;
+      dofs[4] = 5;
+      dofs[5] = 6;
+      dofs[6] = 7;
+      dofs[7] = 16;
+      dofs[8] = 17;
+      dofs[9] = 18;
+      dofs[10] = 19;
+      dofs[11] = 20;
+      dofs[12] = 21;
+      dofs[13] = 22;
+      dofs[14] = 23;
+      break;
+    case 2:
+      dofs[0] = 0;
+      dofs[1] = 1;
+      dofs[2] = 3;
+      dofs[3] = 8;
+      dofs[4] = 9;
+      dofs[5] = 10;
+      dofs[6] = 11;
+      dofs[7] = 16;
+      dofs[8] = 17;
+      dofs[9] = 18;
+      dofs[10] = 19;
+      dofs[11] = 24;
+      dofs[12] = 25;
+      dofs[13] = 26;
+      dofs[14] = 27;
+      break;
+    case 3:
+      dofs[0] = 0;
+      dofs[1] = 1;
+      dofs[2] = 2;
+      dofs[3] = 12;
+      dofs[4] = 13;
+      dofs[5] = 14;
+      dofs[6] = 15;
+      dofs[7] = 20;
+      dofs[8] = 21;
+      dofs[9] = 22;
+      dofs[10] = 23;
+      dofs[11] = 24;
+      dofs[12] = 25;
+      dofs[13] = 26;
+      dofs[14] = 27;
+      break;
+    }
   }
 
   /// Tabulate the coordinates of all dofs on a cell

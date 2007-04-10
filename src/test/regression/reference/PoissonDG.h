@@ -489,7 +489,18 @@ public:
                                    const ufc::cell& c,
                                    unsigned int facet) const
   {
-    // Not implemented
+    switch ( facet )
+    {
+    case 0:
+      
+      break;
+    case 1:
+      
+      break;
+    case 2:
+      
+      break;
+    }
   }
 
   /// Tabulate the coordinates of all dofs on a cell
@@ -617,7 +628,18 @@ public:
                                    const ufc::cell& c,
                                    unsigned int facet) const
   {
-    // Not implemented
+    switch ( facet )
+    {
+    case 0:
+      
+      break;
+    case 1:
+      
+      break;
+    case 2:
+      
+      break;
+    }
   }
 
   /// Tabulate the coordinates of all dofs on a cell
@@ -745,7 +767,18 @@ public:
                                    const ufc::cell& c,
                                    unsigned int facet) const
   {
-    // Not implemented
+    switch ( facet )
+    {
+    case 0:
+      
+      break;
+    case 1:
+      
+      break;
+    case 2:
+      
+      break;
+    }
   }
 
   /// Tabulate the coordinates of all dofs on a cell
@@ -871,7 +904,18 @@ public:
                                    const ufc::cell& c,
                                    unsigned int facet) const
   {
-    // Not implemented
+    switch ( facet )
+    {
+    case 0:
+      
+      break;
+    case 1:
+      
+      break;
+    case 2:
+      
+      break;
+    }
   }
 
   /// Tabulate the coordinates of all dofs on a cell
@@ -1812,7 +1856,6 @@ public:
         A[35] = 0;
         break;
       }
-      
       break;
     case 1:
       switch ( facet1 )
@@ -1932,7 +1975,6 @@ public:
         A[35] = 0;
         break;
       }
-      
       break;
     case 2:
       switch ( facet1 )
@@ -2052,10 +2094,8 @@ public:
         A[35] = 0;
         break;
       }
-      
       break;
     }
-    
   }
 
 };
@@ -2551,7 +2591,18 @@ public:
                                    const ufc::cell& c,
                                    unsigned int facet) const
   {
-    // Not implemented
+    switch ( facet )
+    {
+    case 0:
+      
+      break;
+    case 1:
+      
+      break;
+    case 2:
+      
+      break;
+    }
   }
 
   /// Tabulate the coordinates of all dofs on a cell
@@ -2679,7 +2730,18 @@ public:
                                    const ufc::cell& c,
                                    unsigned int facet) const
   {
-    // Not implemented
+    switch ( facet )
+    {
+    case 0:
+      
+      break;
+    case 1:
+      
+      break;
+    case 2:
+      
+      break;
+    }
   }
 
   /// Tabulate the coordinates of all dofs on a cell
@@ -2807,7 +2869,18 @@ public:
                                    const ufc::cell& c,
                                    unsigned int facet) const
   {
-    // Not implemented
+    switch ( facet )
+    {
+    case 0:
+      
+      break;
+    case 1:
+      
+      break;
+    case 2:
+      
+      break;
+    }
   }
 
   /// Tabulate the coordinates of all dofs on a cell
@@ -2979,7 +3052,6 @@ public:
       A[2] = 0;
       break;
     }
-    
   }
 
 };
