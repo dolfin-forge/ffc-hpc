@@ -81,9 +81,9 @@ public:
     const double * const * x = c.coordinates;
     
     // Evaluate basis functions for affine mapping
-    const real w0 = 1.0 - X[i][0] - X[i][1];
-    const real w1 = X[i][0];
-    const real w2 = X[i][1];
+    const double w0 = 1.0 - X[i][0] - X[i][1];
+    const double w1 = X[i][0];
+    const double w2 = X[i][1];
     
     // Compute affine mapping x = F(X)
     coordinates[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0];
@@ -193,9 +193,9 @@ public:
     const double * const * x = c.coordinates;
     
     // Evaluate basis functions for affine mapping
-    const real w0 = 1.0 - X[i][0] - X[i][1];
-    const real w1 = X[i][0];
-    const real w2 = X[i][1];
+    const double w0 = 1.0 - X[i][0] - X[i][1];
+    const double w1 = X[i][0];
+    const double w2 = X[i][1];
     
     // Compute affine mapping x = F(X)
     coordinates[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0];
@@ -305,9 +305,9 @@ public:
     const double * const * x = c.coordinates;
     
     // Evaluate basis functions for affine mapping
-    const real w0 = 1.0 - X[i][0] - X[i][1];
-    const real w1 = X[i][0];
-    const real w2 = X[i][1];
+    const double w0 = 1.0 - X[i][0] - X[i][1];
+    const double w1 = X[i][0];
+    const double w2 = X[i][1];
     
     // Compute affine mapping x = F(X)
     coordinates[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0];
@@ -421,7 +421,7 @@ public:
     return 3;
   }
 
-  /// Return the number of dofs on a facets of a cell
+  /// Return the number of dofs on each cell facet
   virtual unsigned int num_facet_dofs() const
   {
     // Not implemented
@@ -550,7 +550,7 @@ public:
     return 3;
   }
 
-  /// Return the number of dofs on a facets of a cell
+  /// Return the number of dofs on each cell facet
   virtual unsigned int num_facet_dofs() const
   {
     // Not implemented
@@ -679,7 +679,7 @@ public:
     return 3;
   }
 
-  /// Return the number of dofs on a facets of a cell
+  /// Return the number of dofs on each cell facet
   virtual unsigned int num_facet_dofs() const
   {
     // Not implemented
@@ -1005,9 +1005,9 @@ public:
     const double * const * x = c.coordinates;
     
     // Evaluate basis functions for affine mapping
-    const real w0 = 1.0 - X[i][0] - X[i][1];
-    const real w1 = X[i][0];
-    const real w2 = X[i][1];
+    const double w0 = 1.0 - X[i][0] - X[i][1];
+    const double w1 = X[i][0];
+    const double w2 = X[i][1];
     
     // Compute affine mapping x = F(X)
     coordinates[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0];
@@ -1117,9 +1117,9 @@ public:
     const double * const * x = c.coordinates;
     
     // Evaluate basis functions for affine mapping
-    const real w0 = 1.0 - X[i][0] - X[i][1];
-    const real w1 = X[i][0];
-    const real w2 = X[i][1];
+    const double w0 = 1.0 - X[i][0] - X[i][1];
+    const double w1 = X[i][0];
+    const double w2 = X[i][1];
     
     // Compute affine mapping x = F(X)
     coordinates[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0];
@@ -1229,9 +1229,9 @@ public:
     const double * const * x = c.coordinates;
     
     // Evaluate basis functions for affine mapping
-    const real w0 = 1.0 - X[i][0] - X[i][1];
-    const real w1 = X[i][0];
-    const real w2 = X[i][1];
+    const double w0 = 1.0 - X[i][0] - X[i][1];
+    const double w1 = X[i][0];
+    const double w2 = X[i][1];
     
     // Compute affine mapping x = F(X)
     coordinates[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0];
@@ -1345,7 +1345,7 @@ public:
     return 3;
   }
 
-  /// Return the number of dofs on a facets of a cell
+  /// Return the number of dofs on each cell facet
   virtual unsigned int num_facet_dofs() const
   {
     // Not implemented
@@ -1474,7 +1474,7 @@ public:
     return 3;
   }
 
-  /// Return the number of dofs on a facets of a cell
+  /// Return the number of dofs on each cell facet
   virtual unsigned int num_facet_dofs() const
   {
     // Not implemented
@@ -1603,7 +1603,7 @@ public:
     return 3;
   }
 
-  /// Return the number of dofs on a facets of a cell
+  /// Return the number of dofs on each cell facet
   virtual unsigned int num_facet_dofs() const
   {
     // Not implemented
