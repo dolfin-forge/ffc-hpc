@@ -470,7 +470,6 @@ public:
   /// Return the number of dofs on each cell facet
   virtual unsigned int num_facet_dofs() const
   {
-    // Not implemented
     return 0;
   }
 
@@ -599,7 +598,6 @@ public:
   /// Return the number of dofs on each cell facet
   virtual unsigned int num_facet_dofs() const
   {
-    // Not implemented
     return 0;
   }
 
@@ -728,7 +726,6 @@ public:
   /// Return the number of dofs on each cell facet
   virtual unsigned int num_facet_dofs() const
   {
-    // Not implemented
     return 0;
   }
 
@@ -857,7 +854,6 @@ public:
   /// Return the number of dofs on each cell facet
   virtual unsigned int num_facet_dofs() const
   {
-    // Not implemented
     return 0;
   }
 
@@ -2536,7 +2532,6 @@ public:
   /// Return the number of dofs on each cell facet
   virtual unsigned int num_facet_dofs() const
   {
-    // Not implemented
     return 0;
   }
 
@@ -2665,7 +2660,6 @@ public:
   /// Return the number of dofs on each cell facet
   virtual unsigned int num_facet_dofs() const
   {
-    // Not implemented
     return 0;
   }
 
@@ -2794,7 +2788,6 @@ public:
   /// Return the number of dofs on each cell facet
   virtual unsigned int num_facet_dofs() const
   {
-    // Not implemented
     return 0;
   }
 

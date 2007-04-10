@@ -424,8 +424,7 @@ public:
   /// Return the number of dofs on each cell facet
   virtual unsigned int num_facet_dofs() const
   {
-    // Not implemented
-    return 0;
+    return 2;
   }
 
   /// Tabulate the local-to-global mapping of dofs on a cell
@@ -553,8 +552,7 @@ public:
   /// Return the number of dofs on each cell facet
   virtual unsigned int num_facet_dofs() const
   {
-    // Not implemented
-    return 0;
+    return 2;
   }
 
   /// Tabulate the local-to-global mapping of dofs on a cell
@@ -682,8 +680,7 @@ public:
   /// Return the number of dofs on each cell facet
   virtual unsigned int num_facet_dofs() const
   {
-    // Not implemented
-    return 0;
+    return 2;
   }
 
   /// Tabulate the local-to-global mapping of dofs on a cell
@@ -1348,8 +1345,7 @@ public:
   /// Return the number of dofs on each cell facet
   virtual unsigned int num_facet_dofs() const
   {
-    // Not implemented
-    return 0;
+    return 2;
   }
 
   /// Tabulate the local-to-global mapping of dofs on a cell
@@ -1477,8 +1473,7 @@ public:
   /// Return the number of dofs on each cell facet
   virtual unsigned int num_facet_dofs() const
   {
-    // Not implemented
-    return 0;
+    return 2;
   }
 
   /// Tabulate the local-to-global mapping of dofs on a cell
@@ -1606,8 +1601,7 @@ public:
   /// Return the number of dofs on each cell facet
   virtual unsigned int num_facet_dofs() const
   {
-    // Not implemented
-    return 0;
+    return 2;
   }
 
   /// Tabulate the local-to-global mapping of dofs on a cell
