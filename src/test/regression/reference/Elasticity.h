@@ -293,16 +293,16 @@ public:
     switch ( d )
     {
     case 0:
-      return false;
+      return true;
       break;
     case 1:
-      return true;
+      return false;
       break;
     case 2:
-      return true;
+      return false;
       break;
     case 3:
-      return true;
+      return false;
       break;
     }
     return false;
@@ -436,16 +436,16 @@ public:
     switch ( d )
     {
     case 0:
-      return false;
+      return true;
       break;
     case 1:
-      return true;
+      return false;
       break;
     case 2:
-      return true;
+      return false;
       break;
     case 3:
-      return true;
+      return false;
       break;
     }
     return false;
