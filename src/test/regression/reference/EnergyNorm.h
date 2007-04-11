@@ -219,7 +219,7 @@ public:
     dofs[3] = c.entity_indices[0][3];
   }
 
-  /// Tabulate the local-to-global mapping of dofs on a facet of a cell
+  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    const ufc::mesh& m,
                                    const ufc::cell& c,
