@@ -76,7 +76,15 @@ public:
                                          const double* dof_values,
                                          const ufc::cell & c) const
   {
-    // Not implemented
+    vertex_values[0] = dof_values[0];
+    vertex_values[1] = dof_values[1];
+    vertex_values[2] = dof_values[2];
+    vertex_values[3] = dof_values[6];
+    vertex_values[4] = dof_values[7];
+    vertex_values[5] = dof_values[8];
+    vertex_values[6] = dof_values[12];
+    vertex_values[7] = dof_values[13];
+    vertex_values[8] = dof_values[14];
   }
 
   /// Return the number of sub elements (for a mixed element)
@@ -172,7 +180,15 @@ public:
                                          const double* dof_values,
                                          const ufc::cell & c) const
   {
-    // Not implemented
+    vertex_values[0] = dof_values[0];
+    vertex_values[1] = dof_values[1];
+    vertex_values[2] = dof_values[2];
+    vertex_values[3] = dof_values[6];
+    vertex_values[4] = dof_values[7];
+    vertex_values[5] = dof_values[8];
+    vertex_values[6] = dof_values[12];
+    vertex_values[7] = dof_values[13];
+    vertex_values[8] = dof_values[14];
   }
 
   /// Return the number of sub elements (for a mixed element)
@@ -1022,7 +1038,15 @@ public:
                                          const double* dof_values,
                                          const ufc::cell & c) const
   {
-    // Not implemented
+    vertex_values[0] = dof_values[0];
+    vertex_values[1] = dof_values[1];
+    vertex_values[2] = dof_values[2];
+    vertex_values[3] = dof_values[6];
+    vertex_values[4] = dof_values[7];
+    vertex_values[5] = dof_values[8];
+    vertex_values[6] = dof_values[12];
+    vertex_values[7] = dof_values[13];
+    vertex_values[8] = dof_values[14];
   }
 
   /// Return the number of sub elements (for a mixed element)
@@ -1143,7 +1167,12 @@ public:
                                          const double* dof_values,
                                          const ufc::cell & c) const
   {
-    // Not implemented
+    vertex_values[0] = dof_values[0];
+    vertex_values[1] = dof_values[1];
+    vertex_values[2] = dof_values[2];
+    vertex_values[3] = dof_values[6];
+    vertex_values[4] = dof_values[7];
+    vertex_values[5] = dof_values[8];
   }
 
   /// Return the number of sub elements (for a mixed element)
