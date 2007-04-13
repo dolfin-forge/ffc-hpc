@@ -682,7 +682,7 @@ public:
                                const ufc::cell& c) const
   {
     // Extract vertex coordinates
-    const double * const * x = x.coordinates;
+    const double * const * x = c.coordinates;
     
     // Compute Jacobian of affine map from reference cell
     const double J_00 = x[1][0] - x[0][0];
