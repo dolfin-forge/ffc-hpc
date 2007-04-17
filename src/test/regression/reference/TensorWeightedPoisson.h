@@ -1529,7 +1529,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "|det(F)|^(1)w0_a1(dXa0/dx0)(dXa2/dx0) | ((d/dXa0)vi0)*va1*((d/dXa2)vi1)*dX(0) + |det(F)|^(1)w1_a1(dXa0/dx0)(dXa2/dx1) | ((d/dXa0)vi0)*va1*((d/dXa2)vi1)*dX(0) + |det(F)|^(1)w2_a1(dXa0/dx1)(dXa2/dx0) | ((d/dXa0)vi0)*va1*((d/dXa2)vi1)*dX(0) + |det(F)|^(1)w3_a1(dXa0/dx1)(dXa2/dx1) | ((d/dXa0)vi0)*va1*((d/dXa2)vi1)*dX(0)";
+    return "|det F'|w0_a1(dXa0/dx0)(dXa2/dx0) | ((d/dXa0)vi0)*va1*((d/dXa2)vi1)*dX(0) + |det F'|w1_a1(dXa0/dx0)(dXa2/dx1) | ((d/dXa0)vi0)*va1*((d/dXa2)vi1)*dX(0) + |det F'|w2_a1(dXa0/dx1)(dXa2/dx0) | ((d/dXa0)vi0)*va1*((d/dXa2)vi1)*dX(0) + |det F'|w3_a1(dXa0/dx1)(dXa2/dx1) | ((d/dXa0)vi0)*va1*((d/dXa2)vi1)*dX(0)";
   }
 
   /// Return the rank of the global tensor (r)
@@ -2244,7 +2244,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "|det(F)|^(1)w0_a0 | vi0*va0*dX(0)";
+    return "|det F'|w0_a0 | vi0*va0*dX(0)";
   }
 
   /// Return the rank of the global tensor (r)

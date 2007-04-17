@@ -551,7 +551,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "|det(F)|^(1)w0_a0w0_a1 | va0*va1*dX(0) + |det(F)|^(1)w0_a0w0_a2(dXa1/dx0)(dXa3/dx0) | ((d/dXa1)va0)*((d/dXa3)va2)*dX(0) + |det(F)|^(1)w0_a0w0_a2(dXa1/dx1)(dXa3/dx1) | ((d/dXa1)va0)*((d/dXa3)va2)*dX(0) + |det(F)|^(1)w0_a0w0_a2(dXa1/dx2)(dXa3/dx2) | ((d/dXa1)va0)*((d/dXa3)va2)*dX(0)";
+    return "|det F'|w0_a0w0_a1 | va0*va1*dX(0) + |det F'|w0_a0w0_a2(dXa1/dx0)(dXa3/dx0) | ((d/dXa1)va0)*((d/dXa3)va2)*dX(0) + |det F'|w0_a0w0_a2(dXa1/dx1)(dXa3/dx1) | ((d/dXa1)va0)*((d/dXa3)va2)*dX(0) + |det F'|w0_a0w0_a2(dXa1/dx2)(dXa3/dx2) | ((d/dXa1)va0)*((d/dXa3)va2)*dX(0)";
   }
 
   /// Return the rank of the global tensor (r)
