@@ -68,8 +68,8 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    static double values[1];
-    static double coordinates[2];
+    double values[1];
+    double coordinates[2];
     
     // Nodal coordinates on reference cell
     static double X[3][2] = {{0, 0}, {1, 0}, {0, 1}};
@@ -182,8 +182,8 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    static double values[1];
-    static double coordinates[2];
+    double values[1];
+    double coordinates[2];
     
     // Nodal coordinates on reference cell
     static double X[3][2] = {{0, 0}, {1, 0}, {0, 1}};
@@ -296,8 +296,8 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    static double values[1];
-    static double coordinates[2];
+    double values[1];
+    double coordinates[2];
     
     // Nodal coordinates on reference cell
     static double X[3][2] = {{0, 0}, {1, 0}, {0, 1}};
@@ -1037,8 +1037,8 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    static double values[1];
-    static double coordinates[2];
+    double values[1];
+    double coordinates[2];
     
     // Nodal coordinates on reference cell
     static double X[3][2] = {{0, 0}, {1, 0}, {0, 1}};
@@ -1151,8 +1151,8 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    static double values[1];
-    static double coordinates[2];
+    double values[1];
+    double coordinates[2];
     
     // Nodal coordinates on reference cell
     static double X[3][2] = {{0, 0}, {1, 0}, {0, 1}};
@@ -1265,8 +1265,8 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    static double values[1];
-    static double coordinates[2];
+    double values[1];
+    double coordinates[2];
     
     // Nodal coordinates on reference cell
     static double X[3][2] = {{0, 0}, {1, 0}, {0, 1}};

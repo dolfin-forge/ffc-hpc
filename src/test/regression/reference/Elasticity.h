@@ -68,8 +68,8 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    static double values[3];
-    static double coordinates[3];
+    double values[3];
+    double coordinates[3];
     
     // Nodal coordinates on reference cell
     static double X[12][3] = {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}};
@@ -205,8 +205,8 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    static double values[3];
-    static double coordinates[3];
+    double values[3];
+    double coordinates[3];
     
     // Nodal coordinates on reference cell
     static double X[12][3] = {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}};

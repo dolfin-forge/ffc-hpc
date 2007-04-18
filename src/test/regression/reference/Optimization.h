@@ -68,8 +68,8 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    static double values[1];
-    static double coordinates[2];
+    double values[1];
+    double coordinates[2];
     
     // Nodal coordinates on reference cell
     static double X[10][2] = {{0, 0}, {1, 0}, {0, 1}, {0.666666666666667, 0.333333333333333}, {0.333333333333333, 0.666666666666667}, {0, 0.666666666666667}, {0, 0.333333333333333}, {0.333333333333333, 0}, {0.666666666666667, 0}, {0.333333333333333, 0.333333333333333}};
@@ -182,8 +182,8 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    static double values[1];
-    static double coordinates[2];
+    double values[1];
+    double coordinates[2];
     
     // Nodal coordinates on reference cell
     static double X[10][2] = {{0, 0}, {1, 0}, {0, 1}, {0.666666666666667, 0.333333333333333}, {0.333333333333333, 0.666666666666667}, {0, 0.666666666666667}, {0, 0.333333333333333}, {0.333333333333333, 0}, {0.666666666666667, 0}, {0.333333333333333, 0.333333333333333}};
@@ -875,8 +875,8 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    static double values[1];
-    static double coordinates[2];
+    double values[1];
+    double coordinates[2];
     
     // Nodal coordinates on reference cell
     static double X[10][2] = {{0, 0}, {1, 0}, {0, 1}, {0.666666666666667, 0.333333333333333}, {0.333333333333333, 0.666666666666667}, {0, 0.666666666666667}, {0, 0.333333333333333}, {0.333333333333333, 0}, {0.666666666666667, 0}, {0.333333333333333, 0.333333333333333}};
@@ -989,8 +989,8 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    static double values[1];
-    static double coordinates[2];
+    double values[1];
+    double coordinates[2];
     
     // Nodal coordinates on reference cell
     static double X[10][2] = {{0, 0}, {1, 0}, {0, 1}, {0.666666666666667, 0.333333333333333}, {0.333333333333333, 0.666666666666667}, {0, 0.666666666666667}, {0, 0.333333333333333}, {0.333333333333333, 0}, {0.666666666666667, 0}, {0.333333333333333, 0.333333333333333}};
