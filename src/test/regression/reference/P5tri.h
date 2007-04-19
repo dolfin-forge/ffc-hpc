@@ -69,10 +69,10 @@ public:
                               const ufc::cell& c) const
   {
     double values[1];
-    double coordinates[3];
+    double coordinates[2];
     
     // Nodal coordinates on reference cell
-    static double X[21][3] = {{0, 0}, {1, 0}, {0, 1}, {0.8, 0.2}, {0.6, 0.4}, {0.4, 0.6}, {0.2, 0.8}, {0, 0.8}, {0, 0.6}, {0, 0.4}, {0, 0.2}, {0.2, 0}, {0.4, 0}, {0.6, 0}, {0.8, 0}, {0.2, 0.2}, {0.4, 0.2}, {0.6, 0.2}, {0.2, 0.4}, {0.4, 0.4}, {0.2, 0.6}};
+    static double X[21][2] = {{0, 0}, {1, 0}, {0, 1}, {0.8, 0.2}, {0.6, 0.4}, {0.4, 0.6}, {0.2, 0.8}, {0, 0.8}, {0, 0.6}, {0, 0.4}, {0, 0.2}, {0.2, 0}, {0.4, 0}, {0.6, 0}, {0.8, 0}, {0.2, 0.2}, {0.4, 0.2}, {0.6, 0.2}, {0.2, 0.4}, {0.4, 0.4}, {0.2, 0.6}};
     
     // Components for each dof
     static unsigned int components[21] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -81,15 +81,13 @@ public:
     const double * const * x = c.coordinates;
     
     // Evaluate basis functions for affine mapping
-    const double w0 = 1.0 - X[i][0] - X[i][1] - X[i][2];
+    const double w0 = 1.0 - X[i][0] - X[i][1];
     const double w1 = X[i][0];
     const double w2 = X[i][1];
-    const double w3 = X[i][2];
     
     // Compute affine mapping x = F(X)
-    coordinates[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0] + w3*x[3][0];
-    coordinates[0] = w0*x[0][1] + w1*x[1][1] + w2*x[2][1] + w3*x[3][1];
-    coordinates[0] = w0*x[0][2] + w1*x[1][2] + w2*x[2][2] + w3*x[3][2];
+    coordinates[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0];
+    coordinates[1] = w0*x[0][1] + w1*x[1][1] + w2*x[2][1];
     
     // Evaluate function at coordinates
     f.evaluate(values, coordinates, c);

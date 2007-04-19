@@ -296,8 +296,8 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    // Not implemented
-    return 0.0;
+    // Not implemented (only for Lagrange elements
+    return 0;
   }
 
   /// Interpolate vertex values from dof values
@@ -386,8 +386,8 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    // Not implemented
-    return 0.0;
+    // Not implemented (only for Lagrange elements
+    return 0;
   }
 
   /// Interpolate vertex values from dof values
@@ -476,8 +476,8 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    // Not implemented
-    return 0.0;
+    // Not implemented (only for Lagrange elements
+    return 0;
   }
 
   /// Interpolate vertex values from dof values
@@ -566,8 +566,8 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    // Not implemented
-    return 0.0;
+    // Not implemented (only for Lagrange elements
+    return 0;
   }
 
   /// Interpolate vertex values from dof values
