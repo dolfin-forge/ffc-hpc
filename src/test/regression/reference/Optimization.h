@@ -4,6 +4,7 @@
 #ifndef __OPTIMIZATION_H
 #define __OPTIMIZATION_H
 
+#include <cmath>
 #include <ufc.h>
 
 /// This class defines the interface for a finite element.

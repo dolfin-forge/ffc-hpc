@@ -4,22 +4,23 @@
 #ifndef __NAVIERSTOKES_H
 #define __NAVIERSTOKES_H
 
+#include <cmath>
 #include <ufc.h>
 
 /// This class defines the interface for a finite element.
 
-class NavierStokesBilinearForm_finite_element_0_2: public ufc::finite_element
+class NavierStokesBilinearForm_finite_element_0_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  NavierStokesBilinearForm_finite_element_0_2() : ufc::finite_element()
+  NavierStokesBilinearForm_finite_element_0_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~NavierStokesBilinearForm_finite_element_0_2()
+  virtual ~NavierStokesBilinearForm_finite_element_0_0()
   {
     // Do nothing
   }
@@ -118,7 +119,7 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new NavierStokesBilinearForm_finite_element_0_2();
+    return new NavierStokesBilinearForm_finite_element_0_0();
   }
 
 };
@@ -242,18 +243,18 @@ public:
 
 /// This class defines the interface for a finite element.
 
-class NavierStokesBilinearForm_finite_element_0_0: public ufc::finite_element
+class NavierStokesBilinearForm_finite_element_0_2: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  NavierStokesBilinearForm_finite_element_0_0() : ufc::finite_element()
+  NavierStokesBilinearForm_finite_element_0_2() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~NavierStokesBilinearForm_finite_element_0_0()
+  virtual ~NavierStokesBilinearForm_finite_element_0_2()
   {
     // Do nothing
   }
@@ -352,7 +353,7 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new NavierStokesBilinearForm_finite_element_0_0();
+    return new NavierStokesBilinearForm_finite_element_0_2();
   }
 
 };
@@ -496,18 +497,18 @@ public:
 
 /// This class defines the interface for a finite element.
 
-class NavierStokesBilinearForm_finite_element_1_2: public ufc::finite_element
+class NavierStokesBilinearForm_finite_element_1_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  NavierStokesBilinearForm_finite_element_1_2() : ufc::finite_element()
+  NavierStokesBilinearForm_finite_element_1_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~NavierStokesBilinearForm_finite_element_1_2()
+  virtual ~NavierStokesBilinearForm_finite_element_1_0()
   {
     // Do nothing
   }
@@ -606,7 +607,7 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new NavierStokesBilinearForm_finite_element_1_2();
+    return new NavierStokesBilinearForm_finite_element_1_0();
   }
 
 };
@@ -730,18 +731,18 @@ public:
 
 /// This class defines the interface for a finite element.
 
-class NavierStokesBilinearForm_finite_element_1_0: public ufc::finite_element
+class NavierStokesBilinearForm_finite_element_1_2: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  NavierStokesBilinearForm_finite_element_1_0() : ufc::finite_element()
+  NavierStokesBilinearForm_finite_element_1_2() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~NavierStokesBilinearForm_finite_element_1_0()
+  virtual ~NavierStokesBilinearForm_finite_element_1_2()
   {
     // Do nothing
   }
@@ -840,7 +841,7 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new NavierStokesBilinearForm_finite_element_1_0();
+    return new NavierStokesBilinearForm_finite_element_1_2();
   }
 
 };
@@ -984,18 +985,18 @@ public:
 
 /// This class defines the interface for a finite element.
 
-class NavierStokesBilinearForm_finite_element_2_2: public ufc::finite_element
+class NavierStokesBilinearForm_finite_element_2_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  NavierStokesBilinearForm_finite_element_2_2() : ufc::finite_element()
+  NavierStokesBilinearForm_finite_element_2_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~NavierStokesBilinearForm_finite_element_2_2()
+  virtual ~NavierStokesBilinearForm_finite_element_2_0()
   {
     // Do nothing
   }
@@ -1094,7 +1095,7 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new NavierStokesBilinearForm_finite_element_2_2();
+    return new NavierStokesBilinearForm_finite_element_2_0();
   }
 
 };
@@ -1218,18 +1219,18 @@ public:
 
 /// This class defines the interface for a finite element.
 
-class NavierStokesBilinearForm_finite_element_2_0: public ufc::finite_element
+class NavierStokesBilinearForm_finite_element_2_2: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  NavierStokesBilinearForm_finite_element_2_0() : ufc::finite_element()
+  NavierStokesBilinearForm_finite_element_2_2() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~NavierStokesBilinearForm_finite_element_2_0()
+  virtual ~NavierStokesBilinearForm_finite_element_2_2()
   {
     // Do nothing
   }
@@ -1328,7 +1329,7 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new NavierStokesBilinearForm_finite_element_2_0();
+    return new NavierStokesBilinearForm_finite_element_2_2();
   }
 
 };
@@ -1473,7 +1474,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class NavierStokesBilinearForm_dof_map_0_2: public ufc::dof_map
+class NavierStokesBilinearForm_dof_map_0_0: public ufc::dof_map
 {
 private:
 
@@ -1482,13 +1483,13 @@ private:
 public:
 
   /// Constructor
-  NavierStokesBilinearForm_dof_map_0_2() : ufc::dof_map()
+  NavierStokesBilinearForm_dof_map_0_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~NavierStokesBilinearForm_dof_map_0_2()
+  virtual ~NavierStokesBilinearForm_dof_map_0_0()
   {
     // Do nothing
   }
@@ -1781,7 +1782,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class NavierStokesBilinearForm_dof_map_0_0: public ufc::dof_map
+class NavierStokesBilinearForm_dof_map_0_2: public ufc::dof_map
 {
 private:
 
@@ -1790,13 +1791,13 @@ private:
 public:
 
   /// Constructor
-  NavierStokesBilinearForm_dof_map_0_0() : ufc::dof_map()
+  NavierStokesBilinearForm_dof_map_0_2() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~NavierStokesBilinearForm_dof_map_0_0()
+  virtual ~NavierStokesBilinearForm_dof_map_0_2()
   {
     // Do nothing
   }
@@ -2123,7 +2124,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class NavierStokesBilinearForm_dof_map_1_2: public ufc::dof_map
+class NavierStokesBilinearForm_dof_map_1_0: public ufc::dof_map
 {
 private:
 
@@ -2132,13 +2133,13 @@ private:
 public:
 
   /// Constructor
-  NavierStokesBilinearForm_dof_map_1_2() : ufc::dof_map()
+  NavierStokesBilinearForm_dof_map_1_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~NavierStokesBilinearForm_dof_map_1_2()
+  virtual ~NavierStokesBilinearForm_dof_map_1_0()
   {
     // Do nothing
   }
@@ -2431,7 +2432,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class NavierStokesBilinearForm_dof_map_1_0: public ufc::dof_map
+class NavierStokesBilinearForm_dof_map_1_2: public ufc::dof_map
 {
 private:
 
@@ -2440,13 +2441,13 @@ private:
 public:
 
   /// Constructor
-  NavierStokesBilinearForm_dof_map_1_0() : ufc::dof_map()
+  NavierStokesBilinearForm_dof_map_1_2() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~NavierStokesBilinearForm_dof_map_1_0()
+  virtual ~NavierStokesBilinearForm_dof_map_1_2()
   {
     // Do nothing
   }
@@ -2773,7 +2774,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class NavierStokesBilinearForm_dof_map_2_2: public ufc::dof_map
+class NavierStokesBilinearForm_dof_map_2_0: public ufc::dof_map
 {
 private:
 
@@ -2782,13 +2783,13 @@ private:
 public:
 
   /// Constructor
-  NavierStokesBilinearForm_dof_map_2_2() : ufc::dof_map()
+  NavierStokesBilinearForm_dof_map_2_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~NavierStokesBilinearForm_dof_map_2_2()
+  virtual ~NavierStokesBilinearForm_dof_map_2_0()
   {
     // Do nothing
   }
@@ -3081,7 +3082,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class NavierStokesBilinearForm_dof_map_2_0: public ufc::dof_map
+class NavierStokesBilinearForm_dof_map_2_2: public ufc::dof_map
 {
 private:
 
@@ -3090,13 +3091,13 @@ private:
 public:
 
   /// Constructor
-  NavierStokesBilinearForm_dof_map_2_0() : ufc::dof_map()
+  NavierStokesBilinearForm_dof_map_2_2() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~NavierStokesBilinearForm_dof_map_2_0()
+  virtual ~NavierStokesBilinearForm_dof_map_2_2()
   {
     // Do nothing
   }

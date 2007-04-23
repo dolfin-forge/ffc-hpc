@@ -4,6 +4,7 @@
 #ifndef __TENSORWEIGHTEDPOISSON_H
 #define __TENSORWEIGHTEDPOISSON_H
 
+#include <cmath>
 #include <ufc.h>
 
 /// This class defines the interface for a finite element.
