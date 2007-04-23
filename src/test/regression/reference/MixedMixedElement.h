@@ -4,6 +4,7 @@
 #ifndef __MIXEDMIXEDELEMENT_H
 #define __MIXEDMIXEDELEMENT_H
 
+#include <cmath>
 #include <ufc.h>
 
 /// This class defines the interface for a finite element.

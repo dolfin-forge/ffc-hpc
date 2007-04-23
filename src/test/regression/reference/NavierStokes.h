@@ -4,6 +4,7 @@
 #ifndef __NAVIERSTOKES_H
 #define __NAVIERSTOKES_H
 
+#include <cmath>
 #include <ufc.h>
 
 /// This class defines the interface for a finite element.

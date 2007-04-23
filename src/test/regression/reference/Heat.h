@@ -4,6 +4,7 @@
 #ifndef __HEAT_H
 #define __HEAT_H
 
+#include <cmath>
 #include <ufc.h>
 
 /// This class defines the interface for a finite element.

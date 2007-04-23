@@ -4,6 +4,7 @@
 #ifndef __STOKES_H
 #define __STOKES_H
 
+#include <cmath>
 #include <ufc.h>
 
 /// This class defines the interface for a finite element.

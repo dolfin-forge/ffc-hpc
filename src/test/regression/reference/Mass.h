@@ -4,6 +4,7 @@
 #ifndef __MASS_H
 #define __MASS_H
 
+#include <cmath>
 #include <ufc.h>
 
 /// This class defines the interface for a finite element.

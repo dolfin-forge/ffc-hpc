@@ -4,6 +4,7 @@
 #ifndef __ENERGYNORM_H
 #define __ENERGYNORM_H
 
+#include <cmath>
 #include <ufc.h>
 
 /// This class defines the interface for a finite element.

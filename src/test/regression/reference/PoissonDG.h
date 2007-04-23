@@ -4,6 +4,7 @@
 #ifndef __POISSONDG_H
 #define __POISSONDG_H
 
+#include <cmath>
 #include <ufc.h>
 
 /// This class defines the interface for a finite element.

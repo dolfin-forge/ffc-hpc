@@ -4,6 +4,7 @@
 #ifndef __POISSONSYSTEM_H
 #define __POISSONSYSTEM_H
 
+#include <cmath>
 #include <ufc.h>
 
 /// This class defines the interface for a finite element.

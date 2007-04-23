@@ -4,6 +4,7 @@
 #ifndef __POISSON_H
 #define __POISSON_H
 
+#include <cmath>
 #include <ufc.h>
 
 /// This class defines the interface for a finite element.

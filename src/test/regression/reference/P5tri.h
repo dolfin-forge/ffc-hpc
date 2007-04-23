@@ -4,6 +4,7 @@
 #ifndef __P5TRI_H
 #define __P5TRI_H
 
+#include <cmath>
 #include <ufc.h>
 
 /// This class defines the interface for a finite element.

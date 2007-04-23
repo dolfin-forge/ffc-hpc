@@ -4,6 +4,7 @@
 #ifndef __P5TET_H
 #define __P5TET_H
 
+#include <cmath>
 #include <ufc.h>
 
 /// This class defines the interface for a finite element.
