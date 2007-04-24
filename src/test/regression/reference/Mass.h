@@ -117,9 +117,6 @@ public:
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
-    // Debug code
-                std::cout << "coordinates : " << coordinates[0] << " " << coordinates[1] << std::endl;
-                std::cout << " mapped coordinates : " << x << " " << y << std::endl;
     
     const static unsigned int dof = i;
     
@@ -395,9 +392,6 @@ public:
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
-    // Debug code
-                std::cout << "coordinates : " << coordinates[0] << " " << coordinates[1] << std::endl;
-                std::cout << " mapped coordinates : " << x << " " << y << std::endl;
     
     const static unsigned int dof = i;
     
