@@ -4,6 +4,6 @@ BDM = FiniteElement("Brezzi-Douglas-Marini", "triangle", q)
 DG  = FiniteElement("Discontinuous Lagrange", "triangle", q - 1)
 
 w = TestFunction(DG)
-q = TrialFunction(BDM)
+sigma = TrialFunction(BDM)
 
-a = w*div(q)*dx
+a = w*div(sigma)*dx
