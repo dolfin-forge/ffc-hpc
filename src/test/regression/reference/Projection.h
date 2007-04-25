@@ -734,7 +734,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "|det F'|w0_a0 | vi0*va0*dX(0) + |det F'|w1_a0 | vi0*va0*dX(0) + |det F'|w2_a0 | vi0*va0*dX(0)";
+    return "w0_a0 | vi0*va0*dX(0) + w1_a0 | vi0*va0*dX(0) + w2_a0 | vi0*va0*dX(0)";
   }
 
   /// Return the rank of the global tensor (r)
