@@ -87,7 +87,29 @@ public:
     else
       x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
     
-    const static unsigned int dof = i;
+    // Reset values
+    *values = 0;
+    
+    // Map degree of freedom to element degree of freedom
+    const unsigned int dof = i;
+    
+    // Generate scalings
+    const double scalings_y_0 = 1;
+    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
+    
+    // Compute psitilde_a
+    const double psitilde_a_0 = 1;
+    const double psitilde_a_1 = x;
+    
+    // Compute psitilde_bs
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_1_0 = 1;
+    
+    // Compute basisvalues
+    const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
@@ -95,29 +117,13 @@ public:
     {0.471404520791, 0.2886751345948, -0.1666666666667},
     {0.471404520791, 0, 0.3333333333333}};
     
-    // Generate scalings
-    const double scalings_y_0 = 1.0;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
-    
-    // Compute psitilde_a
-    const double psitilde_a_0 = 1.0;
-    const double psitilde_a_1 = 1*x;
-    
-    // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.0;
-    const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-    const double psitilde_bs_1_0 = 1.0;
-    
-    // Compute basisvalues
-    const double basisvalues[3] = \
-    {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-    psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-    psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
+    // Extract relevant coefficients
+    const double coeff0_0 = coefficients0[dof][0];
+    const double coeff0_1 = coefficients0[dof][1];
+    const double coeff0_2 = coefficients0[dof][2];
     
     // Compute value(s)
-    *values = 0.0;
-    for (unsigned int j = 0; j < 3; j++)
-      *values += coefficients0[dof][j]*basisvalues[j];
+    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -257,7 +263,29 @@ public:
     else
       x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
     
-    const static unsigned int dof = i;
+    // Reset values
+    *values = 0;
+    
+    // Map degree of freedom to element degree of freedom
+    const unsigned int dof = i;
+    
+    // Generate scalings
+    const double scalings_y_0 = 1;
+    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
+    
+    // Compute psitilde_a
+    const double psitilde_a_0 = 1;
+    const double psitilde_a_1 = x;
+    
+    // Compute psitilde_bs
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_1_0 = 1;
+    
+    // Compute basisvalues
+    const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
@@ -265,29 +293,13 @@ public:
     {0.471404520791, 0.2886751345948, -0.1666666666667},
     {0.471404520791, 0, 0.3333333333333}};
     
-    // Generate scalings
-    const double scalings_y_0 = 1.0;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
-    
-    // Compute psitilde_a
-    const double psitilde_a_0 = 1.0;
-    const double psitilde_a_1 = 1*x;
-    
-    // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.0;
-    const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-    const double psitilde_bs_1_0 = 1.0;
-    
-    // Compute basisvalues
-    const double basisvalues[3] = \
-    {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-    psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-    psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
+    // Extract relevant coefficients
+    const double coeff0_0 = coefficients0[dof][0];
+    const double coeff0_1 = coefficients0[dof][1];
+    const double coeff0_2 = coefficients0[dof][2];
     
     // Compute value(s)
-    *values = 0.0;
-    for (unsigned int j = 0; j < 3; j++)
-      *values += coefficients0[dof][j]*basisvalues[j];
+    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -427,103 +439,86 @@ public:
     else
       x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
     
-    for (unsigned int element = 0; element < 2; element++)
-    // Switch for each of the basis elements
+    // Reset values
+    values[0] = 0;
+    values[1] = 0;
+    
+    if (0 <= i and i <= 2)
     {
-      switch ( element )
-      {
-        case 0:
-        {
-          if (0 <= i and i <= 2)
-          {
-            // Compute local degree of freedom
-            const static unsigned int dof = i;
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i;
     
-            // Table(s) of coefficients
-            const static double coefficients0[3][3] =         \
-            {{0.471404520791, -0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0, 0.3333333333333}};
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     
-            // Generate scalings
-            const double scalings_y_0 = 1.0;
-            const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+      const double psitilde_a_1 = x;
     
-            // Compute psitilde_a
-            const double psitilde_a_0 = 1.0;
-            const double psitilde_a_1 = 1*x;
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+      const double psitilde_bs_0_1 = 1.5*y + 0.5;
+      const double psitilde_bs_1_0 = 1;
     
-            // Compute psitilde_bs
-            const double psitilde_bs_0_0 = 1.0;
-            const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-            const double psitilde_bs_1_0 = 1.0;
+      // Compute basisvalues
+      const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+      const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
-            // Compute basisvalues
-            const double basisvalues[3] =         \
-            {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-            psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-            psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
+      // Table(s) of coefficients
+      const static double coefficients0[3][3] =   \
+      {{0.471404520791, -0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0, 0.3333333333333}};
     
-            // Compute value(s)
-            values[0] = 0.0;
-            for (unsigned int j = 0; j < 3; j++)
-            {
-              values[0] += coefficients0[dof][j]*basisvalues[j];
-            }
-          }
-          else
-          {
-            values[0] = 0.0;
-          }
-          break;
-        }
-        case 1:
-        {
-          if (3 <= i and i <= 5)
-          {
-            // Compute local degree of freedom
-            const static unsigned int dof = i - 3;
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+      const double coeff0_1 =   coefficients0[dof][1];
+      const double coeff0_2 =   coefficients0[dof][2];
     
-            // Table(s) of coefficients
-            const static double coefficients0[3][3] =         \
-            {{0.471404520791, -0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0, 0.3333333333333}};
-    
-            // Generate scalings
-            const double scalings_y_0 = 1.0;
-            const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
-    
-            // Compute psitilde_a
-            const double psitilde_a_0 = 1.0;
-            const double psitilde_a_1 = 1*x;
-    
-            // Compute psitilde_bs
-            const double psitilde_bs_0_0 = 1.0;
-            const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-            const double psitilde_bs_1_0 = 1.0;
-    
-            // Compute basisvalues
-            const double basisvalues[3] =         \
-            {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-            psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-            psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
-    
-            // Compute value(s)
-            values[1] = 0.0;
-            for (unsigned int j = 0; j < 3; j++)
-            {
-              values[1] += coefficients0[dof][j]*basisvalues[j];
-            }
-          }
-          else
-          {
-            values[1] = 0.0;
-          }
-          break;
-        }
-      }
+      // Compute value(s)
+      values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
     }
+    
+    if (3 <= i and i <= 5)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 3;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+      const double psitilde_a_1 = x;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+      const double psitilde_bs_0_1 = 1.5*y + 0.5;
+      const double psitilde_bs_1_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+      const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[3][3] =   \
+      {{0.471404520791, -0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0, 0.3333333333333}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+      const double coeff0_1 =   coefficients0[dof][1];
+      const double coeff0_2 =   coefficients0[dof][2];
+    
+      // Compute value(s)
+      values[1] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
+    }
+    
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -675,7 +670,29 @@ public:
     else
       x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
     
-    const static unsigned int dof = i;
+    // Reset values
+    *values = 0;
+    
+    // Map degree of freedom to element degree of freedom
+    const unsigned int dof = i;
+    
+    // Generate scalings
+    const double scalings_y_0 = 1;
+    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
+    
+    // Compute psitilde_a
+    const double psitilde_a_0 = 1;
+    const double psitilde_a_1 = x;
+    
+    // Compute psitilde_bs
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_1_0 = 1;
+    
+    // Compute basisvalues
+    const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
@@ -683,29 +700,13 @@ public:
     {0.471404520791, 0.2886751345948, -0.1666666666667},
     {0.471404520791, 0, 0.3333333333333}};
     
-    // Generate scalings
-    const double scalings_y_0 = 1.0;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
-    
-    // Compute psitilde_a
-    const double psitilde_a_0 = 1.0;
-    const double psitilde_a_1 = 1*x;
-    
-    // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.0;
-    const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-    const double psitilde_bs_1_0 = 1.0;
-    
-    // Compute basisvalues
-    const double basisvalues[3] = \
-    {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-    psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-    psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
+    // Extract relevant coefficients
+    const double coeff0_0 = coefficients0[dof][0];
+    const double coeff0_1 = coefficients0[dof][1];
+    const double coeff0_2 = coefficients0[dof][2];
     
     // Compute value(s)
-    *values = 0.0;
-    for (unsigned int j = 0; j < 3; j++)
-      *values += coefficients0[dof][j]*basisvalues[j];
+    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -845,7 +846,29 @@ public:
     else
       x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
     
-    const static unsigned int dof = i;
+    // Reset values
+    *values = 0;
+    
+    // Map degree of freedom to element degree of freedom
+    const unsigned int dof = i;
+    
+    // Generate scalings
+    const double scalings_y_0 = 1;
+    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
+    
+    // Compute psitilde_a
+    const double psitilde_a_0 = 1;
+    const double psitilde_a_1 = x;
+    
+    // Compute psitilde_bs
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_1_0 = 1;
+    
+    // Compute basisvalues
+    const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
@@ -853,29 +876,13 @@ public:
     {0.471404520791, 0.2886751345948, -0.1666666666667},
     {0.471404520791, 0, 0.3333333333333}};
     
-    // Generate scalings
-    const double scalings_y_0 = 1.0;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
-    
-    // Compute psitilde_a
-    const double psitilde_a_0 = 1.0;
-    const double psitilde_a_1 = 1*x;
-    
-    // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.0;
-    const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-    const double psitilde_bs_1_0 = 1.0;
-    
-    // Compute basisvalues
-    const double basisvalues[3] = \
-    {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-    psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-    psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
+    // Extract relevant coefficients
+    const double coeff0_0 = coefficients0[dof][0];
+    const double coeff0_1 = coefficients0[dof][1];
+    const double coeff0_2 = coefficients0[dof][2];
     
     // Compute value(s)
-    *values = 0.0;
-    for (unsigned int j = 0; j < 3; j++)
-      *values += coefficients0[dof][j]*basisvalues[j];
+    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -1015,103 +1022,86 @@ public:
     else
       x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
     
-    for (unsigned int element = 0; element < 2; element++)
-    // Switch for each of the basis elements
+    // Reset values
+    values[0] = 0;
+    values[1] = 0;
+    
+    if (0 <= i and i <= 2)
     {
-      switch ( element )
-      {
-        case 0:
-        {
-          if (0 <= i and i <= 2)
-          {
-            // Compute local degree of freedom
-            const static unsigned int dof = i;
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i;
     
-            // Table(s) of coefficients
-            const static double coefficients0[3][3] =         \
-            {{0.471404520791, -0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0, 0.3333333333333}};
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     
-            // Generate scalings
-            const double scalings_y_0 = 1.0;
-            const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+      const double psitilde_a_1 = x;
     
-            // Compute psitilde_a
-            const double psitilde_a_0 = 1.0;
-            const double psitilde_a_1 = 1*x;
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+      const double psitilde_bs_0_1 = 1.5*y + 0.5;
+      const double psitilde_bs_1_0 = 1;
     
-            // Compute psitilde_bs
-            const double psitilde_bs_0_0 = 1.0;
-            const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-            const double psitilde_bs_1_0 = 1.0;
+      // Compute basisvalues
+      const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+      const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
-            // Compute basisvalues
-            const double basisvalues[3] =         \
-            {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-            psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-            psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
+      // Table(s) of coefficients
+      const static double coefficients0[3][3] =   \
+      {{0.471404520791, -0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0, 0.3333333333333}};
     
-            // Compute value(s)
-            values[0] = 0.0;
-            for (unsigned int j = 0; j < 3; j++)
-            {
-              values[0] += coefficients0[dof][j]*basisvalues[j];
-            }
-          }
-          else
-          {
-            values[0] = 0.0;
-          }
-          break;
-        }
-        case 1:
-        {
-          if (3 <= i and i <= 5)
-          {
-            // Compute local degree of freedom
-            const static unsigned int dof = i - 3;
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+      const double coeff0_1 =   coefficients0[dof][1];
+      const double coeff0_2 =   coefficients0[dof][2];
     
-            // Table(s) of coefficients
-            const static double coefficients0[3][3] =         \
-            {{0.471404520791, -0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0, 0.3333333333333}};
-    
-            // Generate scalings
-            const double scalings_y_0 = 1.0;
-            const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
-    
-            // Compute psitilde_a
-            const double psitilde_a_0 = 1.0;
-            const double psitilde_a_1 = 1*x;
-    
-            // Compute psitilde_bs
-            const double psitilde_bs_0_0 = 1.0;
-            const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-            const double psitilde_bs_1_0 = 1.0;
-    
-            // Compute basisvalues
-            const double basisvalues[3] =         \
-            {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-            psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-            psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
-    
-            // Compute value(s)
-            values[1] = 0.0;
-            for (unsigned int j = 0; j < 3; j++)
-            {
-              values[1] += coefficients0[dof][j]*basisvalues[j];
-            }
-          }
-          else
-          {
-            values[1] = 0.0;
-          }
-          break;
-        }
-      }
+      // Compute value(s)
+      values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
     }
+    
+    if (3 <= i and i <= 5)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 3;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+      const double psitilde_a_1 = x;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+      const double psitilde_bs_0_1 = 1.5*y + 0.5;
+      const double psitilde_bs_1_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+      const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[3][3] =   \
+      {{0.471404520791, -0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0, 0.3333333333333}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+      const double coeff0_1 =   coefficients0[dof][1];
+      const double coeff0_2 =   coefficients0[dof][2];
+    
+      // Compute value(s)
+      values[1] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
+    }
+    
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -2352,7 +2342,29 @@ public:
     else
       x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
     
-    const static unsigned int dof = i;
+    // Reset values
+    *values = 0;
+    
+    // Map degree of freedom to element degree of freedom
+    const unsigned int dof = i;
+    
+    // Generate scalings
+    const double scalings_y_0 = 1;
+    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
+    
+    // Compute psitilde_a
+    const double psitilde_a_0 = 1;
+    const double psitilde_a_1 = x;
+    
+    // Compute psitilde_bs
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_1_0 = 1;
+    
+    // Compute basisvalues
+    const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
@@ -2360,29 +2372,13 @@ public:
     {0.471404520791, 0.2886751345948, -0.1666666666667},
     {0.471404520791, 0, 0.3333333333333}};
     
-    // Generate scalings
-    const double scalings_y_0 = 1.0;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
-    
-    // Compute psitilde_a
-    const double psitilde_a_0 = 1.0;
-    const double psitilde_a_1 = 1*x;
-    
-    // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.0;
-    const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-    const double psitilde_bs_1_0 = 1.0;
-    
-    // Compute basisvalues
-    const double basisvalues[3] = \
-    {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-    psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-    psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
+    // Extract relevant coefficients
+    const double coeff0_0 = coefficients0[dof][0];
+    const double coeff0_1 = coefficients0[dof][1];
+    const double coeff0_2 = coefficients0[dof][2];
     
     // Compute value(s)
-    *values = 0.0;
-    for (unsigned int j = 0; j < 3; j++)
-      *values += coefficients0[dof][j]*basisvalues[j];
+    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -2522,7 +2518,29 @@ public:
     else
       x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
     
-    const static unsigned int dof = i;
+    // Reset values
+    *values = 0;
+    
+    // Map degree of freedom to element degree of freedom
+    const unsigned int dof = i;
+    
+    // Generate scalings
+    const double scalings_y_0 = 1;
+    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
+    
+    // Compute psitilde_a
+    const double psitilde_a_0 = 1;
+    const double psitilde_a_1 = x;
+    
+    // Compute psitilde_bs
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_1_0 = 1;
+    
+    // Compute basisvalues
+    const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
@@ -2530,29 +2548,13 @@ public:
     {0.471404520791, 0.2886751345948, -0.1666666666667},
     {0.471404520791, 0, 0.3333333333333}};
     
-    // Generate scalings
-    const double scalings_y_0 = 1.0;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
-    
-    // Compute psitilde_a
-    const double psitilde_a_0 = 1.0;
-    const double psitilde_a_1 = 1*x;
-    
-    // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.0;
-    const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-    const double psitilde_bs_1_0 = 1.0;
-    
-    // Compute basisvalues
-    const double basisvalues[3] = \
-    {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-    psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-    psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
+    // Extract relevant coefficients
+    const double coeff0_0 = coefficients0[dof][0];
+    const double coeff0_1 = coefficients0[dof][1];
+    const double coeff0_2 = coefficients0[dof][2];
     
     // Compute value(s)
-    *values = 0.0;
-    for (unsigned int j = 0; j < 3; j++)
-      *values += coefficients0[dof][j]*basisvalues[j];
+    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -2692,103 +2694,86 @@ public:
     else
       x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
     
-    for (unsigned int element = 0; element < 2; element++)
-    // Switch for each of the basis elements
+    // Reset values
+    values[0] = 0;
+    values[1] = 0;
+    
+    if (0 <= i and i <= 2)
     {
-      switch ( element )
-      {
-        case 0:
-        {
-          if (0 <= i and i <= 2)
-          {
-            // Compute local degree of freedom
-            const static unsigned int dof = i;
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i;
     
-            // Table(s) of coefficients
-            const static double coefficients0[3][3] =         \
-            {{0.471404520791, -0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0, 0.3333333333333}};
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     
-            // Generate scalings
-            const double scalings_y_0 = 1.0;
-            const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+      const double psitilde_a_1 = x;
     
-            // Compute psitilde_a
-            const double psitilde_a_0 = 1.0;
-            const double psitilde_a_1 = 1*x;
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+      const double psitilde_bs_0_1 = 1.5*y + 0.5;
+      const double psitilde_bs_1_0 = 1;
     
-            // Compute psitilde_bs
-            const double psitilde_bs_0_0 = 1.0;
-            const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-            const double psitilde_bs_1_0 = 1.0;
+      // Compute basisvalues
+      const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+      const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
-            // Compute basisvalues
-            const double basisvalues[3] =         \
-            {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-            psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-            psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
+      // Table(s) of coefficients
+      const static double coefficients0[3][3] =   \
+      {{0.471404520791, -0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0, 0.3333333333333}};
     
-            // Compute value(s)
-            values[0] = 0.0;
-            for (unsigned int j = 0; j < 3; j++)
-            {
-              values[0] += coefficients0[dof][j]*basisvalues[j];
-            }
-          }
-          else
-          {
-            values[0] = 0.0;
-          }
-          break;
-        }
-        case 1:
-        {
-          if (3 <= i and i <= 5)
-          {
-            // Compute local degree of freedom
-            const static unsigned int dof = i - 3;
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+      const double coeff0_1 =   coefficients0[dof][1];
+      const double coeff0_2 =   coefficients0[dof][2];
     
-            // Table(s) of coefficients
-            const static double coefficients0[3][3] =         \
-            {{0.471404520791, -0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0, 0.3333333333333}};
-    
-            // Generate scalings
-            const double scalings_y_0 = 1.0;
-            const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
-    
-            // Compute psitilde_a
-            const double psitilde_a_0 = 1.0;
-            const double psitilde_a_1 = 1*x;
-    
-            // Compute psitilde_bs
-            const double psitilde_bs_0_0 = 1.0;
-            const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-            const double psitilde_bs_1_0 = 1.0;
-    
-            // Compute basisvalues
-            const double basisvalues[3] =         \
-            {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-            psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-            psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
-    
-            // Compute value(s)
-            values[1] = 0.0;
-            for (unsigned int j = 0; j < 3; j++)
-            {
-              values[1] += coefficients0[dof][j]*basisvalues[j];
-            }
-          }
-          else
-          {
-            values[1] = 0.0;
-          }
-          break;
-        }
-      }
+      // Compute value(s)
+      values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
     }
+    
+    if (3 <= i and i <= 5)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 3;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+      const double psitilde_a_1 = x;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+      const double psitilde_bs_0_1 = 1.5*y + 0.5;
+      const double psitilde_bs_1_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+      const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[3][3] =   \
+      {{0.471404520791, -0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0, 0.3333333333333}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+      const double coeff0_1 =   coefficients0[dof][1];
+      const double coeff0_2 =   coefficients0[dof][2];
+    
+      // Compute value(s)
+      values[1] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
+    }
+    
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -2940,7 +2925,29 @@ public:
     else
       x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
     
-    const static unsigned int dof = i;
+    // Reset values
+    *values = 0;
+    
+    // Map degree of freedom to element degree of freedom
+    const unsigned int dof = i;
+    
+    // Generate scalings
+    const double scalings_y_0 = 1;
+    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
+    
+    // Compute psitilde_a
+    const double psitilde_a_0 = 1;
+    const double psitilde_a_1 = x;
+    
+    // Compute psitilde_bs
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_1_0 = 1;
+    
+    // Compute basisvalues
+    const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
@@ -2948,29 +2955,13 @@ public:
     {0.471404520791, 0.2886751345948, -0.1666666666667},
     {0.471404520791, 0, 0.3333333333333}};
     
-    // Generate scalings
-    const double scalings_y_0 = 1.0;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
-    
-    // Compute psitilde_a
-    const double psitilde_a_0 = 1.0;
-    const double psitilde_a_1 = 1*x;
-    
-    // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.0;
-    const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-    const double psitilde_bs_1_0 = 1.0;
-    
-    // Compute basisvalues
-    const double basisvalues[3] = \
-    {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-    psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-    psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
+    // Extract relevant coefficients
+    const double coeff0_0 = coefficients0[dof][0];
+    const double coeff0_1 = coefficients0[dof][1];
+    const double coeff0_2 = coefficients0[dof][2];
     
     // Compute value(s)
-    *values = 0.0;
-    for (unsigned int j = 0; j < 3; j++)
-      *values += coefficients0[dof][j]*basisvalues[j];
+    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -3110,7 +3101,29 @@ public:
     else
       x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
     
-    const static unsigned int dof = i;
+    // Reset values
+    *values = 0;
+    
+    // Map degree of freedom to element degree of freedom
+    const unsigned int dof = i;
+    
+    // Generate scalings
+    const double scalings_y_0 = 1;
+    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
+    
+    // Compute psitilde_a
+    const double psitilde_a_0 = 1;
+    const double psitilde_a_1 = x;
+    
+    // Compute psitilde_bs
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_1_0 = 1;
+    
+    // Compute basisvalues
+    const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
@@ -3118,29 +3131,13 @@ public:
     {0.471404520791, 0.2886751345948, -0.1666666666667},
     {0.471404520791, 0, 0.3333333333333}};
     
-    // Generate scalings
-    const double scalings_y_0 = 1.0;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
-    
-    // Compute psitilde_a
-    const double psitilde_a_0 = 1.0;
-    const double psitilde_a_1 = 1*x;
-    
-    // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.0;
-    const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-    const double psitilde_bs_1_0 = 1.0;
-    
-    // Compute basisvalues
-    const double basisvalues[3] = \
-    {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-    psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-    psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
+    // Extract relevant coefficients
+    const double coeff0_0 = coefficients0[dof][0];
+    const double coeff0_1 = coefficients0[dof][1];
+    const double coeff0_2 = coefficients0[dof][2];
     
     // Compute value(s)
-    *values = 0.0;
-    for (unsigned int j = 0; j < 3; j++)
-      *values += coefficients0[dof][j]*basisvalues[j];
+    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -3280,103 +3277,86 @@ public:
     else
       x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
     
-    for (unsigned int element = 0; element < 2; element++)
-    // Switch for each of the basis elements
+    // Reset values
+    values[0] = 0;
+    values[1] = 0;
+    
+    if (0 <= i and i <= 2)
     {
-      switch ( element )
-      {
-        case 0:
-        {
-          if (0 <= i and i <= 2)
-          {
-            // Compute local degree of freedom
-            const static unsigned int dof = i;
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i;
     
-            // Table(s) of coefficients
-            const static double coefficients0[3][3] =         \
-            {{0.471404520791, -0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0, 0.3333333333333}};
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     
-            // Generate scalings
-            const double scalings_y_0 = 1.0;
-            const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+      const double psitilde_a_1 = x;
     
-            // Compute psitilde_a
-            const double psitilde_a_0 = 1.0;
-            const double psitilde_a_1 = 1*x;
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+      const double psitilde_bs_0_1 = 1.5*y + 0.5;
+      const double psitilde_bs_1_0 = 1;
     
-            // Compute psitilde_bs
-            const double psitilde_bs_0_0 = 1.0;
-            const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-            const double psitilde_bs_1_0 = 1.0;
+      // Compute basisvalues
+      const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+      const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
-            // Compute basisvalues
-            const double basisvalues[3] =         \
-            {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-            psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-            psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
+      // Table(s) of coefficients
+      const static double coefficients0[3][3] =   \
+      {{0.471404520791, -0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0, 0.3333333333333}};
     
-            // Compute value(s)
-            values[0] = 0.0;
-            for (unsigned int j = 0; j < 3; j++)
-            {
-              values[0] += coefficients0[dof][j]*basisvalues[j];
-            }
-          }
-          else
-          {
-            values[0] = 0.0;
-          }
-          break;
-        }
-        case 1:
-        {
-          if (3 <= i and i <= 5)
-          {
-            // Compute local degree of freedom
-            const static unsigned int dof = i - 3;
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+      const double coeff0_1 =   coefficients0[dof][1];
+      const double coeff0_2 =   coefficients0[dof][2];
     
-            // Table(s) of coefficients
-            const static double coefficients0[3][3] =         \
-            {{0.471404520791, -0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0, 0.3333333333333}};
-    
-            // Generate scalings
-            const double scalings_y_0 = 1.0;
-            const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
-    
-            // Compute psitilde_a
-            const double psitilde_a_0 = 1.0;
-            const double psitilde_a_1 = 1*x;
-    
-            // Compute psitilde_bs
-            const double psitilde_bs_0_0 = 1.0;
-            const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-            const double psitilde_bs_1_0 = 1.0;
-    
-            // Compute basisvalues
-            const double basisvalues[3] =         \
-            {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-            psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-            psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
-    
-            // Compute value(s)
-            values[1] = 0.0;
-            for (unsigned int j = 0; j < 3; j++)
-            {
-              values[1] += coefficients0[dof][j]*basisvalues[j];
-            }
-          }
-          else
-          {
-            values[1] = 0.0;
-          }
-          break;
-        }
-      }
+      // Compute value(s)
+      values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
     }
+    
+    if (3 <= i and i <= 5)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 3;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+      const double psitilde_a_1 = x;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+      const double psitilde_bs_0_1 = 1.5*y + 0.5;
+      const double psitilde_bs_1_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+      const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[3][3] =   \
+      {{0.471404520791, -0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0, 0.3333333333333}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+      const double coeff0_1 =   coefficients0[dof][1];
+      const double coeff0_2 =   coefficients0[dof][2];
+    
+      // Compute value(s)
+      values[1] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
+    }
+    
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -3528,7 +3508,29 @@ public:
     else
       x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
     
-    const static unsigned int dof = i;
+    // Reset values
+    *values = 0;
+    
+    // Map degree of freedom to element degree of freedom
+    const unsigned int dof = i;
+    
+    // Generate scalings
+    const double scalings_y_0 = 1;
+    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
+    
+    // Compute psitilde_a
+    const double psitilde_a_0 = 1;
+    const double psitilde_a_1 = x;
+    
+    // Compute psitilde_bs
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_1_0 = 1;
+    
+    // Compute basisvalues
+    const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
@@ -3536,29 +3538,13 @@ public:
     {0.471404520791, 0.2886751345948, -0.1666666666667},
     {0.471404520791, 0, 0.3333333333333}};
     
-    // Generate scalings
-    const double scalings_y_0 = 1.0;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
-    
-    // Compute psitilde_a
-    const double psitilde_a_0 = 1.0;
-    const double psitilde_a_1 = 1*x;
-    
-    // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.0;
-    const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-    const double psitilde_bs_1_0 = 1.0;
-    
-    // Compute basisvalues
-    const double basisvalues[3] = \
-    {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-    psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-    psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
+    // Extract relevant coefficients
+    const double coeff0_0 = coefficients0[dof][0];
+    const double coeff0_1 = coefficients0[dof][1];
+    const double coeff0_2 = coefficients0[dof][2];
     
     // Compute value(s)
-    *values = 0.0;
-    for (unsigned int j = 0; j < 3; j++)
-      *values += coefficients0[dof][j]*basisvalues[j];
+    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -3698,7 +3684,29 @@ public:
     else
       x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
     
-    const static unsigned int dof = i;
+    // Reset values
+    *values = 0;
+    
+    // Map degree of freedom to element degree of freedom
+    const unsigned int dof = i;
+    
+    // Generate scalings
+    const double scalings_y_0 = 1;
+    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
+    
+    // Compute psitilde_a
+    const double psitilde_a_0 = 1;
+    const double psitilde_a_1 = x;
+    
+    // Compute psitilde_bs
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_1_0 = 1;
+    
+    // Compute basisvalues
+    const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
@@ -3706,29 +3714,13 @@ public:
     {0.471404520791, 0.2886751345948, -0.1666666666667},
     {0.471404520791, 0, 0.3333333333333}};
     
-    // Generate scalings
-    const double scalings_y_0 = 1.0;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
-    
-    // Compute psitilde_a
-    const double psitilde_a_0 = 1.0;
-    const double psitilde_a_1 = 1*x;
-    
-    // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.0;
-    const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-    const double psitilde_bs_1_0 = 1.0;
-    
-    // Compute basisvalues
-    const double basisvalues[3] = \
-    {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-    psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-    psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
+    // Extract relevant coefficients
+    const double coeff0_0 = coefficients0[dof][0];
+    const double coeff0_1 = coefficients0[dof][1];
+    const double coeff0_2 = coefficients0[dof][2];
     
     // Compute value(s)
-    *values = 0.0;
-    for (unsigned int j = 0; j < 3; j++)
-      *values += coefficients0[dof][j]*basisvalues[j];
+    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -3868,103 +3860,86 @@ public:
     else
       x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
     
-    for (unsigned int element = 0; element < 2; element++)
-    // Switch for each of the basis elements
+    // Reset values
+    values[0] = 0;
+    values[1] = 0;
+    
+    if (0 <= i and i <= 2)
     {
-      switch ( element )
-      {
-        case 0:
-        {
-          if (0 <= i and i <= 2)
-          {
-            // Compute local degree of freedom
-            const static unsigned int dof = i;
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i;
     
-            // Table(s) of coefficients
-            const static double coefficients0[3][3] =         \
-            {{0.471404520791, -0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0, 0.3333333333333}};
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     
-            // Generate scalings
-            const double scalings_y_0 = 1.0;
-            const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+      const double psitilde_a_1 = x;
     
-            // Compute psitilde_a
-            const double psitilde_a_0 = 1.0;
-            const double psitilde_a_1 = 1*x;
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+      const double psitilde_bs_0_1 = 1.5*y + 0.5;
+      const double psitilde_bs_1_0 = 1;
     
-            // Compute psitilde_bs
-            const double psitilde_bs_0_0 = 1.0;
-            const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-            const double psitilde_bs_1_0 = 1.0;
+      // Compute basisvalues
+      const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+      const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
-            // Compute basisvalues
-            const double basisvalues[3] =         \
-            {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-            psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-            psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
+      // Table(s) of coefficients
+      const static double coefficients0[3][3] =   \
+      {{0.471404520791, -0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0, 0.3333333333333}};
     
-            // Compute value(s)
-            values[0] = 0.0;
-            for (unsigned int j = 0; j < 3; j++)
-            {
-              values[0] += coefficients0[dof][j]*basisvalues[j];
-            }
-          }
-          else
-          {
-            values[0] = 0.0;
-          }
-          break;
-        }
-        case 1:
-        {
-          if (3 <= i and i <= 5)
-          {
-            // Compute local degree of freedom
-            const static unsigned int dof = i - 3;
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+      const double coeff0_1 =   coefficients0[dof][1];
+      const double coeff0_2 =   coefficients0[dof][2];
     
-            // Table(s) of coefficients
-            const static double coefficients0[3][3] =         \
-            {{0.471404520791, -0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0.2886751345948, -0.1666666666667},
-            {0.471404520791, 0, 0.3333333333333}};
-    
-            // Generate scalings
-            const double scalings_y_0 = 1.0;
-            const double scalings_y_1 = scalings_y_0*(0.5 - 0.5 * y);
-    
-            // Compute psitilde_a
-            const double psitilde_a_0 = 1.0;
-            const double psitilde_a_1 = 1*x;
-    
-            // Compute psitilde_bs
-            const double psitilde_bs_0_0 = 1.0;
-            const double psitilde_bs_0_1 = 0.5 + 1.5*y;
-            const double psitilde_bs_1_0 = 1.0;
-    
-            // Compute basisvalues
-            const double basisvalues[3] =         \
-            {psitilde_a_0*scalings_y_0*psitilde_bs_0_0*0.7071067811865,
-            psitilde_a_1*scalings_y_1*psitilde_bs_1_0*1.732050807569,
-            psitilde_a_0*scalings_y_0*psitilde_bs_0_1*1};
-    
-            // Compute value(s)
-            values[1] = 0.0;
-            for (unsigned int j = 0; j < 3; j++)
-            {
-              values[1] += coefficients0[dof][j]*basisvalues[j];
-            }
-          }
-          else
-          {
-            values[1] = 0.0;
-          }
-          break;
-        }
-      }
+      // Compute value(s)
+      values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
     }
+    
+    if (3 <= i and i <= 5)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 3;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+      const double psitilde_a_1 = x;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+      const double psitilde_bs_0_1 = 1.5*y + 0.5;
+      const double psitilde_bs_1_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+      const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[3][3] =   \
+      {{0.471404520791, -0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0.2886751345948, -0.1666666666667},
+      {0.471404520791, 0, 0.3333333333333}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+      const double coeff0_1 =   coefficients0[dof][1];
+      const double coeff0_2 =   coefficients0[dof][2];
+    
+      // Compute value(s)
+      values[1] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
+    }
+    
   }
 
   /// Evaluate linear functional for dof i on the function f
