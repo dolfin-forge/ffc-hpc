@@ -107,15 +107,15 @@ public:
     const double psitilde_bs_1_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.471404520791, -0.2886751345948, -0.1666666666667},
-    {0.471404520791, 0.2886751345948, -0.1666666666667},
-    {0.471404520791, 0, 0.3333333333333}};
+    {{0.471404520791, -0.288675134595, -0.166666666667},
+    {0.471404520791, 0.288675134595, -0.166666666667},
+    {0.471404520791, 0, 0.333333333333}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -283,15 +283,15 @@ public:
     const double psitilde_bs_1_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.471404520791, -0.2886751345948, -0.1666666666667},
-    {0.471404520791, 0.2886751345948, -0.1666666666667},
-    {0.471404520791, 0, 0.3333333333333}};
+    {{0.471404520791, -0.288675134595, -0.166666666667},
+    {0.471404520791, 0.288675134595, -0.166666666667},
+    {0.471404520791, 0, 0.333333333333}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -462,15 +462,15 @@ public:
       const double psitilde_bs_1_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-      const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+      const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
       const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
       // Table(s) of coefficients
       const static double coefficients0[3][3] =   \
-      {{0.471404520791, -0.2886751345948, -0.1666666666667},
-      {0.471404520791, 0.2886751345948, -0.1666666666667},
-      {0.471404520791, 0, 0.3333333333333}};
+      {{0.471404520791, -0.288675134595, -0.166666666667},
+      {0.471404520791, 0.288675134595, -0.166666666667},
+      {0.471404520791, 0, 0.333333333333}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
@@ -500,15 +500,15 @@ public:
       const double psitilde_bs_1_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-      const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+      const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
       const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
       // Table(s) of coefficients
       const static double coefficients0[3][3] =   \
-      {{0.471404520791, -0.2886751345948, -0.1666666666667},
-      {0.471404520791, 0.2886751345948, -0.1666666666667},
-      {0.471404520791, 0, 0.3333333333333}};
+      {{0.471404520791, -0.288675134595, -0.166666666667},
+      {0.471404520791, 0.288675134595, -0.166666666667},
+      {0.471404520791, 0, 0.333333333333}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
@@ -690,15 +690,15 @@ public:
     const double psitilde_bs_1_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.471404520791, -0.2886751345948, -0.1666666666667},
-    {0.471404520791, 0.2886751345948, -0.1666666666667},
-    {0.471404520791, 0, 0.3333333333333}};
+    {{0.471404520791, -0.288675134595, -0.166666666667},
+    {0.471404520791, 0.288675134595, -0.166666666667},
+    {0.471404520791, 0, 0.333333333333}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -866,15 +866,15 @@ public:
     const double psitilde_bs_1_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.471404520791, -0.2886751345948, -0.1666666666667},
-    {0.471404520791, 0.2886751345948, -0.1666666666667},
-    {0.471404520791, 0, 0.3333333333333}};
+    {{0.471404520791, -0.288675134595, -0.166666666667},
+    {0.471404520791, 0.288675134595, -0.166666666667},
+    {0.471404520791, 0, 0.333333333333}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -1045,15 +1045,15 @@ public:
       const double psitilde_bs_1_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-      const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+      const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
       const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
       // Table(s) of coefficients
       const static double coefficients0[3][3] =   \
-      {{0.471404520791, -0.2886751345948, -0.1666666666667},
-      {0.471404520791, 0.2886751345948, -0.1666666666667},
-      {0.471404520791, 0, 0.3333333333333}};
+      {{0.471404520791, -0.288675134595, -0.166666666667},
+      {0.471404520791, 0.288675134595, -0.166666666667},
+      {0.471404520791, 0, 0.333333333333}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
@@ -1083,15 +1083,15 @@ public:
       const double psitilde_bs_1_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-      const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+      const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
       const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
       // Table(s) of coefficients
       const static double coefficients0[3][3] =   \
-      {{0.471404520791, -0.2886751345948, -0.1666666666667},
-      {0.471404520791, 0.2886751345948, -0.1666666666667},
-      {0.471404520791, 0, 0.3333333333333}};
+      {{0.471404520791, -0.288675134595, -0.166666666667},
+      {0.471404520791, 0.288675134595, -0.166666666667},
+      {0.471404520791, 0, 0.333333333333}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
@@ -2362,15 +2362,15 @@ public:
     const double psitilde_bs_1_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.471404520791, -0.2886751345948, -0.1666666666667},
-    {0.471404520791, 0.2886751345948, -0.1666666666667},
-    {0.471404520791, 0, 0.3333333333333}};
+    {{0.471404520791, -0.288675134595, -0.166666666667},
+    {0.471404520791, 0.288675134595, -0.166666666667},
+    {0.471404520791, 0, 0.333333333333}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -2538,15 +2538,15 @@ public:
     const double psitilde_bs_1_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.471404520791, -0.2886751345948, -0.1666666666667},
-    {0.471404520791, 0.2886751345948, -0.1666666666667},
-    {0.471404520791, 0, 0.3333333333333}};
+    {{0.471404520791, -0.288675134595, -0.166666666667},
+    {0.471404520791, 0.288675134595, -0.166666666667},
+    {0.471404520791, 0, 0.333333333333}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -2717,15 +2717,15 @@ public:
       const double psitilde_bs_1_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-      const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+      const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
       const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
       // Table(s) of coefficients
       const static double coefficients0[3][3] =   \
-      {{0.471404520791, -0.2886751345948, -0.1666666666667},
-      {0.471404520791, 0.2886751345948, -0.1666666666667},
-      {0.471404520791, 0, 0.3333333333333}};
+      {{0.471404520791, -0.288675134595, -0.166666666667},
+      {0.471404520791, 0.288675134595, -0.166666666667},
+      {0.471404520791, 0, 0.333333333333}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
@@ -2755,15 +2755,15 @@ public:
       const double psitilde_bs_1_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-      const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+      const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
       const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
       // Table(s) of coefficients
       const static double coefficients0[3][3] =   \
-      {{0.471404520791, -0.2886751345948, -0.1666666666667},
-      {0.471404520791, 0.2886751345948, -0.1666666666667},
-      {0.471404520791, 0, 0.3333333333333}};
+      {{0.471404520791, -0.288675134595, -0.166666666667},
+      {0.471404520791, 0.288675134595, -0.166666666667},
+      {0.471404520791, 0, 0.333333333333}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
@@ -2945,15 +2945,15 @@ public:
     const double psitilde_bs_1_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.471404520791, -0.2886751345948, -0.1666666666667},
-    {0.471404520791, 0.2886751345948, -0.1666666666667},
-    {0.471404520791, 0, 0.3333333333333}};
+    {{0.471404520791, -0.288675134595, -0.166666666667},
+    {0.471404520791, 0.288675134595, -0.166666666667},
+    {0.471404520791, 0, 0.333333333333}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -3121,15 +3121,15 @@ public:
     const double psitilde_bs_1_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.471404520791, -0.2886751345948, -0.1666666666667},
-    {0.471404520791, 0.2886751345948, -0.1666666666667},
-    {0.471404520791, 0, 0.3333333333333}};
+    {{0.471404520791, -0.288675134595, -0.166666666667},
+    {0.471404520791, 0.288675134595, -0.166666666667},
+    {0.471404520791, 0, 0.333333333333}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -3300,15 +3300,15 @@ public:
       const double psitilde_bs_1_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-      const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+      const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
       const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
       // Table(s) of coefficients
       const static double coefficients0[3][3] =   \
-      {{0.471404520791, -0.2886751345948, -0.1666666666667},
-      {0.471404520791, 0.2886751345948, -0.1666666666667},
-      {0.471404520791, 0, 0.3333333333333}};
+      {{0.471404520791, -0.288675134595, -0.166666666667},
+      {0.471404520791, 0.288675134595, -0.166666666667},
+      {0.471404520791, 0, 0.333333333333}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
@@ -3338,15 +3338,15 @@ public:
       const double psitilde_bs_1_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.7071067811865*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-      const double basisvalue1 = 1.732050807569*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+      const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
       const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
       // Table(s) of coefficients
       const static double coefficients0[3][3] =   \
-      {{0.471404520791, -0.2886751345948, -0.1666666666667},
-      {0.471404520791, 0.2886751345948, -0.1666666666667},
-      {0.471404520791, 0, 0.3333333333333}};
+      {{0.471404520791, -0.288675134595, -0.166666666667},
+      {0.471404520791, 0.288675134595, -0.166666666667},
+      {0.471404520791, 0, 0.333333333333}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
@@ -4358,12 +4358,12 @@ public:
     const double G0_5 = det*w[0][5];
     
     // Compute element tensor
-    A[0] = 0.08333333333333*G0_0 + 0.04166666666667*G0_1 + 0.04166666666667*G0_2;
-    A[1] = 0.04166666666667*G0_0 + 0.08333333333333*G0_1 + 0.04166666666667*G0_2;
-    A[2] = 0.04166666666667*G0_0 + 0.04166666666667*G0_1 + 0.08333333333333*G0_2;
-    A[3] = 0.08333333333333*G0_3 + 0.04166666666667*G0_4 + 0.04166666666667*G0_5;
-    A[4] = 0.04166666666667*G0_3 + 0.08333333333333*G0_4 + 0.04166666666667*G0_5;
-    A[5] = 0.04166666666667*G0_3 + 0.04166666666667*G0_4 + 0.08333333333333*G0_5;
+    A[0] = 0.0833333333333*G0_0 + 0.0416666666667*G0_1 + 0.0416666666667*G0_2;
+    A[1] = 0.0416666666667*G0_0 + 0.0833333333333*G0_1 + 0.0416666666667*G0_2;
+    A[2] = 0.0416666666667*G0_0 + 0.0416666666667*G0_1 + 0.0833333333333*G0_2;
+    A[3] = 0.0833333333333*G0_3 + 0.0416666666667*G0_4 + 0.0416666666667*G0_5;
+    A[4] = 0.0416666666667*G0_3 + 0.0833333333333*G0_4 + 0.0416666666667*G0_5;
+    A[5] = 0.0416666666667*G0_3 + 0.0416666666667*G0_4 + 0.0833333333333*G0_5;
   }
 
 };
