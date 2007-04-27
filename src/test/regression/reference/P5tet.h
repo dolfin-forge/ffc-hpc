@@ -644,6 +644,12 @@ public:
       dofs[12] = 13;
       dofs[13] = 14;
       dofs[14] = 15;
+      dofs[15] = 28;
+      dofs[16] = 29;
+      dofs[17] = 30;
+      dofs[18] = 31;
+      dofs[19] = 32;
+      dofs[20] = 33;
       break;
     case 1:
       dofs[0] = 0;
@@ -661,6 +667,12 @@ public:
       dofs[12] = 21;
       dofs[13] = 22;
       dofs[14] = 23;
+      dofs[15] = 34;
+      dofs[16] = 35;
+      dofs[17] = 36;
+      dofs[18] = 37;
+      dofs[19] = 38;
+      dofs[20] = 39;
       break;
     case 2:
       dofs[0] = 0;
@@ -678,6 +690,12 @@ public:
       dofs[12] = 25;
       dofs[13] = 26;
       dofs[14] = 27;
+      dofs[15] = 40;
+      dofs[16] = 41;
+      dofs[17] = 42;
+      dofs[18] = 43;
+      dofs[19] = 44;
+      dofs[20] = 45;
       break;
     case 3:
       dofs[0] = 0;
@@ -695,6 +713,12 @@ public:
       dofs[12] = 25;
       dofs[13] = 26;
       dofs[14] = 27;
+      dofs[15] = 46;
+      dofs[16] = 47;
+      dofs[17] = 48;
+      dofs[18] = 49;
+      dofs[19] = 50;
+      dofs[20] = 51;
       break;
     }
   }

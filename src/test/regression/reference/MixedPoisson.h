@@ -1172,13 +1172,16 @@ public:
     switch ( facet )
     {
     case 0:
-      
+      dofs[0] = 0;
+      dofs[1] = 1;
       break;
     case 1:
-      
+      dofs[0] = 2;
+      dofs[1] = 3;
       break;
     case 2:
-      
+      dofs[0] = 4;
+      dofs[1] = 5;
       break;
     }
   }
@@ -1449,13 +1452,16 @@ public:
     switch ( facet )
     {
     case 0:
-      
+      dofs[0] = 0;
+      dofs[1] = 1;
       break;
     case 1:
-      
+      dofs[0] = 2;
+      dofs[1] = 3;
       break;
     case 2:
-      
+      dofs[0] = 4;
+      dofs[1] = 5;
       break;
     }
   }
@@ -1598,13 +1604,16 @@ public:
     switch ( facet )
     {
     case 0:
-      
+      dofs[0] = 0;
+      dofs[1] = 1;
       break;
     case 1:
-      
+      dofs[0] = 2;
+      dofs[1] = 3;
       break;
     case 2:
-      
+      dofs[0] = 4;
+      dofs[1] = 5;
       break;
     }
   }
@@ -1875,13 +1884,16 @@ public:
     switch ( facet )
     {
     case 0:
-      
+      dofs[0] = 0;
+      dofs[1] = 1;
       break;
     case 1:
-      
+      dofs[0] = 2;
+      dofs[1] = 3;
       break;
     case 2:
-      
+      dofs[0] = 4;
+      dofs[1] = 5;
       break;
     }
   }
@@ -2783,13 +2795,16 @@ public:
     switch ( facet )
     {
     case 0:
-      
+      dofs[0] = 0;
+      dofs[1] = 1;
       break;
     case 1:
-      
+      dofs[0] = 2;
+      dofs[1] = 3;
       break;
     case 2:
-      
+      dofs[0] = 4;
+      dofs[1] = 5;
       break;
     }
   }
@@ -3060,13 +3075,16 @@ public:
     switch ( facet )
     {
     case 0:
-      
+      dofs[0] = 0;
+      dofs[1] = 1;
       break;
     case 1:
-      
+      dofs[0] = 2;
+      dofs[1] = 3;
       break;
     case 2:
-      
+      dofs[0] = 4;
+      dofs[1] = 5;
       break;
     }
   }

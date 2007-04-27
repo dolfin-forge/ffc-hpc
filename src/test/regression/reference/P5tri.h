@@ -389,14 +389,26 @@ public:
     case 0:
       dofs[0] = 1;
       dofs[1] = 2;
+      dofs[2] = 3;
+      dofs[3] = 4;
+      dofs[4] = 5;
+      dofs[5] = 6;
       break;
     case 1:
       dofs[0] = 0;
       dofs[1] = 2;
+      dofs[2] = 7;
+      dofs[3] = 8;
+      dofs[4] = 9;
+      dofs[5] = 10;
       break;
     case 2:
       dofs[0] = 0;
       dofs[1] = 1;
+      dofs[2] = 11;
+      dofs[3] = 12;
+      dofs[4] = 13;
+      dofs[5] = 14;
       break;
     }
   }
