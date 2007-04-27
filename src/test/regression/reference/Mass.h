@@ -119,134 +119,130 @@ public:
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
     
     // Reset values
-    values[0] = 0;
+    *values = 0;
     
-    if (0 <= i and i <= 19)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+    // Map degree of freedom to element degree of freedom
+    const unsigned int dof = i;
     
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_y_2 = scalings_y_1*(0.5 - 0.5*y);
-      const double scalings_y_3 = scalings_y_2*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-      const double scalings_z_2 = scalings_z_1*(0.5 - 0.5*z);
-      const double scalings_z_3 = scalings_z_2*(0.5 - 0.5*z);
+    // Generate scalings
+    const double scalings_y_0 = 1;
+    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
+    const double scalings_y_2 = scalings_y_1*(0.5 - 0.5*y);
+    const double scalings_y_3 = scalings_y_2*(0.5 - 0.5*y);
+    const double scalings_z_0 = 1;
+    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
+    const double scalings_z_2 = scalings_z_1*(0.5 - 0.5*z);
+    const double scalings_z_3 = scalings_z_2*(0.5 - 0.5*z);
     
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-      const double psitilde_a_2 = 1.5*x*psitilde_a_1 - 0.5*psitilde_a_0;
-      const double psitilde_a_3 = 1.66666666667*x*psitilde_a_2 - 0.666666666667*psitilde_a_1;
+    // Compute psitilde_a
+    const double psitilde_a_0 = 1;
+    const double psitilde_a_1 = x;
+    const double psitilde_a_2 = 1.5*x*psitilde_a_1 - 0.5*psitilde_a_0;
+    const double psitilde_a_3 = 1.66666666667*x*psitilde_a_2 - 0.666666666667*psitilde_a_1;
     
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_0_2 = 0.111111111111*psitilde_bs_0_1 + 1.66666666667*y*psitilde_bs_0_1 - 0.555555555556*psitilde_bs_0_0;
-      const double psitilde_bs_0_3 = 0.05*psitilde_bs_0_2 + 1.75*y*psitilde_bs_0_2 - 0.7*psitilde_bs_0_1;
-      const double psitilde_bs_1_0 = 1;
-      const double psitilde_bs_1_1 = 2.5*y + 1.5;
-      const double psitilde_bs_1_2 = 0.54*psitilde_bs_1_1 + 2.1*y*psitilde_bs_1_1 - 0.56*psitilde_bs_1_0;
-      const double psitilde_bs_2_0 = 1;
-      const double psitilde_bs_2_1 = 3.5*y + 2.5;
-      const double psitilde_bs_3_0 = 1;
+    // Compute psitilde_bs
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_0_2 = 0.111111111111*psitilde_bs_0_1 + 1.66666666667*y*psitilde_bs_0_1 - 0.555555555556*psitilde_bs_0_0;
+    const double psitilde_bs_0_3 = 0.05*psitilde_bs_0_2 + 1.75*y*psitilde_bs_0_2 - 0.7*psitilde_bs_0_1;
+    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_1_1 = 2.5*y + 1.5;
+    const double psitilde_bs_1_2 = 0.54*psitilde_bs_1_1 + 2.1*y*psitilde_bs_1_1 - 0.56*psitilde_bs_1_0;
+    const double psitilde_bs_2_0 = 1;
+    const double psitilde_bs_2_1 = 3.5*y + 2.5;
+    const double psitilde_bs_3_0 = 1;
     
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_00_2 = 0.3125*psitilde_cs_00_1 + 1.875*z*psitilde_cs_00_1 - 0.5625*psitilde_cs_00_0;
-      const double psitilde_cs_00_3 = 0.155555555556*psitilde_cs_00_2 + 1.86666666667*z*psitilde_cs_00_2 - 0.711111111111*psitilde_cs_00_1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_01_1 = 3*z + 2;
-      const double psitilde_cs_01_2 = 0.777777777778*psitilde_cs_01_1 + 2.33333333333*z*psitilde_cs_01_1 - 0.555555555556*psitilde_cs_01_0;
-      const double psitilde_cs_02_0 = 1;
-      const double psitilde_cs_02_1 = 4*z + 3;
-      const double psitilde_cs_03_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-      const double psitilde_cs_10_1 = 3*z + 2;
-      const double psitilde_cs_10_2 = 0.777777777778*psitilde_cs_10_1 + 2.33333333333*z*psitilde_cs_10_1 - 0.555555555556*psitilde_cs_10_0;
-      const double psitilde_cs_11_0 = 1;
-      const double psitilde_cs_11_1 = 4*z + 3;
-      const double psitilde_cs_12_0 = 1;
-      const double psitilde_cs_20_0 = 1;
-      const double psitilde_cs_20_1 = 4*z + 3;
-      const double psitilde_cs_21_0 = 1;
-      const double psitilde_cs_30_0 = 1;
+    // Compute psitilde_cs
+    const double psitilde_cs_00_0 = 1;
+    const double psitilde_cs_00_1 = 2*z + 1;
+    const double psitilde_cs_00_2 = 0.3125*psitilde_cs_00_1 + 1.875*z*psitilde_cs_00_1 - 0.5625*psitilde_cs_00_0;
+    const double psitilde_cs_00_3 = 0.155555555556*psitilde_cs_00_2 + 1.86666666667*z*psitilde_cs_00_2 - 0.711111111111*psitilde_cs_00_1;
+    const double psitilde_cs_01_0 = 1;
+    const double psitilde_cs_01_1 = 3*z + 2;
+    const double psitilde_cs_01_2 = 0.777777777778*psitilde_cs_01_1 + 2.33333333333*z*psitilde_cs_01_1 - 0.555555555556*psitilde_cs_01_0;
+    const double psitilde_cs_02_0 = 1;
+    const double psitilde_cs_02_1 = 4*z + 3;
+    const double psitilde_cs_03_0 = 1;
+    const double psitilde_cs_10_0 = 1;
+    const double psitilde_cs_10_1 = 3*z + 2;
+    const double psitilde_cs_10_2 = 0.777777777778*psitilde_cs_10_1 + 2.33333333333*z*psitilde_cs_10_1 - 0.555555555556*psitilde_cs_10_0;
+    const double psitilde_cs_11_0 = 1;
+    const double psitilde_cs_11_1 = 4*z + 3;
+    const double psitilde_cs_12_0 = 1;
+    const double psitilde_cs_20_0 = 1;
+    const double psitilde_cs_20_1 = 4*z + 3;
+    const double psitilde_cs_21_0 = 1;
+    const double psitilde_cs_30_0 = 1;
     
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-      const double basisvalue4 = 5.12347538298*psitilde_a_2*scalings_y_2*psitilde_bs_2_0*scalings_z_2*psitilde_cs_20_0;
-      const double basisvalue5 = 3.9686269666*psitilde_a_1*scalings_y_1*psitilde_bs_1_1*scalings_z_2*psitilde_cs_11_0;
-      const double basisvalue6 = 2.29128784748*psitilde_a_0*scalings_y_0*psitilde_bs_0_2*scalings_z_2*psitilde_cs_02_0;
-      const double basisvalue7 = 3.2403703492*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_1;
-      const double basisvalue8 = 1.87082869339*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_1;
-      const double basisvalue9 = 1.32287565553*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_2;
-      const double basisvalue10 = 7.93725393319*psitilde_a_3*scalings_y_3*psitilde_bs_3_0*scalings_z_3*psitilde_cs_30_0;
-      const double basisvalue11 = 6.7082039325*psitilde_a_2*scalings_y_2*psitilde_bs_2_1*scalings_z_3*psitilde_cs_21_0;
-      const double basisvalue12 = 5.19615242271*psitilde_a_1*scalings_y_1*psitilde_bs_1_2*scalings_z_3*psitilde_cs_12_0;
-      const double basisvalue13 = 3*psitilde_a_0*scalings_y_0*psitilde_bs_0_3*scalings_z_3*psitilde_cs_03_0;
-      const double basisvalue14 = 5.80947501931*psitilde_a_2*scalings_y_2*psitilde_bs_2_0*scalings_z_2*psitilde_cs_20_1;
-      const double basisvalue15 = 4.5*psitilde_a_1*scalings_y_1*psitilde_bs_1_1*scalings_z_2*psitilde_cs_11_1;
-      const double basisvalue16 = 2.59807621135*psitilde_a_0*scalings_y_0*psitilde_bs_0_2*scalings_z_2*psitilde_cs_02_1;
-      const double basisvalue17 = 3.67423461417*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_2;
-      const double basisvalue18 = 2.12132034356*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_2;
-      const double basisvalue19 = 1.5*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_3;
+    // Compute basisvalues
+    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue4 = 5.12347538298*psitilde_a_2*scalings_y_2*psitilde_bs_2_0*scalings_z_2*psitilde_cs_20_0;
+    const double basisvalue5 = 3.9686269666*psitilde_a_1*scalings_y_1*psitilde_bs_1_1*scalings_z_2*psitilde_cs_11_0;
+    const double basisvalue6 = 2.29128784748*psitilde_a_0*scalings_y_0*psitilde_bs_0_2*scalings_z_2*psitilde_cs_02_0;
+    const double basisvalue7 = 3.2403703492*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_1;
+    const double basisvalue8 = 1.87082869339*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_1;
+    const double basisvalue9 = 1.32287565553*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_2;
+    const double basisvalue10 = 7.93725393319*psitilde_a_3*scalings_y_3*psitilde_bs_3_0*scalings_z_3*psitilde_cs_30_0;
+    const double basisvalue11 = 6.7082039325*psitilde_a_2*scalings_y_2*psitilde_bs_2_1*scalings_z_3*psitilde_cs_21_0;
+    const double basisvalue12 = 5.19615242271*psitilde_a_1*scalings_y_1*psitilde_bs_1_2*scalings_z_3*psitilde_cs_12_0;
+    const double basisvalue13 = 3*psitilde_a_0*scalings_y_0*psitilde_bs_0_3*scalings_z_3*psitilde_cs_03_0;
+    const double basisvalue14 = 5.80947501931*psitilde_a_2*scalings_y_2*psitilde_bs_2_0*scalings_z_2*psitilde_cs_20_1;
+    const double basisvalue15 = 4.5*psitilde_a_1*scalings_y_1*psitilde_bs_1_1*scalings_z_2*psitilde_cs_11_1;
+    const double basisvalue16 = 2.59807621135*psitilde_a_0*scalings_y_0*psitilde_bs_0_2*scalings_z_2*psitilde_cs_02_1;
+    const double basisvalue17 = 3.67423461417*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_2;
+    const double basisvalue18 = 2.12132034356*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_2;
+    const double basisvalue19 = 1.5*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_3;
     
-      // Table(s) of coefficients
-      const static double coefficients0[20][20] =   \
-      {{0.0288675134595, 0.0130410132739, 0.00752923252421, 0.005323971375, 0.0182981263678, 0.0141736677378, 0.00818317088385, 0.0115727512472, 0.00668153104781, 0.00472455591262, -0.0283473354757, -0.0239578711875, -0.018557687224, -0.0107142857143, -0.020748125069, -0.0160714285714, -0.00927884361198, -0.0131222664792, -0.00757614408414, -0.00535714285714},
-      {0.0288675134595, -0.0130410132739, 0.00752923252421, 0.005323971375, 0.0182981263678, -0.0141736677378, 0.00818317088385, -0.0115727512472, 0.00668153104781, 0.00472455591262, 0.0283473354757, -0.0239578711875, 0.018557687224, -0.0107142857143, -0.020748125069, 0.0160714285714, -0.00927884361198, 0.0131222664792, -0.00757614408414, -0.00535714285714},
-      {0.0288675134595, 0, -0.0150584650484, 0.005323971375, 0, 0, 0.0245495126515, 0, -0.0133630620956, 0.00472455591262, 0, 0, 0, 0.0428571428571, 0, 0, -0.0278365308359, 0, 0.0151522881683, -0.00535714285714},
-      {0.0288675134595, 0, 0, -0.015971914125, 0, 0, 0, 0, 0, 0.0283473354757, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.0535714285714},
-      {0, 0.0978075995545, -0.0790569415042, -0.03194382825, 0.0548943791034, 0.0141736677378, -0.0245495126515, -0.0462910049886, 0.0133630620956, 0.0236227795631, 0, 0.047915742375, -0.0618589574132, 0.0428571428571, -0.00691604168966, -0.0160714285714, 0.0154647393533, 0.0087481776528, 0, -0.00535714285714},
-      {0, -0.0195615199109, 0.124232336649, -0.03194382825, 0, 0.0566946709514, 0.0245495126515, -0.0115727512472, -0.0467707173347, 0.0236227795631, 0, 0, 0.0618589574132, -0.0642857142857, 0, -0.0214285714286, 0.00927884361198, 0.0043740888264, 0.00757614408414, -0.00535714285714},
-      {0, 0.0195615199109, 0.124232336649, -0.03194382825, 0, -0.0566946709514, 0.0245495126515, 0.0115727512472, -0.0467707173347, 0.0236227795631, 0, 0, -0.0618589574132, -0.0642857142857, 0, 0.0214285714286, 0.00927884361198, -0.0043740888264, 0.00757614408414, -0.00535714285714},
-      {0, -0.0978075995545, -0.0790569415042, -0.03194382825, 0.0548943791034, -0.0141736677378, -0.0245495126515, 0.0462910049886, 0.0133630620956, 0.0236227795631, 0, 0.047915742375, 0.0618589574132, 0.0428571428571, -0.00691604168966, 0.0160714285714, 0.0154647393533, -0.0087481776528, 0, -0.00535714285714},
-      {0, -0.117369119465, -0.0451753951453, -0.03194382825, -0.0182981263678, 0.0425210032135, 0.0409158544192, 0.0347182537415, 0.0334076552391, 0.0236227795631, 0.0850420064271, 0.0239578711875, -0.00618589574132, -0.0107142857143, 0.020748125069, -0.00535714285714, -0.00927884361198, -0.0043740888264, -0.00757614408414, -0.00535714285714},
-      {0, 0.117369119465, -0.0451753951453, -0.03194382825, -0.0182981263678, -0.0425210032135, 0.0409158544192, -0.0347182537415, 0.0334076552391, 0.0236227795631, -0.0850420064271, 0.0239578711875, 0.00618589574132, -0.0107142857143, 0.020748125069, 0.00535714285714, -0.00927884361198, 0.0043740888264, -0.00757614408414, -0.00535714285714},
-      {0, -0.0978075995545, -0.0564692439316, -0.0638876565, 0.0548943791034, 0.0425210032135, 0.0245495126515, -0.0231455024943, -0.0133630620956, -0.0236227795631, 0, 0, 0, 0, 0.0484122918276, 0.0375, 0.0216506350946, 0.0524890659168, 0.0303045763366, 0.0267857142857},
-      {0, 0.0195615199109, 0.0112938487863, 0.127775313, 0, 0, 0, -0.0578637562358, -0.0334076552391, 0.0472455591262, 0, 0, 0, 0, 0, 0, 0, -0.065611332396, -0.0378807204207, -0.0535714285714},
-      {0, 0.0978075995545, -0.0564692439316, -0.0638876565, 0.0548943791034, -0.0425210032135, 0.0245495126515, 0.0231455024943, -0.0133630620956, -0.0236227795631, 0, 0, 0, 0, 0.0484122918276, -0.0375, 0.0216506350946, -0.0524890659168, 0.0303045763366, 0.0267857142857},
-      {0, -0.0195615199109, 0.0112938487863, 0.127775313, 0, 0, 0, 0.0578637562358, -0.0334076552391, 0.0472455591262, 0, 0, 0, 0, 0, 0, 0, 0.065611332396, -0.0378807204207, -0.0535714285714},
-      {0, 0, 0.112938487863, -0.0638876565, 0, 0, 0.0736485379546, 0, 0.0267261241912, -0.0236227795631, 0, 0, 0, 0, 0, 0, 0.0649519052838, 0, -0.0606091526731, 0.0267857142857},
-      {0, 0, -0.0225876975726, 0.127775313, 0, 0, 0, 0, 0.0668153104781, 0.0472455591262, 0, 0, 0, 0, 0, 0, 0, 0, 0.0757614408414, -0.0535714285714},
-      {0.259807621135, 0.117369119465, 0.0677630927179, 0.047915742375, 0, 0.0850420064271, -0.0736485379546, 0.0694365074829, 0.0400891862869, -0.0992156741649, 0, 0, 0, 0, 0, 0.075, -0.0649519052838, -0.0262445329584, -0.0151522881683, 0.0267857142857},
-      {0.259807621135, -0.117369119465, 0.0677630927179, 0.047915742375, 0, -0.0850420064271, -0.0736485379546, -0.0694365074829, 0.0400891862869, -0.0992156741649, 0, 0, 0, 0, 0, -0.075, -0.0649519052838, 0.0262445329584, -0.0151522881683, 0.0267857142857},
-      {0.259807621135, 0, -0.135526185436, 0.047915742375, -0.109788758207, 0, 0.0245495126515, 0, -0.0801783725737, -0.0992156741649, 0, 0, 0, 0, -0.0968245836552, 0, 0.0216506350946, 0, 0.0303045763366, 0.0267857142857},
-      {0.259807621135, 0, 0, -0.143747227125, -0.109788758207, 0, -0.122747563258, 0, 0, 0.0425210032135, 0, -0.09583148475, 0, 0.0428571428571, 0.0138320833793, 0, 0.0154647393533, 0, 0, -0.00535714285714}};
+    // Table(s) of coefficients
+    const static double coefficients0[20][20] = \
+    {{0.0288675134595, 0.0130410132739, 0.00752923252421, 0.005323971375, 0.0182981263678, 0.0141736677378, 0.00818317088385, 0.0115727512472, 0.00668153104781, 0.00472455591262, -0.0283473354757, -0.0239578711875, -0.018557687224, -0.0107142857143, -0.020748125069, -0.0160714285714, -0.00927884361198, -0.0131222664792, -0.00757614408414, -0.00535714285714},
+    {0.0288675134595, -0.0130410132739, 0.00752923252421, 0.005323971375, 0.0182981263678, -0.0141736677378, 0.00818317088385, -0.0115727512472, 0.00668153104781, 0.00472455591262, 0.0283473354757, -0.0239578711875, 0.018557687224, -0.0107142857143, -0.020748125069, 0.0160714285714, -0.00927884361198, 0.0131222664792, -0.00757614408414, -0.00535714285714},
+    {0.0288675134595, 0, -0.0150584650484, 0.005323971375, 0, 0, 0.0245495126515, 0, -0.0133630620956, 0.00472455591262, 0, 0, 0, 0.0428571428571, 0, 0, -0.0278365308359, 0, 0.0151522881683, -0.00535714285714},
+    {0.0288675134595, 0, 0, -0.015971914125, 0, 0, 0, 0, 0, 0.0283473354757, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.0535714285714},
+    {0, 0.0978075995545, -0.0790569415042, -0.03194382825, 0.0548943791034, 0.0141736677378, -0.0245495126515, -0.0462910049886, 0.0133630620956, 0.0236227795631, 0, 0.047915742375, -0.0618589574132, 0.0428571428571, -0.00691604168966, -0.0160714285714, 0.0154647393533, 0.0087481776528, 0, -0.00535714285714},
+    {0, -0.0195615199109, 0.124232336649, -0.03194382825, 0, 0.0566946709514, 0.0245495126515, -0.0115727512472, -0.0467707173347, 0.0236227795631, 0, 0, 0.0618589574132, -0.0642857142857, 0, -0.0214285714286, 0.00927884361198, 0.0043740888264, 0.00757614408414, -0.00535714285714},
+    {0, 0.0195615199109, 0.124232336649, -0.03194382825, 0, -0.0566946709514, 0.0245495126515, 0.0115727512472, -0.0467707173347, 0.0236227795631, 0, 0, -0.0618589574132, -0.0642857142857, 0, 0.0214285714286, 0.00927884361198, -0.0043740888264, 0.00757614408414, -0.00535714285714},
+    {0, -0.0978075995545, -0.0790569415042, -0.03194382825, 0.0548943791034, -0.0141736677378, -0.0245495126515, 0.0462910049886, 0.0133630620956, 0.0236227795631, 0, 0.047915742375, 0.0618589574132, 0.0428571428571, -0.00691604168966, 0.0160714285714, 0.0154647393533, -0.0087481776528, 0, -0.00535714285714},
+    {0, -0.117369119465, -0.0451753951453, -0.03194382825, -0.0182981263678, 0.0425210032135, 0.0409158544192, 0.0347182537415, 0.0334076552391, 0.0236227795631, 0.0850420064271, 0.0239578711875, -0.00618589574132, -0.0107142857143, 0.020748125069, -0.00535714285714, -0.00927884361198, -0.0043740888264, -0.00757614408414, -0.00535714285714},
+    {0, 0.117369119465, -0.0451753951453, -0.03194382825, -0.0182981263678, -0.0425210032135, 0.0409158544192, -0.0347182537415, 0.0334076552391, 0.0236227795631, -0.0850420064271, 0.0239578711875, 0.00618589574132, -0.0107142857143, 0.020748125069, 0.00535714285714, -0.00927884361198, 0.0043740888264, -0.00757614408414, -0.00535714285714},
+    {0, -0.0978075995545, -0.0564692439316, -0.0638876565, 0.0548943791034, 0.0425210032135, 0.0245495126515, -0.0231455024943, -0.0133630620956, -0.0236227795631, 0, 0, 0, 0, 0.0484122918276, 0.0375, 0.0216506350946, 0.0524890659168, 0.0303045763366, 0.0267857142857},
+    {0, 0.0195615199109, 0.0112938487863, 0.127775313, 0, 0, 0, -0.0578637562358, -0.0334076552391, 0.0472455591262, 0, 0, 0, 0, 0, 0, 0, -0.065611332396, -0.0378807204207, -0.0535714285714},
+    {0, 0.0978075995545, -0.0564692439316, -0.0638876565, 0.0548943791034, -0.0425210032135, 0.0245495126515, 0.0231455024943, -0.0133630620956, -0.0236227795631, 0, 0, 0, 0, 0.0484122918276, -0.0375, 0.0216506350946, -0.0524890659168, 0.0303045763366, 0.0267857142857},
+    {0, -0.0195615199109, 0.0112938487863, 0.127775313, 0, 0, 0, 0.0578637562358, -0.0334076552391, 0.0472455591262, 0, 0, 0, 0, 0, 0, 0, 0.065611332396, -0.0378807204207, -0.0535714285714},
+    {0, 0, 0.112938487863, -0.0638876565, 0, 0, 0.0736485379546, 0, 0.0267261241912, -0.0236227795631, 0, 0, 0, 0, 0, 0, 0.0649519052838, 0, -0.0606091526731, 0.0267857142857},
+    {0, 0, -0.0225876975726, 0.127775313, 0, 0, 0, 0, 0.0668153104781, 0.0472455591262, 0, 0, 0, 0, 0, 0, 0, 0, 0.0757614408414, -0.0535714285714},
+    {0.259807621135, 0.117369119465, 0.0677630927179, 0.047915742375, 0, 0.0850420064271, -0.0736485379546, 0.0694365074829, 0.0400891862869, -0.0992156741649, 0, 0, 0, 0, 0, 0.075, -0.0649519052838, -0.0262445329584, -0.0151522881683, 0.0267857142857},
+    {0.259807621135, -0.117369119465, 0.0677630927179, 0.047915742375, 0, -0.0850420064271, -0.0736485379546, -0.0694365074829, 0.0400891862869, -0.0992156741649, 0, 0, 0, 0, 0, -0.075, -0.0649519052838, 0.0262445329584, -0.0151522881683, 0.0267857142857},
+    {0.259807621135, 0, -0.135526185436, 0.047915742375, -0.109788758207, 0, 0.0245495126515, 0, -0.0801783725737, -0.0992156741649, 0, 0, 0, 0, -0.0968245836552, 0, 0.0216506350946, 0, 0.0303045763366, 0.0267857142857},
+    {0.259807621135, 0, 0, -0.143747227125, -0.109788758207, 0, -0.122747563258, 0, 0, 0.0425210032135, 0, -0.09583148475, 0, 0.0428571428571, 0.0138320833793, 0, 0.0154647393533, 0, 0, -0.00535714285714}};
     
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-      const double coeff0_4 =   coefficients0[dof][4];
-      const double coeff0_5 =   coefficients0[dof][5];
-      const double coeff0_6 =   coefficients0[dof][6];
-      const double coeff0_7 =   coefficients0[dof][7];
-      const double coeff0_8 =   coefficients0[dof][8];
-      const double coeff0_9 =   coefficients0[dof][9];
-      const double coeff0_10 =   coefficients0[dof][10];
-      const double coeff0_11 =   coefficients0[dof][11];
-      const double coeff0_12 =   coefficients0[dof][12];
-      const double coeff0_13 =   coefficients0[dof][13];
-      const double coeff0_14 =   coefficients0[dof][14];
-      const double coeff0_15 =   coefficients0[dof][15];
-      const double coeff0_16 =   coefficients0[dof][16];
-      const double coeff0_17 =   coefficients0[dof][17];
-      const double coeff0_18 =   coefficients0[dof][18];
-      const double coeff0_19 =   coefficients0[dof][19];
+    // Extract relevant coefficients
+    const double coeff0_0 = coefficients0[dof][0];
+    const double coeff0_1 = coefficients0[dof][1];
+    const double coeff0_2 = coefficients0[dof][2];
+    const double coeff0_3 = coefficients0[dof][3];
+    const double coeff0_4 = coefficients0[dof][4];
+    const double coeff0_5 = coefficients0[dof][5];
+    const double coeff0_6 = coefficients0[dof][6];
+    const double coeff0_7 = coefficients0[dof][7];
+    const double coeff0_8 = coefficients0[dof][8];
+    const double coeff0_9 = coefficients0[dof][9];
+    const double coeff0_10 = coefficients0[dof][10];
+    const double coeff0_11 = coefficients0[dof][11];
+    const double coeff0_12 = coefficients0[dof][12];
+    const double coeff0_13 = coefficients0[dof][13];
+    const double coeff0_14 = coefficients0[dof][14];
+    const double coeff0_15 = coefficients0[dof][15];
+    const double coeff0_16 = coefficients0[dof][16];
+    const double coeff0_17 = coefficients0[dof][17];
+    const double coeff0_18 = coefficients0[dof][18];
+    const double coeff0_19 = coefficients0[dof][19];
     
-      // Compute value(s)
-      values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3 + coeff0_4*basisvalue4 + coeff0_5*basisvalue5 + coeff0_6*basisvalue6 + coeff0_7*basisvalue7 + coeff0_8*basisvalue8 + coeff0_9*basisvalue9 + coeff0_10*basisvalue10 + coeff0_11*basisvalue11 + coeff0_12*basisvalue12 + coeff0_13*basisvalue13 + coeff0_14*basisvalue14 + coeff0_15*basisvalue15 + coeff0_16*basisvalue16 + coeff0_17*basisvalue17 + coeff0_18*basisvalue18 + coeff0_19*basisvalue19;
-    }
-    
+    // Compute value(s)
+    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3 + coeff0_4*basisvalue4 + coeff0_5*basisvalue5 + coeff0_6*basisvalue6 + coeff0_7*basisvalue7 + coeff0_8*basisvalue8 + coeff0_9*basisvalue9 + coeff0_10*basisvalue10 + coeff0_11*basisvalue11 + coeff0_12*basisvalue12 + coeff0_13*basisvalue13 + coeff0_14*basisvalue14 + coeff0_15*basisvalue15 + coeff0_16*basisvalue16 + coeff0_17*basisvalue17 + coeff0_18*basisvalue18 + coeff0_19*basisvalue19;
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -298,13 +294,13 @@ public:
   /// Return the number of sub elements (for a mixed element)
   virtual unsigned int num_sub_elements() const
   {
-    return 0;
+    return 1;
   }
 
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return 0;
+    return new MassBilinearForm_finite_element_0();
   }
 
 };
@@ -421,134 +417,130 @@ public:
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
     
     // Reset values
-    values[0] = 0;
+    *values = 0;
     
-    if (0 <= i and i <= 19)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+    // Map degree of freedom to element degree of freedom
+    const unsigned int dof = i;
     
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_y_2 = scalings_y_1*(0.5 - 0.5*y);
-      const double scalings_y_3 = scalings_y_2*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-      const double scalings_z_2 = scalings_z_1*(0.5 - 0.5*z);
-      const double scalings_z_3 = scalings_z_2*(0.5 - 0.5*z);
+    // Generate scalings
+    const double scalings_y_0 = 1;
+    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
+    const double scalings_y_2 = scalings_y_1*(0.5 - 0.5*y);
+    const double scalings_y_3 = scalings_y_2*(0.5 - 0.5*y);
+    const double scalings_z_0 = 1;
+    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
+    const double scalings_z_2 = scalings_z_1*(0.5 - 0.5*z);
+    const double scalings_z_3 = scalings_z_2*(0.5 - 0.5*z);
     
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-      const double psitilde_a_2 = 1.5*x*psitilde_a_1 - 0.5*psitilde_a_0;
-      const double psitilde_a_3 = 1.66666666667*x*psitilde_a_2 - 0.666666666667*psitilde_a_1;
+    // Compute psitilde_a
+    const double psitilde_a_0 = 1;
+    const double psitilde_a_1 = x;
+    const double psitilde_a_2 = 1.5*x*psitilde_a_1 - 0.5*psitilde_a_0;
+    const double psitilde_a_3 = 1.66666666667*x*psitilde_a_2 - 0.666666666667*psitilde_a_1;
     
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_0_2 = 0.111111111111*psitilde_bs_0_1 + 1.66666666667*y*psitilde_bs_0_1 - 0.555555555556*psitilde_bs_0_0;
-      const double psitilde_bs_0_3 = 0.05*psitilde_bs_0_2 + 1.75*y*psitilde_bs_0_2 - 0.7*psitilde_bs_0_1;
-      const double psitilde_bs_1_0 = 1;
-      const double psitilde_bs_1_1 = 2.5*y + 1.5;
-      const double psitilde_bs_1_2 = 0.54*psitilde_bs_1_1 + 2.1*y*psitilde_bs_1_1 - 0.56*psitilde_bs_1_0;
-      const double psitilde_bs_2_0 = 1;
-      const double psitilde_bs_2_1 = 3.5*y + 2.5;
-      const double psitilde_bs_3_0 = 1;
+    // Compute psitilde_bs
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_0_2 = 0.111111111111*psitilde_bs_0_1 + 1.66666666667*y*psitilde_bs_0_1 - 0.555555555556*psitilde_bs_0_0;
+    const double psitilde_bs_0_3 = 0.05*psitilde_bs_0_2 + 1.75*y*psitilde_bs_0_2 - 0.7*psitilde_bs_0_1;
+    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_1_1 = 2.5*y + 1.5;
+    const double psitilde_bs_1_2 = 0.54*psitilde_bs_1_1 + 2.1*y*psitilde_bs_1_1 - 0.56*psitilde_bs_1_0;
+    const double psitilde_bs_2_0 = 1;
+    const double psitilde_bs_2_1 = 3.5*y + 2.5;
+    const double psitilde_bs_3_0 = 1;
     
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_00_2 = 0.3125*psitilde_cs_00_1 + 1.875*z*psitilde_cs_00_1 - 0.5625*psitilde_cs_00_0;
-      const double psitilde_cs_00_3 = 0.155555555556*psitilde_cs_00_2 + 1.86666666667*z*psitilde_cs_00_2 - 0.711111111111*psitilde_cs_00_1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_01_1 = 3*z + 2;
-      const double psitilde_cs_01_2 = 0.777777777778*psitilde_cs_01_1 + 2.33333333333*z*psitilde_cs_01_1 - 0.555555555556*psitilde_cs_01_0;
-      const double psitilde_cs_02_0 = 1;
-      const double psitilde_cs_02_1 = 4*z + 3;
-      const double psitilde_cs_03_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-      const double psitilde_cs_10_1 = 3*z + 2;
-      const double psitilde_cs_10_2 = 0.777777777778*psitilde_cs_10_1 + 2.33333333333*z*psitilde_cs_10_1 - 0.555555555556*psitilde_cs_10_0;
-      const double psitilde_cs_11_0 = 1;
-      const double psitilde_cs_11_1 = 4*z + 3;
-      const double psitilde_cs_12_0 = 1;
-      const double psitilde_cs_20_0 = 1;
-      const double psitilde_cs_20_1 = 4*z + 3;
-      const double psitilde_cs_21_0 = 1;
-      const double psitilde_cs_30_0 = 1;
+    // Compute psitilde_cs
+    const double psitilde_cs_00_0 = 1;
+    const double psitilde_cs_00_1 = 2*z + 1;
+    const double psitilde_cs_00_2 = 0.3125*psitilde_cs_00_1 + 1.875*z*psitilde_cs_00_1 - 0.5625*psitilde_cs_00_0;
+    const double psitilde_cs_00_3 = 0.155555555556*psitilde_cs_00_2 + 1.86666666667*z*psitilde_cs_00_2 - 0.711111111111*psitilde_cs_00_1;
+    const double psitilde_cs_01_0 = 1;
+    const double psitilde_cs_01_1 = 3*z + 2;
+    const double psitilde_cs_01_2 = 0.777777777778*psitilde_cs_01_1 + 2.33333333333*z*psitilde_cs_01_1 - 0.555555555556*psitilde_cs_01_0;
+    const double psitilde_cs_02_0 = 1;
+    const double psitilde_cs_02_1 = 4*z + 3;
+    const double psitilde_cs_03_0 = 1;
+    const double psitilde_cs_10_0 = 1;
+    const double psitilde_cs_10_1 = 3*z + 2;
+    const double psitilde_cs_10_2 = 0.777777777778*psitilde_cs_10_1 + 2.33333333333*z*psitilde_cs_10_1 - 0.555555555556*psitilde_cs_10_0;
+    const double psitilde_cs_11_0 = 1;
+    const double psitilde_cs_11_1 = 4*z + 3;
+    const double psitilde_cs_12_0 = 1;
+    const double psitilde_cs_20_0 = 1;
+    const double psitilde_cs_20_1 = 4*z + 3;
+    const double psitilde_cs_21_0 = 1;
+    const double psitilde_cs_30_0 = 1;
     
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-      const double basisvalue4 = 5.12347538298*psitilde_a_2*scalings_y_2*psitilde_bs_2_0*scalings_z_2*psitilde_cs_20_0;
-      const double basisvalue5 = 3.9686269666*psitilde_a_1*scalings_y_1*psitilde_bs_1_1*scalings_z_2*psitilde_cs_11_0;
-      const double basisvalue6 = 2.29128784748*psitilde_a_0*scalings_y_0*psitilde_bs_0_2*scalings_z_2*psitilde_cs_02_0;
-      const double basisvalue7 = 3.2403703492*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_1;
-      const double basisvalue8 = 1.87082869339*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_1;
-      const double basisvalue9 = 1.32287565553*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_2;
-      const double basisvalue10 = 7.93725393319*psitilde_a_3*scalings_y_3*psitilde_bs_3_0*scalings_z_3*psitilde_cs_30_0;
-      const double basisvalue11 = 6.7082039325*psitilde_a_2*scalings_y_2*psitilde_bs_2_1*scalings_z_3*psitilde_cs_21_0;
-      const double basisvalue12 = 5.19615242271*psitilde_a_1*scalings_y_1*psitilde_bs_1_2*scalings_z_3*psitilde_cs_12_0;
-      const double basisvalue13 = 3*psitilde_a_0*scalings_y_0*psitilde_bs_0_3*scalings_z_3*psitilde_cs_03_0;
-      const double basisvalue14 = 5.80947501931*psitilde_a_2*scalings_y_2*psitilde_bs_2_0*scalings_z_2*psitilde_cs_20_1;
-      const double basisvalue15 = 4.5*psitilde_a_1*scalings_y_1*psitilde_bs_1_1*scalings_z_2*psitilde_cs_11_1;
-      const double basisvalue16 = 2.59807621135*psitilde_a_0*scalings_y_0*psitilde_bs_0_2*scalings_z_2*psitilde_cs_02_1;
-      const double basisvalue17 = 3.67423461417*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_2;
-      const double basisvalue18 = 2.12132034356*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_2;
-      const double basisvalue19 = 1.5*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_3;
+    // Compute basisvalues
+    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue4 = 5.12347538298*psitilde_a_2*scalings_y_2*psitilde_bs_2_0*scalings_z_2*psitilde_cs_20_0;
+    const double basisvalue5 = 3.9686269666*psitilde_a_1*scalings_y_1*psitilde_bs_1_1*scalings_z_2*psitilde_cs_11_0;
+    const double basisvalue6 = 2.29128784748*psitilde_a_0*scalings_y_0*psitilde_bs_0_2*scalings_z_2*psitilde_cs_02_0;
+    const double basisvalue7 = 3.2403703492*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_1;
+    const double basisvalue8 = 1.87082869339*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_1;
+    const double basisvalue9 = 1.32287565553*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_2;
+    const double basisvalue10 = 7.93725393319*psitilde_a_3*scalings_y_3*psitilde_bs_3_0*scalings_z_3*psitilde_cs_30_0;
+    const double basisvalue11 = 6.7082039325*psitilde_a_2*scalings_y_2*psitilde_bs_2_1*scalings_z_3*psitilde_cs_21_0;
+    const double basisvalue12 = 5.19615242271*psitilde_a_1*scalings_y_1*psitilde_bs_1_2*scalings_z_3*psitilde_cs_12_0;
+    const double basisvalue13 = 3*psitilde_a_0*scalings_y_0*psitilde_bs_0_3*scalings_z_3*psitilde_cs_03_0;
+    const double basisvalue14 = 5.80947501931*psitilde_a_2*scalings_y_2*psitilde_bs_2_0*scalings_z_2*psitilde_cs_20_1;
+    const double basisvalue15 = 4.5*psitilde_a_1*scalings_y_1*psitilde_bs_1_1*scalings_z_2*psitilde_cs_11_1;
+    const double basisvalue16 = 2.59807621135*psitilde_a_0*scalings_y_0*psitilde_bs_0_2*scalings_z_2*psitilde_cs_02_1;
+    const double basisvalue17 = 3.67423461417*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_2;
+    const double basisvalue18 = 2.12132034356*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_2;
+    const double basisvalue19 = 1.5*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_3;
     
-      // Table(s) of coefficients
-      const static double coefficients0[20][20] =   \
-      {{0.0288675134595, 0.0130410132739, 0.00752923252421, 0.005323971375, 0.0182981263678, 0.0141736677378, 0.00818317088385, 0.0115727512472, 0.00668153104781, 0.00472455591262, -0.0283473354757, -0.0239578711875, -0.018557687224, -0.0107142857143, -0.020748125069, -0.0160714285714, -0.00927884361198, -0.0131222664792, -0.00757614408414, -0.00535714285714},
-      {0.0288675134595, -0.0130410132739, 0.00752923252421, 0.005323971375, 0.0182981263678, -0.0141736677378, 0.00818317088385, -0.0115727512472, 0.00668153104781, 0.00472455591262, 0.0283473354757, -0.0239578711875, 0.018557687224, -0.0107142857143, -0.020748125069, 0.0160714285714, -0.00927884361198, 0.0131222664792, -0.00757614408414, -0.00535714285714},
-      {0.0288675134595, 0, -0.0150584650484, 0.005323971375, 0, 0, 0.0245495126515, 0, -0.0133630620956, 0.00472455591262, 0, 0, 0, 0.0428571428571, 0, 0, -0.0278365308359, 0, 0.0151522881683, -0.00535714285714},
-      {0.0288675134595, 0, 0, -0.015971914125, 0, 0, 0, 0, 0, 0.0283473354757, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.0535714285714},
-      {0, 0.0978075995545, -0.0790569415042, -0.03194382825, 0.0548943791034, 0.0141736677378, -0.0245495126515, -0.0462910049886, 0.0133630620956, 0.0236227795631, 0, 0.047915742375, -0.0618589574132, 0.0428571428571, -0.00691604168966, -0.0160714285714, 0.0154647393533, 0.0087481776528, 0, -0.00535714285714},
-      {0, -0.0195615199109, 0.124232336649, -0.03194382825, 0, 0.0566946709514, 0.0245495126515, -0.0115727512472, -0.0467707173347, 0.0236227795631, 0, 0, 0.0618589574132, -0.0642857142857, 0, -0.0214285714286, 0.00927884361198, 0.0043740888264, 0.00757614408414, -0.00535714285714},
-      {0, 0.0195615199109, 0.124232336649, -0.03194382825, 0, -0.0566946709514, 0.0245495126515, 0.0115727512472, -0.0467707173347, 0.0236227795631, 0, 0, -0.0618589574132, -0.0642857142857, 0, 0.0214285714286, 0.00927884361198, -0.0043740888264, 0.00757614408414, -0.00535714285714},
-      {0, -0.0978075995545, -0.0790569415042, -0.03194382825, 0.0548943791034, -0.0141736677378, -0.0245495126515, 0.0462910049886, 0.0133630620956, 0.0236227795631, 0, 0.047915742375, 0.0618589574132, 0.0428571428571, -0.00691604168966, 0.0160714285714, 0.0154647393533, -0.0087481776528, 0, -0.00535714285714},
-      {0, -0.117369119465, -0.0451753951453, -0.03194382825, -0.0182981263678, 0.0425210032135, 0.0409158544192, 0.0347182537415, 0.0334076552391, 0.0236227795631, 0.0850420064271, 0.0239578711875, -0.00618589574132, -0.0107142857143, 0.020748125069, -0.00535714285714, -0.00927884361198, -0.0043740888264, -0.00757614408414, -0.00535714285714},
-      {0, 0.117369119465, -0.0451753951453, -0.03194382825, -0.0182981263678, -0.0425210032135, 0.0409158544192, -0.0347182537415, 0.0334076552391, 0.0236227795631, -0.0850420064271, 0.0239578711875, 0.00618589574132, -0.0107142857143, 0.020748125069, 0.00535714285714, -0.00927884361198, 0.0043740888264, -0.00757614408414, -0.00535714285714},
-      {0, -0.0978075995545, -0.0564692439316, -0.0638876565, 0.0548943791034, 0.0425210032135, 0.0245495126515, -0.0231455024943, -0.0133630620956, -0.0236227795631, 0, 0, 0, 0, 0.0484122918276, 0.0375, 0.0216506350946, 0.0524890659168, 0.0303045763366, 0.0267857142857},
-      {0, 0.0195615199109, 0.0112938487863, 0.127775313, 0, 0, 0, -0.0578637562358, -0.0334076552391, 0.0472455591262, 0, 0, 0, 0, 0, 0, 0, -0.065611332396, -0.0378807204207, -0.0535714285714},
-      {0, 0.0978075995545, -0.0564692439316, -0.0638876565, 0.0548943791034, -0.0425210032135, 0.0245495126515, 0.0231455024943, -0.0133630620956, -0.0236227795631, 0, 0, 0, 0, 0.0484122918276, -0.0375, 0.0216506350946, -0.0524890659168, 0.0303045763366, 0.0267857142857},
-      {0, -0.0195615199109, 0.0112938487863, 0.127775313, 0, 0, 0, 0.0578637562358, -0.0334076552391, 0.0472455591262, 0, 0, 0, 0, 0, 0, 0, 0.065611332396, -0.0378807204207, -0.0535714285714},
-      {0, 0, 0.112938487863, -0.0638876565, 0, 0, 0.0736485379546, 0, 0.0267261241912, -0.0236227795631, 0, 0, 0, 0, 0, 0, 0.0649519052838, 0, -0.0606091526731, 0.0267857142857},
-      {0, 0, -0.0225876975726, 0.127775313, 0, 0, 0, 0, 0.0668153104781, 0.0472455591262, 0, 0, 0, 0, 0, 0, 0, 0, 0.0757614408414, -0.0535714285714},
-      {0.259807621135, 0.117369119465, 0.0677630927179, 0.047915742375, 0, 0.0850420064271, -0.0736485379546, 0.0694365074829, 0.0400891862869, -0.0992156741649, 0, 0, 0, 0, 0, 0.075, -0.0649519052838, -0.0262445329584, -0.0151522881683, 0.0267857142857},
-      {0.259807621135, -0.117369119465, 0.0677630927179, 0.047915742375, 0, -0.0850420064271, -0.0736485379546, -0.0694365074829, 0.0400891862869, -0.0992156741649, 0, 0, 0, 0, 0, -0.075, -0.0649519052838, 0.0262445329584, -0.0151522881683, 0.0267857142857},
-      {0.259807621135, 0, -0.135526185436, 0.047915742375, -0.109788758207, 0, 0.0245495126515, 0, -0.0801783725737, -0.0992156741649, 0, 0, 0, 0, -0.0968245836552, 0, 0.0216506350946, 0, 0.0303045763366, 0.0267857142857},
-      {0.259807621135, 0, 0, -0.143747227125, -0.109788758207, 0, -0.122747563258, 0, 0, 0.0425210032135, 0, -0.09583148475, 0, 0.0428571428571, 0.0138320833793, 0, 0.0154647393533, 0, 0, -0.00535714285714}};
+    // Table(s) of coefficients
+    const static double coefficients0[20][20] = \
+    {{0.0288675134595, 0.0130410132739, 0.00752923252421, 0.005323971375, 0.0182981263678, 0.0141736677378, 0.00818317088385, 0.0115727512472, 0.00668153104781, 0.00472455591262, -0.0283473354757, -0.0239578711875, -0.018557687224, -0.0107142857143, -0.020748125069, -0.0160714285714, -0.00927884361198, -0.0131222664792, -0.00757614408414, -0.00535714285714},
+    {0.0288675134595, -0.0130410132739, 0.00752923252421, 0.005323971375, 0.0182981263678, -0.0141736677378, 0.00818317088385, -0.0115727512472, 0.00668153104781, 0.00472455591262, 0.0283473354757, -0.0239578711875, 0.018557687224, -0.0107142857143, -0.020748125069, 0.0160714285714, -0.00927884361198, 0.0131222664792, -0.00757614408414, -0.00535714285714},
+    {0.0288675134595, 0, -0.0150584650484, 0.005323971375, 0, 0, 0.0245495126515, 0, -0.0133630620956, 0.00472455591262, 0, 0, 0, 0.0428571428571, 0, 0, -0.0278365308359, 0, 0.0151522881683, -0.00535714285714},
+    {0.0288675134595, 0, 0, -0.015971914125, 0, 0, 0, 0, 0, 0.0283473354757, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.0535714285714},
+    {0, 0.0978075995545, -0.0790569415042, -0.03194382825, 0.0548943791034, 0.0141736677378, -0.0245495126515, -0.0462910049886, 0.0133630620956, 0.0236227795631, 0, 0.047915742375, -0.0618589574132, 0.0428571428571, -0.00691604168966, -0.0160714285714, 0.0154647393533, 0.0087481776528, 0, -0.00535714285714},
+    {0, -0.0195615199109, 0.124232336649, -0.03194382825, 0, 0.0566946709514, 0.0245495126515, -0.0115727512472, -0.0467707173347, 0.0236227795631, 0, 0, 0.0618589574132, -0.0642857142857, 0, -0.0214285714286, 0.00927884361198, 0.0043740888264, 0.00757614408414, -0.00535714285714},
+    {0, 0.0195615199109, 0.124232336649, -0.03194382825, 0, -0.0566946709514, 0.0245495126515, 0.0115727512472, -0.0467707173347, 0.0236227795631, 0, 0, -0.0618589574132, -0.0642857142857, 0, 0.0214285714286, 0.00927884361198, -0.0043740888264, 0.00757614408414, -0.00535714285714},
+    {0, -0.0978075995545, -0.0790569415042, -0.03194382825, 0.0548943791034, -0.0141736677378, -0.0245495126515, 0.0462910049886, 0.0133630620956, 0.0236227795631, 0, 0.047915742375, 0.0618589574132, 0.0428571428571, -0.00691604168966, 0.0160714285714, 0.0154647393533, -0.0087481776528, 0, -0.00535714285714},
+    {0, -0.117369119465, -0.0451753951453, -0.03194382825, -0.0182981263678, 0.0425210032135, 0.0409158544192, 0.0347182537415, 0.0334076552391, 0.0236227795631, 0.0850420064271, 0.0239578711875, -0.00618589574132, -0.0107142857143, 0.020748125069, -0.00535714285714, -0.00927884361198, -0.0043740888264, -0.00757614408414, -0.00535714285714},
+    {0, 0.117369119465, -0.0451753951453, -0.03194382825, -0.0182981263678, -0.0425210032135, 0.0409158544192, -0.0347182537415, 0.0334076552391, 0.0236227795631, -0.0850420064271, 0.0239578711875, 0.00618589574132, -0.0107142857143, 0.020748125069, 0.00535714285714, -0.00927884361198, 0.0043740888264, -0.00757614408414, -0.00535714285714},
+    {0, -0.0978075995545, -0.0564692439316, -0.0638876565, 0.0548943791034, 0.0425210032135, 0.0245495126515, -0.0231455024943, -0.0133630620956, -0.0236227795631, 0, 0, 0, 0, 0.0484122918276, 0.0375, 0.0216506350946, 0.0524890659168, 0.0303045763366, 0.0267857142857},
+    {0, 0.0195615199109, 0.0112938487863, 0.127775313, 0, 0, 0, -0.0578637562358, -0.0334076552391, 0.0472455591262, 0, 0, 0, 0, 0, 0, 0, -0.065611332396, -0.0378807204207, -0.0535714285714},
+    {0, 0.0978075995545, -0.0564692439316, -0.0638876565, 0.0548943791034, -0.0425210032135, 0.0245495126515, 0.0231455024943, -0.0133630620956, -0.0236227795631, 0, 0, 0, 0, 0.0484122918276, -0.0375, 0.0216506350946, -0.0524890659168, 0.0303045763366, 0.0267857142857},
+    {0, -0.0195615199109, 0.0112938487863, 0.127775313, 0, 0, 0, 0.0578637562358, -0.0334076552391, 0.0472455591262, 0, 0, 0, 0, 0, 0, 0, 0.065611332396, -0.0378807204207, -0.0535714285714},
+    {0, 0, 0.112938487863, -0.0638876565, 0, 0, 0.0736485379546, 0, 0.0267261241912, -0.0236227795631, 0, 0, 0, 0, 0, 0, 0.0649519052838, 0, -0.0606091526731, 0.0267857142857},
+    {0, 0, -0.0225876975726, 0.127775313, 0, 0, 0, 0, 0.0668153104781, 0.0472455591262, 0, 0, 0, 0, 0, 0, 0, 0, 0.0757614408414, -0.0535714285714},
+    {0.259807621135, 0.117369119465, 0.0677630927179, 0.047915742375, 0, 0.0850420064271, -0.0736485379546, 0.0694365074829, 0.0400891862869, -0.0992156741649, 0, 0, 0, 0, 0, 0.075, -0.0649519052838, -0.0262445329584, -0.0151522881683, 0.0267857142857},
+    {0.259807621135, -0.117369119465, 0.0677630927179, 0.047915742375, 0, -0.0850420064271, -0.0736485379546, -0.0694365074829, 0.0400891862869, -0.0992156741649, 0, 0, 0, 0, 0, -0.075, -0.0649519052838, 0.0262445329584, -0.0151522881683, 0.0267857142857},
+    {0.259807621135, 0, -0.135526185436, 0.047915742375, -0.109788758207, 0, 0.0245495126515, 0, -0.0801783725737, -0.0992156741649, 0, 0, 0, 0, -0.0968245836552, 0, 0.0216506350946, 0, 0.0303045763366, 0.0267857142857},
+    {0.259807621135, 0, 0, -0.143747227125, -0.109788758207, 0, -0.122747563258, 0, 0, 0.0425210032135, 0, -0.09583148475, 0, 0.0428571428571, 0.0138320833793, 0, 0.0154647393533, 0, 0, -0.00535714285714}};
     
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-      const double coeff0_4 =   coefficients0[dof][4];
-      const double coeff0_5 =   coefficients0[dof][5];
-      const double coeff0_6 =   coefficients0[dof][6];
-      const double coeff0_7 =   coefficients0[dof][7];
-      const double coeff0_8 =   coefficients0[dof][8];
-      const double coeff0_9 =   coefficients0[dof][9];
-      const double coeff0_10 =   coefficients0[dof][10];
-      const double coeff0_11 =   coefficients0[dof][11];
-      const double coeff0_12 =   coefficients0[dof][12];
-      const double coeff0_13 =   coefficients0[dof][13];
-      const double coeff0_14 =   coefficients0[dof][14];
-      const double coeff0_15 =   coefficients0[dof][15];
-      const double coeff0_16 =   coefficients0[dof][16];
-      const double coeff0_17 =   coefficients0[dof][17];
-      const double coeff0_18 =   coefficients0[dof][18];
-      const double coeff0_19 =   coefficients0[dof][19];
+    // Extract relevant coefficients
+    const double coeff0_0 = coefficients0[dof][0];
+    const double coeff0_1 = coefficients0[dof][1];
+    const double coeff0_2 = coefficients0[dof][2];
+    const double coeff0_3 = coefficients0[dof][3];
+    const double coeff0_4 = coefficients0[dof][4];
+    const double coeff0_5 = coefficients0[dof][5];
+    const double coeff0_6 = coefficients0[dof][6];
+    const double coeff0_7 = coefficients0[dof][7];
+    const double coeff0_8 = coefficients0[dof][8];
+    const double coeff0_9 = coefficients0[dof][9];
+    const double coeff0_10 = coefficients0[dof][10];
+    const double coeff0_11 = coefficients0[dof][11];
+    const double coeff0_12 = coefficients0[dof][12];
+    const double coeff0_13 = coefficients0[dof][13];
+    const double coeff0_14 = coefficients0[dof][14];
+    const double coeff0_15 = coefficients0[dof][15];
+    const double coeff0_16 = coefficients0[dof][16];
+    const double coeff0_17 = coefficients0[dof][17];
+    const double coeff0_18 = coefficients0[dof][18];
+    const double coeff0_19 = coefficients0[dof][19];
     
-      // Compute value(s)
-      values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3 + coeff0_4*basisvalue4 + coeff0_5*basisvalue5 + coeff0_6*basisvalue6 + coeff0_7*basisvalue7 + coeff0_8*basisvalue8 + coeff0_9*basisvalue9 + coeff0_10*basisvalue10 + coeff0_11*basisvalue11 + coeff0_12*basisvalue12 + coeff0_13*basisvalue13 + coeff0_14*basisvalue14 + coeff0_15*basisvalue15 + coeff0_16*basisvalue16 + coeff0_17*basisvalue17 + coeff0_18*basisvalue18 + coeff0_19*basisvalue19;
-    }
-    
+    // Compute value(s)
+    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3 + coeff0_4*basisvalue4 + coeff0_5*basisvalue5 + coeff0_6*basisvalue6 + coeff0_7*basisvalue7 + coeff0_8*basisvalue8 + coeff0_9*basisvalue9 + coeff0_10*basisvalue10 + coeff0_11*basisvalue11 + coeff0_12*basisvalue12 + coeff0_13*basisvalue13 + coeff0_14*basisvalue14 + coeff0_15*basisvalue15 + coeff0_16*basisvalue16 + coeff0_17*basisvalue17 + coeff0_18*basisvalue18 + coeff0_19*basisvalue19;
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -600,13 +592,13 @@ public:
   /// Return the number of sub elements (for a mixed element)
   virtual unsigned int num_sub_elements() const
   {
-    return 0;
+    return 1;
   }
 
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return 0;
+    return new MassBilinearForm_finite_element_1();
   }
 
 };
@@ -794,13 +786,13 @@ public:
   /// Return the number of sub dof maps (for a mixed element)
   virtual unsigned int num_sub_dof_maps() const
   {
-    return 0;
+    return 1;
   }
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return 0;
+    return new MassBilinearForm_dof_map_0();
   }
 
 };
@@ -988,13 +980,13 @@ public:
   /// Return the number of sub dof maps (for a mixed element)
   virtual unsigned int num_sub_dof_maps() const
   {
-    return 0;
+    return 1;
   }
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return 0;
+    return new MassBilinearForm_dof_map_1();
   }
 
 };
