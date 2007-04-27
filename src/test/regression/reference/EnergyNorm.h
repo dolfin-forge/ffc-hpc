@@ -119,53 +119,57 @@ public:
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
     
     // Reset values
-    *values = 0;
+    values[0] = 0;
     
-    // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    if (0 <= i and i <= 3)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i;
     
-    // Generate scalings
-    const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-    const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
+      const double scalings_z_0 = 1;
+      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
-    // Compute psitilde_a
-    const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+      const double psitilde_a_1 = x;
     
-    // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+      const double psitilde_bs_0_1 = 1.5*y + 0.5;
+      const double psitilde_bs_1_0 = 1;
     
-    // Compute psitilde_cs
-    const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
+      // Compute psitilde_cs
+      const double psitilde_cs_00_0 = 1;
+      const double psitilde_cs_00_1 = 2*z + 1;
+      const double psitilde_cs_01_0 = 1;
+      const double psitilde_cs_10_0 = 1;
     
-    // Compute basisvalues
-    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+      // Compute basisvalues
+      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
-    // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0, 0.210818510678, -0.07453559925},
-    {0.288675134595, 0, 0, 0.22360679775}};
+      // Table(s) of coefficients
+      const static double coefficients0[4][4] =   \
+      {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
+      {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
+      {0.288675134595, 0, 0.210818510678, -0.07453559925},
+      {0.288675134595, 0, 0, 0.22360679775}};
     
-    // Extract relevant coefficients
-    const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+      const double coeff0_1 =   coefficients0[dof][1];
+      const double coeff0_2 =   coefficients0[dof][2];
+      const double coeff0_3 =   coefficients0[dof][3];
     
-    // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+      // Compute value(s)
+      values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    }
+    
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -217,13 +221,13 @@ public:
   /// Return the number of sub elements (for a mixed element)
   virtual unsigned int num_sub_elements() const
   {
-    return 1;
+    return 0;
   }
 
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new EnergyNormFunctional_finite_element_0();
+    return 0;
   }
 
 };
@@ -369,14 +373,12 @@ public:
   /// Return the number of sub dof maps (for a mixed element)
   virtual unsigned int num_sub_dof_maps() const
   {
-    // Not implemented
     return 0;
   }
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    // Not implemented
     return 0;
   }
 
