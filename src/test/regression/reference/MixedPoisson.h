@@ -3415,10 +3415,10 @@ public:
     const double det = detJ;
     
     // Compute geometry tensors
-    const double G0_ = det*1.0/(detJ*detJ)*J_00*J_00 + det*1.0/(detJ*detJ)*J_01*J_01;
-    const double G1_ = det*1.0/(detJ*detJ)*J_00*J_10 + det*1.0/(detJ*detJ)*J_01*J_11;
-    const double G2_ = det*1.0/(detJ*detJ)*J_10*J_00 + det*1.0/(detJ*detJ)*J_11*J_01;
-    const double G3_ = det*1.0/(detJ*detJ)*J_10*J_10 + det*1.0/(detJ*detJ)*J_11*J_11;
+    const double G0_ = det*1.0/(detJ*detJ)*J_00*J_00 + det*1.0/(detJ*detJ)*J_10*J_10;
+    const double G1_ = det*1.0/(detJ*detJ)*J_00*J_01 + det*1.0/(detJ*detJ)*J_10*J_11;
+    const double G2_ = det*1.0/(detJ*detJ)*J_01*J_00 + det*1.0/(detJ*detJ)*J_11*J_10;
+    const double G3_ = det*1.0/(detJ*detJ)*J_01*J_01 + det*1.0/(detJ*detJ)*J_11*J_11;
     const double G4_ = det*1.0/(detJ) + det*1.0/(detJ);
     const double G5_ = det*1.0/(detJ) + det*1.0/(detJ);
     const double G6_ = det*1.0/(detJ) + det*1.0/(detJ);
