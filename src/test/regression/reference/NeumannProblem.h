@@ -8902,10 +8902,6 @@ public:
     double detJ = J_00*J_11 - J_01*J_10;
       
     // Compute inverse of Jacobian
-    // const double Jinv_00 =  J_11 / detJ;
-    // const double Jinv_01 = -J_01 / detJ;
-    // const double Jinv_10 = -J_10 / detJ;
-    // const double Jinv_11 =  J_00 / detJ;
     
     // Take absolute value of determinant
     detJ = std::abs(detJ);
@@ -8971,10 +8967,6 @@ public:
     double detJ = J_00*J_11 - J_01*J_10;
       
     // Compute inverse of Jacobian
-    // const double Jinv_00 =  J_11 / detJ;
-    // const double Jinv_01 = -J_01 / detJ;
-    // const double Jinv_10 = -J_10 / detJ;
-    // const double Jinv_11 =  J_00 / detJ;
     
     // Take absolute value of determinant
     detJ = std::abs(detJ);
