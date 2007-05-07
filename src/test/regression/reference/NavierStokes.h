@@ -109,11 +109,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -146,17 +146,17 @@ public:
     const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0, 0.210818510678, -0.07453559925},
-    {0.288675134595, 0, 0, 0.22360679775}};
+    {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0, 0.2108185107, -0.07453559925},
+    {0.2886751346, 0, 0, 0.2236067977}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -223,11 +223,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -320,37 +320,37 @@ public:
     const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0, 0.210818510678, -0.07453559925},
-    {0.288675134595, 0, 0, 0.22360679775}};
+    {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0, 0.2108185107, -0.07453559925},
+    {0.2886751346, 0, 0, 0.2236067977}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[4][4] = \
     {{0, 0, 0, 0},
-    {3.16227766017, 0, 0, 0},
+    {3.16227766, 0, 0, 0},
     {0, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats1[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883008, 0, 0, 0},
-    {2.73861278753, 0, 0, 0},
+    {1.58113883, 0, 0, 0},
+    {2.738612788, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats2[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883008, 0, 0, 0},
-    {0.912870929175, 0, 0, 0},
-    {2.58198889747, 0, 0, 0}};
+    {1.58113883, 0, 0, 0},
+    {0.9128709292, 0, 0, 0},
+    {2.581988897, 0, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -591,11 +591,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -628,17 +628,17 @@ public:
     const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0, 0.210818510678, -0.07453559925},
-    {0.288675134595, 0, 0, 0.22360679775}};
+    {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0, 0.2108185107, -0.07453559925},
+    {0.2886751346, 0, 0, 0.2236067977}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -705,11 +705,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -802,37 +802,37 @@ public:
     const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0, 0.210818510678, -0.07453559925},
-    {0.288675134595, 0, 0, 0.22360679775}};
+    {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0, 0.2108185107, -0.07453559925},
+    {0.2886751346, 0, 0, 0.2236067977}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[4][4] = \
     {{0, 0, 0, 0},
-    {3.16227766017, 0, 0, 0},
+    {3.16227766, 0, 0, 0},
     {0, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats1[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883008, 0, 0, 0},
-    {2.73861278753, 0, 0, 0},
+    {1.58113883, 0, 0, 0},
+    {2.738612788, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats2[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883008, 0, 0, 0},
-    {0.912870929175, 0, 0, 0},
-    {2.58198889747, 0, 0, 0}};
+    {1.58113883, 0, 0, 0},
+    {0.9128709292, 0, 0, 0},
+    {2.581988897, 0, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -1073,11 +1073,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -1110,17 +1110,17 @@ public:
     const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0, 0.210818510678, -0.07453559925},
-    {0.288675134595, 0, 0, 0.22360679775}};
+    {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0, 0.2108185107, -0.07453559925},
+    {0.2886751346, 0, 0, 0.2236067977}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -1187,11 +1187,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -1284,37 +1284,37 @@ public:
     const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0, 0.210818510678, -0.07453559925},
-    {0.288675134595, 0, 0, 0.22360679775}};
+    {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0, 0.2108185107, -0.07453559925},
+    {0.2886751346, 0, 0, 0.2236067977}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[4][4] = \
     {{0, 0, 0, 0},
-    {3.16227766017, 0, 0, 0},
+    {3.16227766, 0, 0, 0},
     {0, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats1[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883008, 0, 0, 0},
-    {2.73861278753, 0, 0, 0},
+    {1.58113883, 0, 0, 0},
+    {2.738612788, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats2[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883008, 0, 0, 0},
-    {0.912870929175, 0, 0, 0},
-    {2.58198889747, 0, 0, 0}};
+    {1.58113883, 0, 0, 0},
+    {0.9128709292, 0, 0, 0},
+    {2.581988897, 0, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -1555,11 +1555,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -1596,17 +1596,17 @@ public:
       const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+      const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+      const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+      const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+      const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
       const static double coefficients0[4][4] =   \
-      {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0, 0.210818510678, -0.07453559925},
-      {0.288675134595, 0, 0, 0.22360679775}};
+      {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0, 0.2108185107, -0.07453559925},
+      {0.2886751346, 0, 0, 0.2236067977}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
@@ -1645,17 +1645,17 @@ public:
       const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+      const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+      const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+      const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+      const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
       const static double coefficients0[4][4] =   \
-      {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0, 0.210818510678, -0.07453559925},
-      {0.288675134595, 0, 0, 0.22360679775}};
+      {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0, 0.2108185107, -0.07453559925},
+      {0.2886751346, 0, 0, 0.2236067977}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
@@ -1694,17 +1694,17 @@ public:
       const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+      const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+      const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+      const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+      const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
       const static double coefficients0[4][4] =   \
-      {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0, 0.210818510678, -0.07453559925},
-      {0.288675134595, 0, 0, 0.22360679775}};
+      {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0, 0.2108185107, -0.07453559925},
+      {0.2886751346, 0, 0, 0.2236067977}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
@@ -1773,11 +1773,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -1872,37 +1872,37 @@ public:
       const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+      const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+      const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+      const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+      const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
       const static double coefficients0[4][4] =   \
-      {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0, 0.210818510678, -0.07453559925},
-      {0.288675134595, 0, 0, 0.22360679775}};
+      {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0, 0.2108185107, -0.07453559925},
+      {0.2886751346, 0, 0, 0.2236067977}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
       const static double dmats0[4][4] =   \
       {{0, 0, 0, 0},
-      {3.16227766017, 0, 0, 0},
+      {3.16227766, 0, 0, 0},
       {0, 0, 0, 0},
       {0, 0, 0, 0}};
     
       const static double dmats1[4][4] =   \
       {{0, 0, 0, 0},
-      {1.58113883008, 0, 0, 0},
-      {2.73861278753, 0, 0, 0},
+      {1.58113883, 0, 0, 0},
+      {2.738612788, 0, 0, 0},
       {0, 0, 0, 0}};
     
       const static double dmats2[4][4] =   \
       {{0, 0, 0, 0},
-      {1.58113883008, 0, 0, 0},
-      {0.912870929175, 0, 0, 0},
-      {2.58198889747, 0, 0, 0}};
+      {1.58113883, 0, 0, 0},
+      {0.9128709292, 0, 0, 0},
+      {2.581988897, 0, 0, 0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -2008,37 +2008,37 @@ public:
       const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+      const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+      const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+      const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+      const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
       const static double coefficients0[4][4] =   \
-      {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0, 0.210818510678, -0.07453559925},
-      {0.288675134595, 0, 0, 0.22360679775}};
+      {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0, 0.2108185107, -0.07453559925},
+      {0.2886751346, 0, 0, 0.2236067977}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
       const static double dmats0[4][4] =   \
       {{0, 0, 0, 0},
-      {3.16227766017, 0, 0, 0},
+      {3.16227766, 0, 0, 0},
       {0, 0, 0, 0},
       {0, 0, 0, 0}};
     
       const static double dmats1[4][4] =   \
       {{0, 0, 0, 0},
-      {1.58113883008, 0, 0, 0},
-      {2.73861278753, 0, 0, 0},
+      {1.58113883, 0, 0, 0},
+      {2.738612788, 0, 0, 0},
       {0, 0, 0, 0}};
     
       const static double dmats2[4][4] =   \
       {{0, 0, 0, 0},
-      {1.58113883008, 0, 0, 0},
-      {0.912870929175, 0, 0, 0},
-      {2.58198889747, 0, 0, 0}};
+      {1.58113883, 0, 0, 0},
+      {0.9128709292, 0, 0, 0},
+      {2.581988897, 0, 0, 0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -2144,37 +2144,37 @@ public:
       const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+      const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+      const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+      const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+      const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
       const static double coefficients0[4][4] =   \
-      {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0, 0.210818510678, -0.07453559925},
-      {0.288675134595, 0, 0, 0.22360679775}};
+      {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0, 0.2108185107, -0.07453559925},
+      {0.2886751346, 0, 0, 0.2236067977}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
       const static double dmats0[4][4] =   \
       {{0, 0, 0, 0},
-      {3.16227766017, 0, 0, 0},
+      {3.16227766, 0, 0, 0},
       {0, 0, 0, 0},
       {0, 0, 0, 0}};
     
       const static double dmats1[4][4] =   \
       {{0, 0, 0, 0},
-      {1.58113883008, 0, 0, 0},
-      {2.73861278753, 0, 0, 0},
+      {1.58113883, 0, 0, 0},
+      {2.738612788, 0, 0, 0},
       {0, 0, 0, 0}};
     
       const static double dmats2[4][4] =   \
       {{0, 0, 0, 0},
-      {1.58113883008, 0, 0, 0},
-      {0.912870929175, 0, 0, 0},
-      {2.58198889747, 0, 0, 0}};
+      {1.58113883, 0, 0, 0},
+      {0.9128709292, 0, 0, 0},
+      {2.581988897, 0, 0, 0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -2437,11 +2437,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -2474,17 +2474,17 @@ public:
     const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0, 0.210818510678, -0.07453559925},
-    {0.288675134595, 0, 0, 0.22360679775}};
+    {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0, 0.2108185107, -0.07453559925},
+    {0.2886751346, 0, 0, 0.2236067977}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -2551,11 +2551,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -2648,37 +2648,37 @@ public:
     const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0, 0.210818510678, -0.07453559925},
-    {0.288675134595, 0, 0, 0.22360679775}};
+    {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0, 0.2108185107, -0.07453559925},
+    {0.2886751346, 0, 0, 0.2236067977}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[4][4] = \
     {{0, 0, 0, 0},
-    {3.16227766017, 0, 0, 0},
+    {3.16227766, 0, 0, 0},
     {0, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats1[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883008, 0, 0, 0},
-    {2.73861278753, 0, 0, 0},
+    {1.58113883, 0, 0, 0},
+    {2.738612788, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats2[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883008, 0, 0, 0},
-    {0.912870929175, 0, 0, 0},
-    {2.58198889747, 0, 0, 0}};
+    {1.58113883, 0, 0, 0},
+    {0.9128709292, 0, 0, 0},
+    {2.581988897, 0, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -2919,11 +2919,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -2956,17 +2956,17 @@ public:
     const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0, 0.210818510678, -0.07453559925},
-    {0.288675134595, 0, 0, 0.22360679775}};
+    {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0, 0.2108185107, -0.07453559925},
+    {0.2886751346, 0, 0, 0.2236067977}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -3033,11 +3033,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -3130,37 +3130,37 @@ public:
     const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0, 0.210818510678, -0.07453559925},
-    {0.288675134595, 0, 0, 0.22360679775}};
+    {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0, 0.2108185107, -0.07453559925},
+    {0.2886751346, 0, 0, 0.2236067977}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[4][4] = \
     {{0, 0, 0, 0},
-    {3.16227766017, 0, 0, 0},
+    {3.16227766, 0, 0, 0},
     {0, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats1[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883008, 0, 0, 0},
-    {2.73861278753, 0, 0, 0},
+    {1.58113883, 0, 0, 0},
+    {2.738612788, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats2[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883008, 0, 0, 0},
-    {0.912870929175, 0, 0, 0},
-    {2.58198889747, 0, 0, 0}};
+    {1.58113883, 0, 0, 0},
+    {0.9128709292, 0, 0, 0},
+    {2.581988897, 0, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -3401,11 +3401,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -3438,17 +3438,17 @@ public:
     const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0, 0.210818510678, -0.07453559925},
-    {0.288675134595, 0, 0, 0.22360679775}};
+    {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0, 0.2108185107, -0.07453559925},
+    {0.2886751346, 0, 0, 0.2236067977}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -3515,11 +3515,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -3612,37 +3612,37 @@ public:
     const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0, 0.210818510678, -0.07453559925},
-    {0.288675134595, 0, 0, 0.22360679775}};
+    {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0, 0.2108185107, -0.07453559925},
+    {0.2886751346, 0, 0, 0.2236067977}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[4][4] = \
     {{0, 0, 0, 0},
-    {3.16227766017, 0, 0, 0},
+    {3.16227766, 0, 0, 0},
     {0, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats1[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883008, 0, 0, 0},
-    {2.73861278753, 0, 0, 0},
+    {1.58113883, 0, 0, 0},
+    {2.738612788, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats2[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883008, 0, 0, 0},
-    {0.912870929175, 0, 0, 0},
-    {2.58198889747, 0, 0, 0}};
+    {1.58113883, 0, 0, 0},
+    {0.9128709292, 0, 0, 0},
+    {2.581988897, 0, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -3883,11 +3883,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -3924,17 +3924,17 @@ public:
       const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+      const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+      const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+      const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+      const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
       const static double coefficients0[4][4] =   \
-      {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0, 0.210818510678, -0.07453559925},
-      {0.288675134595, 0, 0, 0.22360679775}};
+      {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0, 0.2108185107, -0.07453559925},
+      {0.2886751346, 0, 0, 0.2236067977}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
@@ -3973,17 +3973,17 @@ public:
       const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+      const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+      const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+      const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+      const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
       const static double coefficients0[4][4] =   \
-      {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0, 0.210818510678, -0.07453559925},
-      {0.288675134595, 0, 0, 0.22360679775}};
+      {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0, 0.2108185107, -0.07453559925},
+      {0.2886751346, 0, 0, 0.2236067977}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
@@ -4022,17 +4022,17 @@ public:
       const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+      const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+      const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+      const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+      const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
       const static double coefficients0[4][4] =   \
-      {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0, 0.210818510678, -0.07453559925},
-      {0.288675134595, 0, 0, 0.22360679775}};
+      {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0, 0.2108185107, -0.07453559925},
+      {0.2886751346, 0, 0, 0.2236067977}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
@@ -4101,11 +4101,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -4200,37 +4200,37 @@ public:
       const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+      const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+      const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+      const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+      const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
       const static double coefficients0[4][4] =   \
-      {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0, 0.210818510678, -0.07453559925},
-      {0.288675134595, 0, 0, 0.22360679775}};
+      {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0, 0.2108185107, -0.07453559925},
+      {0.2886751346, 0, 0, 0.2236067977}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
       const static double dmats0[4][4] =   \
       {{0, 0, 0, 0},
-      {3.16227766017, 0, 0, 0},
+      {3.16227766, 0, 0, 0},
       {0, 0, 0, 0},
       {0, 0, 0, 0}};
     
       const static double dmats1[4][4] =   \
       {{0, 0, 0, 0},
-      {1.58113883008, 0, 0, 0},
-      {2.73861278753, 0, 0, 0},
+      {1.58113883, 0, 0, 0},
+      {2.738612788, 0, 0, 0},
       {0, 0, 0, 0}};
     
       const static double dmats2[4][4] =   \
       {{0, 0, 0, 0},
-      {1.58113883008, 0, 0, 0},
-      {0.912870929175, 0, 0, 0},
-      {2.58198889747, 0, 0, 0}};
+      {1.58113883, 0, 0, 0},
+      {0.9128709292, 0, 0, 0},
+      {2.581988897, 0, 0, 0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -4336,37 +4336,37 @@ public:
       const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+      const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+      const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+      const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+      const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
       const static double coefficients0[4][4] =   \
-      {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0, 0.210818510678, -0.07453559925},
-      {0.288675134595, 0, 0, 0.22360679775}};
+      {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0, 0.2108185107, -0.07453559925},
+      {0.2886751346, 0, 0, 0.2236067977}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
       const static double dmats0[4][4] =   \
       {{0, 0, 0, 0},
-      {3.16227766017, 0, 0, 0},
+      {3.16227766, 0, 0, 0},
       {0, 0, 0, 0},
       {0, 0, 0, 0}};
     
       const static double dmats1[4][4] =   \
       {{0, 0, 0, 0},
-      {1.58113883008, 0, 0, 0},
-      {2.73861278753, 0, 0, 0},
+      {1.58113883, 0, 0, 0},
+      {2.738612788, 0, 0, 0},
       {0, 0, 0, 0}};
     
       const static double dmats2[4][4] =   \
       {{0, 0, 0, 0},
-      {1.58113883008, 0, 0, 0},
-      {0.912870929175, 0, 0, 0},
-      {2.58198889747, 0, 0, 0}};
+      {1.58113883, 0, 0, 0},
+      {0.9128709292, 0, 0, 0},
+      {2.581988897, 0, 0, 0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -4472,37 +4472,37 @@ public:
       const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+      const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+      const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+      const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+      const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
       const static double coefficients0[4][4] =   \
-      {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0, 0.210818510678, -0.07453559925},
-      {0.288675134595, 0, 0, 0.22360679775}};
+      {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0, 0.2108185107, -0.07453559925},
+      {0.2886751346, 0, 0, 0.2236067977}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
       const static double dmats0[4][4] =   \
       {{0, 0, 0, 0},
-      {3.16227766017, 0, 0, 0},
+      {3.16227766, 0, 0, 0},
       {0, 0, 0, 0},
       {0, 0, 0, 0}};
     
       const static double dmats1[4][4] =   \
       {{0, 0, 0, 0},
-      {1.58113883008, 0, 0, 0},
-      {2.73861278753, 0, 0, 0},
+      {1.58113883, 0, 0, 0},
+      {2.738612788, 0, 0, 0},
       {0, 0, 0, 0}};
     
       const static double dmats2[4][4] =   \
       {{0, 0, 0, 0},
-      {1.58113883008, 0, 0, 0},
-      {0.912870929175, 0, 0, 0},
-      {2.58198889747, 0, 0, 0}};
+      {1.58113883, 0, 0, 0},
+      {0.9128709292, 0, 0, 0},
+      {2.581988897, 0, 0, 0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -4765,11 +4765,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -4802,17 +4802,17 @@ public:
     const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0, 0.210818510678, -0.07453559925},
-    {0.288675134595, 0, 0, 0.22360679775}};
+    {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0, 0.2108185107, -0.07453559925},
+    {0.2886751346, 0, 0, 0.2236067977}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -4879,11 +4879,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -4976,37 +4976,37 @@ public:
     const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0, 0.210818510678, -0.07453559925},
-    {0.288675134595, 0, 0, 0.22360679775}};
+    {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0, 0.2108185107, -0.07453559925},
+    {0.2886751346, 0, 0, 0.2236067977}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[4][4] = \
     {{0, 0, 0, 0},
-    {3.16227766017, 0, 0, 0},
+    {3.16227766, 0, 0, 0},
     {0, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats1[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883008, 0, 0, 0},
-    {2.73861278753, 0, 0, 0},
+    {1.58113883, 0, 0, 0},
+    {2.738612788, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats2[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883008, 0, 0, 0},
-    {0.912870929175, 0, 0, 0},
-    {2.58198889747, 0, 0, 0}};
+    {1.58113883, 0, 0, 0},
+    {0.9128709292, 0, 0, 0},
+    {2.581988897, 0, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -5247,11 +5247,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -5284,17 +5284,17 @@ public:
     const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0, 0.210818510678, -0.07453559925},
-    {0.288675134595, 0, 0, 0.22360679775}};
+    {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0, 0.2108185107, -0.07453559925},
+    {0.2886751346, 0, 0, 0.2236067977}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -5361,11 +5361,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -5458,37 +5458,37 @@ public:
     const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0, 0.210818510678, -0.07453559925},
-    {0.288675134595, 0, 0, 0.22360679775}};
+    {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0, 0.2108185107, -0.07453559925},
+    {0.2886751346, 0, 0, 0.2236067977}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[4][4] = \
     {{0, 0, 0, 0},
-    {3.16227766017, 0, 0, 0},
+    {3.16227766, 0, 0, 0},
     {0, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats1[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883008, 0, 0, 0},
-    {2.73861278753, 0, 0, 0},
+    {1.58113883, 0, 0, 0},
+    {2.738612788, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats2[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883008, 0, 0, 0},
-    {0.912870929175, 0, 0, 0},
-    {2.58198889747, 0, 0, 0}};
+    {1.58113883, 0, 0, 0},
+    {0.9128709292, 0, 0, 0},
+    {2.581988897, 0, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -5729,11 +5729,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -5766,17 +5766,17 @@ public:
     const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0, 0.210818510678, -0.07453559925},
-    {0.288675134595, 0, 0, 0.22360679775}};
+    {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0, 0.2108185107, -0.07453559925},
+    {0.2886751346, 0, 0, 0.2236067977}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -5843,11 +5843,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -5940,37 +5940,37 @@ public:
     const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-    {0.288675134595, 0, 0.210818510678, -0.07453559925},
-    {0.288675134595, 0, 0, 0.22360679775}};
+    {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+    {0.2886751346, 0, 0.2108185107, -0.07453559925},
+    {0.2886751346, 0, 0, 0.2236067977}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[4][4] = \
     {{0, 0, 0, 0},
-    {3.16227766017, 0, 0, 0},
+    {3.16227766, 0, 0, 0},
     {0, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats1[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883008, 0, 0, 0},
-    {2.73861278753, 0, 0, 0},
+    {1.58113883, 0, 0, 0},
+    {2.738612788, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats2[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883008, 0, 0, 0},
-    {0.912870929175, 0, 0, 0},
-    {2.58198889747, 0, 0, 0}};
+    {1.58113883, 0, 0, 0},
+    {0.9128709292, 0, 0, 0},
+    {2.581988897, 0, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -6211,11 +6211,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -6252,17 +6252,17 @@ public:
       const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+      const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+      const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+      const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+      const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
       const static double coefficients0[4][4] =   \
-      {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0, 0.210818510678, -0.07453559925},
-      {0.288675134595, 0, 0, 0.22360679775}};
+      {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0, 0.2108185107, -0.07453559925},
+      {0.2886751346, 0, 0, 0.2236067977}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
@@ -6301,17 +6301,17 @@ public:
       const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+      const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+      const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+      const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+      const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
       const static double coefficients0[4][4] =   \
-      {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0, 0.210818510678, -0.07453559925},
-      {0.288675134595, 0, 0, 0.22360679775}};
+      {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0, 0.2108185107, -0.07453559925},
+      {0.2886751346, 0, 0, 0.2236067977}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
@@ -6350,17 +6350,17 @@ public:
       const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+      const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+      const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+      const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+      const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
       const static double coefficients0[4][4] =   \
-      {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0, 0.210818510678, -0.07453559925},
-      {0.288675134595, 0, 0, 0.22360679775}};
+      {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0, 0.2108185107, -0.07453559925},
+      {0.2886751346, 0, 0, 0.2236067977}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
@@ -6429,11 +6429,11 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-14)
+    if (std::abs(y + z) < 1e-09)
       x = 1.0;
     else
       x = -2.0 * (1.0 + x)/(y + z) - 1.0;
-    if (std::abs(z - 1.0) < 1e-14)
+    if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
       y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
@@ -6528,37 +6528,37 @@ public:
       const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+      const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+      const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+      const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+      const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
       const static double coefficients0[4][4] =   \
-      {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0, 0.210818510678, -0.07453559925},
-      {0.288675134595, 0, 0, 0.22360679775}};
+      {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0, 0.2108185107, -0.07453559925},
+      {0.2886751346, 0, 0, 0.2236067977}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
       const static double dmats0[4][4] =   \
       {{0, 0, 0, 0},
-      {3.16227766017, 0, 0, 0},
+      {3.16227766, 0, 0, 0},
       {0, 0, 0, 0},
       {0, 0, 0, 0}};
     
       const static double dmats1[4][4] =   \
       {{0, 0, 0, 0},
-      {1.58113883008, 0, 0, 0},
-      {2.73861278753, 0, 0, 0},
+      {1.58113883, 0, 0, 0},
+      {2.738612788, 0, 0, 0},
       {0, 0, 0, 0}};
     
       const static double dmats2[4][4] =   \
       {{0, 0, 0, 0},
-      {1.58113883008, 0, 0, 0},
-      {0.912870929175, 0, 0, 0},
-      {2.58198889747, 0, 0, 0}};
+      {1.58113883, 0, 0, 0},
+      {0.9128709292, 0, 0, 0},
+      {2.581988897, 0, 0, 0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -6664,37 +6664,37 @@ public:
       const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+      const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+      const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+      const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+      const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
       const static double coefficients0[4][4] =   \
-      {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0, 0.210818510678, -0.07453559925},
-      {0.288675134595, 0, 0, 0.22360679775}};
+      {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0, 0.2108185107, -0.07453559925},
+      {0.2886751346, 0, 0, 0.2236067977}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
       const static double dmats0[4][4] =   \
       {{0, 0, 0, 0},
-      {3.16227766017, 0, 0, 0},
+      {3.16227766, 0, 0, 0},
       {0, 0, 0, 0},
       {0, 0, 0, 0}};
     
       const static double dmats1[4][4] =   \
       {{0, 0, 0, 0},
-      {1.58113883008, 0, 0, 0},
-      {2.73861278753, 0, 0, 0},
+      {1.58113883, 0, 0, 0},
+      {2.738612788, 0, 0, 0},
       {0, 0, 0, 0}};
     
       const static double dmats2[4][4] =   \
       {{0, 0, 0, 0},
-      {1.58113883008, 0, 0, 0},
-      {0.912870929175, 0, 0, 0},
-      {2.58198889747, 0, 0, 0}};
+      {1.58113883, 0, 0, 0},
+      {0.9128709292, 0, 0, 0},
+      {2.581988897, 0, 0, 0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -6800,37 +6800,37 @@ public:
       const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.866025403784*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278753*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398875*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+      const double basisvalue0 = 0.8660254038*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+      const double basisvalue1 = 2.738612788*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+      const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+      const double basisvalue3 = 1.118033989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
       const static double coefficients0[4][4] =   \
-      {{0.288675134595, -0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0.182574185835, -0.105409255339, -0.07453559925},
-      {0.288675134595, 0, 0.210818510678, -0.07453559925},
-      {0.288675134595, 0, 0, 0.22360679775}};
+      {{0.2886751346, -0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0.1825741858, -0.1054092553, -0.07453559925},
+      {0.2886751346, 0, 0.2108185107, -0.07453559925},
+      {0.2886751346, 0, 0, 0.2236067977}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
       const static double dmats0[4][4] =   \
       {{0, 0, 0, 0},
-      {3.16227766017, 0, 0, 0},
+      {3.16227766, 0, 0, 0},
       {0, 0, 0, 0},
       {0, 0, 0, 0}};
     
       const static double dmats1[4][4] =   \
       {{0, 0, 0, 0},
-      {1.58113883008, 0, 0, 0},
-      {2.73861278753, 0, 0, 0},
+      {1.58113883, 0, 0, 0},
+      {2.738612788, 0, 0, 0},
       {0, 0, 0, 0}};
     
       const static double dmats2[4][4] =   \
       {{0, 0, 0, 0},
-      {1.58113883008, 0, 0, 0},
-      {0.912870929175, 0, 0, 0},
-      {2.58198889747, 0, 0, 0}};
+      {1.58113883, 0, 0, 0},
+      {0.9128709292, 0, 0, 0},
+      {2.581988897, 0, 0, 0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -9064,10 +9064,10 @@ public:
     const double G0_2_11_2 = det*w[0][11]*Jinv_22;
     
     // Compute element tensor
-    A[0] = -0.0166666666667*G0_0_0_0 - 0.0166666666667*G0_0_0_1 - 0.0166666666667*G0_0_0_2 - 0.00833333333333*G0_0_1_0 - 0.00833333333333*G0_0_1_1 - 0.00833333333333*G0_0_1_2 - 0.00833333333333*G0_0_2_0 - 0.00833333333333*G0_0_2_1 - 0.00833333333333*G0_0_2_2 - 0.00833333333333*G0_0_3_0 - 0.00833333333333*G0_0_3_1 - 0.00833333333333*G0_0_3_2 - 0.0166666666667*G0_1_4_0 - 0.0166666666667*G0_1_4_1 - 0.0166666666667*G0_1_4_2 - 0.00833333333333*G0_1_5_0 - 0.00833333333333*G0_1_5_1 - 0.00833333333333*G0_1_5_2 - 0.00833333333333*G0_1_6_0 - 0.00833333333333*G0_1_6_1 - 0.00833333333333*G0_1_6_2 - 0.00833333333333*G0_1_7_0 - 0.00833333333333*G0_1_7_1 - 0.00833333333333*G0_1_7_2 - 0.0166666666667*G0_2_8_0 - 0.0166666666667*G0_2_8_1 - 0.0166666666667*G0_2_8_2 - 0.00833333333333*G0_2_9_0 - 0.00833333333333*G0_2_9_1 - 0.00833333333333*G0_2_9_2 - 0.00833333333333*G0_2_10_0 - 0.00833333333333*G0_2_10_1 - 0.00833333333333*G0_2_10_2 - 0.00833333333333*G0_2_11_0 - 0.00833333333333*G0_2_11_1 - 0.00833333333333*G0_2_11_2;
-    A[1] = 0.0166666666667*G0_0_0_0 + 0.00833333333333*G0_0_1_0 + 0.00833333333333*G0_0_2_0 + 0.00833333333333*G0_0_3_0 + 0.0166666666667*G0_1_4_0 + 0.00833333333333*G0_1_5_0 + 0.00833333333333*G0_1_6_0 + 0.00833333333333*G0_1_7_0 + 0.0166666666667*G0_2_8_0 + 0.00833333333333*G0_2_9_0 + 0.00833333333333*G0_2_10_0 + 0.00833333333333*G0_2_11_0;
-    A[2] = 0.0166666666667*G0_0_0_1 + 0.00833333333333*G0_0_1_1 + 0.00833333333333*G0_0_2_1 + 0.00833333333333*G0_0_3_1 + 0.0166666666667*G0_1_4_1 + 0.00833333333333*G0_1_5_1 + 0.00833333333333*G0_1_6_1 + 0.00833333333333*G0_1_7_1 + 0.0166666666667*G0_2_8_1 + 0.00833333333333*G0_2_9_1 + 0.00833333333333*G0_2_10_1 + 0.00833333333333*G0_2_11_1;
-    A[3] = 0.0166666666667*G0_0_0_2 + 0.00833333333333*G0_0_1_2 + 0.00833333333333*G0_0_2_2 + 0.00833333333333*G0_0_3_2 + 0.0166666666667*G0_1_4_2 + 0.00833333333333*G0_1_5_2 + 0.00833333333333*G0_1_6_2 + 0.00833333333333*G0_1_7_2 + 0.0166666666667*G0_2_8_2 + 0.00833333333333*G0_2_9_2 + 0.00833333333333*G0_2_10_2 + 0.00833333333333*G0_2_11_2;
+    A[0] = -0.01666666667*G0_0_0_0 - 0.01666666667*G0_0_0_1 - 0.01666666667*G0_0_0_2 - 0.008333333333*G0_0_1_0 - 0.008333333333*G0_0_1_1 - 0.008333333333*G0_0_1_2 - 0.008333333333*G0_0_2_0 - 0.008333333333*G0_0_2_1 - 0.008333333333*G0_0_2_2 - 0.008333333333*G0_0_3_0 - 0.008333333333*G0_0_3_1 - 0.008333333333*G0_0_3_2 - 0.01666666667*G0_1_4_0 - 0.01666666667*G0_1_4_1 - 0.01666666667*G0_1_4_2 - 0.008333333333*G0_1_5_0 - 0.008333333333*G0_1_5_1 - 0.008333333333*G0_1_5_2 - 0.008333333333*G0_1_6_0 - 0.008333333333*G0_1_6_1 - 0.008333333333*G0_1_6_2 - 0.008333333333*G0_1_7_0 - 0.008333333333*G0_1_7_1 - 0.008333333333*G0_1_7_2 - 0.01666666667*G0_2_8_0 - 0.01666666667*G0_2_8_1 - 0.01666666667*G0_2_8_2 - 0.008333333333*G0_2_9_0 - 0.008333333333*G0_2_9_1 - 0.008333333333*G0_2_9_2 - 0.008333333333*G0_2_10_0 - 0.008333333333*G0_2_10_1 - 0.008333333333*G0_2_10_2 - 0.008333333333*G0_2_11_0 - 0.008333333333*G0_2_11_1 - 0.008333333333*G0_2_11_2;
+    A[1] = 0.01666666667*G0_0_0_0 + 0.008333333333*G0_0_1_0 + 0.008333333333*G0_0_2_0 + 0.008333333333*G0_0_3_0 + 0.01666666667*G0_1_4_0 + 0.008333333333*G0_1_5_0 + 0.008333333333*G0_1_6_0 + 0.008333333333*G0_1_7_0 + 0.01666666667*G0_2_8_0 + 0.008333333333*G0_2_9_0 + 0.008333333333*G0_2_10_0 + 0.008333333333*G0_2_11_0;
+    A[2] = 0.01666666667*G0_0_0_1 + 0.008333333333*G0_0_1_1 + 0.008333333333*G0_0_2_1 + 0.008333333333*G0_0_3_1 + 0.01666666667*G0_1_4_1 + 0.008333333333*G0_1_5_1 + 0.008333333333*G0_1_6_1 + 0.008333333333*G0_1_7_1 + 0.01666666667*G0_2_8_1 + 0.008333333333*G0_2_9_1 + 0.008333333333*G0_2_10_1 + 0.008333333333*G0_2_11_1;
+    A[3] = 0.01666666667*G0_0_0_2 + 0.008333333333*G0_0_1_2 + 0.008333333333*G0_0_2_2 + 0.008333333333*G0_0_3_2 + 0.01666666667*G0_1_4_2 + 0.008333333333*G0_1_5_2 + 0.008333333333*G0_1_6_2 + 0.008333333333*G0_1_7_2 + 0.01666666667*G0_2_8_2 + 0.008333333333*G0_2_9_2 + 0.008333333333*G0_2_10_2 + 0.008333333333*G0_2_11_2;
     A[4] = 0;
     A[5] = 0;
     A[6] = 0;
@@ -9076,10 +9076,10 @@ public:
     A[9] = 0;
     A[10] = 0;
     A[11] = 0;
-    A[12] = -0.00833333333333*G0_0_0_0 - 0.00833333333333*G0_0_0_1 - 0.00833333333333*G0_0_0_2 - 0.0166666666667*G0_0_1_0 - 0.0166666666667*G0_0_1_1 - 0.0166666666667*G0_0_1_2 - 0.00833333333333*G0_0_2_0 - 0.00833333333333*G0_0_2_1 - 0.00833333333333*G0_0_2_2 - 0.00833333333333*G0_0_3_0 - 0.00833333333333*G0_0_3_1 - 0.00833333333333*G0_0_3_2 - 0.00833333333333*G0_1_4_0 - 0.00833333333333*G0_1_4_1 - 0.00833333333333*G0_1_4_2 - 0.0166666666667*G0_1_5_0 - 0.0166666666667*G0_1_5_1 - 0.0166666666667*G0_1_5_2 - 0.00833333333333*G0_1_6_0 - 0.00833333333333*G0_1_6_1 - 0.00833333333333*G0_1_6_2 - 0.00833333333333*G0_1_7_0 - 0.00833333333333*G0_1_7_1 - 0.00833333333333*G0_1_7_2 - 0.00833333333333*G0_2_8_0 - 0.00833333333333*G0_2_8_1 - 0.00833333333333*G0_2_8_2 - 0.0166666666667*G0_2_9_0 - 0.0166666666667*G0_2_9_1 - 0.0166666666667*G0_2_9_2 - 0.00833333333333*G0_2_10_0 - 0.00833333333333*G0_2_10_1 - 0.00833333333333*G0_2_10_2 - 0.00833333333333*G0_2_11_0 - 0.00833333333333*G0_2_11_1 - 0.00833333333333*G0_2_11_2;
-    A[13] = 0.00833333333333*G0_0_0_0 + 0.0166666666667*G0_0_1_0 + 0.00833333333333*G0_0_2_0 + 0.00833333333333*G0_0_3_0 + 0.00833333333333*G0_1_4_0 + 0.0166666666667*G0_1_5_0 + 0.00833333333333*G0_1_6_0 + 0.00833333333333*G0_1_7_0 + 0.00833333333333*G0_2_8_0 + 0.0166666666667*G0_2_9_0 + 0.00833333333333*G0_2_10_0 + 0.00833333333333*G0_2_11_0;
-    A[14] = 0.00833333333333*G0_0_0_1 + 0.0166666666667*G0_0_1_1 + 0.00833333333333*G0_0_2_1 + 0.00833333333333*G0_0_3_1 + 0.00833333333333*G0_1_4_1 + 0.0166666666667*G0_1_5_1 + 0.00833333333333*G0_1_6_1 + 0.00833333333333*G0_1_7_1 + 0.00833333333333*G0_2_8_1 + 0.0166666666667*G0_2_9_1 + 0.00833333333333*G0_2_10_1 + 0.00833333333333*G0_2_11_1;
-    A[15] = 0.00833333333333*G0_0_0_2 + 0.0166666666667*G0_0_1_2 + 0.00833333333333*G0_0_2_2 + 0.00833333333333*G0_0_3_2 + 0.00833333333333*G0_1_4_2 + 0.0166666666667*G0_1_5_2 + 0.00833333333333*G0_1_6_2 + 0.00833333333333*G0_1_7_2 + 0.00833333333333*G0_2_8_2 + 0.0166666666667*G0_2_9_2 + 0.00833333333333*G0_2_10_2 + 0.00833333333333*G0_2_11_2;
+    A[12] = -0.008333333333*G0_0_0_0 - 0.008333333333*G0_0_0_1 - 0.008333333333*G0_0_0_2 - 0.01666666667*G0_0_1_0 - 0.01666666667*G0_0_1_1 - 0.01666666667*G0_0_1_2 - 0.008333333333*G0_0_2_0 - 0.008333333333*G0_0_2_1 - 0.008333333333*G0_0_2_2 - 0.008333333333*G0_0_3_0 - 0.008333333333*G0_0_3_1 - 0.008333333333*G0_0_3_2 - 0.008333333333*G0_1_4_0 - 0.008333333333*G0_1_4_1 - 0.008333333333*G0_1_4_2 - 0.01666666667*G0_1_5_0 - 0.01666666667*G0_1_5_1 - 0.01666666667*G0_1_5_2 - 0.008333333333*G0_1_6_0 - 0.008333333333*G0_1_6_1 - 0.008333333333*G0_1_6_2 - 0.008333333333*G0_1_7_0 - 0.008333333333*G0_1_7_1 - 0.008333333333*G0_1_7_2 - 0.008333333333*G0_2_8_0 - 0.008333333333*G0_2_8_1 - 0.008333333333*G0_2_8_2 - 0.01666666667*G0_2_9_0 - 0.01666666667*G0_2_9_1 - 0.01666666667*G0_2_9_2 - 0.008333333333*G0_2_10_0 - 0.008333333333*G0_2_10_1 - 0.008333333333*G0_2_10_2 - 0.008333333333*G0_2_11_0 - 0.008333333333*G0_2_11_1 - 0.008333333333*G0_2_11_2;
+    A[13] = 0.008333333333*G0_0_0_0 + 0.01666666667*G0_0_1_0 + 0.008333333333*G0_0_2_0 + 0.008333333333*G0_0_3_0 + 0.008333333333*G0_1_4_0 + 0.01666666667*G0_1_5_0 + 0.008333333333*G0_1_6_0 + 0.008333333333*G0_1_7_0 + 0.008333333333*G0_2_8_0 + 0.01666666667*G0_2_9_0 + 0.008333333333*G0_2_10_0 + 0.008333333333*G0_2_11_0;
+    A[14] = 0.008333333333*G0_0_0_1 + 0.01666666667*G0_0_1_1 + 0.008333333333*G0_0_2_1 + 0.008333333333*G0_0_3_1 + 0.008333333333*G0_1_4_1 + 0.01666666667*G0_1_5_1 + 0.008333333333*G0_1_6_1 + 0.008333333333*G0_1_7_1 + 0.008333333333*G0_2_8_1 + 0.01666666667*G0_2_9_1 + 0.008333333333*G0_2_10_1 + 0.008333333333*G0_2_11_1;
+    A[15] = 0.008333333333*G0_0_0_2 + 0.01666666667*G0_0_1_2 + 0.008333333333*G0_0_2_2 + 0.008333333333*G0_0_3_2 + 0.008333333333*G0_1_4_2 + 0.01666666667*G0_1_5_2 + 0.008333333333*G0_1_6_2 + 0.008333333333*G0_1_7_2 + 0.008333333333*G0_2_8_2 + 0.01666666667*G0_2_9_2 + 0.008333333333*G0_2_10_2 + 0.008333333333*G0_2_11_2;
     A[16] = 0;
     A[17] = 0;
     A[18] = 0;
@@ -9088,10 +9088,10 @@ public:
     A[21] = 0;
     A[22] = 0;
     A[23] = 0;
-    A[24] = -0.00833333333333*G0_0_0_0 - 0.00833333333333*G0_0_0_1 - 0.00833333333333*G0_0_0_2 - 0.00833333333333*G0_0_1_0 - 0.00833333333333*G0_0_1_1 - 0.00833333333333*G0_0_1_2 - 0.0166666666667*G0_0_2_0 - 0.0166666666667*G0_0_2_1 - 0.0166666666667*G0_0_2_2 - 0.00833333333333*G0_0_3_0 - 0.00833333333333*G0_0_3_1 - 0.00833333333333*G0_0_3_2 - 0.00833333333333*G0_1_4_0 - 0.00833333333333*G0_1_4_1 - 0.00833333333333*G0_1_4_2 - 0.00833333333333*G0_1_5_0 - 0.00833333333333*G0_1_5_1 - 0.00833333333333*G0_1_5_2 - 0.0166666666667*G0_1_6_0 - 0.0166666666667*G0_1_6_1 - 0.0166666666667*G0_1_6_2 - 0.00833333333333*G0_1_7_0 - 0.00833333333333*G0_1_7_1 - 0.00833333333333*G0_1_7_2 - 0.00833333333333*G0_2_8_0 - 0.00833333333333*G0_2_8_1 - 0.00833333333333*G0_2_8_2 - 0.00833333333333*G0_2_9_0 - 0.00833333333333*G0_2_9_1 - 0.00833333333333*G0_2_9_2 - 0.0166666666667*G0_2_10_0 - 0.0166666666667*G0_2_10_1 - 0.0166666666667*G0_2_10_2 - 0.00833333333333*G0_2_11_0 - 0.00833333333333*G0_2_11_1 - 0.00833333333333*G0_2_11_2;
-    A[25] = 0.00833333333333*G0_0_0_0 + 0.00833333333333*G0_0_1_0 + 0.0166666666667*G0_0_2_0 + 0.00833333333333*G0_0_3_0 + 0.00833333333333*G0_1_4_0 + 0.00833333333333*G0_1_5_0 + 0.0166666666667*G0_1_6_0 + 0.00833333333333*G0_1_7_0 + 0.00833333333333*G0_2_8_0 + 0.00833333333333*G0_2_9_0 + 0.0166666666667*G0_2_10_0 + 0.00833333333333*G0_2_11_0;
-    A[26] = 0.00833333333333*G0_0_0_1 + 0.00833333333333*G0_0_1_1 + 0.0166666666667*G0_0_2_1 + 0.00833333333333*G0_0_3_1 + 0.00833333333333*G0_1_4_1 + 0.00833333333333*G0_1_5_1 + 0.0166666666667*G0_1_6_1 + 0.00833333333333*G0_1_7_1 + 0.00833333333333*G0_2_8_1 + 0.00833333333333*G0_2_9_1 + 0.0166666666667*G0_2_10_1 + 0.00833333333333*G0_2_11_1;
-    A[27] = 0.00833333333333*G0_0_0_2 + 0.00833333333333*G0_0_1_2 + 0.0166666666667*G0_0_2_2 + 0.00833333333333*G0_0_3_2 + 0.00833333333333*G0_1_4_2 + 0.00833333333333*G0_1_5_2 + 0.0166666666667*G0_1_6_2 + 0.00833333333333*G0_1_7_2 + 0.00833333333333*G0_2_8_2 + 0.00833333333333*G0_2_9_2 + 0.0166666666667*G0_2_10_2 + 0.00833333333333*G0_2_11_2;
+    A[24] = -0.008333333333*G0_0_0_0 - 0.008333333333*G0_0_0_1 - 0.008333333333*G0_0_0_2 - 0.008333333333*G0_0_1_0 - 0.008333333333*G0_0_1_1 - 0.008333333333*G0_0_1_2 - 0.01666666667*G0_0_2_0 - 0.01666666667*G0_0_2_1 - 0.01666666667*G0_0_2_2 - 0.008333333333*G0_0_3_0 - 0.008333333333*G0_0_3_1 - 0.008333333333*G0_0_3_2 - 0.008333333333*G0_1_4_0 - 0.008333333333*G0_1_4_1 - 0.008333333333*G0_1_4_2 - 0.008333333333*G0_1_5_0 - 0.008333333333*G0_1_5_1 - 0.008333333333*G0_1_5_2 - 0.01666666667*G0_1_6_0 - 0.01666666667*G0_1_6_1 - 0.01666666667*G0_1_6_2 - 0.008333333333*G0_1_7_0 - 0.008333333333*G0_1_7_1 - 0.008333333333*G0_1_7_2 - 0.008333333333*G0_2_8_0 - 0.008333333333*G0_2_8_1 - 0.008333333333*G0_2_8_2 - 0.008333333333*G0_2_9_0 - 0.008333333333*G0_2_9_1 - 0.008333333333*G0_2_9_2 - 0.01666666667*G0_2_10_0 - 0.01666666667*G0_2_10_1 - 0.01666666667*G0_2_10_2 - 0.008333333333*G0_2_11_0 - 0.008333333333*G0_2_11_1 - 0.008333333333*G0_2_11_2;
+    A[25] = 0.008333333333*G0_0_0_0 + 0.008333333333*G0_0_1_0 + 0.01666666667*G0_0_2_0 + 0.008333333333*G0_0_3_0 + 0.008333333333*G0_1_4_0 + 0.008333333333*G0_1_5_0 + 0.01666666667*G0_1_6_0 + 0.008333333333*G0_1_7_0 + 0.008333333333*G0_2_8_0 + 0.008333333333*G0_2_9_0 + 0.01666666667*G0_2_10_0 + 0.008333333333*G0_2_11_0;
+    A[26] = 0.008333333333*G0_0_0_1 + 0.008333333333*G0_0_1_1 + 0.01666666667*G0_0_2_1 + 0.008333333333*G0_0_3_1 + 0.008333333333*G0_1_4_1 + 0.008333333333*G0_1_5_1 + 0.01666666667*G0_1_6_1 + 0.008333333333*G0_1_7_1 + 0.008333333333*G0_2_8_1 + 0.008333333333*G0_2_9_1 + 0.01666666667*G0_2_10_1 + 0.008333333333*G0_2_11_1;
+    A[27] = 0.008333333333*G0_0_0_2 + 0.008333333333*G0_0_1_2 + 0.01666666667*G0_0_2_2 + 0.008333333333*G0_0_3_2 + 0.008333333333*G0_1_4_2 + 0.008333333333*G0_1_5_2 + 0.01666666667*G0_1_6_2 + 0.008333333333*G0_1_7_2 + 0.008333333333*G0_2_8_2 + 0.008333333333*G0_2_9_2 + 0.01666666667*G0_2_10_2 + 0.008333333333*G0_2_11_2;
     A[28] = 0;
     A[29] = 0;
     A[30] = 0;
@@ -9100,10 +9100,10 @@ public:
     A[33] = 0;
     A[34] = 0;
     A[35] = 0;
-    A[36] = -0.00833333333333*G0_0_0_0 - 0.00833333333333*G0_0_0_1 - 0.00833333333333*G0_0_0_2 - 0.00833333333333*G0_0_1_0 - 0.00833333333333*G0_0_1_1 - 0.00833333333333*G0_0_1_2 - 0.00833333333333*G0_0_2_0 - 0.00833333333333*G0_0_2_1 - 0.00833333333333*G0_0_2_2 - 0.0166666666667*G0_0_3_0 - 0.0166666666667*G0_0_3_1 - 0.0166666666667*G0_0_3_2 - 0.00833333333333*G0_1_4_0 - 0.00833333333333*G0_1_4_1 - 0.00833333333333*G0_1_4_2 - 0.00833333333333*G0_1_5_0 - 0.00833333333333*G0_1_5_1 - 0.00833333333333*G0_1_5_2 - 0.00833333333333*G0_1_6_0 - 0.00833333333333*G0_1_6_1 - 0.00833333333333*G0_1_6_2 - 0.0166666666667*G0_1_7_0 - 0.0166666666667*G0_1_7_1 - 0.0166666666667*G0_1_7_2 - 0.00833333333333*G0_2_8_0 - 0.00833333333333*G0_2_8_1 - 0.00833333333333*G0_2_8_2 - 0.00833333333333*G0_2_9_0 - 0.00833333333333*G0_2_9_1 - 0.00833333333333*G0_2_9_2 - 0.00833333333333*G0_2_10_0 - 0.00833333333333*G0_2_10_1 - 0.00833333333333*G0_2_10_2 - 0.0166666666667*G0_2_11_0 - 0.0166666666667*G0_2_11_1 - 0.0166666666667*G0_2_11_2;
-    A[37] = 0.00833333333333*G0_0_0_0 + 0.00833333333333*G0_0_1_0 + 0.00833333333333*G0_0_2_0 + 0.0166666666667*G0_0_3_0 + 0.00833333333333*G0_1_4_0 + 0.00833333333333*G0_1_5_0 + 0.00833333333333*G0_1_6_0 + 0.0166666666667*G0_1_7_0 + 0.00833333333333*G0_2_8_0 + 0.00833333333333*G0_2_9_0 + 0.00833333333333*G0_2_10_0 + 0.0166666666667*G0_2_11_0;
-    A[38] = 0.00833333333333*G0_0_0_1 + 0.00833333333333*G0_0_1_1 + 0.00833333333333*G0_0_2_1 + 0.0166666666667*G0_0_3_1 + 0.00833333333333*G0_1_4_1 + 0.00833333333333*G0_1_5_1 + 0.00833333333333*G0_1_6_1 + 0.0166666666667*G0_1_7_1 + 0.00833333333333*G0_2_8_1 + 0.00833333333333*G0_2_9_1 + 0.00833333333333*G0_2_10_1 + 0.0166666666667*G0_2_11_1;
-    A[39] = 0.00833333333333*G0_0_0_2 + 0.00833333333333*G0_0_1_2 + 0.00833333333333*G0_0_2_2 + 0.0166666666667*G0_0_3_2 + 0.00833333333333*G0_1_4_2 + 0.00833333333333*G0_1_5_2 + 0.00833333333333*G0_1_6_2 + 0.0166666666667*G0_1_7_2 + 0.00833333333333*G0_2_8_2 + 0.00833333333333*G0_2_9_2 + 0.00833333333333*G0_2_10_2 + 0.0166666666667*G0_2_11_2;
+    A[36] = -0.008333333333*G0_0_0_0 - 0.008333333333*G0_0_0_1 - 0.008333333333*G0_0_0_2 - 0.008333333333*G0_0_1_0 - 0.008333333333*G0_0_1_1 - 0.008333333333*G0_0_1_2 - 0.008333333333*G0_0_2_0 - 0.008333333333*G0_0_2_1 - 0.008333333333*G0_0_2_2 - 0.01666666667*G0_0_3_0 - 0.01666666667*G0_0_3_1 - 0.01666666667*G0_0_3_2 - 0.008333333333*G0_1_4_0 - 0.008333333333*G0_1_4_1 - 0.008333333333*G0_1_4_2 - 0.008333333333*G0_1_5_0 - 0.008333333333*G0_1_5_1 - 0.008333333333*G0_1_5_2 - 0.008333333333*G0_1_6_0 - 0.008333333333*G0_1_6_1 - 0.008333333333*G0_1_6_2 - 0.01666666667*G0_1_7_0 - 0.01666666667*G0_1_7_1 - 0.01666666667*G0_1_7_2 - 0.008333333333*G0_2_8_0 - 0.008333333333*G0_2_8_1 - 0.008333333333*G0_2_8_2 - 0.008333333333*G0_2_9_0 - 0.008333333333*G0_2_9_1 - 0.008333333333*G0_2_9_2 - 0.008333333333*G0_2_10_0 - 0.008333333333*G0_2_10_1 - 0.008333333333*G0_2_10_2 - 0.01666666667*G0_2_11_0 - 0.01666666667*G0_2_11_1 - 0.01666666667*G0_2_11_2;
+    A[37] = 0.008333333333*G0_0_0_0 + 0.008333333333*G0_0_1_0 + 0.008333333333*G0_0_2_0 + 0.01666666667*G0_0_3_0 + 0.008333333333*G0_1_4_0 + 0.008333333333*G0_1_5_0 + 0.008333333333*G0_1_6_0 + 0.01666666667*G0_1_7_0 + 0.008333333333*G0_2_8_0 + 0.008333333333*G0_2_9_0 + 0.008333333333*G0_2_10_0 + 0.01666666667*G0_2_11_0;
+    A[38] = 0.008333333333*G0_0_0_1 + 0.008333333333*G0_0_1_1 + 0.008333333333*G0_0_2_1 + 0.01666666667*G0_0_3_1 + 0.008333333333*G0_1_4_1 + 0.008333333333*G0_1_5_1 + 0.008333333333*G0_1_6_1 + 0.01666666667*G0_1_7_1 + 0.008333333333*G0_2_8_1 + 0.008333333333*G0_2_9_1 + 0.008333333333*G0_2_10_1 + 0.01666666667*G0_2_11_1;
+    A[39] = 0.008333333333*G0_0_0_2 + 0.008333333333*G0_0_1_2 + 0.008333333333*G0_0_2_2 + 0.01666666667*G0_0_3_2 + 0.008333333333*G0_1_4_2 + 0.008333333333*G0_1_5_2 + 0.008333333333*G0_1_6_2 + 0.01666666667*G0_1_7_2 + 0.008333333333*G0_2_8_2 + 0.008333333333*G0_2_9_2 + 0.008333333333*G0_2_10_2 + 0.01666666667*G0_2_11_2;
     A[40] = 0;
     A[41] = 0;
     A[42] = 0;
@@ -9116,10 +9116,10 @@ public:
     A[49] = 0;
     A[50] = 0;
     A[51] = 0;
-    A[52] = -0.0166666666667*G0_0_0_0 - 0.0166666666667*G0_0_0_1 - 0.0166666666667*G0_0_0_2 - 0.00833333333333*G0_0_1_0 - 0.00833333333333*G0_0_1_1 - 0.00833333333333*G0_0_1_2 - 0.00833333333333*G0_0_2_0 - 0.00833333333333*G0_0_2_1 - 0.00833333333333*G0_0_2_2 - 0.00833333333333*G0_0_3_0 - 0.00833333333333*G0_0_3_1 - 0.00833333333333*G0_0_3_2 - 0.0166666666667*G0_1_4_0 - 0.0166666666667*G0_1_4_1 - 0.0166666666667*G0_1_4_2 - 0.00833333333333*G0_1_5_0 - 0.00833333333333*G0_1_5_1 - 0.00833333333333*G0_1_5_2 - 0.00833333333333*G0_1_6_0 - 0.00833333333333*G0_1_6_1 - 0.00833333333333*G0_1_6_2 - 0.00833333333333*G0_1_7_0 - 0.00833333333333*G0_1_7_1 - 0.00833333333333*G0_1_7_2 - 0.0166666666667*G0_2_8_0 - 0.0166666666667*G0_2_8_1 - 0.0166666666667*G0_2_8_2 - 0.00833333333333*G0_2_9_0 - 0.00833333333333*G0_2_9_1 - 0.00833333333333*G0_2_9_2 - 0.00833333333333*G0_2_10_0 - 0.00833333333333*G0_2_10_1 - 0.00833333333333*G0_2_10_2 - 0.00833333333333*G0_2_11_0 - 0.00833333333333*G0_2_11_1 - 0.00833333333333*G0_2_11_2;
-    A[53] = 0.0166666666667*G0_0_0_0 + 0.00833333333333*G0_0_1_0 + 0.00833333333333*G0_0_2_0 + 0.00833333333333*G0_0_3_0 + 0.0166666666667*G0_1_4_0 + 0.00833333333333*G0_1_5_0 + 0.00833333333333*G0_1_6_0 + 0.00833333333333*G0_1_7_0 + 0.0166666666667*G0_2_8_0 + 0.00833333333333*G0_2_9_0 + 0.00833333333333*G0_2_10_0 + 0.00833333333333*G0_2_11_0;
-    A[54] = 0.0166666666667*G0_0_0_1 + 0.00833333333333*G0_0_1_1 + 0.00833333333333*G0_0_2_1 + 0.00833333333333*G0_0_3_1 + 0.0166666666667*G0_1_4_1 + 0.00833333333333*G0_1_5_1 + 0.00833333333333*G0_1_6_1 + 0.00833333333333*G0_1_7_1 + 0.0166666666667*G0_2_8_1 + 0.00833333333333*G0_2_9_1 + 0.00833333333333*G0_2_10_1 + 0.00833333333333*G0_2_11_1;
-    A[55] = 0.0166666666667*G0_0_0_2 + 0.00833333333333*G0_0_1_2 + 0.00833333333333*G0_0_2_2 + 0.00833333333333*G0_0_3_2 + 0.0166666666667*G0_1_4_2 + 0.00833333333333*G0_1_5_2 + 0.00833333333333*G0_1_6_2 + 0.00833333333333*G0_1_7_2 + 0.0166666666667*G0_2_8_2 + 0.00833333333333*G0_2_9_2 + 0.00833333333333*G0_2_10_2 + 0.00833333333333*G0_2_11_2;
+    A[52] = -0.01666666667*G0_0_0_0 - 0.01666666667*G0_0_0_1 - 0.01666666667*G0_0_0_2 - 0.008333333333*G0_0_1_0 - 0.008333333333*G0_0_1_1 - 0.008333333333*G0_0_1_2 - 0.008333333333*G0_0_2_0 - 0.008333333333*G0_0_2_1 - 0.008333333333*G0_0_2_2 - 0.008333333333*G0_0_3_0 - 0.008333333333*G0_0_3_1 - 0.008333333333*G0_0_3_2 - 0.01666666667*G0_1_4_0 - 0.01666666667*G0_1_4_1 - 0.01666666667*G0_1_4_2 - 0.008333333333*G0_1_5_0 - 0.008333333333*G0_1_5_1 - 0.008333333333*G0_1_5_2 - 0.008333333333*G0_1_6_0 - 0.008333333333*G0_1_6_1 - 0.008333333333*G0_1_6_2 - 0.008333333333*G0_1_7_0 - 0.008333333333*G0_1_7_1 - 0.008333333333*G0_1_7_2 - 0.01666666667*G0_2_8_0 - 0.01666666667*G0_2_8_1 - 0.01666666667*G0_2_8_2 - 0.008333333333*G0_2_9_0 - 0.008333333333*G0_2_9_1 - 0.008333333333*G0_2_9_2 - 0.008333333333*G0_2_10_0 - 0.008333333333*G0_2_10_1 - 0.008333333333*G0_2_10_2 - 0.008333333333*G0_2_11_0 - 0.008333333333*G0_2_11_1 - 0.008333333333*G0_2_11_2;
+    A[53] = 0.01666666667*G0_0_0_0 + 0.008333333333*G0_0_1_0 + 0.008333333333*G0_0_2_0 + 0.008333333333*G0_0_3_0 + 0.01666666667*G0_1_4_0 + 0.008333333333*G0_1_5_0 + 0.008333333333*G0_1_6_0 + 0.008333333333*G0_1_7_0 + 0.01666666667*G0_2_8_0 + 0.008333333333*G0_2_9_0 + 0.008333333333*G0_2_10_0 + 0.008333333333*G0_2_11_0;
+    A[54] = 0.01666666667*G0_0_0_1 + 0.008333333333*G0_0_1_1 + 0.008333333333*G0_0_2_1 + 0.008333333333*G0_0_3_1 + 0.01666666667*G0_1_4_1 + 0.008333333333*G0_1_5_1 + 0.008333333333*G0_1_6_1 + 0.008333333333*G0_1_7_1 + 0.01666666667*G0_2_8_1 + 0.008333333333*G0_2_9_1 + 0.008333333333*G0_2_10_1 + 0.008333333333*G0_2_11_1;
+    A[55] = 0.01666666667*G0_0_0_2 + 0.008333333333*G0_0_1_2 + 0.008333333333*G0_0_2_2 + 0.008333333333*G0_0_3_2 + 0.01666666667*G0_1_4_2 + 0.008333333333*G0_1_5_2 + 0.008333333333*G0_1_6_2 + 0.008333333333*G0_1_7_2 + 0.01666666667*G0_2_8_2 + 0.008333333333*G0_2_9_2 + 0.008333333333*G0_2_10_2 + 0.008333333333*G0_2_11_2;
     A[56] = 0;
     A[57] = 0;
     A[58] = 0;
@@ -9128,10 +9128,10 @@ public:
     A[61] = 0;
     A[62] = 0;
     A[63] = 0;
-    A[64] = -0.00833333333333*G0_0_0_0 - 0.00833333333333*G0_0_0_1 - 0.00833333333333*G0_0_0_2 - 0.0166666666667*G0_0_1_0 - 0.0166666666667*G0_0_1_1 - 0.0166666666667*G0_0_1_2 - 0.00833333333333*G0_0_2_0 - 0.00833333333333*G0_0_2_1 - 0.00833333333333*G0_0_2_2 - 0.00833333333333*G0_0_3_0 - 0.00833333333333*G0_0_3_1 - 0.00833333333333*G0_0_3_2 - 0.00833333333333*G0_1_4_0 - 0.00833333333333*G0_1_4_1 - 0.00833333333333*G0_1_4_2 - 0.0166666666667*G0_1_5_0 - 0.0166666666667*G0_1_5_1 - 0.0166666666667*G0_1_5_2 - 0.00833333333333*G0_1_6_0 - 0.00833333333333*G0_1_6_1 - 0.00833333333333*G0_1_6_2 - 0.00833333333333*G0_1_7_0 - 0.00833333333333*G0_1_7_1 - 0.00833333333333*G0_1_7_2 - 0.00833333333333*G0_2_8_0 - 0.00833333333333*G0_2_8_1 - 0.00833333333333*G0_2_8_2 - 0.0166666666667*G0_2_9_0 - 0.0166666666667*G0_2_9_1 - 0.0166666666667*G0_2_9_2 - 0.00833333333333*G0_2_10_0 - 0.00833333333333*G0_2_10_1 - 0.00833333333333*G0_2_10_2 - 0.00833333333333*G0_2_11_0 - 0.00833333333333*G0_2_11_1 - 0.00833333333333*G0_2_11_2;
-    A[65] = 0.00833333333333*G0_0_0_0 + 0.0166666666667*G0_0_1_0 + 0.00833333333333*G0_0_2_0 + 0.00833333333333*G0_0_3_0 + 0.00833333333333*G0_1_4_0 + 0.0166666666667*G0_1_5_0 + 0.00833333333333*G0_1_6_0 + 0.00833333333333*G0_1_7_0 + 0.00833333333333*G0_2_8_0 + 0.0166666666667*G0_2_9_0 + 0.00833333333333*G0_2_10_0 + 0.00833333333333*G0_2_11_0;
-    A[66] = 0.00833333333333*G0_0_0_1 + 0.0166666666667*G0_0_1_1 + 0.00833333333333*G0_0_2_1 + 0.00833333333333*G0_0_3_1 + 0.00833333333333*G0_1_4_1 + 0.0166666666667*G0_1_5_1 + 0.00833333333333*G0_1_6_1 + 0.00833333333333*G0_1_7_1 + 0.00833333333333*G0_2_8_1 + 0.0166666666667*G0_2_9_1 + 0.00833333333333*G0_2_10_1 + 0.00833333333333*G0_2_11_1;
-    A[67] = 0.00833333333333*G0_0_0_2 + 0.0166666666667*G0_0_1_2 + 0.00833333333333*G0_0_2_2 + 0.00833333333333*G0_0_3_2 + 0.00833333333333*G0_1_4_2 + 0.0166666666667*G0_1_5_2 + 0.00833333333333*G0_1_6_2 + 0.00833333333333*G0_1_7_2 + 0.00833333333333*G0_2_8_2 + 0.0166666666667*G0_2_9_2 + 0.00833333333333*G0_2_10_2 + 0.00833333333333*G0_2_11_2;
+    A[64] = -0.008333333333*G0_0_0_0 - 0.008333333333*G0_0_0_1 - 0.008333333333*G0_0_0_2 - 0.01666666667*G0_0_1_0 - 0.01666666667*G0_0_1_1 - 0.01666666667*G0_0_1_2 - 0.008333333333*G0_0_2_0 - 0.008333333333*G0_0_2_1 - 0.008333333333*G0_0_2_2 - 0.008333333333*G0_0_3_0 - 0.008333333333*G0_0_3_1 - 0.008333333333*G0_0_3_2 - 0.008333333333*G0_1_4_0 - 0.008333333333*G0_1_4_1 - 0.008333333333*G0_1_4_2 - 0.01666666667*G0_1_5_0 - 0.01666666667*G0_1_5_1 - 0.01666666667*G0_1_5_2 - 0.008333333333*G0_1_6_0 - 0.008333333333*G0_1_6_1 - 0.008333333333*G0_1_6_2 - 0.008333333333*G0_1_7_0 - 0.008333333333*G0_1_7_1 - 0.008333333333*G0_1_7_2 - 0.008333333333*G0_2_8_0 - 0.008333333333*G0_2_8_1 - 0.008333333333*G0_2_8_2 - 0.01666666667*G0_2_9_0 - 0.01666666667*G0_2_9_1 - 0.01666666667*G0_2_9_2 - 0.008333333333*G0_2_10_0 - 0.008333333333*G0_2_10_1 - 0.008333333333*G0_2_10_2 - 0.008333333333*G0_2_11_0 - 0.008333333333*G0_2_11_1 - 0.008333333333*G0_2_11_2;
+    A[65] = 0.008333333333*G0_0_0_0 + 0.01666666667*G0_0_1_0 + 0.008333333333*G0_0_2_0 + 0.008333333333*G0_0_3_0 + 0.008333333333*G0_1_4_0 + 0.01666666667*G0_1_5_0 + 0.008333333333*G0_1_6_0 + 0.008333333333*G0_1_7_0 + 0.008333333333*G0_2_8_0 + 0.01666666667*G0_2_9_0 + 0.008333333333*G0_2_10_0 + 0.008333333333*G0_2_11_0;
+    A[66] = 0.008333333333*G0_0_0_1 + 0.01666666667*G0_0_1_1 + 0.008333333333*G0_0_2_1 + 0.008333333333*G0_0_3_1 + 0.008333333333*G0_1_4_1 + 0.01666666667*G0_1_5_1 + 0.008333333333*G0_1_6_1 + 0.008333333333*G0_1_7_1 + 0.008333333333*G0_2_8_1 + 0.01666666667*G0_2_9_1 + 0.008333333333*G0_2_10_1 + 0.008333333333*G0_2_11_1;
+    A[67] = 0.008333333333*G0_0_0_2 + 0.01666666667*G0_0_1_2 + 0.008333333333*G0_0_2_2 + 0.008333333333*G0_0_3_2 + 0.008333333333*G0_1_4_2 + 0.01666666667*G0_1_5_2 + 0.008333333333*G0_1_6_2 + 0.008333333333*G0_1_7_2 + 0.008333333333*G0_2_8_2 + 0.01666666667*G0_2_9_2 + 0.008333333333*G0_2_10_2 + 0.008333333333*G0_2_11_2;
     A[68] = 0;
     A[69] = 0;
     A[70] = 0;
@@ -9140,10 +9140,10 @@ public:
     A[73] = 0;
     A[74] = 0;
     A[75] = 0;
-    A[76] = -0.00833333333333*G0_0_0_0 - 0.00833333333333*G0_0_0_1 - 0.00833333333333*G0_0_0_2 - 0.00833333333333*G0_0_1_0 - 0.00833333333333*G0_0_1_1 - 0.00833333333333*G0_0_1_2 - 0.0166666666667*G0_0_2_0 - 0.0166666666667*G0_0_2_1 - 0.0166666666667*G0_0_2_2 - 0.00833333333333*G0_0_3_0 - 0.00833333333333*G0_0_3_1 - 0.00833333333333*G0_0_3_2 - 0.00833333333333*G0_1_4_0 - 0.00833333333333*G0_1_4_1 - 0.00833333333333*G0_1_4_2 - 0.00833333333333*G0_1_5_0 - 0.00833333333333*G0_1_5_1 - 0.00833333333333*G0_1_5_2 - 0.0166666666667*G0_1_6_0 - 0.0166666666667*G0_1_6_1 - 0.0166666666667*G0_1_6_2 - 0.00833333333333*G0_1_7_0 - 0.00833333333333*G0_1_7_1 - 0.00833333333333*G0_1_7_2 - 0.00833333333333*G0_2_8_0 - 0.00833333333333*G0_2_8_1 - 0.00833333333333*G0_2_8_2 - 0.00833333333333*G0_2_9_0 - 0.00833333333333*G0_2_9_1 - 0.00833333333333*G0_2_9_2 - 0.0166666666667*G0_2_10_0 - 0.0166666666667*G0_2_10_1 - 0.0166666666667*G0_2_10_2 - 0.00833333333333*G0_2_11_0 - 0.00833333333333*G0_2_11_1 - 0.00833333333333*G0_2_11_2;
-    A[77] = 0.00833333333333*G0_0_0_0 + 0.00833333333333*G0_0_1_0 + 0.0166666666667*G0_0_2_0 + 0.00833333333333*G0_0_3_0 + 0.00833333333333*G0_1_4_0 + 0.00833333333333*G0_1_5_0 + 0.0166666666667*G0_1_6_0 + 0.00833333333333*G0_1_7_0 + 0.00833333333333*G0_2_8_0 + 0.00833333333333*G0_2_9_0 + 0.0166666666667*G0_2_10_0 + 0.00833333333333*G0_2_11_0;
-    A[78] = 0.00833333333333*G0_0_0_1 + 0.00833333333333*G0_0_1_1 + 0.0166666666667*G0_0_2_1 + 0.00833333333333*G0_0_3_1 + 0.00833333333333*G0_1_4_1 + 0.00833333333333*G0_1_5_1 + 0.0166666666667*G0_1_6_1 + 0.00833333333333*G0_1_7_1 + 0.00833333333333*G0_2_8_1 + 0.00833333333333*G0_2_9_1 + 0.0166666666667*G0_2_10_1 + 0.00833333333333*G0_2_11_1;
-    A[79] = 0.00833333333333*G0_0_0_2 + 0.00833333333333*G0_0_1_2 + 0.0166666666667*G0_0_2_2 + 0.00833333333333*G0_0_3_2 + 0.00833333333333*G0_1_4_2 + 0.00833333333333*G0_1_5_2 + 0.0166666666667*G0_1_6_2 + 0.00833333333333*G0_1_7_2 + 0.00833333333333*G0_2_8_2 + 0.00833333333333*G0_2_9_2 + 0.0166666666667*G0_2_10_2 + 0.00833333333333*G0_2_11_2;
+    A[76] = -0.008333333333*G0_0_0_0 - 0.008333333333*G0_0_0_1 - 0.008333333333*G0_0_0_2 - 0.008333333333*G0_0_1_0 - 0.008333333333*G0_0_1_1 - 0.008333333333*G0_0_1_2 - 0.01666666667*G0_0_2_0 - 0.01666666667*G0_0_2_1 - 0.01666666667*G0_0_2_2 - 0.008333333333*G0_0_3_0 - 0.008333333333*G0_0_3_1 - 0.008333333333*G0_0_3_2 - 0.008333333333*G0_1_4_0 - 0.008333333333*G0_1_4_1 - 0.008333333333*G0_1_4_2 - 0.008333333333*G0_1_5_0 - 0.008333333333*G0_1_5_1 - 0.008333333333*G0_1_5_2 - 0.01666666667*G0_1_6_0 - 0.01666666667*G0_1_6_1 - 0.01666666667*G0_1_6_2 - 0.008333333333*G0_1_7_0 - 0.008333333333*G0_1_7_1 - 0.008333333333*G0_1_7_2 - 0.008333333333*G0_2_8_0 - 0.008333333333*G0_2_8_1 - 0.008333333333*G0_2_8_2 - 0.008333333333*G0_2_9_0 - 0.008333333333*G0_2_9_1 - 0.008333333333*G0_2_9_2 - 0.01666666667*G0_2_10_0 - 0.01666666667*G0_2_10_1 - 0.01666666667*G0_2_10_2 - 0.008333333333*G0_2_11_0 - 0.008333333333*G0_2_11_1 - 0.008333333333*G0_2_11_2;
+    A[77] = 0.008333333333*G0_0_0_0 + 0.008333333333*G0_0_1_0 + 0.01666666667*G0_0_2_0 + 0.008333333333*G0_0_3_0 + 0.008333333333*G0_1_4_0 + 0.008333333333*G0_1_5_0 + 0.01666666667*G0_1_6_0 + 0.008333333333*G0_1_7_0 + 0.008333333333*G0_2_8_0 + 0.008333333333*G0_2_9_0 + 0.01666666667*G0_2_10_0 + 0.008333333333*G0_2_11_0;
+    A[78] = 0.008333333333*G0_0_0_1 + 0.008333333333*G0_0_1_1 + 0.01666666667*G0_0_2_1 + 0.008333333333*G0_0_3_1 + 0.008333333333*G0_1_4_1 + 0.008333333333*G0_1_5_1 + 0.01666666667*G0_1_6_1 + 0.008333333333*G0_1_7_1 + 0.008333333333*G0_2_8_1 + 0.008333333333*G0_2_9_1 + 0.01666666667*G0_2_10_1 + 0.008333333333*G0_2_11_1;
+    A[79] = 0.008333333333*G0_0_0_2 + 0.008333333333*G0_0_1_2 + 0.01666666667*G0_0_2_2 + 0.008333333333*G0_0_3_2 + 0.008333333333*G0_1_4_2 + 0.008333333333*G0_1_5_2 + 0.01666666667*G0_1_6_2 + 0.008333333333*G0_1_7_2 + 0.008333333333*G0_2_8_2 + 0.008333333333*G0_2_9_2 + 0.01666666667*G0_2_10_2 + 0.008333333333*G0_2_11_2;
     A[80] = 0;
     A[81] = 0;
     A[82] = 0;
@@ -9152,10 +9152,10 @@ public:
     A[85] = 0;
     A[86] = 0;
     A[87] = 0;
-    A[88] = -0.00833333333333*G0_0_0_0 - 0.00833333333333*G0_0_0_1 - 0.00833333333333*G0_0_0_2 - 0.00833333333333*G0_0_1_0 - 0.00833333333333*G0_0_1_1 - 0.00833333333333*G0_0_1_2 - 0.00833333333333*G0_0_2_0 - 0.00833333333333*G0_0_2_1 - 0.00833333333333*G0_0_2_2 - 0.0166666666667*G0_0_3_0 - 0.0166666666667*G0_0_3_1 - 0.0166666666667*G0_0_3_2 - 0.00833333333333*G0_1_4_0 - 0.00833333333333*G0_1_4_1 - 0.00833333333333*G0_1_4_2 - 0.00833333333333*G0_1_5_0 - 0.00833333333333*G0_1_5_1 - 0.00833333333333*G0_1_5_2 - 0.00833333333333*G0_1_6_0 - 0.00833333333333*G0_1_6_1 - 0.00833333333333*G0_1_6_2 - 0.0166666666667*G0_1_7_0 - 0.0166666666667*G0_1_7_1 - 0.0166666666667*G0_1_7_2 - 0.00833333333333*G0_2_8_0 - 0.00833333333333*G0_2_8_1 - 0.00833333333333*G0_2_8_2 - 0.00833333333333*G0_2_9_0 - 0.00833333333333*G0_2_9_1 - 0.00833333333333*G0_2_9_2 - 0.00833333333333*G0_2_10_0 - 0.00833333333333*G0_2_10_1 - 0.00833333333333*G0_2_10_2 - 0.0166666666667*G0_2_11_0 - 0.0166666666667*G0_2_11_1 - 0.0166666666667*G0_2_11_2;
-    A[89] = 0.00833333333333*G0_0_0_0 + 0.00833333333333*G0_0_1_0 + 0.00833333333333*G0_0_2_0 + 0.0166666666667*G0_0_3_0 + 0.00833333333333*G0_1_4_0 + 0.00833333333333*G0_1_5_0 + 0.00833333333333*G0_1_6_0 + 0.0166666666667*G0_1_7_0 + 0.00833333333333*G0_2_8_0 + 0.00833333333333*G0_2_9_0 + 0.00833333333333*G0_2_10_0 + 0.0166666666667*G0_2_11_0;
-    A[90] = 0.00833333333333*G0_0_0_1 + 0.00833333333333*G0_0_1_1 + 0.00833333333333*G0_0_2_1 + 0.0166666666667*G0_0_3_1 + 0.00833333333333*G0_1_4_1 + 0.00833333333333*G0_1_5_1 + 0.00833333333333*G0_1_6_1 + 0.0166666666667*G0_1_7_1 + 0.00833333333333*G0_2_8_1 + 0.00833333333333*G0_2_9_1 + 0.00833333333333*G0_2_10_1 + 0.0166666666667*G0_2_11_1;
-    A[91] = 0.00833333333333*G0_0_0_2 + 0.00833333333333*G0_0_1_2 + 0.00833333333333*G0_0_2_2 + 0.0166666666667*G0_0_3_2 + 0.00833333333333*G0_1_4_2 + 0.00833333333333*G0_1_5_2 + 0.00833333333333*G0_1_6_2 + 0.0166666666667*G0_1_7_2 + 0.00833333333333*G0_2_8_2 + 0.00833333333333*G0_2_9_2 + 0.00833333333333*G0_2_10_2 + 0.0166666666667*G0_2_11_2;
+    A[88] = -0.008333333333*G0_0_0_0 - 0.008333333333*G0_0_0_1 - 0.008333333333*G0_0_0_2 - 0.008333333333*G0_0_1_0 - 0.008333333333*G0_0_1_1 - 0.008333333333*G0_0_1_2 - 0.008333333333*G0_0_2_0 - 0.008333333333*G0_0_2_1 - 0.008333333333*G0_0_2_2 - 0.01666666667*G0_0_3_0 - 0.01666666667*G0_0_3_1 - 0.01666666667*G0_0_3_2 - 0.008333333333*G0_1_4_0 - 0.008333333333*G0_1_4_1 - 0.008333333333*G0_1_4_2 - 0.008333333333*G0_1_5_0 - 0.008333333333*G0_1_5_1 - 0.008333333333*G0_1_5_2 - 0.008333333333*G0_1_6_0 - 0.008333333333*G0_1_6_1 - 0.008333333333*G0_1_6_2 - 0.01666666667*G0_1_7_0 - 0.01666666667*G0_1_7_1 - 0.01666666667*G0_1_7_2 - 0.008333333333*G0_2_8_0 - 0.008333333333*G0_2_8_1 - 0.008333333333*G0_2_8_2 - 0.008333333333*G0_2_9_0 - 0.008333333333*G0_2_9_1 - 0.008333333333*G0_2_9_2 - 0.008333333333*G0_2_10_0 - 0.008333333333*G0_2_10_1 - 0.008333333333*G0_2_10_2 - 0.01666666667*G0_2_11_0 - 0.01666666667*G0_2_11_1 - 0.01666666667*G0_2_11_2;
+    A[89] = 0.008333333333*G0_0_0_0 + 0.008333333333*G0_0_1_0 + 0.008333333333*G0_0_2_0 + 0.01666666667*G0_0_3_0 + 0.008333333333*G0_1_4_0 + 0.008333333333*G0_1_5_0 + 0.008333333333*G0_1_6_0 + 0.01666666667*G0_1_7_0 + 0.008333333333*G0_2_8_0 + 0.008333333333*G0_2_9_0 + 0.008333333333*G0_2_10_0 + 0.01666666667*G0_2_11_0;
+    A[90] = 0.008333333333*G0_0_0_1 + 0.008333333333*G0_0_1_1 + 0.008333333333*G0_0_2_1 + 0.01666666667*G0_0_3_1 + 0.008333333333*G0_1_4_1 + 0.008333333333*G0_1_5_1 + 0.008333333333*G0_1_6_1 + 0.01666666667*G0_1_7_1 + 0.008333333333*G0_2_8_1 + 0.008333333333*G0_2_9_1 + 0.008333333333*G0_2_10_1 + 0.01666666667*G0_2_11_1;
+    A[91] = 0.008333333333*G0_0_0_2 + 0.008333333333*G0_0_1_2 + 0.008333333333*G0_0_2_2 + 0.01666666667*G0_0_3_2 + 0.008333333333*G0_1_4_2 + 0.008333333333*G0_1_5_2 + 0.008333333333*G0_1_6_2 + 0.01666666667*G0_1_7_2 + 0.008333333333*G0_2_8_2 + 0.008333333333*G0_2_9_2 + 0.008333333333*G0_2_10_2 + 0.01666666667*G0_2_11_2;
     A[92] = 0;
     A[93] = 0;
     A[94] = 0;
@@ -9168,10 +9168,10 @@ public:
     A[101] = 0;
     A[102] = 0;
     A[103] = 0;
-    A[104] = -0.0166666666667*G0_0_0_0 - 0.0166666666667*G0_0_0_1 - 0.0166666666667*G0_0_0_2 - 0.00833333333333*G0_0_1_0 - 0.00833333333333*G0_0_1_1 - 0.00833333333333*G0_0_1_2 - 0.00833333333333*G0_0_2_0 - 0.00833333333333*G0_0_2_1 - 0.00833333333333*G0_0_2_2 - 0.00833333333333*G0_0_3_0 - 0.00833333333333*G0_0_3_1 - 0.00833333333333*G0_0_3_2 - 0.0166666666667*G0_1_4_0 - 0.0166666666667*G0_1_4_1 - 0.0166666666667*G0_1_4_2 - 0.00833333333333*G0_1_5_0 - 0.00833333333333*G0_1_5_1 - 0.00833333333333*G0_1_5_2 - 0.00833333333333*G0_1_6_0 - 0.00833333333333*G0_1_6_1 - 0.00833333333333*G0_1_6_2 - 0.00833333333333*G0_1_7_0 - 0.00833333333333*G0_1_7_1 - 0.00833333333333*G0_1_7_2 - 0.0166666666667*G0_2_8_0 - 0.0166666666667*G0_2_8_1 - 0.0166666666667*G0_2_8_2 - 0.00833333333333*G0_2_9_0 - 0.00833333333333*G0_2_9_1 - 0.00833333333333*G0_2_9_2 - 0.00833333333333*G0_2_10_0 - 0.00833333333333*G0_2_10_1 - 0.00833333333333*G0_2_10_2 - 0.00833333333333*G0_2_11_0 - 0.00833333333333*G0_2_11_1 - 0.00833333333333*G0_2_11_2;
-    A[105] = 0.0166666666667*G0_0_0_0 + 0.00833333333333*G0_0_1_0 + 0.00833333333333*G0_0_2_0 + 0.00833333333333*G0_0_3_0 + 0.0166666666667*G0_1_4_0 + 0.00833333333333*G0_1_5_0 + 0.00833333333333*G0_1_6_0 + 0.00833333333333*G0_1_7_0 + 0.0166666666667*G0_2_8_0 + 0.00833333333333*G0_2_9_0 + 0.00833333333333*G0_2_10_0 + 0.00833333333333*G0_2_11_0;
-    A[106] = 0.0166666666667*G0_0_0_1 + 0.00833333333333*G0_0_1_1 + 0.00833333333333*G0_0_2_1 + 0.00833333333333*G0_0_3_1 + 0.0166666666667*G0_1_4_1 + 0.00833333333333*G0_1_5_1 + 0.00833333333333*G0_1_6_1 + 0.00833333333333*G0_1_7_1 + 0.0166666666667*G0_2_8_1 + 0.00833333333333*G0_2_9_1 + 0.00833333333333*G0_2_10_1 + 0.00833333333333*G0_2_11_1;
-    A[107] = 0.0166666666667*G0_0_0_2 + 0.00833333333333*G0_0_1_2 + 0.00833333333333*G0_0_2_2 + 0.00833333333333*G0_0_3_2 + 0.0166666666667*G0_1_4_2 + 0.00833333333333*G0_1_5_2 + 0.00833333333333*G0_1_6_2 + 0.00833333333333*G0_1_7_2 + 0.0166666666667*G0_2_8_2 + 0.00833333333333*G0_2_9_2 + 0.00833333333333*G0_2_10_2 + 0.00833333333333*G0_2_11_2;
+    A[104] = -0.01666666667*G0_0_0_0 - 0.01666666667*G0_0_0_1 - 0.01666666667*G0_0_0_2 - 0.008333333333*G0_0_1_0 - 0.008333333333*G0_0_1_1 - 0.008333333333*G0_0_1_2 - 0.008333333333*G0_0_2_0 - 0.008333333333*G0_0_2_1 - 0.008333333333*G0_0_2_2 - 0.008333333333*G0_0_3_0 - 0.008333333333*G0_0_3_1 - 0.008333333333*G0_0_3_2 - 0.01666666667*G0_1_4_0 - 0.01666666667*G0_1_4_1 - 0.01666666667*G0_1_4_2 - 0.008333333333*G0_1_5_0 - 0.008333333333*G0_1_5_1 - 0.008333333333*G0_1_5_2 - 0.008333333333*G0_1_6_0 - 0.008333333333*G0_1_6_1 - 0.008333333333*G0_1_6_2 - 0.008333333333*G0_1_7_0 - 0.008333333333*G0_1_7_1 - 0.008333333333*G0_1_7_2 - 0.01666666667*G0_2_8_0 - 0.01666666667*G0_2_8_1 - 0.01666666667*G0_2_8_2 - 0.008333333333*G0_2_9_0 - 0.008333333333*G0_2_9_1 - 0.008333333333*G0_2_9_2 - 0.008333333333*G0_2_10_0 - 0.008333333333*G0_2_10_1 - 0.008333333333*G0_2_10_2 - 0.008333333333*G0_2_11_0 - 0.008333333333*G0_2_11_1 - 0.008333333333*G0_2_11_2;
+    A[105] = 0.01666666667*G0_0_0_0 + 0.008333333333*G0_0_1_0 + 0.008333333333*G0_0_2_0 + 0.008333333333*G0_0_3_0 + 0.01666666667*G0_1_4_0 + 0.008333333333*G0_1_5_0 + 0.008333333333*G0_1_6_0 + 0.008333333333*G0_1_7_0 + 0.01666666667*G0_2_8_0 + 0.008333333333*G0_2_9_0 + 0.008333333333*G0_2_10_0 + 0.008333333333*G0_2_11_0;
+    A[106] = 0.01666666667*G0_0_0_1 + 0.008333333333*G0_0_1_1 + 0.008333333333*G0_0_2_1 + 0.008333333333*G0_0_3_1 + 0.01666666667*G0_1_4_1 + 0.008333333333*G0_1_5_1 + 0.008333333333*G0_1_6_1 + 0.008333333333*G0_1_7_1 + 0.01666666667*G0_2_8_1 + 0.008333333333*G0_2_9_1 + 0.008333333333*G0_2_10_1 + 0.008333333333*G0_2_11_1;
+    A[107] = 0.01666666667*G0_0_0_2 + 0.008333333333*G0_0_1_2 + 0.008333333333*G0_0_2_2 + 0.008333333333*G0_0_3_2 + 0.01666666667*G0_1_4_2 + 0.008333333333*G0_1_5_2 + 0.008333333333*G0_1_6_2 + 0.008333333333*G0_1_7_2 + 0.01666666667*G0_2_8_2 + 0.008333333333*G0_2_9_2 + 0.008333333333*G0_2_10_2 + 0.008333333333*G0_2_11_2;
     A[108] = 0;
     A[109] = 0;
     A[110] = 0;
@@ -9180,10 +9180,10 @@ public:
     A[113] = 0;
     A[114] = 0;
     A[115] = 0;
-    A[116] = -0.00833333333333*G0_0_0_0 - 0.00833333333333*G0_0_0_1 - 0.00833333333333*G0_0_0_2 - 0.0166666666667*G0_0_1_0 - 0.0166666666667*G0_0_1_1 - 0.0166666666667*G0_0_1_2 - 0.00833333333333*G0_0_2_0 - 0.00833333333333*G0_0_2_1 - 0.00833333333333*G0_0_2_2 - 0.00833333333333*G0_0_3_0 - 0.00833333333333*G0_0_3_1 - 0.00833333333333*G0_0_3_2 - 0.00833333333333*G0_1_4_0 - 0.00833333333333*G0_1_4_1 - 0.00833333333333*G0_1_4_2 - 0.0166666666667*G0_1_5_0 - 0.0166666666667*G0_1_5_1 - 0.0166666666667*G0_1_5_2 - 0.00833333333333*G0_1_6_0 - 0.00833333333333*G0_1_6_1 - 0.00833333333333*G0_1_6_2 - 0.00833333333333*G0_1_7_0 - 0.00833333333333*G0_1_7_1 - 0.00833333333333*G0_1_7_2 - 0.00833333333333*G0_2_8_0 - 0.00833333333333*G0_2_8_1 - 0.00833333333333*G0_2_8_2 - 0.0166666666667*G0_2_9_0 - 0.0166666666667*G0_2_9_1 - 0.0166666666667*G0_2_9_2 - 0.00833333333333*G0_2_10_0 - 0.00833333333333*G0_2_10_1 - 0.00833333333333*G0_2_10_2 - 0.00833333333333*G0_2_11_0 - 0.00833333333333*G0_2_11_1 - 0.00833333333333*G0_2_11_2;
-    A[117] = 0.00833333333333*G0_0_0_0 + 0.0166666666667*G0_0_1_0 + 0.00833333333333*G0_0_2_0 + 0.00833333333333*G0_0_3_0 + 0.00833333333333*G0_1_4_0 + 0.0166666666667*G0_1_5_0 + 0.00833333333333*G0_1_6_0 + 0.00833333333333*G0_1_7_0 + 0.00833333333333*G0_2_8_0 + 0.0166666666667*G0_2_9_0 + 0.00833333333333*G0_2_10_0 + 0.00833333333333*G0_2_11_0;
-    A[118] = 0.00833333333333*G0_0_0_1 + 0.0166666666667*G0_0_1_1 + 0.00833333333333*G0_0_2_1 + 0.00833333333333*G0_0_3_1 + 0.00833333333333*G0_1_4_1 + 0.0166666666667*G0_1_5_1 + 0.00833333333333*G0_1_6_1 + 0.00833333333333*G0_1_7_1 + 0.00833333333333*G0_2_8_1 + 0.0166666666667*G0_2_9_1 + 0.00833333333333*G0_2_10_1 + 0.00833333333333*G0_2_11_1;
-    A[119] = 0.00833333333333*G0_0_0_2 + 0.0166666666667*G0_0_1_2 + 0.00833333333333*G0_0_2_2 + 0.00833333333333*G0_0_3_2 + 0.00833333333333*G0_1_4_2 + 0.0166666666667*G0_1_5_2 + 0.00833333333333*G0_1_6_2 + 0.00833333333333*G0_1_7_2 + 0.00833333333333*G0_2_8_2 + 0.0166666666667*G0_2_9_2 + 0.00833333333333*G0_2_10_2 + 0.00833333333333*G0_2_11_2;
+    A[116] = -0.008333333333*G0_0_0_0 - 0.008333333333*G0_0_0_1 - 0.008333333333*G0_0_0_2 - 0.01666666667*G0_0_1_0 - 0.01666666667*G0_0_1_1 - 0.01666666667*G0_0_1_2 - 0.008333333333*G0_0_2_0 - 0.008333333333*G0_0_2_1 - 0.008333333333*G0_0_2_2 - 0.008333333333*G0_0_3_0 - 0.008333333333*G0_0_3_1 - 0.008333333333*G0_0_3_2 - 0.008333333333*G0_1_4_0 - 0.008333333333*G0_1_4_1 - 0.008333333333*G0_1_4_2 - 0.01666666667*G0_1_5_0 - 0.01666666667*G0_1_5_1 - 0.01666666667*G0_1_5_2 - 0.008333333333*G0_1_6_0 - 0.008333333333*G0_1_6_1 - 0.008333333333*G0_1_6_2 - 0.008333333333*G0_1_7_0 - 0.008333333333*G0_1_7_1 - 0.008333333333*G0_1_7_2 - 0.008333333333*G0_2_8_0 - 0.008333333333*G0_2_8_1 - 0.008333333333*G0_2_8_2 - 0.01666666667*G0_2_9_0 - 0.01666666667*G0_2_9_1 - 0.01666666667*G0_2_9_2 - 0.008333333333*G0_2_10_0 - 0.008333333333*G0_2_10_1 - 0.008333333333*G0_2_10_2 - 0.008333333333*G0_2_11_0 - 0.008333333333*G0_2_11_1 - 0.008333333333*G0_2_11_2;
+    A[117] = 0.008333333333*G0_0_0_0 + 0.01666666667*G0_0_1_0 + 0.008333333333*G0_0_2_0 + 0.008333333333*G0_0_3_0 + 0.008333333333*G0_1_4_0 + 0.01666666667*G0_1_5_0 + 0.008333333333*G0_1_6_0 + 0.008333333333*G0_1_7_0 + 0.008333333333*G0_2_8_0 + 0.01666666667*G0_2_9_0 + 0.008333333333*G0_2_10_0 + 0.008333333333*G0_2_11_0;
+    A[118] = 0.008333333333*G0_0_0_1 + 0.01666666667*G0_0_1_1 + 0.008333333333*G0_0_2_1 + 0.008333333333*G0_0_3_1 + 0.008333333333*G0_1_4_1 + 0.01666666667*G0_1_5_1 + 0.008333333333*G0_1_6_1 + 0.008333333333*G0_1_7_1 + 0.008333333333*G0_2_8_1 + 0.01666666667*G0_2_9_1 + 0.008333333333*G0_2_10_1 + 0.008333333333*G0_2_11_1;
+    A[119] = 0.008333333333*G0_0_0_2 + 0.01666666667*G0_0_1_2 + 0.008333333333*G0_0_2_2 + 0.008333333333*G0_0_3_2 + 0.008333333333*G0_1_4_2 + 0.01666666667*G0_1_5_2 + 0.008333333333*G0_1_6_2 + 0.008333333333*G0_1_7_2 + 0.008333333333*G0_2_8_2 + 0.01666666667*G0_2_9_2 + 0.008333333333*G0_2_10_2 + 0.008333333333*G0_2_11_2;
     A[120] = 0;
     A[121] = 0;
     A[122] = 0;
@@ -9192,10 +9192,10 @@ public:
     A[125] = 0;
     A[126] = 0;
     A[127] = 0;
-    A[128] = -0.00833333333333*G0_0_0_0 - 0.00833333333333*G0_0_0_1 - 0.00833333333333*G0_0_0_2 - 0.00833333333333*G0_0_1_0 - 0.00833333333333*G0_0_1_1 - 0.00833333333333*G0_0_1_2 - 0.0166666666667*G0_0_2_0 - 0.0166666666667*G0_0_2_1 - 0.0166666666667*G0_0_2_2 - 0.00833333333333*G0_0_3_0 - 0.00833333333333*G0_0_3_1 - 0.00833333333333*G0_0_3_2 - 0.00833333333333*G0_1_4_0 - 0.00833333333333*G0_1_4_1 - 0.00833333333333*G0_1_4_2 - 0.00833333333333*G0_1_5_0 - 0.00833333333333*G0_1_5_1 - 0.00833333333333*G0_1_5_2 - 0.0166666666667*G0_1_6_0 - 0.0166666666667*G0_1_6_1 - 0.0166666666667*G0_1_6_2 - 0.00833333333333*G0_1_7_0 - 0.00833333333333*G0_1_7_1 - 0.00833333333333*G0_1_7_2 - 0.00833333333333*G0_2_8_0 - 0.00833333333333*G0_2_8_1 - 0.00833333333333*G0_2_8_2 - 0.00833333333333*G0_2_9_0 - 0.00833333333333*G0_2_9_1 - 0.00833333333333*G0_2_9_2 - 0.0166666666667*G0_2_10_0 - 0.0166666666667*G0_2_10_1 - 0.0166666666667*G0_2_10_2 - 0.00833333333333*G0_2_11_0 - 0.00833333333333*G0_2_11_1 - 0.00833333333333*G0_2_11_2;
-    A[129] = 0.00833333333333*G0_0_0_0 + 0.00833333333333*G0_0_1_0 + 0.0166666666667*G0_0_2_0 + 0.00833333333333*G0_0_3_0 + 0.00833333333333*G0_1_4_0 + 0.00833333333333*G0_1_5_0 + 0.0166666666667*G0_1_6_0 + 0.00833333333333*G0_1_7_0 + 0.00833333333333*G0_2_8_0 + 0.00833333333333*G0_2_9_0 + 0.0166666666667*G0_2_10_0 + 0.00833333333333*G0_2_11_0;
-    A[130] = 0.00833333333333*G0_0_0_1 + 0.00833333333333*G0_0_1_1 + 0.0166666666667*G0_0_2_1 + 0.00833333333333*G0_0_3_1 + 0.00833333333333*G0_1_4_1 + 0.00833333333333*G0_1_5_1 + 0.0166666666667*G0_1_6_1 + 0.00833333333333*G0_1_7_1 + 0.00833333333333*G0_2_8_1 + 0.00833333333333*G0_2_9_1 + 0.0166666666667*G0_2_10_1 + 0.00833333333333*G0_2_11_1;
-    A[131] = 0.00833333333333*G0_0_0_2 + 0.00833333333333*G0_0_1_2 + 0.0166666666667*G0_0_2_2 + 0.00833333333333*G0_0_3_2 + 0.00833333333333*G0_1_4_2 + 0.00833333333333*G0_1_5_2 + 0.0166666666667*G0_1_6_2 + 0.00833333333333*G0_1_7_2 + 0.00833333333333*G0_2_8_2 + 0.00833333333333*G0_2_9_2 + 0.0166666666667*G0_2_10_2 + 0.00833333333333*G0_2_11_2;
+    A[128] = -0.008333333333*G0_0_0_0 - 0.008333333333*G0_0_0_1 - 0.008333333333*G0_0_0_2 - 0.008333333333*G0_0_1_0 - 0.008333333333*G0_0_1_1 - 0.008333333333*G0_0_1_2 - 0.01666666667*G0_0_2_0 - 0.01666666667*G0_0_2_1 - 0.01666666667*G0_0_2_2 - 0.008333333333*G0_0_3_0 - 0.008333333333*G0_0_3_1 - 0.008333333333*G0_0_3_2 - 0.008333333333*G0_1_4_0 - 0.008333333333*G0_1_4_1 - 0.008333333333*G0_1_4_2 - 0.008333333333*G0_1_5_0 - 0.008333333333*G0_1_5_1 - 0.008333333333*G0_1_5_2 - 0.01666666667*G0_1_6_0 - 0.01666666667*G0_1_6_1 - 0.01666666667*G0_1_6_2 - 0.008333333333*G0_1_7_0 - 0.008333333333*G0_1_7_1 - 0.008333333333*G0_1_7_2 - 0.008333333333*G0_2_8_0 - 0.008333333333*G0_2_8_1 - 0.008333333333*G0_2_8_2 - 0.008333333333*G0_2_9_0 - 0.008333333333*G0_2_9_1 - 0.008333333333*G0_2_9_2 - 0.01666666667*G0_2_10_0 - 0.01666666667*G0_2_10_1 - 0.01666666667*G0_2_10_2 - 0.008333333333*G0_2_11_0 - 0.008333333333*G0_2_11_1 - 0.008333333333*G0_2_11_2;
+    A[129] = 0.008333333333*G0_0_0_0 + 0.008333333333*G0_0_1_0 + 0.01666666667*G0_0_2_0 + 0.008333333333*G0_0_3_0 + 0.008333333333*G0_1_4_0 + 0.008333333333*G0_1_5_0 + 0.01666666667*G0_1_6_0 + 0.008333333333*G0_1_7_0 + 0.008333333333*G0_2_8_0 + 0.008333333333*G0_2_9_0 + 0.01666666667*G0_2_10_0 + 0.008333333333*G0_2_11_0;
+    A[130] = 0.008333333333*G0_0_0_1 + 0.008333333333*G0_0_1_1 + 0.01666666667*G0_0_2_1 + 0.008333333333*G0_0_3_1 + 0.008333333333*G0_1_4_1 + 0.008333333333*G0_1_5_1 + 0.01666666667*G0_1_6_1 + 0.008333333333*G0_1_7_1 + 0.008333333333*G0_2_8_1 + 0.008333333333*G0_2_9_1 + 0.01666666667*G0_2_10_1 + 0.008333333333*G0_2_11_1;
+    A[131] = 0.008333333333*G0_0_0_2 + 0.008333333333*G0_0_1_2 + 0.01666666667*G0_0_2_2 + 0.008333333333*G0_0_3_2 + 0.008333333333*G0_1_4_2 + 0.008333333333*G0_1_5_2 + 0.01666666667*G0_1_6_2 + 0.008333333333*G0_1_7_2 + 0.008333333333*G0_2_8_2 + 0.008333333333*G0_2_9_2 + 0.01666666667*G0_2_10_2 + 0.008333333333*G0_2_11_2;
     A[132] = 0;
     A[133] = 0;
     A[134] = 0;
@@ -9204,10 +9204,10 @@ public:
     A[137] = 0;
     A[138] = 0;
     A[139] = 0;
-    A[140] = -0.00833333333333*G0_0_0_0 - 0.00833333333333*G0_0_0_1 - 0.00833333333333*G0_0_0_2 - 0.00833333333333*G0_0_1_0 - 0.00833333333333*G0_0_1_1 - 0.00833333333333*G0_0_1_2 - 0.00833333333333*G0_0_2_0 - 0.00833333333333*G0_0_2_1 - 0.00833333333333*G0_0_2_2 - 0.0166666666667*G0_0_3_0 - 0.0166666666667*G0_0_3_1 - 0.0166666666667*G0_0_3_2 - 0.00833333333333*G0_1_4_0 - 0.00833333333333*G0_1_4_1 - 0.00833333333333*G0_1_4_2 - 0.00833333333333*G0_1_5_0 - 0.00833333333333*G0_1_5_1 - 0.00833333333333*G0_1_5_2 - 0.00833333333333*G0_1_6_0 - 0.00833333333333*G0_1_6_1 - 0.00833333333333*G0_1_6_2 - 0.0166666666667*G0_1_7_0 - 0.0166666666667*G0_1_7_1 - 0.0166666666667*G0_1_7_2 - 0.00833333333333*G0_2_8_0 - 0.00833333333333*G0_2_8_1 - 0.00833333333333*G0_2_8_2 - 0.00833333333333*G0_2_9_0 - 0.00833333333333*G0_2_9_1 - 0.00833333333333*G0_2_9_2 - 0.00833333333333*G0_2_10_0 - 0.00833333333333*G0_2_10_1 - 0.00833333333333*G0_2_10_2 - 0.0166666666667*G0_2_11_0 - 0.0166666666667*G0_2_11_1 - 0.0166666666667*G0_2_11_2;
-    A[141] = 0.00833333333333*G0_0_0_0 + 0.00833333333333*G0_0_1_0 + 0.00833333333333*G0_0_2_0 + 0.0166666666667*G0_0_3_0 + 0.00833333333333*G0_1_4_0 + 0.00833333333333*G0_1_5_0 + 0.00833333333333*G0_1_6_0 + 0.0166666666667*G0_1_7_0 + 0.00833333333333*G0_2_8_0 + 0.00833333333333*G0_2_9_0 + 0.00833333333333*G0_2_10_0 + 0.0166666666667*G0_2_11_0;
-    A[142] = 0.00833333333333*G0_0_0_1 + 0.00833333333333*G0_0_1_1 + 0.00833333333333*G0_0_2_1 + 0.0166666666667*G0_0_3_1 + 0.00833333333333*G0_1_4_1 + 0.00833333333333*G0_1_5_1 + 0.00833333333333*G0_1_6_1 + 0.0166666666667*G0_1_7_1 + 0.00833333333333*G0_2_8_1 + 0.00833333333333*G0_2_9_1 + 0.00833333333333*G0_2_10_1 + 0.0166666666667*G0_2_11_1;
-    A[143] = 0.00833333333333*G0_0_0_2 + 0.00833333333333*G0_0_1_2 + 0.00833333333333*G0_0_2_2 + 0.0166666666667*G0_0_3_2 + 0.00833333333333*G0_1_4_2 + 0.00833333333333*G0_1_5_2 + 0.00833333333333*G0_1_6_2 + 0.0166666666667*G0_1_7_2 + 0.00833333333333*G0_2_8_2 + 0.00833333333333*G0_2_9_2 + 0.00833333333333*G0_2_10_2 + 0.0166666666667*G0_2_11_2;
+    A[140] = -0.008333333333*G0_0_0_0 - 0.008333333333*G0_0_0_1 - 0.008333333333*G0_0_0_2 - 0.008333333333*G0_0_1_0 - 0.008333333333*G0_0_1_1 - 0.008333333333*G0_0_1_2 - 0.008333333333*G0_0_2_0 - 0.008333333333*G0_0_2_1 - 0.008333333333*G0_0_2_2 - 0.01666666667*G0_0_3_0 - 0.01666666667*G0_0_3_1 - 0.01666666667*G0_0_3_2 - 0.008333333333*G0_1_4_0 - 0.008333333333*G0_1_4_1 - 0.008333333333*G0_1_4_2 - 0.008333333333*G0_1_5_0 - 0.008333333333*G0_1_5_1 - 0.008333333333*G0_1_5_2 - 0.008333333333*G0_1_6_0 - 0.008333333333*G0_1_6_1 - 0.008333333333*G0_1_6_2 - 0.01666666667*G0_1_7_0 - 0.01666666667*G0_1_7_1 - 0.01666666667*G0_1_7_2 - 0.008333333333*G0_2_8_0 - 0.008333333333*G0_2_8_1 - 0.008333333333*G0_2_8_2 - 0.008333333333*G0_2_9_0 - 0.008333333333*G0_2_9_1 - 0.008333333333*G0_2_9_2 - 0.008333333333*G0_2_10_0 - 0.008333333333*G0_2_10_1 - 0.008333333333*G0_2_10_2 - 0.01666666667*G0_2_11_0 - 0.01666666667*G0_2_11_1 - 0.01666666667*G0_2_11_2;
+    A[141] = 0.008333333333*G0_0_0_0 + 0.008333333333*G0_0_1_0 + 0.008333333333*G0_0_2_0 + 0.01666666667*G0_0_3_0 + 0.008333333333*G0_1_4_0 + 0.008333333333*G0_1_5_0 + 0.008333333333*G0_1_6_0 + 0.01666666667*G0_1_7_0 + 0.008333333333*G0_2_8_0 + 0.008333333333*G0_2_9_0 + 0.008333333333*G0_2_10_0 + 0.01666666667*G0_2_11_0;
+    A[142] = 0.008333333333*G0_0_0_1 + 0.008333333333*G0_0_1_1 + 0.008333333333*G0_0_2_1 + 0.01666666667*G0_0_3_1 + 0.008333333333*G0_1_4_1 + 0.008333333333*G0_1_5_1 + 0.008333333333*G0_1_6_1 + 0.01666666667*G0_1_7_1 + 0.008333333333*G0_2_8_1 + 0.008333333333*G0_2_9_1 + 0.008333333333*G0_2_10_1 + 0.01666666667*G0_2_11_1;
+    A[143] = 0.008333333333*G0_0_0_2 + 0.008333333333*G0_0_1_2 + 0.008333333333*G0_0_2_2 + 0.01666666667*G0_0_3_2 + 0.008333333333*G0_1_4_2 + 0.008333333333*G0_1_5_2 + 0.008333333333*G0_1_6_2 + 0.01666666667*G0_1_7_2 + 0.008333333333*G0_2_8_2 + 0.008333333333*G0_2_9_2 + 0.008333333333*G0_2_10_2 + 0.01666666667*G0_2_11_2;
   }
 
 };

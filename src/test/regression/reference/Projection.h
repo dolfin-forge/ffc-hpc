@@ -82,7 +82,7 @@ public:
     double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-14)
+    if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
       x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
@@ -107,15 +107,15 @@ public:
     const double psitilde_bs_1_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.732050808*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.471404520791, -0.288675134595, -0.166666666667},
-    {0.471404520791, 0.288675134595, -0.166666666667},
-    {0.471404520791, 0, 0.333333333333}};
+    {{0.4714045208, -0.2886751346, -0.1666666667},
+    {0.4714045208, 0.2886751346, -0.1666666667},
+    {0.4714045208, 0, 0.3333333333}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -154,7 +154,7 @@ public:
     double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-14)
+    if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
       x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
@@ -239,27 +239,27 @@ public:
     const double psitilde_bs_1_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.732050808*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.471404520791, -0.288675134595, -0.166666666667},
-    {0.471404520791, 0.288675134595, -0.166666666667},
-    {0.471404520791, 0, 0.333333333333}};
+    {{0.4714045208, -0.2886751346, -0.1666666667},
+    {0.4714045208, 0.2886751346, -0.1666666667},
+    {0.4714045208, 0, 0.3333333333}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[3][3] = \
     {{0, 0, 0},
-    {2.44948974278, 0, 0},
+    {2.449489743, 0, 0},
     {0, 0, 0}};
     
     const static double dmats1[3][3] = \
     {{0, 0, 0},
-    {1.22474487139, 0, 0},
-    {2.12132034356, 0, 0}};
+    {1.224744871, 0, 0},
+    {2.121320344, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -457,7 +457,7 @@ public:
     double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-14)
+    if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
       x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
@@ -482,15 +482,15 @@ public:
     const double psitilde_bs_1_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.732050808*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.471404520791, -0.288675134595, -0.166666666667},
-    {0.471404520791, 0.288675134595, -0.166666666667},
-    {0.471404520791, 0, 0.333333333333}};
+    {{0.4714045208, -0.2886751346, -0.1666666667},
+    {0.4714045208, 0.2886751346, -0.1666666667},
+    {0.4714045208, 0, 0.3333333333}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -529,7 +529,7 @@ public:
     double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-14)
+    if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
       x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
@@ -614,27 +614,27 @@ public:
     const double psitilde_bs_1_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.707106781187*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.73205080757*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.732050808*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.471404520791, -0.288675134595, -0.166666666667},
-    {0.471404520791, 0.288675134595, -0.166666666667},
-    {0.471404520791, 0, 0.333333333333}};
+    {{0.4714045208, -0.2886751346, -0.1666666667},
+    {0.4714045208, 0.2886751346, -0.1666666667},
+    {0.4714045208, 0, 0.3333333333}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[3][3] = \
     {{0, 0, 0},
-    {2.44948974278, 0, 0},
+    {2.449489743, 0, 0},
     {0, 0, 0}};
     
     const static double dmats1[3][3] = \
     {{0, 0, 0},
-    {1.22474487139, 0, 0},
-    {2.12132034356, 0, 0}};
+    {1.224744871, 0, 0},
+    {2.121320344, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -1095,9 +1095,9 @@ public:
     const double G2_5 = det*w[2][5];
     
     // Compute element tensor
-    A[0] = 0.166666666667*G0_0 + 0.0833333333333*G1_0 + 0.0416666666667*G1_1 + 0.0416666666667*G1_2 + 0.0166666666667*G2_0 - 0.00833333333333*G2_1 - 0.00833333333333*G2_2 + 0.0333333333333*G2_3 + 0.0666666666667*G2_4 + 0.0666666666667*G2_5;
-    A[1] = 0.166666666667*G0_0 + 0.0416666666667*G1_0 + 0.0833333333333*G1_1 + 0.0416666666667*G1_2 - 0.00833333333333*G2_0 + 0.0166666666667*G2_1 - 0.00833333333333*G2_2 + 0.0666666666667*G2_3 + 0.0333333333333*G2_4 + 0.0666666666667*G2_5;
-    A[2] = 0.166666666667*G0_0 + 0.0416666666667*G1_0 + 0.0416666666667*G1_1 + 0.0833333333333*G1_2 - 0.00833333333333*G2_0 - 0.00833333333333*G2_1 + 0.0166666666667*G2_2 + 0.0666666666667*G2_3 + 0.0666666666667*G2_4 + 0.0333333333333*G2_5;
+    A[0] = 0.1666666667*G0_0 + 0.08333333333*G1_0 + 0.04166666667*G1_1 + 0.04166666667*G1_2 + 0.01666666667*G2_0 - 0.008333333333*G2_1 - 0.008333333333*G2_2 + 0.03333333333*G2_3 + 0.06666666667*G2_4 + 0.06666666667*G2_5;
+    A[1] = 0.1666666667*G0_0 + 0.04166666667*G1_0 + 0.08333333333*G1_1 + 0.04166666667*G1_2 - 0.008333333333*G2_0 + 0.01666666667*G2_1 - 0.008333333333*G2_2 + 0.06666666667*G2_3 + 0.03333333333*G2_4 + 0.06666666667*G2_5;
+    A[2] = 0.1666666667*G0_0 + 0.04166666667*G1_0 + 0.04166666667*G1_1 + 0.08333333333*G1_2 - 0.008333333333*G2_0 - 0.008333333333*G2_1 + 0.01666666667*G2_2 + 0.06666666667*G2_3 + 0.06666666667*G2_4 + 0.03333333333*G2_5;
   }
 
 };
