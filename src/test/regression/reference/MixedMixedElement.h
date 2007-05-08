@@ -4887,7 +4887,29 @@ public:
   virtual void tabulate_coordinates(double **coordinates,
                                     const ufc::cell& c) const
   {
-    throw std::runtime_error("tabulate_coordinates not implemented (in preparation)");
+    // This function is implemented assuming affine mapping!!
+    // Get cell vertices
+    const double * const * x = c.coordinates;
+    coordinates[0][0] = x[0][0];
+    coordinates[0][1] = x[0][1];
+    coordinates[1][0] = x[1][0];
+    coordinates[1][1] = x[1][1];
+    coordinates[2][0] = x[2][0];
+    coordinates[2][1] = x[2][1];
+    coordinates[3][0] = 0.6666666667*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[3][1] = 0.6666666667*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[4][0] = 0.3333333333*x[1][0] + 0.6666666667*x[2][0];
+    coordinates[4][1] = 0.3333333333*x[1][1] + 0.6666666667*x[2][1];
+    coordinates[5][0] = 0.3333333333*x[0][0] + 0.6666666667*x[2][0];
+    coordinates[5][1] = 0.3333333333*x[0][1] + 0.6666666667*x[2][1];
+    coordinates[6][0] = 0.6666666667*x[0][0] + 0.3333333333*x[2][0];
+    coordinates[6][1] = 0.6666666667*x[0][1] + 0.3333333333*x[2][1];
+    coordinates[7][0] = 0.6666666667*x[0][0] + 0.3333333333*x[1][0];
+    coordinates[7][1] = 0.6666666667*x[0][1] + 0.3333333333*x[1][1];
+    coordinates[8][0] = 0.3333333333*x[0][0] + 0.6666666667*x[1][0];
+    coordinates[8][1] = 0.3333333333*x[0][1] + 0.6666666667*x[1][1];
+    coordinates[9][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[9][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -5041,7 +5063,29 @@ public:
   virtual void tabulate_coordinates(double **coordinates,
                                     const ufc::cell& c) const
   {
-    throw std::runtime_error("tabulate_coordinates not implemented (in preparation)");
+    // This function is implemented assuming affine mapping!!
+    // Get cell vertices
+    const double * const * x = c.coordinates;
+    coordinates[0][0] = x[0][0];
+    coordinates[0][1] = x[0][1];
+    coordinates[1][0] = x[1][0];
+    coordinates[1][1] = x[1][1];
+    coordinates[2][0] = x[2][0];
+    coordinates[2][1] = x[2][1];
+    coordinates[3][0] = 0.6666666667*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[3][1] = 0.6666666667*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[4][0] = 0.3333333333*x[1][0] + 0.6666666667*x[2][0];
+    coordinates[4][1] = 0.3333333333*x[1][1] + 0.6666666667*x[2][1];
+    coordinates[5][0] = 0.3333333333*x[0][0] + 0.6666666667*x[2][0];
+    coordinates[5][1] = 0.3333333333*x[0][1] + 0.6666666667*x[2][1];
+    coordinates[6][0] = 0.6666666667*x[0][0] + 0.3333333333*x[2][0];
+    coordinates[6][1] = 0.6666666667*x[0][1] + 0.3333333333*x[2][1];
+    coordinates[7][0] = 0.6666666667*x[0][0] + 0.3333333333*x[1][0];
+    coordinates[7][1] = 0.6666666667*x[0][1] + 0.3333333333*x[1][1];
+    coordinates[8][0] = 0.3333333333*x[0][0] + 0.6666666667*x[1][0];
+    coordinates[8][1] = 0.3333333333*x[0][1] + 0.6666666667*x[1][1];
+    coordinates[9][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[9][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -5220,7 +5264,49 @@ public:
   virtual void tabulate_coordinates(double **coordinates,
                                     const ufc::cell& c) const
   {
-    throw std::runtime_error("tabulate_coordinates not implemented (in preparation)");
+    // This function is implemented assuming affine mapping!!
+    // Get cell vertices
+    const double * const * x = c.coordinates;
+    coordinates[0][0] = x[0][0];
+    coordinates[0][1] = x[0][1];
+    coordinates[1][0] = x[1][0];
+    coordinates[1][1] = x[1][1];
+    coordinates[2][0] = x[2][0];
+    coordinates[2][1] = x[2][1];
+    coordinates[3][0] = 0.6666666667*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[3][1] = 0.6666666667*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[4][0] = 0.3333333333*x[1][0] + 0.6666666667*x[2][0];
+    coordinates[4][1] = 0.3333333333*x[1][1] + 0.6666666667*x[2][1];
+    coordinates[5][0] = 0.3333333333*x[0][0] + 0.6666666667*x[2][0];
+    coordinates[5][1] = 0.3333333333*x[0][1] + 0.6666666667*x[2][1];
+    coordinates[6][0] = 0.6666666667*x[0][0] + 0.3333333333*x[2][0];
+    coordinates[6][1] = 0.6666666667*x[0][1] + 0.3333333333*x[2][1];
+    coordinates[7][0] = 0.6666666667*x[0][0] + 0.3333333333*x[1][0];
+    coordinates[7][1] = 0.6666666667*x[0][1] + 0.3333333333*x[1][1];
+    coordinates[8][0] = 0.3333333333*x[0][0] + 0.6666666667*x[1][0];
+    coordinates[8][1] = 0.3333333333*x[0][1] + 0.6666666667*x[1][1];
+    coordinates[9][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[9][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[10][0] = x[0][0];
+    coordinates[10][1] = x[0][1];
+    coordinates[11][0] = x[1][0];
+    coordinates[11][1] = x[1][1];
+    coordinates[12][0] = x[2][0];
+    coordinates[12][1] = x[2][1];
+    coordinates[13][0] = 0.6666666667*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[13][1] = 0.6666666667*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[14][0] = 0.3333333333*x[1][0] + 0.6666666667*x[2][0];
+    coordinates[14][1] = 0.3333333333*x[1][1] + 0.6666666667*x[2][1];
+    coordinates[15][0] = 0.3333333333*x[0][0] + 0.6666666667*x[2][0];
+    coordinates[15][1] = 0.3333333333*x[0][1] + 0.6666666667*x[2][1];
+    coordinates[16][0] = 0.6666666667*x[0][0] + 0.3333333333*x[2][0];
+    coordinates[16][1] = 0.6666666667*x[0][1] + 0.3333333333*x[2][1];
+    coordinates[17][0] = 0.6666666667*x[0][0] + 0.3333333333*x[1][0];
+    coordinates[17][1] = 0.6666666667*x[0][1] + 0.3333333333*x[1][1];
+    coordinates[18][0] = 0.3333333333*x[0][0] + 0.6666666667*x[1][0];
+    coordinates[18][1] = 0.3333333333*x[0][1] + 0.6666666667*x[1][1];
+    coordinates[19][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[19][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -5383,7 +5469,29 @@ public:
   virtual void tabulate_coordinates(double **coordinates,
                                     const ufc::cell& c) const
   {
-    throw std::runtime_error("tabulate_coordinates not implemented (in preparation)");
+    // This function is implemented assuming affine mapping!!
+    // Get cell vertices
+    const double * const * x = c.coordinates;
+    coordinates[0][0] = x[0][0];
+    coordinates[0][1] = x[0][1];
+    coordinates[1][0] = x[1][0];
+    coordinates[1][1] = x[1][1];
+    coordinates[2][0] = x[2][0];
+    coordinates[2][1] = x[2][1];
+    coordinates[3][0] = 0.6666666667*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[3][1] = 0.6666666667*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[4][0] = 0.3333333333*x[1][0] + 0.6666666667*x[2][0];
+    coordinates[4][1] = 0.3333333333*x[1][1] + 0.6666666667*x[2][1];
+    coordinates[5][0] = 0.3333333333*x[0][0] + 0.6666666667*x[2][0];
+    coordinates[5][1] = 0.3333333333*x[0][1] + 0.6666666667*x[2][1];
+    coordinates[6][0] = 0.6666666667*x[0][0] + 0.3333333333*x[2][0];
+    coordinates[6][1] = 0.6666666667*x[0][1] + 0.3333333333*x[2][1];
+    coordinates[7][0] = 0.6666666667*x[0][0] + 0.3333333333*x[1][0];
+    coordinates[7][1] = 0.6666666667*x[0][1] + 0.3333333333*x[1][1];
+    coordinates[8][0] = 0.3333333333*x[0][0] + 0.6666666667*x[1][0];
+    coordinates[8][1] = 0.3333333333*x[0][1] + 0.6666666667*x[1][1];
+    coordinates[9][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[9][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -5537,7 +5645,29 @@ public:
   virtual void tabulate_coordinates(double **coordinates,
                                     const ufc::cell& c) const
   {
-    throw std::runtime_error("tabulate_coordinates not implemented (in preparation)");
+    // This function is implemented assuming affine mapping!!
+    // Get cell vertices
+    const double * const * x = c.coordinates;
+    coordinates[0][0] = x[0][0];
+    coordinates[0][1] = x[0][1];
+    coordinates[1][0] = x[1][0];
+    coordinates[1][1] = x[1][1];
+    coordinates[2][0] = x[2][0];
+    coordinates[2][1] = x[2][1];
+    coordinates[3][0] = 0.6666666667*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[3][1] = 0.6666666667*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[4][0] = 0.3333333333*x[1][0] + 0.6666666667*x[2][0];
+    coordinates[4][1] = 0.3333333333*x[1][1] + 0.6666666667*x[2][1];
+    coordinates[5][0] = 0.3333333333*x[0][0] + 0.6666666667*x[2][0];
+    coordinates[5][1] = 0.3333333333*x[0][1] + 0.6666666667*x[2][1];
+    coordinates[6][0] = 0.6666666667*x[0][0] + 0.3333333333*x[2][0];
+    coordinates[6][1] = 0.6666666667*x[0][1] + 0.3333333333*x[2][1];
+    coordinates[7][0] = 0.6666666667*x[0][0] + 0.3333333333*x[1][0];
+    coordinates[7][1] = 0.6666666667*x[0][1] + 0.3333333333*x[1][1];
+    coordinates[8][0] = 0.3333333333*x[0][0] + 0.6666666667*x[1][0];
+    coordinates[8][1] = 0.3333333333*x[0][1] + 0.6666666667*x[1][1];
+    coordinates[9][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[9][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -5716,7 +5846,49 @@ public:
   virtual void tabulate_coordinates(double **coordinates,
                                     const ufc::cell& c) const
   {
-    throw std::runtime_error("tabulate_coordinates not implemented (in preparation)");
+    // This function is implemented assuming affine mapping!!
+    // Get cell vertices
+    const double * const * x = c.coordinates;
+    coordinates[0][0] = x[0][0];
+    coordinates[0][1] = x[0][1];
+    coordinates[1][0] = x[1][0];
+    coordinates[1][1] = x[1][1];
+    coordinates[2][0] = x[2][0];
+    coordinates[2][1] = x[2][1];
+    coordinates[3][0] = 0.6666666667*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[3][1] = 0.6666666667*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[4][0] = 0.3333333333*x[1][0] + 0.6666666667*x[2][0];
+    coordinates[4][1] = 0.3333333333*x[1][1] + 0.6666666667*x[2][1];
+    coordinates[5][0] = 0.3333333333*x[0][0] + 0.6666666667*x[2][0];
+    coordinates[5][1] = 0.3333333333*x[0][1] + 0.6666666667*x[2][1];
+    coordinates[6][0] = 0.6666666667*x[0][0] + 0.3333333333*x[2][0];
+    coordinates[6][1] = 0.6666666667*x[0][1] + 0.3333333333*x[2][1];
+    coordinates[7][0] = 0.6666666667*x[0][0] + 0.3333333333*x[1][0];
+    coordinates[7][1] = 0.6666666667*x[0][1] + 0.3333333333*x[1][1];
+    coordinates[8][0] = 0.3333333333*x[0][0] + 0.6666666667*x[1][0];
+    coordinates[8][1] = 0.3333333333*x[0][1] + 0.6666666667*x[1][1];
+    coordinates[9][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[9][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[10][0] = x[0][0];
+    coordinates[10][1] = x[0][1];
+    coordinates[11][0] = x[1][0];
+    coordinates[11][1] = x[1][1];
+    coordinates[12][0] = x[2][0];
+    coordinates[12][1] = x[2][1];
+    coordinates[13][0] = 0.6666666667*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[13][1] = 0.6666666667*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[14][0] = 0.3333333333*x[1][0] + 0.6666666667*x[2][0];
+    coordinates[14][1] = 0.3333333333*x[1][1] + 0.6666666667*x[2][1];
+    coordinates[15][0] = 0.3333333333*x[0][0] + 0.6666666667*x[2][0];
+    coordinates[15][1] = 0.3333333333*x[0][1] + 0.6666666667*x[2][1];
+    coordinates[16][0] = 0.6666666667*x[0][0] + 0.3333333333*x[2][0];
+    coordinates[16][1] = 0.6666666667*x[0][1] + 0.3333333333*x[2][1];
+    coordinates[17][0] = 0.6666666667*x[0][0] + 0.3333333333*x[1][0];
+    coordinates[17][1] = 0.6666666667*x[0][1] + 0.3333333333*x[1][1];
+    coordinates[18][0] = 0.3333333333*x[0][0] + 0.6666666667*x[1][0];
+    coordinates[18][1] = 0.3333333333*x[0][1] + 0.6666666667*x[1][1];
+    coordinates[19][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[19][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -5954,7 +6126,89 @@ public:
   virtual void tabulate_coordinates(double **coordinates,
                                     const ufc::cell& c) const
   {
-    throw std::runtime_error("tabulate_coordinates not implemented (in preparation)");
+    // This function is implemented assuming affine mapping!!
+    // Get cell vertices
+    const double * const * x = c.coordinates;
+    coordinates[0][0] = x[0][0];
+    coordinates[0][1] = x[0][1];
+    coordinates[1][0] = x[1][0];
+    coordinates[1][1] = x[1][1];
+    coordinates[2][0] = x[2][0];
+    coordinates[2][1] = x[2][1];
+    coordinates[3][0] = 0.6666666667*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[3][1] = 0.6666666667*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[4][0] = 0.3333333333*x[1][0] + 0.6666666667*x[2][0];
+    coordinates[4][1] = 0.3333333333*x[1][1] + 0.6666666667*x[2][1];
+    coordinates[5][0] = 0.3333333333*x[0][0] + 0.6666666667*x[2][0];
+    coordinates[5][1] = 0.3333333333*x[0][1] + 0.6666666667*x[2][1];
+    coordinates[6][0] = 0.6666666667*x[0][0] + 0.3333333333*x[2][0];
+    coordinates[6][1] = 0.6666666667*x[0][1] + 0.3333333333*x[2][1];
+    coordinates[7][0] = 0.6666666667*x[0][0] + 0.3333333333*x[1][0];
+    coordinates[7][1] = 0.6666666667*x[0][1] + 0.3333333333*x[1][1];
+    coordinates[8][0] = 0.3333333333*x[0][0] + 0.6666666667*x[1][0];
+    coordinates[8][1] = 0.3333333333*x[0][1] + 0.6666666667*x[1][1];
+    coordinates[9][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[9][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[10][0] = x[0][0];
+    coordinates[10][1] = x[0][1];
+    coordinates[11][0] = x[1][0];
+    coordinates[11][1] = x[1][1];
+    coordinates[12][0] = x[2][0];
+    coordinates[12][1] = x[2][1];
+    coordinates[13][0] = 0.6666666667*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[13][1] = 0.6666666667*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[14][0] = 0.3333333333*x[1][0] + 0.6666666667*x[2][0];
+    coordinates[14][1] = 0.3333333333*x[1][1] + 0.6666666667*x[2][1];
+    coordinates[15][0] = 0.3333333333*x[0][0] + 0.6666666667*x[2][0];
+    coordinates[15][1] = 0.3333333333*x[0][1] + 0.6666666667*x[2][1];
+    coordinates[16][0] = 0.6666666667*x[0][0] + 0.3333333333*x[2][0];
+    coordinates[16][1] = 0.6666666667*x[0][1] + 0.3333333333*x[2][1];
+    coordinates[17][0] = 0.6666666667*x[0][0] + 0.3333333333*x[1][0];
+    coordinates[17][1] = 0.6666666667*x[0][1] + 0.3333333333*x[1][1];
+    coordinates[18][0] = 0.3333333333*x[0][0] + 0.6666666667*x[1][0];
+    coordinates[18][1] = 0.3333333333*x[0][1] + 0.6666666667*x[1][1];
+    coordinates[19][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[19][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[20][0] = x[0][0];
+    coordinates[20][1] = x[0][1];
+    coordinates[21][0] = x[1][0];
+    coordinates[21][1] = x[1][1];
+    coordinates[22][0] = x[2][0];
+    coordinates[22][1] = x[2][1];
+    coordinates[23][0] = 0.6666666667*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[23][1] = 0.6666666667*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[24][0] = 0.3333333333*x[1][0] + 0.6666666667*x[2][0];
+    coordinates[24][1] = 0.3333333333*x[1][1] + 0.6666666667*x[2][1];
+    coordinates[25][0] = 0.3333333333*x[0][0] + 0.6666666667*x[2][0];
+    coordinates[25][1] = 0.3333333333*x[0][1] + 0.6666666667*x[2][1];
+    coordinates[26][0] = 0.6666666667*x[0][0] + 0.3333333333*x[2][0];
+    coordinates[26][1] = 0.6666666667*x[0][1] + 0.3333333333*x[2][1];
+    coordinates[27][0] = 0.6666666667*x[0][0] + 0.3333333333*x[1][0];
+    coordinates[27][1] = 0.6666666667*x[0][1] + 0.3333333333*x[1][1];
+    coordinates[28][0] = 0.3333333333*x[0][0] + 0.6666666667*x[1][0];
+    coordinates[28][1] = 0.3333333333*x[0][1] + 0.6666666667*x[1][1];
+    coordinates[29][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[29][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[30][0] = x[0][0];
+    coordinates[30][1] = x[0][1];
+    coordinates[31][0] = x[1][0];
+    coordinates[31][1] = x[1][1];
+    coordinates[32][0] = x[2][0];
+    coordinates[32][1] = x[2][1];
+    coordinates[33][0] = 0.6666666667*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[33][1] = 0.6666666667*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[34][0] = 0.3333333333*x[1][0] + 0.6666666667*x[2][0];
+    coordinates[34][1] = 0.3333333333*x[1][1] + 0.6666666667*x[2][1];
+    coordinates[35][0] = 0.3333333333*x[0][0] + 0.6666666667*x[2][0];
+    coordinates[35][1] = 0.3333333333*x[0][1] + 0.6666666667*x[2][1];
+    coordinates[36][0] = 0.6666666667*x[0][0] + 0.3333333333*x[2][0];
+    coordinates[36][1] = 0.6666666667*x[0][1] + 0.3333333333*x[2][1];
+    coordinates[37][0] = 0.6666666667*x[0][0] + 0.3333333333*x[1][0];
+    coordinates[37][1] = 0.6666666667*x[0][1] + 0.3333333333*x[1][1];
+    coordinates[38][0] = 0.3333333333*x[0][0] + 0.6666666667*x[1][0];
+    coordinates[38][1] = 0.3333333333*x[0][1] + 0.6666666667*x[1][1];
+    coordinates[39][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[39][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)

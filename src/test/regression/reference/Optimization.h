@@ -1121,7 +1121,29 @@ public:
   virtual void tabulate_coordinates(double **coordinates,
                                     const ufc::cell& c) const
   {
-    throw std::runtime_error("tabulate_coordinates not implemented (in preparation)");
+    // This function is implemented assuming affine mapping!!
+    // Get cell vertices
+    const double * const * x = c.coordinates;
+    coordinates[0][0] = x[0][0];
+    coordinates[0][1] = x[0][1];
+    coordinates[1][0] = x[1][0];
+    coordinates[1][1] = x[1][1];
+    coordinates[2][0] = x[2][0];
+    coordinates[2][1] = x[2][1];
+    coordinates[3][0] = 0.6666666667*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[3][1] = 0.6666666667*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[4][0] = 0.3333333333*x[1][0] + 0.6666666667*x[2][0];
+    coordinates[4][1] = 0.3333333333*x[1][1] + 0.6666666667*x[2][1];
+    coordinates[5][0] = 0.3333333333*x[0][0] + 0.6666666667*x[2][0];
+    coordinates[5][1] = 0.3333333333*x[0][1] + 0.6666666667*x[2][1];
+    coordinates[6][0] = 0.6666666667*x[0][0] + 0.3333333333*x[2][0];
+    coordinates[6][1] = 0.6666666667*x[0][1] + 0.3333333333*x[2][1];
+    coordinates[7][0] = 0.6666666667*x[0][0] + 0.3333333333*x[1][0];
+    coordinates[7][1] = 0.6666666667*x[0][1] + 0.3333333333*x[1][1];
+    coordinates[8][0] = 0.3333333333*x[0][0] + 0.6666666667*x[1][0];
+    coordinates[8][1] = 0.3333333333*x[0][1] + 0.6666666667*x[1][1];
+    coordinates[9][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[9][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -1275,7 +1297,29 @@ public:
   virtual void tabulate_coordinates(double **coordinates,
                                     const ufc::cell& c) const
   {
-    throw std::runtime_error("tabulate_coordinates not implemented (in preparation)");
+    // This function is implemented assuming affine mapping!!
+    // Get cell vertices
+    const double * const * x = c.coordinates;
+    coordinates[0][0] = x[0][0];
+    coordinates[0][1] = x[0][1];
+    coordinates[1][0] = x[1][0];
+    coordinates[1][1] = x[1][1];
+    coordinates[2][0] = x[2][0];
+    coordinates[2][1] = x[2][1];
+    coordinates[3][0] = 0.6666666667*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[3][1] = 0.6666666667*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[4][0] = 0.3333333333*x[1][0] + 0.6666666667*x[2][0];
+    coordinates[4][1] = 0.3333333333*x[1][1] + 0.6666666667*x[2][1];
+    coordinates[5][0] = 0.3333333333*x[0][0] + 0.6666666667*x[2][0];
+    coordinates[5][1] = 0.3333333333*x[0][1] + 0.6666666667*x[2][1];
+    coordinates[6][0] = 0.6666666667*x[0][0] + 0.3333333333*x[2][0];
+    coordinates[6][1] = 0.6666666667*x[0][1] + 0.3333333333*x[2][1];
+    coordinates[7][0] = 0.6666666667*x[0][0] + 0.3333333333*x[1][0];
+    coordinates[7][1] = 0.6666666667*x[0][1] + 0.3333333333*x[1][1];
+    coordinates[8][0] = 0.3333333333*x[0][0] + 0.6666666667*x[1][0];
+    coordinates[8][1] = 0.3333333333*x[0][1] + 0.6666666667*x[1][1];
+    coordinates[9][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[9][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -2682,7 +2726,29 @@ public:
   virtual void tabulate_coordinates(double **coordinates,
                                     const ufc::cell& c) const
   {
-    throw std::runtime_error("tabulate_coordinates not implemented (in preparation)");
+    // This function is implemented assuming affine mapping!!
+    // Get cell vertices
+    const double * const * x = c.coordinates;
+    coordinates[0][0] = x[0][0];
+    coordinates[0][1] = x[0][1];
+    coordinates[1][0] = x[1][0];
+    coordinates[1][1] = x[1][1];
+    coordinates[2][0] = x[2][0];
+    coordinates[2][1] = x[2][1];
+    coordinates[3][0] = 0.6666666667*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[3][1] = 0.6666666667*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[4][0] = 0.3333333333*x[1][0] + 0.6666666667*x[2][0];
+    coordinates[4][1] = 0.3333333333*x[1][1] + 0.6666666667*x[2][1];
+    coordinates[5][0] = 0.3333333333*x[0][0] + 0.6666666667*x[2][0];
+    coordinates[5][1] = 0.3333333333*x[0][1] + 0.6666666667*x[2][1];
+    coordinates[6][0] = 0.6666666667*x[0][0] + 0.3333333333*x[2][0];
+    coordinates[6][1] = 0.6666666667*x[0][1] + 0.3333333333*x[2][1];
+    coordinates[7][0] = 0.6666666667*x[0][0] + 0.3333333333*x[1][0];
+    coordinates[7][1] = 0.6666666667*x[0][1] + 0.3333333333*x[1][1];
+    coordinates[8][0] = 0.3333333333*x[0][0] + 0.6666666667*x[1][0];
+    coordinates[8][1] = 0.3333333333*x[0][1] + 0.6666666667*x[1][1];
+    coordinates[9][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[9][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -2836,7 +2902,29 @@ public:
   virtual void tabulate_coordinates(double **coordinates,
                                     const ufc::cell& c) const
   {
-    throw std::runtime_error("tabulate_coordinates not implemented (in preparation)");
+    // This function is implemented assuming affine mapping!!
+    // Get cell vertices
+    const double * const * x = c.coordinates;
+    coordinates[0][0] = x[0][0];
+    coordinates[0][1] = x[0][1];
+    coordinates[1][0] = x[1][0];
+    coordinates[1][1] = x[1][1];
+    coordinates[2][0] = x[2][0];
+    coordinates[2][1] = x[2][1];
+    coordinates[3][0] = 0.6666666667*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[3][1] = 0.6666666667*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[4][0] = 0.3333333333*x[1][0] + 0.6666666667*x[2][0];
+    coordinates[4][1] = 0.3333333333*x[1][1] + 0.6666666667*x[2][1];
+    coordinates[5][0] = 0.3333333333*x[0][0] + 0.6666666667*x[2][0];
+    coordinates[5][1] = 0.3333333333*x[0][1] + 0.6666666667*x[2][1];
+    coordinates[6][0] = 0.6666666667*x[0][0] + 0.3333333333*x[2][0];
+    coordinates[6][1] = 0.6666666667*x[0][1] + 0.3333333333*x[2][1];
+    coordinates[7][0] = 0.6666666667*x[0][0] + 0.3333333333*x[1][0];
+    coordinates[7][1] = 0.6666666667*x[0][1] + 0.3333333333*x[1][1];
+    coordinates[8][0] = 0.3333333333*x[0][0] + 0.6666666667*x[1][0];
+    coordinates[8][1] = 0.3333333333*x[0][1] + 0.6666666667*x[1][1];
+    coordinates[9][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
+    coordinates[9][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
