@@ -2126,14 +2126,14 @@ public:
     const double J_22 = x[3][2] - x[0][2];
       
     // Compute sub determinants
-    const double d00 = J_11*J_22 - J_12*J_21;
+    const double d_00 = J_11*J_22 - J_12*J_21;
     
-    const double d10 = J_02*J_21 - J_01*J_22;
+    const double d_10 = J_02*J_21 - J_01*J_22;
     
-    const double d20 = J_01*J_12 - J_02*J_11;
+    const double d_20 = J_01*J_12 - J_02*J_11;
       
     // Compute determinant of Jacobian
-    double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    double detJ = J_00*d_00 + J_10*d_10 + J_20*d_20;
       
     // Compute inverse of Jacobian
     

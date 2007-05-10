@@ -1,14 +1,18 @@
+# Copyright (C) 2007 Anders Logg (logg@simula.no)
+# Licensed under the GNU GPL Version 2
+#
+# Test form for scalar and vector constants.
+#
+# Compile this form with FFC: ffc Poisson.form
+
 element = FiniteElement("Lagrange", "triangle", 1)
 
 v = TestFunction(element)
 u = TrialFunction(element)
 f = Function(element)
 
+c = Constant("triangle")
+d = VectorConstant("triangle")
 
-
-
-c = OldConstant()
-
-print c
-
-a = (1/c)*dot(grad(v), grad(u))*dx
+a = c*dot(grad(v), grad(u))*dx
+L = dot(d, grad(v))*dx

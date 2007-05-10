@@ -9222,31 +9222,31 @@ public:
     const double J_22 = x[3][2] - x[0][2];
       
     // Compute sub determinants
-    const double d00 = J_11*J_22 - J_12*J_21;
-    const double d01 = J_12*J_20 - J_10*J_22;
-    const double d02 = J_10*J_21 - J_11*J_20;
+    const double d_00 = J_11*J_22 - J_12*J_21;
+    const double d_01 = J_12*J_20 - J_10*J_22;
+    const double d_02 = J_10*J_21 - J_11*J_20;
     
-    const double d10 = J_02*J_21 - J_01*J_22;
-    const double d11 = J_00*J_22 - J_02*J_20;
-    const double d12 = J_01*J_20 - J_00*J_21;
+    const double d_10 = J_02*J_21 - J_01*J_22;
+    const double d_11 = J_00*J_22 - J_02*J_20;
+    const double d_12 = J_01*J_20 - J_00*J_21;
     
-    const double d20 = J_01*J_12 - J_02*J_11;
-    const double d21 = J_02*J_10 - J_00*J_12;
-    const double d22 = J_00*J_11 - J_01*J_10;
+    const double d_20 = J_01*J_12 - J_02*J_11;
+    const double d_21 = J_02*J_10 - J_00*J_12;
+    const double d_22 = J_00*J_11 - J_01*J_10;
       
     // Compute determinant of Jacobian
-    double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    double detJ = J_00*d_00 + J_10*d_10 + J_20*d_20;
       
     // Compute inverse of Jacobian
-    const double Jinv_00 = d00 / detJ;
-    const double Jinv_01 = d10 / detJ;
-    const double Jinv_02 = d20 / detJ;
-    const double Jinv_10 = d01 / detJ;
-    const double Jinv_11 = d11 / detJ;
-    const double Jinv_12 = d21 / detJ;
-    const double Jinv_20 = d02 / detJ;
-    const double Jinv_21 = d12 / detJ;
-    const double Jinv_22 = d22 / detJ;
+    const double Jinv_00 = d_00 / detJ;
+    const double Jinv_01 = d_10 / detJ;
+    const double Jinv_02 = d_20 / detJ;
+    const double Jinv_10 = d_01 / detJ;
+    const double Jinv_11 = d_11 / detJ;
+    const double Jinv_12 = d_21 / detJ;
+    const double Jinv_20 = d_02 / detJ;
+    const double Jinv_21 = d_12 / detJ;
+    const double Jinv_22 = d_22 / detJ;
     
     // Take absolute value of determinant
     detJ = std::abs(detJ);

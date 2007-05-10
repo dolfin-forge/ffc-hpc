@@ -3289,22 +3289,22 @@ public:
     const double G14_3_1 = det*w[0][3]*Jinv0_11;
     const double G15_3_0 = det*w[0][3]*Jinv1_01;
     const double G15_3_1 = det*w[0][3]*Jinv1_11;
-    const double G16_0_0_0 = det*c0*w[1][0]*w[0][0]*w[0][0];
-    const double G17_0_0_2 = det*c0*w[1][0]*w[0][0]*w[0][2];
-    const double G18_0_2_0 = det*c0*w[1][0]*w[0][2]*w[0][0];
-    const double G19_0_2_2 = det*c0*w[1][0]*w[0][2]*w[0][2];
-    const double G20_0_1_1 = det*c0*w[1][0]*w[0][1]*w[0][1];
-    const double G21_0_1_3 = det*c0*w[1][0]*w[0][1]*w[0][3];
-    const double G22_0_3_1 = det*c0*w[1][0]*w[0][3]*w[0][1];
-    const double G23_0_3_3 = det*c0*w[1][0]*w[0][3]*w[0][3];
-    const double G24_1_0_0 = det*c0*w[1][1]*w[0][0]*w[0][0];
-    const double G25_1_0_2 = det*c0*w[1][1]*w[0][0]*w[0][2];
-    const double G26_1_2_0 = det*c0*w[1][1]*w[0][2]*w[0][0];
-    const double G27_1_2_2 = det*c0*w[1][1]*w[0][2]*w[0][2];
-    const double G28_1_1_1 = det*c0*w[1][1]*w[0][1]*w[0][1];
-    const double G29_1_1_3 = det*c0*w[1][1]*w[0][1]*w[0][3];
-    const double G30_1_3_1 = det*c0*w[1][1]*w[0][3]*w[0][1];
-    const double G31_1_3_3 = det*c0*w[1][1]*w[0][3]*w[0][3];
+    const double G16_0_0_0 = det*w[1][0]*w[0][0]*w[0][0];
+    const double G17_0_0_2 = det*w[1][0]*w[0][0]*w[0][2];
+    const double G18_0_2_0 = det*w[1][0]*w[0][2]*w[0][0];
+    const double G19_0_2_2 = det*w[1][0]*w[0][2]*w[0][2];
+    const double G20_0_1_1 = det*w[1][0]*w[0][1]*w[0][1];
+    const double G21_0_1_3 = det*w[1][0]*w[0][1]*w[0][3];
+    const double G22_0_3_1 = det*w[1][0]*w[0][3]*w[0][1];
+    const double G23_0_3_3 = det*w[1][0]*w[0][3]*w[0][3];
+    const double G24_1_0_0 = det*w[1][1]*w[0][0]*w[0][0];
+    const double G25_1_0_2 = det*w[1][1]*w[0][0]*w[0][2];
+    const double G26_1_2_0 = det*w[1][1]*w[0][2]*w[0][0];
+    const double G27_1_2_2 = det*w[1][1]*w[0][2]*w[0][2];
+    const double G28_1_1_1 = det*w[1][1]*w[0][1]*w[0][1];
+    const double G29_1_1_3 = det*w[1][1]*w[0][1]*w[0][3];
+    const double G30_1_3_1 = det*w[1][1]*w[0][3]*w[0][1];
+    const double G31_1_3_3 = det*w[1][1]*w[0][3]*w[0][3];
     
     // Compute element tensor for all facet-facet combinations
     switch ( facet0 )
@@ -3705,7 +3705,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "(dXa0/dx0)(dXa1/dx0) | ((d/dXa0)vi0)*((d/dXa1)vi1)*dX(0) + (dXa0/dx1)(dXa1/dx1) | ((d/dXa0)vi0)*((d/dXa1)vi1)*dX(0) + -0.5w0_a1(dXa0/dx0)(+) | ((d/dXa0)vi0(+))*vi1(+)*va1[0](+)*dS(0) + -0.5w0_a1(dXa0/dx0)(+) | ((d/dXa0)vi0(+))*vi1(-)*va1[0](-)*dS(0) + -0.5w0_a1(dXa0/dx0)(-) | ((d/dXa0)vi0(-))*vi1(+)*va1[0](+)*dS(0) + -0.5w0_a1(dXa0/dx0)(-) | ((d/dXa0)vi0(-))*vi1(-)*va1[0](-)*dS(0) + -0.5w0_a1(dXa0/dx1)(+) | ((d/dXa0)vi0(+))*vi1(+)*va1[1](+)*dS(0) + -0.5w0_a1(dXa0/dx1)(+) | ((d/dXa0)vi0(+))*vi1(-)*va1[1](-)*dS(0) + -0.5w0_a1(dXa0/dx1)(-) | ((d/dXa0)vi0(-))*vi1(+)*va1[1](+)*dS(0) + -0.5w0_a1(dXa0/dx1)(-) | ((d/dXa0)vi0(-))*vi1(-)*va1[1](-)*dS(0) + -0.5w0_a0(dXa1/dx0)(+) | vi0(+)*va0[0](+)*((d/dXa1)vi1(+))*dS(0) + -0.5w0_a0(dXa1/dx0)(-) | vi0(+)*va0[0](+)*((d/dXa1)vi1(-))*dS(0) + -0.5w0_a0(dXa1/dx0)(+) | vi0(-)*va0[0](-)*((d/dXa1)vi1(+))*dS(0) + -0.5w0_a0(dXa1/dx0)(-) | vi0(-)*va0[0](-)*((d/dXa1)vi1(-))*dS(0) + -0.5w0_a0(dXa1/dx1)(+) | vi0(+)*va0[1](+)*((d/dXa1)vi1(+))*dS(0) + -0.5w0_a0(dXa1/dx1)(-) | vi0(+)*va0[1](+)*((d/dXa1)vi1(-))*dS(0) + -0.5w0_a0(dXa1/dx1)(+) | vi0(-)*va0[1](-)*((d/dXa1)vi1(+))*dS(0) + -0.5w0_a0(dXa1/dx1)(-) | vi0(-)*va0[1](-)*((d/dXa1)vi1(-))*dS(0) + 0.5c0w1_a0w0_a1w0_a2 | va0(+)*vi0(+)*va1[0](+)*vi1(+)*va2[0](+)*dS(0) + 0.5c0w1_a0w0_a1w0_a2 | va0(+)*vi0(+)*va1[0](+)*vi1(-)*va2[0](-)*dS(0) + 0.5c0w1_a0w0_a1w0_a2 | va0(+)*vi0(-)*va1[0](-)*vi1(+)*va2[0](+)*dS(0) + 0.5c0w1_a0w0_a1w0_a2 | va0(+)*vi0(-)*va1[0](-)*vi1(-)*va2[0](-)*dS(0) + 0.5c0w1_a0w0_a1w0_a2 | va0(+)*vi0(+)*va1[1](+)*vi1(+)*va2[1](+)*dS(0) + 0.5c0w1_a0w0_a1w0_a2 | va0(+)*vi0(+)*va1[1](+)*vi1(-)*va2[1](-)*dS(0) + 0.5c0w1_a0w0_a1w0_a2 | va0(+)*vi0(-)*va1[1](-)*vi1(+)*va2[1](+)*dS(0) + 0.5c0w1_a0w0_a1w0_a2 | va0(+)*vi0(-)*va1[1](-)*vi1(-)*va2[1](-)*dS(0) + 0.5c0w1_a0w0_a1w0_a2 | va0(-)*vi0(+)*va1[0](+)*vi1(+)*va2[0](+)*dS(0) + 0.5c0w1_a0w0_a1w0_a2 | va0(-)*vi0(+)*va1[0](+)*vi1(-)*va2[0](-)*dS(0) + 0.5c0w1_a0w0_a1w0_a2 | va0(-)*vi0(-)*va1[0](-)*vi1(+)*va2[0](+)*dS(0) + 0.5c0w1_a0w0_a1w0_a2 | va0(-)*vi0(-)*va1[0](-)*vi1(-)*va2[0](-)*dS(0) + 0.5c0w1_a0w0_a1w0_a2 | va0(-)*vi0(+)*va1[1](+)*vi1(+)*va2[1](+)*dS(0) + 0.5c0w1_a0w0_a1w0_a2 | va0(-)*vi0(+)*va1[1](+)*vi1(-)*va2[1](-)*dS(0) + 0.5c0w1_a0w0_a1w0_a2 | va0(-)*vi0(-)*va1[1](-)*vi1(+)*va2[1](+)*dS(0) + 0.5c0w1_a0w0_a1w0_a2 | va0(-)*vi0(-)*va1[1](-)*vi1(-)*va2[1](-)*dS(0)";
+    return "(dXa0/dx0)(dXa1/dx0) | ((d/dXa0)vi0)*((d/dXa1)vi1)*dX(0) + (dXa0/dx1)(dXa1/dx1) | ((d/dXa0)vi0)*((d/dXa1)vi1)*dX(0) + -0.5w0_a1(dXa0/dx0)(+) | ((d/dXa0)vi0(+))*vi1(+)*va1[0](+)*dS(0) + -0.5w0_a1(dXa0/dx0)(+) | ((d/dXa0)vi0(+))*vi1(-)*va1[0](-)*dS(0) + -0.5w0_a1(dXa0/dx0)(-) | ((d/dXa0)vi0(-))*vi1(+)*va1[0](+)*dS(0) + -0.5w0_a1(dXa0/dx0)(-) | ((d/dXa0)vi0(-))*vi1(-)*va1[0](-)*dS(0) + -0.5w0_a1(dXa0/dx1)(+) | ((d/dXa0)vi0(+))*vi1(+)*va1[1](+)*dS(0) + -0.5w0_a1(dXa0/dx1)(+) | ((d/dXa0)vi0(+))*vi1(-)*va1[1](-)*dS(0) + -0.5w0_a1(dXa0/dx1)(-) | ((d/dXa0)vi0(-))*vi1(+)*va1[1](+)*dS(0) + -0.5w0_a1(dXa0/dx1)(-) | ((d/dXa0)vi0(-))*vi1(-)*va1[1](-)*dS(0) + -0.5w0_a0(dXa1/dx0)(+) | vi0(+)*va0[0](+)*((d/dXa1)vi1(+))*dS(0) + -0.5w0_a0(dXa1/dx0)(-) | vi0(+)*va0[0](+)*((d/dXa1)vi1(-))*dS(0) + -0.5w0_a0(dXa1/dx0)(+) | vi0(-)*va0[0](-)*((d/dXa1)vi1(+))*dS(0) + -0.5w0_a0(dXa1/dx0)(-) | vi0(-)*va0[0](-)*((d/dXa1)vi1(-))*dS(0) + -0.5w0_a0(dXa1/dx1)(+) | vi0(+)*va0[1](+)*((d/dXa1)vi1(+))*dS(0) + -0.5w0_a0(dXa1/dx1)(-) | vi0(+)*va0[1](+)*((d/dXa1)vi1(-))*dS(0) + -0.5w0_a0(dXa1/dx1)(+) | vi0(-)*va0[1](-)*((d/dXa1)vi1(+))*dS(0) + -0.5w0_a0(dXa1/dx1)(-) | vi0(-)*va0[1](-)*((d/dXa1)vi1(-))*dS(0) + 0.5w1_a0w0_a1w0_a2 | va0(+)*vi0(+)*va1[0](+)*vi1(+)*va2[0](+)*dS(0) + 0.5w1_a0w0_a1w0_a2 | va0(+)*vi0(+)*va1[0](+)*vi1(-)*va2[0](-)*dS(0) + 0.5w1_a0w0_a1w0_a2 | va0(+)*vi0(-)*va1[0](-)*vi1(+)*va2[0](+)*dS(0) + 0.5w1_a0w0_a1w0_a2 | va0(+)*vi0(-)*va1[0](-)*vi1(-)*va2[0](-)*dS(0) + 0.5w1_a0w0_a1w0_a2 | va0(+)*vi0(+)*va1[1](+)*vi1(+)*va2[1](+)*dS(0) + 0.5w1_a0w0_a1w0_a2 | va0(+)*vi0(+)*va1[1](+)*vi1(-)*va2[1](-)*dS(0) + 0.5w1_a0w0_a1w0_a2 | va0(+)*vi0(-)*va1[1](-)*vi1(+)*va2[1](+)*dS(0) + 0.5w1_a0w0_a1w0_a2 | va0(+)*vi0(-)*va1[1](-)*vi1(-)*va2[1](-)*dS(0) + 0.5w1_a0w0_a1w0_a2 | va0(-)*vi0(+)*va1[0](+)*vi1(+)*va2[0](+)*dS(0) + 0.5w1_a0w0_a1w0_a2 | va0(-)*vi0(+)*va1[0](+)*vi1(-)*va2[0](-)*dS(0) + 0.5w1_a0w0_a1w0_a2 | va0(-)*vi0(-)*va1[0](-)*vi1(+)*va2[0](+)*dS(0) + 0.5w1_a0w0_a1w0_a2 | va0(-)*vi0(-)*va1[0](-)*vi1(-)*va2[0](-)*dS(0) + 0.5w1_a0w0_a1w0_a2 | va0(-)*vi0(+)*va1[1](+)*vi1(+)*va2[1](+)*dS(0) + 0.5w1_a0w0_a1w0_a2 | va0(-)*vi0(+)*va1[1](+)*vi1(-)*va2[1](-)*dS(0) + 0.5w1_a0w0_a1w0_a2 | va0(-)*vi0(-)*va1[1](-)*vi1(+)*va2[1](+)*dS(0) + 0.5w1_a0w0_a1w0_a2 | va0(-)*vi0(-)*va1[1](-)*vi1(-)*va2[1](-)*dS(0)";
   }
 
   /// Return the rank of the global tensor (r)
