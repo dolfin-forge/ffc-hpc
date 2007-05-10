@@ -17,5 +17,7 @@ d = VectorConstant("triangle")
 print c
 print isinstance(c, Form)
 
-a = (1/c)*dot(grad(v), grad(u))*dx
-L = dot(d, grad(v))*dx
+a = sqrt(1/abs(1/c))*dot(grad(v), grad(u))*dx
+print a
+
+#L = dot(d, grad(v))*dx

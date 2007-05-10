@@ -1097,17 +1097,20 @@ public:
     // Set scale factor
     const double det = detJ;
     
+    // Compute coefficients
+    const double c0_0_0_0 = w[0][0];
+    
     // Compute geometry tensors
-    const double G0_0 = det*w[0][0];
-    const double G1_0 = det*w[1][0];
-    const double G1_1 = det*w[1][1];
-    const double G1_2 = det*w[1][2];
-    const double G2_0 = det*w[2][0];
-    const double G2_1 = det*w[2][1];
-    const double G2_2 = det*w[2][2];
-    const double G2_3 = det*w[2][3];
-    const double G2_4 = det*w[2][4];
-    const double G2_5 = det*w[2][5];
+    const double G0_0 = det*c0_0_0_0;
+    const double G1_0 = det*c1_1_0_0;
+    const double G1_1 = det*c1_1_0_1;
+    const double G1_2 = det*c1_1_0_2;
+    const double G2_0 = det*c2_2_0_0;
+    const double G2_1 = det*c2_2_0_1;
+    const double G2_2 = det*c2_2_0_2;
+    const double G2_3 = det*c2_2_0_3;
+    const double G2_4 = det*c2_2_0_4;
+    const double G2_5 = det*c2_2_0_5;
     
     // Compute element tensor
     A[0] = 0.1666666667*G0_0 + 0.08333333333*G1_0 + 0.04166666667*G1_1 + 0.04166666667*G1_2 + 0.01666666667*G2_0 - 0.008333333333*G2_1 - 0.008333333333*G2_2 + 0.03333333333*G2_3 + 0.06666666667*G2_4 + 0.06666666667*G2_5;
