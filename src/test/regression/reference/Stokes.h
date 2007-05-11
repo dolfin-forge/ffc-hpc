@@ -7054,14 +7054,14 @@ public:
     const double det = detJ;
     
     // Compute geometry tensors
-    const double G0_0_0 = det*Jinv_00*Jinv_00 + det*Jinv_01*Jinv_01;
-    const double G0_0_1 = det*Jinv_00*Jinv_10 + det*Jinv_01*Jinv_11;
-    const double G0_1_0 = det*Jinv_10*Jinv_00 + det*Jinv_11*Jinv_01;
-    const double G0_1_1 = det*Jinv_10*Jinv_10 + det*Jinv_11*Jinv_11;
-    const double G1_0_0 = det*Jinv_00*Jinv_00 + det*Jinv_01*Jinv_01;
-    const double G1_0_1 = det*Jinv_00*Jinv_10 + det*Jinv_01*Jinv_11;
-    const double G1_1_0 = det*Jinv_10*Jinv_00 + det*Jinv_11*Jinv_01;
-    const double G1_1_1 = det*Jinv_10*Jinv_10 + det*Jinv_11*Jinv_11;
+    const double G0_0_0 = det*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01);
+    const double G0_0_1 = det*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11);
+    const double G0_1_0 = det*(Jinv_10*Jinv_00 + Jinv_11*Jinv_01);
+    const double G0_1_1 = det*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11);
+    const double G1_0_0 = det*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01);
+    const double G1_0_1 = det*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11);
+    const double G1_1_0 = det*(Jinv_10*Jinv_00 + Jinv_11*Jinv_01);
+    const double G1_1_1 = det*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11);
     const double G2_0 = det*Jinv_00;
     const double G2_1 = det*Jinv_10;
     const double G3_0 = det*Jinv_01;

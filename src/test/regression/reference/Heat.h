@@ -2114,18 +2114,18 @@ public:
     
     // Compute geometry tensors
     const double G0_ = det;
-    const double G1_0_0_0_0 = det*c1_1_0_0*c0_1_1_0*Jinv_00*Jinv_00 + det*c1_2_0_0*c0_2_1_0*Jinv_01*Jinv_01;
-    const double G1_0_0_0_1 = det*c1_1_0_0*c0_1_1_0*Jinv_00*Jinv_10 + det*c1_2_0_0*c0_2_1_0*Jinv_01*Jinv_11;
-    const double G1_0_0_1_0 = det*c1_1_0_0*c0_1_1_0*Jinv_10*Jinv_00 + det*c1_2_0_0*c0_2_1_0*Jinv_11*Jinv_01;
-    const double G1_0_0_1_1 = det*c1_1_0_0*c0_1_1_0*Jinv_10*Jinv_10 + det*c1_2_0_0*c0_2_1_0*Jinv_11*Jinv_11;
-    const double G1_0_1_0_0 = det*c1_1_0_0*c0_1_1_1*Jinv_00*Jinv_00 + det*c1_2_0_0*c0_2_1_1*Jinv_01*Jinv_01;
-    const double G1_0_1_0_1 = det*c1_1_0_0*c0_1_1_1*Jinv_00*Jinv_10 + det*c1_2_0_0*c0_2_1_1*Jinv_01*Jinv_11;
-    const double G1_0_1_1_0 = det*c1_1_0_0*c0_1_1_1*Jinv_10*Jinv_00 + det*c1_2_0_0*c0_2_1_1*Jinv_11*Jinv_01;
-    const double G1_0_1_1_1 = det*c1_1_0_0*c0_1_1_1*Jinv_10*Jinv_10 + det*c1_2_0_0*c0_2_1_1*Jinv_11*Jinv_11;
-    const double G1_0_2_0_0 = det*c1_1_0_0*c0_1_1_2*Jinv_00*Jinv_00 + det*c1_2_0_0*c0_2_1_2*Jinv_01*Jinv_01;
-    const double G1_0_2_0_1 = det*c1_1_0_0*c0_1_1_2*Jinv_00*Jinv_10 + det*c1_2_0_0*c0_2_1_2*Jinv_01*Jinv_11;
-    const double G1_0_2_1_0 = det*c1_1_0_0*c0_1_1_2*Jinv_10*Jinv_00 + det*c1_2_0_0*c0_2_1_2*Jinv_11*Jinv_01;
-    const double G1_0_2_1_1 = det*c1_1_0_0*c0_1_1_2*Jinv_10*Jinv_10 + det*c1_2_0_0*c0_2_1_2*Jinv_11*Jinv_11;
+    const double G1_0_0_0_0 = det*(c1_1_0_0*c0_1_1_0*Jinv_00*Jinv_00 + c1_2_0_0*c0_2_1_0*Jinv_01*Jinv_01);
+    const double G1_0_0_0_1 = det*(c1_1_0_0*c0_1_1_0*Jinv_00*Jinv_10 + c1_2_0_0*c0_2_1_0*Jinv_01*Jinv_11);
+    const double G1_0_0_1_0 = det*(c1_1_0_0*c0_1_1_0*Jinv_10*Jinv_00 + c1_2_0_0*c0_2_1_0*Jinv_11*Jinv_01);
+    const double G1_0_0_1_1 = det*(c1_1_0_0*c0_1_1_0*Jinv_10*Jinv_10 + c1_2_0_0*c0_2_1_0*Jinv_11*Jinv_11);
+    const double G1_0_1_0_0 = det*(c1_1_0_0*c0_1_1_1*Jinv_00*Jinv_00 + c1_2_0_0*c0_2_1_1*Jinv_01*Jinv_01);
+    const double G1_0_1_0_1 = det*(c1_1_0_0*c0_1_1_1*Jinv_00*Jinv_10 + c1_2_0_0*c0_2_1_1*Jinv_01*Jinv_11);
+    const double G1_0_1_1_0 = det*(c1_1_0_0*c0_1_1_1*Jinv_10*Jinv_00 + c1_2_0_0*c0_2_1_1*Jinv_11*Jinv_01);
+    const double G1_0_1_1_1 = det*(c1_1_0_0*c0_1_1_1*Jinv_10*Jinv_10 + c1_2_0_0*c0_2_1_1*Jinv_11*Jinv_11);
+    const double G1_0_2_0_0 = det*(c1_1_0_0*c0_1_1_2*Jinv_00*Jinv_00 + c1_2_0_0*c0_2_1_2*Jinv_01*Jinv_01);
+    const double G1_0_2_0_1 = det*(c1_1_0_0*c0_1_1_2*Jinv_00*Jinv_10 + c1_2_0_0*c0_2_1_2*Jinv_01*Jinv_11);
+    const double G1_0_2_1_0 = det*(c1_1_0_0*c0_1_1_2*Jinv_10*Jinv_00 + c1_2_0_0*c0_2_1_2*Jinv_11*Jinv_01);
+    const double G1_0_2_1_1 = det*(c1_1_0_0*c0_1_1_2*Jinv_10*Jinv_10 + c1_2_0_0*c0_2_1_2*Jinv_11*Jinv_11);
     
     // Compute element tensor
     A[0] = 0.08333333333*G0_ + 0.1666666667*G1_0_0_0_0 + 0.1666666667*G1_0_0_0_1 + 0.1666666667*G1_0_0_1_0 + 0.1666666667*G1_0_0_1_1 + 0.1666666667*G1_0_1_0_0 + 0.1666666667*G1_0_1_0_1 + 0.1666666667*G1_0_1_1_0 + 0.1666666667*G1_0_1_1_1 + 0.1666666667*G1_0_2_0_0 + 0.1666666667*G1_0_2_0_1 + 0.1666666667*G1_0_2_1_0 + 0.1666666667*G1_0_2_1_1;

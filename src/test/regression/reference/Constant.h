@@ -1585,10 +1585,10 @@ public:
     const double c0_1_0_0 = w[0][0];
     
     // Compute geometry tensors
-    const double G0_0_0_0 = det*c0_0_0_0*Jinv_00*Jinv_00 + det*c0_1_0_0*Jinv_01*Jinv_01;
-    const double G0_0_0_1 = det*c0_0_0_0*Jinv_00*Jinv_10 + det*c0_1_0_0*Jinv_01*Jinv_11;
-    const double G0_0_1_0 = det*c0_0_0_0*Jinv_10*Jinv_00 + det*c0_1_0_0*Jinv_11*Jinv_01;
-    const double G0_0_1_1 = det*c0_0_0_0*Jinv_10*Jinv_10 + det*c0_1_0_0*Jinv_11*Jinv_11;
+    const double G0_0_0_0 = det*(c0_0_0_0*Jinv_00*Jinv_00 + c0_1_0_0*Jinv_01*Jinv_01);
+    const double G0_0_0_1 = det*(c0_0_0_0*Jinv_00*Jinv_10 + c0_1_0_0*Jinv_01*Jinv_11);
+    const double G0_0_1_0 = det*(c0_0_0_0*Jinv_10*Jinv_00 + c0_1_0_0*Jinv_11*Jinv_01);
+    const double G0_0_1_1 = det*(c0_0_0_0*Jinv_10*Jinv_10 + c0_1_0_0*Jinv_11*Jinv_11);
     
     // Compute element tensor
     A[0] = 0.5*G0_0_0_0 + 0.5*G0_0_0_1 + 0.5*G0_0_1_0 + 0.5*G0_0_1_1;
