@@ -364,6 +364,7 @@ public:
                                          const double* dof_values,
                                          const ufc::cell& c) const
   {
+    // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
     vertex_values[1] = dof_values[1];
     vertex_values[2] = dof_values[2];
@@ -739,6 +740,7 @@ public:
                                          const double* dof_values,
                                          const ufc::cell& c) const
   {
+    // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
     vertex_values[1] = dof_values[1];
     vertex_values[2] = dof_values[2];
@@ -1114,6 +1116,7 @@ public:
                                          const double* dof_values,
                                          const ufc::cell& c) const
   {
+    // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
     vertex_values[1] = dof_values[1];
     vertex_values[2] = dof_values[2];
@@ -1489,6 +1492,7 @@ public:
                                          const double* dof_values,
                                          const ufc::cell& c) const
   {
+    // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
     vertex_values[1] = dof_values[1];
     vertex_values[2] = dof_values[2];
