@@ -5,14 +5,12 @@
 \ffc{} uses a flexible and extensible language to define and process
 multilinear forms. In this chapter, we give the details of this form
 language and present a number of examples to illustrate the use of the
-form language in applications.
+form language in applications in the next section
 
 %------------------------------------------------------------------------------
 \section{Overview}
 
-A form is expressed using a combination of basic data types and
-operators. \ffc{}
-compiles a given multilinear form
+\ffc{} compiles a given multilinear form
 \begin{equation}
   a : V_h^1 \times V_h^2 \times \cdots \times V_h^r \rightarrow \R
 \end{equation}
@@ -24,7 +22,7 @@ into code that can be used to compute the corresponding tensor
 In the form language, a multilinear form is defined by first
 specifying the set of function spaces,
 $V_h^1, V_h^2, \ldots, V_h^r$, and then expressing the multilinear form in
-terms of the basis functions of these functions spaces.
+terms of the basis functions of these function spaces.
 
 A function space is defined in the form language through a
 \texttt{FiniteElement}, and a corresponding basis function is
@@ -32,32 +30,45 @@ represented as a \texttt{BasisFunction}. The following code defines a
 pair of basis functions \texttt{v} and \texttt{U} for a first-order
 Lagrange finite element on triangles:
 \begin{code}
-element = FiniteElement(``Lagrange'', ``triangle'', 1)
+element = FiniteElement("Lagrange", "triangle", 1)
 v = BasisFunction(element)
-U = BasisFunction(element)
+u = BasisFunction(element)
 \end{code}
 The two basis functions can now be used to define a bilinear form:
 \begin{code}
-a = v*D(U, 0)*dx
+a = v*D(u, 0)*dx
 \end{code}
 corresponding to the mathematical notation
 \begin{equation}
-  a(v, U) = \int_{\Omega} v \, \frac{\partial U}{\partial x_0} \dx.
+  a(v, u) = \int_{\Omega} v \, \frac{\partial u}{\partial x_0} \dx.
 \end{equation}
-Note the order of the argument list of the multilinear form is determined
-by the order in which basis functions are declared, not by the order
-in which they appear in the form. Thus, both \texttt{a = v*D(U, 0)*dx}
-and \texttt{a = D(U, 0)*v*dx} define the same multilinear form.
+Note that the order of the argument list of the multilinear form is
+determined by the order in which basis functions are declared, not by
+the order in which they appear in the form. Thus, both \texttt{a =
+v*D(u, 0)*dx} and \texttt{a = D(u, 0)*v*dx} define the same
+multilinear form.
 
-The arity of a multilinear form is determined by the number of basis
-functions appearing in the definition of the form. Thus,
-\texttt{a = v*U*dx} defines a \textit{bilinear form}, namely
-$a(v, U) = \int_{\Omega} v \, u \dx$, whereas \texttt{L = v*f*dx} defines
-a \textit{linear form}, namely $L(v) = \int_{\Omega} v \, f \dx$.
+The arity (number of arguments) of a multilinear form is determined by
+the number of basis functions appearing in the definition of the
+form. Thus, \texttt{a = v*u*dx} defines a \textit{bilinear form},
+namely $a(v, u) = \int_{\Omega} v \, u \dx$, whereas \texttt{L =
+v*f*dx} defines a \textit{linear form}, namely $L(v) = \int_{\Omega} v
+\, f \dx$.
 
 In the case of a bilinear form, the first of the two basis functions
 is referred to as the \textit{test function} and the second is
-referred to as the \textit{trial function}.
+referred to as the \textit{trial function}. One may optionally use the
+keywords \texttt{TestFunction} and \texttt{TrialFunction} to specify
+the test and trial functions. This has the advantage that the order of
+specification of the two functions does not matter; the test function
+will always be the first argument of a bilinear form and correspond to
+a row in the corresponding assembled matrix. Thus, the example above
+may optionally be specified as follows:
+\begin{code}
+element = FiniteElement("Lagrange", "triangle", 1)
+v = TestFunction(element)
+u = TrialFunction(element)
+\end{code}
 
 Not every expression is a valid multilinear form. The following list
 explains some of the basic rules that must be obeyed in the definition
@@ -103,55 +114,83 @@ of a form.
 
 The data type \texttt{FiniteElement} represents a finite element on a
 triangle or tetrahedron. A \texttt{FiniteElement} is declared by
-specifying the type of element, the underlying shape, the polynomial
-order and, optionally, the number of vector components:
+specifying the finite element family, the underlying shape and the
+polynomial degree:
 \small
 \begin{code}
-element = FiniteElement(type, shape, <degree>, <num\_components>)
+element = FiniteElement(type, shape, degree)
 \end{code}
 \normalsize
 
 The argument \texttt{type} is a string and possible values include:
 \begin{itemize}
 \item
-  \texttt{``Lagrange''}, representing a standard Lagrange
-  finite element for continuous piecewise polynomial functions;
+  \texttt{"Lagrange"} or \texttt{"CG"}, representing standard scalar
+  Lagrange finite elements (continuous piecewise polynomial
+  functions);
 \item
-  \texttt{``Discontinuous Lagrange''}, representing a discontinuous
-  Lagrange finite element for discontinuous piecewise polynomial functions;
+  \texttt{"Discontinuous Lagrange"} or \texttt{"CG"}, representing
+  scalar discontinuous Lagrange finite elements (discontinuous
+  piecewise polynomial functions);
 \item
-  \texttt{``Vector Lagrange''}, representing a standard vector Lagrange
-  finite element for continuous piecewise polynomial vector-valued functions;  
+  \texttt{"Crouzeix-Raviart"} or \texttt{"CR"}, representing scalar
+  Crouzeix--Raviart elements;
 \item
-  \texttt{``Discontinuous vector Lagrange''}, representing a discontinuous
-  Lagrange finite element for discontinuous piecewise polynomial
-  vector-valued functions.
+  \texttt{"Brezzi-Douglas-Marini"} or \texttt{"BDM"}, representing
+  vector-valued Brezzi--Douglas--Marini $H(\mathrm{div})$ elements;
+\item
+  \texttt{"Raviart-Thomas"} or \texttt{"RT"}, representing
+  vector-valued Raviart-Thomas $H(\mathrm{div})$ elements.
 \end{itemize}
 
 The argument \texttt{shape} is a string and possible values include:
 \begin{itemize}
 \item
-  \texttt{``triangle''}, representing a triangle in $\R^2$;
+  \texttt{"triangle"}, representing a triangle in $\R^2$;
 \item
-  \texttt{``tetrahedron''}, representing a tetrahedron in $\R^3$.
+  \texttt{"tetrahedron"}, representing a tetrahedron in $\R^3$.
 \end{itemize}
 
-The argument \texttt{order} is an integer specifying the polynomial
-order of the finite element. Note that the minimal order for Lagrange
-finite elements is one, whereas the minimal order for
+The argument \texttt{degree} is an integer specifying the polynomial
+degree of the finite element. Note that the minimal degree for Lagrange
+finite elements is one, whereas the minimal degree for
 discontinuous Lagrange finite elements is zero.
-
-The argument \texttt{num\_components} is optional and specifies the
-number of vector components for a vector-valued element. If not
-specified, the number of vector components is assumed to be the same
-the dimension $d$ of the underlying shape.
 
 Note that more than one \texttt{FiniteElement} can be declared and
 used in the definition of a form. The following example declares two
 elements, one linear and one quadratic Lagrange finite element:
 \begin{code}
-P1 = FiniteElement(``Lagrange'', ``tetrahedron'', 1)
-P2 = FiniteElement(``Lagrange'', ``tetrahedron'', 2)
+P1 = FiniteElement("Lagrange", "tetrahedron", 1)
+P2 = FiniteElement("Lagrange", "tetrahedron", 2)
+\end{code}
+
+\subsection{\texttt{VectorElement}}
+\index{vector elements}
+\index{\texttt{VectorElement}}
+
+The data type \texttt{VectorElement} represents a vector-valued
+element. Vector-valued elements may be created by repeating any
+finite element (scalar, vector-valued or mixed) a given number of
+times. The following code demonstrates how to create a vector-valued
+cubic Lagrange element on a triangle:
+\begin{code}
+element = VectorElement("Lagrange", "triangle", 3)
+\end{code}
+This will create a vector-valued Lagrange element with two
+components. If the number of components is not specified, it will
+automatically be chosen to be the equal to the cell
+dimension. Optionally, one may also specify the number of vector
+components directly:
+\begin{code}
+element = VectorElement("Lagrange", "triangle", 3, 5)
+\end{code}
+
+Note that vector-valued elements may be created from any given element
+type. Thus, one may create a (nested) vector-valued element with four
+components where each pair of components is a first degree BDM element
+as follows:
+\begin{code}
+element = VectorElement("BDM", "triangle", 1, 2)
 \end{code}
 
 \subsection{\texttt{MixedElement}}
@@ -167,13 +206,26 @@ specifying a \texttt{list} of \texttt{FiniteElement}s:
 mixed_element = FiniteElement([e0, e1, ...])
 \end{code}
 
-Alternatively, a \texttt{MixedElement} can be created as the sum of a sequence of
-\texttt{FiniteElement}s. The following example illustrates how to
+Alternatively, a \texttt{MixedElement} can be created as the sum of a
+pair\footnote{Note that summing more than two elements will create a
+nested mixed element. For example \texttt{e = e0 + e1 + e2} will
+correspond to \texttt{e = MixedElement([MixedElement([e0, e1]), e2])}.}
+of \texttt{FiniteElement}s. The following example illustrates how to
 create a Taylor-Hood element (quadratic velocity and linear pressure):
 \begin{code}
-P2 = FiniteElement("Vector Lagrange", "triangle", 2)
+P2 = VectorElement("Lagrange", "triangle", 2)
 P1 = FiniteElement("Lagrange", "triangle", 1)
 TH = P2 + P1
+\end{code}
+
+Elements may be mixed at arbitrary depth, so mixed elements can be
+used as building blocks for creating new mixed elements. In fact, a
+\texttt{VectorElement} just provides a simple means to create mixed
+elements. Thus, a Taylor--Hood element may also be created as follows:
+\begin{code}
+P2 = FiniteElement("Lagrange", "triangle", 2)
+P1 = FiniteElement("Lagrange", "triangle", 1)
+TH = (P2 + P2) + P1
 \end{code}
 
 \subsection{\texttt{BasisFunction}}
@@ -563,7 +615,7 @@ of $\Omega$.
 A measure for integration over the interior of $\Omega$ is created as
 follows:
 \begin{code}
-dx = Integral(``interior'')
+dx = Integral("interior")
 \end{code}
 If \texttt{v} is a scalar-valued expression, then the integral of
 \texttt{v} over the interior of $\Omega$ is written as \texttt{v*dx}.
@@ -579,7 +631,7 @@ other names or even reuse the variable \texttt{dx} for something else.
 A measure for integration over the boundary of $\Omega$ is created as
 follows:
 \begin{code}
-ds = Integral(``boundary'')
+ds = Integral("boundary")
 \end{code}
 If \texttt{v} is a scalar-valued expression, then the integral of
 \texttt{v} over the boundary of $\Omega$ is written as \texttt{v*ds}.
