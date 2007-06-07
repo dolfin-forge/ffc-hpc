@@ -5413,8 +5413,6 @@ public:
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
   virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   const ufc::mesh& m,
-                                   const ufc::cell& c,
                                    unsigned int facet) const
   {
     switch ( facet )
@@ -5571,8 +5569,6 @@ public:
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
   virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   const ufc::mesh& m,
-                                   const ufc::cell& c,
                                    unsigned int facet) const
   {
     switch ( facet )
@@ -5737,8 +5733,6 @@ public:
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
   virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   const ufc::mesh& m,
-                                   const ufc::cell& c,
                                    unsigned int facet) const
   {
     switch ( facet )
@@ -5921,8 +5915,6 @@ public:
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
   virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   const ufc::mesh& m,
-                                   const ufc::cell& c,
                                    unsigned int facet) const
   {
     switch ( facet )
@@ -6082,8 +6074,6 @@ public:
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
   virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   const ufc::mesh& m,
-                                   const ufc::cell& c,
                                    unsigned int facet) const
   {
     switch ( facet )
@@ -6282,8 +6272,6 @@ public:
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
   virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   const ufc::mesh& m,
-                                   const ufc::cell& c,
                                    unsigned int facet) const
   {
     switch ( facet )
@@ -6440,8 +6428,6 @@ public:
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
   virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   const ufc::mesh& m,
-                                   const ufc::cell& c,
                                    unsigned int facet) const
   {
     switch ( facet )
@@ -6606,8 +6592,6 @@ public:
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
   virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   const ufc::mesh& m,
-                                   const ufc::cell& c,
                                    unsigned int facet) const
   {
     switch ( facet )
@@ -6790,8 +6774,6 @@ public:
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
   virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   const ufc::mesh& m,
-                                   const ufc::cell& c,
                                    unsigned int facet) const
   {
     switch ( facet )
@@ -6951,8 +6933,6 @@ public:
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
   virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   const ufc::mesh& m,
-                                   const ufc::cell& c,
                                    unsigned int facet) const
   {
     switch ( facet )
@@ -11702,8 +11682,6 @@ public:
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
   virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   const ufc::mesh& m,
-                                   const ufc::cell& c,
                                    unsigned int facet) const
   {
     switch ( facet )
@@ -11860,8 +11838,6 @@ public:
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
   virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   const ufc::mesh& m,
-                                   const ufc::cell& c,
                                    unsigned int facet) const
   {
     switch ( facet )
@@ -12026,8 +12002,6 @@ public:
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
   virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   const ufc::mesh& m,
-                                   const ufc::cell& c,
                                    unsigned int facet) const
   {
     switch ( facet )
@@ -12210,8 +12184,6 @@ public:
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
   virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   const ufc::mesh& m,
-                                   const ufc::cell& c,
                                    unsigned int facet) const
   {
     switch ( facet )
@@ -12371,8 +12343,6 @@ public:
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
   virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   const ufc::mesh& m,
-                                   const ufc::cell& c,
                                    unsigned int facet) const
   {
     switch ( facet )
@@ -12571,8 +12541,6 @@ public:
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
   virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   const ufc::mesh& m,
-                                   const ufc::cell& c,
                                    unsigned int facet) const
   {
     switch ( facet )
@@ -12729,8 +12697,6 @@ public:
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
   virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   const ufc::mesh& m,
-                                   const ufc::cell& c,
                                    unsigned int facet) const
   {
     switch ( facet )
@@ -12895,8 +12861,6 @@ public:
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
   virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   const ufc::mesh& m,
-                                   const ufc::cell& c,
                                    unsigned int facet) const
   {
     switch ( facet )
