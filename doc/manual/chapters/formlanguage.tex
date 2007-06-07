@@ -694,11 +694,11 @@ follows:
 \begin{code}
 dx = Integral("cell")
 \end{code}
+
+For convenience, \ffc{} automatically declares the measure
+\texttt{dx} which can be used to define cell integrals.
 If \texttt{v} is a scalar-valued expression, then the integral of
 \texttt{v} over the interior of $\Omega$ is written as \texttt{v*dx}.
-
-For convenience, \ffc{} declares the measure
-\texttt{dx} which can be used to define cell integrals.
 
 \subsection{Exterior facet integrals: \texttt{*ds}}
 \index{boundary measure}
@@ -709,11 +709,11 @@ follows:
 \begin{code}
 ds = Integral("exterior facet")
 \end{code}
-If \texttt{v} is a scalar-valued expression, then the integral of
-\texttt{v} over the boundary of $\Omega$ is written as \texttt{v*ds}.
 
-For convenience, \ffc{} declares the measure
-\texttt{ds} which can be used to define cell integrals.
+For convenience, \ffc{} automatically declares the measure \texttt{ds}
+which can be used to define cell integrals. If \texttt{v} is a
+scalar-valued expression, then the integral of \texttt{v} over the
+boundary of $\Omega$ is written as \texttt{v*ds}.
 
 \subsection{Interior facet integrals: \texttt{*dS}}
 \index{boundary measure}
@@ -724,17 +724,19 @@ follows:
 \begin{code}
 dS = Integral("interior facet")
 \end{code}
+
+For convenience, \ffc{} automatically declares the measure
+\texttt{dS} which can be used to define cell integrals.
 If \texttt{v} is a scalar-valued expression, then the integral of
 \texttt{v} over the interior facets of $\Omega$ is written as \texttt{v*dS}.
-
-For convenience, \ffc{} declares the measure
-\texttt{dS} which can be used to define cell integrals.
 
 \subsection{Multiple integrals}
 
 Integrals over multiple disjoint sub domains of $\Omega$ may be
 defined by specifying an additional argument for the number of the sub
-domain associated with each integral:
+domain associated with each integral. The different measures may then be
+combined to express a form as a sum of integrals over the different
+sub domains.
 \begin{code}
 dx0 = Integral("cell", 0)
 dx1 = Integral("cell", 1)
@@ -772,9 +774,8 @@ a free \texttt{Index}:
 \end{eqnarray}
 
 Index notation is used internally by \ffc{} to represent multilinear
-forms and in most cases, \ffc{} is capable of generating an efficient
-tensor representation of any given expression. However, in some cases
-index notation might generate more efficient code.
+forms and \ffc{} will try to simplify forms by replacing sums with
+index expressions.
 
 %------------------------------------------------------------------------------
 \section{User-defined operators}
@@ -782,7 +783,7 @@ index notation might generate more efficient code.
 \index{user-defined operators}
 
 A user may define new operators, using standard Python syntax. As an
-example, consider the strain operator $\epsilon$ of linear elasticity,
+example, consider the strain-rate operator $\epsilon$ of linear elasticity,
 defined by
 \begin{equation}
   \epsilon(v) = \frac{1}{2} (\nabla v + (\nabla v)^{\top}).
