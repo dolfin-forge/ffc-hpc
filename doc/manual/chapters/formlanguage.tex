@@ -751,6 +751,87 @@ a = ...*dx0 + ...*dx1 + ...*ds0 + ...*ds1 + ...*ds2 + ...*dS0
 \end{code}
 
 %------------------------------------------------------------------------------
+\section{DG operators}
+\index{DG operators}
+\index{discontinuous Galerkin}
+
+\ffc{} provides operators for implementation of discontinuous Galerkin
+methods. These include the evaluation of the jump and average
+of a function (or in general an expression) over the interior facets
+(edges or faces) of a mesh.
+
+\subsection{Restriction: \texttt{v('+')} and \texttt{v('-')}}
+
+When integrating over interior facets (\texttt{*dS}), one may restrict
+expressions to the positive or negative side of the facet:
+\begin{code}
+element = FiniteElement("Discontinuous Lagrange", 
+                        "tetrahedron", 0)
+
+v = TestFunction(element)
+u = TrialFunction(element)
+
+f = Function(element)
+
+a = f('+')*dot(grad(v)('+'), grad(u)('-'))*dS
+\end{code}
+
+Restriction may be applied to functions of any finite element space
+but only have effect when applied to expressions that are
+discontinuous accross facets.
+
+\subsection{Jump: \texttt{jump(v)}}
+
+The operator \texttt{jump} may be used to express the jump of a
+function accross a common facet of two cells. Two versions of the
+\texttt{jump} operator are provided.
+
+If called with only one argument, then the \texttt{jump} operator
+evaluates to the difference between the restrictions of the given
+expression on the positive and negative sides of the facet:
+\begin{equation}
+  \mbox{\texttt{jump(v)}}
+  \leftrightarrow
+  \llbracket v \rrbracket = v^+ - v^-.
+\end{equation}
+If the expression \texttt{v} is scalar, then \texttt{jump(v)} will
+also be scalar, and if \texttt{v} is vector-valued, then \texttt{jump(v)}
+will also be vector-valued.
+
+If called with two arguments, \texttt{jump(v, n)} evaluates to the
+jump in \texttt{v} weighted by \texttt{n}. Typically, \texttt{n} will
+be chosen to represent the unit outward normal of the facet (as seen
+from each of the two neighboring cells). If \texttt{v} is scalar, then
+\texttt{jump(v, n)} is given by
+\begin{equation}
+  \mbox{\texttt{jump(v, n)}}
+  \leftrightarrow
+  \llbracket v \rrbracket_n = v^+ n^+ + v^- n^-.
+\end{equation}
+If \texttt{v} is vector-valued, then \texttt{jump(v, n)} is given by
+\begin{equation}
+  \mbox{\texttt{jump(v, n)}}
+  \leftrightarrow
+  \llbracket v \rrbracket_n = v^+ \cdot n^+ + v^- \cdot n^-.
+\end{equation}
+Thus, if the expression \texttt{v} is scalar, then \texttt{jump(v, n)} will
+be vector-valued, and if \texttt{v} is vector-valued, then
+\texttt{jump(v, n)} will be scalar.
+
+\subsection{Average: \texttt{avg(v)}}
+
+The operator \texttt{avg} may be used to express the average of a
+function accross a common facet of two cells:
+\begin{equation}
+  \mbox{avg(v)}
+  \leftrightarrow
+  \langle v \rangle = \frac{1}{2} (v^+ + v^-).
+\end{equation}
+If the expression \texttt{v} is scalar, then \texttt{avg(v)} will
+also be scalar, and if \texttt{v} is vector-valued, then \texttt{avg(v)}
+will also be vector-valued.
+
+%------------------------------------------------------------------------------
 \section{Index notation}
 \index{index notation}
 
