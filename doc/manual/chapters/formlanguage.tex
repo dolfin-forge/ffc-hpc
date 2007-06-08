@@ -777,13 +777,13 @@ a = f('+')*dot(grad(v)('+'), grad(u)('-'))*dS
 \end{code}
 
 Restriction may be applied to functions of any finite element space
-but only have effect when applied to expressions that are
-discontinuous accross facets.
+but will only have effect when applied to expressions that are
+discontinuous across facets.
 
 \subsection{Jump: \texttt{jump(v)}}
 
 The operator \texttt{jump} may be used to express the jump of a
-function accross a common facet of two cells. Two versions of the
+function across a common facet of two cells. Two versions of the
 \texttt{jump} operator are provided.
 
 If called with only one argument, then the \texttt{jump} operator
@@ -821,7 +821,7 @@ be vector-valued, and if \texttt{v} is vector-valued, then
 \subsection{Average: \texttt{avg(v)}}
 
 The operator \texttt{avg} may be used to express the average of a
-function accross a common facet of two cells:
+function across a common facet of two cells:
 \begin{equation}
   \mbox{avg(v)}
   \leftrightarrow
