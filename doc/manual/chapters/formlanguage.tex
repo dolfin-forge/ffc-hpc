@@ -832,6 +832,65 @@ also be scalar, and if \texttt{v} is vector-valued, then \texttt{avg(v)}
 will also be vector-valued.
 
 %------------------------------------------------------------------------------
+\section{Special operators}
+\index{special operators}
+\index{inverse}
+\index{absolute value}
+\index{\texttt{abs}}
+\index{square root}
+\index{\texttt{sqrt}}
+
+\ffc{} provides a set of special operators for taking the inverse,
+absolute value and square root of an expression. These operators are
+interpreted in a special way and should be used with care.  Firstly,
+the operators are only valid on monomial expressions, that is,
+expressions that consist of only one term. Secondly, the operators are
+applied directly to the \emph{coefficients} of the basis function
+expansion of the expression on which the operators are applied.
+Thus, if $v = \sum_i v_i \phi_i$, then $\mathrm{op}(v)$ is
+evaluated by
+\begin{equation}
+  \mathrm{op}(v) = \sum_i \mathrm{op}(v_i) \phi_i.
+\end{equation}
+
+
+\subsection{Inverse: \texttt{1/v}}
+
+The inverse of a monomial expression (for example a product of one or
+more functions) may be evaluated (in the sense described above) as
+follows:
+\begin{code}
+w = 1/v
+\end{code}
+
+\subsection{Absolute value: \texttt{abs(v)}}
+
+The absolute value of a monomial expression (for example a product of one or
+more functions) may be evaluated (in the sense described above) as
+follows:
+\begin{code}
+w = abs(v)
+\end{code}
+
+\subsection{Square root: \texttt{sqrt}}
+
+The square root of a monomial expression (for example a product of one or
+more functions) may be evaluated (in the sense described above) as
+follows:
+\begin{code}
+w = sqrt(v)
+\end{code}
+
+\subsection{Combining operators}
+
+The special operators may applied successively and repeatedly on any
+monomial expression. Thus, the following expression is valid:
+\begin{code}
+v = Function(element)
+w = sqrt(abs(1/v))
+\end{code}
+
+%------------------------------------------------------------------------------
 \section{Index notation}
 \index{index notation}
 
