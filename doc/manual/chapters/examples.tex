@@ -239,3 +239,92 @@ f = Function(P2)
 a = (dot(grad(v), grad(u)) - div(v)*P + q*div(u))*dx
 L = dot(v, f)*dx
 \end{code}
+
+%------------------------------------------------------------------------------
+\section{Mixed formulation of Poisson}
+\index{mixed Poisson}
+\index{BDM elements}
+\index{Brezzi--Douglas--Marini elements}
+
+We next consider the following formulation of Poisson's equation as a
+pair of first order equations for $\sigma \in H(\mathrm{div})$
+and $u \in L_2$:
+\begin{eqnarray}
+    \sigma + \nabla u &= 0, \\
+    \nabla \cdot \sigma &= f.
+\end{eqnarray}
+We multiply the two equations by a pair of test functions $\tau$ and
+$w$ and integrate by parts to obtain the following variational
+problem: Find $(\sigma, u) \in V = H(\mathrm{div}) \times L_2$ such that
+\begin{equation}
+  a((\tau, w), (\sigma, u)) = L((\tau, w)) \quad \forall (\tau, w) \in V,
+\end{equation}
+where
+\begin{eqnarray}
+  a((\tau, w), (\sigma, u)) &=& \int_{\Omega} \tau \cdot \sigma - \nabla \cdot \tau \, u + w \nabla \cdot \sigma \dx, \\
+  L((\tau, w)) &=& \int_{\Omega} w \cdot f \dx.
+\end{eqnarray}
+
+We may implement the corresponding forms in the \ffc{} form language
+using first order BDM $H(\mathrm{div})$-conforming
+elements for $\sigma$ and piecewise constant $L_2$-conforming elements
+for $u$ as follows:
+\begin{code}
+BDM1 = FiniteElement("Brezzi-Douglas-Marini", "triangle", 1)
+DG0  = FiniteElement("Discontinuous Lagrange", "triangle", 0)
+
+element = BDM1 + DG0
+
+(tau, w) = TestFunctions(element)
+(sigma, u) = TrialFunctions(element)
+
+f = Function(DG0)
+
+a = (dot(tau, sigma) - div(tau)*u + w*div(sigma))*dx
+L = w*f*dx
+\end{code}
+
+%------------------------------------------------------------------------------
+\section{Poisson's equation with DG elements}
+
+We consider again Poisson's equation, but now in an (interior penalty)
+discontinuous Galerkin formulation: Find $u \in V = L_2$ such that
+\begin{displaymath}
+  a(v, u) = L(v) \quad \forall v \in V,
+\end{displaymath}
+where
+\begin{equation}
+  \begin{split}
+    a(v, u) &= \int_{\Omega} \nabla v \cdot \nabla u \dx \\
+    &+ \sum_S \int_S 
+    - \langle \nabla v \rangle \cdot \llbracket u \rrbracket_n
+    - \llbracket v \rrbracket_n \cdot \langle \nabla u \rangle
+    + (\alpha/h) \llbracket v \rrbracket_n \cdot \llbracket u \rrbracket_n \dS \\
+    &+ \int_{\partial\Omega}
+    - \nabla v \cdot \llbracket u \rrbracket_n - \llbracket v \rrbracket_n \cdot \nabla u
+    + (\gamma/h) v u \ds \\
+    L(v) &= \int_{\Omega} v f \dx + \int_{\partial\Omega} v g \ds.
+  \end{split}
+\end{equation}
+The corresponding finite element variational problem for discontinuous
+first order elements may be implemented as follows:
+\begin{code}
+DG1 = FiniteElement("Discontinuous Lagrange", "triangle", 1)
+
+v = TestFunction(DG1)
+u = TrialFunction(DG1)
+
+f = Function(DG1)
+g = Function(DG1)
+n = FacetNormal("triangle")
+h = MeshSize("triangle")
+
+a = dot(grad(v), grad(u))*dx \
+  - dot(avg(grad(v)), jump(u, n))*dS \
+  - dot(jump(v, n), avg(grad(u)))*dS \
+  + alpha/h('+')*dot(jump(v, n), jump(u, n))*dS \
+  - dot(grad(v), jump(u, n))*ds \
+  - dot(jump(v, n),\ grad(u))*ds \
+  + gamma/h*v*u*ds
+L = v*f*dx + v*g*ds
+\end{code}
