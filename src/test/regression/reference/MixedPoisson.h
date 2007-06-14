@@ -422,17 +422,17 @@ public:
     const double n2_1 = -e2_0;
     
     // Compute the orientation of the normals relative to the cell
-    int sign_e0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
-    int sign_e1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
-    int sign_e2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
+    int sign_facet0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
+    int sign_facet1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
+    int sign_facet2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
     
     // Evaluate at vertices and use Piola mapping
-    vertex_values[0] = (1.0/detJ)*(sign_e1*dof_values[2]*2*J_00 + sign_e1*dof_values[3]*J_00 + sign_e2*dof_values[4]*(-2*J_01) + sign_e2*dof_values[5]*J_01);
-    vertex_values[1] = (1.0/detJ)*(sign_e0*dof_values[0]*2*J_00 + sign_e0*dof_values[1]*J_00 + sign_e2*dof_values[4]*(J_00 + J_01) + sign_e2*dof_values[5]*(2*J_00 - 2*J_01));
-    vertex_values[2] = (1.0/detJ)*(sign_e0*dof_values[0]*J_01 + sign_e0*dof_values[1]*2*J_01 + sign_e1*dof_values[2]*(J_00 + J_01) + sign_e1*dof_values[3]*(2*J_00 - 2*J_01));
-    vertex_values[3] = (1.0/detJ)*(sign_e1*dof_values[2]*2*J_10 + sign_e1*dof_values[3]*J_10 + sign_e2*dof_values[4]*(-2*J_11) + sign_e2*dof_values[5]*J_11);
-    vertex_values[4] = (1.0/detJ)*(sign_e0*dof_values[0]*2*J_10 + sign_e0*dof_values[1]*J_10 + sign_e2*dof_values[4]*(J_10 + J_11) + sign_e2*dof_values[5]*(2*J_10 - 2*J_11));
-    vertex_values[5] = (1.0/detJ)*(sign_e0*dof_values[0]*J_11 + sign_e0*dof_values[1]*2*J_11 + sign_e1*dof_values[2]*(J_10 + J_11) + sign_e1*dof_values[3]*(2*J_10 - 2*J_11));
+    vertex_values[0] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_00 + sign_facet1*dof_values[3]*J_00 + sign_facet2*dof_values[4]*(-2*J_01) + sign_facet2*dof_values[5]*J_01);
+    vertex_values[1] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_00 + sign_facet0*dof_values[1]*J_00 + sign_facet2*dof_values[4]*(J_00 + J_01) + sign_facet2*dof_values[5]*(2*J_00 - 2*J_01));
+    vertex_values[2] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_01 + sign_facet0*dof_values[1]*2*J_01 + sign_facet1*dof_values[2]*(J_00 + J_01) + sign_facet1*dof_values[3]*(2*J_00 - 2*J_01));
+    vertex_values[3] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_10 + sign_facet1*dof_values[3]*J_10 + sign_facet2*dof_values[4]*(-2*J_11) + sign_facet2*dof_values[5]*J_11);
+    vertex_values[4] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_10 + sign_facet0*dof_values[1]*J_10 + sign_facet2*dof_values[4]*(J_10 + J_11) + sign_facet2*dof_values[5]*(2*J_10 - 2*J_11));
+    vertex_values[5] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_11 + sign_facet0*dof_values[1]*2*J_11 + sign_facet1*dof_values[2]*(J_10 + J_11) + sign_facet1*dof_values[3]*(2*J_10 - 2*J_11));
   }
 
   /// Return the number of sub elements (for a mixed element)
@@ -1323,17 +1323,17 @@ public:
     const double n2_1 = -e2_0;
     
     // Compute the orientation of the normals relative to the cell
-    int sign_e0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
-    int sign_e1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
-    int sign_e2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
+    int sign_facet0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
+    int sign_facet1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
+    int sign_facet2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
     
     // Evaluate at vertices and use Piola mapping
-    vertex_values[0] = (1.0/detJ)*(sign_e1*dof_values[2]*2*J_00 + sign_e1*dof_values[3]*J_00 + sign_e2*dof_values[4]*(-2*J_01) + sign_e2*dof_values[5]*J_01);
-    vertex_values[1] = (1.0/detJ)*(sign_e0*dof_values[0]*2*J_00 + sign_e0*dof_values[1]*J_00 + sign_e2*dof_values[4]*(J_00 + J_01) + sign_e2*dof_values[5]*(2*J_00 - 2*J_01));
-    vertex_values[2] = (1.0/detJ)*(sign_e0*dof_values[0]*J_01 + sign_e0*dof_values[1]*2*J_01 + sign_e1*dof_values[2]*(J_00 + J_01) + sign_e1*dof_values[3]*(2*J_00 - 2*J_01));
-    vertex_values[3] = (1.0/detJ)*(sign_e1*dof_values[2]*2*J_10 + sign_e1*dof_values[3]*J_10 + sign_e2*dof_values[4]*(-2*J_11) + sign_e2*dof_values[5]*J_11);
-    vertex_values[4] = (1.0/detJ)*(sign_e0*dof_values[0]*2*J_10 + sign_e0*dof_values[1]*J_10 + sign_e2*dof_values[4]*(J_10 + J_11) + sign_e2*dof_values[5]*(2*J_10 - 2*J_11));
-    vertex_values[5] = (1.0/detJ)*(sign_e0*dof_values[0]*J_11 + sign_e0*dof_values[1]*2*J_11 + sign_e1*dof_values[2]*(J_10 + J_11) + sign_e1*dof_values[3]*(2*J_10 - 2*J_11));
+    vertex_values[0] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_00 + sign_facet1*dof_values[3]*J_00 + sign_facet2*dof_values[4]*(-2*J_01) + sign_facet2*dof_values[5]*J_01);
+    vertex_values[1] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_00 + sign_facet0*dof_values[1]*J_00 + sign_facet2*dof_values[4]*(J_00 + J_01) + sign_facet2*dof_values[5]*(2*J_00 - 2*J_01));
+    vertex_values[2] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_01 + sign_facet0*dof_values[1]*2*J_01 + sign_facet1*dof_values[2]*(J_00 + J_01) + sign_facet1*dof_values[3]*(2*J_00 - 2*J_01));
+    vertex_values[3] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_10 + sign_facet1*dof_values[3]*J_10 + sign_facet2*dof_values[4]*(-2*J_11) + sign_facet2*dof_values[5]*J_11);
+    vertex_values[4] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_10 + sign_facet0*dof_values[1]*J_10 + sign_facet2*dof_values[4]*(J_10 + J_11) + sign_facet2*dof_values[5]*(2*J_10 - 2*J_11));
+    vertex_values[5] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_11 + sign_facet0*dof_values[1]*2*J_11 + sign_facet1*dof_values[2]*(J_10 + J_11) + sign_facet1*dof_values[3]*(2*J_10 - 2*J_11));
     // Evaluate at vertices and use affine mapping
     vertex_values[6] = dof_values[6];
     vertex_values[7] = dof_values[6];
@@ -1777,17 +1777,17 @@ public:
     const double n2_1 = -e2_0;
     
     // Compute the orientation of the normals relative to the cell
-    int sign_e0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
-    int sign_e1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
-    int sign_e2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
+    int sign_facet0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
+    int sign_facet1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
+    int sign_facet2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
     
     // Evaluate at vertices and use Piola mapping
-    vertex_values[0] = (1.0/detJ)*(sign_e1*dof_values[2]*2*J_00 + sign_e1*dof_values[3]*J_00 + sign_e2*dof_values[4]*(-2*J_01) + sign_e2*dof_values[5]*J_01);
-    vertex_values[1] = (1.0/detJ)*(sign_e0*dof_values[0]*2*J_00 + sign_e0*dof_values[1]*J_00 + sign_e2*dof_values[4]*(J_00 + J_01) + sign_e2*dof_values[5]*(2*J_00 - 2*J_01));
-    vertex_values[2] = (1.0/detJ)*(sign_e0*dof_values[0]*J_01 + sign_e0*dof_values[1]*2*J_01 + sign_e1*dof_values[2]*(J_00 + J_01) + sign_e1*dof_values[3]*(2*J_00 - 2*J_01));
-    vertex_values[3] = (1.0/detJ)*(sign_e1*dof_values[2]*2*J_10 + sign_e1*dof_values[3]*J_10 + sign_e2*dof_values[4]*(-2*J_11) + sign_e2*dof_values[5]*J_11);
-    vertex_values[4] = (1.0/detJ)*(sign_e0*dof_values[0]*2*J_10 + sign_e0*dof_values[1]*J_10 + sign_e2*dof_values[4]*(J_10 + J_11) + sign_e2*dof_values[5]*(2*J_10 - 2*J_11));
-    vertex_values[5] = (1.0/detJ)*(sign_e0*dof_values[0]*J_11 + sign_e0*dof_values[1]*2*J_11 + sign_e1*dof_values[2]*(J_10 + J_11) + sign_e1*dof_values[3]*(2*J_10 - 2*J_11));
+    vertex_values[0] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_00 + sign_facet1*dof_values[3]*J_00 + sign_facet2*dof_values[4]*(-2*J_01) + sign_facet2*dof_values[5]*J_01);
+    vertex_values[1] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_00 + sign_facet0*dof_values[1]*J_00 + sign_facet2*dof_values[4]*(J_00 + J_01) + sign_facet2*dof_values[5]*(2*J_00 - 2*J_01));
+    vertex_values[2] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_01 + sign_facet0*dof_values[1]*2*J_01 + sign_facet1*dof_values[2]*(J_00 + J_01) + sign_facet1*dof_values[3]*(2*J_00 - 2*J_01));
+    vertex_values[3] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_10 + sign_facet1*dof_values[3]*J_10 + sign_facet2*dof_values[4]*(-2*J_11) + sign_facet2*dof_values[5]*J_11);
+    vertex_values[4] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_10 + sign_facet0*dof_values[1]*J_10 + sign_facet2*dof_values[4]*(J_10 + J_11) + sign_facet2*dof_values[5]*(2*J_10 - 2*J_11));
+    vertex_values[5] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_11 + sign_facet0*dof_values[1]*2*J_11 + sign_facet1*dof_values[2]*(J_10 + J_11) + sign_facet1*dof_values[3]*(2*J_10 - 2*J_11));
   }
 
   /// Return the number of sub elements (for a mixed element)
@@ -2678,17 +2678,17 @@ public:
     const double n2_1 = -e2_0;
     
     // Compute the orientation of the normals relative to the cell
-    int sign_e0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
-    int sign_e1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
-    int sign_e2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
+    int sign_facet0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
+    int sign_facet1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
+    int sign_facet2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
     
     // Evaluate at vertices and use Piola mapping
-    vertex_values[0] = (1.0/detJ)*(sign_e1*dof_values[2]*2*J_00 + sign_e1*dof_values[3]*J_00 + sign_e2*dof_values[4]*(-2*J_01) + sign_e2*dof_values[5]*J_01);
-    vertex_values[1] = (1.0/detJ)*(sign_e0*dof_values[0]*2*J_00 + sign_e0*dof_values[1]*J_00 + sign_e2*dof_values[4]*(J_00 + J_01) + sign_e2*dof_values[5]*(2*J_00 - 2*J_01));
-    vertex_values[2] = (1.0/detJ)*(sign_e0*dof_values[0]*J_01 + sign_e0*dof_values[1]*2*J_01 + sign_e1*dof_values[2]*(J_00 + J_01) + sign_e1*dof_values[3]*(2*J_00 - 2*J_01));
-    vertex_values[3] = (1.0/detJ)*(sign_e1*dof_values[2]*2*J_10 + sign_e1*dof_values[3]*J_10 + sign_e2*dof_values[4]*(-2*J_11) + sign_e2*dof_values[5]*J_11);
-    vertex_values[4] = (1.0/detJ)*(sign_e0*dof_values[0]*2*J_10 + sign_e0*dof_values[1]*J_10 + sign_e2*dof_values[4]*(J_10 + J_11) + sign_e2*dof_values[5]*(2*J_10 - 2*J_11));
-    vertex_values[5] = (1.0/detJ)*(sign_e0*dof_values[0]*J_11 + sign_e0*dof_values[1]*2*J_11 + sign_e1*dof_values[2]*(J_10 + J_11) + sign_e1*dof_values[3]*(2*J_10 - 2*J_11));
+    vertex_values[0] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_00 + sign_facet1*dof_values[3]*J_00 + sign_facet2*dof_values[4]*(-2*J_01) + sign_facet2*dof_values[5]*J_01);
+    vertex_values[1] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_00 + sign_facet0*dof_values[1]*J_00 + sign_facet2*dof_values[4]*(J_00 + J_01) + sign_facet2*dof_values[5]*(2*J_00 - 2*J_01));
+    vertex_values[2] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_01 + sign_facet0*dof_values[1]*2*J_01 + sign_facet1*dof_values[2]*(J_00 + J_01) + sign_facet1*dof_values[3]*(2*J_00 - 2*J_01));
+    vertex_values[3] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_10 + sign_facet1*dof_values[3]*J_10 + sign_facet2*dof_values[4]*(-2*J_11) + sign_facet2*dof_values[5]*J_11);
+    vertex_values[4] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_10 + sign_facet0*dof_values[1]*J_10 + sign_facet2*dof_values[4]*(J_10 + J_11) + sign_facet2*dof_values[5]*(2*J_10 - 2*J_11));
+    vertex_values[5] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_11 + sign_facet0*dof_values[1]*2*J_11 + sign_facet1*dof_values[2]*(J_10 + J_11) + sign_facet1*dof_values[3]*(2*J_10 - 2*J_11));
     // Evaluate at vertices and use affine mapping
     vertex_values[6] = dof_values[6];
     vertex_values[7] = dof_values[6];
@@ -3640,16 +3640,16 @@ public:
     const double n2_1 = -e2_0;
     
     // Compute the orientation of the normals relative to the cell
-    int sign_e0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
-    int sign_e1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
-    int sign_e2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
+    int sign_facet0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
+    int sign_facet1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
+    int sign_facet2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
     
     // Compute signs
-    const int S0_0_0 = sign_e0;
+    const int S0_0_0 = sign_facet0;
     const int S0_0_1 = S0_0_0;
-    const int S0_0_2 = sign_e1;
+    const int S0_0_2 = sign_facet1;
     const int S0_0_3 = S0_0_2;
-    const int S0_0_4 = sign_e2;
+    const int S0_0_4 = sign_facet2;
     const int S0_0_5 = S0_0_4;
     const int S0_0_6 = 1;
     const int S0_1_0 = S0_0_0;
@@ -4245,17 +4245,17 @@ public:
     const double n2_1 = -e2_0;
     
     // Compute the orientation of the normals relative to the cell
-    int sign_e0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
-    int sign_e1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
-    int sign_e2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
+    int sign_facet0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
+    int sign_facet1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
+    int sign_facet2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
     
     // Evaluate at vertices and use Piola mapping
-    vertex_values[0] = (1.0/detJ)*(sign_e1*dof_values[2]*2*J_00 + sign_e1*dof_values[3]*J_00 + sign_e2*dof_values[4]*(-2*J_01) + sign_e2*dof_values[5]*J_01);
-    vertex_values[1] = (1.0/detJ)*(sign_e0*dof_values[0]*2*J_00 + sign_e0*dof_values[1]*J_00 + sign_e2*dof_values[4]*(J_00 + J_01) + sign_e2*dof_values[5]*(2*J_00 - 2*J_01));
-    vertex_values[2] = (1.0/detJ)*(sign_e0*dof_values[0]*J_01 + sign_e0*dof_values[1]*2*J_01 + sign_e1*dof_values[2]*(J_00 + J_01) + sign_e1*dof_values[3]*(2*J_00 - 2*J_01));
-    vertex_values[3] = (1.0/detJ)*(sign_e1*dof_values[2]*2*J_10 + sign_e1*dof_values[3]*J_10 + sign_e2*dof_values[4]*(-2*J_11) + sign_e2*dof_values[5]*J_11);
-    vertex_values[4] = (1.0/detJ)*(sign_e0*dof_values[0]*2*J_10 + sign_e0*dof_values[1]*J_10 + sign_e2*dof_values[4]*(J_10 + J_11) + sign_e2*dof_values[5]*(2*J_10 - 2*J_11));
-    vertex_values[5] = (1.0/detJ)*(sign_e0*dof_values[0]*J_11 + sign_e0*dof_values[1]*2*J_11 + sign_e1*dof_values[2]*(J_10 + J_11) + sign_e1*dof_values[3]*(2*J_10 - 2*J_11));
+    vertex_values[0] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_00 + sign_facet1*dof_values[3]*J_00 + sign_facet2*dof_values[4]*(-2*J_01) + sign_facet2*dof_values[5]*J_01);
+    vertex_values[1] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_00 + sign_facet0*dof_values[1]*J_00 + sign_facet2*dof_values[4]*(J_00 + J_01) + sign_facet2*dof_values[5]*(2*J_00 - 2*J_01));
+    vertex_values[2] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_01 + sign_facet0*dof_values[1]*2*J_01 + sign_facet1*dof_values[2]*(J_00 + J_01) + sign_facet1*dof_values[3]*(2*J_00 - 2*J_01));
+    vertex_values[3] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_10 + sign_facet1*dof_values[3]*J_10 + sign_facet2*dof_values[4]*(-2*J_11) + sign_facet2*dof_values[5]*J_11);
+    vertex_values[4] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_10 + sign_facet0*dof_values[1]*J_10 + sign_facet2*dof_values[4]*(J_10 + J_11) + sign_facet2*dof_values[5]*(2*J_10 - 2*J_11));
+    vertex_values[5] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_11 + sign_facet0*dof_values[1]*2*J_11 + sign_facet1*dof_values[2]*(J_10 + J_11) + sign_facet1*dof_values[3]*(2*J_10 - 2*J_11));
   }
 
   /// Return the number of sub elements (for a mixed element)
@@ -5146,17 +5146,17 @@ public:
     const double n2_1 = -e2_0;
     
     // Compute the orientation of the normals relative to the cell
-    int sign_e0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
-    int sign_e1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
-    int sign_e2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
+    int sign_facet0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
+    int sign_facet1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
+    int sign_facet2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
     
     // Evaluate at vertices and use Piola mapping
-    vertex_values[0] = (1.0/detJ)*(sign_e1*dof_values[2]*2*J_00 + sign_e1*dof_values[3]*J_00 + sign_e2*dof_values[4]*(-2*J_01) + sign_e2*dof_values[5]*J_01);
-    vertex_values[1] = (1.0/detJ)*(sign_e0*dof_values[0]*2*J_00 + sign_e0*dof_values[1]*J_00 + sign_e2*dof_values[4]*(J_00 + J_01) + sign_e2*dof_values[5]*(2*J_00 - 2*J_01));
-    vertex_values[2] = (1.0/detJ)*(sign_e0*dof_values[0]*J_01 + sign_e0*dof_values[1]*2*J_01 + sign_e1*dof_values[2]*(J_00 + J_01) + sign_e1*dof_values[3]*(2*J_00 - 2*J_01));
-    vertex_values[3] = (1.0/detJ)*(sign_e1*dof_values[2]*2*J_10 + sign_e1*dof_values[3]*J_10 + sign_e2*dof_values[4]*(-2*J_11) + sign_e2*dof_values[5]*J_11);
-    vertex_values[4] = (1.0/detJ)*(sign_e0*dof_values[0]*2*J_10 + sign_e0*dof_values[1]*J_10 + sign_e2*dof_values[4]*(J_10 + J_11) + sign_e2*dof_values[5]*(2*J_10 - 2*J_11));
-    vertex_values[5] = (1.0/detJ)*(sign_e0*dof_values[0]*J_11 + sign_e0*dof_values[1]*2*J_11 + sign_e1*dof_values[2]*(J_10 + J_11) + sign_e1*dof_values[3]*(2*J_10 - 2*J_11));
+    vertex_values[0] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_00 + sign_facet1*dof_values[3]*J_00 + sign_facet2*dof_values[4]*(-2*J_01) + sign_facet2*dof_values[5]*J_01);
+    vertex_values[1] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_00 + sign_facet0*dof_values[1]*J_00 + sign_facet2*dof_values[4]*(J_00 + J_01) + sign_facet2*dof_values[5]*(2*J_00 - 2*J_01));
+    vertex_values[2] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_01 + sign_facet0*dof_values[1]*2*J_01 + sign_facet1*dof_values[2]*(J_00 + J_01) + sign_facet1*dof_values[3]*(2*J_00 - 2*J_01));
+    vertex_values[3] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_10 + sign_facet1*dof_values[3]*J_10 + sign_facet2*dof_values[4]*(-2*J_11) + sign_facet2*dof_values[5]*J_11);
+    vertex_values[4] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_10 + sign_facet0*dof_values[1]*J_10 + sign_facet2*dof_values[4]*(J_10 + J_11) + sign_facet2*dof_values[5]*(2*J_10 - 2*J_11));
+    vertex_values[5] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_11 + sign_facet0*dof_values[1]*2*J_11 + sign_facet1*dof_values[2]*(J_10 + J_11) + sign_facet1*dof_values[3]*(2*J_10 - 2*J_11));
     // Evaluate at vertices and use affine mapping
     vertex_values[6] = dof_values[6];
     vertex_values[7] = dof_values[6];
