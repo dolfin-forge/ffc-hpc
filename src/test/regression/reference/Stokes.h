@@ -5436,7 +5436,7 @@ public:
   }
 
   /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double **coordinates,
+  virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
@@ -5592,7 +5592,7 @@ public:
   }
 
   /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double **coordinates,
+  virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
@@ -5765,7 +5765,7 @@ public:
   }
 
   /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double **coordinates,
+  virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
@@ -5935,7 +5935,7 @@ public:
   }
 
   /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double **coordinates,
+  virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
@@ -6112,7 +6112,7 @@ public:
   }
 
   /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double **coordinates,
+  virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
@@ -6295,7 +6295,7 @@ public:
   }
 
   /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double **coordinates,
+  virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
@@ -6451,7 +6451,7 @@ public:
   }
 
   /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double **coordinates,
+  virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
@@ -6624,7 +6624,7 @@ public:
   }
 
   /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double **coordinates,
+  virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
@@ -6794,7 +6794,7 @@ public:
   }
 
   /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double **coordinates,
+  virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
@@ -6971,7 +6971,7 @@ public:
   }
 
   /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double **coordinates,
+  virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
@@ -11705,7 +11705,7 @@ public:
   }
 
   /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double **coordinates,
+  virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
@@ -11861,7 +11861,7 @@ public:
   }
 
   /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double **coordinates,
+  virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
@@ -12034,7 +12034,7 @@ public:
   }
 
   /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double **coordinates,
+  virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
@@ -12204,7 +12204,7 @@ public:
   }
 
   /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double **coordinates,
+  virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
@@ -12381,7 +12381,7 @@ public:
   }
 
   /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double **coordinates,
+  virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
@@ -12564,7 +12564,7 @@ public:
   }
 
   /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double **coordinates,
+  virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
@@ -12720,7 +12720,7 @@ public:
   }
 
   /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double **coordinates,
+  virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
@@ -12893,7 +12893,7 @@ public:
   }
 
   /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double **coordinates,
+  virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;

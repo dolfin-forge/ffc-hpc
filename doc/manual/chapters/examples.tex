@@ -169,12 +169,12 @@ Discretizing the heat equation,
   \dot{u} - \nabla \cdot (c \nabla u) = f,
 \end{equation}
 in time using the $\mathrm{dG}(0)$ method (backward Euler), we
-obtain the following variational problem for the discrete solution $U
-= U(x, t)$: Find $U^n = U(\cdot, t_n)$ with
-$U^{n-1} = U(\cdot, t_{n-1})$ given such that
+obtain the following variational problem for the discrete solution $u_h
+= u_h(x, t)$: Find $u_h^n = u_h(\cdot, t_n)$ with
+$u_h^{n-1} = u_h(\cdot, t_{n-1})$ given such that
 \begin{equation}
-  \frac{1}{k_n} \int_{\Omega} v \, (U^n - U^{n-1}) \dx +
-  \int_{\Omega} c \, \nabla v \cdot \nabla U^n \dx =
+  \frac{1}{k_n} \int_{\Omega} v \, (u_h^n - u_h^{n-1}) \dx +
+  \int_{\Omega} c \, \nabla v \cdot \nabla u_h^n \dx =
   \int_{\Omega} v \, f^n \dx
 \end{equation}
 for all test functions $v$, where $k = t_n - t_{n-1}$ denotes the time
@@ -182,13 +182,13 @@ step . In the example below, we implement this variational problem
 with piecewise linear test and trial functions, but other choices are
 possible (just choose another finite element).
 
-Rewriting the variational problem in the standard form $a(v, U) =
+Rewriting the variational problem in the standard form $a(v, u_h) =
 L(v)$ for all $v$, we obtain the following pair of bilinear and linear
 forms:
 \begin{eqnarray}
-  a(v, U^n) &=& \int_{\Omega} v \, U^n \dx +
-  k_n \int_{\Omega} c \, \nabla v \cdot \nabla U^n \dx, \\
-  L(v) &=& \int_{\Omega} v \, U^{n-1} \dx + k_n \int_{\Omega} v \, f^n \dx,
+  a(v, u_h^n) &=& \int_{\Omega} v \, u_h^n \dx +
+  k_n \int_{\Omega} c \, \nabla v \cdot \nabla u_h^n \dx, \\
+  L(v) &=& \int_{\Omega} v \, u_h^{n-1} \dx + k_n \int_{\Omega} v \, f^n \dx,
 \end{eqnarray}
 which can be implemented as follows:
 \begin{code}
@@ -240,6 +240,10 @@ a = (dot(grad(v), grad(u)) - div(v)*P + q*div(u))*dx
 L = dot(v, f)*dx
 \end{code}
 
+This example is implemented in the file \texttt{Heat.form} in the
+collection of demonstration forms included with the \ffc{} source
+distribution.
+
 %------------------------------------------------------------------------------
 \section{Mixed formulation of Poisson}
 \index{mixed Poisson}
@@ -257,7 +261,7 @@ We multiply the two equations by a pair of test functions $\tau$ and
 $w$ and integrate by parts to obtain the following variational
 problem: Find $(\sigma, u) \in V = H(\mathrm{div}) \times L_2$ such that
 \begin{equation}
-  a((\tau, w), (\sigma, u)) = L((\tau, w)) \quad \forall (\tau, w) \in V,
+  a((\tau, w), (\sigma, u)) = L((\tau, w)) \quad \forall \, (\tau, w) \in V,
 \end{equation}
 where
 \begin{eqnarray}
@@ -284,8 +288,13 @@ a = (dot(tau, sigma) - div(tau)*u + w*div(sigma))*dx
 L = w*f*dx
 \end{code}
 
+This example is implemented in the file \texttt{MixedPoisson.form} in
+the collection of demonstration forms included with the \ffc{} source
+distribution.
+
 %------------------------------------------------------------------------------
 \section{Poisson's equation with DG elements}
+\index{Discontinuous Galerkin}
 
 We consider again Poisson's equation, but now in an (interior penalty)
 discontinuous Galerkin formulation: Find $u \in V = L_2$ such that
@@ -328,3 +337,7 @@ a = dot(grad(v), grad(u))*dx \
   + gamma/h*v*u*ds
 L = v*f*dx + v*g*ds
 \end{code}
+
+This example is implemented in the file \texttt{PoissonDG.form} in the
+collection of demonstration forms included with the \ffc{} source
+distribution.
