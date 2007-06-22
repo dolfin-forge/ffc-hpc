@@ -1573,13 +1573,12 @@ public:
     
     // Compute coefficients
     const double c0_0_0_0 = w[0][0];
-    const double c0_1_0_0 = w[0][0];
     
     // Compute geometry tensors
-    const double G0_0_0_0 = det*(c0_0_0_0*Jinv_00*Jinv_00 + c0_1_0_0*Jinv_01*Jinv_01);
-    const double G0_0_0_1 = det*(c0_0_0_0*Jinv_00*Jinv_10 + c0_1_0_0*Jinv_01*Jinv_11);
-    const double G0_0_1_0 = det*(c0_0_0_0*Jinv_10*Jinv_00 + c0_1_0_0*Jinv_11*Jinv_01);
-    const double G0_0_1_1 = det*(c0_0_0_0*Jinv_10*Jinv_10 + c0_1_0_0*Jinv_11*Jinv_11);
+    const double G0_0_0_0 = det*c0_0_0_0*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01);
+    const double G0_0_0_1 = det*c0_0_0_0*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11);
+    const double G0_0_1_0 = det*c0_0_0_0*(Jinv_10*Jinv_00 + Jinv_11*Jinv_01);
+    const double G0_0_1_1 = det*c0_0_0_0*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11);
     
     // Compute element tensor
     A[0] = 0.5*G0_0_0_0 + 0.5*G0_0_0_1 + 0.5*G0_0_1_0 + 0.5*G0_0_1_1;
@@ -1629,7 +1628,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "w0_a0(dXa1/dx0)(dXa2/dx0) | va0*((d/dXa1)vi0)*((d/dXa2)vi1)*dX(0) + w0_a0(dXa1/dx1)(dXa2/dx1) | va0*((d/dXa1)vi0)*((d/dXa2)vi1)*dX(0)";
+    return "w0_a0(dXa1/dxb0)(dXa2/dxb0) | va0*((d/dXa1)vi0)*((d/dXa2)vi1)*dX(0)";
   }
 
   /// Return the rank of the global tensor (r)
@@ -3860,18 +3859,18 @@ public:
     
     // Compute coefficients
     const double c0_0_0_0 = w[0][0];
-    const double c0_1_0_1 = w[0][1];
+    const double c0_0_0_1 = w[0][1];
     
     // Compute geometry tensors
-    const double G0_0_0 = det*c0_0_0_0*Jinv_00;
-    const double G0_0_1 = det*c0_0_0_0*Jinv_10;
-    const double G1_1_0 = det*c0_1_0_1*Jinv_01;
-    const double G1_1_1 = det*c0_1_0_1*Jinv_11;
+    const double G0_0_0_0 = det*c0_0_0_0*Jinv_00;
+    const double G0_0_1_0 = det*c0_0_0_0*Jinv_10;
+    const double G0_1_0_1 = det*c0_0_0_1*Jinv_01;
+    const double G0_1_1_1 = det*c0_0_0_1*Jinv_11;
     
     // Compute element tensor
-    A[0] = -0.5*G0_0_0 - 0.5*G0_0_1 - 0.5*G1_1_0 - 0.5*G1_1_1;
-    A[1] = 0.5*G0_0_0 + 0.5*G1_1_0;
-    A[2] = 0.5*G0_0_1 + 0.5*G1_1_1;
+    A[0] = -0.5*G0_0_0_0 - 0.5*G0_0_1_0 - 0.5*G0_1_0_1 - 0.5*G0_1_1_1;
+    A[1] = 0.5*G0_0_0_0 + 0.5*G0_1_0_1;
+    A[2] = 0.5*G0_0_1_0 + 0.5*G0_1_1_1;
   }
 
 };
@@ -3910,7 +3909,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "w0_a0(dXa1/dx0) | va0[0]*((d/dXa1)vi0)*dX(0) + w0_a0(dXa1/dx1) | va0[1]*((d/dXa1)vi0)*dX(0)";
+    return "w0_a0(dXa1/dxa2) | va0[a2]*((d/dXa1)vi0)*dX(0)";
   }
 
   /// Return the rank of the global tensor (r)

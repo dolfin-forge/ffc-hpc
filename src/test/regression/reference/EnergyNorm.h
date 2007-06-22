@@ -741,22 +741,6 @@ public:
     const double c0_1_1_1 = w[0][1];
     const double c0_1_1_2 = w[0][2];
     const double c0_1_1_3 = w[0][3];
-    const double c0_2_0_0 = w[0][0];
-    const double c0_2_0_1 = w[0][1];
-    const double c0_2_0_2 = w[0][2];
-    const double c0_2_0_3 = w[0][3];
-    const double c0_2_1_0 = w[0][0];
-    const double c0_2_1_1 = w[0][1];
-    const double c0_2_1_2 = w[0][2];
-    const double c0_2_1_3 = w[0][3];
-    const double c0_3_0_0 = w[0][0];
-    const double c0_3_0_1 = w[0][1];
-    const double c0_3_0_2 = w[0][2];
-    const double c0_3_0_3 = w[0][3];
-    const double c0_3_1_0 = w[0][0];
-    const double c0_3_1_1 = w[0][1];
-    const double c0_3_1_2 = w[0][2];
-    const double c0_3_1_3 = w[0][3];
     
     // Compute geometry tensors
     const double G0_0_0 = det*c0_0_0_0*c0_0_1_0;
@@ -775,42 +759,42 @@ public:
     const double G0_3_1 = det*c0_0_0_3*c0_0_1_1;
     const double G0_3_2 = det*c0_0_0_3*c0_0_1_2;
     const double G0_3_3 = det*c0_0_0_3*c0_0_1_3;
-    const double G1_0_0_0_0 = det*(c0_1_0_0*c0_1_1_0*Jinv_00*Jinv_00 + c0_2_0_0*c0_2_1_0*Jinv_01*Jinv_01 + c0_3_0_0*c0_3_1_0*Jinv_02*Jinv_02);
-    const double G1_0_0_0_1 = det*(c0_1_0_0*c0_1_1_0*Jinv_00*Jinv_10 + c0_2_0_0*c0_2_1_0*Jinv_01*Jinv_11 + c0_3_0_0*c0_3_1_0*Jinv_02*Jinv_12);
-    const double G1_0_0_0_2 = det*(c0_1_0_0*c0_1_1_0*Jinv_00*Jinv_20 + c0_2_0_0*c0_2_1_0*Jinv_01*Jinv_21 + c0_3_0_0*c0_3_1_0*Jinv_02*Jinv_22);
-    const double G1_0_0_1_0 = det*(c0_1_0_0*c0_1_1_1*Jinv_00*Jinv_00 + c0_2_0_0*c0_2_1_1*Jinv_01*Jinv_01 + c0_3_0_0*c0_3_1_1*Jinv_02*Jinv_02);
-    const double G1_0_0_2_1 = det*(c0_1_0_0*c0_1_1_2*Jinv_00*Jinv_10 + c0_2_0_0*c0_2_1_2*Jinv_01*Jinv_11 + c0_3_0_0*c0_3_1_2*Jinv_02*Jinv_12);
-    const double G1_0_0_3_2 = det*(c0_1_0_0*c0_1_1_3*Jinv_00*Jinv_20 + c0_2_0_0*c0_2_1_3*Jinv_01*Jinv_21 + c0_3_0_0*c0_3_1_3*Jinv_02*Jinv_22);
-    const double G1_0_1_0_0 = det*(c0_1_0_0*c0_1_1_0*Jinv_10*Jinv_00 + c0_2_0_0*c0_2_1_0*Jinv_11*Jinv_01 + c0_3_0_0*c0_3_1_0*Jinv_12*Jinv_02);
-    const double G1_0_1_0_1 = det*(c0_1_0_0*c0_1_1_0*Jinv_10*Jinv_10 + c0_2_0_0*c0_2_1_0*Jinv_11*Jinv_11 + c0_3_0_0*c0_3_1_0*Jinv_12*Jinv_12);
-    const double G1_0_1_0_2 = det*(c0_1_0_0*c0_1_1_0*Jinv_10*Jinv_20 + c0_2_0_0*c0_2_1_0*Jinv_11*Jinv_21 + c0_3_0_0*c0_3_1_0*Jinv_12*Jinv_22);
-    const double G1_0_1_1_0 = det*(c0_1_0_0*c0_1_1_1*Jinv_10*Jinv_00 + c0_2_0_0*c0_2_1_1*Jinv_11*Jinv_01 + c0_3_0_0*c0_3_1_1*Jinv_12*Jinv_02);
-    const double G1_0_1_2_1 = det*(c0_1_0_0*c0_1_1_2*Jinv_10*Jinv_10 + c0_2_0_0*c0_2_1_2*Jinv_11*Jinv_11 + c0_3_0_0*c0_3_1_2*Jinv_12*Jinv_12);
-    const double G1_0_1_3_2 = det*(c0_1_0_0*c0_1_1_3*Jinv_10*Jinv_20 + c0_2_0_0*c0_2_1_3*Jinv_11*Jinv_21 + c0_3_0_0*c0_3_1_3*Jinv_12*Jinv_22);
-    const double G1_0_2_0_0 = det*(c0_1_0_0*c0_1_1_0*Jinv_20*Jinv_00 + c0_2_0_0*c0_2_1_0*Jinv_21*Jinv_01 + c0_3_0_0*c0_3_1_0*Jinv_22*Jinv_02);
-    const double G1_0_2_0_1 = det*(c0_1_0_0*c0_1_1_0*Jinv_20*Jinv_10 + c0_2_0_0*c0_2_1_0*Jinv_21*Jinv_11 + c0_3_0_0*c0_3_1_0*Jinv_22*Jinv_12);
-    const double G1_0_2_0_2 = det*(c0_1_0_0*c0_1_1_0*Jinv_20*Jinv_20 + c0_2_0_0*c0_2_1_0*Jinv_21*Jinv_21 + c0_3_0_0*c0_3_1_0*Jinv_22*Jinv_22);
-    const double G1_0_2_1_0 = det*(c0_1_0_0*c0_1_1_1*Jinv_20*Jinv_00 + c0_2_0_0*c0_2_1_1*Jinv_21*Jinv_01 + c0_3_0_0*c0_3_1_1*Jinv_22*Jinv_02);
-    const double G1_0_2_2_1 = det*(c0_1_0_0*c0_1_1_2*Jinv_20*Jinv_10 + c0_2_0_0*c0_2_1_2*Jinv_21*Jinv_11 + c0_3_0_0*c0_3_1_2*Jinv_22*Jinv_12);
-    const double G1_0_2_3_2 = det*(c0_1_0_0*c0_1_1_3*Jinv_20*Jinv_20 + c0_2_0_0*c0_2_1_3*Jinv_21*Jinv_21 + c0_3_0_0*c0_3_1_3*Jinv_22*Jinv_22);
-    const double G1_1_0_0_0 = det*(c0_1_0_1*c0_1_1_0*Jinv_00*Jinv_00 + c0_2_0_1*c0_2_1_0*Jinv_01*Jinv_01 + c0_3_0_1*c0_3_1_0*Jinv_02*Jinv_02);
-    const double G1_1_0_0_1 = det*(c0_1_0_1*c0_1_1_0*Jinv_00*Jinv_10 + c0_2_0_1*c0_2_1_0*Jinv_01*Jinv_11 + c0_3_0_1*c0_3_1_0*Jinv_02*Jinv_12);
-    const double G1_1_0_0_2 = det*(c0_1_0_1*c0_1_1_0*Jinv_00*Jinv_20 + c0_2_0_1*c0_2_1_0*Jinv_01*Jinv_21 + c0_3_0_1*c0_3_1_0*Jinv_02*Jinv_22);
-    const double G1_1_0_1_0 = det*(c0_1_0_1*c0_1_1_1*Jinv_00*Jinv_00 + c0_2_0_1*c0_2_1_1*Jinv_01*Jinv_01 + c0_3_0_1*c0_3_1_1*Jinv_02*Jinv_02);
-    const double G1_1_0_2_1 = det*(c0_1_0_1*c0_1_1_2*Jinv_00*Jinv_10 + c0_2_0_1*c0_2_1_2*Jinv_01*Jinv_11 + c0_3_0_1*c0_3_1_2*Jinv_02*Jinv_12);
-    const double G1_1_0_3_2 = det*(c0_1_0_1*c0_1_1_3*Jinv_00*Jinv_20 + c0_2_0_1*c0_2_1_3*Jinv_01*Jinv_21 + c0_3_0_1*c0_3_1_3*Jinv_02*Jinv_22);
-    const double G1_2_1_0_0 = det*(c0_1_0_2*c0_1_1_0*Jinv_10*Jinv_00 + c0_2_0_2*c0_2_1_0*Jinv_11*Jinv_01 + c0_3_0_2*c0_3_1_0*Jinv_12*Jinv_02);
-    const double G1_2_1_0_1 = det*(c0_1_0_2*c0_1_1_0*Jinv_10*Jinv_10 + c0_2_0_2*c0_2_1_0*Jinv_11*Jinv_11 + c0_3_0_2*c0_3_1_0*Jinv_12*Jinv_12);
-    const double G1_2_1_0_2 = det*(c0_1_0_2*c0_1_1_0*Jinv_10*Jinv_20 + c0_2_0_2*c0_2_1_0*Jinv_11*Jinv_21 + c0_3_0_2*c0_3_1_0*Jinv_12*Jinv_22);
-    const double G1_2_1_1_0 = det*(c0_1_0_2*c0_1_1_1*Jinv_10*Jinv_00 + c0_2_0_2*c0_2_1_1*Jinv_11*Jinv_01 + c0_3_0_2*c0_3_1_1*Jinv_12*Jinv_02);
-    const double G1_2_1_2_1 = det*(c0_1_0_2*c0_1_1_2*Jinv_10*Jinv_10 + c0_2_0_2*c0_2_1_2*Jinv_11*Jinv_11 + c0_3_0_2*c0_3_1_2*Jinv_12*Jinv_12);
-    const double G1_2_1_3_2 = det*(c0_1_0_2*c0_1_1_3*Jinv_10*Jinv_20 + c0_2_0_2*c0_2_1_3*Jinv_11*Jinv_21 + c0_3_0_2*c0_3_1_3*Jinv_12*Jinv_22);
-    const double G1_3_2_0_0 = det*(c0_1_0_3*c0_1_1_0*Jinv_20*Jinv_00 + c0_2_0_3*c0_2_1_0*Jinv_21*Jinv_01 + c0_3_0_3*c0_3_1_0*Jinv_22*Jinv_02);
-    const double G1_3_2_0_1 = det*(c0_1_0_3*c0_1_1_0*Jinv_20*Jinv_10 + c0_2_0_3*c0_2_1_0*Jinv_21*Jinv_11 + c0_3_0_3*c0_3_1_0*Jinv_22*Jinv_12);
-    const double G1_3_2_0_2 = det*(c0_1_0_3*c0_1_1_0*Jinv_20*Jinv_20 + c0_2_0_3*c0_2_1_0*Jinv_21*Jinv_21 + c0_3_0_3*c0_3_1_0*Jinv_22*Jinv_22);
-    const double G1_3_2_1_0 = det*(c0_1_0_3*c0_1_1_1*Jinv_20*Jinv_00 + c0_2_0_3*c0_2_1_1*Jinv_21*Jinv_01 + c0_3_0_3*c0_3_1_1*Jinv_22*Jinv_02);
-    const double G1_3_2_2_1 = det*(c0_1_0_3*c0_1_1_2*Jinv_20*Jinv_10 + c0_2_0_3*c0_2_1_2*Jinv_21*Jinv_11 + c0_3_0_3*c0_3_1_2*Jinv_22*Jinv_12);
-    const double G1_3_2_3_2 = det*(c0_1_0_3*c0_1_1_3*Jinv_20*Jinv_20 + c0_2_0_3*c0_2_1_3*Jinv_21*Jinv_21 + c0_3_0_3*c0_3_1_3*Jinv_22*Jinv_22);
+    const double G1_0_0_0_0 = det*c0_1_0_0*c0_1_1_0*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01 + Jinv_02*Jinv_02);
+    const double G1_0_0_0_1 = det*c0_1_0_0*c0_1_1_0*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11 + Jinv_02*Jinv_12);
+    const double G1_0_0_0_2 = det*c0_1_0_0*c0_1_1_0*(Jinv_00*Jinv_20 + Jinv_01*Jinv_21 + Jinv_02*Jinv_22);
+    const double G1_0_0_1_0 = det*c0_1_0_0*c0_1_1_1*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01 + Jinv_02*Jinv_02);
+    const double G1_0_0_2_1 = det*c0_1_0_0*c0_1_1_2*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11 + Jinv_02*Jinv_12);
+    const double G1_0_0_3_2 = det*c0_1_0_0*c0_1_1_3*(Jinv_00*Jinv_20 + Jinv_01*Jinv_21 + Jinv_02*Jinv_22);
+    const double G1_0_1_0_0 = det*c0_1_0_0*c0_1_1_0*(Jinv_10*Jinv_00 + Jinv_11*Jinv_01 + Jinv_12*Jinv_02);
+    const double G1_0_1_0_1 = det*c0_1_0_0*c0_1_1_0*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11 + Jinv_12*Jinv_12);
+    const double G1_0_1_0_2 = det*c0_1_0_0*c0_1_1_0*(Jinv_10*Jinv_20 + Jinv_11*Jinv_21 + Jinv_12*Jinv_22);
+    const double G1_0_1_1_0 = det*c0_1_0_0*c0_1_1_1*(Jinv_10*Jinv_00 + Jinv_11*Jinv_01 + Jinv_12*Jinv_02);
+    const double G1_0_1_2_1 = det*c0_1_0_0*c0_1_1_2*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11 + Jinv_12*Jinv_12);
+    const double G1_0_1_3_2 = det*c0_1_0_0*c0_1_1_3*(Jinv_10*Jinv_20 + Jinv_11*Jinv_21 + Jinv_12*Jinv_22);
+    const double G1_0_2_0_0 = det*c0_1_0_0*c0_1_1_0*(Jinv_20*Jinv_00 + Jinv_21*Jinv_01 + Jinv_22*Jinv_02);
+    const double G1_0_2_0_1 = det*c0_1_0_0*c0_1_1_0*(Jinv_20*Jinv_10 + Jinv_21*Jinv_11 + Jinv_22*Jinv_12);
+    const double G1_0_2_0_2 = det*c0_1_0_0*c0_1_1_0*(Jinv_20*Jinv_20 + Jinv_21*Jinv_21 + Jinv_22*Jinv_22);
+    const double G1_0_2_1_0 = det*c0_1_0_0*c0_1_1_1*(Jinv_20*Jinv_00 + Jinv_21*Jinv_01 + Jinv_22*Jinv_02);
+    const double G1_0_2_2_1 = det*c0_1_0_0*c0_1_1_2*(Jinv_20*Jinv_10 + Jinv_21*Jinv_11 + Jinv_22*Jinv_12);
+    const double G1_0_2_3_2 = det*c0_1_0_0*c0_1_1_3*(Jinv_20*Jinv_20 + Jinv_21*Jinv_21 + Jinv_22*Jinv_22);
+    const double G1_1_0_0_0 = det*c0_1_0_1*c0_1_1_0*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01 + Jinv_02*Jinv_02);
+    const double G1_1_0_0_1 = det*c0_1_0_1*c0_1_1_0*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11 + Jinv_02*Jinv_12);
+    const double G1_1_0_0_2 = det*c0_1_0_1*c0_1_1_0*(Jinv_00*Jinv_20 + Jinv_01*Jinv_21 + Jinv_02*Jinv_22);
+    const double G1_1_0_1_0 = det*c0_1_0_1*c0_1_1_1*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01 + Jinv_02*Jinv_02);
+    const double G1_1_0_2_1 = det*c0_1_0_1*c0_1_1_2*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11 + Jinv_02*Jinv_12);
+    const double G1_1_0_3_2 = det*c0_1_0_1*c0_1_1_3*(Jinv_00*Jinv_20 + Jinv_01*Jinv_21 + Jinv_02*Jinv_22);
+    const double G1_2_1_0_0 = det*c0_1_0_2*c0_1_1_0*(Jinv_10*Jinv_00 + Jinv_11*Jinv_01 + Jinv_12*Jinv_02);
+    const double G1_2_1_0_1 = det*c0_1_0_2*c0_1_1_0*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11 + Jinv_12*Jinv_12);
+    const double G1_2_1_0_2 = det*c0_1_0_2*c0_1_1_0*(Jinv_10*Jinv_20 + Jinv_11*Jinv_21 + Jinv_12*Jinv_22);
+    const double G1_2_1_1_0 = det*c0_1_0_2*c0_1_1_1*(Jinv_10*Jinv_00 + Jinv_11*Jinv_01 + Jinv_12*Jinv_02);
+    const double G1_2_1_2_1 = det*c0_1_0_2*c0_1_1_2*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11 + Jinv_12*Jinv_12);
+    const double G1_2_1_3_2 = det*c0_1_0_2*c0_1_1_3*(Jinv_10*Jinv_20 + Jinv_11*Jinv_21 + Jinv_12*Jinv_22);
+    const double G1_3_2_0_0 = det*c0_1_0_3*c0_1_1_0*(Jinv_20*Jinv_00 + Jinv_21*Jinv_01 + Jinv_22*Jinv_02);
+    const double G1_3_2_0_1 = det*c0_1_0_3*c0_1_1_0*(Jinv_20*Jinv_10 + Jinv_21*Jinv_11 + Jinv_22*Jinv_12);
+    const double G1_3_2_0_2 = det*c0_1_0_3*c0_1_1_0*(Jinv_20*Jinv_20 + Jinv_21*Jinv_21 + Jinv_22*Jinv_22);
+    const double G1_3_2_1_0 = det*c0_1_0_3*c0_1_1_1*(Jinv_20*Jinv_00 + Jinv_21*Jinv_01 + Jinv_22*Jinv_02);
+    const double G1_3_2_2_1 = det*c0_1_0_3*c0_1_1_2*(Jinv_20*Jinv_10 + Jinv_21*Jinv_11 + Jinv_22*Jinv_12);
+    const double G1_3_2_3_2 = det*c0_1_0_3*c0_1_1_3*(Jinv_20*Jinv_20 + Jinv_21*Jinv_21 + Jinv_22*Jinv_22);
     
     // Compute element tensor
     A[0] = 0.01666666667*G0_0_0 + 0.008333333333*G0_0_1 + 0.008333333333*G0_0_2 + 0.008333333333*G0_0_3 + 0.008333333333*G0_1_0 + 0.01666666667*G0_1_1 + 0.008333333333*G0_1_2 + 0.008333333333*G0_1_3 + 0.008333333333*G0_2_0 + 0.008333333333*G0_2_1 + 0.01666666667*G0_2_2 + 0.008333333333*G0_2_3 + 0.008333333333*G0_3_0 + 0.008333333333*G0_3_1 + 0.008333333333*G0_3_2 + 0.01666666667*G0_3_3 + 0.1666666667*G1_0_0_0_0 + 0.1666666667*G1_0_0_0_1 + 0.1666666667*G1_0_0_0_2 - 0.1666666667*G1_0_0_1_0 - 0.1666666667*G1_0_0_2_1 - 0.1666666667*G1_0_0_3_2 + 0.1666666667*G1_0_1_0_0 + 0.1666666667*G1_0_1_0_1 + 0.1666666667*G1_0_1_0_2 - 0.1666666667*G1_0_1_1_0 - 0.1666666667*G1_0_1_2_1 - 0.1666666667*G1_0_1_3_2 + 0.1666666667*G1_0_2_0_0 + 0.1666666667*G1_0_2_0_1 + 0.1666666667*G1_0_2_0_2 - 0.1666666667*G1_0_2_1_0 - 0.1666666667*G1_0_2_2_1 - 0.1666666667*G1_0_2_3_2 - 0.1666666667*G1_1_0_0_0 - 0.1666666667*G1_1_0_0_1 - 0.1666666667*G1_1_0_0_2 + 0.1666666667*G1_1_0_1_0 + 0.1666666667*G1_1_0_2_1 + 0.1666666667*G1_1_0_3_2 - 0.1666666667*G1_2_1_0_0 - 0.1666666667*G1_2_1_0_1 - 0.1666666667*G1_2_1_0_2 + 0.1666666667*G1_2_1_1_0 + 0.1666666667*G1_2_1_2_1 + 0.1666666667*G1_2_1_3_2 - 0.1666666667*G1_3_2_0_0 - 0.1666666667*G1_3_2_0_1 - 0.1666666667*G1_3_2_0_2 + 0.1666666667*G1_3_2_1_0 + 0.1666666667*G1_3_2_2_1 + 0.1666666667*G1_3_2_3_2;
@@ -852,7 +836,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "w0_a0w0_a1 | va0*va1*dX(0) + w0_a0w0_a2(dXa1/dx0)(dXa3/dx0) | ((d/dXa1)va0)*((d/dXa3)va2)*dX(0) + w0_a0w0_a2(dXa1/dx1)(dXa3/dx1) | ((d/dXa1)va0)*((d/dXa3)va2)*dX(0) + w0_a0w0_a2(dXa1/dx2)(dXa3/dx2) | ((d/dXa1)va0)*((d/dXa3)va2)*dX(0)";
+    return "w0_a0w0_a1 | va0*va1*dX(0) + w0_a0w0_a2(dXa1/dxb0)(dXa3/dxb0) | ((d/dXa1)va0)*((d/dXa3)va2)*dX(0)";
   }
 
   /// Return the rank of the global tensor (r)
