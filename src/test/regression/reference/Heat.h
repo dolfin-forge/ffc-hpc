@@ -321,9 +321,15 @@ public:
     // Delete pointer to array of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives
-    delete [] combinations;
+    // Delete pointer to array of combinations of derivatives and transform
+    for (unsigned int row = 0; row < num_derivatives; row++)
+    {
+      delete [] combinations[row];
+      delete [] transform[row];
+    }
     
+    delete [] combinations;
+    delete [] transform;
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -697,9 +703,15 @@ public:
     // Delete pointer to array of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives
-    delete [] combinations;
+    // Delete pointer to array of combinations of derivatives and transform
+    for (unsigned int row = 0; row < num_derivatives; row++)
+    {
+      delete [] combinations[row];
+      delete [] transform[row];
+    }
     
+    delete [] combinations;
+    delete [] transform;
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -1073,9 +1085,15 @@ public:
     // Delete pointer to array of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives
-    delete [] combinations;
+    // Delete pointer to array of combinations of derivatives and transform
+    for (unsigned int row = 0; row < num_derivatives; row++)
+    {
+      delete [] combinations[row];
+      delete [] transform[row];
+    }
     
+    delete [] combinations;
+    delete [] transform;
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -1415,9 +1433,15 @@ public:
     // Delete pointer to array of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives
-    delete [] combinations;
+    // Delete pointer to array of combinations of derivatives and transform
+    for (unsigned int row = 0; row < num_derivatives; row++)
+    {
+      delete [] combinations[row];
+      delete [] transform[row];
+    }
     
+    delete [] combinations;
+    delete [] transform;
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -2567,9 +2591,15 @@ public:
     // Delete pointer to array of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives
-    delete [] combinations;
+    // Delete pointer to array of combinations of derivatives and transform
+    for (unsigned int row = 0; row < num_derivatives; row++)
+    {
+      delete [] combinations[row];
+      delete [] transform[row];
+    }
     
+    delete [] combinations;
+    delete [] transform;
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -2943,9 +2973,15 @@ public:
     // Delete pointer to array of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives
-    delete [] combinations;
+    // Delete pointer to array of combinations of derivatives and transform
+    for (unsigned int row = 0; row < num_derivatives; row++)
+    {
+      delete [] combinations[row];
+      delete [] transform[row];
+    }
     
+    delete [] combinations;
+    delete [] transform;
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -3319,9 +3355,15 @@ public:
     // Delete pointer to array of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives
-    delete [] combinations;
+    // Delete pointer to array of combinations of derivatives and transform
+    for (unsigned int row = 0; row < num_derivatives; row++)
+    {
+      delete [] combinations[row];
+      delete [] transform[row];
+    }
     
+    delete [] combinations;
+    delete [] transform;
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -3661,9 +3703,15 @@ public:
     // Delete pointer to array of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives
-    delete [] combinations;
+    // Delete pointer to array of combinations of derivatives and transform
+    for (unsigned int row = 0; row < num_derivatives; row++)
+    {
+      delete [] combinations[row];
+      delete [] transform[row];
+    }
     
+    delete [] combinations;
+    delete [] transform;
   }
 
   /// Evaluate linear functional for dof i on the function f
