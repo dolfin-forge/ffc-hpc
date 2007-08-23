@@ -3698,6 +3698,7 @@ public:
     const int Si1_3 = Si0_2;
     const int Si1_4 = Si0_4;
     const int Si1_5 = Si0_4;
+    
     // Compute geometry tensors
     const double G0_0_0 = 1.0/(detJ*detJ)*det*(J_00*J_00 + J_10*J_10);
     const double G0_0_1 = 1.0/(detJ*detJ)*det*(J_00*J_01 + J_10*J_11);
@@ -6218,6 +6219,7 @@ public:
     // Compute the orientation of the normals relative to the cell
     
     // Compute signs
+    
     // Compute coefficients
     const double c0_0_0_0 = w[0][0];
     
