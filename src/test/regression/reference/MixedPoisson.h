@@ -407,38 +407,14 @@ public:
     // Compute inverse of Jacobian
     
     // Take absolute value of determinant
-    detJ = std::abs(detJ);
-    
-    // Compute signs of edges (need to flip edge degrees of freedom)
-    
-    // Compute the edges
-    const double e0_0 = x[2][0] - x[1][0];
-    const double e0_1 = x[2][1] - x[1][1];
-    const double e1_0 = x[2][0] - x[0][0];
-    const double e1_1 = x[2][1] - x[0][1];
-    const double e2_0 = x[1][0] - x[0][0];
-    const double e2_1 = x[1][1] - x[0][1];
-    
-    // Compute edges normals by rotating edges 90 degrees clockwise
-    const double n0_0 = e0_1;
-    const double n0_1 = -e0_0;
-    const double n1_0 = e1_1;
-    const double n1_1 = -e1_0;
-    const double n2_0 = e2_1;
-    const double n2_1 = -e2_0;
-    
-    // Compute the orientation of the normals relative to the cell
-    int sign_facet0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
-    int sign_facet1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
-    int sign_facet2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
-    
+    // detJ = std::abs(detJ);
     // Evaluate at vertices and use Piola mapping
-    vertex_values[0] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_00 + sign_facet1*dof_values[3]*J_00 + sign_facet2*dof_values[4]*(-2*J_01) + sign_facet2*dof_values[5]*J_01);
-    vertex_values[1] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_00 + sign_facet0*dof_values[1]*J_00 + sign_facet2*dof_values[4]*(J_00 + J_01) + sign_facet2*dof_values[5]*(2*J_00 - 2*J_01));
-    vertex_values[2] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_01 + sign_facet0*dof_values[1]*2*J_01 + sign_facet1*dof_values[2]*(J_00 + J_01) + sign_facet1*dof_values[3]*(2*J_00 - 2*J_01));
-    vertex_values[3] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_10 + sign_facet1*dof_values[3]*J_10 + sign_facet2*dof_values[4]*(-2*J_11) + sign_facet2*dof_values[5]*J_11);
-    vertex_values[4] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_10 + sign_facet0*dof_values[1]*J_10 + sign_facet2*dof_values[4]*(J_10 + J_11) + sign_facet2*dof_values[5]*(2*J_10 - 2*J_11));
-    vertex_values[5] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_11 + sign_facet0*dof_values[1]*2*J_11 + sign_facet1*dof_values[2]*(J_10 + J_11) + sign_facet1*dof_values[3]*(2*J_10 - 2*J_11));
+    vertex_values[0] = (1.0/detJ)*(dof_values[2]*2*J_00 + dof_values[3]*J_00 + dof_values[4]*(-2*J_01) + dof_values[5]*J_01);
+    vertex_values[1] = (1.0/detJ)*(dof_values[0]*2*J_00 + dof_values[1]*J_00 + dof_values[4]*(J_00 + J_01) + dof_values[5]*(2*J_00 - 2*J_01));
+    vertex_values[2] = (1.0/detJ)*(dof_values[0]*J_01 + dof_values[1]*2*J_01 + dof_values[2]*(J_00 + J_01) + dof_values[3]*(2*J_00 - 2*J_01));
+    vertex_values[3] = (1.0/detJ)*(dof_values[2]*2*J_10 + dof_values[3]*J_10 + dof_values[4]*(-2*J_11) + dof_values[5]*J_11);
+    vertex_values[4] = (1.0/detJ)*(dof_values[0]*2*J_10 + dof_values[1]*J_10 + dof_values[4]*(J_10 + J_11) + dof_values[5]*(2*J_10 - 2*J_11));
+    vertex_values[5] = (1.0/detJ)*(dof_values[0]*J_11 + dof_values[1]*2*J_11 + dof_values[2]*(J_10 + J_11) + dof_values[3]*(2*J_10 - 2*J_11));
   }
 
   /// Return the number of sub elements (for a mixed element)
@@ -1326,38 +1302,14 @@ public:
     // Compute inverse of Jacobian
     
     // Take absolute value of determinant
-    detJ = std::abs(detJ);
-    
-    // Compute signs of edges (need to flip edge degrees of freedom)
-    
-    // Compute the edges
-    const double e0_0 = x[2][0] - x[1][0];
-    const double e0_1 = x[2][1] - x[1][1];
-    const double e1_0 = x[2][0] - x[0][0];
-    const double e1_1 = x[2][1] - x[0][1];
-    const double e2_0 = x[1][0] - x[0][0];
-    const double e2_1 = x[1][1] - x[0][1];
-    
-    // Compute edges normals by rotating edges 90 degrees clockwise
-    const double n0_0 = e0_1;
-    const double n0_1 = -e0_0;
-    const double n1_0 = e1_1;
-    const double n1_1 = -e1_0;
-    const double n2_0 = e2_1;
-    const double n2_1 = -e2_0;
-    
-    // Compute the orientation of the normals relative to the cell
-    int sign_facet0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
-    int sign_facet1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
-    int sign_facet2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
-    
+    // detJ = std::abs(detJ);
     // Evaluate at vertices and use Piola mapping
-    vertex_values[0] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_00 + sign_facet1*dof_values[3]*J_00 + sign_facet2*dof_values[4]*(-2*J_01) + sign_facet2*dof_values[5]*J_01);
-    vertex_values[1] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_00 + sign_facet0*dof_values[1]*J_00 + sign_facet2*dof_values[4]*(J_00 + J_01) + sign_facet2*dof_values[5]*(2*J_00 - 2*J_01));
-    vertex_values[2] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_01 + sign_facet0*dof_values[1]*2*J_01 + sign_facet1*dof_values[2]*(J_00 + J_01) + sign_facet1*dof_values[3]*(2*J_00 - 2*J_01));
-    vertex_values[3] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_10 + sign_facet1*dof_values[3]*J_10 + sign_facet2*dof_values[4]*(-2*J_11) + sign_facet2*dof_values[5]*J_11);
-    vertex_values[4] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_10 + sign_facet0*dof_values[1]*J_10 + sign_facet2*dof_values[4]*(J_10 + J_11) + sign_facet2*dof_values[5]*(2*J_10 - 2*J_11));
-    vertex_values[5] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_11 + sign_facet0*dof_values[1]*2*J_11 + sign_facet1*dof_values[2]*(J_10 + J_11) + sign_facet1*dof_values[3]*(2*J_10 - 2*J_11));
+    vertex_values[0] = (1.0/detJ)*(dof_values[2]*2*J_00 + dof_values[3]*J_00 + dof_values[4]*(-2*J_01) + dof_values[5]*J_01);
+    vertex_values[1] = (1.0/detJ)*(dof_values[0]*2*J_00 + dof_values[1]*J_00 + dof_values[4]*(J_00 + J_01) + dof_values[5]*(2*J_00 - 2*J_01));
+    vertex_values[2] = (1.0/detJ)*(dof_values[0]*J_01 + dof_values[1]*2*J_01 + dof_values[2]*(J_00 + J_01) + dof_values[3]*(2*J_00 - 2*J_01));
+    vertex_values[3] = (1.0/detJ)*(dof_values[2]*2*J_10 + dof_values[3]*J_10 + dof_values[4]*(-2*J_11) + dof_values[5]*J_11);
+    vertex_values[4] = (1.0/detJ)*(dof_values[0]*2*J_10 + dof_values[1]*J_10 + dof_values[4]*(J_10 + J_11) + dof_values[5]*(2*J_10 - 2*J_11));
+    vertex_values[5] = (1.0/detJ)*(dof_values[0]*J_11 + dof_values[1]*2*J_11 + dof_values[2]*(J_10 + J_11) + dof_values[3]*(2*J_10 - 2*J_11));
     // Evaluate at vertices and use affine mapping
     vertex_values[6] = dof_values[6];
     vertex_values[7] = dof_values[6];
@@ -1786,38 +1738,14 @@ public:
     // Compute inverse of Jacobian
     
     // Take absolute value of determinant
-    detJ = std::abs(detJ);
-    
-    // Compute signs of edges (need to flip edge degrees of freedom)
-    
-    // Compute the edges
-    const double e0_0 = x[2][0] - x[1][0];
-    const double e0_1 = x[2][1] - x[1][1];
-    const double e1_0 = x[2][0] - x[0][0];
-    const double e1_1 = x[2][1] - x[0][1];
-    const double e2_0 = x[1][0] - x[0][0];
-    const double e2_1 = x[1][1] - x[0][1];
-    
-    // Compute edges normals by rotating edges 90 degrees clockwise
-    const double n0_0 = e0_1;
-    const double n0_1 = -e0_0;
-    const double n1_0 = e1_1;
-    const double n1_1 = -e1_0;
-    const double n2_0 = e2_1;
-    const double n2_1 = -e2_0;
-    
-    // Compute the orientation of the normals relative to the cell
-    int sign_facet0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
-    int sign_facet1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
-    int sign_facet2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
-    
+    // detJ = std::abs(detJ);
     // Evaluate at vertices and use Piola mapping
-    vertex_values[0] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_00 + sign_facet1*dof_values[3]*J_00 + sign_facet2*dof_values[4]*(-2*J_01) + sign_facet2*dof_values[5]*J_01);
-    vertex_values[1] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_00 + sign_facet0*dof_values[1]*J_00 + sign_facet2*dof_values[4]*(J_00 + J_01) + sign_facet2*dof_values[5]*(2*J_00 - 2*J_01));
-    vertex_values[2] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_01 + sign_facet0*dof_values[1]*2*J_01 + sign_facet1*dof_values[2]*(J_00 + J_01) + sign_facet1*dof_values[3]*(2*J_00 - 2*J_01));
-    vertex_values[3] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_10 + sign_facet1*dof_values[3]*J_10 + sign_facet2*dof_values[4]*(-2*J_11) + sign_facet2*dof_values[5]*J_11);
-    vertex_values[4] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_10 + sign_facet0*dof_values[1]*J_10 + sign_facet2*dof_values[4]*(J_10 + J_11) + sign_facet2*dof_values[5]*(2*J_10 - 2*J_11));
-    vertex_values[5] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_11 + sign_facet0*dof_values[1]*2*J_11 + sign_facet1*dof_values[2]*(J_10 + J_11) + sign_facet1*dof_values[3]*(2*J_10 - 2*J_11));
+    vertex_values[0] = (1.0/detJ)*(dof_values[2]*2*J_00 + dof_values[3]*J_00 + dof_values[4]*(-2*J_01) + dof_values[5]*J_01);
+    vertex_values[1] = (1.0/detJ)*(dof_values[0]*2*J_00 + dof_values[1]*J_00 + dof_values[4]*(J_00 + J_01) + dof_values[5]*(2*J_00 - 2*J_01));
+    vertex_values[2] = (1.0/detJ)*(dof_values[0]*J_01 + dof_values[1]*2*J_01 + dof_values[2]*(J_00 + J_01) + dof_values[3]*(2*J_00 - 2*J_01));
+    vertex_values[3] = (1.0/detJ)*(dof_values[2]*2*J_10 + dof_values[3]*J_10 + dof_values[4]*(-2*J_11) + dof_values[5]*J_11);
+    vertex_values[4] = (1.0/detJ)*(dof_values[0]*2*J_10 + dof_values[1]*J_10 + dof_values[4]*(J_10 + J_11) + dof_values[5]*(2*J_10 - 2*J_11));
+    vertex_values[5] = (1.0/detJ)*(dof_values[0]*J_11 + dof_values[1]*2*J_11 + dof_values[2]*(J_10 + J_11) + dof_values[3]*(2*J_10 - 2*J_11));
   }
 
   /// Return the number of sub elements (for a mixed element)
@@ -2705,38 +2633,14 @@ public:
     // Compute inverse of Jacobian
     
     // Take absolute value of determinant
-    detJ = std::abs(detJ);
-    
-    // Compute signs of edges (need to flip edge degrees of freedom)
-    
-    // Compute the edges
-    const double e0_0 = x[2][0] - x[1][0];
-    const double e0_1 = x[2][1] - x[1][1];
-    const double e1_0 = x[2][0] - x[0][0];
-    const double e1_1 = x[2][1] - x[0][1];
-    const double e2_0 = x[1][0] - x[0][0];
-    const double e2_1 = x[1][1] - x[0][1];
-    
-    // Compute edges normals by rotating edges 90 degrees clockwise
-    const double n0_0 = e0_1;
-    const double n0_1 = -e0_0;
-    const double n1_0 = e1_1;
-    const double n1_1 = -e1_0;
-    const double n2_0 = e2_1;
-    const double n2_1 = -e2_0;
-    
-    // Compute the orientation of the normals relative to the cell
-    int sign_facet0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
-    int sign_facet1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
-    int sign_facet2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
-    
+    // detJ = std::abs(detJ);
     // Evaluate at vertices and use Piola mapping
-    vertex_values[0] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_00 + sign_facet1*dof_values[3]*J_00 + sign_facet2*dof_values[4]*(-2*J_01) + sign_facet2*dof_values[5]*J_01);
-    vertex_values[1] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_00 + sign_facet0*dof_values[1]*J_00 + sign_facet2*dof_values[4]*(J_00 + J_01) + sign_facet2*dof_values[5]*(2*J_00 - 2*J_01));
-    vertex_values[2] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_01 + sign_facet0*dof_values[1]*2*J_01 + sign_facet1*dof_values[2]*(J_00 + J_01) + sign_facet1*dof_values[3]*(2*J_00 - 2*J_01));
-    vertex_values[3] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_10 + sign_facet1*dof_values[3]*J_10 + sign_facet2*dof_values[4]*(-2*J_11) + sign_facet2*dof_values[5]*J_11);
-    vertex_values[4] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_10 + sign_facet0*dof_values[1]*J_10 + sign_facet2*dof_values[4]*(J_10 + J_11) + sign_facet2*dof_values[5]*(2*J_10 - 2*J_11));
-    vertex_values[5] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_11 + sign_facet0*dof_values[1]*2*J_11 + sign_facet1*dof_values[2]*(J_10 + J_11) + sign_facet1*dof_values[3]*(2*J_10 - 2*J_11));
+    vertex_values[0] = (1.0/detJ)*(dof_values[2]*2*J_00 + dof_values[3]*J_00 + dof_values[4]*(-2*J_01) + dof_values[5]*J_01);
+    vertex_values[1] = (1.0/detJ)*(dof_values[0]*2*J_00 + dof_values[1]*J_00 + dof_values[4]*(J_00 + J_01) + dof_values[5]*(2*J_00 - 2*J_01));
+    vertex_values[2] = (1.0/detJ)*(dof_values[0]*J_01 + dof_values[1]*2*J_01 + dof_values[2]*(J_00 + J_01) + dof_values[3]*(2*J_00 - 2*J_01));
+    vertex_values[3] = (1.0/detJ)*(dof_values[2]*2*J_10 + dof_values[3]*J_10 + dof_values[4]*(-2*J_11) + dof_values[5]*J_11);
+    vertex_values[4] = (1.0/detJ)*(dof_values[0]*2*J_10 + dof_values[1]*J_10 + dof_values[4]*(J_10 + J_11) + dof_values[5]*(2*J_10 - 2*J_11));
+    vertex_values[5] = (1.0/detJ)*(dof_values[0]*J_11 + dof_values[1]*2*J_11 + dof_values[2]*(J_10 + J_11) + dof_values[3]*(2*J_10 - 2*J_11));
     // Evaluate at vertices and use affine mapping
     vertex_values[6] = dof_values[6];
     vertex_values[7] = dof_values[6];
@@ -3656,48 +3560,10 @@ public:
     // Compute inverse of Jacobian
     
     // Take absolute value of determinant
-    detJ = std::abs(detJ);
+    // detJ = std::abs(detJ);
     
     // Set scale factor
-    const double det = detJ;
-    
-    
-    // Compute signs of edges (need to flip edge degrees of freedom)
-    
-    // Compute the edges
-    const double e0_0 = x[2][0] - x[1][0];
-    const double e0_1 = x[2][1] - x[1][1];
-    const double e1_0 = x[2][0] - x[0][0];
-    const double e1_1 = x[2][1] - x[0][1];
-    const double e2_0 = x[1][0] - x[0][0];
-    const double e2_1 = x[1][1] - x[0][1];
-    
-    // Compute edges normals by rotating edges 90 degrees clockwise
-    const double n0_0 = e0_1;
-    const double n0_1 = -e0_0;
-    const double n1_0 = e1_1;
-    const double n1_1 = -e1_0;
-    const double n2_0 = e2_1;
-    const double n2_1 = -e2_0;
-    
-    // Compute the orientation of the normals relative to the cell
-    int sign_facet0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
-    int sign_facet1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
-    int sign_facet2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
-    
-    // Compute signs
-    const int Si0_0 = sign_facet0;
-    const int Si0_1 = Si0_0;
-    const int Si0_2 = sign_facet1;
-    const int Si0_3 = Si0_2;
-    const int Si0_4 = sign_facet2;
-    const int Si0_5 = Si0_4;
-    const int Si1_0 = Si0_0;
-    const int Si1_1 = Si0_0;
-    const int Si1_2 = Si0_2;
-    const int Si1_3 = Si0_2;
-    const int Si1_4 = Si0_4;
-    const int Si1_5 = Si0_4;
+    const double det = std::abs(detJ);
     
     // Compute geometry tensors
     const double G0_0_0 = 1.0/(detJ*detJ)*det*(J_00*J_00 + J_10*J_10);
@@ -3708,54 +3574,54 @@ public:
     const double G2_ = 1.0/(detJ)*det;
     
     // Compute element tensor
-    A[0] = Si1_0*(Si0_0*(0.3333333333*G0_0_0 - 0.08333333333*G0_0_1 - 0.08333333333*G0_1_0 + 0.08333333333*G0_1_1));
-    A[1] = Si1_1*(Si0_0*(-0.1666666667*G0_0_0 + 0.1666666667*G0_0_1 + 0.04166666667*G0_1_0 - 0.1666666667*G0_1_1));
-    A[2] = Si1_2*(Si0_0*(0.08333333333*G0_0_0 + 0.08333333333*G0_0_1 - 0.08333333333*G0_1_1));
-    A[3] = Si1_3*(Si0_0*(0.08333333333*G0_0_0 - 0.1666666667*G0_0_1 - 0.125*G0_1_0 + 0.1666666667*G0_1_1));
-    A[4] = Si1_4*(Si0_0*(-0.1666666667*G0_0_0 + 0.04166666667*G0_1_0 + 0.04166666667*G0_1_1));
-    A[5] = Si1_5*(Si0_0*(0.3333333333*G0_0_0 - 0.25*G0_0_1 - 0.08333333333*G0_1_0 + 0.04166666667*G0_1_1));
-    A[6] = Si0_0*(-0.5*G1_);
-    A[7] = Si1_0*(Si0_1*(-0.1666666667*G0_0_0 + 0.04166666667*G0_0_1 + 0.1666666667*G0_1_0 - 0.1666666667*G0_1_1));
-    A[8] = Si1_1*(Si0_1*(0.08333333333*G0_0_0 - 0.08333333333*G0_0_1 - 0.08333333333*G0_1_0 + 0.3333333333*G0_1_1));
-    A[9] = Si1_2*(Si0_1*(-0.04166666667*G0_0_0 - 0.04166666667*G0_0_1 + 0.1666666667*G0_1_1));
-    A[10] = Si1_3*(Si0_1*(-0.04166666667*G0_0_0 + 0.08333333333*G0_0_1 + 0.25*G0_1_0 - 0.3333333333*G0_1_1));
-    A[11] = Si1_4*(Si0_1*(0.08333333333*G0_0_0 - 0.08333333333*G0_1_0 - 0.08333333333*G0_1_1));
-    A[12] = Si1_5*(Si0_1*(-0.1666666667*G0_0_0 + 0.125*G0_0_1 + 0.1666666667*G0_1_0 - 0.08333333333*G0_1_1));
-    A[13] = Si0_1*(-0.5*G1_);
-    A[14] = Si1_0*(Si0_2*(0.08333333333*G0_0_0 + 0.08333333333*G0_1_0 - 0.08333333333*G0_1_1));
-    A[15] = Si1_1*(Si0_2*(-0.04166666667*G0_0_0 - 0.04166666667*G0_1_0 + 0.1666666667*G0_1_1));
-    A[16] = Si1_2*(Si0_2*(0.25*G0_0_0 + 0.08333333333*G0_1_1));
-    A[17] = Si1_3*(Si0_2*(-0.125*G0_0_0 + 0.125*G0_1_0 - 0.1666666667*G0_1_1));
-    A[18] = Si1_4*(Si0_2*(-0.04166666667*G0_0_0 - 0.2083333333*G0_0_1 - 0.04166666667*G0_1_0 - 0.04166666667*G0_1_1));
-    A[19] = Si1_5*(Si0_2*(0.08333333333*G0_0_0 + 0.04166666667*G0_0_1 + 0.08333333333*G0_1_0 - 0.04166666667*G0_1_1));
-    A[20] = Si0_2*(0.5*G1_);
-    A[21] = Si1_0*(Si0_3*(0.08333333333*G0_0_0 - 0.125*G0_0_1 - 0.1666666667*G0_1_0 + 0.1666666667*G0_1_1));
-    A[22] = Si1_1*(Si0_3*(-0.04166666667*G0_0_0 + 0.25*G0_0_1 + 0.08333333333*G0_1_0 - 0.3333333333*G0_1_1));
-    A[23] = Si1_2*(Si0_3*(-0.125*G0_0_0 + 0.125*G0_0_1 - 0.1666666667*G0_1_1));
-    A[24] = Si1_3*(Si0_3*(0.25*G0_0_0 - 0.25*G0_0_1 - 0.25*G0_1_0 + 0.3333333333*G0_1_1));
-    A[25] = Si1_4*(Si0_3*(-0.04166666667*G0_0_0 + 0.04166666667*G0_0_1 + 0.08333333333*G0_1_0 + 0.08333333333*G0_1_1));
-    A[26] = Si1_5*(Si0_3*(0.08333333333*G0_0_0 - 0.08333333333*G0_0_1 - 0.1666666667*G0_1_0 + 0.08333333333*G0_1_1));
-    A[27] = Si0_3*(0.5*G1_);
-    A[28] = Si1_0*(Si0_4*(-0.1666666667*G0_0_0 + 0.04166666667*G0_0_1 + 0.04166666667*G0_1_1));
-    A[29] = Si1_1*(Si0_4*(0.08333333333*G0_0_0 - 0.08333333333*G0_0_1 - 0.08333333333*G0_1_1));
-    A[30] = Si1_2*(Si0_4*(-0.04166666667*G0_0_0 - 0.04166666667*G0_0_1 - 0.2083333333*G0_1_0 - 0.04166666667*G0_1_1));
-    A[31] = Si1_3*(Si0_4*(-0.04166666667*G0_0_0 + 0.08333333333*G0_0_1 + 0.04166666667*G0_1_0 + 0.08333333333*G0_1_1));
-    A[32] = Si1_4*(Si0_4*(0.08333333333*G0_0_0 + 0.25*G0_1_1));
-    A[33] = Si1_5*(Si0_4*(-0.1666666667*G0_0_0 + 0.125*G0_0_1 - 0.125*G0_1_1));
-    A[34] = Si0_4*(-0.5*G1_);
-    A[35] = Si1_0*(Si0_5*(0.3333333333*G0_0_0 - 0.08333333333*G0_0_1 - 0.25*G0_1_0 + 0.04166666667*G0_1_1));
-    A[36] = Si1_1*(Si0_5*(-0.1666666667*G0_0_0 + 0.1666666667*G0_0_1 + 0.125*G0_1_0 - 0.08333333333*G0_1_1));
-    A[37] = Si1_2*(Si0_5*(0.08333333333*G0_0_0 + 0.08333333333*G0_0_1 + 0.04166666667*G0_1_0 - 0.04166666667*G0_1_1));
-    A[38] = Si1_3*(Si0_5*(0.08333333333*G0_0_0 - 0.1666666667*G0_0_1 - 0.08333333333*G0_1_0 + 0.08333333333*G0_1_1));
-    A[39] = Si1_4*(Si0_5*(-0.1666666667*G0_0_0 + 0.125*G0_1_0 - 0.125*G0_1_1));
-    A[40] = Si1_5*(Si0_5*(0.3333333333*G0_0_0 - 0.25*G0_0_1 - 0.25*G0_1_0 + 0.25*G0_1_1));
-    A[41] = Si0_5*(-0.5*G1_);
-    A[42] = Si1_0*(0.5*G2_);
-    A[43] = Si1_1*(0.5*G2_);
-    A[44] = Si1_2*(-0.5*G2_);
-    A[45] = Si1_3*(-0.5*G2_);
-    A[46] = Si1_4*(0.5*G2_);
-    A[47] = Si1_5*(0.5*G2_);
+    A[0] = 0.3333333333*G0_0_0 - 0.08333333333*G0_0_1 - 0.08333333333*G0_1_0 + 0.08333333333*G0_1_1;
+    A[1] = -0.1666666667*G0_0_0 + 0.1666666667*G0_0_1 + 0.04166666667*G0_1_0 - 0.1666666667*G0_1_1;
+    A[2] = 0.08333333333*G0_0_0 + 0.08333333333*G0_0_1 - 0.08333333333*G0_1_1;
+    A[3] = 0.08333333333*G0_0_0 - 0.1666666667*G0_0_1 - 0.125*G0_1_0 + 0.1666666667*G0_1_1;
+    A[4] = -0.1666666667*G0_0_0 + 0.04166666667*G0_1_0 + 0.04166666667*G0_1_1;
+    A[5] = 0.3333333333*G0_0_0 - 0.25*G0_0_1 - 0.08333333333*G0_1_0 + 0.04166666667*G0_1_1;
+    A[6] = -0.5*G1_;
+    A[7] = -0.1666666667*G0_0_0 + 0.04166666667*G0_0_1 + 0.1666666667*G0_1_0 - 0.1666666667*G0_1_1;
+    A[8] = 0.08333333333*G0_0_0 - 0.08333333333*G0_0_1 - 0.08333333333*G0_1_0 + 0.3333333333*G0_1_1;
+    A[9] = -0.04166666667*G0_0_0 - 0.04166666667*G0_0_1 + 0.1666666667*G0_1_1;
+    A[10] = -0.04166666667*G0_0_0 + 0.08333333333*G0_0_1 + 0.25*G0_1_0 - 0.3333333333*G0_1_1;
+    A[11] = 0.08333333333*G0_0_0 - 0.08333333333*G0_1_0 - 0.08333333333*G0_1_1;
+    A[12] = -0.1666666667*G0_0_0 + 0.125*G0_0_1 + 0.1666666667*G0_1_0 - 0.08333333333*G0_1_1;
+    A[13] = -0.5*G1_;
+    A[14] = 0.08333333333*G0_0_0 + 0.08333333333*G0_1_0 - 0.08333333333*G0_1_1;
+    A[15] = -0.04166666667*G0_0_0 - 0.04166666667*G0_1_0 + 0.1666666667*G0_1_1;
+    A[16] = 0.25*G0_0_0 + 0.08333333333*G0_1_1;
+    A[17] = -0.125*G0_0_0 + 0.125*G0_1_0 - 0.1666666667*G0_1_1;
+    A[18] = -0.04166666667*G0_0_0 - 0.2083333333*G0_0_1 - 0.04166666667*G0_1_0 - 0.04166666667*G0_1_1;
+    A[19] = 0.08333333333*G0_0_0 + 0.04166666667*G0_0_1 + 0.08333333333*G0_1_0 - 0.04166666667*G0_1_1;
+    A[20] = 0.5*G1_;
+    A[21] = 0.08333333333*G0_0_0 - 0.125*G0_0_1 - 0.1666666667*G0_1_0 + 0.1666666667*G0_1_1;
+    A[22] = -0.04166666667*G0_0_0 + 0.25*G0_0_1 + 0.08333333333*G0_1_0 - 0.3333333333*G0_1_1;
+    A[23] = -0.125*G0_0_0 + 0.125*G0_0_1 - 0.1666666667*G0_1_1;
+    A[24] = 0.25*G0_0_0 - 0.25*G0_0_1 - 0.25*G0_1_0 + 0.3333333333*G0_1_1;
+    A[25] = -0.04166666667*G0_0_0 + 0.04166666667*G0_0_1 + 0.08333333333*G0_1_0 + 0.08333333333*G0_1_1;
+    A[26] = 0.08333333333*G0_0_0 - 0.08333333333*G0_0_1 - 0.1666666667*G0_1_0 + 0.08333333333*G0_1_1;
+    A[27] = 0.5*G1_;
+    A[28] = -0.1666666667*G0_0_0 + 0.04166666667*G0_0_1 + 0.04166666667*G0_1_1;
+    A[29] = 0.08333333333*G0_0_0 - 0.08333333333*G0_0_1 - 0.08333333333*G0_1_1;
+    A[30] = -0.04166666667*G0_0_0 - 0.04166666667*G0_0_1 - 0.2083333333*G0_1_0 - 0.04166666667*G0_1_1;
+    A[31] = -0.04166666667*G0_0_0 + 0.08333333333*G0_0_1 + 0.04166666667*G0_1_0 + 0.08333333333*G0_1_1;
+    A[32] = 0.08333333333*G0_0_0 + 0.25*G0_1_1;
+    A[33] = -0.1666666667*G0_0_0 + 0.125*G0_0_1 - 0.125*G0_1_1;
+    A[34] = -0.5*G1_;
+    A[35] = 0.3333333333*G0_0_0 - 0.08333333333*G0_0_1 - 0.25*G0_1_0 + 0.04166666667*G0_1_1;
+    A[36] = -0.1666666667*G0_0_0 + 0.1666666667*G0_0_1 + 0.125*G0_1_0 - 0.08333333333*G0_1_1;
+    A[37] = 0.08333333333*G0_0_0 + 0.08333333333*G0_0_1 + 0.04166666667*G0_1_0 - 0.04166666667*G0_1_1;
+    A[38] = 0.08333333333*G0_0_0 - 0.1666666667*G0_0_1 - 0.08333333333*G0_1_0 + 0.08333333333*G0_1_1;
+    A[39] = -0.1666666667*G0_0_0 + 0.125*G0_1_0 - 0.125*G0_1_1;
+    A[40] = 0.3333333333*G0_0_0 - 0.25*G0_0_1 - 0.25*G0_1_0 + 0.25*G0_1_1;
+    A[41] = -0.5*G1_;
+    A[42] = 0.5*G2_;
+    A[43] = 0.5*G2_;
+    A[44] = -0.5*G2_;
+    A[45] = -0.5*G2_;
+    A[46] = 0.5*G2_;
+    A[47] = 0.5*G2_;
     A[48] = 0;
   }
 
@@ -4277,38 +4143,14 @@ public:
     // Compute inverse of Jacobian
     
     // Take absolute value of determinant
-    detJ = std::abs(detJ);
-    
-    // Compute signs of edges (need to flip edge degrees of freedom)
-    
-    // Compute the edges
-    const double e0_0 = x[2][0] - x[1][0];
-    const double e0_1 = x[2][1] - x[1][1];
-    const double e1_0 = x[2][0] - x[0][0];
-    const double e1_1 = x[2][1] - x[0][1];
-    const double e2_0 = x[1][0] - x[0][0];
-    const double e2_1 = x[1][1] - x[0][1];
-    
-    // Compute edges normals by rotating edges 90 degrees clockwise
-    const double n0_0 = e0_1;
-    const double n0_1 = -e0_0;
-    const double n1_0 = e1_1;
-    const double n1_1 = -e1_0;
-    const double n2_0 = e2_1;
-    const double n2_1 = -e2_0;
-    
-    // Compute the orientation of the normals relative to the cell
-    int sign_facet0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
-    int sign_facet1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
-    int sign_facet2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
-    
+    // detJ = std::abs(detJ);
     // Evaluate at vertices and use Piola mapping
-    vertex_values[0] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_00 + sign_facet1*dof_values[3]*J_00 + sign_facet2*dof_values[4]*(-2*J_01) + sign_facet2*dof_values[5]*J_01);
-    vertex_values[1] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_00 + sign_facet0*dof_values[1]*J_00 + sign_facet2*dof_values[4]*(J_00 + J_01) + sign_facet2*dof_values[5]*(2*J_00 - 2*J_01));
-    vertex_values[2] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_01 + sign_facet0*dof_values[1]*2*J_01 + sign_facet1*dof_values[2]*(J_00 + J_01) + sign_facet1*dof_values[3]*(2*J_00 - 2*J_01));
-    vertex_values[3] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_10 + sign_facet1*dof_values[3]*J_10 + sign_facet2*dof_values[4]*(-2*J_11) + sign_facet2*dof_values[5]*J_11);
-    vertex_values[4] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_10 + sign_facet0*dof_values[1]*J_10 + sign_facet2*dof_values[4]*(J_10 + J_11) + sign_facet2*dof_values[5]*(2*J_10 - 2*J_11));
-    vertex_values[5] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_11 + sign_facet0*dof_values[1]*2*J_11 + sign_facet1*dof_values[2]*(J_10 + J_11) + sign_facet1*dof_values[3]*(2*J_10 - 2*J_11));
+    vertex_values[0] = (1.0/detJ)*(dof_values[2]*2*J_00 + dof_values[3]*J_00 + dof_values[4]*(-2*J_01) + dof_values[5]*J_01);
+    vertex_values[1] = (1.0/detJ)*(dof_values[0]*2*J_00 + dof_values[1]*J_00 + dof_values[4]*(J_00 + J_01) + dof_values[5]*(2*J_00 - 2*J_01));
+    vertex_values[2] = (1.0/detJ)*(dof_values[0]*J_01 + dof_values[1]*2*J_01 + dof_values[2]*(J_00 + J_01) + dof_values[3]*(2*J_00 - 2*J_01));
+    vertex_values[3] = (1.0/detJ)*(dof_values[2]*2*J_10 + dof_values[3]*J_10 + dof_values[4]*(-2*J_11) + dof_values[5]*J_11);
+    vertex_values[4] = (1.0/detJ)*(dof_values[0]*2*J_10 + dof_values[1]*J_10 + dof_values[4]*(J_10 + J_11) + dof_values[5]*(2*J_10 - 2*J_11));
+    vertex_values[5] = (1.0/detJ)*(dof_values[0]*J_11 + dof_values[1]*2*J_11 + dof_values[2]*(J_10 + J_11) + dof_values[3]*(2*J_10 - 2*J_11));
   }
 
   /// Return the number of sub elements (for a mixed element)
@@ -5196,38 +5038,14 @@ public:
     // Compute inverse of Jacobian
     
     // Take absolute value of determinant
-    detJ = std::abs(detJ);
-    
-    // Compute signs of edges (need to flip edge degrees of freedom)
-    
-    // Compute the edges
-    const double e0_0 = x[2][0] - x[1][0];
-    const double e0_1 = x[2][1] - x[1][1];
-    const double e1_0 = x[2][0] - x[0][0];
-    const double e1_1 = x[2][1] - x[0][1];
-    const double e2_0 = x[1][0] - x[0][0];
-    const double e2_1 = x[1][1] - x[0][1];
-    
-    // Compute edges normals by rotating edges 90 degrees clockwise
-    const double n0_0 = e0_1;
-    const double n0_1 = -e0_0;
-    const double n1_0 = e1_1;
-    const double n1_1 = -e1_0;
-    const double n2_0 = e2_1;
-    const double n2_1 = -e2_0;
-    
-    // Compute the orientation of the normals relative to the cell
-    int sign_facet0 = n0_0*e2_0 + n0_1*e2_1 > 0 ? 1 : -1;
-    int sign_facet1 = n1_0*e0_0 + n1_1*e0_1 > 0 ? 1 : -1;
-    int sign_facet2 = n2_0*e1_0 + n2_1*e1_1 < 0 ? 1 : -1;
-    
+    // detJ = std::abs(detJ);
     // Evaluate at vertices and use Piola mapping
-    vertex_values[0] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_00 + sign_facet1*dof_values[3]*J_00 + sign_facet2*dof_values[4]*(-2*J_01) + sign_facet2*dof_values[5]*J_01);
-    vertex_values[1] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_00 + sign_facet0*dof_values[1]*J_00 + sign_facet2*dof_values[4]*(J_00 + J_01) + sign_facet2*dof_values[5]*(2*J_00 - 2*J_01));
-    vertex_values[2] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_01 + sign_facet0*dof_values[1]*2*J_01 + sign_facet1*dof_values[2]*(J_00 + J_01) + sign_facet1*dof_values[3]*(2*J_00 - 2*J_01));
-    vertex_values[3] = (1.0/detJ)*(sign_facet1*dof_values[2]*2*J_10 + sign_facet1*dof_values[3]*J_10 + sign_facet2*dof_values[4]*(-2*J_11) + sign_facet2*dof_values[5]*J_11);
-    vertex_values[4] = (1.0/detJ)*(sign_facet0*dof_values[0]*2*J_10 + sign_facet0*dof_values[1]*J_10 + sign_facet2*dof_values[4]*(J_10 + J_11) + sign_facet2*dof_values[5]*(2*J_10 - 2*J_11));
-    vertex_values[5] = (1.0/detJ)*(sign_facet0*dof_values[0]*J_11 + sign_facet0*dof_values[1]*2*J_11 + sign_facet1*dof_values[2]*(J_10 + J_11) + sign_facet1*dof_values[3]*(2*J_10 - 2*J_11));
+    vertex_values[0] = (1.0/detJ)*(dof_values[2]*2*J_00 + dof_values[3]*J_00 + dof_values[4]*(-2*J_01) + dof_values[5]*J_01);
+    vertex_values[1] = (1.0/detJ)*(dof_values[0]*2*J_00 + dof_values[1]*J_00 + dof_values[4]*(J_00 + J_01) + dof_values[5]*(2*J_00 - 2*J_01));
+    vertex_values[2] = (1.0/detJ)*(dof_values[0]*J_01 + dof_values[1]*2*J_01 + dof_values[2]*(J_00 + J_01) + dof_values[3]*(2*J_00 - 2*J_01));
+    vertex_values[3] = (1.0/detJ)*(dof_values[2]*2*J_10 + dof_values[3]*J_10 + dof_values[4]*(-2*J_11) + dof_values[5]*J_11);
+    vertex_values[4] = (1.0/detJ)*(dof_values[0]*2*J_10 + dof_values[1]*J_10 + dof_values[4]*(J_10 + J_11) + dof_values[5]*(2*J_10 - 2*J_11));
+    vertex_values[5] = (1.0/detJ)*(dof_values[0]*J_11 + dof_values[1]*2*J_11 + dof_values[2]*(J_10 + J_11) + dof_values[3]*(2*J_10 - 2*J_11));
     // Evaluate at vertices and use affine mapping
     vertex_values[6] = dof_values[6];
     vertex_values[7] = dof_values[6];
@@ -6204,21 +6022,10 @@ public:
     // Compute inverse of Jacobian
     
     // Take absolute value of determinant
-    detJ = std::abs(detJ);
+    // detJ = std::abs(detJ);
     
     // Set scale factor
-    const double det = detJ;
-    
-    
-    // Compute signs of edges (need to flip edge degrees of freedom)
-    
-    // Compute the edges
-    
-    // Compute edges normals by rotating edges 90 degrees clockwise
-    
-    // Compute the orientation of the normals relative to the cell
-    
-    // Compute signs
+    const double det = std::abs(detJ);
     
     // Compute coefficients
     const double c0_0_0_0 = w[0][0];

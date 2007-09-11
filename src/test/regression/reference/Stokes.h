@@ -7170,10 +7170,10 @@ public:
     const double Jinv_11 =  J_00 / detJ;
     
     // Take absolute value of determinant
-    detJ = std::abs(detJ);
+    // detJ = std::abs(detJ);
     
     // Set scale factor
-    const double det = detJ;
+    const double det = std::abs(detJ);
     
     // Compute geometry tensors
     const double G0_0_0 = det*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01);
@@ -13154,10 +13154,10 @@ public:
     // Compute inverse of Jacobian
     
     // Take absolute value of determinant
-    detJ = std::abs(detJ);
+    // detJ = std::abs(detJ);
     
     // Set scale factor
-    const double det = detJ;
+    const double det = std::abs(detJ);
     
     // Compute coefficients
     const double c0_0_0_0 = w[0][0];
