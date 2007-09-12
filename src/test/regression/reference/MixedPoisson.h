@@ -405,9 +405,6 @@ public:
     double detJ = J_00*J_11 - J_01*J_10;
       
     // Compute inverse of Jacobian
-    
-    // Take absolute value of determinant
-    // detJ = std::abs(detJ);
     // Evaluate at vertices and use Piola mapping
     vertex_values[0] = (1.0/detJ)*(dof_values[2]*2*J_00 + dof_values[3]*J_00 + dof_values[4]*(-2*J_01) + dof_values[5]*J_01);
     vertex_values[1] = (1.0/detJ)*(dof_values[0]*2*J_00 + dof_values[1]*J_00 + dof_values[4]*(J_00 + J_01) + dof_values[5]*(2*J_00 - 2*J_01));
@@ -1300,9 +1297,6 @@ public:
     double detJ = J_00*J_11 - J_01*J_10;
       
     // Compute inverse of Jacobian
-    
-    // Take absolute value of determinant
-    // detJ = std::abs(detJ);
     // Evaluate at vertices and use Piola mapping
     vertex_values[0] = (1.0/detJ)*(dof_values[2]*2*J_00 + dof_values[3]*J_00 + dof_values[4]*(-2*J_01) + dof_values[5]*J_01);
     vertex_values[1] = (1.0/detJ)*(dof_values[0]*2*J_00 + dof_values[1]*J_00 + dof_values[4]*(J_00 + J_01) + dof_values[5]*(2*J_00 - 2*J_01));
@@ -1736,9 +1730,6 @@ public:
     double detJ = J_00*J_11 - J_01*J_10;
       
     // Compute inverse of Jacobian
-    
-    // Take absolute value of determinant
-    // detJ = std::abs(detJ);
     // Evaluate at vertices and use Piola mapping
     vertex_values[0] = (1.0/detJ)*(dof_values[2]*2*J_00 + dof_values[3]*J_00 + dof_values[4]*(-2*J_01) + dof_values[5]*J_01);
     vertex_values[1] = (1.0/detJ)*(dof_values[0]*2*J_00 + dof_values[1]*J_00 + dof_values[4]*(J_00 + J_01) + dof_values[5]*(2*J_00 - 2*J_01));
@@ -2631,9 +2622,6 @@ public:
     double detJ = J_00*J_11 - J_01*J_10;
       
     // Compute inverse of Jacobian
-    
-    // Take absolute value of determinant
-    // detJ = std::abs(detJ);
     // Evaluate at vertices and use Piola mapping
     vertex_values[0] = (1.0/detJ)*(dof_values[2]*2*J_00 + dof_values[3]*J_00 + dof_values[4]*(-2*J_01) + dof_values[5]*J_01);
     vertex_values[1] = (1.0/detJ)*(dof_values[0]*2*J_00 + dof_values[1]*J_00 + dof_values[4]*(J_00 + J_01) + dof_values[5]*(2*J_00 - 2*J_01));
@@ -3559,9 +3547,6 @@ public:
       
     // Compute inverse of Jacobian
     
-    // Take absolute value of determinant
-    // detJ = std::abs(detJ);
-    
     // Set scale factor
     const double det = std::abs(detJ);
     
@@ -4141,9 +4126,6 @@ public:
     double detJ = J_00*J_11 - J_01*J_10;
       
     // Compute inverse of Jacobian
-    
-    // Take absolute value of determinant
-    // detJ = std::abs(detJ);
     // Evaluate at vertices and use Piola mapping
     vertex_values[0] = (1.0/detJ)*(dof_values[2]*2*J_00 + dof_values[3]*J_00 + dof_values[4]*(-2*J_01) + dof_values[5]*J_01);
     vertex_values[1] = (1.0/detJ)*(dof_values[0]*2*J_00 + dof_values[1]*J_00 + dof_values[4]*(J_00 + J_01) + dof_values[5]*(2*J_00 - 2*J_01));
@@ -5036,9 +5018,6 @@ public:
     double detJ = J_00*J_11 - J_01*J_10;
       
     // Compute inverse of Jacobian
-    
-    // Take absolute value of determinant
-    // detJ = std::abs(detJ);
     // Evaluate at vertices and use Piola mapping
     vertex_values[0] = (1.0/detJ)*(dof_values[2]*2*J_00 + dof_values[3]*J_00 + dof_values[4]*(-2*J_01) + dof_values[5]*J_01);
     vertex_values[1] = (1.0/detJ)*(dof_values[0]*2*J_00 + dof_values[1]*J_00 + dof_values[4]*(J_00 + J_01) + dof_values[5]*(2*J_00 - 2*J_01));
@@ -6020,9 +5999,6 @@ public:
     double detJ = J_00*J_11 - J_01*J_10;
       
     // Compute inverse of Jacobian
-    
-    // Take absolute value of determinant
-    // detJ = std::abs(detJ);
     
     // Set scale factor
     const double det = std::abs(detJ);
