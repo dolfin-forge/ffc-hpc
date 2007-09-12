@@ -2143,9 +2143,6 @@ public:
       
     // Compute inverse of Jacobian
     
-    // Take absolute value of determinant
-    // detJ = std::abs(detJ);
-    
     // Set scale factor
     const double det = std::abs(detJ);
     

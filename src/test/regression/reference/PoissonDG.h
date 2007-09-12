@@ -3173,9 +3173,6 @@ public:
     const double Jinv_10 = -J_10 / detJ;
     const double Jinv_11 =  J_00 / detJ;
     
-    // Take absolute value of determinant
-    // detJ = std::abs(detJ);
-    
     // Set scale factor
     const double det = std::abs(detJ);
     
@@ -3242,9 +3239,6 @@ public:
     const double Jinv_01 = -J_01 / detJ;
     const double Jinv_10 = -J_10 / detJ;
     const double Jinv_11 =  J_00 / detJ;
-    
-    // Take absolute value of determinant
-    // detJ = std::abs(detJ);
     
     // Vertices on edges
     static unsigned int edge_vertices[3][2] = {{1, 2}, {0, 2}, {0, 1}};
@@ -3363,9 +3357,6 @@ public:
     const double Jinv0_10 = -J0_10 / detJ0;
     const double Jinv0_11 =  J0_00 / detJ0;
     
-    // Take absolute value of determinant
-    // detJ0 = std::abs(detJ0);
-    
     // Extract vertex coordinates
     const double * const * x1 = c1.coordinates;
     
@@ -3383,9 +3374,6 @@ public:
     const double Jinv1_01 = -J1_01 / detJ1;
     const double Jinv1_10 = -J1_10 / detJ1;
     const double Jinv1_11 =  J1_00 / detJ1;
-    
-    // Take absolute value of determinant
-    // detJ1 = std::abs(detJ1);
     
     // Vertices on edges
     static unsigned int edge_vertices[3][2] = {{1, 2}, {0, 2}, {0, 1}};
@@ -5578,9 +5566,6 @@ public:
       
     // Compute inverse of Jacobian
     
-    // Take absolute value of determinant
-    // detJ = std::abs(detJ);
-    
     // Set scale factor
     const double det = std::abs(detJ);
     
@@ -5632,18 +5617,10 @@ public:
     const double * const * x = c.coordinates;
     
     // Compute Jacobian of affine map from reference cell
-    const double J_00 = x[1][0] - x[0][0];
-    const double J_01 = x[2][0] - x[0][0];
-    const double J_10 = x[1][1] - x[0][1];
-    const double J_11 = x[2][1] - x[0][1];
       
     // Compute determinant of Jacobian
-    double detJ = J_00*J_11 - J_01*J_10;
       
     // Compute inverse of Jacobian
-    
-    // Take absolute value of determinant
-    // detJ = std::abs(detJ);
     
     // Vertices on edges
     static unsigned int edge_vertices[3][2] = {{1, 2}, {0, 2}, {0, 1}};

@@ -2151,9 +2151,6 @@ public:
     const double Jinv_10 = -J_10 / detJ;
     const double Jinv_11 =  J_00 / detJ;
     
-    // Take absolute value of determinant
-    // detJ = std::abs(detJ);
-    
     // Set scale factor
     const double det = std::abs(detJ);
     
