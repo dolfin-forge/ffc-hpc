@@ -1591,7 +1591,7 @@ public:
     values[1] = 0;
     values[2] = 0;
     
-    if (0 <= i and i <= 3)
+    if (0 <= i && i <= 3)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i;
@@ -1640,7 +1640,7 @@ public:
       values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
     }
     
-    if (4 <= i and i <= 7)
+    if (4 <= i && i <= 7)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 4;
@@ -1689,7 +1689,7 @@ public:
       values[1] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
     }
     
-    if (8 <= i and i <= 11)
+    if (8 <= i && i <= 11)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 8;
@@ -1867,7 +1867,7 @@ public:
     for (unsigned int j = 0; j < 3*num_derivatives; j++)
       values[j] = 0;
     
-    if (0 <= i and i <= 3)
+    if (0 <= i && i <= 3)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i;
@@ -2009,7 +2009,7 @@ public:
       delete [] transform;
     }
     
-    if (4 <= i and i <= 7)
+    if (4 <= i && i <= 7)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 4;
@@ -2151,7 +2151,7 @@ public:
       delete [] transform;
     }
     
-    if (8 <= i and i <= 11)
+    if (8 <= i && i <= 11)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 8;
@@ -3961,7 +3961,7 @@ public:
     values[1] = 0;
     values[2] = 0;
     
-    if (0 <= i and i <= 3)
+    if (0 <= i && i <= 3)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i;
@@ -4010,7 +4010,7 @@ public:
       values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
     }
     
-    if (4 <= i and i <= 7)
+    if (4 <= i && i <= 7)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 4;
@@ -4059,7 +4059,7 @@ public:
       values[1] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
     }
     
-    if (8 <= i and i <= 11)
+    if (8 <= i && i <= 11)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 8;
@@ -4237,7 +4237,7 @@ public:
     for (unsigned int j = 0; j < 3*num_derivatives; j++)
       values[j] = 0;
     
-    if (0 <= i and i <= 3)
+    if (0 <= i && i <= 3)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i;
@@ -4379,7 +4379,7 @@ public:
       delete [] transform;
     }
     
-    if (4 <= i and i <= 7)
+    if (4 <= i && i <= 7)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 4;
@@ -4521,7 +4521,7 @@ public:
       delete [] transform;
     }
     
-    if (8 <= i and i <= 11)
+    if (8 <= i && i <= 11)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 8;
@@ -6331,7 +6331,7 @@ public:
     values[1] = 0;
     values[2] = 0;
     
-    if (0 <= i and i <= 3)
+    if (0 <= i && i <= 3)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i;
@@ -6380,7 +6380,7 @@ public:
       values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
     }
     
-    if (4 <= i and i <= 7)
+    if (4 <= i && i <= 7)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 4;
@@ -6429,7 +6429,7 @@ public:
       values[1] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
     }
     
-    if (8 <= i and i <= 11)
+    if (8 <= i && i <= 11)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 8;
@@ -6607,7 +6607,7 @@ public:
     for (unsigned int j = 0; j < 3*num_derivatives; j++)
       values[j] = 0;
     
-    if (0 <= i and i <= 3)
+    if (0 <= i && i <= 3)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i;
@@ -6749,7 +6749,7 @@ public:
       delete [] transform;
     }
     
-    if (4 <= i and i <= 7)
+    if (4 <= i && i <= 7)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 4;
@@ -6891,7 +6891,7 @@ public:
       delete [] transform;
     }
     
-    if (8 <= i and i <= 11)
+    if (8 <= i && i <= 11)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 8;
