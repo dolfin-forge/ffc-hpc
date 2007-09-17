@@ -139,8 +139,11 @@ public:
     const double coeff1_2 = coefficients1[dof][2];
     
     // Compute value(s)
-    values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
-    values[1] = coeff1_0*basisvalue0 + coeff1_1*basisvalue1 + coeff1_2*basisvalue2;
+    const double tmp0_0 = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
+    const double tmp0_1 = coeff1_0*basisvalue0 + coeff1_1*basisvalue1 + coeff1_2*basisvalue2;
+    // Using Piola transform to map values back to the physical element
+    values[0] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
+    values[1] = (1.0/detJ)*(J_10*tmp0_0 + J_11*tmp0_1);
   }
 
   /// Evaluate order n derivatives of basis function i at given point in cell
@@ -910,8 +913,11 @@ public:
       const double coeff1_2 =   coefficients1[dof][2];
     
       // Compute value(s)
-      values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
-      values[1] = coeff1_0*basisvalue0 + coeff1_1*basisvalue1 + coeff1_2*basisvalue2;
+      const double tmp0_0 = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
+      const double tmp0_1 = coeff1_0*basisvalue0 + coeff1_1*basisvalue1 + coeff1_2*basisvalue2;
+      // Using Piola transform to map values back to the physical element
+      values[0] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
+      values[1] = (1.0/detJ)*(J_10*tmp0_0 + J_11*tmp0_1);
     }
     
     if (6 <= i && i <= 6)
@@ -1464,8 +1470,11 @@ public:
     const double coeff1_2 = coefficients1[dof][2];
     
     // Compute value(s)
-    values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
-    values[1] = coeff1_0*basisvalue0 + coeff1_1*basisvalue1 + coeff1_2*basisvalue2;
+    const double tmp0_0 = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
+    const double tmp0_1 = coeff1_0*basisvalue0 + coeff1_1*basisvalue1 + coeff1_2*basisvalue2;
+    // Using Piola transform to map values back to the physical element
+    values[0] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
+    values[1] = (1.0/detJ)*(J_10*tmp0_0 + J_11*tmp0_1);
   }
 
   /// Evaluate order n derivatives of basis function i at given point in cell
@@ -2235,8 +2244,11 @@ public:
       const double coeff1_2 =   coefficients1[dof][2];
     
       // Compute value(s)
-      values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
-      values[1] = coeff1_0*basisvalue0 + coeff1_1*basisvalue1 + coeff1_2*basisvalue2;
+      const double tmp0_0 = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
+      const double tmp0_1 = coeff1_0*basisvalue0 + coeff1_1*basisvalue1 + coeff1_2*basisvalue2;
+      // Using Piola transform to map values back to the physical element
+      values[0] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
+      values[1] = (1.0/detJ)*(J_10*tmp0_0 + J_11*tmp0_1);
     }
     
     if (6 <= i && i <= 6)
@@ -3860,8 +3872,11 @@ public:
     const double coeff1_2 = coefficients1[dof][2];
     
     // Compute value(s)
-    values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
-    values[1] = coeff1_0*basisvalue0 + coeff1_1*basisvalue1 + coeff1_2*basisvalue2;
+    const double tmp0_0 = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
+    const double tmp0_1 = coeff1_0*basisvalue0 + coeff1_1*basisvalue1 + coeff1_2*basisvalue2;
+    // Using Piola transform to map values back to the physical element
+    values[0] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
+    values[1] = (1.0/detJ)*(J_10*tmp0_0 + J_11*tmp0_1);
   }
 
   /// Evaluate order n derivatives of basis function i at given point in cell
@@ -4631,8 +4646,11 @@ public:
       const double coeff1_2 =   coefficients1[dof][2];
     
       // Compute value(s)
-      values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
-      values[1] = coeff1_0*basisvalue0 + coeff1_1*basisvalue1 + coeff1_2*basisvalue2;
+      const double tmp0_0 = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
+      const double tmp0_1 = coeff1_0*basisvalue0 + coeff1_1*basisvalue1 + coeff1_2*basisvalue2;
+      // Using Piola transform to map values back to the physical element
+      values[0] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
+      values[1] = (1.0/detJ)*(J_10*tmp0_0 + J_11*tmp0_1);
     }
     
     if (6 <= i && i <= 6)
