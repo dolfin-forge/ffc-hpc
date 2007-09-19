@@ -3658,7 +3658,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "|det F'|^(-2)(dxb0/dXa0)(dxb0/dXa1) | vi0[a0]*vi1[a1]*dX(0) + -|det F'|^(-1) | ((d/dXb0)vi0[b0])*vi1[2]*dX(0) + |det F'|^(-1) | vi0[2]*((d/dXb0)vi1[b0])*dX(0)";
+    return "(det J)^(-2)(dxb0/dXa0)(dxb0/dXa1) | vi0[a0]*vi1[a1]*dX(0) + -(det J)^(-1) | ((d/dXb0)vi0[b0])*vi1[2]*dX(0) + (det J)^(-1) | vi0[2]*((d/dXb0)vi1[b0])*dX(0)";
   }
 
   /// Return the rank of the global tensor (r)
