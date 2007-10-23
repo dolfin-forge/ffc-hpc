@@ -74,19 +74,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Reset values
     values[0] = 0;
@@ -165,19 +166,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Compute number of derivatives
     unsigned int num_derivatives = 1;
@@ -214,8 +216,8 @@ public:
       }
     }
     
-    // Compute inverse of Jacobian, components are scaled because of difference in FFC/FIAT reference elements
-    const double Jinv[2][2] =  {{2*J_11 / detJ, -2*J_01 / detJ}, {-2*J_10 / detJ, 2*J_00 / detJ}};
+    // Compute inverse of Jacobian
+    const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
     // Declare pointer to two dimensional array and initialise
@@ -284,13 +286,13 @@ public:
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[3][3] = \
     {{0, 0, 0},
-    {2.449489743, 0, 0},
+    {4.898979486, 0, 0},
     {0, 0, 0}};
     
     const static double dmats1[3][3] = \
     {{0, 0, 0},
-    {1.224744871, 0, 0},
-    {2.121320344, 0, 0}};
+    {2.449489743, 0, 0},
+    {4.242640687, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -355,8 +357,11 @@ public:
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2;
-      derivatives[num_derivatives + deriv_num] = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2;
+      // Correct values by the Piola transform
+      const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2;
+      const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2;
+      derivatives[deriv_num] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
+      derivatives[num_derivatives + deriv_num] = (1.0/detJ)*(J_10*tmp0_0 + J_11*tmp0_1);
     }
     
     // Transform derivatives back to physical element
@@ -497,19 +502,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Reset values
     *values = 0;
@@ -559,19 +565,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Compute number of derivatives
     unsigned int num_derivatives = 1;
@@ -608,8 +615,8 @@ public:
       }
     }
     
-    // Compute inverse of Jacobian, components are scaled because of difference in FFC/FIAT reference elements
-    const double Jinv[2][2] =  {{2*J_11 / detJ, -2*J_01 / detJ}, {-2*J_10 / detJ, 2*J_00 / detJ}};
+    // Compute inverse of Jacobian
+    const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
     // Declare pointer to two dimensional array and initialise
@@ -845,19 +852,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Reset values
     values[0] = 0;
@@ -969,19 +977,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Compute number of derivatives
     unsigned int num_derivatives = 1;
@@ -1018,8 +1027,8 @@ public:
       }
     }
     
-    // Compute inverse of Jacobian, components are scaled because of difference in FFC/FIAT reference elements
-    const double Jinv[2][2] =  {{2*J_11 / detJ, -2*J_01 / detJ}, {-2*J_10 / detJ, 2*J_00 / detJ}};
+    // Compute inverse of Jacobian
+    const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
     // Declare pointer to two dimensional array and initialise
@@ -1090,13 +1099,13 @@ public:
       // Tables of derivatives of the polynomial base (transpose)
       const static double dmats0[3][3] =   \
       {{0, 0, 0},
-      {2.449489743, 0, 0},
+      {4.898979486, 0, 0},
       {0, 0, 0}};
     
       const static double dmats1[3][3] =   \
       {{0, 0, 0},
-      {1.224744871, 0, 0},
-      {2.121320344, 0, 0}};
+      {2.449489743, 0, 0},
+      {4.242640687, 0, 0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -1161,8 +1170,11 @@ public:
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2;
-        derivatives[num_derivatives + deriv_num] = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2;
+        // Correct values by the Piola transform
+        const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2;
+        const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2;
+        derivatives[deriv_num] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
+        derivatives[num_derivatives + deriv_num] = (1.0/detJ)*(J_10*tmp0_0 + J_11*tmp0_1);
       }
     
       // Transform derivatives back to physical element
@@ -1405,19 +1417,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Reset values
     values[0] = 0;
@@ -1496,19 +1509,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Compute number of derivatives
     unsigned int num_derivatives = 1;
@@ -1545,8 +1559,8 @@ public:
       }
     }
     
-    // Compute inverse of Jacobian, components are scaled because of difference in FFC/FIAT reference elements
-    const double Jinv[2][2] =  {{2*J_11 / detJ, -2*J_01 / detJ}, {-2*J_10 / detJ, 2*J_00 / detJ}};
+    // Compute inverse of Jacobian
+    const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
     // Declare pointer to two dimensional array and initialise
@@ -1615,13 +1629,13 @@ public:
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[3][3] = \
     {{0, 0, 0},
-    {2.449489743, 0, 0},
+    {4.898979486, 0, 0},
     {0, 0, 0}};
     
     const static double dmats1[3][3] = \
     {{0, 0, 0},
-    {1.224744871, 0, 0},
-    {2.121320344, 0, 0}};
+    {2.449489743, 0, 0},
+    {4.242640687, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -1686,8 +1700,11 @@ public:
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2;
-      derivatives[num_derivatives + deriv_num] = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2;
+      // Correct values by the Piola transform
+      const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2;
+      const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2;
+      derivatives[deriv_num] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
+      derivatives[num_derivatives + deriv_num] = (1.0/detJ)*(J_10*tmp0_0 + J_11*tmp0_1);
     }
     
     // Transform derivatives back to physical element
@@ -1828,19 +1845,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Reset values
     *values = 0;
@@ -1890,19 +1908,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Compute number of derivatives
     unsigned int num_derivatives = 1;
@@ -1939,8 +1958,8 @@ public:
       }
     }
     
-    // Compute inverse of Jacobian, components are scaled because of difference in FFC/FIAT reference elements
-    const double Jinv[2][2] =  {{2*J_11 / detJ, -2*J_01 / detJ}, {-2*J_10 / detJ, 2*J_00 / detJ}};
+    // Compute inverse of Jacobian
+    const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
     // Declare pointer to two dimensional array and initialise
@@ -2176,19 +2195,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Reset values
     values[0] = 0;
@@ -2300,19 +2320,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Compute number of derivatives
     unsigned int num_derivatives = 1;
@@ -2349,8 +2370,8 @@ public:
       }
     }
     
-    // Compute inverse of Jacobian, components are scaled because of difference in FFC/FIAT reference elements
-    const double Jinv[2][2] =  {{2*J_11 / detJ, -2*J_01 / detJ}, {-2*J_10 / detJ, 2*J_00 / detJ}};
+    // Compute inverse of Jacobian
+    const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
     // Declare pointer to two dimensional array and initialise
@@ -2421,13 +2442,13 @@ public:
       // Tables of derivatives of the polynomial base (transpose)
       const static double dmats0[3][3] =   \
       {{0, 0, 0},
-      {2.449489743, 0, 0},
+      {4.898979486, 0, 0},
       {0, 0, 0}};
     
       const static double dmats1[3][3] =   \
       {{0, 0, 0},
-      {1.224744871, 0, 0},
-      {2.121320344, 0, 0}};
+      {2.449489743, 0, 0},
+      {4.242640687, 0, 0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -2492,8 +2513,11 @@ public:
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2;
-        derivatives[num_derivatives + deriv_num] = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2;
+        // Correct values by the Piola transform
+        const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2;
+        const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2;
+        derivatives[deriv_num] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
+        derivatives[num_derivatives + deriv_num] = (1.0/detJ)*(J_10*tmp0_0 + J_11*tmp0_1);
       }
     
       // Transform derivatives back to physical element
@@ -3807,19 +3831,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Reset values
     values[0] = 0;
@@ -3898,19 +3923,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Compute number of derivatives
     unsigned int num_derivatives = 1;
@@ -3947,8 +3973,8 @@ public:
       }
     }
     
-    // Compute inverse of Jacobian, components are scaled because of difference in FFC/FIAT reference elements
-    const double Jinv[2][2] =  {{2*J_11 / detJ, -2*J_01 / detJ}, {-2*J_10 / detJ, 2*J_00 / detJ}};
+    // Compute inverse of Jacobian
+    const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
     // Declare pointer to two dimensional array and initialise
@@ -4017,13 +4043,13 @@ public:
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[3][3] = \
     {{0, 0, 0},
-    {2.449489743, 0, 0},
+    {4.898979486, 0, 0},
     {0, 0, 0}};
     
     const static double dmats1[3][3] = \
     {{0, 0, 0},
-    {1.224744871, 0, 0},
-    {2.121320344, 0, 0}};
+    {2.449489743, 0, 0},
+    {4.242640687, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -4088,8 +4114,11 @@ public:
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2;
-      derivatives[num_derivatives + deriv_num] = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2;
+      // Correct values by the Piola transform
+      const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2;
+      const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2;
+      derivatives[deriv_num] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
+      derivatives[num_derivatives + deriv_num] = (1.0/detJ)*(J_10*tmp0_0 + J_11*tmp0_1);
     }
     
     // Transform derivatives back to physical element
@@ -4230,19 +4259,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Reset values
     *values = 0;
@@ -4292,19 +4322,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Compute number of derivatives
     unsigned int num_derivatives = 1;
@@ -4341,8 +4372,8 @@ public:
       }
     }
     
-    // Compute inverse of Jacobian, components are scaled because of difference in FFC/FIAT reference elements
-    const double Jinv[2][2] =  {{2*J_11 / detJ, -2*J_01 / detJ}, {-2*J_10 / detJ, 2*J_00 / detJ}};
+    // Compute inverse of Jacobian
+    const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
     // Declare pointer to two dimensional array and initialise
@@ -4578,19 +4609,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Reset values
     values[0] = 0;
@@ -4702,19 +4734,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Compute number of derivatives
     unsigned int num_derivatives = 1;
@@ -4751,8 +4784,8 @@ public:
       }
     }
     
-    // Compute inverse of Jacobian, components are scaled because of difference in FFC/FIAT reference elements
-    const double Jinv[2][2] =  {{2*J_11 / detJ, -2*J_01 / detJ}, {-2*J_10 / detJ, 2*J_00 / detJ}};
+    // Compute inverse of Jacobian
+    const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
     // Declare pointer to two dimensional array and initialise
@@ -4823,13 +4856,13 @@ public:
       // Tables of derivatives of the polynomial base (transpose)
       const static double dmats0[3][3] =   \
       {{0, 0, 0},
-      {2.449489743, 0, 0},
+      {4.898979486, 0, 0},
       {0, 0, 0}};
     
       const static double dmats1[3][3] =   \
       {{0, 0, 0},
-      {1.224744871, 0, 0},
-      {2.121320344, 0, 0}};
+      {2.449489743, 0, 0},
+      {4.242640687, 0, 0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -4894,8 +4927,11 @@ public:
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2;
-        derivatives[num_derivatives + deriv_num] = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2;
+        // Correct values by the Piola transform
+        const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2;
+        const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2;
+        derivatives[deriv_num] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
+        derivatives[num_derivatives + deriv_num] = (1.0/detJ)*(J_10*tmp0_0 + J_11*tmp0_1);
       }
     
       // Transform derivatives back to physical element
@@ -5138,19 +5174,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Reset values
     *values = 0;
@@ -5200,19 +5237,20 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Get coordinates and map to the reference (UFC) element
+    double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
+                element_coordinates[0][0]*element_coordinates[2][1] +\
+                J_11*coordinates[0] - J_01*coordinates[1]) / detJ;
+    double y = (element_coordinates[1][1]*element_coordinates[0][0] -\
+                element_coordinates[1][0]*element_coordinates[0][1] -\
+                J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
     if (std::abs(y - 1.0) < 1e-09)
       x = -1.0;
     else
-      x = 2.0 * (1.0 + x)/(1.0 - y) - 1.0;
+      x = 2.0 *x/(1.0 - y) - 1.0;
+    y = 2.0*y - 1.0;
     
     // Compute number of derivatives
     unsigned int num_derivatives = 1;
@@ -5249,8 +5287,8 @@ public:
       }
     }
     
-    // Compute inverse of Jacobian, components are scaled because of difference in FFC/FIAT reference elements
-    const double Jinv[2][2] =  {{2*J_11 / detJ, -2*J_01 / detJ}, {-2*J_10 / detJ, 2*J_00 / detJ}};
+    // Compute inverse of Jacobian
+    const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
     // Declare pointer to two dimensional array and initialise

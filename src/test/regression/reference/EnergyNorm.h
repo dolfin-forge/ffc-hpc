@@ -93,31 +93,33 @@ public:
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
     
     // Compute constants
-    const double C0 = element_coordinates[3][0] + element_coordinates[2][0] \
-                    + element_coordinates[1][0] - element_coordinates[0][0];
-    const double C1 = element_coordinates[3][1] + element_coordinates[2][1] \
-                    + element_coordinates[1][1] - element_coordinates[0][1];
-    const double C2 = element_coordinates[3][2] + element_coordinates[2][2] \
-                    + element_coordinates[1][2] - element_coordinates[0][2];
+    const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
+                    + d10*(element_coordinates[0][1] - element_coordinates[2][1] - element_coordinates[3][1]) \
+                    + d20*(element_coordinates[0][2] - element_coordinates[2][2] - element_coordinates[3][2]);
     
-    // Get coordinates and map to the reference (FIAT) element
-    double x = coordinates[0];
-    double y = coordinates[1];
-    double z = coordinates[2];
+    const double C1 = d01*(element_coordinates[0][0] - element_coordinates[1][0] - element_coordinates[3][0]) \
+                    + d11*(element_coordinates[0][1] - element_coordinates[1][1] - element_coordinates[3][1]) \
+                    + d21*(element_coordinates[0][2] - element_coordinates[1][2] - element_coordinates[3][2]);
     
-    x = (2.0*d00*x + 2.0*d10*y + 2.0*d20*z - d00*C0 - d10*C1 - d20*C2) / detJ;
-    y = (2.0*d01*x + 2.0*d11*y + 2.0*d21*z - d01*C0 - d11*C1 - d21*C2) / detJ;
-    z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
+    const double C2 = d02*(element_coordinates[0][0] - element_coordinates[1][0] - element_coordinates[2][0]) \
+                    + d12*(element_coordinates[0][1] - element_coordinates[1][1] - element_coordinates[2][1]) \
+                    + d22*(element_coordinates[0][2] - element_coordinates[1][2] - element_coordinates[2][2]);
+    
+    // Get coordinates and map to the UFC reference element
+    double x = (C0 + d00*coordinates[0] + d10*coordinates[1] + d20*coordinates[2]) / detJ;
+    double y = (C1 + d01*coordinates[0] + d11*coordinates[1] + d21*coordinates[2]) / detJ;
+    double z = (C2 + d02*coordinates[0] + d12*coordinates[1] + d22*coordinates[2]) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-09)
+    if (std::abs(y + z - 1.0) < 1e-09)
       x = 1.0;
     else
-      x = -2.0 * (1.0 + x)/(y + z) - 1.0;
+      x = -2.0 * x/(y + z - 1.0) - 1.0;
     if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
-      y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
+      y = 2.0 * y/(1.0 - z) - 1.0;
+    z = 2.0 * z - 1.0;
     
     // Reset values
     *values = 0;
@@ -207,31 +209,33 @@ public:
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
     
     // Compute constants
-    const double C0 = element_coordinates[3][0] + element_coordinates[2][0] \
-                    + element_coordinates[1][0] - element_coordinates[0][0];
-    const double C1 = element_coordinates[3][1] + element_coordinates[2][1] \
-                    + element_coordinates[1][1] - element_coordinates[0][1];
-    const double C2 = element_coordinates[3][2] + element_coordinates[2][2] \
-                    + element_coordinates[1][2] - element_coordinates[0][2];
+    const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
+                    + d10*(element_coordinates[0][1] - element_coordinates[2][1] - element_coordinates[3][1]) \
+                    + d20*(element_coordinates[0][2] - element_coordinates[2][2] - element_coordinates[3][2]);
     
-    // Get coordinates and map to the reference (FIAT) element
-    double x = coordinates[0];
-    double y = coordinates[1];
-    double z = coordinates[2];
+    const double C1 = d01*(element_coordinates[0][0] - element_coordinates[1][0] - element_coordinates[3][0]) \
+                    + d11*(element_coordinates[0][1] - element_coordinates[1][1] - element_coordinates[3][1]) \
+                    + d21*(element_coordinates[0][2] - element_coordinates[1][2] - element_coordinates[3][2]);
     
-    x = (2.0*d00*x + 2.0*d10*y + 2.0*d20*z - d00*C0 - d10*C1 - d20*C2) / detJ;
-    y = (2.0*d01*x + 2.0*d11*y + 2.0*d21*z - d01*C0 - d11*C1 - d21*C2) / detJ;
-    z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
+    const double C2 = d02*(element_coordinates[0][0] - element_coordinates[1][0] - element_coordinates[2][0]) \
+                    + d12*(element_coordinates[0][1] - element_coordinates[1][1] - element_coordinates[2][1]) \
+                    + d22*(element_coordinates[0][2] - element_coordinates[1][2] - element_coordinates[2][2]);
+    
+    // Get coordinates and map to the UFC reference element
+    double x = (C0 + d00*coordinates[0] + d10*coordinates[1] + d20*coordinates[2]) / detJ;
+    double y = (C1 + d01*coordinates[0] + d11*coordinates[1] + d21*coordinates[2]) / detJ;
+    double z = (C2 + d02*coordinates[0] + d12*coordinates[1] + d22*coordinates[2]) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z) < 1e-09)
+    if (std::abs(y + z - 1.0) < 1e-09)
       x = 1.0;
     else
-      x = -2.0 * (1.0 + x)/(y + z) - 1.0;
+      x = -2.0 * x/(y + z - 1.0) - 1.0;
     if (std::abs(z - 1.0) < 1e-09)
       y = -1.0;
     else
-      y = 2.0 * (1.0 + y)/(1.0 - z) - 1.0;
+      y = 2.0 * y/(1.0 - z) - 1.0;
+    z = 2.0 * z - 1.0;
     
     // Compute number of derivatives
     unsigned int num_derivatives = 1;
@@ -268,8 +272,8 @@ public:
       }
     }
     
-    // Compute inverse of Jacobian, components are scaled because of difference in FFC/FIAT reference elements
-    const double Jinv[3][3] ={{2*d00 / detJ, 2*d10 / detJ, 2*d20 / detJ}, {2*d01 / detJ, 2*d11 / detJ, 2*d21 / detJ}, {2*d02 / detJ, 2*d12 / detJ, 2*d22 / detJ}};
+    // Compute inverse of Jacobian
+    const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
     // Declare pointer to two dimensional array and initialise
@@ -337,21 +341,21 @@ public:
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[4][4] = \
     {{0, 0, 0, 0},
-    {3.16227766, 0, 0, 0},
+    {6.32455532, 0, 0, 0},
     {0, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats1[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883, 0, 0, 0},
-    {2.738612788, 0, 0, 0},
+    {3.16227766, 0, 0, 0},
+    {5.477225575, 0, 0, 0},
     {0, 0, 0, 0}};
     
     const static double dmats2[4][4] = \
     {{0, 0, 0, 0},
-    {1.58113883, 0, 0, 0},
-    {0.9128709292, 0, 0, 0},
-    {2.581988897, 0, 0, 0}};
+    {3.16227766, 0, 0, 0},
+    {1.825741858, 0, 0, 0},
+    {5.163977795, 0, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
