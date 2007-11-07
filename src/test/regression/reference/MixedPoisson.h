@@ -142,7 +142,7 @@ public:
     // Compute value(s)
     const double tmp0_0 = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
     const double tmp0_1 = coeff1_0*basisvalue0 + coeff1_1*basisvalue1 + coeff1_2*basisvalue2;
-    // Using Piola transform to map values back to the physical element
+    // Using contravariant Piola transform to map values back to the physical element
     values[0] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
     values[1] = (1.0/detJ)*(J_10*tmp0_0 + J_11*tmp0_1);
   }
@@ -357,7 +357,7 @@ public:
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      // Correct values by the Piola transform
+      // Correct values by the contravariant Piola transform
       const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2;
       const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2;
       derivatives[deriv_num] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
@@ -923,7 +923,7 @@ public:
       // Compute value(s)
       const double tmp0_0 = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
       const double tmp0_1 = coeff1_0*basisvalue0 + coeff1_1*basisvalue1 + coeff1_2*basisvalue2;
-      // Using Piola transform to map values back to the physical element
+      // Using contravariant Piola transform to map values back to the physical element
       values[0] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
       values[1] = (1.0/detJ)*(J_10*tmp0_0 + J_11*tmp0_1);
     }
@@ -1170,7 +1170,7 @@ public:
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        // Correct values by the Piola transform
+        // Correct values by the contravariant Piola transform
         const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2;
         const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2;
         derivatives[deriv_num] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
@@ -1485,7 +1485,7 @@ public:
     // Compute value(s)
     const double tmp0_0 = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
     const double tmp0_1 = coeff1_0*basisvalue0 + coeff1_1*basisvalue1 + coeff1_2*basisvalue2;
-    // Using Piola transform to map values back to the physical element
+    // Using contravariant Piola transform to map values back to the physical element
     values[0] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
     values[1] = (1.0/detJ)*(J_10*tmp0_0 + J_11*tmp0_1);
   }
@@ -1700,7 +1700,7 @@ public:
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      // Correct values by the Piola transform
+      // Correct values by the contravariant Piola transform
       const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2;
       const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2;
       derivatives[deriv_num] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
@@ -2266,7 +2266,7 @@ public:
       // Compute value(s)
       const double tmp0_0 = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
       const double tmp0_1 = coeff1_0*basisvalue0 + coeff1_1*basisvalue1 + coeff1_2*basisvalue2;
-      // Using Piola transform to map values back to the physical element
+      // Using contravariant Piola transform to map values back to the physical element
       values[0] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
       values[1] = (1.0/detJ)*(J_10*tmp0_0 + J_11*tmp0_1);
     }
@@ -2513,7 +2513,7 @@ public:
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        // Correct values by the Piola transform
+        // Correct values by the contravariant Piola transform
         const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2;
         const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2;
         derivatives[deriv_num] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
@@ -3899,7 +3899,7 @@ public:
     // Compute value(s)
     const double tmp0_0 = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
     const double tmp0_1 = coeff1_0*basisvalue0 + coeff1_1*basisvalue1 + coeff1_2*basisvalue2;
-    // Using Piola transform to map values back to the physical element
+    // Using contravariant Piola transform to map values back to the physical element
     values[0] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
     values[1] = (1.0/detJ)*(J_10*tmp0_0 + J_11*tmp0_1);
   }
@@ -4114,7 +4114,7 @@ public:
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      // Correct values by the Piola transform
+      // Correct values by the contravariant Piola transform
       const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2;
       const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2;
       derivatives[deriv_num] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
@@ -4680,7 +4680,7 @@ public:
       // Compute value(s)
       const double tmp0_0 = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2;
       const double tmp0_1 = coeff1_0*basisvalue0 + coeff1_1*basisvalue1 + coeff1_2*basisvalue2;
-      // Using Piola transform to map values back to the physical element
+      // Using contravariant Piola transform to map values back to the physical element
       values[0] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
       values[1] = (1.0/detJ)*(J_10*tmp0_0 + J_11*tmp0_1);
     }
@@ -4927,7 +4927,7 @@ public:
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        // Correct values by the Piola transform
+        // Correct values by the contravariant Piola transform
         const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2;
         const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2;
         derivatives[deriv_num] = (1.0/detJ)*(J_00*tmp0_0 + J_01*tmp0_1);
