@@ -74,6 +74,8 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
+    // Compute inverse of Jacobian
+    
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
                 element_coordinates[0][0]*element_coordinates[2][1] +\
@@ -146,6 +148,8 @@ public:
       
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
     
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
@@ -458,6 +462,8 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
+    // Compute inverse of Jacobian
+    
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
                 element_coordinates[0][0]*element_coordinates[2][1] +\
@@ -530,6 +536,8 @@ public:
       
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
     
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
@@ -842,6 +850,8 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
+    // Compute inverse of Jacobian
+    
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
                 element_coordinates[0][0]*element_coordinates[2][1] +\
@@ -957,6 +967,8 @@ public:
       
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
     
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
@@ -1397,6 +1409,8 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
+    // Compute inverse of Jacobian
+    
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
                 element_coordinates[0][0]*element_coordinates[2][1] +\
@@ -1469,6 +1483,8 @@ public:
       
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
     
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
@@ -1781,6 +1797,8 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
+    // Compute inverse of Jacobian
+    
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
                 element_coordinates[0][0]*element_coordinates[2][1] +\
@@ -1853,6 +1871,8 @@ public:
       
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
     
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
@@ -2165,6 +2185,8 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
+    // Compute inverse of Jacobian
+    
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
                 element_coordinates[0][0]*element_coordinates[2][1] +\
@@ -2280,6 +2302,8 @@ public:
       
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
     
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
@@ -3838,6 +3862,8 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
+    // Compute inverse of Jacobian
+    
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
                 element_coordinates[0][0]*element_coordinates[2][1] +\
@@ -3910,6 +3936,8 @@ public:
       
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
     
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
@@ -4222,6 +4250,8 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
+    // Compute inverse of Jacobian
+    
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
                 element_coordinates[0][0]*element_coordinates[2][1] +\
@@ -4294,6 +4324,8 @@ public:
       
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
     
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
@@ -4606,6 +4638,8 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
+    // Compute inverse of Jacobian
+    
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
                 element_coordinates[0][0]*element_coordinates[2][1] +\
@@ -4721,6 +4755,8 @@ public:
       
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
     
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
@@ -5161,6 +5197,8 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
+    // Compute inverse of Jacobian
+    
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
                 element_coordinates[0][0]*element_coordinates[2][1] +\
@@ -5233,6 +5271,8 @@ public:
       
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
     
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
@@ -5545,6 +5585,8 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
+    // Compute inverse of Jacobian
+    
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
                 element_coordinates[0][0]*element_coordinates[2][1] +\
@@ -5617,6 +5659,8 @@ public:
       
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
     
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
@@ -5929,6 +5973,8 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
+    // Compute inverse of Jacobian
+    
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
                 element_coordinates[0][0]*element_coordinates[2][1] +\
@@ -6044,6 +6090,8 @@ public:
       
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
     
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
@@ -6484,6 +6532,8 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
+    // Compute inverse of Jacobian
+    
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
                 element_coordinates[0][0]*element_coordinates[2][1] +\
@@ -6556,6 +6606,8 @@ public:
       
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
     
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
@@ -6868,6 +6920,8 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
+    // Compute inverse of Jacobian
+    
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
                 element_coordinates[0][0]*element_coordinates[2][1] +\
@@ -6940,6 +6994,8 @@ public:
       
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
     
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
@@ -7252,6 +7308,8 @@ public:
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
     
+    // Compute inverse of Jacobian
+    
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\
                 element_coordinates[0][0]*element_coordinates[2][1] +\
@@ -7367,6 +7425,8 @@ public:
       
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
     
     // Get coordinates and map to the reference (UFC) element
     double x = (element_coordinates[0][1]*element_coordinates[2][0] -\

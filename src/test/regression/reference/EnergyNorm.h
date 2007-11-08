@@ -92,6 +92,8 @@ public:
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
     
+    // Compute inverse of Jacobian
+    
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
                     + d10*(element_coordinates[0][1] - element_coordinates[2][1] - element_coordinates[3][1]) \
@@ -207,6 +209,8 @@ public:
       
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    
+    // Compute inverse of Jacobian
     
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \

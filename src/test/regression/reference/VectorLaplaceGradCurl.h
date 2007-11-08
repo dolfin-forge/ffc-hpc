@@ -92,6 +92,8 @@ public:
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
     
+    // Compute inverse of Jacobian
+    
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
                     + d10*(element_coordinates[0][1] - element_coordinates[2][1] - element_coordinates[3][1]) \
@@ -207,6 +209,8 @@ public:
       
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    
+    // Compute inverse of Jacobian
     
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
@@ -585,6 +589,17 @@ public:
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
     
+    // Compute inverse of Jacobian
+    const double Jinv_00 = d00 / detJ;
+    const double Jinv_01 = d10 / detJ;
+    const double Jinv_02 = d20 / detJ;
+    const double Jinv_10 = d01 / detJ;
+    const double Jinv_11 = d11 / detJ;
+    const double Jinv_12 = d21 / detJ;
+    const double Jinv_20 = d02 / detJ;
+    const double Jinv_21 = d12 / detJ;
+    const double Jinv_22 = d22 / detJ;
+    
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
                     + d10*(element_coordinates[0][1] - element_coordinates[2][1] - element_coordinates[3][1]) \
@@ -734,6 +749,17 @@ public:
       
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    
+    // Compute inverse of Jacobian
+    const double Jinv_00 = d00 / detJ;
+    const double Jinv_01 = d10 / detJ;
+    const double Jinv_02 = d20 / detJ;
+    const double Jinv_10 = d01 / detJ;
+    const double Jinv_11 = d11 / detJ;
+    const double Jinv_12 = d21 / detJ;
+    const double Jinv_20 = d02 / detJ;
+    const double Jinv_21 = d12 / detJ;
+    const double Jinv_22 = d22 / detJ;
     
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
@@ -903,9 +929,6 @@ public:
     {5.163977795, 0, 0, 0}};
     
     // Compute reference derivatives
-      const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
-      const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2 + new_coeff1_3*basisvalue3;
-      const double tmp0_2 = new_coeff2_0*basisvalue0 + new_coeff2_1*basisvalue1 + new_coeff2_2*basisvalue2 + new_coeff2_3*basisvalue3;
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [3*num_derivatives];
     
@@ -1020,6 +1043,9 @@ public:
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
       // Correct values by the covariant Piola transform
+      const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2 + new_coeff1_3*basisvalue3;
+      const double tmp0_2 = new_coeff2_0*basisvalue0 + new_coeff2_1*basisvalue1 + new_coeff2_2*basisvalue2 + new_coeff2_3*basisvalue3;
       derivatives[deriv_num] = (Jinv_00*tmp0_0 + Jinv_10*tmp0_1 + Jinv_20*tmp0_2);
       derivatives[num_derivatives + deriv_num] = (Jinv_01*tmp0_0 + Jinv_11*tmp0_1 + Jinv_21*tmp0_2);
       derivatives[2*num_derivatives + deriv_num] = (Jinv_02*tmp0_0 + Jinv_12*tmp0_1 + Jinv_22*tmp0_2);
@@ -1214,6 +1240,17 @@ public:
       
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    
+    // Compute inverse of Jacobian
+    const double Jinv_00 = d00 / detJ;
+    const double Jinv_01 = d10 / detJ;
+    const double Jinv_02 = d20 / detJ;
+    const double Jinv_10 = d01 / detJ;
+    const double Jinv_11 = d11 / detJ;
+    const double Jinv_12 = d21 / detJ;
+    const double Jinv_20 = d02 / detJ;
+    const double Jinv_21 = d12 / detJ;
+    const double Jinv_22 = d22 / detJ;
     
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
@@ -1418,6 +1455,17 @@ public:
       
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    
+    // Compute inverse of Jacobian
+    const double Jinv_00 = d00 / detJ;
+    const double Jinv_01 = d10 / detJ;
+    const double Jinv_02 = d20 / detJ;
+    const double Jinv_10 = d01 / detJ;
+    const double Jinv_11 = d11 / detJ;
+    const double Jinv_12 = d21 / detJ;
+    const double Jinv_20 = d02 / detJ;
+    const double Jinv_21 = d12 / detJ;
+    const double Jinv_22 = d22 / detJ;
     
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
@@ -1731,9 +1779,6 @@ public:
       {5.163977795, 0, 0, 0}};
     
       // Compute reference derivatives
-        const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
-        const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2 + new_coeff1_3*basisvalue3;
-        const double tmp0_2 = new_coeff2_0*basisvalue0 + new_coeff2_1*basisvalue1 + new_coeff2_2*basisvalue2 + new_coeff2_3*basisvalue3;
       // Declare pointer to array of derivatives on FIAT element
       double *derivatives = new double [3*num_derivatives];
     
@@ -1848,6 +1893,9 @@ public:
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
         // Correct values by the covariant Piola transform
+        const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2 + new_coeff1_3*basisvalue3;
+        const double tmp0_2 = new_coeff2_0*basisvalue0 + new_coeff2_1*basisvalue1 + new_coeff2_2*basisvalue2 + new_coeff2_3*basisvalue3;
         derivatives[deriv_num] = (Jinv_00*tmp0_0 + Jinv_10*tmp0_1 + Jinv_20*tmp0_2);
         derivatives[num_derivatives + deriv_num] = (Jinv_01*tmp0_0 + Jinv_11*tmp0_1 + Jinv_21*tmp0_2);
         derivatives[2*num_derivatives + deriv_num] = (Jinv_02*tmp0_0 + Jinv_12*tmp0_1 + Jinv_22*tmp0_2);
@@ -2059,6 +2107,8 @@ public:
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
     
+    // Compute inverse of Jacobian
+    
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
                     + d10*(element_coordinates[0][1] - element_coordinates[2][1] - element_coordinates[3][1]) \
@@ -2174,6 +2224,8 @@ public:
       
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    
+    // Compute inverse of Jacobian
     
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
@@ -2552,6 +2604,17 @@ public:
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
     
+    // Compute inverse of Jacobian
+    const double Jinv_00 = d00 / detJ;
+    const double Jinv_01 = d10 / detJ;
+    const double Jinv_02 = d20 / detJ;
+    const double Jinv_10 = d01 / detJ;
+    const double Jinv_11 = d11 / detJ;
+    const double Jinv_12 = d21 / detJ;
+    const double Jinv_20 = d02 / detJ;
+    const double Jinv_21 = d12 / detJ;
+    const double Jinv_22 = d22 / detJ;
+    
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
                     + d10*(element_coordinates[0][1] - element_coordinates[2][1] - element_coordinates[3][1]) \
@@ -2701,6 +2764,17 @@ public:
       
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    
+    // Compute inverse of Jacobian
+    const double Jinv_00 = d00 / detJ;
+    const double Jinv_01 = d10 / detJ;
+    const double Jinv_02 = d20 / detJ;
+    const double Jinv_10 = d01 / detJ;
+    const double Jinv_11 = d11 / detJ;
+    const double Jinv_12 = d21 / detJ;
+    const double Jinv_20 = d02 / detJ;
+    const double Jinv_21 = d12 / detJ;
+    const double Jinv_22 = d22 / detJ;
     
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
@@ -2870,9 +2944,6 @@ public:
     {5.163977795, 0, 0, 0}};
     
     // Compute reference derivatives
-      const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
-      const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2 + new_coeff1_3*basisvalue3;
-      const double tmp0_2 = new_coeff2_0*basisvalue0 + new_coeff2_1*basisvalue1 + new_coeff2_2*basisvalue2 + new_coeff2_3*basisvalue3;
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [3*num_derivatives];
     
@@ -2987,6 +3058,9 @@ public:
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
       // Correct values by the covariant Piola transform
+      const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2 + new_coeff1_3*basisvalue3;
+      const double tmp0_2 = new_coeff2_0*basisvalue0 + new_coeff2_1*basisvalue1 + new_coeff2_2*basisvalue2 + new_coeff2_3*basisvalue3;
       derivatives[deriv_num] = (Jinv_00*tmp0_0 + Jinv_10*tmp0_1 + Jinv_20*tmp0_2);
       derivatives[num_derivatives + deriv_num] = (Jinv_01*tmp0_0 + Jinv_11*tmp0_1 + Jinv_21*tmp0_2);
       derivatives[2*num_derivatives + deriv_num] = (Jinv_02*tmp0_0 + Jinv_12*tmp0_1 + Jinv_22*tmp0_2);
@@ -3181,6 +3255,17 @@ public:
       
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    
+    // Compute inverse of Jacobian
+    const double Jinv_00 = d00 / detJ;
+    const double Jinv_01 = d10 / detJ;
+    const double Jinv_02 = d20 / detJ;
+    const double Jinv_10 = d01 / detJ;
+    const double Jinv_11 = d11 / detJ;
+    const double Jinv_12 = d21 / detJ;
+    const double Jinv_20 = d02 / detJ;
+    const double Jinv_21 = d12 / detJ;
+    const double Jinv_22 = d22 / detJ;
     
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
@@ -3385,6 +3470,17 @@ public:
       
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    
+    // Compute inverse of Jacobian
+    const double Jinv_00 = d00 / detJ;
+    const double Jinv_01 = d10 / detJ;
+    const double Jinv_02 = d20 / detJ;
+    const double Jinv_10 = d01 / detJ;
+    const double Jinv_11 = d11 / detJ;
+    const double Jinv_12 = d21 / detJ;
+    const double Jinv_20 = d02 / detJ;
+    const double Jinv_21 = d12 / detJ;
+    const double Jinv_22 = d22 / detJ;
     
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
@@ -3698,9 +3794,6 @@ public:
       {5.163977795, 0, 0, 0}};
     
       // Compute reference derivatives
-        const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
-        const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2 + new_coeff1_3*basisvalue3;
-        const double tmp0_2 = new_coeff2_0*basisvalue0 + new_coeff2_1*basisvalue1 + new_coeff2_2*basisvalue2 + new_coeff2_3*basisvalue3;
       // Declare pointer to array of derivatives on FIAT element
       double *derivatives = new double [3*num_derivatives];
     
@@ -3815,6 +3908,9 @@ public:
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
         // Correct values by the covariant Piola transform
+        const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2 + new_coeff1_3*basisvalue3;
+        const double tmp0_2 = new_coeff2_0*basisvalue0 + new_coeff2_1*basisvalue1 + new_coeff2_2*basisvalue2 + new_coeff2_3*basisvalue3;
         derivatives[deriv_num] = (Jinv_00*tmp0_0 + Jinv_10*tmp0_1 + Jinv_20*tmp0_2);
         derivatives[num_derivatives + deriv_num] = (Jinv_01*tmp0_0 + Jinv_11*tmp0_1 + Jinv_21*tmp0_2);
         derivatives[2*num_derivatives + deriv_num] = (Jinv_02*tmp0_0 + Jinv_12*tmp0_1 + Jinv_22*tmp0_2);
@@ -5388,6 +5484,8 @@ public:
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
     
+    // Compute inverse of Jacobian
+    
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
                     + d10*(element_coordinates[0][1] - element_coordinates[2][1] - element_coordinates[3][1]) \
@@ -5503,6 +5601,8 @@ public:
       
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    
+    // Compute inverse of Jacobian
     
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
@@ -5881,6 +5981,17 @@ public:
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
     
+    // Compute inverse of Jacobian
+    const double Jinv_00 = d00 / detJ;
+    const double Jinv_01 = d10 / detJ;
+    const double Jinv_02 = d20 / detJ;
+    const double Jinv_10 = d01 / detJ;
+    const double Jinv_11 = d11 / detJ;
+    const double Jinv_12 = d21 / detJ;
+    const double Jinv_20 = d02 / detJ;
+    const double Jinv_21 = d12 / detJ;
+    const double Jinv_22 = d22 / detJ;
+    
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
                     + d10*(element_coordinates[0][1] - element_coordinates[2][1] - element_coordinates[3][1]) \
@@ -6030,6 +6141,17 @@ public:
       
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    
+    // Compute inverse of Jacobian
+    const double Jinv_00 = d00 / detJ;
+    const double Jinv_01 = d10 / detJ;
+    const double Jinv_02 = d20 / detJ;
+    const double Jinv_10 = d01 / detJ;
+    const double Jinv_11 = d11 / detJ;
+    const double Jinv_12 = d21 / detJ;
+    const double Jinv_20 = d02 / detJ;
+    const double Jinv_21 = d12 / detJ;
+    const double Jinv_22 = d22 / detJ;
     
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
@@ -6199,9 +6321,6 @@ public:
     {5.163977795, 0, 0, 0}};
     
     // Compute reference derivatives
-      const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
-      const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2 + new_coeff1_3*basisvalue3;
-      const double tmp0_2 = new_coeff2_0*basisvalue0 + new_coeff2_1*basisvalue1 + new_coeff2_2*basisvalue2 + new_coeff2_3*basisvalue3;
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [3*num_derivatives];
     
@@ -6316,6 +6435,9 @@ public:
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
       // Correct values by the covariant Piola transform
+      const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2 + new_coeff1_3*basisvalue3;
+      const double tmp0_2 = new_coeff2_0*basisvalue0 + new_coeff2_1*basisvalue1 + new_coeff2_2*basisvalue2 + new_coeff2_3*basisvalue3;
       derivatives[deriv_num] = (Jinv_00*tmp0_0 + Jinv_10*tmp0_1 + Jinv_20*tmp0_2);
       derivatives[num_derivatives + deriv_num] = (Jinv_01*tmp0_0 + Jinv_11*tmp0_1 + Jinv_21*tmp0_2);
       derivatives[2*num_derivatives + deriv_num] = (Jinv_02*tmp0_0 + Jinv_12*tmp0_1 + Jinv_22*tmp0_2);
@@ -6510,6 +6632,17 @@ public:
       
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    
+    // Compute inverse of Jacobian
+    const double Jinv_00 = d00 / detJ;
+    const double Jinv_01 = d10 / detJ;
+    const double Jinv_02 = d20 / detJ;
+    const double Jinv_10 = d01 / detJ;
+    const double Jinv_11 = d11 / detJ;
+    const double Jinv_12 = d21 / detJ;
+    const double Jinv_20 = d02 / detJ;
+    const double Jinv_21 = d12 / detJ;
+    const double Jinv_22 = d22 / detJ;
     
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
@@ -6714,6 +6847,17 @@ public:
       
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    
+    // Compute inverse of Jacobian
+    const double Jinv_00 = d00 / detJ;
+    const double Jinv_01 = d10 / detJ;
+    const double Jinv_02 = d20 / detJ;
+    const double Jinv_10 = d01 / detJ;
+    const double Jinv_11 = d11 / detJ;
+    const double Jinv_12 = d21 / detJ;
+    const double Jinv_20 = d02 / detJ;
+    const double Jinv_21 = d12 / detJ;
+    const double Jinv_22 = d22 / detJ;
     
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
@@ -7027,9 +7171,6 @@ public:
       {5.163977795, 0, 0, 0}};
     
       // Compute reference derivatives
-        const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
-        const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2 + new_coeff1_3*basisvalue3;
-        const double tmp0_2 = new_coeff2_0*basisvalue0 + new_coeff2_1*basisvalue1 + new_coeff2_2*basisvalue2 + new_coeff2_3*basisvalue3;
       // Declare pointer to array of derivatives on FIAT element
       double *derivatives = new double [3*num_derivatives];
     
@@ -7144,6 +7285,9 @@ public:
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
         // Correct values by the covariant Piola transform
+        const double tmp0_0 = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        const double tmp0_1 = new_coeff1_0*basisvalue0 + new_coeff1_1*basisvalue1 + new_coeff1_2*basisvalue2 + new_coeff1_3*basisvalue3;
+        const double tmp0_2 = new_coeff2_0*basisvalue0 + new_coeff2_1*basisvalue1 + new_coeff2_2*basisvalue2 + new_coeff2_3*basisvalue3;
         derivatives[deriv_num] = (Jinv_00*tmp0_0 + Jinv_10*tmp0_1 + Jinv_20*tmp0_2);
         derivatives[num_derivatives + deriv_num] = (Jinv_01*tmp0_0 + Jinv_11*tmp0_1 + Jinv_21*tmp0_2);
         derivatives[2*num_derivatives + deriv_num] = (Jinv_02*tmp0_0 + Jinv_12*tmp0_1 + Jinv_22*tmp0_2);
@@ -7355,6 +7499,8 @@ public:
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
     
+    // Compute inverse of Jacobian
+    
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
                     + d10*(element_coordinates[0][1] - element_coordinates[2][1] - element_coordinates[3][1]) \
@@ -7500,6 +7646,8 @@ public:
       
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    
+    // Compute inverse of Jacobian
     
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
@@ -7962,6 +8110,8 @@ public:
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
     
+    // Compute inverse of Jacobian
+    
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
                     + d10*(element_coordinates[0][1] - element_coordinates[2][1] - element_coordinates[3][1]) \
@@ -8107,6 +8257,8 @@ public:
       
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    
+    // Compute inverse of Jacobian
     
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
@@ -8569,6 +8721,8 @@ public:
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
     
+    // Compute inverse of Jacobian
+    
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
                     + d10*(element_coordinates[0][1] - element_coordinates[2][1] - element_coordinates[3][1]) \
@@ -8714,6 +8868,8 @@ public:
       
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    
+    // Compute inverse of Jacobian
     
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
@@ -9176,6 +9332,8 @@ public:
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
     
+    // Compute inverse of Jacobian
+    
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
                     + d10*(element_coordinates[0][1] - element_coordinates[2][1] - element_coordinates[3][1]) \
@@ -9485,6 +9643,8 @@ public:
       
     // Compute determinant of Jacobian
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    
+    // Compute inverse of Jacobian
     
     // Compute constants
     const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
