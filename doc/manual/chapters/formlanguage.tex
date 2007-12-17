@@ -112,7 +112,7 @@ of a form.
 \index{Lagrange element}
 \index{discontinuous Lagrange element}
 
-The data type \texttt{FiniteElement} represents a finite element on a
+The data type \texttt{FiniteElement} represents a finite element on an interval,
 triangle or tetrahedron. A \texttt{FiniteElement} is declared by
 specifying the finite element family, the underlying shape and the
 polynomial degree:
@@ -145,6 +145,8 @@ The argument \texttt{family} is a string and possible values include:
 
 The argument \texttt{shape} is a string and possible values include:
 \begin{itemize}
+\item
+  \texttt{"interval"}, representing an interval in $\R^1$;
 \item
   \texttt{"triangle"}, representing a triangle in $\R^2$;
 \item
@@ -321,7 +323,8 @@ for a mixed Taylor--Hood element:
 
 The data type \texttt{Constant} represents a constant scalar value
 that is unknown at compile-time. A \texttt{Constant} is declared
-for a given cell shape (\texttt{"triangle"} or \texttt{"tetrahedron"}):
+for a given cell shape (\texttt{"interval"}, \texttt{"triangle"} or
+\texttt{"tetrahedron"}):
 \begin{code}
 c = Constant(shape)
 \end{code}
@@ -341,7 +344,8 @@ c1 = Function(DG0)
 
 The data type \texttt{VectorConstant} represents a constant vector value
 that is unknown at compile-time. A \texttt{VectorConstant} is declared
-for a given cell shape (\texttt{"triangle"} or \texttt{"tetrahedron"}):
+for a given cell shape (\texttt{"interval"}, \texttt{"triangle"} or
+\texttt{"tetrahedron"}):
 \begin{code}
 c = VectorConstant(shape)
 \end{code}
