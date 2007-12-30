@@ -2376,17 +2376,17 @@ public:
     const double G0_2 = det*c0_0_0_2;
     const double G1_0_0_0 = det*c0_1_0_0*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01);
     const double G1_0_0_1 = det*c0_1_0_0*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11);
-    const double G1_0_1_0 = det*c0_1_0_0*(Jinv_10*Jinv_00 + Jinv_11*Jinv_01);
-    const double G1_0_1_1 = det*c0_1_0_0*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11);
-    const double G1_1_0_0 = det*c0_1_0_1*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01);
+    const double G1_0_1_0 = det*c0_1_0_1*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01);
+    const double G1_0_2_1 = det*c0_1_0_2*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11);
+    const double G1_1_0_0 = det*c0_1_0_0*(Jinv_10*Jinv_00 + Jinv_11*Jinv_01);
+    const double G1_1_0_1 = det*c0_1_0_0*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11);
     const double G1_1_1_0 = det*c0_1_0_1*(Jinv_10*Jinv_00 + Jinv_11*Jinv_01);
-    const double G1_2_0_1 = det*c0_1_0_2*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11);
-    const double G1_2_1_1 = det*c0_1_0_2*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11);
+    const double G1_1_2_1 = det*c0_1_0_2*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11);
     
     // Compute element tensor
-    A[0] = 0.08333333333*G0_0 + 0.04166666667*G0_1 + 0.04166666667*G0_2 - 0.025*G1_0_0_0 - 0.025*G1_0_0_1 - 0.025*G1_0_1_0 - 0.025*G1_0_1_1 + 0.025*G1_1_0_0 + 0.025*G1_1_1_0 + 0.025*G1_2_0_1 + 0.025*G1_2_1_1;
-    A[1] = 0.04166666667*G0_0 + 0.08333333333*G0_1 + 0.04166666667*G0_2 + 0.025*G1_0_0_0 + 0.025*G1_0_0_1 - 0.025*G1_1_0_0 - 0.025*G1_2_0_1;
-    A[2] = 0.04166666667*G0_0 + 0.04166666667*G0_1 + 0.08333333333*G0_2 + 0.025*G1_0_1_0 + 0.025*G1_0_1_1 - 0.025*G1_1_1_0 - 0.025*G1_2_1_1;
+    A[0] = 0.08333333333*G0_0 + 0.04166666667*G0_1 + 0.04166666667*G0_2 - 0.025*G1_0_0_0 - 0.025*G1_0_0_1 + 0.025*G1_0_1_0 + 0.025*G1_0_2_1 - 0.025*G1_1_0_0 - 0.025*G1_1_0_1 + 0.025*G1_1_1_0 + 0.025*G1_1_2_1;
+    A[1] = 0.04166666667*G0_0 + 0.08333333333*G0_1 + 0.04166666667*G0_2 + 0.025*G1_0_0_0 + 0.025*G1_0_0_1 - 0.025*G1_0_1_0 - 0.025*G1_0_2_1;
+    A[2] = 0.04166666667*G0_0 + 0.04166666667*G0_1 + 0.08333333333*G0_2 + 0.025*G1_1_0_0 + 0.025*G1_1_0_1 - 0.025*G1_1_1_0 - 0.025*G1_1_2_1;
   }
 
 };
@@ -2425,7 +2425,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "w0_a0 | vi0*va0*dX(0) + -0.05w0_a0(dXa1/dxb0)(dXa2/dxb0) | ((d/dXa1)vi0)*((d/dXa2)va0)*dX(0)";
+    return "w0_a0 | vi0*va0*dX(0) + -0.05w0_a1(dXa0/dxb0)(dXa2/dxb0) | ((d/dXa0)vi0)*((d/dXa2)va1)*dX(0)";
   }
 
   /// Return the rank of the global tensor (r)
