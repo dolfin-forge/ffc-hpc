@@ -200,7 +200,7 @@ element = VectorElement("BDM", "triangle", 1, 2)
 \index{\texttt{MixedElement}}
 
 The data type \texttt{MixedElement} represents a mixed finite element
-on a triangle or tetrahedron. The function space of a mixed finite
+on an interval, triangle or tetrahedron. The function space of a mixed finite
 element is defined as the direct sum of the function spaces of a
 given list of elements. A \texttt{MixedElement} is declared by
 specifying a \texttt{list} of \texttt{FiniteElement}s:
@@ -229,6 +229,55 @@ P2 = FiniteElement("Lagrange", "triangle", 2)
 P1 = FiniteElement("Lagrange", "triangle", 1)
 TH = (P2 + P2) + P1
 \end{code}
+
+\subsection{\texttt{QuadratureElement}}
+\index{\texttt{QuadratureElement}}
+\index{\texttt{VectorQuadratureElement}}
+
+The data type \texttt{QuadratureElement} is different from the
+\texttt{FiniteElement} in the sense that it represents discrete function
+values rather than a finite element space, i.e., it can be used to define
+functions that do not come from a finite element space. Appart from this, the
+\texttt{QuadratureElement} can be used in the same way as the
+\texttt{FiniteElement} with the only difference that it is not possible to
+take derivatives of a function which is defined on a \texttt{QuadratureElement}.
+
+A \texttt{QuadratureElement} is declared by
+specifying the underlying shape and the number of values (integration points)
+in each dimension:
+\small
+\begin{code}
+element = QuadratureElement(shape, points)
+\end{code}
+\normalsize
+
+The argument \texttt{shape} is a string and possible values include:
+\begin{itemize}
+\item
+  \texttt{"interval"}, representing an interval in $\R^1$;
+\item
+  \texttt{"triangle"}, representing a triangle in $\R^2$;
+\item
+  \texttt{"tetrahedron"}, representing a tetrahedron in $\R^3$.
+\end{itemize}
+
+The argument \texttt{points} is an integer specifying the number of values in
+each dimension. Thus the following element:
+\small
+\begin{code}
+element = QuadratureElement("triangle", 3)
+\end{code}
+\normalsize
+returns an element with 3x3 values on a triangle. The coordinates of these
+values coincides with the coordinates of the 3x3 integration scheme returned
+by \fiat{}. This element is useful in cases like plasticity where the stresses
+will typically be computed at quadrature points.
+
+It is also possible to construct mixed elements from a \texttt{QuadratureElement},
+and for convenience the \texttt{VectorQuadratureElement} is available with the
+same basic functionality as the \texttt{VectorElement}. The only difference is
+that the \texttt{VectorQuadratureElement} will return a vector valued element
+based on the \texttt{QuadratureElement}.
 
 \subsection{\texttt{BasisFunction}}
 \index{basis functions}
