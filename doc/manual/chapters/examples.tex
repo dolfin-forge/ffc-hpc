@@ -341,3 +341,200 @@ L = v*f*dx + v*g*ds
 This example is implemented in the file \texttt{PoissonDG.form} in the
 collection of demonstration forms included with the \ffc{} source
 distribution.
+
+%------------------------------------------------------------------------------
+\section{\texttt{FiniteElement} and \texttt{QuadratureElement}}
+\index{FE and QE}
+
+We consider here a nonlinear version of the Poisson's equation to illustrate
+the main difference between the \texttt{FiniteElement} and
+\texttt{QuadratureElement}.
+%
+The strong equation looks as follows:
+%
+\begin{equation}
+  - \nabla \cdot (1+u^2)\nabla u = f
+\end{equation}
+%
+The linearised bilinear and linear forms form for this equation,
+%
+\begin{eqnarray}
+  a(v, u) &=& \int_{\Omega} (1+u_{0}^2) \nabla v \cdot \nabla u \dx + \int_{\Omega} 2u_0 u \nabla v \cdot \nabla u_0 \dx, \\
+  L(v)    &=& \int_{\Omega} v \, f \dx - \int_{\Omega} (1+u_{0}^2) \nabla v \cdot \nabla u_0 \dx,
+\end{eqnarray}
+%
+can be implemented in a single form file as follows:
+%
+\small
+\begin{code}
+# NonlinearPoisson.form
+element = FiniteElement("Lagrange", "triangle", 1)
+
+v = TestFunction(element)
+u = TrialFunction(element)
+u0= Function(element)
+f = Function(element)
+
+a = (1+u0*u0)*dot(grad(v), grad(u))*dx \
+  + 2*u0*u*dot(grad(v), grad(u0))*dx 
+L = v*f*dx - (1+u0*u0)*dot(grad(v), grad(u0))*dx
+\end{code}
+\normalsize
+%
+Here $u_0$ represents the solution from the previous Newton-Raphson iteration.
+
+The above form will be denoted REF1 and serve as our reference implementation for
+linear elements. A similar form (REF2) using quadratic elements will serve as a
+reference for quadratic elements.
+
+To mirror the solution procedure of for instance plasticity $C = (1+u_{0}^2)$
+and $\sigma_0 = (1+u_{0}^2) \nabla u_0$ are substituted into the bilinear and
+linear forms:
+%
+\begin{eqnarray}
+  a(v, u) &=& \int_{\Omega} \text{C} \nabla v \cdot \nabla u \dx + \int_{\Omega} 2u_0 u \nabla v \cdot \nabla u_0 \dx, \\
+  L(v)    &=& \int_{\Omega} v \, f \dx - \int_{\Omega} \nabla v \cdot \sigma_0 \dx.
+\end{eqnarray}
+%
+Then, two additional forms are created to compute the tangent C and the
+gradient of $u_0$.
+%
+The 3 forms using the standard \texttt{FiniteElement} (linear elements) can
+then be implemented as:
+%
+\small
+\begin{code}
+# FE1NonlinearPoisson.form
+element = FiniteElement("Lagrange", "triangle", 1)
+DG = FiniteElement("Discontinuous Lagrange", "triangle", 0)
+sig = VectorElement("Discontinuous Lagrange", "triangle", 0)
+
+v    = TestFunction(element)
+u    = TrialFunction(element)
+u0   = Function(element)
+C    = Function(DG)
+sig0 = Function(sig)
+f    = Function(element)
+
+a = v.dx(i)*C*u.dx(i)*dx + v.dx(i)*2*u0*u*u0.dx(i)*dx
+L = v*f*dx - dot(grad(v), sig0)*dx
+\end{code}
+\normalsize
+%
+\small
+\begin{code}
+# FE1Tangent.form
+element = FiniteElement("Lagrange", "triangle", 1)
+DG = FiniteElement("Discontinuous Lagrange", "triangle", 0)
+
+v = TestFunction(DG)
+u = TrialFunction(DG)
+u0= Function(element)
+
+a = v*u*dx
+L = v*(1.0 + u0*u0)*dx
+\end{code}
+\normalsize
+%
+\small
+\begin{code}
+# FE1Gradient.form
+element = FiniteElement("Lagrange", "triangle", 1)
+DG = VectorElement("Discontinuous Lagrange", "triangle", 0)
+
+v = TestFunction(DG)
+u = TrialFunction(DG)
+u0= Function(element)
+
+a = dot(v,u)*dx
+L = dot(v,grad(u0))*dx
+\end{code}
+\normalsize
+
+The 3 forms can be implemented using the \texttt{QuadratureElement} in a similar
+fashion in which only the element declaration is different:
+%
+\small
+\begin{code}
+# QE1NonlinearPoisson.form
+element = FiniteElement("Lagrange", "triangle", 1)
+QE = QuadratureElement("triangle", 2)
+sig = VectorQuadratureElement("triangle", 2)
+\end{code}
+\normalsize
+%
+\small
+\begin{code}
+# QE1Tangent.form
+element = FiniteElement("Lagrange", "triangle", 1)
+QE = QuadratureElement("triangle", 2)
+\end{code}
+\normalsize
+%
+\small
+\begin{code}
+# QE1Gradient.form
+element = FiniteElement("Lagrange", "triangle", 1)
+QE = VectorQuadratureElement("triangle", 2)
+\end{code}
+\normalsize
+
+Note that we use 2 points when declaring the \texttt{QuadratureElement}. This is
+because the RHS of the \texttt{Tangent.form} is 2$^{\text{nd}}$ order and
+therefore we need 2 points for exact integration. Due to consistency issues,
+when passing functions around between the forms, we also need to use 2 points
+when declaring the \texttt{QuadratureElement} in the other forms.
+
+Typical values of the relative residual for each Newton iteration for all 3
+approaches is shown in Table~\ref{tab:convergence1}. It is noted that the
+convergence rate is quadratic as it should be for all 3 methods.
+
+\begin{table}[H]
+\label{tab:convergence1}
+\linespread{1.2}\selectfont
+  \begin{center}
+    \begin{tabular}{|c|c|c|c|}
+      \hline
+      Iteration & REF1 & FE1 & QE1 \\
+      \hline
+      \hline
+      1 & 6.342e-02 & 6.342e-02 & 6.342e-02 \\
+      \hline
+      2 & 5.305e-04 & 5.305e-04 & 5.305e-04 \\
+      \hline
+      3 & 3.699e-08 & 3.699e-08 & 3.699e-08 \\
+      \hline
+      4 & 2.925e-16 & 2.925e-16 & 2.475e-16 \\
+      \hline
+    \end{tabular}
+    \caption{Relative residuals for each approach for linear elements.}
+  \end{center}
+\end{table}
+
+However, if quadratic elements are used to interpolate the unknown field $u$,
+the order of all elements in the above forms is increased by 1. This influences
+the convergence rate as seen in Table~\ref{tab:convergence2}. Clearly, using
+the standard \texttt{FiniteElement} leads to a poor convergence whereas
+the \texttt{QuadratureElement} still leads to quadratic convergence.
+%
+\begin{table}[H]
+\label{tab:convergence2}
+\linespread{1.2}\selectfont
+  \begin{center}
+    \begin{tabular}{|c|c|c|c|}
+      \hline
+      Iteration & REF2 & FE2 & QE2 \\
+      \hline
+      \hline
+      1 & 2.637e-01 & 3.910e-01 & 2.644e-01 \\
+      \hline
+      2 & 1.052e-02 & 4.573e-02 & 1.050e-02 \\
+      \hline
+      3 & 1.159e-05 & 1.072e-02 & 1.551e-05 \\
+      \hline
+      4 & 1.081e-11 & 7.221e-04 & 9.076e-09 \\
+      \hline
+    \end{tabular}
+    \caption{Relative residuals for each approach for quadratic elements.}
+  \end{center}
+\end{table}
