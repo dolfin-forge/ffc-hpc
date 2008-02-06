@@ -343,7 +343,7 @@ collection of demonstration forms included with the \ffc{} source
 distribution.
 
 %------------------------------------------------------------------------------
-\section{\texttt{FiniteElement} and \texttt{QuadratureElement}}
+\section{Quadrature elements}
 \index{FE and QE}
 
 We consider here a nonlinear version of the Poisson's equation to illustrate
@@ -353,10 +353,10 @@ the main difference between the \texttt{FiniteElement} and
 The strong equation looks as follows:
 %
 \begin{equation}
-  - \nabla \cdot (1+u^2)\nabla u = f
+  - \nabla \cdot (1+u^2)\nabla u = f.
 \end{equation}
 %
-The linearised bilinear and linear forms form for this equation,
+The linearised bilinear and linear forms for this equation,
 %
 \begin{eqnarray}
   a(v, u) &=& \int_{\Omega} (1+u_{0}^2) \nabla v \cdot \nabla u \dx + \int_{\Omega} 2u_0 u \nabla v \cdot \nabla u_0 \dx, \\
@@ -381,23 +381,25 @@ L = v*f*dx - (1+u0*u0)*dot(grad(v), grad(u0))*dx
 \end{code}
 \normalsize
 %
-Here $u_0$ represents the solution from the previous Newton-Raphson iteration.
+Here, $u_0$ represents the solution from the previous Newton-Raphson iteration.
 
 The above form will be denoted REF1 and serve as our reference implementation for
 linear elements. A similar form (REF2) using quadratic elements will serve as a
 reference for quadratic elements.
 
-To mirror the solution procedure of for instance plasticity $C = (1+u_{0}^2)$
-and $\sigma_0 = (1+u_{0}^2) \nabla u_0$ are substituted into the bilinear and
-linear forms:
+Now, assume that we want to treat the quantities $C = (1+u_{0}^2)$
+and $\sigma_0 = (1+u_{0}^2) \nabla u_0$ as given functions (to be computed elsewhere). Substituting
+into bilinear linear forms, we obtain
 %
 \begin{eqnarray}
   a(v, u) &=& \int_{\Omega} \text{C} \nabla v \cdot \nabla u \dx + \int_{\Omega} 2u_0 u \nabla v \cdot \nabla u_0 \dx, \\
   L(v)    &=& \int_{\Omega} v \, f \dx - \int_{\Omega} \nabla v \cdot \sigma_0 \dx.
 \end{eqnarray}
 %
-Then, two additional forms are created to compute the tangent C and the
-gradient of $u_0$.
+Then, two additional forms are created to compute the tangent C and
+the gradient of $u_0$. This situation shows up in plasticity and other
+problems where certain quantities need to be computed elsewhere (in
+user-defined functions).
 %
 The 3 forms using the standard \texttt{FiniteElement} (linear elements) can
 then be implemented as:
@@ -486,7 +488,7 @@ when passing functions around between the forms, we also need to use 2 points
 when declaring the \texttt{QuadratureElement} in the other forms.
 
 Typical values of the relative residual for each Newton iteration for all 3
-approaches is shown in Table~\ref{tab:convergence1}. It is noted that the
+approaches are shown in Table~\ref{tab:convergence1}. It is noted that the
 convergence rate is quadratic as it should be for all 3 methods.
 
 \begin{table}[H]

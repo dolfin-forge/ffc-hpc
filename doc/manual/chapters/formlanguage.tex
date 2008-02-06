@@ -116,11 +116,9 @@ The data type \texttt{FiniteElement} represents a finite element on an interval,
 triangle or tetrahedron. A \texttt{FiniteElement} is declared by
 specifying the finite element family, the underlying shape and the
 polynomial degree:
-\small
 \begin{code}
 element = FiniteElement(family, shape, degree)
 \end{code}
-\normalsize
 
 The argument \texttt{family} is a string and possible values include:
 \begin{itemize}
@@ -139,8 +137,14 @@ The argument \texttt{family} is a string and possible values include:
   \texttt{"Brezzi-Douglas-Marini"} or \texttt{"BDM"}, representing
   vector-valued Brezzi--Douglas--Marini $H(\mathrm{div})$ elements;
 \item
+  \texttt{"Brezzi-Douglas-Fortin-Marini"} or \texttt{"BDFM"}, representing
+  vector-valued Brezzi--Douglas--Fortin--Marini $H(\mathrm{div})$ elements;
+\item
   \texttt{"Raviart-Thomas"} or \texttt{"RT"}, representing
   vector-valued Raviart--Thomas $H(\mathrm{div})$ elements.
+\item
+  \texttt{"Nedelec"}, representing
+  vector-valued Nedelec $H(\mathrm{curl})$ elements (of the first kind).
 \end{itemize}
 
 The argument \texttt{shape} is a string and possible values include:
@@ -235,21 +239,20 @@ TH = (P2 + P2) + P1
 \index{\texttt{VectorQuadratureElement}}
 
 The data type \texttt{QuadratureElement} is different from the
-\texttt{FiniteElement} in the sense that it represents discrete function
-values rather than a finite element space, i.e., it can be used to define
-functions that do not come from a finite element space. Appart from this, the
-\texttt{QuadratureElement} can be used in the same way as the
-\texttt{FiniteElement} with the only difference that it is not possible to
-take derivatives of a function which is defined on a \texttt{QuadratureElement}.
+\texttt{FiniteElement} in the sense that it represents discrete
+function values rather than a finite element space, i.e., it can be
+used to define functions that do not come from a finite element
+space. Apart from this, the class \texttt{QuadratureElement} can be
+used in the same way as the class \texttt{FiniteElement} with the only
+difference that it is not possible to take derivatives of a function
+which is defined on a \texttt{QuadratureElement}.
 
 A \texttt{QuadratureElement} is declared by
 specifying the underlying shape and the number of values (integration points)
 in each dimension:
-\small
 \begin{code}
-element = QuadratureElement(shape, points)
+element = QuadratureElement(shape, num_points)
 \end{code}
-\normalsize
 
 The argument \texttt{shape} is a string and possible values include:
 \begin{itemize}
@@ -261,24 +264,24 @@ The argument \texttt{shape} is a string and possible values include:
   \texttt{"tetrahedron"}, representing a tetrahedron in $\R^3$.
 \end{itemize}
 
-The argument \texttt{points} is an integer specifying the number of values in
-each dimension. Thus the following element:
-\small
+The argument \texttt{num\_points} is an integer specifying the number
+of values in each dimension. Thus the following element:
 \begin{code}
 element = QuadratureElement("triangle", 3)
 \end{code}
-\normalsize
-returns an element with 3x3 values on a triangle. The coordinates of these
-values coincides with the coordinates of the 3x3 integration scheme returned
-by \fiat{}. This element is useful in cases like plasticity where the stresses
-will typically be computed at quadrature points. This is illustrated in
-Section~\ref{sec:examples}.
+returns an element with $3\times 3$ values on a
+triangle. The coordinates of these values coincide with the
+coordinates of the $3\times 3$ integration scheme returned by
+\fiat{}. This element is useful in cases where quantities should be
+evaluated at quadrature points (rather than interpolated at nodal
+points). An example is given in Section~\ref{sec:examples}.
 
-It is also possible to construct mixed elements from a \texttt{QuadratureElement},
-and for convenience the \texttt{VectorQuadratureElement} is available with the
-same basic functionality as the \texttt{VectorElement}. The only difference is
-that the \texttt{VectorQuadratureElement} will return a vector valued element
-based on the \texttt{QuadratureElement}.
+It is also possible to construct mixed elements from a
+\texttt{QuadratureElement}, and for convenience the
+\texttt{VectorQuadratureElement} is available with the same basic
+functionality as the \texttt{VectorElement}. The only difference is
+that the \texttt{VectorQuadratureElement} will return a vector-valued
+element based on the \texttt{QuadratureElement}.
 
 \subsection{\texttt{BasisFunction}}
 \index{basis functions}
