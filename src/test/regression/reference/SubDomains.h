@@ -497,7 +497,7 @@ public:
   }
 
   /// Evaluate linear functionals for all dofs on the function f
-  virtual void evaluate_dofs(double *values,
+  virtual void evaluate_dofs(double* values,
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
@@ -1019,7 +1019,7 @@ public:
   }
 
   /// Evaluate linear functionals for all dofs on the function f
-  virtual void evaluate_dofs(double *values,
+  virtual void evaluate_dofs(double* values,
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
@@ -1192,7 +1192,7 @@ public:
     }
   }
 
-  /// Tabulate the local-to-local mapping from dofs associated with mesh entity i of dimension d to cell dofs
+  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
   virtual void tabulate_entity_dofs(unsigned int* dofs,
                                     unsigned int d, unsigned int i) const
   {
@@ -1372,7 +1372,7 @@ public:
     }
   }
 
-  /// Tabulate the local-to-local mapping from dofs associated with mesh entity i of dimension d to cell dofs
+  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
   virtual void tabulate_entity_dofs(unsigned int* dofs,
                                     unsigned int d, unsigned int i) const
   {
