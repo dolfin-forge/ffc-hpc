@@ -466,34 +466,42 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    double values[1];
-    double coordinates[3];
+    // The reference points, direction and weights:
+    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
+    const static double W[4][1] = {{1}, {1}, {1}, {1}};
+    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
     
-    // Nodal coordinates on reference cell
-    static double X[4][3] = {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}};
-    
-    // Components for each dof
-    static unsigned int components[4] = {0, 0, 0, 0};
-    
-    // Extract vertex coordinates
     const double * const * x = c.coordinates;
-    
+    double result = 0.0;
+    // Iterate over the points:
     // Evaluate basis functions for affine mapping
-    const double w0 = 1.0 - X[i][0] - X[i][1] - X[i][2];
-    const double w1 = X[i][0];
-    const double w2 = X[i][1];
-    const double w3 = X[i][2];
+    const double w0 = 1.0 - X[i][0][0] - X[i][0][1] - X[i][0][2];
+    const double w1 = X[i][0][0];
+    const double w2 = X[i][0][1];
+    const double w3 = X[i][0][2];
     
-    // Compute affine mapping x = F(X)
-    coordinates[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0] + w3*x[3][0];
-    coordinates[1] = w0*x[0][1] + w1*x[1][1] + w2*x[2][1] + w3*x[3][1];
-    coordinates[2] = w0*x[0][2] + w1*x[1][2] + w2*x[2][2] + w3*x[3][2];
+    // Compute affine mapping y = F(X)
+    double y[3];
+    y[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0] + w3*x[3][0];
+    y[1] = w0*x[0][1] + w1*x[1][1] + w2*x[2][1] + w3*x[3][1];
+    y[2] = w0*x[0][2] + w1*x[1][2] + w2*x[2][2] + w3*x[3][2];
     
-    // Evaluate function at coordinates
-    f.evaluate(values, coordinates, c);
+    // Evaluate function at physical points
+    double values[1];
+    f.evaluate(values, y, c);
     
-    // Pick component for evaluation
-    return values[components[i]];
+    // Map function values using appropriate mapping
+    // Affine map: Do nothing
+    
+    // Note that we do not map the weights (yet).
+    
+    // Take directional components
+    for(int k = 0; k < 1; k++)
+      result += values[k]*D[i][0][k];
+    // Multiply by weights 
+    result *= W[i][0];
+    
+    return result;
   }
 
   /// Evaluate linear functionals for all dofs on the function f
@@ -988,34 +996,42 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    double values[1];
-    double coordinates[3];
+    // The reference points, direction and weights:
+    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
+    const static double W[4][1] = {{1}, {1}, {1}, {1}};
+    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
     
-    // Nodal coordinates on reference cell
-    static double X[4][3] = {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}};
-    
-    // Components for each dof
-    static unsigned int components[4] = {0, 0, 0, 0};
-    
-    // Extract vertex coordinates
     const double * const * x = c.coordinates;
-    
+    double result = 0.0;
+    // Iterate over the points:
     // Evaluate basis functions for affine mapping
-    const double w0 = 1.0 - X[i][0] - X[i][1] - X[i][2];
-    const double w1 = X[i][0];
-    const double w2 = X[i][1];
-    const double w3 = X[i][2];
+    const double w0 = 1.0 - X[i][0][0] - X[i][0][1] - X[i][0][2];
+    const double w1 = X[i][0][0];
+    const double w2 = X[i][0][1];
+    const double w3 = X[i][0][2];
     
-    // Compute affine mapping x = F(X)
-    coordinates[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0] + w3*x[3][0];
-    coordinates[1] = w0*x[0][1] + w1*x[1][1] + w2*x[2][1] + w3*x[3][1];
-    coordinates[2] = w0*x[0][2] + w1*x[1][2] + w2*x[2][2] + w3*x[3][2];
+    // Compute affine mapping y = F(X)
+    double y[3];
+    y[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0] + w3*x[3][0];
+    y[1] = w0*x[0][1] + w1*x[1][1] + w2*x[2][1] + w3*x[3][1];
+    y[2] = w0*x[0][2] + w1*x[1][2] + w2*x[2][2] + w3*x[3][2];
     
-    // Evaluate function at coordinates
-    f.evaluate(values, coordinates, c);
+    // Evaluate function at physical points
+    double values[1];
+    f.evaluate(values, y, c);
     
-    // Pick component for evaluation
-    return values[components[i]];
+    // Map function values using appropriate mapping
+    // Affine map: Do nothing
+    
+    // Note that we do not map the weights (yet).
+    
+    // Take directional components
+    for(int k = 0; k < 1; k++)
+      result += values[k]*D[i][0][k];
+    // Multiply by weights 
+    result *= W[i][0];
+    
+    return result;
   }
 
   /// Evaluate linear functionals for all dofs on the function f
