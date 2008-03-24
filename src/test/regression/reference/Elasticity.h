@@ -7000,7 +7000,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "0.5(dXa0/dxb0)(dXa1/dxb0) | ((d/dXa0)vi0[b0])*((d/dXa1)vi1[b0])*dX(0) + 0.25(dXa0/dxa2)(dXa1/dxa3) | ((d/dXa0)vi0[a3])*((d/dXa1)vi1[a2])*dX(0) + 0.25(dXa0/dxa3)(dXa1/dxa2) | ((d/dXa0)vi0[a2])*((d/dXa1)vi1[a3])*dX(0)";
+    return "0.5(dXa0[0, 1, 2]/dxb0[0, 1, 2])(dXa1[0, 1, 2]/dxb0[0, 1, 2]) | ((d/dXa0[0, 1, 2])vi0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][b0[0, 1, 2]])*((d/dXa1[0, 1, 2])vi1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][b0[0, 1, 2]])*dX(0) + 0.25(dXa0[0, 1, 2]/dxa2[0, 1, 2])(dXa1[0, 1, 2]/dxa3[0, 1, 2]) | ((d/dXa0[0, 1, 2])vi0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][a3[0, 1, 2]])*((d/dXa1[0, 1, 2])vi1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][a2[0, 1, 2]])*dX(0) + 0.25(dXa0[0, 1, 2]/dxa3[0, 1, 2])(dXa1[0, 1, 2]/dxa2[0, 1, 2]) | ((d/dXa0[0, 1, 2])vi0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][a2[0, 1, 2]])*((d/dXa1[0, 1, 2])vi1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][a3[0, 1, 2]])*dX(0)";
   }
 
   /// Return the rank of the global tensor (r)

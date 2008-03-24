@@ -10284,7 +10284,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "w0_a1(dXa2/dxa0) | vi0[b0]*va1[a0]*((d/dXa2)vi1[b0])*dX(0)";
+    return "w0_a1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11](dXa2[0, 1, 2]/dxa0[0, 1, 2]) | vi0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][b0[0, 1, 2]]*va1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][a0[0, 1, 2]]*((d/dXa2[0, 1, 2])vi1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][b0[0, 1, 2]])*dX(0)";
   }
 
   /// Return the rank of the global tensor (r)

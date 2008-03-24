@@ -899,7 +899,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "w0_a0w0_a1 | va0*va1*dX(0) + w0_a0w0_a2(dXa1/dxb0)(dXa3/dxb0) | ((d/dXa1)va0)*((d/dXa3)va2)*dX(0)";
+    return "w0_a0[0, 1, 2, 3]w0_a1[0, 1, 2, 3] | va0[0, 1, 2, 3]*va1[0, 1, 2, 3]*dX(0) + w0_a0[0, 1, 2, 3]w0_a2[0, 1, 2, 3](dXa1[0, 1, 2]/dxb0[0, 1, 2])(dXa3[0, 1, 2]/dxb0[0, 1, 2]) | ((d/dXa1[0, 1, 2])va0[0, 1, 2, 3])*((d/dXa3[0, 1, 2])va2[0, 1, 2, 3])*dX(0)";
   }
 
   /// Return the rank of the global tensor (r)

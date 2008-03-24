@@ -1273,7 +1273,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "w0_a0 | vi0*va0*dX(0) + w1_a0 | vi0*va0*dX(0) + w2_a0 | vi0*va0*dX(0)";
+    return "w0_a0[0] | vi0[0, 1, 2]*va0[0]*dX(0) + w1_a0[0, 1, 2] | vi0[0, 1, 2]*va0[0, 1, 2]*dX(0) + w2_a0[0, 1, 2, 3, 4, 5] | vi0[0, 1, 2]*va0[0, 1, 2, 3, 4, 5]*dX(0)";
   }
 
   /// Return the rank of the global tensor (r)

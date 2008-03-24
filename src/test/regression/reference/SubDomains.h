@@ -4210,7 +4210,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return " | vi0*vi1*dX(0) + 10.0 | vi0*vi1*dX(1) +  | vi0*vi1*ds(0) + 2.0 | vi0*vi1*ds(1) +  | vi0(+)*vi1(+)*dS(0) + 4.3 | vi0(+)*vi1(+)*dS(1)";
+    return " | vi0[0, 1, 2, 3]*vi1[0, 1, 2, 3]*dX(0) + 10.0 | vi0[0, 1, 2, 3]*vi1[0, 1, 2, 3]*dX(1) +  | vi0[0, 1, 2, 3]*vi1[0, 1, 2, 3]*ds(0) + 2.0 | vi0[0, 1, 2, 3]*vi1[0, 1, 2, 3]*ds(1) +  | vi0[0, 1, 2, 3](+)*vi1[0, 1, 2, 3](+)*dS(0) + 4.3 | vi0[0, 1, 2, 3](+)*vi1[0, 1, 2, 3](+)*dS(1)";
   }
 
   /// Return the rank of the global tensor (r)
