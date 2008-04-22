@@ -1271,16 +1271,16 @@ public:
     const double Jinv_22 = d_22 / detJ;
     // Evaluate at vertices and use Piola mapping
     vertex_values[0] = (dof_values[3]*Jinv_20 + dof_values[4]*Jinv_10 + dof_values[5]*Jinv_00);
-    vertex_values[1] = (dof_values[1]*Jinv_20 + dof_values[2]*Jinv_10 + dof_values[5]*(Jinv_00 + Jinv_10 + Jinv_20));
-    vertex_values[2] = (dof_values[0]*Jinv_20 + dof_values[2]*Jinv_00 + dof_values[4]*(Jinv_00 + Jinv_10 + Jinv_20));
-    vertex_values[3] = (dof_values[0]*Jinv_10 + dof_values[1]*Jinv_00 + dof_values[3]*(Jinv_00 + Jinv_10 + Jinv_20));
-    vertex_values[4] = (dof_values[3]*Jinv_21 + dof_values[4]*Jinv_11 + dof_values[5]*Jinv_01);
-    vertex_values[5] = (dof_values[1]*Jinv_21 + dof_values[2]*Jinv_11 + dof_values[5]*(Jinv_01 + Jinv_11 + Jinv_21));
-    vertex_values[6] = (dof_values[0]*Jinv_21 + dof_values[2]*Jinv_01 + dof_values[4]*(Jinv_01 + Jinv_11 + Jinv_21));
-    vertex_values[7] = (dof_values[0]*Jinv_11 + dof_values[1]*Jinv_01 + dof_values[3]*(Jinv_01 + Jinv_11 + Jinv_21));
-    vertex_values[8] = (dof_values[3]*Jinv_22 + dof_values[4]*Jinv_12 + dof_values[5]*Jinv_02);
-    vertex_values[9] = (dof_values[1]*Jinv_22 + dof_values[2]*Jinv_12 + dof_values[5]*(Jinv_02 + Jinv_12 + Jinv_22));
-    vertex_values[10] = (dof_values[0]*Jinv_22 + dof_values[2]*Jinv_02 + dof_values[4]*(Jinv_02 + Jinv_12 + Jinv_22));
+    vertex_values[3] = (dof_values[1]*Jinv_20 + dof_values[2]*Jinv_10 + dof_values[5]*(Jinv_00 + Jinv_10 + Jinv_20));
+    vertex_values[6] = (dof_values[0]*Jinv_20 + dof_values[2]*Jinv_00 + dof_values[4]*(Jinv_00 + Jinv_10 + Jinv_20));
+    vertex_values[9] = (dof_values[0]*Jinv_10 + dof_values[1]*Jinv_00 + dof_values[3]*(Jinv_00 + Jinv_10 + Jinv_20));
+    vertex_values[1] = (dof_values[3]*Jinv_21 + dof_values[4]*Jinv_11 + dof_values[5]*Jinv_01);
+    vertex_values[4] = (dof_values[1]*Jinv_21 + dof_values[2]*Jinv_11 + dof_values[5]*(Jinv_01 + Jinv_11 + Jinv_21));
+    vertex_values[7] = (dof_values[0]*Jinv_21 + dof_values[2]*Jinv_01 + dof_values[4]*(Jinv_01 + Jinv_11 + Jinv_21));
+    vertex_values[10] = (dof_values[0]*Jinv_11 + dof_values[1]*Jinv_01 + dof_values[3]*(Jinv_01 + Jinv_11 + Jinv_21));
+    vertex_values[2] = (dof_values[3]*Jinv_22 + dof_values[4]*Jinv_12 + dof_values[5]*Jinv_02);
+    vertex_values[5] = (dof_values[1]*Jinv_22 + dof_values[2]*Jinv_12 + dof_values[5]*(Jinv_02 + Jinv_12 + Jinv_22));
+    vertex_values[8] = (dof_values[0]*Jinv_22 + dof_values[2]*Jinv_02 + dof_values[4]*(Jinv_02 + Jinv_12 + Jinv_22));
     vertex_values[11] = (dof_values[0]*Jinv_12 + dof_values[1]*Jinv_02 + dof_values[3]*(Jinv_02 + Jinv_12 + Jinv_22));
   }
 
@@ -2239,21 +2239,21 @@ public:
     const double Jinv_22 = d_22 / detJ;
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[4] = dof_values[1];
+    vertex_values[8] = dof_values[2];
+    vertex_values[12] = dof_values[3];
     // Evaluate at vertices and use Piola mapping
-    vertex_values[4] = (dof_values[7]*Jinv_20 + dof_values[8]*Jinv_10 + dof_values[9]*Jinv_00);
+    vertex_values[1] = (dof_values[7]*Jinv_20 + dof_values[8]*Jinv_10 + dof_values[9]*Jinv_00);
     vertex_values[5] = (dof_values[5]*Jinv_20 + dof_values[6]*Jinv_10 + dof_values[9]*(Jinv_00 + Jinv_10 + Jinv_20));
-    vertex_values[6] = (dof_values[4]*Jinv_20 + dof_values[6]*Jinv_00 + dof_values[8]*(Jinv_00 + Jinv_10 + Jinv_20));
-    vertex_values[7] = (dof_values[4]*Jinv_10 + dof_values[5]*Jinv_00 + dof_values[7]*(Jinv_00 + Jinv_10 + Jinv_20));
-    vertex_values[8] = (dof_values[7]*Jinv_21 + dof_values[8]*Jinv_11 + dof_values[9]*Jinv_01);
-    vertex_values[9] = (dof_values[5]*Jinv_21 + dof_values[6]*Jinv_11 + dof_values[9]*(Jinv_01 + Jinv_11 + Jinv_21));
+    vertex_values[9] = (dof_values[4]*Jinv_20 + dof_values[6]*Jinv_00 + dof_values[8]*(Jinv_00 + Jinv_10 + Jinv_20));
+    vertex_values[13] = (dof_values[4]*Jinv_10 + dof_values[5]*Jinv_00 + dof_values[7]*(Jinv_00 + Jinv_10 + Jinv_20));
+    vertex_values[2] = (dof_values[7]*Jinv_21 + dof_values[8]*Jinv_11 + dof_values[9]*Jinv_01);
+    vertex_values[6] = (dof_values[5]*Jinv_21 + dof_values[6]*Jinv_11 + dof_values[9]*(Jinv_01 + Jinv_11 + Jinv_21));
     vertex_values[10] = (dof_values[4]*Jinv_21 + dof_values[6]*Jinv_01 + dof_values[8]*(Jinv_01 + Jinv_11 + Jinv_21));
-    vertex_values[11] = (dof_values[4]*Jinv_11 + dof_values[5]*Jinv_01 + dof_values[7]*(Jinv_01 + Jinv_11 + Jinv_21));
-    vertex_values[12] = (dof_values[7]*Jinv_22 + dof_values[8]*Jinv_12 + dof_values[9]*Jinv_02);
-    vertex_values[13] = (dof_values[5]*Jinv_22 + dof_values[6]*Jinv_12 + dof_values[9]*(Jinv_02 + Jinv_12 + Jinv_22));
-    vertex_values[14] = (dof_values[4]*Jinv_22 + dof_values[6]*Jinv_02 + dof_values[8]*(Jinv_02 + Jinv_12 + Jinv_22));
+    vertex_values[14] = (dof_values[4]*Jinv_11 + dof_values[5]*Jinv_01 + dof_values[7]*(Jinv_01 + Jinv_11 + Jinv_21));
+    vertex_values[3] = (dof_values[7]*Jinv_22 + dof_values[8]*Jinv_12 + dof_values[9]*Jinv_02);
+    vertex_values[7] = (dof_values[5]*Jinv_22 + dof_values[6]*Jinv_12 + dof_values[9]*(Jinv_02 + Jinv_12 + Jinv_22));
+    vertex_values[11] = (dof_values[4]*Jinv_22 + dof_values[6]*Jinv_02 + dof_values[8]*(Jinv_02 + Jinv_12 + Jinv_22));
     vertex_values[15] = (dof_values[4]*Jinv_12 + dof_values[5]*Jinv_02 + dof_values[7]*(Jinv_02 + Jinv_12 + Jinv_22));
   }
 
@@ -3543,16 +3543,16 @@ public:
     const double Jinv_22 = d_22 / detJ;
     // Evaluate at vertices and use Piola mapping
     vertex_values[0] = (dof_values[3]*Jinv_20 + dof_values[4]*Jinv_10 + dof_values[5]*Jinv_00);
-    vertex_values[1] = (dof_values[1]*Jinv_20 + dof_values[2]*Jinv_10 + dof_values[5]*(Jinv_00 + Jinv_10 + Jinv_20));
-    vertex_values[2] = (dof_values[0]*Jinv_20 + dof_values[2]*Jinv_00 + dof_values[4]*(Jinv_00 + Jinv_10 + Jinv_20));
-    vertex_values[3] = (dof_values[0]*Jinv_10 + dof_values[1]*Jinv_00 + dof_values[3]*(Jinv_00 + Jinv_10 + Jinv_20));
-    vertex_values[4] = (dof_values[3]*Jinv_21 + dof_values[4]*Jinv_11 + dof_values[5]*Jinv_01);
-    vertex_values[5] = (dof_values[1]*Jinv_21 + dof_values[2]*Jinv_11 + dof_values[5]*(Jinv_01 + Jinv_11 + Jinv_21));
-    vertex_values[6] = (dof_values[0]*Jinv_21 + dof_values[2]*Jinv_01 + dof_values[4]*(Jinv_01 + Jinv_11 + Jinv_21));
-    vertex_values[7] = (dof_values[0]*Jinv_11 + dof_values[1]*Jinv_01 + dof_values[3]*(Jinv_01 + Jinv_11 + Jinv_21));
-    vertex_values[8] = (dof_values[3]*Jinv_22 + dof_values[4]*Jinv_12 + dof_values[5]*Jinv_02);
-    vertex_values[9] = (dof_values[1]*Jinv_22 + dof_values[2]*Jinv_12 + dof_values[5]*(Jinv_02 + Jinv_12 + Jinv_22));
-    vertex_values[10] = (dof_values[0]*Jinv_22 + dof_values[2]*Jinv_02 + dof_values[4]*(Jinv_02 + Jinv_12 + Jinv_22));
+    vertex_values[3] = (dof_values[1]*Jinv_20 + dof_values[2]*Jinv_10 + dof_values[5]*(Jinv_00 + Jinv_10 + Jinv_20));
+    vertex_values[6] = (dof_values[0]*Jinv_20 + dof_values[2]*Jinv_00 + dof_values[4]*(Jinv_00 + Jinv_10 + Jinv_20));
+    vertex_values[9] = (dof_values[0]*Jinv_10 + dof_values[1]*Jinv_00 + dof_values[3]*(Jinv_00 + Jinv_10 + Jinv_20));
+    vertex_values[1] = (dof_values[3]*Jinv_21 + dof_values[4]*Jinv_11 + dof_values[5]*Jinv_01);
+    vertex_values[4] = (dof_values[1]*Jinv_21 + dof_values[2]*Jinv_11 + dof_values[5]*(Jinv_01 + Jinv_11 + Jinv_21));
+    vertex_values[7] = (dof_values[0]*Jinv_21 + dof_values[2]*Jinv_01 + dof_values[4]*(Jinv_01 + Jinv_11 + Jinv_21));
+    vertex_values[10] = (dof_values[0]*Jinv_11 + dof_values[1]*Jinv_01 + dof_values[3]*(Jinv_01 + Jinv_11 + Jinv_21));
+    vertex_values[2] = (dof_values[3]*Jinv_22 + dof_values[4]*Jinv_12 + dof_values[5]*Jinv_02);
+    vertex_values[5] = (dof_values[1]*Jinv_22 + dof_values[2]*Jinv_12 + dof_values[5]*(Jinv_02 + Jinv_12 + Jinv_22));
+    vertex_values[8] = (dof_values[0]*Jinv_22 + dof_values[2]*Jinv_02 + dof_values[4]*(Jinv_02 + Jinv_12 + Jinv_22));
     vertex_values[11] = (dof_values[0]*Jinv_12 + dof_values[1]*Jinv_02 + dof_values[3]*(Jinv_02 + Jinv_12 + Jinv_22));
   }
 
@@ -4511,21 +4511,21 @@ public:
     const double Jinv_22 = d_22 / detJ;
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[4] = dof_values[1];
+    vertex_values[8] = dof_values[2];
+    vertex_values[12] = dof_values[3];
     // Evaluate at vertices and use Piola mapping
-    vertex_values[4] = (dof_values[7]*Jinv_20 + dof_values[8]*Jinv_10 + dof_values[9]*Jinv_00);
+    vertex_values[1] = (dof_values[7]*Jinv_20 + dof_values[8]*Jinv_10 + dof_values[9]*Jinv_00);
     vertex_values[5] = (dof_values[5]*Jinv_20 + dof_values[6]*Jinv_10 + dof_values[9]*(Jinv_00 + Jinv_10 + Jinv_20));
-    vertex_values[6] = (dof_values[4]*Jinv_20 + dof_values[6]*Jinv_00 + dof_values[8]*(Jinv_00 + Jinv_10 + Jinv_20));
-    vertex_values[7] = (dof_values[4]*Jinv_10 + dof_values[5]*Jinv_00 + dof_values[7]*(Jinv_00 + Jinv_10 + Jinv_20));
-    vertex_values[8] = (dof_values[7]*Jinv_21 + dof_values[8]*Jinv_11 + dof_values[9]*Jinv_01);
-    vertex_values[9] = (dof_values[5]*Jinv_21 + dof_values[6]*Jinv_11 + dof_values[9]*(Jinv_01 + Jinv_11 + Jinv_21));
+    vertex_values[9] = (dof_values[4]*Jinv_20 + dof_values[6]*Jinv_00 + dof_values[8]*(Jinv_00 + Jinv_10 + Jinv_20));
+    vertex_values[13] = (dof_values[4]*Jinv_10 + dof_values[5]*Jinv_00 + dof_values[7]*(Jinv_00 + Jinv_10 + Jinv_20));
+    vertex_values[2] = (dof_values[7]*Jinv_21 + dof_values[8]*Jinv_11 + dof_values[9]*Jinv_01);
+    vertex_values[6] = (dof_values[5]*Jinv_21 + dof_values[6]*Jinv_11 + dof_values[9]*(Jinv_01 + Jinv_11 + Jinv_21));
     vertex_values[10] = (dof_values[4]*Jinv_21 + dof_values[6]*Jinv_01 + dof_values[8]*(Jinv_01 + Jinv_11 + Jinv_21));
-    vertex_values[11] = (dof_values[4]*Jinv_11 + dof_values[5]*Jinv_01 + dof_values[7]*(Jinv_01 + Jinv_11 + Jinv_21));
-    vertex_values[12] = (dof_values[7]*Jinv_22 + dof_values[8]*Jinv_12 + dof_values[9]*Jinv_02);
-    vertex_values[13] = (dof_values[5]*Jinv_22 + dof_values[6]*Jinv_12 + dof_values[9]*(Jinv_02 + Jinv_12 + Jinv_22));
-    vertex_values[14] = (dof_values[4]*Jinv_22 + dof_values[6]*Jinv_02 + dof_values[8]*(Jinv_02 + Jinv_12 + Jinv_22));
+    vertex_values[14] = (dof_values[4]*Jinv_11 + dof_values[5]*Jinv_01 + dof_values[7]*(Jinv_01 + Jinv_11 + Jinv_21));
+    vertex_values[3] = (dof_values[7]*Jinv_22 + dof_values[8]*Jinv_12 + dof_values[9]*Jinv_02);
+    vertex_values[7] = (dof_values[5]*Jinv_22 + dof_values[6]*Jinv_12 + dof_values[9]*(Jinv_02 + Jinv_12 + Jinv_22));
+    vertex_values[11] = (dof_values[4]*Jinv_22 + dof_values[6]*Jinv_02 + dof_values[8]*(Jinv_02 + Jinv_12 + Jinv_22));
     vertex_values[15] = (dof_values[4]*Jinv_12 + dof_values[5]*Jinv_02 + dof_values[7]*(Jinv_02 + Jinv_12 + Jinv_22));
   }
 
@@ -7387,16 +7387,16 @@ public:
     const double Jinv_22 = d_22 / detJ;
     // Evaluate at vertices and use Piola mapping
     vertex_values[0] = (dof_values[3]*Jinv_20 + dof_values[4]*Jinv_10 + dof_values[5]*Jinv_00);
-    vertex_values[1] = (dof_values[1]*Jinv_20 + dof_values[2]*Jinv_10 + dof_values[5]*(Jinv_00 + Jinv_10 + Jinv_20));
-    vertex_values[2] = (dof_values[0]*Jinv_20 + dof_values[2]*Jinv_00 + dof_values[4]*(Jinv_00 + Jinv_10 + Jinv_20));
-    vertex_values[3] = (dof_values[0]*Jinv_10 + dof_values[1]*Jinv_00 + dof_values[3]*(Jinv_00 + Jinv_10 + Jinv_20));
-    vertex_values[4] = (dof_values[3]*Jinv_21 + dof_values[4]*Jinv_11 + dof_values[5]*Jinv_01);
-    vertex_values[5] = (dof_values[1]*Jinv_21 + dof_values[2]*Jinv_11 + dof_values[5]*(Jinv_01 + Jinv_11 + Jinv_21));
-    vertex_values[6] = (dof_values[0]*Jinv_21 + dof_values[2]*Jinv_01 + dof_values[4]*(Jinv_01 + Jinv_11 + Jinv_21));
-    vertex_values[7] = (dof_values[0]*Jinv_11 + dof_values[1]*Jinv_01 + dof_values[3]*(Jinv_01 + Jinv_11 + Jinv_21));
-    vertex_values[8] = (dof_values[3]*Jinv_22 + dof_values[4]*Jinv_12 + dof_values[5]*Jinv_02);
-    vertex_values[9] = (dof_values[1]*Jinv_22 + dof_values[2]*Jinv_12 + dof_values[5]*(Jinv_02 + Jinv_12 + Jinv_22));
-    vertex_values[10] = (dof_values[0]*Jinv_22 + dof_values[2]*Jinv_02 + dof_values[4]*(Jinv_02 + Jinv_12 + Jinv_22));
+    vertex_values[3] = (dof_values[1]*Jinv_20 + dof_values[2]*Jinv_10 + dof_values[5]*(Jinv_00 + Jinv_10 + Jinv_20));
+    vertex_values[6] = (dof_values[0]*Jinv_20 + dof_values[2]*Jinv_00 + dof_values[4]*(Jinv_00 + Jinv_10 + Jinv_20));
+    vertex_values[9] = (dof_values[0]*Jinv_10 + dof_values[1]*Jinv_00 + dof_values[3]*(Jinv_00 + Jinv_10 + Jinv_20));
+    vertex_values[1] = (dof_values[3]*Jinv_21 + dof_values[4]*Jinv_11 + dof_values[5]*Jinv_01);
+    vertex_values[4] = (dof_values[1]*Jinv_21 + dof_values[2]*Jinv_11 + dof_values[5]*(Jinv_01 + Jinv_11 + Jinv_21));
+    vertex_values[7] = (dof_values[0]*Jinv_21 + dof_values[2]*Jinv_01 + dof_values[4]*(Jinv_01 + Jinv_11 + Jinv_21));
+    vertex_values[10] = (dof_values[0]*Jinv_11 + dof_values[1]*Jinv_01 + dof_values[3]*(Jinv_01 + Jinv_11 + Jinv_21));
+    vertex_values[2] = (dof_values[3]*Jinv_22 + dof_values[4]*Jinv_12 + dof_values[5]*Jinv_02);
+    vertex_values[5] = (dof_values[1]*Jinv_22 + dof_values[2]*Jinv_12 + dof_values[5]*(Jinv_02 + Jinv_12 + Jinv_22));
+    vertex_values[8] = (dof_values[0]*Jinv_22 + dof_values[2]*Jinv_02 + dof_values[4]*(Jinv_02 + Jinv_12 + Jinv_22));
     vertex_values[11] = (dof_values[0]*Jinv_12 + dof_values[1]*Jinv_02 + dof_values[3]*(Jinv_02 + Jinv_12 + Jinv_22));
   }
 
@@ -8355,21 +8355,21 @@ public:
     const double Jinv_22 = d_22 / detJ;
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[4] = dof_values[1];
+    vertex_values[8] = dof_values[2];
+    vertex_values[12] = dof_values[3];
     // Evaluate at vertices and use Piola mapping
-    vertex_values[4] = (dof_values[7]*Jinv_20 + dof_values[8]*Jinv_10 + dof_values[9]*Jinv_00);
+    vertex_values[1] = (dof_values[7]*Jinv_20 + dof_values[8]*Jinv_10 + dof_values[9]*Jinv_00);
     vertex_values[5] = (dof_values[5]*Jinv_20 + dof_values[6]*Jinv_10 + dof_values[9]*(Jinv_00 + Jinv_10 + Jinv_20));
-    vertex_values[6] = (dof_values[4]*Jinv_20 + dof_values[6]*Jinv_00 + dof_values[8]*(Jinv_00 + Jinv_10 + Jinv_20));
-    vertex_values[7] = (dof_values[4]*Jinv_10 + dof_values[5]*Jinv_00 + dof_values[7]*(Jinv_00 + Jinv_10 + Jinv_20));
-    vertex_values[8] = (dof_values[7]*Jinv_21 + dof_values[8]*Jinv_11 + dof_values[9]*Jinv_01);
-    vertex_values[9] = (dof_values[5]*Jinv_21 + dof_values[6]*Jinv_11 + dof_values[9]*(Jinv_01 + Jinv_11 + Jinv_21));
+    vertex_values[9] = (dof_values[4]*Jinv_20 + dof_values[6]*Jinv_00 + dof_values[8]*(Jinv_00 + Jinv_10 + Jinv_20));
+    vertex_values[13] = (dof_values[4]*Jinv_10 + dof_values[5]*Jinv_00 + dof_values[7]*(Jinv_00 + Jinv_10 + Jinv_20));
+    vertex_values[2] = (dof_values[7]*Jinv_21 + dof_values[8]*Jinv_11 + dof_values[9]*Jinv_01);
+    vertex_values[6] = (dof_values[5]*Jinv_21 + dof_values[6]*Jinv_11 + dof_values[9]*(Jinv_01 + Jinv_11 + Jinv_21));
     vertex_values[10] = (dof_values[4]*Jinv_21 + dof_values[6]*Jinv_01 + dof_values[8]*(Jinv_01 + Jinv_11 + Jinv_21));
-    vertex_values[11] = (dof_values[4]*Jinv_11 + dof_values[5]*Jinv_01 + dof_values[7]*(Jinv_01 + Jinv_11 + Jinv_21));
-    vertex_values[12] = (dof_values[7]*Jinv_22 + dof_values[8]*Jinv_12 + dof_values[9]*Jinv_02);
-    vertex_values[13] = (dof_values[5]*Jinv_22 + dof_values[6]*Jinv_12 + dof_values[9]*(Jinv_02 + Jinv_12 + Jinv_22));
-    vertex_values[14] = (dof_values[4]*Jinv_22 + dof_values[6]*Jinv_02 + dof_values[8]*(Jinv_02 + Jinv_12 + Jinv_22));
+    vertex_values[14] = (dof_values[4]*Jinv_11 + dof_values[5]*Jinv_01 + dof_values[7]*(Jinv_01 + Jinv_11 + Jinv_21));
+    vertex_values[3] = (dof_values[7]*Jinv_22 + dof_values[8]*Jinv_12 + dof_values[9]*Jinv_02);
+    vertex_values[7] = (dof_values[5]*Jinv_22 + dof_values[6]*Jinv_12 + dof_values[9]*(Jinv_02 + Jinv_12 + Jinv_22));
+    vertex_values[11] = (dof_values[4]*Jinv_22 + dof_values[6]*Jinv_02 + dof_values[8]*(Jinv_02 + Jinv_12 + Jinv_22));
     vertex_values[15] = (dof_values[4]*Jinv_12 + dof_values[5]*Jinv_02 + dof_values[7]*(Jinv_02 + Jinv_12 + Jinv_22));
   }
 
@@ -11573,18 +11573,18 @@ public:
   {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[3] = dof_values[1];
+    vertex_values[6] = dof_values[2];
+    vertex_values[9] = dof_values[3];
     // Evaluate at vertices and use affine mapping
-    vertex_values[4] = dof_values[10];
-    vertex_values[5] = dof_values[11];
-    vertex_values[6] = dof_values[12];
-    vertex_values[7] = dof_values[13];
+    vertex_values[1] = dof_values[10];
+    vertex_values[4] = dof_values[11];
+    vertex_values[7] = dof_values[12];
+    vertex_values[10] = dof_values[13];
     // Evaluate at vertices and use affine mapping
-    vertex_values[8] = dof_values[20];
-    vertex_values[9] = dof_values[21];
-    vertex_values[10] = dof_values[22];
+    vertex_values[2] = dof_values[20];
+    vertex_values[5] = dof_values[21];
+    vertex_values[8] = dof_values[22];
     vertex_values[11] = dof_values[23];
   }
 
