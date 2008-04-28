@@ -85,41 +85,41 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-09)
+    if (std::abs(y - 1.0) < 1.0000000000e-09)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
     y = 2.0*y - 1.0;
     
     // Reset values
-    *values = 0;
+    *values = 0.0000000000e+00;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1;
+    const double scalings_y_0 = 1.0000000000e+00;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1;
+    const double psitilde_a_0 = 1.0000000000e+00;
     const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_0_0 = 1.0000000000e+00;
+    const double psitilde_bs_0_1 = 1.5000000000e+00*y + 5.0000000000e-01;
+    const double psitilde_bs_1_0 = 1.0000000000e+00;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050808*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.7320508076e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.4714045208, -0.2886751346, -0.1666666667},
-    {0.4714045208, 0.2886751346, -0.1666666667},
-    {0.4714045208, 0, 0.3333333333}};
+    {{4.7140452079e-01, -2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 0.0000000000e+00, 3.3333333333e-01}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -168,7 +168,7 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-09)
+    if (std::abs(y - 1.0) < 1.0000000000e-09)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
@@ -235,60 +235,60 @@ public:
     
     // Reset values
     for (unsigned int j = 0; j < 1*num_derivatives; j++)
-      values[j] = 0;
+      values[j] = 0.0000000000e+00;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1;
+    const double scalings_y_0 = 1.0000000000e+00;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1;
+    const double psitilde_a_0 = 1.0000000000e+00;
     const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_0_0 = 1.0000000000e+00;
+    const double psitilde_bs_0_1 = 1.5000000000e+00*y + 5.0000000000e-01;
+    const double psitilde_bs_1_0 = 1.0000000000e+00;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050808*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.7320508076e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.4714045208, -0.2886751346, -0.1666666667},
-    {0.4714045208, 0.2886751346, -0.1666666667},
-    {0.4714045208, 0, 0.3333333333}};
+    {{4.7140452079e-01, -2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 0.0000000000e+00, 3.3333333333e-01}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[3][3] = \
-    {{0, 0, 0},
-    {4.898979486, 0, 0},
-    {0, 0, 0}};
+    {{0.0000000000e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {4.8989794856e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {0.0000000000e+00, 0.0000000000e+00, 0.0000000000e+00}};
     
     const static double dmats1[3][3] = \
-    {{0, 0, 0},
-    {2.449489743, 0, 0},
-    {4.242640687, 0, 0}};
+    {{0.0000000000e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {2.4494897428e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {4.2426406871e+00, 0.0000000000e+00, 0.0000000000e+00}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
-    double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
+    double coeff0_0 = 0.0000000000e+00;
+    double coeff0_1 = 0.0000000000e+00;
+    double coeff0_2 = 0.0000000000e+00;
     
     // Declare new coefficients
-    double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
+    double new_coeff0_0 = 0.0000000000e+00;
+    double new_coeff0_1 = 0.0000000000e+00;
+    double new_coeff0_2 = 0.0000000000e+00;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
@@ -361,9 +361,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[3][1][2] = {{{0, 0}}, {{1, 0}}, {{0, 1}}};
-    const static double W[3][1] = {{1}, {1}, {1}};
-    const static double D[3][1][1] = {{{1}}, {{1}}, {{1}}};
+    const static double X[3][1][2] = {{{0.0000000000e+00, 0.0000000000e+00}}, {{1.0000000000e+00, 0.0000000000e+00}}, {{0.0000000000e+00, 1.0000000000e+00}}};
+    const static double W[3][1] = {{1.0000000000e+00}, {1.0000000000e+00}, {1.0000000000e+00}};
+    const static double D[3][1][1] = {{{1.0000000000e+00}}, {{1.0000000000e+00}}, {{1.0000000000e+00}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -506,41 +506,41 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-09)
+    if (std::abs(y - 1.0) < 1.0000000000e-09)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
     y = 2.0*y - 1.0;
     
     // Reset values
-    *values = 0;
+    *values = 0.0000000000e+00;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1;
+    const double scalings_y_0 = 1.0000000000e+00;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1;
+    const double psitilde_a_0 = 1.0000000000e+00;
     const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_0_0 = 1.0000000000e+00;
+    const double psitilde_bs_0_1 = 1.5000000000e+00*y + 5.0000000000e-01;
+    const double psitilde_bs_1_0 = 1.0000000000e+00;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050808*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.7320508076e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.4714045208, -0.2886751346, -0.1666666667},
-    {0.4714045208, 0.2886751346, -0.1666666667},
-    {0.4714045208, 0, 0.3333333333}};
+    {{4.7140452079e-01, -2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 0.0000000000e+00, 3.3333333333e-01}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -589,7 +589,7 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-09)
+    if (std::abs(y - 1.0) < 1.0000000000e-09)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
@@ -656,60 +656,60 @@ public:
     
     // Reset values
     for (unsigned int j = 0; j < 1*num_derivatives; j++)
-      values[j] = 0;
+      values[j] = 0.0000000000e+00;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1;
+    const double scalings_y_0 = 1.0000000000e+00;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1;
+    const double psitilde_a_0 = 1.0000000000e+00;
     const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_0_0 = 1.0000000000e+00;
+    const double psitilde_bs_0_1 = 1.5000000000e+00*y + 5.0000000000e-01;
+    const double psitilde_bs_1_0 = 1.0000000000e+00;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050808*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.7320508076e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.4714045208, -0.2886751346, -0.1666666667},
-    {0.4714045208, 0.2886751346, -0.1666666667},
-    {0.4714045208, 0, 0.3333333333}};
+    {{4.7140452079e-01, -2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 0.0000000000e+00, 3.3333333333e-01}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[3][3] = \
-    {{0, 0, 0},
-    {4.898979486, 0, 0},
-    {0, 0, 0}};
+    {{0.0000000000e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {4.8989794856e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {0.0000000000e+00, 0.0000000000e+00, 0.0000000000e+00}};
     
     const static double dmats1[3][3] = \
-    {{0, 0, 0},
-    {2.449489743, 0, 0},
-    {4.242640687, 0, 0}};
+    {{0.0000000000e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {2.4494897428e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {4.2426406871e+00, 0.0000000000e+00, 0.0000000000e+00}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
-    double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
+    double coeff0_0 = 0.0000000000e+00;
+    double coeff0_1 = 0.0000000000e+00;
+    double coeff0_2 = 0.0000000000e+00;
     
     // Declare new coefficients
-    double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
+    double new_coeff0_0 = 0.0000000000e+00;
+    double new_coeff0_1 = 0.0000000000e+00;
+    double new_coeff0_2 = 0.0000000000e+00;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
@@ -782,9 +782,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[3][1][2] = {{{0, 0}}, {{1, 0}}, {{0, 1}}};
-    const static double W[3][1] = {{1}, {1}, {1}};
-    const static double D[3][1][1] = {{{1}}, {{1}}, {{1}}};
+    const static double X[3][1][2] = {{{0.0000000000e+00, 0.0000000000e+00}}, {{1.0000000000e+00, 0.0000000000e+00}}, {{0.0000000000e+00, 1.0000000000e+00}}};
+    const static double W[3][1] = {{1.0000000000e+00}, {1.0000000000e+00}, {1.0000000000e+00}};
+    const static double D[3][1][1] = {{{1.0000000000e+00}}, {{1.0000000000e+00}}, {{1.0000000000e+00}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -927,33 +927,33 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-09)
+    if (std::abs(y - 1.0) < 1.0000000000e-09)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
     y = 2.0*y - 1.0;
     
     // Reset values
-    *values = 0;
+    *values = 0.0000000000e+00;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1;
+    const double scalings_y_0 = 1.0000000000e+00;
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1;
+    const double psitilde_a_0 = 1.0000000000e+00;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_0 = 1.0000000000e+00;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
     // Table(s) of coefficients
     const static double coefficients0[1][1] = \
-    {{1.414213562}};
+    {{1.4142135624e+00}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -1000,7 +1000,7 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-09)
+    if (std::abs(y - 1.0) < 1.0000000000e-09)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
@@ -1067,44 +1067,44 @@ public:
     
     // Reset values
     for (unsigned int j = 0; j < 1*num_derivatives; j++)
-      values[j] = 0;
+      values[j] = 0.0000000000e+00;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1;
+    const double scalings_y_0 = 1.0000000000e+00;
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1;
+    const double psitilde_a_0 = 1.0000000000e+00;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_0 = 1.0000000000e+00;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
     // Table(s) of coefficients
     const static double coefficients0[1][1] = \
-    {{1.414213562}};
+    {{1.4142135624e+00}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[1][1] = \
-    {{0}};
+    {{0.0000000000e+00}};
     
     const static double dmats1[1][1] = \
-    {{0}};
+    {{0.0000000000e+00}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
-    double coeff0_0 = 0;
+    double coeff0_0 = 0.0000000000e+00;
     
     // Declare new coefficients
-    double new_coeff0_0 = 0;
+    double new_coeff0_0 = 0.0000000000e+00;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
@@ -1169,9 +1169,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[1][1][2] = {{{0.3333333333, 0.3333333333}}};
-    const static double W[1][1] = {{1}};
-    const static double D[1][1][1] = {{{1}}};
+    const static double X[1][1][2] = {{{3.3333333333e-01, 3.3333333333e-01}}};
+    const static double W[1][1] = {{1.0000000000e+00}};
+    const static double D[1][1][1] = {{{1.0000000000e+00}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -1314,33 +1314,33 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-09)
+    if (std::abs(y - 1.0) < 1.0000000000e-09)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
     y = 2.0*y - 1.0;
     
     // Reset values
-    *values = 0;
+    *values = 0.0000000000e+00;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1;
+    const double scalings_y_0 = 1.0000000000e+00;
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1;
+    const double psitilde_a_0 = 1.0000000000e+00;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_0 = 1.0000000000e+00;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
     // Table(s) of coefficients
     const static double coefficients0[1][1] = \
-    {{1.414213562}};
+    {{1.4142135624e+00}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -1387,7 +1387,7 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-09)
+    if (std::abs(y - 1.0) < 1.0000000000e-09)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
@@ -1454,44 +1454,44 @@ public:
     
     // Reset values
     for (unsigned int j = 0; j < 1*num_derivatives; j++)
-      values[j] = 0;
+      values[j] = 0.0000000000e+00;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1;
+    const double scalings_y_0 = 1.0000000000e+00;
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1;
+    const double psitilde_a_0 = 1.0000000000e+00;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_0 = 1.0000000000e+00;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
     // Table(s) of coefficients
     const static double coefficients0[1][1] = \
-    {{1.414213562}};
+    {{1.4142135624e+00}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[1][1] = \
-    {{0}};
+    {{0.0000000000e+00}};
     
     const static double dmats1[1][1] = \
-    {{0}};
+    {{0.0000000000e+00}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
-    double coeff0_0 = 0;
+    double coeff0_0 = 0.0000000000e+00;
     
     // Declare new coefficients
-    double new_coeff0_0 = 0;
+    double new_coeff0_0 = 0.0000000000e+00;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
@@ -1556,9 +1556,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[1][1][2] = {{{0.3333333333, 0.3333333333}}};
-    const static double W[1][1] = {{1}};
-    const static double D[1][1][1] = {{{1}}};
+    const static double X[1][1][2] = {{{3.3333333333e-01, 3.3333333333e-01}}};
+    const static double W[1][1] = {{1.0000000000e+00}};
+    const static double D[1][1][1] = {{{1.0000000000e+00}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -1701,15 +1701,15 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-09)
+    if (std::abs(y - 1.0) < 1.0000000000e-09)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
     y = 2.0*y - 1.0;
     
     // Reset values
-    values[0] = 0;
-    values[1] = 0;
+    values[0] = 0.0000000000e+00;
+    values[1] = 0.0000000000e+00;
     
     if (0 <= i && i <= 0)
     {
@@ -1717,20 +1717,20 @@ public:
       const unsigned int dof = i;
     
       // Generate scalings
-      const double scalings_y_0 = 1;
+      const double scalings_y_0 = 1.0000000000e+00;
     
       // Compute psitilde_a
-      const double psitilde_a_0 = 1;
+      const double psitilde_a_0 = 1.0000000000e+00;
     
       // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
+      const double psitilde_bs_0_0 = 1.0000000000e+00;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
       // Table(s) of coefficients
       const static double coefficients0[1][1] =   \
-      {{1.414213562}};
+      {{1.4142135624e+00}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
@@ -1745,20 +1745,20 @@ public:
       const unsigned int dof = i - 1;
     
       // Generate scalings
-      const double scalings_y_0 = 1;
+      const double scalings_y_0 = 1.0000000000e+00;
     
       // Compute psitilde_a
-      const double psitilde_a_0 = 1;
+      const double psitilde_a_0 = 1.0000000000e+00;
     
       // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
+      const double psitilde_bs_0_0 = 1.0000000000e+00;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
       // Table(s) of coefficients
       const static double coefficients0[1][1] =   \
-      {{1.414213562}};
+      {{1.4142135624e+00}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
@@ -1807,7 +1807,7 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-09)
+    if (std::abs(y - 1.0) < 1.0000000000e-09)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
@@ -1874,7 +1874,7 @@ public:
     
     // Reset values
     for (unsigned int j = 0; j < 2*num_derivatives; j++)
-      values[j] = 0;
+      values[j] = 0.0000000000e+00;
     
     if (0 <= i && i <= 0)
     {
@@ -1882,38 +1882,38 @@ public:
       const unsigned int dof = i;
     
       // Generate scalings
-      const double scalings_y_0 = 1;
+      const double scalings_y_0 = 1.0000000000e+00;
     
       // Compute psitilde_a
-      const double psitilde_a_0 = 1;
+      const double psitilde_a_0 = 1.0000000000e+00;
     
       // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
+      const double psitilde_bs_0_0 = 1.0000000000e+00;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
       // Table(s) of coefficients
       const static double coefficients0[1][1] =   \
-      {{1.414213562}};
+      {{1.4142135624e+00}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
       const static double dmats0[1][1] =   \
-      {{0}};
+      {{0.0000000000e+00}};
     
       const static double dmats1[1][1] =   \
-      {{0}};
+      {{0.0000000000e+00}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
-      double coeff0_0 = 0;
+      double coeff0_0 = 0.0000000000e+00;
     
       // Declare new coefficients
-      double new_coeff0_0 = 0;
+      double new_coeff0_0 = 0.0000000000e+00;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
@@ -1969,38 +1969,38 @@ public:
       const unsigned int dof = i - 1;
     
       // Generate scalings
-      const double scalings_y_0 = 1;
+      const double scalings_y_0 = 1.0000000000e+00;
     
       // Compute psitilde_a
-      const double psitilde_a_0 = 1;
+      const double psitilde_a_0 = 1.0000000000e+00;
     
       // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
+      const double psitilde_bs_0_0 = 1.0000000000e+00;
     
       // Compute basisvalues
-      const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+      const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
       // Table(s) of coefficients
       const static double coefficients0[1][1] =   \
-      {{1.414213562}};
+      {{1.4142135624e+00}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
       const static double dmats0[1][1] =   \
-      {{0}};
+      {{0.0000000000e+00}};
     
       const static double dmats1[1][1] =   \
-      {{0}};
+      {{0.0000000000e+00}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
-      double coeff0_0 = 0;
+      double coeff0_0 = 0.0000000000e+00;
     
       // Declare new coefficients
-      double new_coeff0_0 = 0;
+      double new_coeff0_0 = 0.0000000000e+00;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
@@ -2067,9 +2067,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[2][1][2] = {{{0.3333333333, 0.3333333333}}, {{0.3333333333, 0.3333333333}}};
-    const static double W[2][1] = {{1}, {1}};
-    const static double D[2][1][2] = {{{1, 0}}, {{0, 1}}};
+    const static double X[2][1][2] = {{{3.3333333333e-01, 3.3333333333e-01}}, {{3.3333333333e-01, 3.3333333333e-01}}};
+    const static double W[2][1] = {{1.0000000000e+00}, {1.0000000000e+00}};
+    const static double D[2][1][2] = {{{1.0000000000e+00, 0.0000000000e+00}}, {{0.0000000000e+00, 1.0000000000e+00}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -2225,33 +2225,33 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-09)
+    if (std::abs(y - 1.0) < 1.0000000000e-09)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
     y = 2.0*y - 1.0;
     
     // Reset values
-    *values = 0;
+    *values = 0.0000000000e+00;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1;
+    const double scalings_y_0 = 1.0000000000e+00;
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1;
+    const double psitilde_a_0 = 1.0000000000e+00;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_0 = 1.0000000000e+00;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
     // Table(s) of coefficients
     const static double coefficients0[1][1] = \
-    {{1.414213562}};
+    {{1.4142135624e+00}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -2298,7 +2298,7 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-09)
+    if (std::abs(y - 1.0) < 1.0000000000e-09)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
@@ -2365,44 +2365,44 @@ public:
     
     // Reset values
     for (unsigned int j = 0; j < 1*num_derivatives; j++)
-      values[j] = 0;
+      values[j] = 0.0000000000e+00;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1;
+    const double scalings_y_0 = 1.0000000000e+00;
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1;
+    const double psitilde_a_0 = 1.0000000000e+00;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_0 = 1.0000000000e+00;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
     // Table(s) of coefficients
     const static double coefficients0[1][1] = \
-    {{1.414213562}};
+    {{1.4142135624e+00}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[1][1] = \
-    {{0}};
+    {{0.0000000000e+00}};
     
     const static double dmats1[1][1] = \
-    {{0}};
+    {{0.0000000000e+00}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
-    double coeff0_0 = 0;
+    double coeff0_0 = 0.0000000000e+00;
     
     // Declare new coefficients
-    double new_coeff0_0 = 0;
+    double new_coeff0_0 = 0.0000000000e+00;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
@@ -2467,9 +2467,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[1][1][2] = {{{0.3333333333, 0.3333333333}}};
-    const static double W[1][1] = {{1}};
-    const static double D[1][1][1] = {{{1}}};
+    const static double X[1][1][2] = {{{3.3333333333e-01, 3.3333333333e-01}}};
+    const static double W[1][1] = {{1.0000000000e+00}};
+    const static double D[1][1][1] = {{{1.0000000000e+00}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -2988,8 +2988,8 @@ public:
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
-    coordinates[0][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[0][0] = 3.3333333333e-01*x[0][0] + 3.3333333333e-01*x[1][0] + 3.3333333333e-01*x[2][0];
+    coordinates[0][1] = 3.3333333333e-01*x[0][1] + 3.3333333333e-01*x[1][1] + 3.3333333333e-01*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -3141,8 +3141,8 @@ public:
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
-    coordinates[0][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[0][0] = 3.3333333333e-01*x[0][0] + 3.3333333333e-01*x[1][0] + 3.3333333333e-01*x[2][0];
+    coordinates[0][1] = 3.3333333333e-01*x[0][1] + 3.3333333333e-01*x[1][1] + 3.3333333333e-01*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -3296,10 +3296,10 @@ public:
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
-    coordinates[0][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
-    coordinates[1][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
-    coordinates[1][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[0][0] = 3.3333333333e-01*x[0][0] + 3.3333333333e-01*x[1][0] + 3.3333333333e-01*x[2][0];
+    coordinates[0][1] = 3.3333333333e-01*x[0][1] + 3.3333333333e-01*x[1][1] + 3.3333333333e-01*x[2][1];
+    coordinates[1][0] = 3.3333333333e-01*x[0][0] + 3.3333333333e-01*x[1][0] + 3.3333333333e-01*x[2][0];
+    coordinates[1][1] = 3.3333333333e-01*x[0][1] + 3.3333333333e-01*x[1][1] + 3.3333333333e-01*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -3460,8 +3460,8 @@ public:
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = 0.3333333333*x[0][0] + 0.3333333333*x[1][0] + 0.3333333333*x[2][0];
-    coordinates[0][1] = 0.3333333333*x[0][1] + 0.3333333333*x[1][1] + 0.3333333333*x[2][1];
+    coordinates[0][0] = 3.3333333333e-01*x[0][0] + 3.3333333333e-01*x[1][0] + 3.3333333333e-01*x[2][0];
+    coordinates[0][1] = 3.3333333333e-01*x[0][1] + 3.3333333333e-01*x[1][1] + 3.3333333333e-01*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -3531,15 +3531,15 @@ public:
     const double G0_1_1 = det*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11);
     
     // Compute element tensor
-    A[0] = 0.5*G0_0_0 + 0.5*G0_0_1 + 0.5*G0_1_0 + 0.5*G0_1_1;
-    A[1] = -0.5*G0_0_0 - 0.5*G0_1_0;
-    A[2] = -0.5*G0_0_1 - 0.5*G0_1_1;
-    A[3] = -0.5*G0_0_0 - 0.5*G0_0_1;
-    A[4] = 0.5*G0_0_0;
-    A[5] = 0.5*G0_0_1;
-    A[6] = -0.5*G0_1_0 - 0.5*G0_1_1;
-    A[7] = 0.5*G0_1_0;
-    A[8] = 0.5*G0_1_1;
+    A[0] = 5.0000000000e-01*G0_0_0 + 5.0000000000e-01*G0_0_1 + 5.0000000000e-01*G0_1_0 + 5.0000000000e-01*G0_1_1;
+    A[1] = -5.0000000000e-01*G0_0_0 - 5.0000000000e-01*G0_1_0;
+    A[2] = -5.0000000000e-01*G0_0_1 - 5.0000000000e-01*G0_1_1;
+    A[3] = -5.0000000000e-01*G0_0_0 - 5.0000000000e-01*G0_0_1;
+    A[4] = 5.0000000000e-01*G0_0_0;
+    A[5] = 5.0000000000e-01*G0_0_1;
+    A[6] = -5.0000000000e-01*G0_1_0 - 5.0000000000e-01*G0_1_1;
+    A[7] = 5.0000000000e-01*G0_1_0;
+    A[8] = 5.0000000000e-01*G0_1_1;
   }
 
 };
@@ -3622,37 +3622,37 @@ public:
     switch ( facet )
     {
     case 0:
-      A[0] = 0;
-      A[1] = 0.5*G0_0_0_0 + 0.5*G0_0_1_1 + 0.5*G0_1_0_0 + 0.5*G0_1_1_1;
-      A[2] = 0.5*G0_0_0_0 + 0.5*G0_0_1_1 + 0.5*G0_1_0_0 + 0.5*G0_1_1_1;
-      A[3] = 0.5*G1_0_0_0 + 0.5*G1_0_1_0 + 0.5*G1_1_0_1 + 0.5*G1_1_1_1;
-      A[4] = -0.5*G0_0_0_0 - 0.5*G0_0_1_1 - 0.5*G1_0_0_0 - 0.5*G1_1_0_1 + 2.666666667*G2_0;
-      A[5] = -0.5*G0_0_0_0 - 0.5*G0_0_1_1 - 0.5*G1_0_1_0 - 0.5*G1_1_1_1 + 1.333333333*G2_0;
-      A[6] = 0.5*G1_0_0_0 + 0.5*G1_0_1_0 + 0.5*G1_1_0_1 + 0.5*G1_1_1_1;
-      A[7] = -0.5*G0_1_0_0 - 0.5*G0_1_1_1 - 0.5*G1_0_0_0 - 0.5*G1_1_0_1 + 1.333333333*G2_0;
-      A[8] = -0.5*G0_1_0_0 - 0.5*G0_1_1_1 - 0.5*G1_0_1_0 - 0.5*G1_1_1_1 + 2.666666667*G2_0;
+      A[0] = 0.0000000000e+00;
+      A[1] = 5.0000000000e-01*G0_0_0_0 + 5.0000000000e-01*G0_0_1_1 + 5.0000000000e-01*G0_1_0_0 + 5.0000000000e-01*G0_1_1_1;
+      A[2] = 5.0000000000e-01*G0_0_0_0 + 5.0000000000e-01*G0_0_1_1 + 5.0000000000e-01*G0_1_0_0 + 5.0000000000e-01*G0_1_1_1;
+      A[3] = 5.0000000000e-01*G1_0_0_0 + 5.0000000000e-01*G1_0_1_0 + 5.0000000000e-01*G1_1_0_1 + 5.0000000000e-01*G1_1_1_1;
+      A[4] = -5.0000000000e-01*G0_0_0_0 - 5.0000000000e-01*G0_0_1_1 - 5.0000000000e-01*G1_0_0_0 - 5.0000000000e-01*G1_1_0_1 + 2.6666666667e+00*G2_0;
+      A[5] = -5.0000000000e-01*G0_0_0_0 - 5.0000000000e-01*G0_0_1_1 - 5.0000000000e-01*G1_0_1_0 - 5.0000000000e-01*G1_1_1_1 + 1.3333333333e+00*G2_0;
+      A[6] = 5.0000000000e-01*G1_0_0_0 + 5.0000000000e-01*G1_0_1_0 + 5.0000000000e-01*G1_1_0_1 + 5.0000000000e-01*G1_1_1_1;
+      A[7] = -5.0000000000e-01*G0_1_0_0 - 5.0000000000e-01*G0_1_1_1 - 5.0000000000e-01*G1_0_0_0 - 5.0000000000e-01*G1_1_0_1 + 1.3333333333e+00*G2_0;
+      A[8] = -5.0000000000e-01*G0_1_0_0 - 5.0000000000e-01*G0_1_1_1 - 5.0000000000e-01*G1_0_1_0 - 5.0000000000e-01*G1_1_1_1 + 2.6666666667e+00*G2_0;
       break;
     case 1:
-      A[0] = 0.5*G0_0_0_0 + 0.5*G0_0_1_1 + 0.5*G0_1_0_0 + 0.5*G0_1_1_1 + 0.5*G1_0_0_0 + 0.5*G1_0_1_0 + 0.5*G1_1_0_1 + 0.5*G1_1_1_1 + 2.666666667*G2_0;
-      A[1] = -0.5*G1_0_0_0 - 0.5*G1_1_0_1;
-      A[2] = 0.5*G0_0_0_0 + 0.5*G0_0_1_1 + 0.5*G0_1_0_0 + 0.5*G0_1_1_1 - 0.5*G1_0_1_0 - 0.5*G1_1_1_1 + 1.333333333*G2_0;
-      A[3] = -0.5*G0_0_0_0 - 0.5*G0_0_1_1;
-      A[4] = 0;
-      A[5] = -0.5*G0_0_0_0 - 0.5*G0_0_1_1;
-      A[6] = -0.5*G0_1_0_0 - 0.5*G0_1_1_1 + 0.5*G1_0_0_0 + 0.5*G1_0_1_0 + 0.5*G1_1_0_1 + 0.5*G1_1_1_1 + 1.333333333*G2_0;
-      A[7] = -0.5*G1_0_0_0 - 0.5*G1_1_0_1;
-      A[8] = -0.5*G0_1_0_0 - 0.5*G0_1_1_1 - 0.5*G1_0_1_0 - 0.5*G1_1_1_1 + 2.666666667*G2_0;
+      A[0] = 5.0000000000e-01*G0_0_0_0 + 5.0000000000e-01*G0_0_1_1 + 5.0000000000e-01*G0_1_0_0 + 5.0000000000e-01*G0_1_1_1 + 5.0000000000e-01*G1_0_0_0 + 5.0000000000e-01*G1_0_1_0 + 5.0000000000e-01*G1_1_0_1 + 5.0000000000e-01*G1_1_1_1 + 2.6666666667e+00*G2_0;
+      A[1] = -5.0000000000e-01*G1_0_0_0 - 5.0000000000e-01*G1_1_0_1;
+      A[2] = 5.0000000000e-01*G0_0_0_0 + 5.0000000000e-01*G0_0_1_1 + 5.0000000000e-01*G0_1_0_0 + 5.0000000000e-01*G0_1_1_1 - 5.0000000000e-01*G1_0_1_0 - 5.0000000000e-01*G1_1_1_1 + 1.3333333333e+00*G2_0;
+      A[3] = -5.0000000000e-01*G0_0_0_0 - 5.0000000000e-01*G0_0_1_1;
+      A[4] = 0.0000000000e+00;
+      A[5] = -5.0000000000e-01*G0_0_0_0 - 5.0000000000e-01*G0_0_1_1;
+      A[6] = -5.0000000000e-01*G0_1_0_0 - 5.0000000000e-01*G0_1_1_1 + 5.0000000000e-01*G1_0_0_0 + 5.0000000000e-01*G1_0_1_0 + 5.0000000000e-01*G1_1_0_1 + 5.0000000000e-01*G1_1_1_1 + 1.3333333333e+00*G2_0;
+      A[7] = -5.0000000000e-01*G1_0_0_0 - 5.0000000000e-01*G1_1_0_1;
+      A[8] = -5.0000000000e-01*G0_1_0_0 - 5.0000000000e-01*G0_1_1_1 - 5.0000000000e-01*G1_0_1_0 - 5.0000000000e-01*G1_1_1_1 + 2.6666666667e+00*G2_0;
       break;
     case 2:
-      A[0] = 0.5*G0_0_0_0 + 0.5*G0_0_1_1 + 0.5*G0_1_0_0 + 0.5*G0_1_1_1 + 0.5*G1_0_0_0 + 0.5*G1_0_1_0 + 0.5*G1_1_0_1 + 0.5*G1_1_1_1 + 2.666666667*G2_0;
-      A[1] = 0.5*G0_0_0_0 + 0.5*G0_0_1_1 + 0.5*G0_1_0_0 + 0.5*G0_1_1_1 - 0.5*G1_0_0_0 - 0.5*G1_1_0_1 + 1.333333333*G2_0;
-      A[2] = -0.5*G1_0_1_0 - 0.5*G1_1_1_1;
-      A[3] = -0.5*G0_0_0_0 - 0.5*G0_0_1_1 + 0.5*G1_0_0_0 + 0.5*G1_0_1_0 + 0.5*G1_1_0_1 + 0.5*G1_1_1_1 + 1.333333333*G2_0;
-      A[4] = -0.5*G0_0_0_0 - 0.5*G0_0_1_1 - 0.5*G1_0_0_0 - 0.5*G1_1_0_1 + 2.666666667*G2_0;
-      A[5] = -0.5*G1_0_1_0 - 0.5*G1_1_1_1;
-      A[6] = -0.5*G0_1_0_0 - 0.5*G0_1_1_1;
-      A[7] = -0.5*G0_1_0_0 - 0.5*G0_1_1_1;
-      A[8] = 0;
+      A[0] = 5.0000000000e-01*G0_0_0_0 + 5.0000000000e-01*G0_0_1_1 + 5.0000000000e-01*G0_1_0_0 + 5.0000000000e-01*G0_1_1_1 + 5.0000000000e-01*G1_0_0_0 + 5.0000000000e-01*G1_0_1_0 + 5.0000000000e-01*G1_1_0_1 + 5.0000000000e-01*G1_1_1_1 + 2.6666666667e+00*G2_0;
+      A[1] = 5.0000000000e-01*G0_0_0_0 + 5.0000000000e-01*G0_0_1_1 + 5.0000000000e-01*G0_1_0_0 + 5.0000000000e-01*G0_1_1_1 - 5.0000000000e-01*G1_0_0_0 - 5.0000000000e-01*G1_1_0_1 + 1.3333333333e+00*G2_0;
+      A[2] = -5.0000000000e-01*G1_0_1_0 - 5.0000000000e-01*G1_1_1_1;
+      A[3] = -5.0000000000e-01*G0_0_0_0 - 5.0000000000e-01*G0_0_1_1 + 5.0000000000e-01*G1_0_0_0 + 5.0000000000e-01*G1_0_1_0 + 5.0000000000e-01*G1_1_0_1 + 5.0000000000e-01*G1_1_1_1 + 1.3333333333e+00*G2_0;
+      A[4] = -5.0000000000e-01*G0_0_0_0 - 5.0000000000e-01*G0_0_1_1 - 5.0000000000e-01*G1_0_0_0 - 5.0000000000e-01*G1_1_0_1 + 2.6666666667e+00*G2_0;
+      A[5] = -5.0000000000e-01*G1_0_1_0 - 5.0000000000e-01*G1_1_1_1;
+      A[6] = -5.0000000000e-01*G0_1_0_0 - 5.0000000000e-01*G0_1_1_1;
+      A[7] = -5.0000000000e-01*G0_1_0_0 - 5.0000000000e-01*G0_1_1_1;
+      A[8] = 0.0000000000e+00;
       break;
     }
   }
@@ -3822,118 +3822,118 @@ public:
       switch ( facet1 )
       {
       case 0:
-        A[0] = 0;
-        A[1] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1;
-        A[2] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1;
-        A[3] = 0;
-        A[4] = 0.25*G1_0_2_0 + 0.25*G1_0_3_1 + 0.25*G1_1_2_0 + 0.25*G1_1_3_1;
-        A[5] = 0.25*G1_0_2_0 + 0.25*G1_0_3_1 + 0.25*G1_1_2_0 + 0.25*G1_1_3_1;
-        A[6] = 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1;
-        A[7] = -0.25*G0_0_0_0 - 0.25*G0_0_1_1 - 0.25*G4_0_0_0 - 0.25*G4_1_0_1 + 1.333333333*G8_0_0_0 + 1.333333333*G8_0_1_1;
-        A[8] = -0.25*G0_0_0_0 - 0.25*G0_0_1_1 - 0.25*G4_0_1_0 - 0.25*G4_1_1_1 + 0.6666666667*G8_0_0_0 + 0.6666666667*G8_0_1_1;
-        A[9] = 0.25*G5_0_0_0 + 0.25*G5_0_1_0 + 0.25*G5_1_0_1 + 0.25*G5_1_1_1;
-        A[10] = -0.25*G1_0_2_0 - 0.25*G1_0_3_1 - 0.25*G5_0_0_0 - 0.25*G5_1_0_1 + 1.333333333*G9_0_0_2 + 1.333333333*G9_0_1_3;
-        A[11] = -0.25*G1_0_2_0 - 0.25*G1_0_3_1 - 0.25*G5_0_1_0 - 0.25*G5_1_1_1 + 0.6666666667*G9_0_0_2 + 0.6666666667*G9_0_1_3;
-        A[12] = 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1;
-        A[13] = -0.25*G0_1_0_0 - 0.25*G0_1_1_1 - 0.25*G4_0_0_0 - 0.25*G4_1_0_1 + 0.6666666667*G8_0_0_0 + 0.6666666667*G8_0_1_1;
-        A[14] = -0.25*G0_1_0_0 - 0.25*G0_1_1_1 - 0.25*G4_0_1_0 - 0.25*G4_1_1_1 + 1.333333333*G8_0_0_0 + 1.333333333*G8_0_1_1;
-        A[15] = 0.25*G5_0_0_0 + 0.25*G5_0_1_0 + 0.25*G5_1_0_1 + 0.25*G5_1_1_1;
-        A[16] = -0.25*G1_1_2_0 - 0.25*G1_1_3_1 - 0.25*G5_0_0_0 - 0.25*G5_1_0_1 + 0.6666666667*G9_0_0_2 + 0.6666666667*G9_0_1_3;
-        A[17] = -0.25*G1_1_2_0 - 0.25*G1_1_3_1 - 0.25*G5_0_1_0 - 0.25*G5_1_1_1 + 1.333333333*G9_0_0_2 + 1.333333333*G9_0_1_3;
-        A[18] = 0;
-        A[19] = 0.25*G2_0_0_0 + 0.25*G2_0_1_1 + 0.25*G2_1_0_0 + 0.25*G2_1_1_1;
-        A[20] = 0.25*G2_0_0_0 + 0.25*G2_0_1_1 + 0.25*G2_1_0_0 + 0.25*G2_1_1_1;
-        A[21] = 0;
-        A[22] = 0.25*G3_0_2_0 + 0.25*G3_0_3_1 + 0.25*G3_1_2_0 + 0.25*G3_1_3_1;
-        A[23] = 0.25*G3_0_2_0 + 0.25*G3_0_3_1 + 0.25*G3_1_2_0 + 0.25*G3_1_3_1;
-        A[24] = 0.25*G6_2_0_0 + 0.25*G6_2_1_0 + 0.25*G6_3_0_1 + 0.25*G6_3_1_1;
-        A[25] = -0.25*G2_0_0_0 - 0.25*G2_0_1_1 - 0.25*G6_2_0_0 - 0.25*G6_3_0_1 + 1.333333333*G10_0_2_0 + 1.333333333*G10_0_3_1;
-        A[26] = -0.25*G2_0_0_0 - 0.25*G2_0_1_1 - 0.25*G6_2_1_0 - 0.25*G6_3_1_1 + 0.6666666667*G10_0_2_0 + 0.6666666667*G10_0_3_1;
-        A[27] = 0.25*G7_2_0_0 + 0.25*G7_2_1_0 + 0.25*G7_3_0_1 + 0.25*G7_3_1_1;
-        A[28] = -0.25*G3_0_2_0 - 0.25*G3_0_3_1 - 0.25*G7_2_0_0 - 0.25*G7_3_0_1 + 1.333333333*G11_0_2_2 + 1.333333333*G11_0_3_3;
-        A[29] = -0.25*G3_0_2_0 - 0.25*G3_0_3_1 - 0.25*G7_2_1_0 - 0.25*G7_3_1_1 + 0.6666666667*G11_0_2_2 + 0.6666666667*G11_0_3_3;
-        A[30] = 0.25*G6_2_0_0 + 0.25*G6_2_1_0 + 0.25*G6_3_0_1 + 0.25*G6_3_1_1;
-        A[31] = -0.25*G2_1_0_0 - 0.25*G2_1_1_1 - 0.25*G6_2_0_0 - 0.25*G6_3_0_1 + 0.6666666667*G10_0_2_0 + 0.6666666667*G10_0_3_1;
-        A[32] = -0.25*G2_1_0_0 - 0.25*G2_1_1_1 - 0.25*G6_2_1_0 - 0.25*G6_3_1_1 + 1.333333333*G10_0_2_0 + 1.333333333*G10_0_3_1;
-        A[33] = 0.25*G7_2_0_0 + 0.25*G7_2_1_0 + 0.25*G7_3_0_1 + 0.25*G7_3_1_1;
-        A[34] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1 - 0.25*G7_2_0_0 - 0.25*G7_3_0_1 + 0.6666666667*G11_0_2_2 + 0.6666666667*G11_0_3_3;
-        A[35] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1 - 0.25*G7_2_1_0 - 0.25*G7_3_1_1 + 1.333333333*G11_0_2_2 + 1.333333333*G11_0_3_3;
+        A[0] = 0.0000000000e+00;
+        A[1] = 2.5000000000e-01*G0_0_0_0 + 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G0_1_0_0 + 2.5000000000e-01*G0_1_1_1;
+        A[2] = 2.5000000000e-01*G0_0_0_0 + 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G0_1_0_0 + 2.5000000000e-01*G0_1_1_1;
+        A[3] = 0.0000000000e+00;
+        A[4] = 2.5000000000e-01*G1_0_2_0 + 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G1_1_2_0 + 2.5000000000e-01*G1_1_3_1;
+        A[5] = 2.5000000000e-01*G1_0_2_0 + 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G1_1_2_0 + 2.5000000000e-01*G1_1_3_1;
+        A[6] = 2.5000000000e-01*G4_0_0_0 + 2.5000000000e-01*G4_0_1_0 + 2.5000000000e-01*G4_1_0_1 + 2.5000000000e-01*G4_1_1_1;
+        A[7] = -2.5000000000e-01*G0_0_0_0 - 2.5000000000e-01*G0_0_1_1 - 2.5000000000e-01*G4_0_0_0 - 2.5000000000e-01*G4_1_0_1 + 1.3333333333e+00*G8_0_0_0 + 1.3333333333e+00*G8_0_1_1;
+        A[8] = -2.5000000000e-01*G0_0_0_0 - 2.5000000000e-01*G0_0_1_1 - 2.5000000000e-01*G4_0_1_0 - 2.5000000000e-01*G4_1_1_1 + 6.6666666667e-01*G8_0_0_0 + 6.6666666667e-01*G8_0_1_1;
+        A[9] = 2.5000000000e-01*G5_0_0_0 + 2.5000000000e-01*G5_0_1_0 + 2.5000000000e-01*G5_1_0_1 + 2.5000000000e-01*G5_1_1_1;
+        A[10] = -2.5000000000e-01*G1_0_2_0 - 2.5000000000e-01*G1_0_3_1 - 2.5000000000e-01*G5_0_0_0 - 2.5000000000e-01*G5_1_0_1 + 1.3333333333e+00*G9_0_0_2 + 1.3333333333e+00*G9_0_1_3;
+        A[11] = -2.5000000000e-01*G1_0_2_0 - 2.5000000000e-01*G1_0_3_1 - 2.5000000000e-01*G5_0_1_0 - 2.5000000000e-01*G5_1_1_1 + 6.6666666667e-01*G9_0_0_2 + 6.6666666667e-01*G9_0_1_3;
+        A[12] = 2.5000000000e-01*G4_0_0_0 + 2.5000000000e-01*G4_0_1_0 + 2.5000000000e-01*G4_1_0_1 + 2.5000000000e-01*G4_1_1_1;
+        A[13] = -2.5000000000e-01*G0_1_0_0 - 2.5000000000e-01*G0_1_1_1 - 2.5000000000e-01*G4_0_0_0 - 2.5000000000e-01*G4_1_0_1 + 6.6666666667e-01*G8_0_0_0 + 6.6666666667e-01*G8_0_1_1;
+        A[14] = -2.5000000000e-01*G0_1_0_0 - 2.5000000000e-01*G0_1_1_1 - 2.5000000000e-01*G4_0_1_0 - 2.5000000000e-01*G4_1_1_1 + 1.3333333333e+00*G8_0_0_0 + 1.3333333333e+00*G8_0_1_1;
+        A[15] = 2.5000000000e-01*G5_0_0_0 + 2.5000000000e-01*G5_0_1_0 + 2.5000000000e-01*G5_1_0_1 + 2.5000000000e-01*G5_1_1_1;
+        A[16] = -2.5000000000e-01*G1_1_2_0 - 2.5000000000e-01*G1_1_3_1 - 2.5000000000e-01*G5_0_0_0 - 2.5000000000e-01*G5_1_0_1 + 6.6666666667e-01*G9_0_0_2 + 6.6666666667e-01*G9_0_1_3;
+        A[17] = -2.5000000000e-01*G1_1_2_0 - 2.5000000000e-01*G1_1_3_1 - 2.5000000000e-01*G5_0_1_0 - 2.5000000000e-01*G5_1_1_1 + 1.3333333333e+00*G9_0_0_2 + 1.3333333333e+00*G9_0_1_3;
+        A[18] = 0.0000000000e+00;
+        A[19] = 2.5000000000e-01*G2_0_0_0 + 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G2_1_0_0 + 2.5000000000e-01*G2_1_1_1;
+        A[20] = 2.5000000000e-01*G2_0_0_0 + 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G2_1_0_0 + 2.5000000000e-01*G2_1_1_1;
+        A[21] = 0.0000000000e+00;
+        A[22] = 2.5000000000e-01*G3_0_2_0 + 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G3_1_2_0 + 2.5000000000e-01*G3_1_3_1;
+        A[23] = 2.5000000000e-01*G3_0_2_0 + 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G3_1_2_0 + 2.5000000000e-01*G3_1_3_1;
+        A[24] = 2.5000000000e-01*G6_2_0_0 + 2.5000000000e-01*G6_2_1_0 + 2.5000000000e-01*G6_3_0_1 + 2.5000000000e-01*G6_3_1_1;
+        A[25] = -2.5000000000e-01*G2_0_0_0 - 2.5000000000e-01*G2_0_1_1 - 2.5000000000e-01*G6_2_0_0 - 2.5000000000e-01*G6_3_0_1 + 1.3333333333e+00*G10_0_2_0 + 1.3333333333e+00*G10_0_3_1;
+        A[26] = -2.5000000000e-01*G2_0_0_0 - 2.5000000000e-01*G2_0_1_1 - 2.5000000000e-01*G6_2_1_0 - 2.5000000000e-01*G6_3_1_1 + 6.6666666667e-01*G10_0_2_0 + 6.6666666667e-01*G10_0_3_1;
+        A[27] = 2.5000000000e-01*G7_2_0_0 + 2.5000000000e-01*G7_2_1_0 + 2.5000000000e-01*G7_3_0_1 + 2.5000000000e-01*G7_3_1_1;
+        A[28] = -2.5000000000e-01*G3_0_2_0 - 2.5000000000e-01*G3_0_3_1 - 2.5000000000e-01*G7_2_0_0 - 2.5000000000e-01*G7_3_0_1 + 1.3333333333e+00*G11_0_2_2 + 1.3333333333e+00*G11_0_3_3;
+        A[29] = -2.5000000000e-01*G3_0_2_0 - 2.5000000000e-01*G3_0_3_1 - 2.5000000000e-01*G7_2_1_0 - 2.5000000000e-01*G7_3_1_1 + 6.6666666667e-01*G11_0_2_2 + 6.6666666667e-01*G11_0_3_3;
+        A[30] = 2.5000000000e-01*G6_2_0_0 + 2.5000000000e-01*G6_2_1_0 + 2.5000000000e-01*G6_3_0_1 + 2.5000000000e-01*G6_3_1_1;
+        A[31] = -2.5000000000e-01*G2_1_0_0 - 2.5000000000e-01*G2_1_1_1 - 2.5000000000e-01*G6_2_0_0 - 2.5000000000e-01*G6_3_0_1 + 6.6666666667e-01*G10_0_2_0 + 6.6666666667e-01*G10_0_3_1;
+        A[32] = -2.5000000000e-01*G2_1_0_0 - 2.5000000000e-01*G2_1_1_1 - 2.5000000000e-01*G6_2_1_0 - 2.5000000000e-01*G6_3_1_1 + 1.3333333333e+00*G10_0_2_0 + 1.3333333333e+00*G10_0_3_1;
+        A[33] = 2.5000000000e-01*G7_2_0_0 + 2.5000000000e-01*G7_2_1_0 + 2.5000000000e-01*G7_3_0_1 + 2.5000000000e-01*G7_3_1_1;
+        A[34] = -2.5000000000e-01*G3_1_2_0 - 2.5000000000e-01*G3_1_3_1 - 2.5000000000e-01*G7_2_0_0 - 2.5000000000e-01*G7_3_0_1 + 6.6666666667e-01*G11_0_2_2 + 6.6666666667e-01*G11_0_3_3;
+        A[35] = -2.5000000000e-01*G3_1_2_0 - 2.5000000000e-01*G3_1_3_1 - 2.5000000000e-01*G7_2_1_0 - 2.5000000000e-01*G7_3_1_1 + 1.3333333333e+00*G11_0_2_2 + 1.3333333333e+00*G11_0_3_3;
         break;
       case 1:
-        A[0] = 0;
-        A[1] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1;
-        A[2] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1;
-        A[3] = 0.25*G1_0_2_0 + 0.25*G1_0_3_1 + 0.25*G1_1_2_0 + 0.25*G1_1_3_1;
-        A[4] = 0;
-        A[5] = 0.25*G1_0_2_0 + 0.25*G1_0_3_1 + 0.25*G1_1_2_0 + 0.25*G1_1_3_1;
-        A[6] = 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1;
-        A[7] = -0.25*G0_0_0_0 - 0.25*G0_0_1_1 - 0.25*G4_0_0_0 - 0.25*G4_1_0_1 + 1.333333333*G8_0_0_0 + 1.333333333*G8_0_1_1;
-        A[8] = -0.25*G0_0_0_0 - 0.25*G0_0_1_1 - 0.25*G4_0_1_0 - 0.25*G4_1_1_1 + 0.6666666667*G8_0_0_0 + 0.6666666667*G8_0_1_1;
-        A[9] = -0.25*G1_0_2_0 - 0.25*G1_0_3_1 + 0.25*G5_0_0_0 + 0.25*G5_0_1_0 + 0.25*G5_1_0_1 + 0.25*G5_1_1_1 + 1.333333333*G9_0_0_2 + 1.333333333*G9_0_1_3;
-        A[10] = -0.25*G5_0_0_0 - 0.25*G5_1_0_1;
-        A[11] = -0.25*G1_0_2_0 - 0.25*G1_0_3_1 - 0.25*G5_0_1_0 - 0.25*G5_1_1_1 + 0.6666666667*G9_0_0_2 + 0.6666666667*G9_0_1_3;
-        A[12] = 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1;
-        A[13] = -0.25*G0_1_0_0 - 0.25*G0_1_1_1 - 0.25*G4_0_0_0 - 0.25*G4_1_0_1 + 0.6666666667*G8_0_0_0 + 0.6666666667*G8_0_1_1;
-        A[14] = -0.25*G0_1_0_0 - 0.25*G0_1_1_1 - 0.25*G4_0_1_0 - 0.25*G4_1_1_1 + 1.333333333*G8_0_0_0 + 1.333333333*G8_0_1_1;
-        A[15] = -0.25*G1_1_2_0 - 0.25*G1_1_3_1 + 0.25*G5_0_0_0 + 0.25*G5_0_1_0 + 0.25*G5_1_0_1 + 0.25*G5_1_1_1 + 0.6666666667*G9_0_0_2 + 0.6666666667*G9_0_1_3;
-        A[16] = -0.25*G5_0_0_0 - 0.25*G5_1_0_1;
-        A[17] = -0.25*G1_1_2_0 - 0.25*G1_1_3_1 - 0.25*G5_0_1_0 - 0.25*G5_1_1_1 + 1.333333333*G9_0_0_2 + 1.333333333*G9_0_1_3;
-        A[18] = 0.25*G6_2_0_0 + 0.25*G6_2_1_0 + 0.25*G6_3_0_1 + 0.25*G6_3_1_1;
-        A[19] = 0.25*G2_0_0_0 + 0.25*G2_0_1_1 + 0.25*G2_1_0_0 + 0.25*G2_1_1_1 - 0.25*G6_2_0_0 - 0.25*G6_3_0_1 + 1.333333333*G10_0_2_0 + 1.333333333*G10_0_3_1;
-        A[20] = 0.25*G2_0_0_0 + 0.25*G2_0_1_1 + 0.25*G2_1_0_0 + 0.25*G2_1_1_1 - 0.25*G6_2_1_0 - 0.25*G6_3_1_1 + 0.6666666667*G10_0_2_0 + 0.6666666667*G10_0_3_1;
-        A[21] = 0.25*G3_0_2_0 + 0.25*G3_0_3_1 + 0.25*G3_1_2_0 + 0.25*G3_1_3_1 + 0.25*G7_2_0_0 + 0.25*G7_2_1_0 + 0.25*G7_3_0_1 + 0.25*G7_3_1_1 + 1.333333333*G11_0_2_2 + 1.333333333*G11_0_3_3;
-        A[22] = -0.25*G7_2_0_0 - 0.25*G7_3_0_1;
-        A[23] = 0.25*G3_0_2_0 + 0.25*G3_0_3_1 + 0.25*G3_1_2_0 + 0.25*G3_1_3_1 - 0.25*G7_2_1_0 - 0.25*G7_3_1_1 + 0.6666666667*G11_0_2_2 + 0.6666666667*G11_0_3_3;
-        A[24] = 0;
-        A[25] = -0.25*G2_0_0_0 - 0.25*G2_0_1_1;
-        A[26] = -0.25*G2_0_0_0 - 0.25*G2_0_1_1;
-        A[27] = -0.25*G3_0_2_0 - 0.25*G3_0_3_1;
-        A[28] = 0;
-        A[29] = -0.25*G3_0_2_0 - 0.25*G3_0_3_1;
-        A[30] = 0.25*G6_2_0_0 + 0.25*G6_2_1_0 + 0.25*G6_3_0_1 + 0.25*G6_3_1_1;
-        A[31] = -0.25*G2_1_0_0 - 0.25*G2_1_1_1 - 0.25*G6_2_0_0 - 0.25*G6_3_0_1 + 0.6666666667*G10_0_2_0 + 0.6666666667*G10_0_3_1;
-        A[32] = -0.25*G2_1_0_0 - 0.25*G2_1_1_1 - 0.25*G6_2_1_0 - 0.25*G6_3_1_1 + 1.333333333*G10_0_2_0 + 1.333333333*G10_0_3_1;
-        A[33] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1 + 0.25*G7_2_0_0 + 0.25*G7_2_1_0 + 0.25*G7_3_0_1 + 0.25*G7_3_1_1 + 0.6666666667*G11_0_2_2 + 0.6666666667*G11_0_3_3;
-        A[34] = -0.25*G7_2_0_0 - 0.25*G7_3_0_1;
-        A[35] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1 - 0.25*G7_2_1_0 - 0.25*G7_3_1_1 + 1.333333333*G11_0_2_2 + 1.333333333*G11_0_3_3;
+        A[0] = 0.0000000000e+00;
+        A[1] = 2.5000000000e-01*G0_0_0_0 + 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G0_1_0_0 + 2.5000000000e-01*G0_1_1_1;
+        A[2] = 2.5000000000e-01*G0_0_0_0 + 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G0_1_0_0 + 2.5000000000e-01*G0_1_1_1;
+        A[3] = 2.5000000000e-01*G1_0_2_0 + 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G1_1_2_0 + 2.5000000000e-01*G1_1_3_1;
+        A[4] = 0.0000000000e+00;
+        A[5] = 2.5000000000e-01*G1_0_2_0 + 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G1_1_2_0 + 2.5000000000e-01*G1_1_3_1;
+        A[6] = 2.5000000000e-01*G4_0_0_0 + 2.5000000000e-01*G4_0_1_0 + 2.5000000000e-01*G4_1_0_1 + 2.5000000000e-01*G4_1_1_1;
+        A[7] = -2.5000000000e-01*G0_0_0_0 - 2.5000000000e-01*G0_0_1_1 - 2.5000000000e-01*G4_0_0_0 - 2.5000000000e-01*G4_1_0_1 + 1.3333333333e+00*G8_0_0_0 + 1.3333333333e+00*G8_0_1_1;
+        A[8] = -2.5000000000e-01*G0_0_0_0 - 2.5000000000e-01*G0_0_1_1 - 2.5000000000e-01*G4_0_1_0 - 2.5000000000e-01*G4_1_1_1 + 6.6666666667e-01*G8_0_0_0 + 6.6666666667e-01*G8_0_1_1;
+        A[9] = -2.5000000000e-01*G1_0_2_0 - 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G5_0_0_0 + 2.5000000000e-01*G5_0_1_0 + 2.5000000000e-01*G5_1_0_1 + 2.5000000000e-01*G5_1_1_1 + 1.3333333333e+00*G9_0_0_2 + 1.3333333333e+00*G9_0_1_3;
+        A[10] = -2.5000000000e-01*G5_0_0_0 - 2.5000000000e-01*G5_1_0_1;
+        A[11] = -2.5000000000e-01*G1_0_2_0 - 2.5000000000e-01*G1_0_3_1 - 2.5000000000e-01*G5_0_1_0 - 2.5000000000e-01*G5_1_1_1 + 6.6666666667e-01*G9_0_0_2 + 6.6666666667e-01*G9_0_1_3;
+        A[12] = 2.5000000000e-01*G4_0_0_0 + 2.5000000000e-01*G4_0_1_0 + 2.5000000000e-01*G4_1_0_1 + 2.5000000000e-01*G4_1_1_1;
+        A[13] = -2.5000000000e-01*G0_1_0_0 - 2.5000000000e-01*G0_1_1_1 - 2.5000000000e-01*G4_0_0_0 - 2.5000000000e-01*G4_1_0_1 + 6.6666666667e-01*G8_0_0_0 + 6.6666666667e-01*G8_0_1_1;
+        A[14] = -2.5000000000e-01*G0_1_0_0 - 2.5000000000e-01*G0_1_1_1 - 2.5000000000e-01*G4_0_1_0 - 2.5000000000e-01*G4_1_1_1 + 1.3333333333e+00*G8_0_0_0 + 1.3333333333e+00*G8_0_1_1;
+        A[15] = -2.5000000000e-01*G1_1_2_0 - 2.5000000000e-01*G1_1_3_1 + 2.5000000000e-01*G5_0_0_0 + 2.5000000000e-01*G5_0_1_0 + 2.5000000000e-01*G5_1_0_1 + 2.5000000000e-01*G5_1_1_1 + 6.6666666667e-01*G9_0_0_2 + 6.6666666667e-01*G9_0_1_3;
+        A[16] = -2.5000000000e-01*G5_0_0_0 - 2.5000000000e-01*G5_1_0_1;
+        A[17] = -2.5000000000e-01*G1_1_2_0 - 2.5000000000e-01*G1_1_3_1 - 2.5000000000e-01*G5_0_1_0 - 2.5000000000e-01*G5_1_1_1 + 1.3333333333e+00*G9_0_0_2 + 1.3333333333e+00*G9_0_1_3;
+        A[18] = 2.5000000000e-01*G6_2_0_0 + 2.5000000000e-01*G6_2_1_0 + 2.5000000000e-01*G6_3_0_1 + 2.5000000000e-01*G6_3_1_1;
+        A[19] = 2.5000000000e-01*G2_0_0_0 + 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G2_1_0_0 + 2.5000000000e-01*G2_1_1_1 - 2.5000000000e-01*G6_2_0_0 - 2.5000000000e-01*G6_3_0_1 + 1.3333333333e+00*G10_0_2_0 + 1.3333333333e+00*G10_0_3_1;
+        A[20] = 2.5000000000e-01*G2_0_0_0 + 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G2_1_0_0 + 2.5000000000e-01*G2_1_1_1 - 2.5000000000e-01*G6_2_1_0 - 2.5000000000e-01*G6_3_1_1 + 6.6666666667e-01*G10_0_2_0 + 6.6666666667e-01*G10_0_3_1;
+        A[21] = 2.5000000000e-01*G3_0_2_0 + 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G3_1_2_0 + 2.5000000000e-01*G3_1_3_1 + 2.5000000000e-01*G7_2_0_0 + 2.5000000000e-01*G7_2_1_0 + 2.5000000000e-01*G7_3_0_1 + 2.5000000000e-01*G7_3_1_1 + 1.3333333333e+00*G11_0_2_2 + 1.3333333333e+00*G11_0_3_3;
+        A[22] = -2.5000000000e-01*G7_2_0_0 - 2.5000000000e-01*G7_3_0_1;
+        A[23] = 2.5000000000e-01*G3_0_2_0 + 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G3_1_2_0 + 2.5000000000e-01*G3_1_3_1 - 2.5000000000e-01*G7_2_1_0 - 2.5000000000e-01*G7_3_1_1 + 6.6666666667e-01*G11_0_2_2 + 6.6666666667e-01*G11_0_3_3;
+        A[24] = 0.0000000000e+00;
+        A[25] = -2.5000000000e-01*G2_0_0_0 - 2.5000000000e-01*G2_0_1_1;
+        A[26] = -2.5000000000e-01*G2_0_0_0 - 2.5000000000e-01*G2_0_1_1;
+        A[27] = -2.5000000000e-01*G3_0_2_0 - 2.5000000000e-01*G3_0_3_1;
+        A[28] = 0.0000000000e+00;
+        A[29] = -2.5000000000e-01*G3_0_2_0 - 2.5000000000e-01*G3_0_3_1;
+        A[30] = 2.5000000000e-01*G6_2_0_0 + 2.5000000000e-01*G6_2_1_0 + 2.5000000000e-01*G6_3_0_1 + 2.5000000000e-01*G6_3_1_1;
+        A[31] = -2.5000000000e-01*G2_1_0_0 - 2.5000000000e-01*G2_1_1_1 - 2.5000000000e-01*G6_2_0_0 - 2.5000000000e-01*G6_3_0_1 + 6.6666666667e-01*G10_0_2_0 + 6.6666666667e-01*G10_0_3_1;
+        A[32] = -2.5000000000e-01*G2_1_0_0 - 2.5000000000e-01*G2_1_1_1 - 2.5000000000e-01*G6_2_1_0 - 2.5000000000e-01*G6_3_1_1 + 1.3333333333e+00*G10_0_2_0 + 1.3333333333e+00*G10_0_3_1;
+        A[33] = -2.5000000000e-01*G3_1_2_0 - 2.5000000000e-01*G3_1_3_1 + 2.5000000000e-01*G7_2_0_0 + 2.5000000000e-01*G7_2_1_0 + 2.5000000000e-01*G7_3_0_1 + 2.5000000000e-01*G7_3_1_1 + 6.6666666667e-01*G11_0_2_2 + 6.6666666667e-01*G11_0_3_3;
+        A[34] = -2.5000000000e-01*G7_2_0_0 - 2.5000000000e-01*G7_3_0_1;
+        A[35] = -2.5000000000e-01*G3_1_2_0 - 2.5000000000e-01*G3_1_3_1 - 2.5000000000e-01*G7_2_1_0 - 2.5000000000e-01*G7_3_1_1 + 1.3333333333e+00*G11_0_2_2 + 1.3333333333e+00*G11_0_3_3;
         break;
       case 2:
-        A[0] = 0;
-        A[1] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1;
-        A[2] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1;
-        A[3] = 0.25*G1_0_2_0 + 0.25*G1_0_3_1 + 0.25*G1_1_2_0 + 0.25*G1_1_3_1;
-        A[4] = 0.25*G1_0_2_0 + 0.25*G1_0_3_1 + 0.25*G1_1_2_0 + 0.25*G1_1_3_1;
-        A[5] = 0;
-        A[6] = 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1;
-        A[7] = -0.25*G0_0_0_0 - 0.25*G0_0_1_1 - 0.25*G4_0_0_0 - 0.25*G4_1_0_1 + 1.333333333*G8_0_0_0 + 1.333333333*G8_0_1_1;
-        A[8] = -0.25*G0_0_0_0 - 0.25*G0_0_1_1 - 0.25*G4_0_1_0 - 0.25*G4_1_1_1 + 0.6666666667*G8_0_0_0 + 0.6666666667*G8_0_1_1;
-        A[9] = -0.25*G1_0_2_0 - 0.25*G1_0_3_1 + 0.25*G5_0_0_0 + 0.25*G5_0_1_0 + 0.25*G5_1_0_1 + 0.25*G5_1_1_1 + 1.333333333*G9_0_0_2 + 1.333333333*G9_0_1_3;
-        A[10] = -0.25*G1_0_2_0 - 0.25*G1_0_3_1 - 0.25*G5_0_0_0 - 0.25*G5_1_0_1 + 0.6666666667*G9_0_0_2 + 0.6666666667*G9_0_1_3;
-        A[11] = -0.25*G5_0_1_0 - 0.25*G5_1_1_1;
-        A[12] = 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1;
-        A[13] = -0.25*G0_1_0_0 - 0.25*G0_1_1_1 - 0.25*G4_0_0_0 - 0.25*G4_1_0_1 + 0.6666666667*G8_0_0_0 + 0.6666666667*G8_0_1_1;
-        A[14] = -0.25*G0_1_0_0 - 0.25*G0_1_1_1 - 0.25*G4_0_1_0 - 0.25*G4_1_1_1 + 1.333333333*G8_0_0_0 + 1.333333333*G8_0_1_1;
-        A[15] = -0.25*G1_1_2_0 - 0.25*G1_1_3_1 + 0.25*G5_0_0_0 + 0.25*G5_0_1_0 + 0.25*G5_1_0_1 + 0.25*G5_1_1_1 + 0.6666666667*G9_0_0_2 + 0.6666666667*G9_0_1_3;
-        A[16] = -0.25*G1_1_2_0 - 0.25*G1_1_3_1 - 0.25*G5_0_0_0 - 0.25*G5_1_0_1 + 1.333333333*G9_0_0_2 + 1.333333333*G9_0_1_3;
-        A[17] = -0.25*G5_0_1_0 - 0.25*G5_1_1_1;
-        A[18] = 0.25*G6_2_0_0 + 0.25*G6_2_1_0 + 0.25*G6_3_0_1 + 0.25*G6_3_1_1;
-        A[19] = 0.25*G2_0_0_0 + 0.25*G2_0_1_1 + 0.25*G2_1_0_0 + 0.25*G2_1_1_1 - 0.25*G6_2_0_0 - 0.25*G6_3_0_1 + 1.333333333*G10_0_2_0 + 1.333333333*G10_0_3_1;
-        A[20] = 0.25*G2_0_0_0 + 0.25*G2_0_1_1 + 0.25*G2_1_0_0 + 0.25*G2_1_1_1 - 0.25*G6_2_1_0 - 0.25*G6_3_1_1 + 0.6666666667*G10_0_2_0 + 0.6666666667*G10_0_3_1;
-        A[21] = 0.25*G3_0_2_0 + 0.25*G3_0_3_1 + 0.25*G3_1_2_0 + 0.25*G3_1_3_1 + 0.25*G7_2_0_0 + 0.25*G7_2_1_0 + 0.25*G7_3_0_1 + 0.25*G7_3_1_1 + 1.333333333*G11_0_2_2 + 1.333333333*G11_0_3_3;
-        A[22] = 0.25*G3_0_2_0 + 0.25*G3_0_3_1 + 0.25*G3_1_2_0 + 0.25*G3_1_3_1 - 0.25*G7_2_0_0 - 0.25*G7_3_0_1 + 0.6666666667*G11_0_2_2 + 0.6666666667*G11_0_3_3;
-        A[23] = -0.25*G7_2_1_0 - 0.25*G7_3_1_1;
-        A[24] = 0.25*G6_2_0_0 + 0.25*G6_2_1_0 + 0.25*G6_3_0_1 + 0.25*G6_3_1_1;
-        A[25] = -0.25*G2_0_0_0 - 0.25*G2_0_1_1 - 0.25*G6_2_0_0 - 0.25*G6_3_0_1 + 0.6666666667*G10_0_2_0 + 0.6666666667*G10_0_3_1;
-        A[26] = -0.25*G2_0_0_0 - 0.25*G2_0_1_1 - 0.25*G6_2_1_0 - 0.25*G6_3_1_1 + 1.333333333*G10_0_2_0 + 1.333333333*G10_0_3_1;
-        A[27] = -0.25*G3_0_2_0 - 0.25*G3_0_3_1 + 0.25*G7_2_0_0 + 0.25*G7_2_1_0 + 0.25*G7_3_0_1 + 0.25*G7_3_1_1 + 0.6666666667*G11_0_2_2 + 0.6666666667*G11_0_3_3;
-        A[28] = -0.25*G3_0_2_0 - 0.25*G3_0_3_1 - 0.25*G7_2_0_0 - 0.25*G7_3_0_1 + 1.333333333*G11_0_2_2 + 1.333333333*G11_0_3_3;
-        A[29] = -0.25*G7_2_1_0 - 0.25*G7_3_1_1;
-        A[30] = 0;
-        A[31] = -0.25*G2_1_0_0 - 0.25*G2_1_1_1;
-        A[32] = -0.25*G2_1_0_0 - 0.25*G2_1_1_1;
-        A[33] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1;
-        A[34] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1;
-        A[35] = 0;
+        A[0] = 0.0000000000e+00;
+        A[1] = 2.5000000000e-01*G0_0_0_0 + 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G0_1_0_0 + 2.5000000000e-01*G0_1_1_1;
+        A[2] = 2.5000000000e-01*G0_0_0_0 + 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G0_1_0_0 + 2.5000000000e-01*G0_1_1_1;
+        A[3] = 2.5000000000e-01*G1_0_2_0 + 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G1_1_2_0 + 2.5000000000e-01*G1_1_3_1;
+        A[4] = 2.5000000000e-01*G1_0_2_0 + 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G1_1_2_0 + 2.5000000000e-01*G1_1_3_1;
+        A[5] = 0.0000000000e+00;
+        A[6] = 2.5000000000e-01*G4_0_0_0 + 2.5000000000e-01*G4_0_1_0 + 2.5000000000e-01*G4_1_0_1 + 2.5000000000e-01*G4_1_1_1;
+        A[7] = -2.5000000000e-01*G0_0_0_0 - 2.5000000000e-01*G0_0_1_1 - 2.5000000000e-01*G4_0_0_0 - 2.5000000000e-01*G4_1_0_1 + 1.3333333333e+00*G8_0_0_0 + 1.3333333333e+00*G8_0_1_1;
+        A[8] = -2.5000000000e-01*G0_0_0_0 - 2.5000000000e-01*G0_0_1_1 - 2.5000000000e-01*G4_0_1_0 - 2.5000000000e-01*G4_1_1_1 + 6.6666666667e-01*G8_0_0_0 + 6.6666666667e-01*G8_0_1_1;
+        A[9] = -2.5000000000e-01*G1_0_2_0 - 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G5_0_0_0 + 2.5000000000e-01*G5_0_1_0 + 2.5000000000e-01*G5_1_0_1 + 2.5000000000e-01*G5_1_1_1 + 1.3333333333e+00*G9_0_0_2 + 1.3333333333e+00*G9_0_1_3;
+        A[10] = -2.5000000000e-01*G1_0_2_0 - 2.5000000000e-01*G1_0_3_1 - 2.5000000000e-01*G5_0_0_0 - 2.5000000000e-01*G5_1_0_1 + 6.6666666667e-01*G9_0_0_2 + 6.6666666667e-01*G9_0_1_3;
+        A[11] = -2.5000000000e-01*G5_0_1_0 - 2.5000000000e-01*G5_1_1_1;
+        A[12] = 2.5000000000e-01*G4_0_0_0 + 2.5000000000e-01*G4_0_1_0 + 2.5000000000e-01*G4_1_0_1 + 2.5000000000e-01*G4_1_1_1;
+        A[13] = -2.5000000000e-01*G0_1_0_0 - 2.5000000000e-01*G0_1_1_1 - 2.5000000000e-01*G4_0_0_0 - 2.5000000000e-01*G4_1_0_1 + 6.6666666667e-01*G8_0_0_0 + 6.6666666667e-01*G8_0_1_1;
+        A[14] = -2.5000000000e-01*G0_1_0_0 - 2.5000000000e-01*G0_1_1_1 - 2.5000000000e-01*G4_0_1_0 - 2.5000000000e-01*G4_1_1_1 + 1.3333333333e+00*G8_0_0_0 + 1.3333333333e+00*G8_0_1_1;
+        A[15] = -2.5000000000e-01*G1_1_2_0 - 2.5000000000e-01*G1_1_3_1 + 2.5000000000e-01*G5_0_0_0 + 2.5000000000e-01*G5_0_1_0 + 2.5000000000e-01*G5_1_0_1 + 2.5000000000e-01*G5_1_1_1 + 6.6666666667e-01*G9_0_0_2 + 6.6666666667e-01*G9_0_1_3;
+        A[16] = -2.5000000000e-01*G1_1_2_0 - 2.5000000000e-01*G1_1_3_1 - 2.5000000000e-01*G5_0_0_0 - 2.5000000000e-01*G5_1_0_1 + 1.3333333333e+00*G9_0_0_2 + 1.3333333333e+00*G9_0_1_3;
+        A[17] = -2.5000000000e-01*G5_0_1_0 - 2.5000000000e-01*G5_1_1_1;
+        A[18] = 2.5000000000e-01*G6_2_0_0 + 2.5000000000e-01*G6_2_1_0 + 2.5000000000e-01*G6_3_0_1 + 2.5000000000e-01*G6_3_1_1;
+        A[19] = 2.5000000000e-01*G2_0_0_0 + 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G2_1_0_0 + 2.5000000000e-01*G2_1_1_1 - 2.5000000000e-01*G6_2_0_0 - 2.5000000000e-01*G6_3_0_1 + 1.3333333333e+00*G10_0_2_0 + 1.3333333333e+00*G10_0_3_1;
+        A[20] = 2.5000000000e-01*G2_0_0_0 + 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G2_1_0_0 + 2.5000000000e-01*G2_1_1_1 - 2.5000000000e-01*G6_2_1_0 - 2.5000000000e-01*G6_3_1_1 + 6.6666666667e-01*G10_0_2_0 + 6.6666666667e-01*G10_0_3_1;
+        A[21] = 2.5000000000e-01*G3_0_2_0 + 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G3_1_2_0 + 2.5000000000e-01*G3_1_3_1 + 2.5000000000e-01*G7_2_0_0 + 2.5000000000e-01*G7_2_1_0 + 2.5000000000e-01*G7_3_0_1 + 2.5000000000e-01*G7_3_1_1 + 1.3333333333e+00*G11_0_2_2 + 1.3333333333e+00*G11_0_3_3;
+        A[22] = 2.5000000000e-01*G3_0_2_0 + 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G3_1_2_0 + 2.5000000000e-01*G3_1_3_1 - 2.5000000000e-01*G7_2_0_0 - 2.5000000000e-01*G7_3_0_1 + 6.6666666667e-01*G11_0_2_2 + 6.6666666667e-01*G11_0_3_3;
+        A[23] = -2.5000000000e-01*G7_2_1_0 - 2.5000000000e-01*G7_3_1_1;
+        A[24] = 2.5000000000e-01*G6_2_0_0 + 2.5000000000e-01*G6_2_1_0 + 2.5000000000e-01*G6_3_0_1 + 2.5000000000e-01*G6_3_1_1;
+        A[25] = -2.5000000000e-01*G2_0_0_0 - 2.5000000000e-01*G2_0_1_1 - 2.5000000000e-01*G6_2_0_0 - 2.5000000000e-01*G6_3_0_1 + 6.6666666667e-01*G10_0_2_0 + 6.6666666667e-01*G10_0_3_1;
+        A[26] = -2.5000000000e-01*G2_0_0_0 - 2.5000000000e-01*G2_0_1_1 - 2.5000000000e-01*G6_2_1_0 - 2.5000000000e-01*G6_3_1_1 + 1.3333333333e+00*G10_0_2_0 + 1.3333333333e+00*G10_0_3_1;
+        A[27] = -2.5000000000e-01*G3_0_2_0 - 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G7_2_0_0 + 2.5000000000e-01*G7_2_1_0 + 2.5000000000e-01*G7_3_0_1 + 2.5000000000e-01*G7_3_1_1 + 6.6666666667e-01*G11_0_2_2 + 6.6666666667e-01*G11_0_3_3;
+        A[28] = -2.5000000000e-01*G3_0_2_0 - 2.5000000000e-01*G3_0_3_1 - 2.5000000000e-01*G7_2_0_0 - 2.5000000000e-01*G7_3_0_1 + 1.3333333333e+00*G11_0_2_2 + 1.3333333333e+00*G11_0_3_3;
+        A[29] = -2.5000000000e-01*G7_2_1_0 - 2.5000000000e-01*G7_3_1_1;
+        A[30] = 0.0000000000e+00;
+        A[31] = -2.5000000000e-01*G2_1_0_0 - 2.5000000000e-01*G2_1_1_1;
+        A[32] = -2.5000000000e-01*G2_1_0_0 - 2.5000000000e-01*G2_1_1_1;
+        A[33] = -2.5000000000e-01*G3_1_2_0 - 2.5000000000e-01*G3_1_3_1;
+        A[34] = -2.5000000000e-01*G3_1_2_0 - 2.5000000000e-01*G3_1_3_1;
+        A[35] = 0.0000000000e+00;
         break;
       }
       break;
@@ -3941,118 +3941,118 @@ public:
       switch ( facet1 )
       {
       case 0:
-        A[0] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 + 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1 + 1.333333333*G8_0_0_0 + 1.333333333*G8_0_1_1;
-        A[1] = -0.25*G4_0_0_0 - 0.25*G4_1_0_1;
-        A[2] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 - 0.25*G4_0_1_0 - 0.25*G4_1_1_1 + 0.6666666667*G8_0_0_0 + 0.6666666667*G8_0_1_1;
-        A[3] = 0.25*G5_0_0_0 + 0.25*G5_0_1_0 + 0.25*G5_1_0_1 + 0.25*G5_1_1_1;
-        A[4] = 0.25*G1_0_2_0 + 0.25*G1_0_3_1 + 0.25*G1_1_2_0 + 0.25*G1_1_3_1 - 0.25*G5_0_0_0 - 0.25*G5_1_0_1 + 1.333333333*G9_0_0_2 + 1.333333333*G9_0_1_3;
-        A[5] = 0.25*G1_0_2_0 + 0.25*G1_0_3_1 + 0.25*G1_1_2_0 + 0.25*G1_1_3_1 - 0.25*G5_0_1_0 - 0.25*G5_1_1_1 + 0.6666666667*G9_0_0_2 + 0.6666666667*G9_0_1_3;
-        A[6] = -0.25*G0_0_0_0 - 0.25*G0_0_1_1;
-        A[7] = 0;
-        A[8] = -0.25*G0_0_0_0 - 0.25*G0_0_1_1;
-        A[9] = 0;
-        A[10] = -0.25*G1_0_2_0 - 0.25*G1_0_3_1;
-        A[11] = -0.25*G1_0_2_0 - 0.25*G1_0_3_1;
-        A[12] = -0.25*G0_1_0_0 - 0.25*G0_1_1_1 + 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1 + 0.6666666667*G8_0_0_0 + 0.6666666667*G8_0_1_1;
-        A[13] = -0.25*G4_0_0_0 - 0.25*G4_1_0_1;
-        A[14] = -0.25*G0_1_0_0 - 0.25*G0_1_1_1 - 0.25*G4_0_1_0 - 0.25*G4_1_1_1 + 1.333333333*G8_0_0_0 + 1.333333333*G8_0_1_1;
-        A[15] = 0.25*G5_0_0_0 + 0.25*G5_0_1_0 + 0.25*G5_1_0_1 + 0.25*G5_1_1_1;
-        A[16] = -0.25*G1_1_2_0 - 0.25*G1_1_3_1 - 0.25*G5_0_0_0 - 0.25*G5_1_0_1 + 0.6666666667*G9_0_0_2 + 0.6666666667*G9_0_1_3;
-        A[17] = -0.25*G1_1_2_0 - 0.25*G1_1_3_1 - 0.25*G5_0_1_0 - 0.25*G5_1_1_1 + 1.333333333*G9_0_0_2 + 1.333333333*G9_0_1_3;
-        A[18] = 0.25*G2_0_0_0 + 0.25*G2_0_1_1 + 0.25*G2_1_0_0 + 0.25*G2_1_1_1;
-        A[19] = 0;
-        A[20] = 0.25*G2_0_0_0 + 0.25*G2_0_1_1 + 0.25*G2_1_0_0 + 0.25*G2_1_1_1;
-        A[21] = 0;
-        A[22] = 0.25*G3_0_2_0 + 0.25*G3_0_3_1 + 0.25*G3_1_2_0 + 0.25*G3_1_3_1;
-        A[23] = 0.25*G3_0_2_0 + 0.25*G3_0_3_1 + 0.25*G3_1_2_0 + 0.25*G3_1_3_1;
-        A[24] = -0.25*G2_0_0_0 - 0.25*G2_0_1_1 + 0.25*G6_2_0_0 + 0.25*G6_2_1_0 + 0.25*G6_3_0_1 + 0.25*G6_3_1_1 + 1.333333333*G10_0_2_0 + 1.333333333*G10_0_3_1;
-        A[25] = -0.25*G6_2_0_0 - 0.25*G6_3_0_1;
-        A[26] = -0.25*G2_0_0_0 - 0.25*G2_0_1_1 - 0.25*G6_2_1_0 - 0.25*G6_3_1_1 + 0.6666666667*G10_0_2_0 + 0.6666666667*G10_0_3_1;
-        A[27] = 0.25*G7_2_0_0 + 0.25*G7_2_1_0 + 0.25*G7_3_0_1 + 0.25*G7_3_1_1;
-        A[28] = -0.25*G3_0_2_0 - 0.25*G3_0_3_1 - 0.25*G7_2_0_0 - 0.25*G7_3_0_1 + 1.333333333*G11_0_2_2 + 1.333333333*G11_0_3_3;
-        A[29] = -0.25*G3_0_2_0 - 0.25*G3_0_3_1 - 0.25*G7_2_1_0 - 0.25*G7_3_1_1 + 0.6666666667*G11_0_2_2 + 0.6666666667*G11_0_3_3;
-        A[30] = -0.25*G2_1_0_0 - 0.25*G2_1_1_1 + 0.25*G6_2_0_0 + 0.25*G6_2_1_0 + 0.25*G6_3_0_1 + 0.25*G6_3_1_1 + 0.6666666667*G10_0_2_0 + 0.6666666667*G10_0_3_1;
-        A[31] = -0.25*G6_2_0_0 - 0.25*G6_3_0_1;
-        A[32] = -0.25*G2_1_0_0 - 0.25*G2_1_1_1 - 0.25*G6_2_1_0 - 0.25*G6_3_1_1 + 1.333333333*G10_0_2_0 + 1.333333333*G10_0_3_1;
-        A[33] = 0.25*G7_2_0_0 + 0.25*G7_2_1_0 + 0.25*G7_3_0_1 + 0.25*G7_3_1_1;
-        A[34] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1 - 0.25*G7_2_0_0 - 0.25*G7_3_0_1 + 0.6666666667*G11_0_2_2 + 0.6666666667*G11_0_3_3;
-        A[35] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1 - 0.25*G7_2_1_0 - 0.25*G7_3_1_1 + 1.333333333*G11_0_2_2 + 1.333333333*G11_0_3_3;
+        A[0] = 2.5000000000e-01*G0_0_0_0 + 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G0_1_0_0 + 2.5000000000e-01*G0_1_1_1 + 2.5000000000e-01*G4_0_0_0 + 2.5000000000e-01*G4_0_1_0 + 2.5000000000e-01*G4_1_0_1 + 2.5000000000e-01*G4_1_1_1 + 1.3333333333e+00*G8_0_0_0 + 1.3333333333e+00*G8_0_1_1;
+        A[1] = -2.5000000000e-01*G4_0_0_0 - 2.5000000000e-01*G4_1_0_1;
+        A[2] = 2.5000000000e-01*G0_0_0_0 + 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G0_1_0_0 + 2.5000000000e-01*G0_1_1_1 - 2.5000000000e-01*G4_0_1_0 - 2.5000000000e-01*G4_1_1_1 + 6.6666666667e-01*G8_0_0_0 + 6.6666666667e-01*G8_0_1_1;
+        A[3] = 2.5000000000e-01*G5_0_0_0 + 2.5000000000e-01*G5_0_1_0 + 2.5000000000e-01*G5_1_0_1 + 2.5000000000e-01*G5_1_1_1;
+        A[4] = 2.5000000000e-01*G1_0_2_0 + 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G1_1_2_0 + 2.5000000000e-01*G1_1_3_1 - 2.5000000000e-01*G5_0_0_0 - 2.5000000000e-01*G5_1_0_1 + 1.3333333333e+00*G9_0_0_2 + 1.3333333333e+00*G9_0_1_3;
+        A[5] = 2.5000000000e-01*G1_0_2_0 + 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G1_1_2_0 + 2.5000000000e-01*G1_1_3_1 - 2.5000000000e-01*G5_0_1_0 - 2.5000000000e-01*G5_1_1_1 + 6.6666666667e-01*G9_0_0_2 + 6.6666666667e-01*G9_0_1_3;
+        A[6] = -2.5000000000e-01*G0_0_0_0 - 2.5000000000e-01*G0_0_1_1;
+        A[7] = 0.0000000000e+00;
+        A[8] = -2.5000000000e-01*G0_0_0_0 - 2.5000000000e-01*G0_0_1_1;
+        A[9] = 0.0000000000e+00;
+        A[10] = -2.5000000000e-01*G1_0_2_0 - 2.5000000000e-01*G1_0_3_1;
+        A[11] = -2.5000000000e-01*G1_0_2_0 - 2.5000000000e-01*G1_0_3_1;
+        A[12] = -2.5000000000e-01*G0_1_0_0 - 2.5000000000e-01*G0_1_1_1 + 2.5000000000e-01*G4_0_0_0 + 2.5000000000e-01*G4_0_1_0 + 2.5000000000e-01*G4_1_0_1 + 2.5000000000e-01*G4_1_1_1 + 6.6666666667e-01*G8_0_0_0 + 6.6666666667e-01*G8_0_1_1;
+        A[13] = -2.5000000000e-01*G4_0_0_0 - 2.5000000000e-01*G4_1_0_1;
+        A[14] = -2.5000000000e-01*G0_1_0_0 - 2.5000000000e-01*G0_1_1_1 - 2.5000000000e-01*G4_0_1_0 - 2.5000000000e-01*G4_1_1_1 + 1.3333333333e+00*G8_0_0_0 + 1.3333333333e+00*G8_0_1_1;
+        A[15] = 2.5000000000e-01*G5_0_0_0 + 2.5000000000e-01*G5_0_1_0 + 2.5000000000e-01*G5_1_0_1 + 2.5000000000e-01*G5_1_1_1;
+        A[16] = -2.5000000000e-01*G1_1_2_0 - 2.5000000000e-01*G1_1_3_1 - 2.5000000000e-01*G5_0_0_0 - 2.5000000000e-01*G5_1_0_1 + 6.6666666667e-01*G9_0_0_2 + 6.6666666667e-01*G9_0_1_3;
+        A[17] = -2.5000000000e-01*G1_1_2_0 - 2.5000000000e-01*G1_1_3_1 - 2.5000000000e-01*G5_0_1_0 - 2.5000000000e-01*G5_1_1_1 + 1.3333333333e+00*G9_0_0_2 + 1.3333333333e+00*G9_0_1_3;
+        A[18] = 2.5000000000e-01*G2_0_0_0 + 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G2_1_0_0 + 2.5000000000e-01*G2_1_1_1;
+        A[19] = 0.0000000000e+00;
+        A[20] = 2.5000000000e-01*G2_0_0_0 + 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G2_1_0_0 + 2.5000000000e-01*G2_1_1_1;
+        A[21] = 0.0000000000e+00;
+        A[22] = 2.5000000000e-01*G3_0_2_0 + 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G3_1_2_0 + 2.5000000000e-01*G3_1_3_1;
+        A[23] = 2.5000000000e-01*G3_0_2_0 + 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G3_1_2_0 + 2.5000000000e-01*G3_1_3_1;
+        A[24] = -2.5000000000e-01*G2_0_0_0 - 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G6_2_0_0 + 2.5000000000e-01*G6_2_1_0 + 2.5000000000e-01*G6_3_0_1 + 2.5000000000e-01*G6_3_1_1 + 1.3333333333e+00*G10_0_2_0 + 1.3333333333e+00*G10_0_3_1;
+        A[25] = -2.5000000000e-01*G6_2_0_0 - 2.5000000000e-01*G6_3_0_1;
+        A[26] = -2.5000000000e-01*G2_0_0_0 - 2.5000000000e-01*G2_0_1_1 - 2.5000000000e-01*G6_2_1_0 - 2.5000000000e-01*G6_3_1_1 + 6.6666666667e-01*G10_0_2_0 + 6.6666666667e-01*G10_0_3_1;
+        A[27] = 2.5000000000e-01*G7_2_0_0 + 2.5000000000e-01*G7_2_1_0 + 2.5000000000e-01*G7_3_0_1 + 2.5000000000e-01*G7_3_1_1;
+        A[28] = -2.5000000000e-01*G3_0_2_0 - 2.5000000000e-01*G3_0_3_1 - 2.5000000000e-01*G7_2_0_0 - 2.5000000000e-01*G7_3_0_1 + 1.3333333333e+00*G11_0_2_2 + 1.3333333333e+00*G11_0_3_3;
+        A[29] = -2.5000000000e-01*G3_0_2_0 - 2.5000000000e-01*G3_0_3_1 - 2.5000000000e-01*G7_2_1_0 - 2.5000000000e-01*G7_3_1_1 + 6.6666666667e-01*G11_0_2_2 + 6.6666666667e-01*G11_0_3_3;
+        A[30] = -2.5000000000e-01*G2_1_0_0 - 2.5000000000e-01*G2_1_1_1 + 2.5000000000e-01*G6_2_0_0 + 2.5000000000e-01*G6_2_1_0 + 2.5000000000e-01*G6_3_0_1 + 2.5000000000e-01*G6_3_1_1 + 6.6666666667e-01*G10_0_2_0 + 6.6666666667e-01*G10_0_3_1;
+        A[31] = -2.5000000000e-01*G6_2_0_0 - 2.5000000000e-01*G6_3_0_1;
+        A[32] = -2.5000000000e-01*G2_1_0_0 - 2.5000000000e-01*G2_1_1_1 - 2.5000000000e-01*G6_2_1_0 - 2.5000000000e-01*G6_3_1_1 + 1.3333333333e+00*G10_0_2_0 + 1.3333333333e+00*G10_0_3_1;
+        A[33] = 2.5000000000e-01*G7_2_0_0 + 2.5000000000e-01*G7_2_1_0 + 2.5000000000e-01*G7_3_0_1 + 2.5000000000e-01*G7_3_1_1;
+        A[34] = -2.5000000000e-01*G3_1_2_0 - 2.5000000000e-01*G3_1_3_1 - 2.5000000000e-01*G7_2_0_0 - 2.5000000000e-01*G7_3_0_1 + 6.6666666667e-01*G11_0_2_2 + 6.6666666667e-01*G11_0_3_3;
+        A[35] = -2.5000000000e-01*G3_1_2_0 - 2.5000000000e-01*G3_1_3_1 - 2.5000000000e-01*G7_2_1_0 - 2.5000000000e-01*G7_3_1_1 + 1.3333333333e+00*G11_0_2_2 + 1.3333333333e+00*G11_0_3_3;
         break;
       case 1:
-        A[0] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 + 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1 + 1.333333333*G8_0_0_0 + 1.333333333*G8_0_1_1;
-        A[1] = -0.25*G4_0_0_0 - 0.25*G4_1_0_1;
-        A[2] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 - 0.25*G4_0_1_0 - 0.25*G4_1_1_1 + 0.6666666667*G8_0_0_0 + 0.6666666667*G8_0_1_1;
-        A[3] = 0.25*G1_0_2_0 + 0.25*G1_0_3_1 + 0.25*G1_1_2_0 + 0.25*G1_1_3_1 + 0.25*G5_0_0_0 + 0.25*G5_0_1_0 + 0.25*G5_1_0_1 + 0.25*G5_1_1_1 + 1.333333333*G9_0_0_2 + 1.333333333*G9_0_1_3;
-        A[4] = -0.25*G5_0_0_0 - 0.25*G5_1_0_1;
-        A[5] = 0.25*G1_0_2_0 + 0.25*G1_0_3_1 + 0.25*G1_1_2_0 + 0.25*G1_1_3_1 - 0.25*G5_0_1_0 - 0.25*G5_1_1_1 + 0.6666666667*G9_0_0_2 + 0.6666666667*G9_0_1_3;
-        A[6] = -0.25*G0_0_0_0 - 0.25*G0_0_1_1;
-        A[7] = 0;
-        A[8] = -0.25*G0_0_0_0 - 0.25*G0_0_1_1;
-        A[9] = -0.25*G1_0_2_0 - 0.25*G1_0_3_1;
-        A[10] = 0;
-        A[11] = -0.25*G1_0_2_0 - 0.25*G1_0_3_1;
-        A[12] = -0.25*G0_1_0_0 - 0.25*G0_1_1_1 + 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1 + 0.6666666667*G8_0_0_0 + 0.6666666667*G8_0_1_1;
-        A[13] = -0.25*G4_0_0_0 - 0.25*G4_1_0_1;
-        A[14] = -0.25*G0_1_0_0 - 0.25*G0_1_1_1 - 0.25*G4_0_1_0 - 0.25*G4_1_1_1 + 1.333333333*G8_0_0_0 + 1.333333333*G8_0_1_1;
-        A[15] = -0.25*G1_1_2_0 - 0.25*G1_1_3_1 + 0.25*G5_0_0_0 + 0.25*G5_0_1_0 + 0.25*G5_1_0_1 + 0.25*G5_1_1_1 + 0.6666666667*G9_0_0_2 + 0.6666666667*G9_0_1_3;
-        A[16] = -0.25*G5_0_0_0 - 0.25*G5_1_0_1;
-        A[17] = -0.25*G1_1_2_0 - 0.25*G1_1_3_1 - 0.25*G5_0_1_0 - 0.25*G5_1_1_1 + 1.333333333*G9_0_0_2 + 1.333333333*G9_0_1_3;
-        A[18] = 0.25*G2_0_0_0 + 0.25*G2_0_1_1 + 0.25*G2_1_0_0 + 0.25*G2_1_1_1 + 0.25*G6_2_0_0 + 0.25*G6_2_1_0 + 0.25*G6_3_0_1 + 0.25*G6_3_1_1 + 1.333333333*G10_0_2_0 + 1.333333333*G10_0_3_1;
-        A[19] = -0.25*G6_2_0_0 - 0.25*G6_3_0_1;
-        A[20] = 0.25*G2_0_0_0 + 0.25*G2_0_1_1 + 0.25*G2_1_0_0 + 0.25*G2_1_1_1 - 0.25*G6_2_1_0 - 0.25*G6_3_1_1 + 0.6666666667*G10_0_2_0 + 0.6666666667*G10_0_3_1;
-        A[21] = 0.25*G3_0_2_0 + 0.25*G3_0_3_1 + 0.25*G3_1_2_0 + 0.25*G3_1_3_1 + 0.25*G7_2_0_0 + 0.25*G7_2_1_0 + 0.25*G7_3_0_1 + 0.25*G7_3_1_1 + 1.333333333*G11_0_2_2 + 1.333333333*G11_0_3_3;
-        A[22] = -0.25*G7_2_0_0 - 0.25*G7_3_0_1;
-        A[23] = 0.25*G3_0_2_0 + 0.25*G3_0_3_1 + 0.25*G3_1_2_0 + 0.25*G3_1_3_1 - 0.25*G7_2_1_0 - 0.25*G7_3_1_1 + 0.6666666667*G11_0_2_2 + 0.6666666667*G11_0_3_3;
-        A[24] = -0.25*G2_0_0_0 - 0.25*G2_0_1_1;
-        A[25] = 0;
-        A[26] = -0.25*G2_0_0_0 - 0.25*G2_0_1_1;
-        A[27] = -0.25*G3_0_2_0 - 0.25*G3_0_3_1;
-        A[28] = 0;
-        A[29] = -0.25*G3_0_2_0 - 0.25*G3_0_3_1;
-        A[30] = -0.25*G2_1_0_0 - 0.25*G2_1_1_1 + 0.25*G6_2_0_0 + 0.25*G6_2_1_0 + 0.25*G6_3_0_1 + 0.25*G6_3_1_1 + 0.6666666667*G10_0_2_0 + 0.6666666667*G10_0_3_1;
-        A[31] = -0.25*G6_2_0_0 - 0.25*G6_3_0_1;
-        A[32] = -0.25*G2_1_0_0 - 0.25*G2_1_1_1 - 0.25*G6_2_1_0 - 0.25*G6_3_1_1 + 1.333333333*G10_0_2_0 + 1.333333333*G10_0_3_1;
-        A[33] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1 + 0.25*G7_2_0_0 + 0.25*G7_2_1_0 + 0.25*G7_3_0_1 + 0.25*G7_3_1_1 + 0.6666666667*G11_0_2_2 + 0.6666666667*G11_0_3_3;
-        A[34] = -0.25*G7_2_0_0 - 0.25*G7_3_0_1;
-        A[35] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1 - 0.25*G7_2_1_0 - 0.25*G7_3_1_1 + 1.333333333*G11_0_2_2 + 1.333333333*G11_0_3_3;
+        A[0] = 2.5000000000e-01*G0_0_0_0 + 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G0_1_0_0 + 2.5000000000e-01*G0_1_1_1 + 2.5000000000e-01*G4_0_0_0 + 2.5000000000e-01*G4_0_1_0 + 2.5000000000e-01*G4_1_0_1 + 2.5000000000e-01*G4_1_1_1 + 1.3333333333e+00*G8_0_0_0 + 1.3333333333e+00*G8_0_1_1;
+        A[1] = -2.5000000000e-01*G4_0_0_0 - 2.5000000000e-01*G4_1_0_1;
+        A[2] = 2.5000000000e-01*G0_0_0_0 + 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G0_1_0_0 + 2.5000000000e-01*G0_1_1_1 - 2.5000000000e-01*G4_0_1_0 - 2.5000000000e-01*G4_1_1_1 + 6.6666666667e-01*G8_0_0_0 + 6.6666666667e-01*G8_0_1_1;
+        A[3] = 2.5000000000e-01*G1_0_2_0 + 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G1_1_2_0 + 2.5000000000e-01*G1_1_3_1 + 2.5000000000e-01*G5_0_0_0 + 2.5000000000e-01*G5_0_1_0 + 2.5000000000e-01*G5_1_0_1 + 2.5000000000e-01*G5_1_1_1 + 1.3333333333e+00*G9_0_0_2 + 1.3333333333e+00*G9_0_1_3;
+        A[4] = -2.5000000000e-01*G5_0_0_0 - 2.5000000000e-01*G5_1_0_1;
+        A[5] = 2.5000000000e-01*G1_0_2_0 + 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G1_1_2_0 + 2.5000000000e-01*G1_1_3_1 - 2.5000000000e-01*G5_0_1_0 - 2.5000000000e-01*G5_1_1_1 + 6.6666666667e-01*G9_0_0_2 + 6.6666666667e-01*G9_0_1_3;
+        A[6] = -2.5000000000e-01*G0_0_0_0 - 2.5000000000e-01*G0_0_1_1;
+        A[7] = 0.0000000000e+00;
+        A[8] = -2.5000000000e-01*G0_0_0_0 - 2.5000000000e-01*G0_0_1_1;
+        A[9] = -2.5000000000e-01*G1_0_2_0 - 2.5000000000e-01*G1_0_3_1;
+        A[10] = 0.0000000000e+00;
+        A[11] = -2.5000000000e-01*G1_0_2_0 - 2.5000000000e-01*G1_0_3_1;
+        A[12] = -2.5000000000e-01*G0_1_0_0 - 2.5000000000e-01*G0_1_1_1 + 2.5000000000e-01*G4_0_0_0 + 2.5000000000e-01*G4_0_1_0 + 2.5000000000e-01*G4_1_0_1 + 2.5000000000e-01*G4_1_1_1 + 6.6666666667e-01*G8_0_0_0 + 6.6666666667e-01*G8_0_1_1;
+        A[13] = -2.5000000000e-01*G4_0_0_0 - 2.5000000000e-01*G4_1_0_1;
+        A[14] = -2.5000000000e-01*G0_1_0_0 - 2.5000000000e-01*G0_1_1_1 - 2.5000000000e-01*G4_0_1_0 - 2.5000000000e-01*G4_1_1_1 + 1.3333333333e+00*G8_0_0_0 + 1.3333333333e+00*G8_0_1_1;
+        A[15] = -2.5000000000e-01*G1_1_2_0 - 2.5000000000e-01*G1_1_3_1 + 2.5000000000e-01*G5_0_0_0 + 2.5000000000e-01*G5_0_1_0 + 2.5000000000e-01*G5_1_0_1 + 2.5000000000e-01*G5_1_1_1 + 6.6666666667e-01*G9_0_0_2 + 6.6666666667e-01*G9_0_1_3;
+        A[16] = -2.5000000000e-01*G5_0_0_0 - 2.5000000000e-01*G5_1_0_1;
+        A[17] = -2.5000000000e-01*G1_1_2_0 - 2.5000000000e-01*G1_1_3_1 - 2.5000000000e-01*G5_0_1_0 - 2.5000000000e-01*G5_1_1_1 + 1.3333333333e+00*G9_0_0_2 + 1.3333333333e+00*G9_0_1_3;
+        A[18] = 2.5000000000e-01*G2_0_0_0 + 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G2_1_0_0 + 2.5000000000e-01*G2_1_1_1 + 2.5000000000e-01*G6_2_0_0 + 2.5000000000e-01*G6_2_1_0 + 2.5000000000e-01*G6_3_0_1 + 2.5000000000e-01*G6_3_1_1 + 1.3333333333e+00*G10_0_2_0 + 1.3333333333e+00*G10_0_3_1;
+        A[19] = -2.5000000000e-01*G6_2_0_0 - 2.5000000000e-01*G6_3_0_1;
+        A[20] = 2.5000000000e-01*G2_0_0_0 + 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G2_1_0_0 + 2.5000000000e-01*G2_1_1_1 - 2.5000000000e-01*G6_2_1_0 - 2.5000000000e-01*G6_3_1_1 + 6.6666666667e-01*G10_0_2_0 + 6.6666666667e-01*G10_0_3_1;
+        A[21] = 2.5000000000e-01*G3_0_2_0 + 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G3_1_2_0 + 2.5000000000e-01*G3_1_3_1 + 2.5000000000e-01*G7_2_0_0 + 2.5000000000e-01*G7_2_1_0 + 2.5000000000e-01*G7_3_0_1 + 2.5000000000e-01*G7_3_1_1 + 1.3333333333e+00*G11_0_2_2 + 1.3333333333e+00*G11_0_3_3;
+        A[22] = -2.5000000000e-01*G7_2_0_0 - 2.5000000000e-01*G7_3_0_1;
+        A[23] = 2.5000000000e-01*G3_0_2_0 + 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G3_1_2_0 + 2.5000000000e-01*G3_1_3_1 - 2.5000000000e-01*G7_2_1_0 - 2.5000000000e-01*G7_3_1_1 + 6.6666666667e-01*G11_0_2_2 + 6.6666666667e-01*G11_0_3_3;
+        A[24] = -2.5000000000e-01*G2_0_0_0 - 2.5000000000e-01*G2_0_1_1;
+        A[25] = 0.0000000000e+00;
+        A[26] = -2.5000000000e-01*G2_0_0_0 - 2.5000000000e-01*G2_0_1_1;
+        A[27] = -2.5000000000e-01*G3_0_2_0 - 2.5000000000e-01*G3_0_3_1;
+        A[28] = 0.0000000000e+00;
+        A[29] = -2.5000000000e-01*G3_0_2_0 - 2.5000000000e-01*G3_0_3_1;
+        A[30] = -2.5000000000e-01*G2_1_0_0 - 2.5000000000e-01*G2_1_1_1 + 2.5000000000e-01*G6_2_0_0 + 2.5000000000e-01*G6_2_1_0 + 2.5000000000e-01*G6_3_0_1 + 2.5000000000e-01*G6_3_1_1 + 6.6666666667e-01*G10_0_2_0 + 6.6666666667e-01*G10_0_3_1;
+        A[31] = -2.5000000000e-01*G6_2_0_0 - 2.5000000000e-01*G6_3_0_1;
+        A[32] = -2.5000000000e-01*G2_1_0_0 - 2.5000000000e-01*G2_1_1_1 - 2.5000000000e-01*G6_2_1_0 - 2.5000000000e-01*G6_3_1_1 + 1.3333333333e+00*G10_0_2_0 + 1.3333333333e+00*G10_0_3_1;
+        A[33] = -2.5000000000e-01*G3_1_2_0 - 2.5000000000e-01*G3_1_3_1 + 2.5000000000e-01*G7_2_0_0 + 2.5000000000e-01*G7_2_1_0 + 2.5000000000e-01*G7_3_0_1 + 2.5000000000e-01*G7_3_1_1 + 6.6666666667e-01*G11_0_2_2 + 6.6666666667e-01*G11_0_3_3;
+        A[34] = -2.5000000000e-01*G7_2_0_0 - 2.5000000000e-01*G7_3_0_1;
+        A[35] = -2.5000000000e-01*G3_1_2_0 - 2.5000000000e-01*G3_1_3_1 - 2.5000000000e-01*G7_2_1_0 - 2.5000000000e-01*G7_3_1_1 + 1.3333333333e+00*G11_0_2_2 + 1.3333333333e+00*G11_0_3_3;
         break;
       case 2:
-        A[0] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 + 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1 + 1.333333333*G8_0_0_0 + 1.333333333*G8_0_1_1;
-        A[1] = -0.25*G4_0_0_0 - 0.25*G4_1_0_1;
-        A[2] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 - 0.25*G4_0_1_0 - 0.25*G4_1_1_1 + 0.6666666667*G8_0_0_0 + 0.6666666667*G8_0_1_1;
-        A[3] = 0.25*G1_0_2_0 + 0.25*G1_0_3_1 + 0.25*G1_1_2_0 + 0.25*G1_1_3_1 + 0.25*G5_0_0_0 + 0.25*G5_0_1_0 + 0.25*G5_1_0_1 + 0.25*G5_1_1_1 + 1.333333333*G9_0_0_2 + 1.333333333*G9_0_1_3;
-        A[4] = 0.25*G1_0_2_0 + 0.25*G1_0_3_1 + 0.25*G1_1_2_0 + 0.25*G1_1_3_1 - 0.25*G5_0_0_0 - 0.25*G5_1_0_1 + 0.6666666667*G9_0_0_2 + 0.6666666667*G9_0_1_3;
-        A[5] = -0.25*G5_0_1_0 - 0.25*G5_1_1_1;
-        A[6] = -0.25*G0_0_0_0 - 0.25*G0_0_1_1;
-        A[7] = 0;
-        A[8] = -0.25*G0_0_0_0 - 0.25*G0_0_1_1;
-        A[9] = -0.25*G1_0_2_0 - 0.25*G1_0_3_1;
-        A[10] = -0.25*G1_0_2_0 - 0.25*G1_0_3_1;
-        A[11] = 0;
-        A[12] = -0.25*G0_1_0_0 - 0.25*G0_1_1_1 + 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1 + 0.6666666667*G8_0_0_0 + 0.6666666667*G8_0_1_1;
-        A[13] = -0.25*G4_0_0_0 - 0.25*G4_1_0_1;
-        A[14] = -0.25*G0_1_0_0 - 0.25*G0_1_1_1 - 0.25*G4_0_1_0 - 0.25*G4_1_1_1 + 1.333333333*G8_0_0_0 + 1.333333333*G8_0_1_1;
-        A[15] = -0.25*G1_1_2_0 - 0.25*G1_1_3_1 + 0.25*G5_0_0_0 + 0.25*G5_0_1_0 + 0.25*G5_1_0_1 + 0.25*G5_1_1_1 + 0.6666666667*G9_0_0_2 + 0.6666666667*G9_0_1_3;
-        A[16] = -0.25*G1_1_2_0 - 0.25*G1_1_3_1 - 0.25*G5_0_0_0 - 0.25*G5_1_0_1 + 1.333333333*G9_0_0_2 + 1.333333333*G9_0_1_3;
-        A[17] = -0.25*G5_0_1_0 - 0.25*G5_1_1_1;
-        A[18] = 0.25*G2_0_0_0 + 0.25*G2_0_1_1 + 0.25*G2_1_0_0 + 0.25*G2_1_1_1 + 0.25*G6_2_0_0 + 0.25*G6_2_1_0 + 0.25*G6_3_0_1 + 0.25*G6_3_1_1 + 1.333333333*G10_0_2_0 + 1.333333333*G10_0_3_1;
-        A[19] = -0.25*G6_2_0_0 - 0.25*G6_3_0_1;
-        A[20] = 0.25*G2_0_0_0 + 0.25*G2_0_1_1 + 0.25*G2_1_0_0 + 0.25*G2_1_1_1 - 0.25*G6_2_1_0 - 0.25*G6_3_1_1 + 0.6666666667*G10_0_2_0 + 0.6666666667*G10_0_3_1;
-        A[21] = 0.25*G3_0_2_0 + 0.25*G3_0_3_1 + 0.25*G3_1_2_0 + 0.25*G3_1_3_1 + 0.25*G7_2_0_0 + 0.25*G7_2_1_0 + 0.25*G7_3_0_1 + 0.25*G7_3_1_1 + 1.333333333*G11_0_2_2 + 1.333333333*G11_0_3_3;
-        A[22] = 0.25*G3_0_2_0 + 0.25*G3_0_3_1 + 0.25*G3_1_2_0 + 0.25*G3_1_3_1 - 0.25*G7_2_0_0 - 0.25*G7_3_0_1 + 0.6666666667*G11_0_2_2 + 0.6666666667*G11_0_3_3;
-        A[23] = -0.25*G7_2_1_0 - 0.25*G7_3_1_1;
-        A[24] = -0.25*G2_0_0_0 - 0.25*G2_0_1_1 + 0.25*G6_2_0_0 + 0.25*G6_2_1_0 + 0.25*G6_3_0_1 + 0.25*G6_3_1_1 + 0.6666666667*G10_0_2_0 + 0.6666666667*G10_0_3_1;
-        A[25] = -0.25*G6_2_0_0 - 0.25*G6_3_0_1;
-        A[26] = -0.25*G2_0_0_0 - 0.25*G2_0_1_1 - 0.25*G6_2_1_0 - 0.25*G6_3_1_1 + 1.333333333*G10_0_2_0 + 1.333333333*G10_0_3_1;
-        A[27] = -0.25*G3_0_2_0 - 0.25*G3_0_3_1 + 0.25*G7_2_0_0 + 0.25*G7_2_1_0 + 0.25*G7_3_0_1 + 0.25*G7_3_1_1 + 0.6666666667*G11_0_2_2 + 0.6666666667*G11_0_3_3;
-        A[28] = -0.25*G3_0_2_0 - 0.25*G3_0_3_1 - 0.25*G7_2_0_0 - 0.25*G7_3_0_1 + 1.333333333*G11_0_2_2 + 1.333333333*G11_0_3_3;
-        A[29] = -0.25*G7_2_1_0 - 0.25*G7_3_1_1;
-        A[30] = -0.25*G2_1_0_0 - 0.25*G2_1_1_1;
-        A[31] = 0;
-        A[32] = -0.25*G2_1_0_0 - 0.25*G2_1_1_1;
-        A[33] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1;
-        A[34] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1;
-        A[35] = 0;
+        A[0] = 2.5000000000e-01*G0_0_0_0 + 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G0_1_0_0 + 2.5000000000e-01*G0_1_1_1 + 2.5000000000e-01*G4_0_0_0 + 2.5000000000e-01*G4_0_1_0 + 2.5000000000e-01*G4_1_0_1 + 2.5000000000e-01*G4_1_1_1 + 1.3333333333e+00*G8_0_0_0 + 1.3333333333e+00*G8_0_1_1;
+        A[1] = -2.5000000000e-01*G4_0_0_0 - 2.5000000000e-01*G4_1_0_1;
+        A[2] = 2.5000000000e-01*G0_0_0_0 + 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G0_1_0_0 + 2.5000000000e-01*G0_1_1_1 - 2.5000000000e-01*G4_0_1_0 - 2.5000000000e-01*G4_1_1_1 + 6.6666666667e-01*G8_0_0_0 + 6.6666666667e-01*G8_0_1_1;
+        A[3] = 2.5000000000e-01*G1_0_2_0 + 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G1_1_2_0 + 2.5000000000e-01*G1_1_3_1 + 2.5000000000e-01*G5_0_0_0 + 2.5000000000e-01*G5_0_1_0 + 2.5000000000e-01*G5_1_0_1 + 2.5000000000e-01*G5_1_1_1 + 1.3333333333e+00*G9_0_0_2 + 1.3333333333e+00*G9_0_1_3;
+        A[4] = 2.5000000000e-01*G1_0_2_0 + 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G1_1_2_0 + 2.5000000000e-01*G1_1_3_1 - 2.5000000000e-01*G5_0_0_0 - 2.5000000000e-01*G5_1_0_1 + 6.6666666667e-01*G9_0_0_2 + 6.6666666667e-01*G9_0_1_3;
+        A[5] = -2.5000000000e-01*G5_0_1_0 - 2.5000000000e-01*G5_1_1_1;
+        A[6] = -2.5000000000e-01*G0_0_0_0 - 2.5000000000e-01*G0_0_1_1;
+        A[7] = 0.0000000000e+00;
+        A[8] = -2.5000000000e-01*G0_0_0_0 - 2.5000000000e-01*G0_0_1_1;
+        A[9] = -2.5000000000e-01*G1_0_2_0 - 2.5000000000e-01*G1_0_3_1;
+        A[10] = -2.5000000000e-01*G1_0_2_0 - 2.5000000000e-01*G1_0_3_1;
+        A[11] = 0.0000000000e+00;
+        A[12] = -2.5000000000e-01*G0_1_0_0 - 2.5000000000e-01*G0_1_1_1 + 2.5000000000e-01*G4_0_0_0 + 2.5000000000e-01*G4_0_1_0 + 2.5000000000e-01*G4_1_0_1 + 2.5000000000e-01*G4_1_1_1 + 6.6666666667e-01*G8_0_0_0 + 6.6666666667e-01*G8_0_1_1;
+        A[13] = -2.5000000000e-01*G4_0_0_0 - 2.5000000000e-01*G4_1_0_1;
+        A[14] = -2.5000000000e-01*G0_1_0_0 - 2.5000000000e-01*G0_1_1_1 - 2.5000000000e-01*G4_0_1_0 - 2.5000000000e-01*G4_1_1_1 + 1.3333333333e+00*G8_0_0_0 + 1.3333333333e+00*G8_0_1_1;
+        A[15] = -2.5000000000e-01*G1_1_2_0 - 2.5000000000e-01*G1_1_3_1 + 2.5000000000e-01*G5_0_0_0 + 2.5000000000e-01*G5_0_1_0 + 2.5000000000e-01*G5_1_0_1 + 2.5000000000e-01*G5_1_1_1 + 6.6666666667e-01*G9_0_0_2 + 6.6666666667e-01*G9_0_1_3;
+        A[16] = -2.5000000000e-01*G1_1_2_0 - 2.5000000000e-01*G1_1_3_1 - 2.5000000000e-01*G5_0_0_0 - 2.5000000000e-01*G5_1_0_1 + 1.3333333333e+00*G9_0_0_2 + 1.3333333333e+00*G9_0_1_3;
+        A[17] = -2.5000000000e-01*G5_0_1_0 - 2.5000000000e-01*G5_1_1_1;
+        A[18] = 2.5000000000e-01*G2_0_0_0 + 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G2_1_0_0 + 2.5000000000e-01*G2_1_1_1 + 2.5000000000e-01*G6_2_0_0 + 2.5000000000e-01*G6_2_1_0 + 2.5000000000e-01*G6_3_0_1 + 2.5000000000e-01*G6_3_1_1 + 1.3333333333e+00*G10_0_2_0 + 1.3333333333e+00*G10_0_3_1;
+        A[19] = -2.5000000000e-01*G6_2_0_0 - 2.5000000000e-01*G6_3_0_1;
+        A[20] = 2.5000000000e-01*G2_0_0_0 + 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G2_1_0_0 + 2.5000000000e-01*G2_1_1_1 - 2.5000000000e-01*G6_2_1_0 - 2.5000000000e-01*G6_3_1_1 + 6.6666666667e-01*G10_0_2_0 + 6.6666666667e-01*G10_0_3_1;
+        A[21] = 2.5000000000e-01*G3_0_2_0 + 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G3_1_2_0 + 2.5000000000e-01*G3_1_3_1 + 2.5000000000e-01*G7_2_0_0 + 2.5000000000e-01*G7_2_1_0 + 2.5000000000e-01*G7_3_0_1 + 2.5000000000e-01*G7_3_1_1 + 1.3333333333e+00*G11_0_2_2 + 1.3333333333e+00*G11_0_3_3;
+        A[22] = 2.5000000000e-01*G3_0_2_0 + 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G3_1_2_0 + 2.5000000000e-01*G3_1_3_1 - 2.5000000000e-01*G7_2_0_0 - 2.5000000000e-01*G7_3_0_1 + 6.6666666667e-01*G11_0_2_2 + 6.6666666667e-01*G11_0_3_3;
+        A[23] = -2.5000000000e-01*G7_2_1_0 - 2.5000000000e-01*G7_3_1_1;
+        A[24] = -2.5000000000e-01*G2_0_0_0 - 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G6_2_0_0 + 2.5000000000e-01*G6_2_1_0 + 2.5000000000e-01*G6_3_0_1 + 2.5000000000e-01*G6_3_1_1 + 6.6666666667e-01*G10_0_2_0 + 6.6666666667e-01*G10_0_3_1;
+        A[25] = -2.5000000000e-01*G6_2_0_0 - 2.5000000000e-01*G6_3_0_1;
+        A[26] = -2.5000000000e-01*G2_0_0_0 - 2.5000000000e-01*G2_0_1_1 - 2.5000000000e-01*G6_2_1_0 - 2.5000000000e-01*G6_3_1_1 + 1.3333333333e+00*G10_0_2_0 + 1.3333333333e+00*G10_0_3_1;
+        A[27] = -2.5000000000e-01*G3_0_2_0 - 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G7_2_0_0 + 2.5000000000e-01*G7_2_1_0 + 2.5000000000e-01*G7_3_0_1 + 2.5000000000e-01*G7_3_1_1 + 6.6666666667e-01*G11_0_2_2 + 6.6666666667e-01*G11_0_3_3;
+        A[28] = -2.5000000000e-01*G3_0_2_0 - 2.5000000000e-01*G3_0_3_1 - 2.5000000000e-01*G7_2_0_0 - 2.5000000000e-01*G7_3_0_1 + 1.3333333333e+00*G11_0_2_2 + 1.3333333333e+00*G11_0_3_3;
+        A[29] = -2.5000000000e-01*G7_2_1_0 - 2.5000000000e-01*G7_3_1_1;
+        A[30] = -2.5000000000e-01*G2_1_0_0 - 2.5000000000e-01*G2_1_1_1;
+        A[31] = 0.0000000000e+00;
+        A[32] = -2.5000000000e-01*G2_1_0_0 - 2.5000000000e-01*G2_1_1_1;
+        A[33] = -2.5000000000e-01*G3_1_2_0 - 2.5000000000e-01*G3_1_3_1;
+        A[34] = -2.5000000000e-01*G3_1_2_0 - 2.5000000000e-01*G3_1_3_1;
+        A[35] = 0.0000000000e+00;
         break;
       }
       break;
@@ -4060,118 +4060,118 @@ public:
       switch ( facet1 )
       {
       case 0:
-        A[0] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 + 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1 + 1.333333333*G8_0_0_0 + 1.333333333*G8_0_1_1;
-        A[1] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 - 0.25*G4_0_0_0 - 0.25*G4_1_0_1 + 0.6666666667*G8_0_0_0 + 0.6666666667*G8_0_1_1;
-        A[2] = -0.25*G4_0_1_0 - 0.25*G4_1_1_1;
-        A[3] = 0.25*G5_0_0_0 + 0.25*G5_0_1_0 + 0.25*G5_1_0_1 + 0.25*G5_1_1_1;
-        A[4] = 0.25*G1_0_2_0 + 0.25*G1_0_3_1 + 0.25*G1_1_2_0 + 0.25*G1_1_3_1 - 0.25*G5_0_0_0 - 0.25*G5_1_0_1 + 1.333333333*G9_0_0_2 + 1.333333333*G9_0_1_3;
-        A[5] = 0.25*G1_0_2_0 + 0.25*G1_0_3_1 + 0.25*G1_1_2_0 + 0.25*G1_1_3_1 - 0.25*G5_0_1_0 - 0.25*G5_1_1_1 + 0.6666666667*G9_0_0_2 + 0.6666666667*G9_0_1_3;
-        A[6] = -0.25*G0_0_0_0 - 0.25*G0_0_1_1 + 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1 + 0.6666666667*G8_0_0_0 + 0.6666666667*G8_0_1_1;
-        A[7] = -0.25*G0_0_0_0 - 0.25*G0_0_1_1 - 0.25*G4_0_0_0 - 0.25*G4_1_0_1 + 1.333333333*G8_0_0_0 + 1.333333333*G8_0_1_1;
-        A[8] = -0.25*G4_0_1_0 - 0.25*G4_1_1_1;
-        A[9] = 0.25*G5_0_0_0 + 0.25*G5_0_1_0 + 0.25*G5_1_0_1 + 0.25*G5_1_1_1;
-        A[10] = -0.25*G1_0_2_0 - 0.25*G1_0_3_1 - 0.25*G5_0_0_0 - 0.25*G5_1_0_1 + 0.6666666667*G9_0_0_2 + 0.6666666667*G9_0_1_3;
-        A[11] = -0.25*G1_0_2_0 - 0.25*G1_0_3_1 - 0.25*G5_0_1_0 - 0.25*G5_1_1_1 + 1.333333333*G9_0_0_2 + 1.333333333*G9_0_1_3;
-        A[12] = -0.25*G0_1_0_0 - 0.25*G0_1_1_1;
-        A[13] = -0.25*G0_1_0_0 - 0.25*G0_1_1_1;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = -0.25*G1_1_2_0 - 0.25*G1_1_3_1;
-        A[17] = -0.25*G1_1_2_0 - 0.25*G1_1_3_1;
-        A[18] = 0.25*G2_0_0_0 + 0.25*G2_0_1_1 + 0.25*G2_1_0_0 + 0.25*G2_1_1_1;
-        A[19] = 0.25*G2_0_0_0 + 0.25*G2_0_1_1 + 0.25*G2_1_0_0 + 0.25*G2_1_1_1;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0.25*G3_0_2_0 + 0.25*G3_0_3_1 + 0.25*G3_1_2_0 + 0.25*G3_1_3_1;
-        A[23] = 0.25*G3_0_2_0 + 0.25*G3_0_3_1 + 0.25*G3_1_2_0 + 0.25*G3_1_3_1;
-        A[24] = -0.25*G2_0_0_0 - 0.25*G2_0_1_1 + 0.25*G6_2_0_0 + 0.25*G6_2_1_0 + 0.25*G6_3_0_1 + 0.25*G6_3_1_1 + 1.333333333*G10_0_2_0 + 1.333333333*G10_0_3_1;
-        A[25] = -0.25*G2_0_0_0 - 0.25*G2_0_1_1 - 0.25*G6_2_0_0 - 0.25*G6_3_0_1 + 0.6666666667*G10_0_2_0 + 0.6666666667*G10_0_3_1;
-        A[26] = -0.25*G6_2_1_0 - 0.25*G6_3_1_1;
-        A[27] = 0.25*G7_2_0_0 + 0.25*G7_2_1_0 + 0.25*G7_3_0_1 + 0.25*G7_3_1_1;
-        A[28] = -0.25*G3_0_2_0 - 0.25*G3_0_3_1 - 0.25*G7_2_0_0 - 0.25*G7_3_0_1 + 1.333333333*G11_0_2_2 + 1.333333333*G11_0_3_3;
-        A[29] = -0.25*G3_0_2_0 - 0.25*G3_0_3_1 - 0.25*G7_2_1_0 - 0.25*G7_3_1_1 + 0.6666666667*G11_0_2_2 + 0.6666666667*G11_0_3_3;
-        A[30] = -0.25*G2_1_0_0 - 0.25*G2_1_1_1 + 0.25*G6_2_0_0 + 0.25*G6_2_1_0 + 0.25*G6_3_0_1 + 0.25*G6_3_1_1 + 0.6666666667*G10_0_2_0 + 0.6666666667*G10_0_3_1;
-        A[31] = -0.25*G2_1_0_0 - 0.25*G2_1_1_1 - 0.25*G6_2_0_0 - 0.25*G6_3_0_1 + 1.333333333*G10_0_2_0 + 1.333333333*G10_0_3_1;
-        A[32] = -0.25*G6_2_1_0 - 0.25*G6_3_1_1;
-        A[33] = 0.25*G7_2_0_0 + 0.25*G7_2_1_0 + 0.25*G7_3_0_1 + 0.25*G7_3_1_1;
-        A[34] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1 - 0.25*G7_2_0_0 - 0.25*G7_3_0_1 + 0.6666666667*G11_0_2_2 + 0.6666666667*G11_0_3_3;
-        A[35] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1 - 0.25*G7_2_1_0 - 0.25*G7_3_1_1 + 1.333333333*G11_0_2_2 + 1.333333333*G11_0_3_3;
+        A[0] = 2.5000000000e-01*G0_0_0_0 + 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G0_1_0_0 + 2.5000000000e-01*G0_1_1_1 + 2.5000000000e-01*G4_0_0_0 + 2.5000000000e-01*G4_0_1_0 + 2.5000000000e-01*G4_1_0_1 + 2.5000000000e-01*G4_1_1_1 + 1.3333333333e+00*G8_0_0_0 + 1.3333333333e+00*G8_0_1_1;
+        A[1] = 2.5000000000e-01*G0_0_0_0 + 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G0_1_0_0 + 2.5000000000e-01*G0_1_1_1 - 2.5000000000e-01*G4_0_0_0 - 2.5000000000e-01*G4_1_0_1 + 6.6666666667e-01*G8_0_0_0 + 6.6666666667e-01*G8_0_1_1;
+        A[2] = -2.5000000000e-01*G4_0_1_0 - 2.5000000000e-01*G4_1_1_1;
+        A[3] = 2.5000000000e-01*G5_0_0_0 + 2.5000000000e-01*G5_0_1_0 + 2.5000000000e-01*G5_1_0_1 + 2.5000000000e-01*G5_1_1_1;
+        A[4] = 2.5000000000e-01*G1_0_2_0 + 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G1_1_2_0 + 2.5000000000e-01*G1_1_3_1 - 2.5000000000e-01*G5_0_0_0 - 2.5000000000e-01*G5_1_0_1 + 1.3333333333e+00*G9_0_0_2 + 1.3333333333e+00*G9_0_1_3;
+        A[5] = 2.5000000000e-01*G1_0_2_0 + 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G1_1_2_0 + 2.5000000000e-01*G1_1_3_1 - 2.5000000000e-01*G5_0_1_0 - 2.5000000000e-01*G5_1_1_1 + 6.6666666667e-01*G9_0_0_2 + 6.6666666667e-01*G9_0_1_3;
+        A[6] = -2.5000000000e-01*G0_0_0_0 - 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G4_0_0_0 + 2.5000000000e-01*G4_0_1_0 + 2.5000000000e-01*G4_1_0_1 + 2.5000000000e-01*G4_1_1_1 + 6.6666666667e-01*G8_0_0_0 + 6.6666666667e-01*G8_0_1_1;
+        A[7] = -2.5000000000e-01*G0_0_0_0 - 2.5000000000e-01*G0_0_1_1 - 2.5000000000e-01*G4_0_0_0 - 2.5000000000e-01*G4_1_0_1 + 1.3333333333e+00*G8_0_0_0 + 1.3333333333e+00*G8_0_1_1;
+        A[8] = -2.5000000000e-01*G4_0_1_0 - 2.5000000000e-01*G4_1_1_1;
+        A[9] = 2.5000000000e-01*G5_0_0_0 + 2.5000000000e-01*G5_0_1_0 + 2.5000000000e-01*G5_1_0_1 + 2.5000000000e-01*G5_1_1_1;
+        A[10] = -2.5000000000e-01*G1_0_2_0 - 2.5000000000e-01*G1_0_3_1 - 2.5000000000e-01*G5_0_0_0 - 2.5000000000e-01*G5_1_0_1 + 6.6666666667e-01*G9_0_0_2 + 6.6666666667e-01*G9_0_1_3;
+        A[11] = -2.5000000000e-01*G1_0_2_0 - 2.5000000000e-01*G1_0_3_1 - 2.5000000000e-01*G5_0_1_0 - 2.5000000000e-01*G5_1_1_1 + 1.3333333333e+00*G9_0_0_2 + 1.3333333333e+00*G9_0_1_3;
+        A[12] = -2.5000000000e-01*G0_1_0_0 - 2.5000000000e-01*G0_1_1_1;
+        A[13] = -2.5000000000e-01*G0_1_0_0 - 2.5000000000e-01*G0_1_1_1;
+        A[14] = 0.0000000000e+00;
+        A[15] = 0.0000000000e+00;
+        A[16] = -2.5000000000e-01*G1_1_2_0 - 2.5000000000e-01*G1_1_3_1;
+        A[17] = -2.5000000000e-01*G1_1_2_0 - 2.5000000000e-01*G1_1_3_1;
+        A[18] = 2.5000000000e-01*G2_0_0_0 + 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G2_1_0_0 + 2.5000000000e-01*G2_1_1_1;
+        A[19] = 2.5000000000e-01*G2_0_0_0 + 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G2_1_0_0 + 2.5000000000e-01*G2_1_1_1;
+        A[20] = 0.0000000000e+00;
+        A[21] = 0.0000000000e+00;
+        A[22] = 2.5000000000e-01*G3_0_2_0 + 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G3_1_2_0 + 2.5000000000e-01*G3_1_3_1;
+        A[23] = 2.5000000000e-01*G3_0_2_0 + 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G3_1_2_0 + 2.5000000000e-01*G3_1_3_1;
+        A[24] = -2.5000000000e-01*G2_0_0_0 - 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G6_2_0_0 + 2.5000000000e-01*G6_2_1_0 + 2.5000000000e-01*G6_3_0_1 + 2.5000000000e-01*G6_3_1_1 + 1.3333333333e+00*G10_0_2_0 + 1.3333333333e+00*G10_0_3_1;
+        A[25] = -2.5000000000e-01*G2_0_0_0 - 2.5000000000e-01*G2_0_1_1 - 2.5000000000e-01*G6_2_0_0 - 2.5000000000e-01*G6_3_0_1 + 6.6666666667e-01*G10_0_2_0 + 6.6666666667e-01*G10_0_3_1;
+        A[26] = -2.5000000000e-01*G6_2_1_0 - 2.5000000000e-01*G6_3_1_1;
+        A[27] = 2.5000000000e-01*G7_2_0_0 + 2.5000000000e-01*G7_2_1_0 + 2.5000000000e-01*G7_3_0_1 + 2.5000000000e-01*G7_3_1_1;
+        A[28] = -2.5000000000e-01*G3_0_2_0 - 2.5000000000e-01*G3_0_3_1 - 2.5000000000e-01*G7_2_0_0 - 2.5000000000e-01*G7_3_0_1 + 1.3333333333e+00*G11_0_2_2 + 1.3333333333e+00*G11_0_3_3;
+        A[29] = -2.5000000000e-01*G3_0_2_0 - 2.5000000000e-01*G3_0_3_1 - 2.5000000000e-01*G7_2_1_0 - 2.5000000000e-01*G7_3_1_1 + 6.6666666667e-01*G11_0_2_2 + 6.6666666667e-01*G11_0_3_3;
+        A[30] = -2.5000000000e-01*G2_1_0_0 - 2.5000000000e-01*G2_1_1_1 + 2.5000000000e-01*G6_2_0_0 + 2.5000000000e-01*G6_2_1_0 + 2.5000000000e-01*G6_3_0_1 + 2.5000000000e-01*G6_3_1_1 + 6.6666666667e-01*G10_0_2_0 + 6.6666666667e-01*G10_0_3_1;
+        A[31] = -2.5000000000e-01*G2_1_0_0 - 2.5000000000e-01*G2_1_1_1 - 2.5000000000e-01*G6_2_0_0 - 2.5000000000e-01*G6_3_0_1 + 1.3333333333e+00*G10_0_2_0 + 1.3333333333e+00*G10_0_3_1;
+        A[32] = -2.5000000000e-01*G6_2_1_0 - 2.5000000000e-01*G6_3_1_1;
+        A[33] = 2.5000000000e-01*G7_2_0_0 + 2.5000000000e-01*G7_2_1_0 + 2.5000000000e-01*G7_3_0_1 + 2.5000000000e-01*G7_3_1_1;
+        A[34] = -2.5000000000e-01*G3_1_2_0 - 2.5000000000e-01*G3_1_3_1 - 2.5000000000e-01*G7_2_0_0 - 2.5000000000e-01*G7_3_0_1 + 6.6666666667e-01*G11_0_2_2 + 6.6666666667e-01*G11_0_3_3;
+        A[35] = -2.5000000000e-01*G3_1_2_0 - 2.5000000000e-01*G3_1_3_1 - 2.5000000000e-01*G7_2_1_0 - 2.5000000000e-01*G7_3_1_1 + 1.3333333333e+00*G11_0_2_2 + 1.3333333333e+00*G11_0_3_3;
         break;
       case 1:
-        A[0] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 + 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1 + 1.333333333*G8_0_0_0 + 1.333333333*G8_0_1_1;
-        A[1] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 - 0.25*G4_0_0_0 - 0.25*G4_1_0_1 + 0.6666666667*G8_0_0_0 + 0.6666666667*G8_0_1_1;
-        A[2] = -0.25*G4_0_1_0 - 0.25*G4_1_1_1;
-        A[3] = 0.25*G1_0_2_0 + 0.25*G1_0_3_1 + 0.25*G1_1_2_0 + 0.25*G1_1_3_1 + 0.25*G5_0_0_0 + 0.25*G5_0_1_0 + 0.25*G5_1_0_1 + 0.25*G5_1_1_1 + 1.333333333*G9_0_0_2 + 1.333333333*G9_0_1_3;
-        A[4] = -0.25*G5_0_0_0 - 0.25*G5_1_0_1;
-        A[5] = 0.25*G1_0_2_0 + 0.25*G1_0_3_1 + 0.25*G1_1_2_0 + 0.25*G1_1_3_1 - 0.25*G5_0_1_0 - 0.25*G5_1_1_1 + 0.6666666667*G9_0_0_2 + 0.6666666667*G9_0_1_3;
-        A[6] = -0.25*G0_0_0_0 - 0.25*G0_0_1_1 + 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1 + 0.6666666667*G8_0_0_0 + 0.6666666667*G8_0_1_1;
-        A[7] = -0.25*G0_0_0_0 - 0.25*G0_0_1_1 - 0.25*G4_0_0_0 - 0.25*G4_1_0_1 + 1.333333333*G8_0_0_0 + 1.333333333*G8_0_1_1;
-        A[8] = -0.25*G4_0_1_0 - 0.25*G4_1_1_1;
-        A[9] = -0.25*G1_0_2_0 - 0.25*G1_0_3_1 + 0.25*G5_0_0_0 + 0.25*G5_0_1_0 + 0.25*G5_1_0_1 + 0.25*G5_1_1_1 + 0.6666666667*G9_0_0_2 + 0.6666666667*G9_0_1_3;
-        A[10] = -0.25*G5_0_0_0 - 0.25*G5_1_0_1;
-        A[11] = -0.25*G1_0_2_0 - 0.25*G1_0_3_1 - 0.25*G5_0_1_0 - 0.25*G5_1_1_1 + 1.333333333*G9_0_0_2 + 1.333333333*G9_0_1_3;
-        A[12] = -0.25*G0_1_0_0 - 0.25*G0_1_1_1;
-        A[13] = -0.25*G0_1_0_0 - 0.25*G0_1_1_1;
-        A[14] = 0;
-        A[15] = -0.25*G1_1_2_0 - 0.25*G1_1_3_1;
-        A[16] = 0;
-        A[17] = -0.25*G1_1_2_0 - 0.25*G1_1_3_1;
-        A[18] = 0.25*G2_0_0_0 + 0.25*G2_0_1_1 + 0.25*G2_1_0_0 + 0.25*G2_1_1_1 + 0.25*G6_2_0_0 + 0.25*G6_2_1_0 + 0.25*G6_3_0_1 + 0.25*G6_3_1_1 + 1.333333333*G10_0_2_0 + 1.333333333*G10_0_3_1;
-        A[19] = 0.25*G2_0_0_0 + 0.25*G2_0_1_1 + 0.25*G2_1_0_0 + 0.25*G2_1_1_1 - 0.25*G6_2_0_0 - 0.25*G6_3_0_1 + 0.6666666667*G10_0_2_0 + 0.6666666667*G10_0_3_1;
-        A[20] = -0.25*G6_2_1_0 - 0.25*G6_3_1_1;
-        A[21] = 0.25*G3_0_2_0 + 0.25*G3_0_3_1 + 0.25*G3_1_2_0 + 0.25*G3_1_3_1 + 0.25*G7_2_0_0 + 0.25*G7_2_1_0 + 0.25*G7_3_0_1 + 0.25*G7_3_1_1 + 1.333333333*G11_0_2_2 + 1.333333333*G11_0_3_3;
-        A[22] = -0.25*G7_2_0_0 - 0.25*G7_3_0_1;
-        A[23] = 0.25*G3_0_2_0 + 0.25*G3_0_3_1 + 0.25*G3_1_2_0 + 0.25*G3_1_3_1 - 0.25*G7_2_1_0 - 0.25*G7_3_1_1 + 0.6666666667*G11_0_2_2 + 0.6666666667*G11_0_3_3;
-        A[24] = -0.25*G2_0_0_0 - 0.25*G2_0_1_1;
-        A[25] = -0.25*G2_0_0_0 - 0.25*G2_0_1_1;
-        A[26] = 0;
-        A[27] = -0.25*G3_0_2_0 - 0.25*G3_0_3_1;
-        A[28] = 0;
-        A[29] = -0.25*G3_0_2_0 - 0.25*G3_0_3_1;
-        A[30] = -0.25*G2_1_0_0 - 0.25*G2_1_1_1 + 0.25*G6_2_0_0 + 0.25*G6_2_1_0 + 0.25*G6_3_0_1 + 0.25*G6_3_1_1 + 0.6666666667*G10_0_2_0 + 0.6666666667*G10_0_3_1;
-        A[31] = -0.25*G2_1_0_0 - 0.25*G2_1_1_1 - 0.25*G6_2_0_0 - 0.25*G6_3_0_1 + 1.333333333*G10_0_2_0 + 1.333333333*G10_0_3_1;
-        A[32] = -0.25*G6_2_1_0 - 0.25*G6_3_1_1;
-        A[33] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1 + 0.25*G7_2_0_0 + 0.25*G7_2_1_0 + 0.25*G7_3_0_1 + 0.25*G7_3_1_1 + 0.6666666667*G11_0_2_2 + 0.6666666667*G11_0_3_3;
-        A[34] = -0.25*G7_2_0_0 - 0.25*G7_3_0_1;
-        A[35] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1 - 0.25*G7_2_1_0 - 0.25*G7_3_1_1 + 1.333333333*G11_0_2_2 + 1.333333333*G11_0_3_3;
+        A[0] = 2.5000000000e-01*G0_0_0_0 + 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G0_1_0_0 + 2.5000000000e-01*G0_1_1_1 + 2.5000000000e-01*G4_0_0_0 + 2.5000000000e-01*G4_0_1_0 + 2.5000000000e-01*G4_1_0_1 + 2.5000000000e-01*G4_1_1_1 + 1.3333333333e+00*G8_0_0_0 + 1.3333333333e+00*G8_0_1_1;
+        A[1] = 2.5000000000e-01*G0_0_0_0 + 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G0_1_0_0 + 2.5000000000e-01*G0_1_1_1 - 2.5000000000e-01*G4_0_0_0 - 2.5000000000e-01*G4_1_0_1 + 6.6666666667e-01*G8_0_0_0 + 6.6666666667e-01*G8_0_1_1;
+        A[2] = -2.5000000000e-01*G4_0_1_0 - 2.5000000000e-01*G4_1_1_1;
+        A[3] = 2.5000000000e-01*G1_0_2_0 + 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G1_1_2_0 + 2.5000000000e-01*G1_1_3_1 + 2.5000000000e-01*G5_0_0_0 + 2.5000000000e-01*G5_0_1_0 + 2.5000000000e-01*G5_1_0_1 + 2.5000000000e-01*G5_1_1_1 + 1.3333333333e+00*G9_0_0_2 + 1.3333333333e+00*G9_0_1_3;
+        A[4] = -2.5000000000e-01*G5_0_0_0 - 2.5000000000e-01*G5_1_0_1;
+        A[5] = 2.5000000000e-01*G1_0_2_0 + 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G1_1_2_0 + 2.5000000000e-01*G1_1_3_1 - 2.5000000000e-01*G5_0_1_0 - 2.5000000000e-01*G5_1_1_1 + 6.6666666667e-01*G9_0_0_2 + 6.6666666667e-01*G9_0_1_3;
+        A[6] = -2.5000000000e-01*G0_0_0_0 - 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G4_0_0_0 + 2.5000000000e-01*G4_0_1_0 + 2.5000000000e-01*G4_1_0_1 + 2.5000000000e-01*G4_1_1_1 + 6.6666666667e-01*G8_0_0_0 + 6.6666666667e-01*G8_0_1_1;
+        A[7] = -2.5000000000e-01*G0_0_0_0 - 2.5000000000e-01*G0_0_1_1 - 2.5000000000e-01*G4_0_0_0 - 2.5000000000e-01*G4_1_0_1 + 1.3333333333e+00*G8_0_0_0 + 1.3333333333e+00*G8_0_1_1;
+        A[8] = -2.5000000000e-01*G4_0_1_0 - 2.5000000000e-01*G4_1_1_1;
+        A[9] = -2.5000000000e-01*G1_0_2_0 - 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G5_0_0_0 + 2.5000000000e-01*G5_0_1_0 + 2.5000000000e-01*G5_1_0_1 + 2.5000000000e-01*G5_1_1_1 + 6.6666666667e-01*G9_0_0_2 + 6.6666666667e-01*G9_0_1_3;
+        A[10] = -2.5000000000e-01*G5_0_0_0 - 2.5000000000e-01*G5_1_0_1;
+        A[11] = -2.5000000000e-01*G1_0_2_0 - 2.5000000000e-01*G1_0_3_1 - 2.5000000000e-01*G5_0_1_0 - 2.5000000000e-01*G5_1_1_1 + 1.3333333333e+00*G9_0_0_2 + 1.3333333333e+00*G9_0_1_3;
+        A[12] = -2.5000000000e-01*G0_1_0_0 - 2.5000000000e-01*G0_1_1_1;
+        A[13] = -2.5000000000e-01*G0_1_0_0 - 2.5000000000e-01*G0_1_1_1;
+        A[14] = 0.0000000000e+00;
+        A[15] = -2.5000000000e-01*G1_1_2_0 - 2.5000000000e-01*G1_1_3_1;
+        A[16] = 0.0000000000e+00;
+        A[17] = -2.5000000000e-01*G1_1_2_0 - 2.5000000000e-01*G1_1_3_1;
+        A[18] = 2.5000000000e-01*G2_0_0_0 + 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G2_1_0_0 + 2.5000000000e-01*G2_1_1_1 + 2.5000000000e-01*G6_2_0_0 + 2.5000000000e-01*G6_2_1_0 + 2.5000000000e-01*G6_3_0_1 + 2.5000000000e-01*G6_3_1_1 + 1.3333333333e+00*G10_0_2_0 + 1.3333333333e+00*G10_0_3_1;
+        A[19] = 2.5000000000e-01*G2_0_0_0 + 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G2_1_0_0 + 2.5000000000e-01*G2_1_1_1 - 2.5000000000e-01*G6_2_0_0 - 2.5000000000e-01*G6_3_0_1 + 6.6666666667e-01*G10_0_2_0 + 6.6666666667e-01*G10_0_3_1;
+        A[20] = -2.5000000000e-01*G6_2_1_0 - 2.5000000000e-01*G6_3_1_1;
+        A[21] = 2.5000000000e-01*G3_0_2_0 + 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G3_1_2_0 + 2.5000000000e-01*G3_1_3_1 + 2.5000000000e-01*G7_2_0_0 + 2.5000000000e-01*G7_2_1_0 + 2.5000000000e-01*G7_3_0_1 + 2.5000000000e-01*G7_3_1_1 + 1.3333333333e+00*G11_0_2_2 + 1.3333333333e+00*G11_0_3_3;
+        A[22] = -2.5000000000e-01*G7_2_0_0 - 2.5000000000e-01*G7_3_0_1;
+        A[23] = 2.5000000000e-01*G3_0_2_0 + 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G3_1_2_0 + 2.5000000000e-01*G3_1_3_1 - 2.5000000000e-01*G7_2_1_0 - 2.5000000000e-01*G7_3_1_1 + 6.6666666667e-01*G11_0_2_2 + 6.6666666667e-01*G11_0_3_3;
+        A[24] = -2.5000000000e-01*G2_0_0_0 - 2.5000000000e-01*G2_0_1_1;
+        A[25] = -2.5000000000e-01*G2_0_0_0 - 2.5000000000e-01*G2_0_1_1;
+        A[26] = 0.0000000000e+00;
+        A[27] = -2.5000000000e-01*G3_0_2_0 - 2.5000000000e-01*G3_0_3_1;
+        A[28] = 0.0000000000e+00;
+        A[29] = -2.5000000000e-01*G3_0_2_0 - 2.5000000000e-01*G3_0_3_1;
+        A[30] = -2.5000000000e-01*G2_1_0_0 - 2.5000000000e-01*G2_1_1_1 + 2.5000000000e-01*G6_2_0_0 + 2.5000000000e-01*G6_2_1_0 + 2.5000000000e-01*G6_3_0_1 + 2.5000000000e-01*G6_3_1_1 + 6.6666666667e-01*G10_0_2_0 + 6.6666666667e-01*G10_0_3_1;
+        A[31] = -2.5000000000e-01*G2_1_0_0 - 2.5000000000e-01*G2_1_1_1 - 2.5000000000e-01*G6_2_0_0 - 2.5000000000e-01*G6_3_0_1 + 1.3333333333e+00*G10_0_2_0 + 1.3333333333e+00*G10_0_3_1;
+        A[32] = -2.5000000000e-01*G6_2_1_0 - 2.5000000000e-01*G6_3_1_1;
+        A[33] = -2.5000000000e-01*G3_1_2_0 - 2.5000000000e-01*G3_1_3_1 + 2.5000000000e-01*G7_2_0_0 + 2.5000000000e-01*G7_2_1_0 + 2.5000000000e-01*G7_3_0_1 + 2.5000000000e-01*G7_3_1_1 + 6.6666666667e-01*G11_0_2_2 + 6.6666666667e-01*G11_0_3_3;
+        A[34] = -2.5000000000e-01*G7_2_0_0 - 2.5000000000e-01*G7_3_0_1;
+        A[35] = -2.5000000000e-01*G3_1_2_0 - 2.5000000000e-01*G3_1_3_1 - 2.5000000000e-01*G7_2_1_0 - 2.5000000000e-01*G7_3_1_1 + 1.3333333333e+00*G11_0_2_2 + 1.3333333333e+00*G11_0_3_3;
         break;
       case 2:
-        A[0] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 + 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1 + 1.333333333*G8_0_0_0 + 1.333333333*G8_0_1_1;
-        A[1] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 - 0.25*G4_0_0_0 - 0.25*G4_1_0_1 + 0.6666666667*G8_0_0_0 + 0.6666666667*G8_0_1_1;
-        A[2] = -0.25*G4_0_1_0 - 0.25*G4_1_1_1;
-        A[3] = 0.25*G1_0_2_0 + 0.25*G1_0_3_1 + 0.25*G1_1_2_0 + 0.25*G1_1_3_1 + 0.25*G5_0_0_0 + 0.25*G5_0_1_0 + 0.25*G5_1_0_1 + 0.25*G5_1_1_1 + 1.333333333*G9_0_0_2 + 1.333333333*G9_0_1_3;
-        A[4] = 0.25*G1_0_2_0 + 0.25*G1_0_3_1 + 0.25*G1_1_2_0 + 0.25*G1_1_3_1 - 0.25*G5_0_0_0 - 0.25*G5_1_0_1 + 0.6666666667*G9_0_0_2 + 0.6666666667*G9_0_1_3;
-        A[5] = -0.25*G5_0_1_0 - 0.25*G5_1_1_1;
-        A[6] = -0.25*G0_0_0_0 - 0.25*G0_0_1_1 + 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1 + 0.6666666667*G8_0_0_0 + 0.6666666667*G8_0_1_1;
-        A[7] = -0.25*G0_0_0_0 - 0.25*G0_0_1_1 - 0.25*G4_0_0_0 - 0.25*G4_1_0_1 + 1.333333333*G8_0_0_0 + 1.333333333*G8_0_1_1;
-        A[8] = -0.25*G4_0_1_0 - 0.25*G4_1_1_1;
-        A[9] = -0.25*G1_0_2_0 - 0.25*G1_0_3_1 + 0.25*G5_0_0_0 + 0.25*G5_0_1_0 + 0.25*G5_1_0_1 + 0.25*G5_1_1_1 + 0.6666666667*G9_0_0_2 + 0.6666666667*G9_0_1_3;
-        A[10] = -0.25*G1_0_2_0 - 0.25*G1_0_3_1 - 0.25*G5_0_0_0 - 0.25*G5_1_0_1 + 1.333333333*G9_0_0_2 + 1.333333333*G9_0_1_3;
-        A[11] = -0.25*G5_0_1_0 - 0.25*G5_1_1_1;
-        A[12] = -0.25*G0_1_0_0 - 0.25*G0_1_1_1;
-        A[13] = -0.25*G0_1_0_0 - 0.25*G0_1_1_1;
-        A[14] = 0;
-        A[15] = -0.25*G1_1_2_0 - 0.25*G1_1_3_1;
-        A[16] = -0.25*G1_1_2_0 - 0.25*G1_1_3_1;
-        A[17] = 0;
-        A[18] = 0.25*G2_0_0_0 + 0.25*G2_0_1_1 + 0.25*G2_1_0_0 + 0.25*G2_1_1_1 + 0.25*G6_2_0_0 + 0.25*G6_2_1_0 + 0.25*G6_3_0_1 + 0.25*G6_3_1_1 + 1.333333333*G10_0_2_0 + 1.333333333*G10_0_3_1;
-        A[19] = 0.25*G2_0_0_0 + 0.25*G2_0_1_1 + 0.25*G2_1_0_0 + 0.25*G2_1_1_1 - 0.25*G6_2_0_0 - 0.25*G6_3_0_1 + 0.6666666667*G10_0_2_0 + 0.6666666667*G10_0_3_1;
-        A[20] = -0.25*G6_2_1_0 - 0.25*G6_3_1_1;
-        A[21] = 0.25*G3_0_2_0 + 0.25*G3_0_3_1 + 0.25*G3_1_2_0 + 0.25*G3_1_3_1 + 0.25*G7_2_0_0 + 0.25*G7_2_1_0 + 0.25*G7_3_0_1 + 0.25*G7_3_1_1 + 1.333333333*G11_0_2_2 + 1.333333333*G11_0_3_3;
-        A[22] = 0.25*G3_0_2_0 + 0.25*G3_0_3_1 + 0.25*G3_1_2_0 + 0.25*G3_1_3_1 - 0.25*G7_2_0_0 - 0.25*G7_3_0_1 + 0.6666666667*G11_0_2_2 + 0.6666666667*G11_0_3_3;
-        A[23] = -0.25*G7_2_1_0 - 0.25*G7_3_1_1;
-        A[24] = -0.25*G2_0_0_0 - 0.25*G2_0_1_1 + 0.25*G6_2_0_0 + 0.25*G6_2_1_0 + 0.25*G6_3_0_1 + 0.25*G6_3_1_1 + 0.6666666667*G10_0_2_0 + 0.6666666667*G10_0_3_1;
-        A[25] = -0.25*G2_0_0_0 - 0.25*G2_0_1_1 - 0.25*G6_2_0_0 - 0.25*G6_3_0_1 + 1.333333333*G10_0_2_0 + 1.333333333*G10_0_3_1;
-        A[26] = -0.25*G6_2_1_0 - 0.25*G6_3_1_1;
-        A[27] = -0.25*G3_0_2_0 - 0.25*G3_0_3_1 + 0.25*G7_2_0_0 + 0.25*G7_2_1_0 + 0.25*G7_3_0_1 + 0.25*G7_3_1_1 + 0.6666666667*G11_0_2_2 + 0.6666666667*G11_0_3_3;
-        A[28] = -0.25*G3_0_2_0 - 0.25*G3_0_3_1 - 0.25*G7_2_0_0 - 0.25*G7_3_0_1 + 1.333333333*G11_0_2_2 + 1.333333333*G11_0_3_3;
-        A[29] = -0.25*G7_2_1_0 - 0.25*G7_3_1_1;
-        A[30] = -0.25*G2_1_0_0 - 0.25*G2_1_1_1;
-        A[31] = -0.25*G2_1_0_0 - 0.25*G2_1_1_1;
-        A[32] = 0;
-        A[33] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1;
-        A[34] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1;
-        A[35] = 0;
+        A[0] = 2.5000000000e-01*G0_0_0_0 + 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G0_1_0_0 + 2.5000000000e-01*G0_1_1_1 + 2.5000000000e-01*G4_0_0_0 + 2.5000000000e-01*G4_0_1_0 + 2.5000000000e-01*G4_1_0_1 + 2.5000000000e-01*G4_1_1_1 + 1.3333333333e+00*G8_0_0_0 + 1.3333333333e+00*G8_0_1_1;
+        A[1] = 2.5000000000e-01*G0_0_0_0 + 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G0_1_0_0 + 2.5000000000e-01*G0_1_1_1 - 2.5000000000e-01*G4_0_0_0 - 2.5000000000e-01*G4_1_0_1 + 6.6666666667e-01*G8_0_0_0 + 6.6666666667e-01*G8_0_1_1;
+        A[2] = -2.5000000000e-01*G4_0_1_0 - 2.5000000000e-01*G4_1_1_1;
+        A[3] = 2.5000000000e-01*G1_0_2_0 + 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G1_1_2_0 + 2.5000000000e-01*G1_1_3_1 + 2.5000000000e-01*G5_0_0_0 + 2.5000000000e-01*G5_0_1_0 + 2.5000000000e-01*G5_1_0_1 + 2.5000000000e-01*G5_1_1_1 + 1.3333333333e+00*G9_0_0_2 + 1.3333333333e+00*G9_0_1_3;
+        A[4] = 2.5000000000e-01*G1_0_2_0 + 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G1_1_2_0 + 2.5000000000e-01*G1_1_3_1 - 2.5000000000e-01*G5_0_0_0 - 2.5000000000e-01*G5_1_0_1 + 6.6666666667e-01*G9_0_0_2 + 6.6666666667e-01*G9_0_1_3;
+        A[5] = -2.5000000000e-01*G5_0_1_0 - 2.5000000000e-01*G5_1_1_1;
+        A[6] = -2.5000000000e-01*G0_0_0_0 - 2.5000000000e-01*G0_0_1_1 + 2.5000000000e-01*G4_0_0_0 + 2.5000000000e-01*G4_0_1_0 + 2.5000000000e-01*G4_1_0_1 + 2.5000000000e-01*G4_1_1_1 + 6.6666666667e-01*G8_0_0_0 + 6.6666666667e-01*G8_0_1_1;
+        A[7] = -2.5000000000e-01*G0_0_0_0 - 2.5000000000e-01*G0_0_1_1 - 2.5000000000e-01*G4_0_0_0 - 2.5000000000e-01*G4_1_0_1 + 1.3333333333e+00*G8_0_0_0 + 1.3333333333e+00*G8_0_1_1;
+        A[8] = -2.5000000000e-01*G4_0_1_0 - 2.5000000000e-01*G4_1_1_1;
+        A[9] = -2.5000000000e-01*G1_0_2_0 - 2.5000000000e-01*G1_0_3_1 + 2.5000000000e-01*G5_0_0_0 + 2.5000000000e-01*G5_0_1_0 + 2.5000000000e-01*G5_1_0_1 + 2.5000000000e-01*G5_1_1_1 + 6.6666666667e-01*G9_0_0_2 + 6.6666666667e-01*G9_0_1_3;
+        A[10] = -2.5000000000e-01*G1_0_2_0 - 2.5000000000e-01*G1_0_3_1 - 2.5000000000e-01*G5_0_0_0 - 2.5000000000e-01*G5_1_0_1 + 1.3333333333e+00*G9_0_0_2 + 1.3333333333e+00*G9_0_1_3;
+        A[11] = -2.5000000000e-01*G5_0_1_0 - 2.5000000000e-01*G5_1_1_1;
+        A[12] = -2.5000000000e-01*G0_1_0_0 - 2.5000000000e-01*G0_1_1_1;
+        A[13] = -2.5000000000e-01*G0_1_0_0 - 2.5000000000e-01*G0_1_1_1;
+        A[14] = 0.0000000000e+00;
+        A[15] = -2.5000000000e-01*G1_1_2_0 - 2.5000000000e-01*G1_1_3_1;
+        A[16] = -2.5000000000e-01*G1_1_2_0 - 2.5000000000e-01*G1_1_3_1;
+        A[17] = 0.0000000000e+00;
+        A[18] = 2.5000000000e-01*G2_0_0_0 + 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G2_1_0_0 + 2.5000000000e-01*G2_1_1_1 + 2.5000000000e-01*G6_2_0_0 + 2.5000000000e-01*G6_2_1_0 + 2.5000000000e-01*G6_3_0_1 + 2.5000000000e-01*G6_3_1_1 + 1.3333333333e+00*G10_0_2_0 + 1.3333333333e+00*G10_0_3_1;
+        A[19] = 2.5000000000e-01*G2_0_0_0 + 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G2_1_0_0 + 2.5000000000e-01*G2_1_1_1 - 2.5000000000e-01*G6_2_0_0 - 2.5000000000e-01*G6_3_0_1 + 6.6666666667e-01*G10_0_2_0 + 6.6666666667e-01*G10_0_3_1;
+        A[20] = -2.5000000000e-01*G6_2_1_0 - 2.5000000000e-01*G6_3_1_1;
+        A[21] = 2.5000000000e-01*G3_0_2_0 + 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G3_1_2_0 + 2.5000000000e-01*G3_1_3_1 + 2.5000000000e-01*G7_2_0_0 + 2.5000000000e-01*G7_2_1_0 + 2.5000000000e-01*G7_3_0_1 + 2.5000000000e-01*G7_3_1_1 + 1.3333333333e+00*G11_0_2_2 + 1.3333333333e+00*G11_0_3_3;
+        A[22] = 2.5000000000e-01*G3_0_2_0 + 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G3_1_2_0 + 2.5000000000e-01*G3_1_3_1 - 2.5000000000e-01*G7_2_0_0 - 2.5000000000e-01*G7_3_0_1 + 6.6666666667e-01*G11_0_2_2 + 6.6666666667e-01*G11_0_3_3;
+        A[23] = -2.5000000000e-01*G7_2_1_0 - 2.5000000000e-01*G7_3_1_1;
+        A[24] = -2.5000000000e-01*G2_0_0_0 - 2.5000000000e-01*G2_0_1_1 + 2.5000000000e-01*G6_2_0_0 + 2.5000000000e-01*G6_2_1_0 + 2.5000000000e-01*G6_3_0_1 + 2.5000000000e-01*G6_3_1_1 + 6.6666666667e-01*G10_0_2_0 + 6.6666666667e-01*G10_0_3_1;
+        A[25] = -2.5000000000e-01*G2_0_0_0 - 2.5000000000e-01*G2_0_1_1 - 2.5000000000e-01*G6_2_0_0 - 2.5000000000e-01*G6_3_0_1 + 1.3333333333e+00*G10_0_2_0 + 1.3333333333e+00*G10_0_3_1;
+        A[26] = -2.5000000000e-01*G6_2_1_0 - 2.5000000000e-01*G6_3_1_1;
+        A[27] = -2.5000000000e-01*G3_0_2_0 - 2.5000000000e-01*G3_0_3_1 + 2.5000000000e-01*G7_2_0_0 + 2.5000000000e-01*G7_2_1_0 + 2.5000000000e-01*G7_3_0_1 + 2.5000000000e-01*G7_3_1_1 + 6.6666666667e-01*G11_0_2_2 + 6.6666666667e-01*G11_0_3_3;
+        A[28] = -2.5000000000e-01*G3_0_2_0 - 2.5000000000e-01*G3_0_3_1 - 2.5000000000e-01*G7_2_0_0 - 2.5000000000e-01*G7_3_0_1 + 1.3333333333e+00*G11_0_2_2 + 1.3333333333e+00*G11_0_3_3;
+        A[29] = -2.5000000000e-01*G7_2_1_0 - 2.5000000000e-01*G7_3_1_1;
+        A[30] = -2.5000000000e-01*G2_1_0_0 - 2.5000000000e-01*G2_1_1_1;
+        A[31] = -2.5000000000e-01*G2_1_0_0 - 2.5000000000e-01*G2_1_1_1;
+        A[32] = 0.0000000000e+00;
+        A[33] = -2.5000000000e-01*G3_1_2_0 - 2.5000000000e-01*G3_1_3_1;
+        A[34] = -2.5000000000e-01*G3_1_2_0 - 2.5000000000e-01*G3_1_3_1;
+        A[35] = 0.0000000000e+00;
         break;
       }
       break;
@@ -4386,41 +4386,41 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-09)
+    if (std::abs(y - 1.0) < 1.0000000000e-09)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
     y = 2.0*y - 1.0;
     
     // Reset values
-    *values = 0;
+    *values = 0.0000000000e+00;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1;
+    const double scalings_y_0 = 1.0000000000e+00;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1;
+    const double psitilde_a_0 = 1.0000000000e+00;
     const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_0_0 = 1.0000000000e+00;
+    const double psitilde_bs_0_1 = 1.5000000000e+00*y + 5.0000000000e-01;
+    const double psitilde_bs_1_0 = 1.0000000000e+00;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050808*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.7320508076e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.4714045208, -0.2886751346, -0.1666666667},
-    {0.4714045208, 0.2886751346, -0.1666666667},
-    {0.4714045208, 0, 0.3333333333}};
+    {{4.7140452079e-01, -2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 0.0000000000e+00, 3.3333333333e-01}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -4469,7 +4469,7 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-09)
+    if (std::abs(y - 1.0) < 1.0000000000e-09)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
@@ -4536,60 +4536,60 @@ public:
     
     // Reset values
     for (unsigned int j = 0; j < 1*num_derivatives; j++)
-      values[j] = 0;
+      values[j] = 0.0000000000e+00;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1;
+    const double scalings_y_0 = 1.0000000000e+00;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1;
+    const double psitilde_a_0 = 1.0000000000e+00;
     const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_0_0 = 1.0000000000e+00;
+    const double psitilde_bs_0_1 = 1.5000000000e+00*y + 5.0000000000e-01;
+    const double psitilde_bs_1_0 = 1.0000000000e+00;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050808*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.7320508076e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.4714045208, -0.2886751346, -0.1666666667},
-    {0.4714045208, 0.2886751346, -0.1666666667},
-    {0.4714045208, 0, 0.3333333333}};
+    {{4.7140452079e-01, -2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 0.0000000000e+00, 3.3333333333e-01}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[3][3] = \
-    {{0, 0, 0},
-    {4.898979486, 0, 0},
-    {0, 0, 0}};
+    {{0.0000000000e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {4.8989794856e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {0.0000000000e+00, 0.0000000000e+00, 0.0000000000e+00}};
     
     const static double dmats1[3][3] = \
-    {{0, 0, 0},
-    {2.449489743, 0, 0},
-    {4.242640687, 0, 0}};
+    {{0.0000000000e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {2.4494897428e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {4.2426406871e+00, 0.0000000000e+00, 0.0000000000e+00}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
-    double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
+    double coeff0_0 = 0.0000000000e+00;
+    double coeff0_1 = 0.0000000000e+00;
+    double coeff0_2 = 0.0000000000e+00;
     
     // Declare new coefficients
-    double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
+    double new_coeff0_0 = 0.0000000000e+00;
+    double new_coeff0_1 = 0.0000000000e+00;
+    double new_coeff0_2 = 0.0000000000e+00;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
@@ -4662,9 +4662,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[3][1][2] = {{{0, 0}}, {{1, 0}}, {{0, 1}}};
-    const static double W[3][1] = {{1}, {1}, {1}};
-    const static double D[3][1][1] = {{{1}}, {{1}}, {{1}}};
+    const static double X[3][1][2] = {{{0.0000000000e+00, 0.0000000000e+00}}, {{1.0000000000e+00, 0.0000000000e+00}}, {{0.0000000000e+00, 1.0000000000e+00}}};
+    const static double W[3][1] = {{1.0000000000e+00}, {1.0000000000e+00}, {1.0000000000e+00}};
+    const static double D[3][1][1] = {{{1.0000000000e+00}}, {{1.0000000000e+00}}, {{1.0000000000e+00}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -4807,41 +4807,41 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-09)
+    if (std::abs(y - 1.0) < 1.0000000000e-09)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
     y = 2.0*y - 1.0;
     
     // Reset values
-    *values = 0;
+    *values = 0.0000000000e+00;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1;
+    const double scalings_y_0 = 1.0000000000e+00;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1;
+    const double psitilde_a_0 = 1.0000000000e+00;
     const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_0_0 = 1.0000000000e+00;
+    const double psitilde_bs_0_1 = 1.5000000000e+00*y + 5.0000000000e-01;
+    const double psitilde_bs_1_0 = 1.0000000000e+00;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050808*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.7320508076e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.4714045208, -0.2886751346, -0.1666666667},
-    {0.4714045208, 0.2886751346, -0.1666666667},
-    {0.4714045208, 0, 0.3333333333}};
+    {{4.7140452079e-01, -2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 0.0000000000e+00, 3.3333333333e-01}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -4890,7 +4890,7 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-09)
+    if (std::abs(y - 1.0) < 1.0000000000e-09)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
@@ -4957,60 +4957,60 @@ public:
     
     // Reset values
     for (unsigned int j = 0; j < 1*num_derivatives; j++)
-      values[j] = 0;
+      values[j] = 0.0000000000e+00;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1;
+    const double scalings_y_0 = 1.0000000000e+00;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1;
+    const double psitilde_a_0 = 1.0000000000e+00;
     const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_0_0 = 1.0000000000e+00;
+    const double psitilde_bs_0_1 = 1.5000000000e+00*y + 5.0000000000e-01;
+    const double psitilde_bs_1_0 = 1.0000000000e+00;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050808*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.7320508076e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.4714045208, -0.2886751346, -0.1666666667},
-    {0.4714045208, 0.2886751346, -0.1666666667},
-    {0.4714045208, 0, 0.3333333333}};
+    {{4.7140452079e-01, -2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 0.0000000000e+00, 3.3333333333e-01}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[3][3] = \
-    {{0, 0, 0},
-    {4.898979486, 0, 0},
-    {0, 0, 0}};
+    {{0.0000000000e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {4.8989794856e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {0.0000000000e+00, 0.0000000000e+00, 0.0000000000e+00}};
     
     const static double dmats1[3][3] = \
-    {{0, 0, 0},
-    {2.449489743, 0, 0},
-    {4.242640687, 0, 0}};
+    {{0.0000000000e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {2.4494897428e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {4.2426406871e+00, 0.0000000000e+00, 0.0000000000e+00}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
-    double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
+    double coeff0_0 = 0.0000000000e+00;
+    double coeff0_1 = 0.0000000000e+00;
+    double coeff0_2 = 0.0000000000e+00;
     
     // Declare new coefficients
-    double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
+    double new_coeff0_0 = 0.0000000000e+00;
+    double new_coeff0_1 = 0.0000000000e+00;
+    double new_coeff0_2 = 0.0000000000e+00;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
@@ -5083,9 +5083,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[3][1][2] = {{{0, 0}}, {{1, 0}}, {{0, 1}}};
-    const static double W[3][1] = {{1}, {1}, {1}};
-    const static double D[3][1][1] = {{{1}}, {{1}}, {{1}}};
+    const static double X[3][1][2] = {{{0.0000000000e+00, 0.0000000000e+00}}, {{1.0000000000e+00, 0.0000000000e+00}}, {{0.0000000000e+00, 1.0000000000e+00}}};
+    const static double W[3][1] = {{1.0000000000e+00}, {1.0000000000e+00}, {1.0000000000e+00}};
+    const static double D[3][1][1] = {{{1.0000000000e+00}}, {{1.0000000000e+00}}, {{1.0000000000e+00}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -5228,41 +5228,41 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-09)
+    if (std::abs(y - 1.0) < 1.0000000000e-09)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
     y = 2.0*y - 1.0;
     
     // Reset values
-    *values = 0;
+    *values = 0.0000000000e+00;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1;
+    const double scalings_y_0 = 1.0000000000e+00;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1;
+    const double psitilde_a_0 = 1.0000000000e+00;
     const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_0_0 = 1.0000000000e+00;
+    const double psitilde_bs_0_1 = 1.5000000000e+00*y + 5.0000000000e-01;
+    const double psitilde_bs_1_0 = 1.0000000000e+00;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050808*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.7320508076e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.4714045208, -0.2886751346, -0.1666666667},
-    {0.4714045208, 0.2886751346, -0.1666666667},
-    {0.4714045208, 0, 0.3333333333}};
+    {{4.7140452079e-01, -2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 0.0000000000e+00, 3.3333333333e-01}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -5311,7 +5311,7 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1e-09)
+    if (std::abs(y - 1.0) < 1.0000000000e-09)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
@@ -5378,60 +5378,60 @@ public:
     
     // Reset values
     for (unsigned int j = 0; j < 1*num_derivatives; j++)
-      values[j] = 0;
+      values[j] = 0.0000000000e+00;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1;
+    const double scalings_y_0 = 1.0000000000e+00;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1;
+    const double psitilde_a_0 = 1.0000000000e+00;
     const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_0_0 = 1.0000000000e+00;
+    const double psitilde_bs_0_1 = 1.5000000000e+00*y + 5.0000000000e-01;
+    const double psitilde_bs_1_0 = 1.0000000000e+00;
     
     // Compute basisvalues
-    const double basisvalue0 = 0.7071067812*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050808*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 7.0710678119e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.7320508076e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
     
     // Table(s) of coefficients
     const static double coefficients0[3][3] = \
-    {{0.4714045208, -0.2886751346, -0.1666666667},
-    {0.4714045208, 0.2886751346, -0.1666666667},
-    {0.4714045208, 0, 0.3333333333}};
+    {{4.7140452079e-01, -2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 2.8867513459e-01, -1.6666666667e-01},
+    {4.7140452079e-01, 0.0000000000e+00, 3.3333333333e-01}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[3][3] = \
-    {{0, 0, 0},
-    {4.898979486, 0, 0},
-    {0, 0, 0}};
+    {{0.0000000000e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {4.8989794856e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {0.0000000000e+00, 0.0000000000e+00, 0.0000000000e+00}};
     
     const static double dmats1[3][3] = \
-    {{0, 0, 0},
-    {2.449489743, 0, 0},
-    {4.242640687, 0, 0}};
+    {{0.0000000000e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {2.4494897428e+00, 0.0000000000e+00, 0.0000000000e+00},
+    {4.2426406871e+00, 0.0000000000e+00, 0.0000000000e+00}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
-    double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
+    double coeff0_0 = 0.0000000000e+00;
+    double coeff0_1 = 0.0000000000e+00;
+    double coeff0_2 = 0.0000000000e+00;
     
     // Declare new coefficients
-    double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
+    double new_coeff0_0 = 0.0000000000e+00;
+    double new_coeff0_1 = 0.0000000000e+00;
+    double new_coeff0_2 = 0.0000000000e+00;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
@@ -5504,9 +5504,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[3][1][2] = {{{0, 0}}, {{1, 0}}, {{0, 1}}};
-    const static double W[3][1] = {{1}, {1}, {1}};
-    const static double D[3][1][1] = {{{1}}, {{1}}, {{1}}};
+    const static double X[3][1][2] = {{{0.0000000000e+00, 0.0000000000e+00}}, {{1.0000000000e+00, 0.0000000000e+00}}, {{0.0000000000e+00, 1.0000000000e+00}}};
+    const static double W[3][1] = {{1.0000000000e+00}, {1.0000000000e+00}, {1.0000000000e+00}};
+    const static double D[3][1][1] = {{{1.0000000000e+00}}, {{1.0000000000e+00}}, {{1.0000000000e+00}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -6102,9 +6102,9 @@ public:
     const double G0_2 = det*c0_0_0_2;
     
     // Compute element tensor
-    A[0] = 0.08333333333*G0_0 + 0.04166666667*G0_1 + 0.04166666667*G0_2;
-    A[1] = 0.04166666667*G0_0 + 0.08333333333*G0_1 + 0.04166666667*G0_2;
-    A[2] = 0.04166666667*G0_0 + 0.04166666667*G0_1 + 0.08333333333*G0_2;
+    A[0] = 8.3333333333e-02*G0_0 + 4.1666666667e-02*G0_1 + 4.1666666667e-02*G0_2;
+    A[1] = 4.1666666667e-02*G0_0 + 8.3333333333e-02*G0_1 + 4.1666666667e-02*G0_2;
+    A[2] = 4.1666666667e-02*G0_0 + 4.1666666667e-02*G0_1 + 8.3333333333e-02*G0_2;
   }
 
 };
@@ -6170,19 +6170,19 @@ public:
     switch ( facet )
     {
     case 0:
-      A[0] = 0;
-      A[1] = 0.3333333333*G0_1 + 0.1666666667*G0_2;
-      A[2] = 0.1666666667*G0_1 + 0.3333333333*G0_2;
+      A[0] = 0.0000000000e+00;
+      A[1] = 3.3333333333e-01*G0_1 + 1.6666666667e-01*G0_2;
+      A[2] = 1.6666666667e-01*G0_1 + 3.3333333333e-01*G0_2;
       break;
     case 1:
-      A[0] = 0.3333333333*G0_0 + 0.1666666667*G0_2;
-      A[1] = 0;
-      A[2] = 0.1666666667*G0_0 + 0.3333333333*G0_2;
+      A[0] = 3.3333333333e-01*G0_0 + 1.6666666667e-01*G0_2;
+      A[1] = 0.0000000000e+00;
+      A[2] = 1.6666666667e-01*G0_0 + 3.3333333333e-01*G0_2;
       break;
     case 2:
-      A[0] = 0.3333333333*G0_0 + 0.1666666667*G0_1;
-      A[1] = 0.1666666667*G0_0 + 0.3333333333*G0_1;
-      A[2] = 0;
+      A[0] = 3.3333333333e-01*G0_0 + 1.6666666667e-01*G0_1;
+      A[1] = 1.6666666667e-01*G0_0 + 3.3333333333e-01*G0_1;
+      A[2] = 0.0000000000e+00;
       break;
     }
   }
