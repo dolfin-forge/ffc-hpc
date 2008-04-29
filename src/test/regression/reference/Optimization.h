@@ -85,66 +85,66 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1.000000000e-08)
+    if (std::abs(y - 1.0) < 1e-08)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
     y = 2.0*y - 1.0;
     
     // Reset values
-    *values = 0.000000000e+00;
+    *values = 0;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1.000000000e+00;
+    const double scalings_y_0 = 1;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_y_2 = scalings_y_1*(0.5 - 0.5*y);
     const double scalings_y_3 = scalings_y_2*(0.5 - 0.5*y);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1.000000000e+00;
+    const double psitilde_a_0 = 1;
     const double psitilde_a_1 = x;
-    const double psitilde_a_2 = 1.500000000e+00*x*psitilde_a_1 - 5.000000000e-01*psitilde_a_0;
-    const double psitilde_a_3 = 1.666666667e+00*x*psitilde_a_2 - 6.666666667e-01*psitilde_a_1;
+    const double psitilde_a_2 = 1.5*x*psitilde_a_1 - 0.5*psitilde_a_0;
+    const double psitilde_a_3 = 1.66666667*x*psitilde_a_2 - 0.666666667*psitilde_a_1;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.000000000e+00;
-    const double psitilde_bs_0_1 = 1.500000000e+00*y + 5.000000000e-01;
-    const double psitilde_bs_0_2 = 1.111111111e-01*psitilde_bs_0_1 + 1.666666667e+00*y*psitilde_bs_0_1 - 5.555555556e-01*psitilde_bs_0_0;
-    const double psitilde_bs_0_3 = 5.000000000e-02*psitilde_bs_0_2 + 1.750000000e+00*y*psitilde_bs_0_2 - 7.000000000e-01*psitilde_bs_0_1;
-    const double psitilde_bs_1_0 = 1.000000000e+00;
-    const double psitilde_bs_1_1 = 2.500000000e+00*y + 1.500000000e+00;
-    const double psitilde_bs_1_2 = 5.400000000e-01*psitilde_bs_1_1 + 2.100000000e+00*y*psitilde_bs_1_1 - 5.600000000e-01*psitilde_bs_1_0;
-    const double psitilde_bs_2_0 = 1.000000000e+00;
-    const double psitilde_bs_2_1 = 3.500000000e+00*y + 2.500000000e+00;
-    const double psitilde_bs_3_0 = 1.000000000e+00;
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_0_2 = 0.111111111*psitilde_bs_0_1 + 1.66666667*y*psitilde_bs_0_1 - 0.555555556*psitilde_bs_0_0;
+    const double psitilde_bs_0_3 = 0.05*psitilde_bs_0_2 + 1.75*y*psitilde_bs_0_2 - 0.7*psitilde_bs_0_1;
+    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_1_1 = 2.5*y + 1.5;
+    const double psitilde_bs_1_2 = 0.54*psitilde_bs_1_1 + 2.1*y*psitilde_bs_1_1 - 0.56*psitilde_bs_1_0;
+    const double psitilde_bs_2_0 = 1;
+    const double psitilde_bs_2_1 = 3.5*y + 2.5;
+    const double psitilde_bs_3_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 7.071067812e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050808e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.73205081*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
-    const double basisvalue3 = 2.738612788e+00*psitilde_a_2*scalings_y_2*psitilde_bs_2_0;
-    const double basisvalue4 = 2.121320344e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_1;
-    const double basisvalue5 = 1.224744871e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
-    const double basisvalue6 = 3.741657387e+00*psitilde_a_3*scalings_y_3*psitilde_bs_3_0;
-    const double basisvalue7 = 3.162277660e+00*psitilde_a_2*scalings_y_2*psitilde_bs_2_1;
-    const double basisvalue8 = 2.449489743e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_2;
-    const double basisvalue9 = 1.414213562e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_3;
+    const double basisvalue3 = 2.73861279*psitilde_a_2*scalings_y_2*psitilde_bs_2_0;
+    const double basisvalue4 = 2.12132034*psitilde_a_1*scalings_y_1*psitilde_bs_1_1;
+    const double basisvalue5 = 1.22474487*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
+    const double basisvalue6 = 3.74165739*psitilde_a_3*scalings_y_3*psitilde_bs_3_0;
+    const double basisvalue7 = 3.16227766*psitilde_a_2*scalings_y_2*psitilde_bs_2_1;
+    const double basisvalue8 = 2.44948974*psitilde_a_1*scalings_y_1*psitilde_bs_1_2;
+    const double basisvalue9 = 1.41421356*psitilde_a_0*scalings_y_0*psitilde_bs_0_3;
     
     // Table(s) of coefficients
     const static double coefficients0[10][10] = \
-    {{4.714045208e-02, -2.886751346e-02, -1.666666667e-02, 7.824607964e-02, 6.060915267e-02, 3.499271061e-02, -6.013377943e-02, -5.082231954e-02, -3.936679944e-02, -2.272843225e-02},
-    {4.714045208e-02, 2.886751346e-02, -1.666666667e-02, 7.824607964e-02, -6.060915267e-02, 3.499271061e-02, 6.013377943e-02, -5.082231954e-02, 3.936679944e-02, -2.272843225e-02},
-    {4.714045208e-02, 0.000000000e+00, 3.333333333e-02, 0.000000000e+00, 0.000000000e+00, 1.049781318e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 9.091372901e-02},
-    {1.060660172e-01, 2.598076211e-01, -1.500000000e-01, 1.173691195e-01, 6.060915267e-02, -7.873359888e-02, 0.000000000e+00, 1.016446391e-01, -1.312226648e-01, 9.091372901e-02},
-    {1.060660172e-01, 0.000000000e+00, 3.000000000e-01, 0.000000000e+00, 1.515228817e-01, 2.624453296e-02, 0.000000000e+00, 0.000000000e+00, 1.312226648e-01, -1.363705935e-01},
-    {1.060660172e-01, -2.598076211e-01, -1.500000000e-01, 1.173691195e-01, -6.060915267e-02, -7.873359888e-02, 0.000000000e+00, 1.016446391e-01, 1.312226648e-01, 9.091372901e-02},
-    {1.060660172e-01, 0.000000000e+00, 3.000000000e-01, 0.000000000e+00, -1.515228817e-01, 2.624453296e-02, 0.000000000e+00, 0.000000000e+00, -1.312226648e-01, -1.363705935e-01},
-    {1.060660172e-01, -2.598076211e-01, -1.500000000e-01, -7.824607964e-02, 9.091372901e-02, 9.622995418e-02, 1.804013383e-01, 5.082231954e-02, -1.312226648e-02, -2.272843225e-02},
-    {1.060660172e-01, 2.598076211e-01, -1.500000000e-01, -7.824607964e-02, -9.091372901e-02, 9.622995418e-02, -1.804013383e-01, 5.082231954e-02, 1.312226648e-02, -2.272843225e-02},
-    {6.363961031e-01, 0.000000000e+00, 0.000000000e+00, -2.347382389e-01, 0.000000000e+00, -2.624453296e-01, 0.000000000e+00, -2.032892782e-01, 0.000000000e+00, 9.091372901e-02}};
+    {{0.0471404521, -0.0288675135, -0.0166666667, 0.0782460796, 0.0606091527, 0.0349927106, -0.0601337794, -0.0508223195, -0.0393667994, -0.0227284323},
+    {0.0471404521, 0.0288675135, -0.0166666667, 0.0782460796, -0.0606091527, 0.0349927106, 0.0601337794, -0.0508223195, 0.0393667994, -0.0227284323},
+    {0.0471404521, 0, 0.0333333333, 0, 0, 0.104978132, 0, 0, 0, 0.090913729},
+    {0.106066017, 0.259807621, -0.15, 0.117369119, 0.0606091527, -0.0787335989, 0, 0.101644639, -0.131222665, 0.090913729},
+    {0.106066017, 0, 0.3, 0, 0.151522882, 0.026244533, 0, 0, 0.131222665, -0.136370594},
+    {0.106066017, -0.259807621, -0.15, 0.117369119, -0.0606091527, -0.0787335989, 0, 0.101644639, 0.131222665, 0.090913729},
+    {0.106066017, 0, 0.3, 0, -0.151522882, 0.026244533, 0, 0, -0.131222665, -0.136370594},
+    {0.106066017, -0.259807621, -0.15, -0.0782460796, 0.090913729, 0.0962299542, 0.180401338, 0.0508223195, -0.0131222665, -0.0227284323},
+    {0.106066017, 0.259807621, -0.15, -0.0782460796, -0.090913729, 0.0962299542, -0.180401338, 0.0508223195, 0.0131222665, -0.0227284323},
+    {0.636396103, 0, 0, -0.234738239, 0, -0.26244533, 0, -0.203289278, 0, 0.090913729}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -200,7 +200,7 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1.000000000e-08)
+    if (std::abs(y - 1.0) < 1e-08)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
@@ -267,113 +267,113 @@ public:
     
     // Reset values
     for (unsigned int j = 0; j < 1*num_derivatives; j++)
-      values[j] = 0.000000000e+00;
+      values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1.000000000e+00;
+    const double scalings_y_0 = 1;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_y_2 = scalings_y_1*(0.5 - 0.5*y);
     const double scalings_y_3 = scalings_y_2*(0.5 - 0.5*y);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1.000000000e+00;
+    const double psitilde_a_0 = 1;
     const double psitilde_a_1 = x;
-    const double psitilde_a_2 = 1.500000000e+00*x*psitilde_a_1 - 5.000000000e-01*psitilde_a_0;
-    const double psitilde_a_3 = 1.666666667e+00*x*psitilde_a_2 - 6.666666667e-01*psitilde_a_1;
+    const double psitilde_a_2 = 1.5*x*psitilde_a_1 - 0.5*psitilde_a_0;
+    const double psitilde_a_3 = 1.66666667*x*psitilde_a_2 - 0.666666667*psitilde_a_1;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.000000000e+00;
-    const double psitilde_bs_0_1 = 1.500000000e+00*y + 5.000000000e-01;
-    const double psitilde_bs_0_2 = 1.111111111e-01*psitilde_bs_0_1 + 1.666666667e+00*y*psitilde_bs_0_1 - 5.555555556e-01*psitilde_bs_0_0;
-    const double psitilde_bs_0_3 = 5.000000000e-02*psitilde_bs_0_2 + 1.750000000e+00*y*psitilde_bs_0_2 - 7.000000000e-01*psitilde_bs_0_1;
-    const double psitilde_bs_1_0 = 1.000000000e+00;
-    const double psitilde_bs_1_1 = 2.500000000e+00*y + 1.500000000e+00;
-    const double psitilde_bs_1_2 = 5.400000000e-01*psitilde_bs_1_1 + 2.100000000e+00*y*psitilde_bs_1_1 - 5.600000000e-01*psitilde_bs_1_0;
-    const double psitilde_bs_2_0 = 1.000000000e+00;
-    const double psitilde_bs_2_1 = 3.500000000e+00*y + 2.500000000e+00;
-    const double psitilde_bs_3_0 = 1.000000000e+00;
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_0_2 = 0.111111111*psitilde_bs_0_1 + 1.66666667*y*psitilde_bs_0_1 - 0.555555556*psitilde_bs_0_0;
+    const double psitilde_bs_0_3 = 0.05*psitilde_bs_0_2 + 1.75*y*psitilde_bs_0_2 - 0.7*psitilde_bs_0_1;
+    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_1_1 = 2.5*y + 1.5;
+    const double psitilde_bs_1_2 = 0.54*psitilde_bs_1_1 + 2.1*y*psitilde_bs_1_1 - 0.56*psitilde_bs_1_0;
+    const double psitilde_bs_2_0 = 1;
+    const double psitilde_bs_2_1 = 3.5*y + 2.5;
+    const double psitilde_bs_3_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 7.071067812e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050808e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.73205081*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
-    const double basisvalue3 = 2.738612788e+00*psitilde_a_2*scalings_y_2*psitilde_bs_2_0;
-    const double basisvalue4 = 2.121320344e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_1;
-    const double basisvalue5 = 1.224744871e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
-    const double basisvalue6 = 3.741657387e+00*psitilde_a_3*scalings_y_3*psitilde_bs_3_0;
-    const double basisvalue7 = 3.162277660e+00*psitilde_a_2*scalings_y_2*psitilde_bs_2_1;
-    const double basisvalue8 = 2.449489743e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_2;
-    const double basisvalue9 = 1.414213562e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_3;
+    const double basisvalue3 = 2.73861279*psitilde_a_2*scalings_y_2*psitilde_bs_2_0;
+    const double basisvalue4 = 2.12132034*psitilde_a_1*scalings_y_1*psitilde_bs_1_1;
+    const double basisvalue5 = 1.22474487*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
+    const double basisvalue6 = 3.74165739*psitilde_a_3*scalings_y_3*psitilde_bs_3_0;
+    const double basisvalue7 = 3.16227766*psitilde_a_2*scalings_y_2*psitilde_bs_2_1;
+    const double basisvalue8 = 2.44948974*psitilde_a_1*scalings_y_1*psitilde_bs_1_2;
+    const double basisvalue9 = 1.41421356*psitilde_a_0*scalings_y_0*psitilde_bs_0_3;
     
     // Table(s) of coefficients
     const static double coefficients0[10][10] = \
-    {{4.714045208e-02, -2.886751346e-02, -1.666666667e-02, 7.824607964e-02, 6.060915267e-02, 3.499271061e-02, -6.013377943e-02, -5.082231954e-02, -3.936679944e-02, -2.272843225e-02},
-    {4.714045208e-02, 2.886751346e-02, -1.666666667e-02, 7.824607964e-02, -6.060915267e-02, 3.499271061e-02, 6.013377943e-02, -5.082231954e-02, 3.936679944e-02, -2.272843225e-02},
-    {4.714045208e-02, 0.000000000e+00, 3.333333333e-02, 0.000000000e+00, 0.000000000e+00, 1.049781318e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 9.091372901e-02},
-    {1.060660172e-01, 2.598076211e-01, -1.500000000e-01, 1.173691195e-01, 6.060915267e-02, -7.873359888e-02, 0.000000000e+00, 1.016446391e-01, -1.312226648e-01, 9.091372901e-02},
-    {1.060660172e-01, 0.000000000e+00, 3.000000000e-01, 0.000000000e+00, 1.515228817e-01, 2.624453296e-02, 0.000000000e+00, 0.000000000e+00, 1.312226648e-01, -1.363705935e-01},
-    {1.060660172e-01, -2.598076211e-01, -1.500000000e-01, 1.173691195e-01, -6.060915267e-02, -7.873359888e-02, 0.000000000e+00, 1.016446391e-01, 1.312226648e-01, 9.091372901e-02},
-    {1.060660172e-01, 0.000000000e+00, 3.000000000e-01, 0.000000000e+00, -1.515228817e-01, 2.624453296e-02, 0.000000000e+00, 0.000000000e+00, -1.312226648e-01, -1.363705935e-01},
-    {1.060660172e-01, -2.598076211e-01, -1.500000000e-01, -7.824607964e-02, 9.091372901e-02, 9.622995418e-02, 1.804013383e-01, 5.082231954e-02, -1.312226648e-02, -2.272843225e-02},
-    {1.060660172e-01, 2.598076211e-01, -1.500000000e-01, -7.824607964e-02, -9.091372901e-02, 9.622995418e-02, -1.804013383e-01, 5.082231954e-02, 1.312226648e-02, -2.272843225e-02},
-    {6.363961031e-01, 0.000000000e+00, 0.000000000e+00, -2.347382389e-01, 0.000000000e+00, -2.624453296e-01, 0.000000000e+00, -2.032892782e-01, 0.000000000e+00, 9.091372901e-02}};
+    {{0.0471404521, -0.0288675135, -0.0166666667, 0.0782460796, 0.0606091527, 0.0349927106, -0.0601337794, -0.0508223195, -0.0393667994, -0.0227284323},
+    {0.0471404521, 0.0288675135, -0.0166666667, 0.0782460796, -0.0606091527, 0.0349927106, 0.0601337794, -0.0508223195, 0.0393667994, -0.0227284323},
+    {0.0471404521, 0, 0.0333333333, 0, 0, 0.104978132, 0, 0, 0, 0.090913729},
+    {0.106066017, 0.259807621, -0.15, 0.117369119, 0.0606091527, -0.0787335989, 0, 0.101644639, -0.131222665, 0.090913729},
+    {0.106066017, 0, 0.3, 0, 0.151522882, 0.026244533, 0, 0, 0.131222665, -0.136370594},
+    {0.106066017, -0.259807621, -0.15, 0.117369119, -0.0606091527, -0.0787335989, 0, 0.101644639, 0.131222665, 0.090913729},
+    {0.106066017, 0, 0.3, 0, -0.151522882, 0.026244533, 0, 0, -0.131222665, -0.136370594},
+    {0.106066017, -0.259807621, -0.15, -0.0782460796, 0.090913729, 0.0962299542, 0.180401338, 0.0508223195, -0.0131222665, -0.0227284323},
+    {0.106066017, 0.259807621, -0.15, -0.0782460796, -0.090913729, 0.0962299542, -0.180401338, 0.0508223195, 0.0131222665, -0.0227284323},
+    {0.636396103, 0, 0, -0.234738239, 0, -0.26244533, 0, -0.203289278, 0, 0.090913729}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[10][10] = \
-    {{0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {4.898979486e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 9.486832981e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {4.000000000e+00, 0.000000000e+00, 7.071067812e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {5.291502622e+00, 0.000000000e+00, -2.993325909e+00, 1.366260102e+01, 0.000000000e+00, 6.110100927e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 4.381780460e+00, 0.000000000e+00, 0.000000000e+00, 1.252198067e+01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {3.464101615e+00, 0.000000000e+00, 7.838367177e+00, 0.000000000e+00, 0.000000000e+00, 8.400000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00}};
+    {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {4.89897949, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 9.48683298, 0, 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 7.07106781, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {5.29150262, 0, -2.99332591, 13.662601, 0, 0.611010093, 0, 0, 0, 0},
+    {0, 4.38178046, 0, 0, 12.5219807, 0, 0, 0, 0, 0},
+    {3.46410162, 0, 7.83836718, 0, 0, 8.4, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
     
     const static double dmats1[10][10] = \
-    {{0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.449489743e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {4.242640687e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.581988897e+00, 4.743416490e+00, -9.128709292e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.000000000e+00, 6.123724357e+00, 3.535533906e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {-2.309401077e+00, 0.000000000e+00, 8.164965809e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.645751311e+00, 5.184592559e+00, -1.496662955e+00, 6.831300511e+00, -1.058300524e+00, 3.055050463e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.236067977e+00, 2.190890230e+00, 2.529822128e+00, 8.082903769e+00, 6.260990337e+00, -1.807392228e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {1.732050808e+00, -5.091168825e+00, 3.919183588e+00, 0.000000000e+00, 9.699484522e+00, 4.200000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {5.000000000e+00, 0.000000000e+00, -2.828427125e+00, 0.000000000e+00, 0.000000000e+00, 1.212435565e+01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00}};
+    {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {2.44948974, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {4.24264069, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {2.5819889, 4.74341649, -0.912870929, 0, 0, 0, 0, 0, 0, 0},
+    {2, 6.12372436, 3.53553391, 0, 0, 0, 0, 0, 0, 0},
+    {-2.30940108, 0, 8.16496581, 0, 0, 0, 0, 0, 0, 0},
+    {2.64575131, 5.18459256, -1.49666295, 6.83130051, -1.05830052, 0.305505046, 0, 0, 0, 0},
+    {2.23606798, 2.19089023, 2.52982213, 8.08290377, 6.26099034, -1.80739223, 0, 0, 0, 0},
+    {1.73205081, -5.09116882, 3.91918359, 0, 9.69948452, 4.2, 0, 0, 0, 0},
+    {5, 0, -2.82842712, 0, 0, 12.1243557, 0, 0, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
-    double coeff0_0 = 0.000000000e+00;
-    double coeff0_1 = 0.000000000e+00;
-    double coeff0_2 = 0.000000000e+00;
-    double coeff0_3 = 0.000000000e+00;
-    double coeff0_4 = 0.000000000e+00;
-    double coeff0_5 = 0.000000000e+00;
-    double coeff0_6 = 0.000000000e+00;
-    double coeff0_7 = 0.000000000e+00;
-    double coeff0_8 = 0.000000000e+00;
-    double coeff0_9 = 0.000000000e+00;
+    double coeff0_0 = 0;
+    double coeff0_1 = 0;
+    double coeff0_2 = 0;
+    double coeff0_3 = 0;
+    double coeff0_4 = 0;
+    double coeff0_5 = 0;
+    double coeff0_6 = 0;
+    double coeff0_7 = 0;
+    double coeff0_8 = 0;
+    double coeff0_9 = 0;
     
     // Declare new coefficients
-    double new_coeff0_0 = 0.000000000e+00;
-    double new_coeff0_1 = 0.000000000e+00;
-    double new_coeff0_2 = 0.000000000e+00;
-    double new_coeff0_3 = 0.000000000e+00;
-    double new_coeff0_4 = 0.000000000e+00;
-    double new_coeff0_5 = 0.000000000e+00;
-    double new_coeff0_6 = 0.000000000e+00;
-    double new_coeff0_7 = 0.000000000e+00;
-    double new_coeff0_8 = 0.000000000e+00;
-    double new_coeff0_9 = 0.000000000e+00;
+    double new_coeff0_0 = 0;
+    double new_coeff0_1 = 0;
+    double new_coeff0_2 = 0;
+    double new_coeff0_3 = 0;
+    double new_coeff0_4 = 0;
+    double new_coeff0_5 = 0;
+    double new_coeff0_6 = 0;
+    double new_coeff0_7 = 0;
+    double new_coeff0_8 = 0;
+    double new_coeff0_9 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
@@ -474,9 +474,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[10][1][2] = {{{0.000000000e+00, 0.000000000e+00}}, {{1.000000000e+00, 0.000000000e+00}}, {{0.000000000e+00, 1.000000000e+00}}, {{6.666666667e-01, 3.333333333e-01}}, {{3.333333333e-01, 6.666666667e-01}}, {{0.000000000e+00, 3.333333333e-01}}, {{0.000000000e+00, 6.666666667e-01}}, {{3.333333333e-01, 0.000000000e+00}}, {{6.666666667e-01, 0.000000000e+00}}, {{3.333333333e-01, 3.333333333e-01}}};
-    const static double W[10][1] = {{1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}};
-    const static double D[10][1][1] = {{{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}};
+    const static double X[10][1][2] = {{{0, 0}}, {{1, 0}}, {{0, 1}}, {{0.666666667, 0.333333333}}, {{0.333333333, 0.666666667}}, {{0, 0.333333333}}, {{0, 0.666666667}}, {{0.333333333, 0}}, {{0.666666667, 0}}, {{0.333333333, 0.333333333}}};
+    const static double W[10][1] = {{1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}};
+    const static double D[10][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -619,66 +619,66 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1.000000000e-08)
+    if (std::abs(y - 1.0) < 1e-08)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
     y = 2.0*y - 1.0;
     
     // Reset values
-    *values = 0.000000000e+00;
+    *values = 0;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1.000000000e+00;
+    const double scalings_y_0 = 1;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_y_2 = scalings_y_1*(0.5 - 0.5*y);
     const double scalings_y_3 = scalings_y_2*(0.5 - 0.5*y);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1.000000000e+00;
+    const double psitilde_a_0 = 1;
     const double psitilde_a_1 = x;
-    const double psitilde_a_2 = 1.500000000e+00*x*psitilde_a_1 - 5.000000000e-01*psitilde_a_0;
-    const double psitilde_a_3 = 1.666666667e+00*x*psitilde_a_2 - 6.666666667e-01*psitilde_a_1;
+    const double psitilde_a_2 = 1.5*x*psitilde_a_1 - 0.5*psitilde_a_0;
+    const double psitilde_a_3 = 1.66666667*x*psitilde_a_2 - 0.666666667*psitilde_a_1;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.000000000e+00;
-    const double psitilde_bs_0_1 = 1.500000000e+00*y + 5.000000000e-01;
-    const double psitilde_bs_0_2 = 1.111111111e-01*psitilde_bs_0_1 + 1.666666667e+00*y*psitilde_bs_0_1 - 5.555555556e-01*psitilde_bs_0_0;
-    const double psitilde_bs_0_3 = 5.000000000e-02*psitilde_bs_0_2 + 1.750000000e+00*y*psitilde_bs_0_2 - 7.000000000e-01*psitilde_bs_0_1;
-    const double psitilde_bs_1_0 = 1.000000000e+00;
-    const double psitilde_bs_1_1 = 2.500000000e+00*y + 1.500000000e+00;
-    const double psitilde_bs_1_2 = 5.400000000e-01*psitilde_bs_1_1 + 2.100000000e+00*y*psitilde_bs_1_1 - 5.600000000e-01*psitilde_bs_1_0;
-    const double psitilde_bs_2_0 = 1.000000000e+00;
-    const double psitilde_bs_2_1 = 3.500000000e+00*y + 2.500000000e+00;
-    const double psitilde_bs_3_0 = 1.000000000e+00;
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_0_2 = 0.111111111*psitilde_bs_0_1 + 1.66666667*y*psitilde_bs_0_1 - 0.555555556*psitilde_bs_0_0;
+    const double psitilde_bs_0_3 = 0.05*psitilde_bs_0_2 + 1.75*y*psitilde_bs_0_2 - 0.7*psitilde_bs_0_1;
+    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_1_1 = 2.5*y + 1.5;
+    const double psitilde_bs_1_2 = 0.54*psitilde_bs_1_1 + 2.1*y*psitilde_bs_1_1 - 0.56*psitilde_bs_1_0;
+    const double psitilde_bs_2_0 = 1;
+    const double psitilde_bs_2_1 = 3.5*y + 2.5;
+    const double psitilde_bs_3_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 7.071067812e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050808e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.73205081*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
-    const double basisvalue3 = 2.738612788e+00*psitilde_a_2*scalings_y_2*psitilde_bs_2_0;
-    const double basisvalue4 = 2.121320344e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_1;
-    const double basisvalue5 = 1.224744871e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
-    const double basisvalue6 = 3.741657387e+00*psitilde_a_3*scalings_y_3*psitilde_bs_3_0;
-    const double basisvalue7 = 3.162277660e+00*psitilde_a_2*scalings_y_2*psitilde_bs_2_1;
-    const double basisvalue8 = 2.449489743e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_2;
-    const double basisvalue9 = 1.414213562e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_3;
+    const double basisvalue3 = 2.73861279*psitilde_a_2*scalings_y_2*psitilde_bs_2_0;
+    const double basisvalue4 = 2.12132034*psitilde_a_1*scalings_y_1*psitilde_bs_1_1;
+    const double basisvalue5 = 1.22474487*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
+    const double basisvalue6 = 3.74165739*psitilde_a_3*scalings_y_3*psitilde_bs_3_0;
+    const double basisvalue7 = 3.16227766*psitilde_a_2*scalings_y_2*psitilde_bs_2_1;
+    const double basisvalue8 = 2.44948974*psitilde_a_1*scalings_y_1*psitilde_bs_1_2;
+    const double basisvalue9 = 1.41421356*psitilde_a_0*scalings_y_0*psitilde_bs_0_3;
     
     // Table(s) of coefficients
     const static double coefficients0[10][10] = \
-    {{4.714045208e-02, -2.886751346e-02, -1.666666667e-02, 7.824607964e-02, 6.060915267e-02, 3.499271061e-02, -6.013377943e-02, -5.082231954e-02, -3.936679944e-02, -2.272843225e-02},
-    {4.714045208e-02, 2.886751346e-02, -1.666666667e-02, 7.824607964e-02, -6.060915267e-02, 3.499271061e-02, 6.013377943e-02, -5.082231954e-02, 3.936679944e-02, -2.272843225e-02},
-    {4.714045208e-02, 0.000000000e+00, 3.333333333e-02, 0.000000000e+00, 0.000000000e+00, 1.049781318e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 9.091372901e-02},
-    {1.060660172e-01, 2.598076211e-01, -1.500000000e-01, 1.173691195e-01, 6.060915267e-02, -7.873359888e-02, 0.000000000e+00, 1.016446391e-01, -1.312226648e-01, 9.091372901e-02},
-    {1.060660172e-01, 0.000000000e+00, 3.000000000e-01, 0.000000000e+00, 1.515228817e-01, 2.624453296e-02, 0.000000000e+00, 0.000000000e+00, 1.312226648e-01, -1.363705935e-01},
-    {1.060660172e-01, -2.598076211e-01, -1.500000000e-01, 1.173691195e-01, -6.060915267e-02, -7.873359888e-02, 0.000000000e+00, 1.016446391e-01, 1.312226648e-01, 9.091372901e-02},
-    {1.060660172e-01, 0.000000000e+00, 3.000000000e-01, 0.000000000e+00, -1.515228817e-01, 2.624453296e-02, 0.000000000e+00, 0.000000000e+00, -1.312226648e-01, -1.363705935e-01},
-    {1.060660172e-01, -2.598076211e-01, -1.500000000e-01, -7.824607964e-02, 9.091372901e-02, 9.622995418e-02, 1.804013383e-01, 5.082231954e-02, -1.312226648e-02, -2.272843225e-02},
-    {1.060660172e-01, 2.598076211e-01, -1.500000000e-01, -7.824607964e-02, -9.091372901e-02, 9.622995418e-02, -1.804013383e-01, 5.082231954e-02, 1.312226648e-02, -2.272843225e-02},
-    {6.363961031e-01, 0.000000000e+00, 0.000000000e+00, -2.347382389e-01, 0.000000000e+00, -2.624453296e-01, 0.000000000e+00, -2.032892782e-01, 0.000000000e+00, 9.091372901e-02}};
+    {{0.0471404521, -0.0288675135, -0.0166666667, 0.0782460796, 0.0606091527, 0.0349927106, -0.0601337794, -0.0508223195, -0.0393667994, -0.0227284323},
+    {0.0471404521, 0.0288675135, -0.0166666667, 0.0782460796, -0.0606091527, 0.0349927106, 0.0601337794, -0.0508223195, 0.0393667994, -0.0227284323},
+    {0.0471404521, 0, 0.0333333333, 0, 0, 0.104978132, 0, 0, 0, 0.090913729},
+    {0.106066017, 0.259807621, -0.15, 0.117369119, 0.0606091527, -0.0787335989, 0, 0.101644639, -0.131222665, 0.090913729},
+    {0.106066017, 0, 0.3, 0, 0.151522882, 0.026244533, 0, 0, 0.131222665, -0.136370594},
+    {0.106066017, -0.259807621, -0.15, 0.117369119, -0.0606091527, -0.0787335989, 0, 0.101644639, 0.131222665, 0.090913729},
+    {0.106066017, 0, 0.3, 0, -0.151522882, 0.026244533, 0, 0, -0.131222665, -0.136370594},
+    {0.106066017, -0.259807621, -0.15, -0.0782460796, 0.090913729, 0.0962299542, 0.180401338, 0.0508223195, -0.0131222665, -0.0227284323},
+    {0.106066017, 0.259807621, -0.15, -0.0782460796, -0.090913729, 0.0962299542, -0.180401338, 0.0508223195, 0.0131222665, -0.0227284323},
+    {0.636396103, 0, 0, -0.234738239, 0, -0.26244533, 0, -0.203289278, 0, 0.090913729}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -734,7 +734,7 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1.000000000e-08)
+    if (std::abs(y - 1.0) < 1e-08)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
@@ -801,113 +801,113 @@ public:
     
     // Reset values
     for (unsigned int j = 0; j < 1*num_derivatives; j++)
-      values[j] = 0.000000000e+00;
+      values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1.000000000e+00;
+    const double scalings_y_0 = 1;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_y_2 = scalings_y_1*(0.5 - 0.5*y);
     const double scalings_y_3 = scalings_y_2*(0.5 - 0.5*y);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1.000000000e+00;
+    const double psitilde_a_0 = 1;
     const double psitilde_a_1 = x;
-    const double psitilde_a_2 = 1.500000000e+00*x*psitilde_a_1 - 5.000000000e-01*psitilde_a_0;
-    const double psitilde_a_3 = 1.666666667e+00*x*psitilde_a_2 - 6.666666667e-01*psitilde_a_1;
+    const double psitilde_a_2 = 1.5*x*psitilde_a_1 - 0.5*psitilde_a_0;
+    const double psitilde_a_3 = 1.66666667*x*psitilde_a_2 - 0.666666667*psitilde_a_1;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.000000000e+00;
-    const double psitilde_bs_0_1 = 1.500000000e+00*y + 5.000000000e-01;
-    const double psitilde_bs_0_2 = 1.111111111e-01*psitilde_bs_0_1 + 1.666666667e+00*y*psitilde_bs_0_1 - 5.555555556e-01*psitilde_bs_0_0;
-    const double psitilde_bs_0_3 = 5.000000000e-02*psitilde_bs_0_2 + 1.750000000e+00*y*psitilde_bs_0_2 - 7.000000000e-01*psitilde_bs_0_1;
-    const double psitilde_bs_1_0 = 1.000000000e+00;
-    const double psitilde_bs_1_1 = 2.500000000e+00*y + 1.500000000e+00;
-    const double psitilde_bs_1_2 = 5.400000000e-01*psitilde_bs_1_1 + 2.100000000e+00*y*psitilde_bs_1_1 - 5.600000000e-01*psitilde_bs_1_0;
-    const double psitilde_bs_2_0 = 1.000000000e+00;
-    const double psitilde_bs_2_1 = 3.500000000e+00*y + 2.500000000e+00;
-    const double psitilde_bs_3_0 = 1.000000000e+00;
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_0_2 = 0.111111111*psitilde_bs_0_1 + 1.66666667*y*psitilde_bs_0_1 - 0.555555556*psitilde_bs_0_0;
+    const double psitilde_bs_0_3 = 0.05*psitilde_bs_0_2 + 1.75*y*psitilde_bs_0_2 - 0.7*psitilde_bs_0_1;
+    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_1_1 = 2.5*y + 1.5;
+    const double psitilde_bs_1_2 = 0.54*psitilde_bs_1_1 + 2.1*y*psitilde_bs_1_1 - 0.56*psitilde_bs_1_0;
+    const double psitilde_bs_2_0 = 1;
+    const double psitilde_bs_2_1 = 3.5*y + 2.5;
+    const double psitilde_bs_3_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 7.071067812e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050808e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.73205081*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
-    const double basisvalue3 = 2.738612788e+00*psitilde_a_2*scalings_y_2*psitilde_bs_2_0;
-    const double basisvalue4 = 2.121320344e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_1;
-    const double basisvalue5 = 1.224744871e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
-    const double basisvalue6 = 3.741657387e+00*psitilde_a_3*scalings_y_3*psitilde_bs_3_0;
-    const double basisvalue7 = 3.162277660e+00*psitilde_a_2*scalings_y_2*psitilde_bs_2_1;
-    const double basisvalue8 = 2.449489743e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_2;
-    const double basisvalue9 = 1.414213562e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_3;
+    const double basisvalue3 = 2.73861279*psitilde_a_2*scalings_y_2*psitilde_bs_2_0;
+    const double basisvalue4 = 2.12132034*psitilde_a_1*scalings_y_1*psitilde_bs_1_1;
+    const double basisvalue5 = 1.22474487*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
+    const double basisvalue6 = 3.74165739*psitilde_a_3*scalings_y_3*psitilde_bs_3_0;
+    const double basisvalue7 = 3.16227766*psitilde_a_2*scalings_y_2*psitilde_bs_2_1;
+    const double basisvalue8 = 2.44948974*psitilde_a_1*scalings_y_1*psitilde_bs_1_2;
+    const double basisvalue9 = 1.41421356*psitilde_a_0*scalings_y_0*psitilde_bs_0_3;
     
     // Table(s) of coefficients
     const static double coefficients0[10][10] = \
-    {{4.714045208e-02, -2.886751346e-02, -1.666666667e-02, 7.824607964e-02, 6.060915267e-02, 3.499271061e-02, -6.013377943e-02, -5.082231954e-02, -3.936679944e-02, -2.272843225e-02},
-    {4.714045208e-02, 2.886751346e-02, -1.666666667e-02, 7.824607964e-02, -6.060915267e-02, 3.499271061e-02, 6.013377943e-02, -5.082231954e-02, 3.936679944e-02, -2.272843225e-02},
-    {4.714045208e-02, 0.000000000e+00, 3.333333333e-02, 0.000000000e+00, 0.000000000e+00, 1.049781318e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 9.091372901e-02},
-    {1.060660172e-01, 2.598076211e-01, -1.500000000e-01, 1.173691195e-01, 6.060915267e-02, -7.873359888e-02, 0.000000000e+00, 1.016446391e-01, -1.312226648e-01, 9.091372901e-02},
-    {1.060660172e-01, 0.000000000e+00, 3.000000000e-01, 0.000000000e+00, 1.515228817e-01, 2.624453296e-02, 0.000000000e+00, 0.000000000e+00, 1.312226648e-01, -1.363705935e-01},
-    {1.060660172e-01, -2.598076211e-01, -1.500000000e-01, 1.173691195e-01, -6.060915267e-02, -7.873359888e-02, 0.000000000e+00, 1.016446391e-01, 1.312226648e-01, 9.091372901e-02},
-    {1.060660172e-01, 0.000000000e+00, 3.000000000e-01, 0.000000000e+00, -1.515228817e-01, 2.624453296e-02, 0.000000000e+00, 0.000000000e+00, -1.312226648e-01, -1.363705935e-01},
-    {1.060660172e-01, -2.598076211e-01, -1.500000000e-01, -7.824607964e-02, 9.091372901e-02, 9.622995418e-02, 1.804013383e-01, 5.082231954e-02, -1.312226648e-02, -2.272843225e-02},
-    {1.060660172e-01, 2.598076211e-01, -1.500000000e-01, -7.824607964e-02, -9.091372901e-02, 9.622995418e-02, -1.804013383e-01, 5.082231954e-02, 1.312226648e-02, -2.272843225e-02},
-    {6.363961031e-01, 0.000000000e+00, 0.000000000e+00, -2.347382389e-01, 0.000000000e+00, -2.624453296e-01, 0.000000000e+00, -2.032892782e-01, 0.000000000e+00, 9.091372901e-02}};
+    {{0.0471404521, -0.0288675135, -0.0166666667, 0.0782460796, 0.0606091527, 0.0349927106, -0.0601337794, -0.0508223195, -0.0393667994, -0.0227284323},
+    {0.0471404521, 0.0288675135, -0.0166666667, 0.0782460796, -0.0606091527, 0.0349927106, 0.0601337794, -0.0508223195, 0.0393667994, -0.0227284323},
+    {0.0471404521, 0, 0.0333333333, 0, 0, 0.104978132, 0, 0, 0, 0.090913729},
+    {0.106066017, 0.259807621, -0.15, 0.117369119, 0.0606091527, -0.0787335989, 0, 0.101644639, -0.131222665, 0.090913729},
+    {0.106066017, 0, 0.3, 0, 0.151522882, 0.026244533, 0, 0, 0.131222665, -0.136370594},
+    {0.106066017, -0.259807621, -0.15, 0.117369119, -0.0606091527, -0.0787335989, 0, 0.101644639, 0.131222665, 0.090913729},
+    {0.106066017, 0, 0.3, 0, -0.151522882, 0.026244533, 0, 0, -0.131222665, -0.136370594},
+    {0.106066017, -0.259807621, -0.15, -0.0782460796, 0.090913729, 0.0962299542, 0.180401338, 0.0508223195, -0.0131222665, -0.0227284323},
+    {0.106066017, 0.259807621, -0.15, -0.0782460796, -0.090913729, 0.0962299542, -0.180401338, 0.0508223195, 0.0131222665, -0.0227284323},
+    {0.636396103, 0, 0, -0.234738239, 0, -0.26244533, 0, -0.203289278, 0, 0.090913729}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[10][10] = \
-    {{0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {4.898979486e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 9.486832981e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {4.000000000e+00, 0.000000000e+00, 7.071067812e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {5.291502622e+00, 0.000000000e+00, -2.993325909e+00, 1.366260102e+01, 0.000000000e+00, 6.110100927e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 4.381780460e+00, 0.000000000e+00, 0.000000000e+00, 1.252198067e+01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {3.464101615e+00, 0.000000000e+00, 7.838367177e+00, 0.000000000e+00, 0.000000000e+00, 8.400000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00}};
+    {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {4.89897949, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 9.48683298, 0, 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 7.07106781, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {5.29150262, 0, -2.99332591, 13.662601, 0, 0.611010093, 0, 0, 0, 0},
+    {0, 4.38178046, 0, 0, 12.5219807, 0, 0, 0, 0, 0},
+    {3.46410162, 0, 7.83836718, 0, 0, 8.4, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
     
     const static double dmats1[10][10] = \
-    {{0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.449489743e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {4.242640687e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.581988897e+00, 4.743416490e+00, -9.128709292e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.000000000e+00, 6.123724357e+00, 3.535533906e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {-2.309401077e+00, 0.000000000e+00, 8.164965809e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.645751311e+00, 5.184592559e+00, -1.496662955e+00, 6.831300511e+00, -1.058300524e+00, 3.055050463e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.236067977e+00, 2.190890230e+00, 2.529822128e+00, 8.082903769e+00, 6.260990337e+00, -1.807392228e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {1.732050808e+00, -5.091168825e+00, 3.919183588e+00, 0.000000000e+00, 9.699484522e+00, 4.200000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {5.000000000e+00, 0.000000000e+00, -2.828427125e+00, 0.000000000e+00, 0.000000000e+00, 1.212435565e+01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00}};
+    {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {2.44948974, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {4.24264069, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {2.5819889, 4.74341649, -0.912870929, 0, 0, 0, 0, 0, 0, 0},
+    {2, 6.12372436, 3.53553391, 0, 0, 0, 0, 0, 0, 0},
+    {-2.30940108, 0, 8.16496581, 0, 0, 0, 0, 0, 0, 0},
+    {2.64575131, 5.18459256, -1.49666295, 6.83130051, -1.05830052, 0.305505046, 0, 0, 0, 0},
+    {2.23606798, 2.19089023, 2.52982213, 8.08290377, 6.26099034, -1.80739223, 0, 0, 0, 0},
+    {1.73205081, -5.09116882, 3.91918359, 0, 9.69948452, 4.2, 0, 0, 0, 0},
+    {5, 0, -2.82842712, 0, 0, 12.1243557, 0, 0, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
-    double coeff0_0 = 0.000000000e+00;
-    double coeff0_1 = 0.000000000e+00;
-    double coeff0_2 = 0.000000000e+00;
-    double coeff0_3 = 0.000000000e+00;
-    double coeff0_4 = 0.000000000e+00;
-    double coeff0_5 = 0.000000000e+00;
-    double coeff0_6 = 0.000000000e+00;
-    double coeff0_7 = 0.000000000e+00;
-    double coeff0_8 = 0.000000000e+00;
-    double coeff0_9 = 0.000000000e+00;
+    double coeff0_0 = 0;
+    double coeff0_1 = 0;
+    double coeff0_2 = 0;
+    double coeff0_3 = 0;
+    double coeff0_4 = 0;
+    double coeff0_5 = 0;
+    double coeff0_6 = 0;
+    double coeff0_7 = 0;
+    double coeff0_8 = 0;
+    double coeff0_9 = 0;
     
     // Declare new coefficients
-    double new_coeff0_0 = 0.000000000e+00;
-    double new_coeff0_1 = 0.000000000e+00;
-    double new_coeff0_2 = 0.000000000e+00;
-    double new_coeff0_3 = 0.000000000e+00;
-    double new_coeff0_4 = 0.000000000e+00;
-    double new_coeff0_5 = 0.000000000e+00;
-    double new_coeff0_6 = 0.000000000e+00;
-    double new_coeff0_7 = 0.000000000e+00;
-    double new_coeff0_8 = 0.000000000e+00;
-    double new_coeff0_9 = 0.000000000e+00;
+    double new_coeff0_0 = 0;
+    double new_coeff0_1 = 0;
+    double new_coeff0_2 = 0;
+    double new_coeff0_3 = 0;
+    double new_coeff0_4 = 0;
+    double new_coeff0_5 = 0;
+    double new_coeff0_6 = 0;
+    double new_coeff0_7 = 0;
+    double new_coeff0_8 = 0;
+    double new_coeff0_9 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
@@ -1008,9 +1008,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[10][1][2] = {{{0.000000000e+00, 0.000000000e+00}}, {{1.000000000e+00, 0.000000000e+00}}, {{0.000000000e+00, 1.000000000e+00}}, {{6.666666667e-01, 3.333333333e-01}}, {{3.333333333e-01, 6.666666667e-01}}, {{0.000000000e+00, 3.333333333e-01}}, {{0.000000000e+00, 6.666666667e-01}}, {{3.333333333e-01, 0.000000000e+00}}, {{6.666666667e-01, 0.000000000e+00}}, {{3.333333333e-01, 3.333333333e-01}}};
-    const static double W[10][1] = {{1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}};
-    const static double D[10][1][1] = {{{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}};
+    const static double X[10][1][2] = {{{0, 0}}, {{1, 0}}, {{0, 1}}, {{0.666666667, 0.333333333}}, {{0.333333333, 0.666666667}}, {{0, 0.333333333}}, {{0, 0.666666667}}, {{0.333333333, 0}}, {{0.666666667, 0}}, {{0.333333333, 0.333333333}}};
+    const static double W[10][1] = {{1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}};
+    const static double D[10][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -1237,20 +1237,20 @@ public:
     coordinates[1][1] = x[1][1];
     coordinates[2][0] = x[2][0];
     coordinates[2][1] = x[2][1];
-    coordinates[3][0] = 6.666666667e-01*x[1][0] + 3.333333333e-01*x[2][0];
-    coordinates[3][1] = 6.666666667e-01*x[1][1] + 3.333333333e-01*x[2][1];
-    coordinates[4][0] = 3.333333333e-01*x[1][0] + 6.666666667e-01*x[2][0];
-    coordinates[4][1] = 3.333333333e-01*x[1][1] + 6.666666667e-01*x[2][1];
-    coordinates[5][0] = 6.666666667e-01*x[0][0] + 3.333333333e-01*x[2][0];
-    coordinates[5][1] = 6.666666667e-01*x[0][1] + 3.333333333e-01*x[2][1];
-    coordinates[6][0] = 3.333333333e-01*x[0][0] + 6.666666667e-01*x[2][0];
-    coordinates[6][1] = 3.333333333e-01*x[0][1] + 6.666666667e-01*x[2][1];
-    coordinates[7][0] = 6.666666667e-01*x[0][0] + 3.333333333e-01*x[1][0];
-    coordinates[7][1] = 6.666666667e-01*x[0][1] + 3.333333333e-01*x[1][1];
-    coordinates[8][0] = 3.333333333e-01*x[0][0] + 6.666666667e-01*x[1][0];
-    coordinates[8][1] = 3.333333333e-01*x[0][1] + 6.666666667e-01*x[1][1];
-    coordinates[9][0] = 3.333333333e-01*x[0][0] + 3.333333333e-01*x[1][0] + 3.333333333e-01*x[2][0];
-    coordinates[9][1] = 3.333333333e-01*x[0][1] + 3.333333333e-01*x[1][1] + 3.333333333e-01*x[2][1];
+    coordinates[3][0] = 0.666666667*x[1][0] + 0.333333333*x[2][0];
+    coordinates[3][1] = 0.666666667*x[1][1] + 0.333333333*x[2][1];
+    coordinates[4][0] = 0.333333333*x[1][0] + 0.666666667*x[2][0];
+    coordinates[4][1] = 0.333333333*x[1][1] + 0.666666667*x[2][1];
+    coordinates[5][0] = 0.666666667*x[0][0] + 0.333333333*x[2][0];
+    coordinates[5][1] = 0.666666667*x[0][1] + 0.333333333*x[2][1];
+    coordinates[6][0] = 0.333333333*x[0][0] + 0.666666667*x[2][0];
+    coordinates[6][1] = 0.333333333*x[0][1] + 0.666666667*x[2][1];
+    coordinates[7][0] = 0.666666667*x[0][0] + 0.333333333*x[1][0];
+    coordinates[7][1] = 0.666666667*x[0][1] + 0.333333333*x[1][1];
+    coordinates[8][0] = 0.333333333*x[0][0] + 0.666666667*x[1][0];
+    coordinates[8][1] = 0.333333333*x[0][1] + 0.666666667*x[1][1];
+    coordinates[9][0] = 0.333333333*x[0][0] + 0.333333333*x[1][0] + 0.333333333*x[2][0];
+    coordinates[9][1] = 0.333333333*x[0][1] + 0.333333333*x[1][1] + 0.333333333*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -1428,20 +1428,20 @@ public:
     coordinates[1][1] = x[1][1];
     coordinates[2][0] = x[2][0];
     coordinates[2][1] = x[2][1];
-    coordinates[3][0] = 6.666666667e-01*x[1][0] + 3.333333333e-01*x[2][0];
-    coordinates[3][1] = 6.666666667e-01*x[1][1] + 3.333333333e-01*x[2][1];
-    coordinates[4][0] = 3.333333333e-01*x[1][0] + 6.666666667e-01*x[2][0];
-    coordinates[4][1] = 3.333333333e-01*x[1][1] + 6.666666667e-01*x[2][1];
-    coordinates[5][0] = 6.666666667e-01*x[0][0] + 3.333333333e-01*x[2][0];
-    coordinates[5][1] = 6.666666667e-01*x[0][1] + 3.333333333e-01*x[2][1];
-    coordinates[6][0] = 3.333333333e-01*x[0][0] + 6.666666667e-01*x[2][0];
-    coordinates[6][1] = 3.333333333e-01*x[0][1] + 6.666666667e-01*x[2][1];
-    coordinates[7][0] = 6.666666667e-01*x[0][0] + 3.333333333e-01*x[1][0];
-    coordinates[7][1] = 6.666666667e-01*x[0][1] + 3.333333333e-01*x[1][1];
-    coordinates[8][0] = 3.333333333e-01*x[0][0] + 6.666666667e-01*x[1][0];
-    coordinates[8][1] = 3.333333333e-01*x[0][1] + 6.666666667e-01*x[1][1];
-    coordinates[9][0] = 3.333333333e-01*x[0][0] + 3.333333333e-01*x[1][0] + 3.333333333e-01*x[2][0];
-    coordinates[9][1] = 3.333333333e-01*x[0][1] + 3.333333333e-01*x[1][1] + 3.333333333e-01*x[2][1];
+    coordinates[3][0] = 0.666666667*x[1][0] + 0.333333333*x[2][0];
+    coordinates[3][1] = 0.666666667*x[1][1] + 0.333333333*x[2][1];
+    coordinates[4][0] = 0.333333333*x[1][0] + 0.666666667*x[2][0];
+    coordinates[4][1] = 0.333333333*x[1][1] + 0.666666667*x[2][1];
+    coordinates[5][0] = 0.666666667*x[0][0] + 0.333333333*x[2][0];
+    coordinates[5][1] = 0.666666667*x[0][1] + 0.333333333*x[2][1];
+    coordinates[6][0] = 0.333333333*x[0][0] + 0.666666667*x[2][0];
+    coordinates[6][1] = 0.333333333*x[0][1] + 0.666666667*x[2][1];
+    coordinates[7][0] = 0.666666667*x[0][0] + 0.333333333*x[1][0];
+    coordinates[7][1] = 0.666666667*x[0][1] + 0.333333333*x[1][1];
+    coordinates[8][0] = 0.333333333*x[0][0] + 0.666666667*x[1][0];
+    coordinates[8][1] = 0.333333333*x[0][1] + 0.666666667*x[1][1];
+    coordinates[9][0] = 0.333333333*x[0][0] + 0.333333333*x[1][0] + 0.333333333*x[2][0];
+    coordinates[9][1] = 0.333333333*x[0][1] + 0.333333333*x[1][1] + 0.333333333*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -1511,106 +1511,106 @@ public:
     const double G0_1_1 = det*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11);
     
     // Compute element tensor
-    A[0] = 4.250000000e-01*G0_0_0 + 4.250000000e-01*G0_0_1 + 4.250000000e-01*G0_1_0 + 4.250000000e-01*G0_1_1;
-    A[1] = -8.750000000e-02*G0_0_0 - 8.750000000e-02*G0_1_0;
-    A[2] = -8.750000000e-02*G0_0_1 - 8.750000000e-02*G0_1_1;
-    A[3] = -3.750000000e-02*G0_0_0 - 3.750000000e-02*G0_0_1 - 3.750000000e-02*G0_1_0 - 3.750000000e-02*G0_1_1;
-    A[4] = -3.750000000e-02*G0_0_0 - 3.750000000e-02*G0_0_1 - 3.750000000e-02*G0_1_0 - 3.750000000e-02*G0_1_1;
-    A[5] = 3.750000000e-02*G0_0_0 - 6.750000000e-01*G0_0_1 + 3.750000000e-02*G0_1_0 - 6.750000000e-01*G0_1_1;
-    A[6] = 3.750000000e-02*G0_0_0 + 3.375000000e-01*G0_0_1 + 3.750000000e-02*G0_1_0 + 3.375000000e-01*G0_1_1;
-    A[7] = -6.750000000e-01*G0_0_0 + 3.750000000e-02*G0_0_1 - 6.750000000e-01*G0_1_0 + 3.750000000e-02*G0_1_1;
-    A[8] = 3.375000000e-01*G0_0_0 + 3.750000000e-02*G0_0_1 + 3.375000000e-01*G0_1_0 + 3.750000000e-02*G0_1_1;
-    A[9] = 0.000000000e+00;
-    A[10] = -8.750000000e-02*G0_0_0 - 8.750000000e-02*G0_0_1;
-    A[11] = 4.250000000e-01*G0_0_0;
-    A[12] = 8.750000000e-02*G0_0_1;
-    A[13] = 3.750000000e-02*G0_0_0 + 7.125000000e-01*G0_0_1;
-    A[14] = 3.750000000e-02*G0_0_0 - 3.000000000e-01*G0_0_1;
-    A[15] = -3.750000000e-02*G0_0_0;
-    A[16] = -3.750000000e-02*G0_0_0;
-    A[17] = 3.375000000e-01*G0_0_0 + 3.000000000e-01*G0_0_1;
-    A[18] = -6.750000000e-01*G0_0_0 - 7.125000000e-01*G0_0_1;
-    A[19] = 0.000000000e+00;
-    A[20] = -8.750000000e-02*G0_1_0 - 8.750000000e-02*G0_1_1;
-    A[21] = 8.750000000e-02*G0_1_0;
-    A[22] = 4.250000000e-01*G0_1_1;
-    A[23] = -3.000000000e-01*G0_1_0 + 3.750000000e-02*G0_1_1;
-    A[24] = 7.125000000e-01*G0_1_0 + 3.750000000e-02*G0_1_1;
-    A[25] = 3.000000000e-01*G0_1_0 + 3.375000000e-01*G0_1_1;
-    A[26] = -7.125000000e-01*G0_1_0 - 6.750000000e-01*G0_1_1;
-    A[27] = -3.750000000e-02*G0_1_1;
-    A[28] = -3.750000000e-02*G0_1_1;
-    A[29] = 0.000000000e+00;
-    A[30] = -3.750000000e-02*G0_0_0 - 3.750000000e-02*G0_0_1 - 3.750000000e-02*G0_1_0 - 3.750000000e-02*G0_1_1;
-    A[31] = 3.750000000e-02*G0_0_0 + 7.125000000e-01*G0_1_0;
-    A[32] = -3.000000000e-01*G0_0_1 + 3.750000000e-02*G0_1_1;
-    A[33] = 1.687500000e+00*G0_0_0 + 8.437500000e-01*G0_0_1 + 8.437500000e-01*G0_1_0 + 1.687500000e+00*G0_1_1;
-    A[34] = -3.375000000e-01*G0_0_0 + 8.437500000e-01*G0_0_1 - 1.687500000e-01*G0_1_0 - 3.375000000e-01*G0_1_1;
-    A[35] = 3.375000000e-01*G0_0_0 + 1.687500000e-01*G0_0_1 + 1.687500000e-01*G0_1_0;
-    A[36] = 3.375000000e-01*G0_0_0 + 1.687500000e-01*G0_0_1 + 1.687500000e-01*G0_1_0;
-    A[37] = 1.687500000e-01*G0_0_1 + 1.687500000e-01*G0_1_0 + 3.375000000e-01*G0_1_1;
-    A[38] = -8.437500000e-01*G0_0_1 - 8.437500000e-01*G0_1_0 - 1.687500000e+00*G0_1_1;
-    A[39] = -2.025000000e+00*G0_0_0 - 1.012500000e+00*G0_0_1 - 1.012500000e+00*G0_1_0;
-    A[40] = -3.750000000e-02*G0_0_0 - 3.750000000e-02*G0_0_1 - 3.750000000e-02*G0_1_0 - 3.750000000e-02*G0_1_1;
-    A[41] = 3.750000000e-02*G0_0_0 - 3.000000000e-01*G0_1_0;
-    A[42] = 7.125000000e-01*G0_0_1 + 3.750000000e-02*G0_1_1;
-    A[43] = -3.375000000e-01*G0_0_0 - 1.687500000e-01*G0_0_1 + 8.437500000e-01*G0_1_0 - 3.375000000e-01*G0_1_1;
-    A[44] = 1.687500000e+00*G0_0_0 + 8.437500000e-01*G0_0_1 + 8.437500000e-01*G0_1_0 + 1.687500000e+00*G0_1_1;
-    A[45] = 3.375000000e-01*G0_0_0 + 1.687500000e-01*G0_0_1 + 1.687500000e-01*G0_1_0;
-    A[46] = -1.687500000e+00*G0_0_0 - 8.437500000e-01*G0_0_1 - 8.437500000e-01*G0_1_0;
-    A[47] = 1.687500000e-01*G0_0_1 + 1.687500000e-01*G0_1_0 + 3.375000000e-01*G0_1_1;
-    A[48] = 1.687500000e-01*G0_0_1 + 1.687500000e-01*G0_1_0 + 3.375000000e-01*G0_1_1;
-    A[49] = -1.012500000e+00*G0_0_1 - 1.012500000e+00*G0_1_0 - 2.025000000e+00*G0_1_1;
-    A[50] = 3.750000000e-02*G0_0_0 + 3.750000000e-02*G0_0_1 - 6.750000000e-01*G0_1_0 - 6.750000000e-01*G0_1_1;
-    A[51] = -3.750000000e-02*G0_0_0;
-    A[52] = 3.000000000e-01*G0_0_1 + 3.375000000e-01*G0_1_1;
-    A[53] = 3.375000000e-01*G0_0_0 + 1.687500000e-01*G0_0_1 + 1.687500000e-01*G0_1_0;
-    A[54] = 3.375000000e-01*G0_0_0 + 1.687500000e-01*G0_0_1 + 1.687500000e-01*G0_1_0;
-    A[55] = 1.687500000e+00*G0_0_0 + 8.437500000e-01*G0_0_1 + 8.437500000e-01*G0_1_0 + 1.687500000e+00*G0_1_1;
-    A[56] = -3.375000000e-01*G0_0_0 - 1.181250000e+00*G0_0_1 - 1.687500000e-01*G0_1_0 - 1.350000000e+00*G0_1_1;
-    A[57] = 8.437500000e-01*G0_0_1 + 8.437500000e-01*G0_1_0;
-    A[58] = -1.687500000e-01*G0_0_1 - 1.687500000e-01*G0_1_0;
-    A[59] = -2.025000000e+00*G0_0_0 - 1.012500000e+00*G0_0_1 - 1.012500000e+00*G0_1_0;
-    A[60] = 3.750000000e-02*G0_0_0 + 3.750000000e-02*G0_0_1 + 3.375000000e-01*G0_1_0 + 3.375000000e-01*G0_1_1;
-    A[61] = -3.750000000e-02*G0_0_0;
-    A[62] = -7.125000000e-01*G0_0_1 - 6.750000000e-01*G0_1_1;
-    A[63] = 3.375000000e-01*G0_0_0 + 1.687500000e-01*G0_0_1 + 1.687500000e-01*G0_1_0;
-    A[64] = -1.687500000e+00*G0_0_0 - 8.437500000e-01*G0_0_1 - 8.437500000e-01*G0_1_0;
-    A[65] = -3.375000000e-01*G0_0_0 - 1.687500000e-01*G0_0_1 - 1.181250000e+00*G0_1_0 - 1.350000000e+00*G0_1_1;
-    A[66] = 1.687500000e+00*G0_0_0 + 8.437500000e-01*G0_0_1 + 8.437500000e-01*G0_1_0 + 1.687500000e+00*G0_1_1;
-    A[67] = -1.687500000e-01*G0_0_1 - 1.687500000e-01*G0_1_0;
-    A[68] = -1.687500000e-01*G0_0_1 - 1.687500000e-01*G0_1_0;
-    A[69] = 1.012500000e+00*G0_0_1 + 1.012500000e+00*G0_1_0;
-    A[70] = -6.750000000e-01*G0_0_0 - 6.750000000e-01*G0_0_1 + 3.750000000e-02*G0_1_0 + 3.750000000e-02*G0_1_1;
-    A[71] = 3.375000000e-01*G0_0_0 + 3.000000000e-01*G0_1_0;
-    A[72] = -3.750000000e-02*G0_1_1;
-    A[73] = 1.687500000e-01*G0_0_1 + 1.687500000e-01*G0_1_0 + 3.375000000e-01*G0_1_1;
-    A[74] = 1.687500000e-01*G0_0_1 + 1.687500000e-01*G0_1_0 + 3.375000000e-01*G0_1_1;
-    A[75] = 8.437500000e-01*G0_0_1 + 8.437500000e-01*G0_1_0;
-    A[76] = -1.687500000e-01*G0_0_1 - 1.687500000e-01*G0_1_0;
-    A[77] = 1.687500000e+00*G0_0_0 + 8.437500000e-01*G0_0_1 + 8.437500000e-01*G0_1_0 + 1.687500000e+00*G0_1_1;
-    A[78] = -1.350000000e+00*G0_0_0 - 1.687500000e-01*G0_0_1 - 1.181250000e+00*G0_1_0 - 3.375000000e-01*G0_1_1;
-    A[79] = -1.012500000e+00*G0_0_1 - 1.012500000e+00*G0_1_0 - 2.025000000e+00*G0_1_1;
-    A[80] = 3.375000000e-01*G0_0_0 + 3.375000000e-01*G0_0_1 + 3.750000000e-02*G0_1_0 + 3.750000000e-02*G0_1_1;
-    A[81] = -6.750000000e-01*G0_0_0 - 7.125000000e-01*G0_1_0;
-    A[82] = -3.750000000e-02*G0_1_1;
-    A[83] = -8.437500000e-01*G0_0_1 - 8.437500000e-01*G0_1_0 - 1.687500000e+00*G0_1_1;
-    A[84] = 1.687500000e-01*G0_0_1 + 1.687500000e-01*G0_1_0 + 3.375000000e-01*G0_1_1;
-    A[85] = -1.687500000e-01*G0_0_1 - 1.687500000e-01*G0_1_0;
-    A[86] = -1.687500000e-01*G0_0_1 - 1.687500000e-01*G0_1_0;
-    A[87] = -1.350000000e+00*G0_0_0 - 1.181250000e+00*G0_0_1 - 1.687500000e-01*G0_1_0 - 3.375000000e-01*G0_1_1;
-    A[88] = 1.687500000e+00*G0_0_0 + 8.437500000e-01*G0_0_1 + 8.437500000e-01*G0_1_0 + 1.687500000e+00*G0_1_1;
-    A[89] = 1.012500000e+00*G0_0_1 + 1.012500000e+00*G0_1_0;
-    A[90] = 0.000000000e+00;
-    A[91] = 0.000000000e+00;
-    A[92] = 0.000000000e+00;
-    A[93] = -2.025000000e+00*G0_0_0 - 1.012500000e+00*G0_0_1 - 1.012500000e+00*G0_1_0;
-    A[94] = -1.012500000e+00*G0_0_1 - 1.012500000e+00*G0_1_0 - 2.025000000e+00*G0_1_1;
-    A[95] = -2.025000000e+00*G0_0_0 - 1.012500000e+00*G0_0_1 - 1.012500000e+00*G0_1_0;
-    A[96] = 1.012500000e+00*G0_0_1 + 1.012500000e+00*G0_1_0;
-    A[97] = -1.012500000e+00*G0_0_1 - 1.012500000e+00*G0_1_0 - 2.025000000e+00*G0_1_1;
-    A[98] = 1.012500000e+00*G0_0_1 + 1.012500000e+00*G0_1_0;
-    A[99] = 4.050000000e+00*G0_0_0 + 2.025000000e+00*G0_0_1 + 2.025000000e+00*G0_1_0 + 4.050000000e+00*G0_1_1;
+    A[0] = 0.425*G0_0_0 + 0.425*G0_0_1 + 0.425*G0_1_0 + 0.425*G0_1_1;
+    A[1] = -0.0875*G0_0_0 - 0.0875*G0_1_0;
+    A[2] = -0.0875*G0_0_1 - 0.0875*G0_1_1;
+    A[3] = -0.0375*G0_0_0 - 0.0375*G0_0_1 - 0.0375*G0_1_0 - 0.0375*G0_1_1;
+    A[4] = -0.0375*G0_0_0 - 0.0375*G0_0_1 - 0.0375*G0_1_0 - 0.0375*G0_1_1;
+    A[5] = 0.0375*G0_0_0 - 0.675*G0_0_1 + 0.0375*G0_1_0 - 0.675*G0_1_1;
+    A[6] = 0.0375*G0_0_0 + 0.3375*G0_0_1 + 0.0375*G0_1_0 + 0.3375*G0_1_1;
+    A[7] = -0.675*G0_0_0 + 0.0375*G0_0_1 - 0.675*G0_1_0 + 0.0375*G0_1_1;
+    A[8] = 0.3375*G0_0_0 + 0.0375*G0_0_1 + 0.3375*G0_1_0 + 0.0375*G0_1_1;
+    A[9] = 0;
+    A[10] = -0.0875*G0_0_0 - 0.0875*G0_0_1;
+    A[11] = 0.425*G0_0_0;
+    A[12] = 0.0875*G0_0_1;
+    A[13] = 0.0375*G0_0_0 + 0.7125*G0_0_1;
+    A[14] = 0.0375*G0_0_0 - 0.3*G0_0_1;
+    A[15] = -0.0375*G0_0_0;
+    A[16] = -0.0375*G0_0_0;
+    A[17] = 0.3375*G0_0_0 + 0.3*G0_0_1;
+    A[18] = -0.675*G0_0_0 - 0.7125*G0_0_1;
+    A[19] = 0;
+    A[20] = -0.0875*G0_1_0 - 0.0875*G0_1_1;
+    A[21] = 0.0875*G0_1_0;
+    A[22] = 0.425*G0_1_1;
+    A[23] = -0.3*G0_1_0 + 0.0375*G0_1_1;
+    A[24] = 0.7125*G0_1_0 + 0.0375*G0_1_1;
+    A[25] = 0.3*G0_1_0 + 0.3375*G0_1_1;
+    A[26] = -0.7125*G0_1_0 - 0.675*G0_1_1;
+    A[27] = -0.0375*G0_1_1;
+    A[28] = -0.0375*G0_1_1;
+    A[29] = 0;
+    A[30] = -0.0375*G0_0_0 - 0.0375*G0_0_1 - 0.0375*G0_1_0 - 0.0375*G0_1_1;
+    A[31] = 0.0375*G0_0_0 + 0.7125*G0_1_0;
+    A[32] = -0.3*G0_0_1 + 0.0375*G0_1_1;
+    A[33] = 1.6875*G0_0_0 + 0.84375*G0_0_1 + 0.84375*G0_1_0 + 1.6875*G0_1_1;
+    A[34] = -0.3375*G0_0_0 + 0.84375*G0_0_1 - 0.16875*G0_1_0 - 0.3375*G0_1_1;
+    A[35] = 0.3375*G0_0_0 + 0.16875*G0_0_1 + 0.16875*G0_1_0;
+    A[36] = 0.3375*G0_0_0 + 0.16875*G0_0_1 + 0.16875*G0_1_0;
+    A[37] = 0.16875*G0_0_1 + 0.16875*G0_1_0 + 0.3375*G0_1_1;
+    A[38] = -0.84375*G0_0_1 - 0.84375*G0_1_0 - 1.6875*G0_1_1;
+    A[39] = -2.025*G0_0_0 - 1.0125*G0_0_1 - 1.0125*G0_1_0;
+    A[40] = -0.0375*G0_0_0 - 0.0375*G0_0_1 - 0.0375*G0_1_0 - 0.0375*G0_1_1;
+    A[41] = 0.0375*G0_0_0 - 0.3*G0_1_0;
+    A[42] = 0.7125*G0_0_1 + 0.0375*G0_1_1;
+    A[43] = -0.3375*G0_0_0 - 0.16875*G0_0_1 + 0.84375*G0_1_0 - 0.3375*G0_1_1;
+    A[44] = 1.6875*G0_0_0 + 0.84375*G0_0_1 + 0.84375*G0_1_0 + 1.6875*G0_1_1;
+    A[45] = 0.3375*G0_0_0 + 0.16875*G0_0_1 + 0.16875*G0_1_0;
+    A[46] = -1.6875*G0_0_0 - 0.84375*G0_0_1 - 0.84375*G0_1_0;
+    A[47] = 0.16875*G0_0_1 + 0.16875*G0_1_0 + 0.3375*G0_1_1;
+    A[48] = 0.16875*G0_0_1 + 0.16875*G0_1_0 + 0.3375*G0_1_1;
+    A[49] = -1.0125*G0_0_1 - 1.0125*G0_1_0 - 2.025*G0_1_1;
+    A[50] = 0.0375*G0_0_0 + 0.0375*G0_0_1 - 0.675*G0_1_0 - 0.675*G0_1_1;
+    A[51] = -0.0375*G0_0_0;
+    A[52] = 0.3*G0_0_1 + 0.3375*G0_1_1;
+    A[53] = 0.3375*G0_0_0 + 0.16875*G0_0_1 + 0.16875*G0_1_0;
+    A[54] = 0.3375*G0_0_0 + 0.16875*G0_0_1 + 0.16875*G0_1_0;
+    A[55] = 1.6875*G0_0_0 + 0.84375*G0_0_1 + 0.84375*G0_1_0 + 1.6875*G0_1_1;
+    A[56] = -0.3375*G0_0_0 - 1.18125*G0_0_1 - 0.16875*G0_1_0 - 1.35*G0_1_1;
+    A[57] = 0.84375*G0_0_1 + 0.84375*G0_1_0;
+    A[58] = -0.16875*G0_0_1 - 0.16875*G0_1_0;
+    A[59] = -2.025*G0_0_0 - 1.0125*G0_0_1 - 1.0125*G0_1_0;
+    A[60] = 0.0375*G0_0_0 + 0.0375*G0_0_1 + 0.3375*G0_1_0 + 0.3375*G0_1_1;
+    A[61] = -0.0375*G0_0_0;
+    A[62] = -0.7125*G0_0_1 - 0.675*G0_1_1;
+    A[63] = 0.3375*G0_0_0 + 0.16875*G0_0_1 + 0.16875*G0_1_0;
+    A[64] = -1.6875*G0_0_0 - 0.84375*G0_0_1 - 0.84375*G0_1_0;
+    A[65] = -0.3375*G0_0_0 - 0.16875*G0_0_1 - 1.18125*G0_1_0 - 1.35*G0_1_1;
+    A[66] = 1.6875*G0_0_0 + 0.84375*G0_0_1 + 0.84375*G0_1_0 + 1.6875*G0_1_1;
+    A[67] = -0.16875*G0_0_1 - 0.16875*G0_1_0;
+    A[68] = -0.16875*G0_0_1 - 0.16875*G0_1_0;
+    A[69] = 1.0125*G0_0_1 + 1.0125*G0_1_0;
+    A[70] = -0.675*G0_0_0 - 0.675*G0_0_1 + 0.0375*G0_1_0 + 0.0375*G0_1_1;
+    A[71] = 0.3375*G0_0_0 + 0.3*G0_1_0;
+    A[72] = -0.0375*G0_1_1;
+    A[73] = 0.16875*G0_0_1 + 0.16875*G0_1_0 + 0.3375*G0_1_1;
+    A[74] = 0.16875*G0_0_1 + 0.16875*G0_1_0 + 0.3375*G0_1_1;
+    A[75] = 0.84375*G0_0_1 + 0.84375*G0_1_0;
+    A[76] = -0.16875*G0_0_1 - 0.16875*G0_1_0;
+    A[77] = 1.6875*G0_0_0 + 0.84375*G0_0_1 + 0.84375*G0_1_0 + 1.6875*G0_1_1;
+    A[78] = -1.35*G0_0_0 - 0.16875*G0_0_1 - 1.18125*G0_1_0 - 0.3375*G0_1_1;
+    A[79] = -1.0125*G0_0_1 - 1.0125*G0_1_0 - 2.025*G0_1_1;
+    A[80] = 0.3375*G0_0_0 + 0.3375*G0_0_1 + 0.0375*G0_1_0 + 0.0375*G0_1_1;
+    A[81] = -0.675*G0_0_0 - 0.7125*G0_1_0;
+    A[82] = -0.0375*G0_1_1;
+    A[83] = -0.84375*G0_0_1 - 0.84375*G0_1_0 - 1.6875*G0_1_1;
+    A[84] = 0.16875*G0_0_1 + 0.16875*G0_1_0 + 0.3375*G0_1_1;
+    A[85] = -0.16875*G0_0_1 - 0.16875*G0_1_0;
+    A[86] = -0.16875*G0_0_1 - 0.16875*G0_1_0;
+    A[87] = -1.35*G0_0_0 - 1.18125*G0_0_1 - 0.16875*G0_1_0 - 0.3375*G0_1_1;
+    A[88] = 1.6875*G0_0_0 + 0.84375*G0_0_1 + 0.84375*G0_1_0 + 1.6875*G0_1_1;
+    A[89] = 1.0125*G0_0_1 + 1.0125*G0_1_0;
+    A[90] = 0;
+    A[91] = 0;
+    A[92] = 0;
+    A[93] = -2.025*G0_0_0 - 1.0125*G0_0_1 - 1.0125*G0_1_0;
+    A[94] = -1.0125*G0_0_1 - 1.0125*G0_1_0 - 2.025*G0_1_1;
+    A[95] = -2.025*G0_0_0 - 1.0125*G0_0_1 - 1.0125*G0_1_0;
+    A[96] = 1.0125*G0_0_1 + 1.0125*G0_1_0;
+    A[97] = -1.0125*G0_0_1 - 1.0125*G0_1_0 - 2.025*G0_1_1;
+    A[98] = 1.0125*G0_0_1 + 1.0125*G0_1_0;
+    A[99] = 4.05*G0_0_0 + 2.025*G0_0_1 + 2.025*G0_1_0 + 4.05*G0_1_1;
   }
 
 };
@@ -1809,66 +1809,66 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1.000000000e-08)
+    if (std::abs(y - 1.0) < 1e-08)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
     y = 2.0*y - 1.0;
     
     // Reset values
-    *values = 0.000000000e+00;
+    *values = 0;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1.000000000e+00;
+    const double scalings_y_0 = 1;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_y_2 = scalings_y_1*(0.5 - 0.5*y);
     const double scalings_y_3 = scalings_y_2*(0.5 - 0.5*y);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1.000000000e+00;
+    const double psitilde_a_0 = 1;
     const double psitilde_a_1 = x;
-    const double psitilde_a_2 = 1.500000000e+00*x*psitilde_a_1 - 5.000000000e-01*psitilde_a_0;
-    const double psitilde_a_3 = 1.666666667e+00*x*psitilde_a_2 - 6.666666667e-01*psitilde_a_1;
+    const double psitilde_a_2 = 1.5*x*psitilde_a_1 - 0.5*psitilde_a_0;
+    const double psitilde_a_3 = 1.66666667*x*psitilde_a_2 - 0.666666667*psitilde_a_1;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.000000000e+00;
-    const double psitilde_bs_0_1 = 1.500000000e+00*y + 5.000000000e-01;
-    const double psitilde_bs_0_2 = 1.111111111e-01*psitilde_bs_0_1 + 1.666666667e+00*y*psitilde_bs_0_1 - 5.555555556e-01*psitilde_bs_0_0;
-    const double psitilde_bs_0_3 = 5.000000000e-02*psitilde_bs_0_2 + 1.750000000e+00*y*psitilde_bs_0_2 - 7.000000000e-01*psitilde_bs_0_1;
-    const double psitilde_bs_1_0 = 1.000000000e+00;
-    const double psitilde_bs_1_1 = 2.500000000e+00*y + 1.500000000e+00;
-    const double psitilde_bs_1_2 = 5.400000000e-01*psitilde_bs_1_1 + 2.100000000e+00*y*psitilde_bs_1_1 - 5.600000000e-01*psitilde_bs_1_0;
-    const double psitilde_bs_2_0 = 1.000000000e+00;
-    const double psitilde_bs_2_1 = 3.500000000e+00*y + 2.500000000e+00;
-    const double psitilde_bs_3_0 = 1.000000000e+00;
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_0_2 = 0.111111111*psitilde_bs_0_1 + 1.66666667*y*psitilde_bs_0_1 - 0.555555556*psitilde_bs_0_0;
+    const double psitilde_bs_0_3 = 0.05*psitilde_bs_0_2 + 1.75*y*psitilde_bs_0_2 - 0.7*psitilde_bs_0_1;
+    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_1_1 = 2.5*y + 1.5;
+    const double psitilde_bs_1_2 = 0.54*psitilde_bs_1_1 + 2.1*y*psitilde_bs_1_1 - 0.56*psitilde_bs_1_0;
+    const double psitilde_bs_2_0 = 1;
+    const double psitilde_bs_2_1 = 3.5*y + 2.5;
+    const double psitilde_bs_3_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 7.071067812e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050808e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.73205081*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
-    const double basisvalue3 = 2.738612788e+00*psitilde_a_2*scalings_y_2*psitilde_bs_2_0;
-    const double basisvalue4 = 2.121320344e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_1;
-    const double basisvalue5 = 1.224744871e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
-    const double basisvalue6 = 3.741657387e+00*psitilde_a_3*scalings_y_3*psitilde_bs_3_0;
-    const double basisvalue7 = 3.162277660e+00*psitilde_a_2*scalings_y_2*psitilde_bs_2_1;
-    const double basisvalue8 = 2.449489743e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_2;
-    const double basisvalue9 = 1.414213562e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_3;
+    const double basisvalue3 = 2.73861279*psitilde_a_2*scalings_y_2*psitilde_bs_2_0;
+    const double basisvalue4 = 2.12132034*psitilde_a_1*scalings_y_1*psitilde_bs_1_1;
+    const double basisvalue5 = 1.22474487*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
+    const double basisvalue6 = 3.74165739*psitilde_a_3*scalings_y_3*psitilde_bs_3_0;
+    const double basisvalue7 = 3.16227766*psitilde_a_2*scalings_y_2*psitilde_bs_2_1;
+    const double basisvalue8 = 2.44948974*psitilde_a_1*scalings_y_1*psitilde_bs_1_2;
+    const double basisvalue9 = 1.41421356*psitilde_a_0*scalings_y_0*psitilde_bs_0_3;
     
     // Table(s) of coefficients
     const static double coefficients0[10][10] = \
-    {{4.714045208e-02, -2.886751346e-02, -1.666666667e-02, 7.824607964e-02, 6.060915267e-02, 3.499271061e-02, -6.013377943e-02, -5.082231954e-02, -3.936679944e-02, -2.272843225e-02},
-    {4.714045208e-02, 2.886751346e-02, -1.666666667e-02, 7.824607964e-02, -6.060915267e-02, 3.499271061e-02, 6.013377943e-02, -5.082231954e-02, 3.936679944e-02, -2.272843225e-02},
-    {4.714045208e-02, 0.000000000e+00, 3.333333333e-02, 0.000000000e+00, 0.000000000e+00, 1.049781318e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 9.091372901e-02},
-    {1.060660172e-01, 2.598076211e-01, -1.500000000e-01, 1.173691195e-01, 6.060915267e-02, -7.873359888e-02, 0.000000000e+00, 1.016446391e-01, -1.312226648e-01, 9.091372901e-02},
-    {1.060660172e-01, 0.000000000e+00, 3.000000000e-01, 0.000000000e+00, 1.515228817e-01, 2.624453296e-02, 0.000000000e+00, 0.000000000e+00, 1.312226648e-01, -1.363705935e-01},
-    {1.060660172e-01, -2.598076211e-01, -1.500000000e-01, 1.173691195e-01, -6.060915267e-02, -7.873359888e-02, 0.000000000e+00, 1.016446391e-01, 1.312226648e-01, 9.091372901e-02},
-    {1.060660172e-01, 0.000000000e+00, 3.000000000e-01, 0.000000000e+00, -1.515228817e-01, 2.624453296e-02, 0.000000000e+00, 0.000000000e+00, -1.312226648e-01, -1.363705935e-01},
-    {1.060660172e-01, -2.598076211e-01, -1.500000000e-01, -7.824607964e-02, 9.091372901e-02, 9.622995418e-02, 1.804013383e-01, 5.082231954e-02, -1.312226648e-02, -2.272843225e-02},
-    {1.060660172e-01, 2.598076211e-01, -1.500000000e-01, -7.824607964e-02, -9.091372901e-02, 9.622995418e-02, -1.804013383e-01, 5.082231954e-02, 1.312226648e-02, -2.272843225e-02},
-    {6.363961031e-01, 0.000000000e+00, 0.000000000e+00, -2.347382389e-01, 0.000000000e+00, -2.624453296e-01, 0.000000000e+00, -2.032892782e-01, 0.000000000e+00, 9.091372901e-02}};
+    {{0.0471404521, -0.0288675135, -0.0166666667, 0.0782460796, 0.0606091527, 0.0349927106, -0.0601337794, -0.0508223195, -0.0393667994, -0.0227284323},
+    {0.0471404521, 0.0288675135, -0.0166666667, 0.0782460796, -0.0606091527, 0.0349927106, 0.0601337794, -0.0508223195, 0.0393667994, -0.0227284323},
+    {0.0471404521, 0, 0.0333333333, 0, 0, 0.104978132, 0, 0, 0, 0.090913729},
+    {0.106066017, 0.259807621, -0.15, 0.117369119, 0.0606091527, -0.0787335989, 0, 0.101644639, -0.131222665, 0.090913729},
+    {0.106066017, 0, 0.3, 0, 0.151522882, 0.026244533, 0, 0, 0.131222665, -0.136370594},
+    {0.106066017, -0.259807621, -0.15, 0.117369119, -0.0606091527, -0.0787335989, 0, 0.101644639, 0.131222665, 0.090913729},
+    {0.106066017, 0, 0.3, 0, -0.151522882, 0.026244533, 0, 0, -0.131222665, -0.136370594},
+    {0.106066017, -0.259807621, -0.15, -0.0782460796, 0.090913729, 0.0962299542, 0.180401338, 0.0508223195, -0.0131222665, -0.0227284323},
+    {0.106066017, 0.259807621, -0.15, -0.0782460796, -0.090913729, 0.0962299542, -0.180401338, 0.0508223195, 0.0131222665, -0.0227284323},
+    {0.636396103, 0, 0, -0.234738239, 0, -0.26244533, 0, -0.203289278, 0, 0.090913729}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -1924,7 +1924,7 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1.000000000e-08)
+    if (std::abs(y - 1.0) < 1e-08)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
@@ -1991,113 +1991,113 @@ public:
     
     // Reset values
     for (unsigned int j = 0; j < 1*num_derivatives; j++)
-      values[j] = 0.000000000e+00;
+      values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1.000000000e+00;
+    const double scalings_y_0 = 1;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_y_2 = scalings_y_1*(0.5 - 0.5*y);
     const double scalings_y_3 = scalings_y_2*(0.5 - 0.5*y);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1.000000000e+00;
+    const double psitilde_a_0 = 1;
     const double psitilde_a_1 = x;
-    const double psitilde_a_2 = 1.500000000e+00*x*psitilde_a_1 - 5.000000000e-01*psitilde_a_0;
-    const double psitilde_a_3 = 1.666666667e+00*x*psitilde_a_2 - 6.666666667e-01*psitilde_a_1;
+    const double psitilde_a_2 = 1.5*x*psitilde_a_1 - 0.5*psitilde_a_0;
+    const double psitilde_a_3 = 1.66666667*x*psitilde_a_2 - 0.666666667*psitilde_a_1;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.000000000e+00;
-    const double psitilde_bs_0_1 = 1.500000000e+00*y + 5.000000000e-01;
-    const double psitilde_bs_0_2 = 1.111111111e-01*psitilde_bs_0_1 + 1.666666667e+00*y*psitilde_bs_0_1 - 5.555555556e-01*psitilde_bs_0_0;
-    const double psitilde_bs_0_3 = 5.000000000e-02*psitilde_bs_0_2 + 1.750000000e+00*y*psitilde_bs_0_2 - 7.000000000e-01*psitilde_bs_0_1;
-    const double psitilde_bs_1_0 = 1.000000000e+00;
-    const double psitilde_bs_1_1 = 2.500000000e+00*y + 1.500000000e+00;
-    const double psitilde_bs_1_2 = 5.400000000e-01*psitilde_bs_1_1 + 2.100000000e+00*y*psitilde_bs_1_1 - 5.600000000e-01*psitilde_bs_1_0;
-    const double psitilde_bs_2_0 = 1.000000000e+00;
-    const double psitilde_bs_2_1 = 3.500000000e+00*y + 2.500000000e+00;
-    const double psitilde_bs_3_0 = 1.000000000e+00;
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_0_2 = 0.111111111*psitilde_bs_0_1 + 1.66666667*y*psitilde_bs_0_1 - 0.555555556*psitilde_bs_0_0;
+    const double psitilde_bs_0_3 = 0.05*psitilde_bs_0_2 + 1.75*y*psitilde_bs_0_2 - 0.7*psitilde_bs_0_1;
+    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_1_1 = 2.5*y + 1.5;
+    const double psitilde_bs_1_2 = 0.54*psitilde_bs_1_1 + 2.1*y*psitilde_bs_1_1 - 0.56*psitilde_bs_1_0;
+    const double psitilde_bs_2_0 = 1;
+    const double psitilde_bs_2_1 = 3.5*y + 2.5;
+    const double psitilde_bs_3_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 7.071067812e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050808e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.73205081*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
-    const double basisvalue3 = 2.738612788e+00*psitilde_a_2*scalings_y_2*psitilde_bs_2_0;
-    const double basisvalue4 = 2.121320344e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_1;
-    const double basisvalue5 = 1.224744871e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
-    const double basisvalue6 = 3.741657387e+00*psitilde_a_3*scalings_y_3*psitilde_bs_3_0;
-    const double basisvalue7 = 3.162277660e+00*psitilde_a_2*scalings_y_2*psitilde_bs_2_1;
-    const double basisvalue8 = 2.449489743e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_2;
-    const double basisvalue9 = 1.414213562e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_3;
+    const double basisvalue3 = 2.73861279*psitilde_a_2*scalings_y_2*psitilde_bs_2_0;
+    const double basisvalue4 = 2.12132034*psitilde_a_1*scalings_y_1*psitilde_bs_1_1;
+    const double basisvalue5 = 1.22474487*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
+    const double basisvalue6 = 3.74165739*psitilde_a_3*scalings_y_3*psitilde_bs_3_0;
+    const double basisvalue7 = 3.16227766*psitilde_a_2*scalings_y_2*psitilde_bs_2_1;
+    const double basisvalue8 = 2.44948974*psitilde_a_1*scalings_y_1*psitilde_bs_1_2;
+    const double basisvalue9 = 1.41421356*psitilde_a_0*scalings_y_0*psitilde_bs_0_3;
     
     // Table(s) of coefficients
     const static double coefficients0[10][10] = \
-    {{4.714045208e-02, -2.886751346e-02, -1.666666667e-02, 7.824607964e-02, 6.060915267e-02, 3.499271061e-02, -6.013377943e-02, -5.082231954e-02, -3.936679944e-02, -2.272843225e-02},
-    {4.714045208e-02, 2.886751346e-02, -1.666666667e-02, 7.824607964e-02, -6.060915267e-02, 3.499271061e-02, 6.013377943e-02, -5.082231954e-02, 3.936679944e-02, -2.272843225e-02},
-    {4.714045208e-02, 0.000000000e+00, 3.333333333e-02, 0.000000000e+00, 0.000000000e+00, 1.049781318e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 9.091372901e-02},
-    {1.060660172e-01, 2.598076211e-01, -1.500000000e-01, 1.173691195e-01, 6.060915267e-02, -7.873359888e-02, 0.000000000e+00, 1.016446391e-01, -1.312226648e-01, 9.091372901e-02},
-    {1.060660172e-01, 0.000000000e+00, 3.000000000e-01, 0.000000000e+00, 1.515228817e-01, 2.624453296e-02, 0.000000000e+00, 0.000000000e+00, 1.312226648e-01, -1.363705935e-01},
-    {1.060660172e-01, -2.598076211e-01, -1.500000000e-01, 1.173691195e-01, -6.060915267e-02, -7.873359888e-02, 0.000000000e+00, 1.016446391e-01, 1.312226648e-01, 9.091372901e-02},
-    {1.060660172e-01, 0.000000000e+00, 3.000000000e-01, 0.000000000e+00, -1.515228817e-01, 2.624453296e-02, 0.000000000e+00, 0.000000000e+00, -1.312226648e-01, -1.363705935e-01},
-    {1.060660172e-01, -2.598076211e-01, -1.500000000e-01, -7.824607964e-02, 9.091372901e-02, 9.622995418e-02, 1.804013383e-01, 5.082231954e-02, -1.312226648e-02, -2.272843225e-02},
-    {1.060660172e-01, 2.598076211e-01, -1.500000000e-01, -7.824607964e-02, -9.091372901e-02, 9.622995418e-02, -1.804013383e-01, 5.082231954e-02, 1.312226648e-02, -2.272843225e-02},
-    {6.363961031e-01, 0.000000000e+00, 0.000000000e+00, -2.347382389e-01, 0.000000000e+00, -2.624453296e-01, 0.000000000e+00, -2.032892782e-01, 0.000000000e+00, 9.091372901e-02}};
+    {{0.0471404521, -0.0288675135, -0.0166666667, 0.0782460796, 0.0606091527, 0.0349927106, -0.0601337794, -0.0508223195, -0.0393667994, -0.0227284323},
+    {0.0471404521, 0.0288675135, -0.0166666667, 0.0782460796, -0.0606091527, 0.0349927106, 0.0601337794, -0.0508223195, 0.0393667994, -0.0227284323},
+    {0.0471404521, 0, 0.0333333333, 0, 0, 0.104978132, 0, 0, 0, 0.090913729},
+    {0.106066017, 0.259807621, -0.15, 0.117369119, 0.0606091527, -0.0787335989, 0, 0.101644639, -0.131222665, 0.090913729},
+    {0.106066017, 0, 0.3, 0, 0.151522882, 0.026244533, 0, 0, 0.131222665, -0.136370594},
+    {0.106066017, -0.259807621, -0.15, 0.117369119, -0.0606091527, -0.0787335989, 0, 0.101644639, 0.131222665, 0.090913729},
+    {0.106066017, 0, 0.3, 0, -0.151522882, 0.026244533, 0, 0, -0.131222665, -0.136370594},
+    {0.106066017, -0.259807621, -0.15, -0.0782460796, 0.090913729, 0.0962299542, 0.180401338, 0.0508223195, -0.0131222665, -0.0227284323},
+    {0.106066017, 0.259807621, -0.15, -0.0782460796, -0.090913729, 0.0962299542, -0.180401338, 0.0508223195, 0.0131222665, -0.0227284323},
+    {0.636396103, 0, 0, -0.234738239, 0, -0.26244533, 0, -0.203289278, 0, 0.090913729}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[10][10] = \
-    {{0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {4.898979486e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 9.486832981e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {4.000000000e+00, 0.000000000e+00, 7.071067812e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {5.291502622e+00, 0.000000000e+00, -2.993325909e+00, 1.366260102e+01, 0.000000000e+00, 6.110100927e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 4.381780460e+00, 0.000000000e+00, 0.000000000e+00, 1.252198067e+01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {3.464101615e+00, 0.000000000e+00, 7.838367177e+00, 0.000000000e+00, 0.000000000e+00, 8.400000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00}};
+    {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {4.89897949, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 9.48683298, 0, 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 7.07106781, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {5.29150262, 0, -2.99332591, 13.662601, 0, 0.611010093, 0, 0, 0, 0},
+    {0, 4.38178046, 0, 0, 12.5219807, 0, 0, 0, 0, 0},
+    {3.46410162, 0, 7.83836718, 0, 0, 8.4, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
     
     const static double dmats1[10][10] = \
-    {{0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.449489743e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {4.242640687e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.581988897e+00, 4.743416490e+00, -9.128709292e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.000000000e+00, 6.123724357e+00, 3.535533906e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {-2.309401077e+00, 0.000000000e+00, 8.164965809e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.645751311e+00, 5.184592559e+00, -1.496662955e+00, 6.831300511e+00, -1.058300524e+00, 3.055050463e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.236067977e+00, 2.190890230e+00, 2.529822128e+00, 8.082903769e+00, 6.260990337e+00, -1.807392228e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {1.732050808e+00, -5.091168825e+00, 3.919183588e+00, 0.000000000e+00, 9.699484522e+00, 4.200000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {5.000000000e+00, 0.000000000e+00, -2.828427125e+00, 0.000000000e+00, 0.000000000e+00, 1.212435565e+01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00}};
+    {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {2.44948974, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {4.24264069, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {2.5819889, 4.74341649, -0.912870929, 0, 0, 0, 0, 0, 0, 0},
+    {2, 6.12372436, 3.53553391, 0, 0, 0, 0, 0, 0, 0},
+    {-2.30940108, 0, 8.16496581, 0, 0, 0, 0, 0, 0, 0},
+    {2.64575131, 5.18459256, -1.49666295, 6.83130051, -1.05830052, 0.305505046, 0, 0, 0, 0},
+    {2.23606798, 2.19089023, 2.52982213, 8.08290377, 6.26099034, -1.80739223, 0, 0, 0, 0},
+    {1.73205081, -5.09116882, 3.91918359, 0, 9.69948452, 4.2, 0, 0, 0, 0},
+    {5, 0, -2.82842712, 0, 0, 12.1243557, 0, 0, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
-    double coeff0_0 = 0.000000000e+00;
-    double coeff0_1 = 0.000000000e+00;
-    double coeff0_2 = 0.000000000e+00;
-    double coeff0_3 = 0.000000000e+00;
-    double coeff0_4 = 0.000000000e+00;
-    double coeff0_5 = 0.000000000e+00;
-    double coeff0_6 = 0.000000000e+00;
-    double coeff0_7 = 0.000000000e+00;
-    double coeff0_8 = 0.000000000e+00;
-    double coeff0_9 = 0.000000000e+00;
+    double coeff0_0 = 0;
+    double coeff0_1 = 0;
+    double coeff0_2 = 0;
+    double coeff0_3 = 0;
+    double coeff0_4 = 0;
+    double coeff0_5 = 0;
+    double coeff0_6 = 0;
+    double coeff0_7 = 0;
+    double coeff0_8 = 0;
+    double coeff0_9 = 0;
     
     // Declare new coefficients
-    double new_coeff0_0 = 0.000000000e+00;
-    double new_coeff0_1 = 0.000000000e+00;
-    double new_coeff0_2 = 0.000000000e+00;
-    double new_coeff0_3 = 0.000000000e+00;
-    double new_coeff0_4 = 0.000000000e+00;
-    double new_coeff0_5 = 0.000000000e+00;
-    double new_coeff0_6 = 0.000000000e+00;
-    double new_coeff0_7 = 0.000000000e+00;
-    double new_coeff0_8 = 0.000000000e+00;
-    double new_coeff0_9 = 0.000000000e+00;
+    double new_coeff0_0 = 0;
+    double new_coeff0_1 = 0;
+    double new_coeff0_2 = 0;
+    double new_coeff0_3 = 0;
+    double new_coeff0_4 = 0;
+    double new_coeff0_5 = 0;
+    double new_coeff0_6 = 0;
+    double new_coeff0_7 = 0;
+    double new_coeff0_8 = 0;
+    double new_coeff0_9 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
@@ -2198,9 +2198,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[10][1][2] = {{{0.000000000e+00, 0.000000000e+00}}, {{1.000000000e+00, 0.000000000e+00}}, {{0.000000000e+00, 1.000000000e+00}}, {{6.666666667e-01, 3.333333333e-01}}, {{3.333333333e-01, 6.666666667e-01}}, {{0.000000000e+00, 3.333333333e-01}}, {{0.000000000e+00, 6.666666667e-01}}, {{3.333333333e-01, 0.000000000e+00}}, {{6.666666667e-01, 0.000000000e+00}}, {{3.333333333e-01, 3.333333333e-01}}};
-    const static double W[10][1] = {{1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}};
-    const static double D[10][1][1] = {{{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}};
+    const static double X[10][1][2] = {{{0, 0}}, {{1, 0}}, {{0, 1}}, {{0.666666667, 0.333333333}}, {{0.333333333, 0.666666667}}, {{0, 0.333333333}}, {{0, 0.666666667}}, {{0.333333333, 0}}, {{0.666666667, 0}}, {{0.333333333, 0.333333333}}};
+    const static double W[10][1] = {{1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}};
+    const static double D[10][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -2343,66 +2343,66 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1.000000000e-08)
+    if (std::abs(y - 1.0) < 1e-08)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
     y = 2.0*y - 1.0;
     
     // Reset values
-    *values = 0.000000000e+00;
+    *values = 0;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1.000000000e+00;
+    const double scalings_y_0 = 1;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_y_2 = scalings_y_1*(0.5 - 0.5*y);
     const double scalings_y_3 = scalings_y_2*(0.5 - 0.5*y);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1.000000000e+00;
+    const double psitilde_a_0 = 1;
     const double psitilde_a_1 = x;
-    const double psitilde_a_2 = 1.500000000e+00*x*psitilde_a_1 - 5.000000000e-01*psitilde_a_0;
-    const double psitilde_a_3 = 1.666666667e+00*x*psitilde_a_2 - 6.666666667e-01*psitilde_a_1;
+    const double psitilde_a_2 = 1.5*x*psitilde_a_1 - 0.5*psitilde_a_0;
+    const double psitilde_a_3 = 1.66666667*x*psitilde_a_2 - 0.666666667*psitilde_a_1;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.000000000e+00;
-    const double psitilde_bs_0_1 = 1.500000000e+00*y + 5.000000000e-01;
-    const double psitilde_bs_0_2 = 1.111111111e-01*psitilde_bs_0_1 + 1.666666667e+00*y*psitilde_bs_0_1 - 5.555555556e-01*psitilde_bs_0_0;
-    const double psitilde_bs_0_3 = 5.000000000e-02*psitilde_bs_0_2 + 1.750000000e+00*y*psitilde_bs_0_2 - 7.000000000e-01*psitilde_bs_0_1;
-    const double psitilde_bs_1_0 = 1.000000000e+00;
-    const double psitilde_bs_1_1 = 2.500000000e+00*y + 1.500000000e+00;
-    const double psitilde_bs_1_2 = 5.400000000e-01*psitilde_bs_1_1 + 2.100000000e+00*y*psitilde_bs_1_1 - 5.600000000e-01*psitilde_bs_1_0;
-    const double psitilde_bs_2_0 = 1.000000000e+00;
-    const double psitilde_bs_2_1 = 3.500000000e+00*y + 2.500000000e+00;
-    const double psitilde_bs_3_0 = 1.000000000e+00;
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_0_2 = 0.111111111*psitilde_bs_0_1 + 1.66666667*y*psitilde_bs_0_1 - 0.555555556*psitilde_bs_0_0;
+    const double psitilde_bs_0_3 = 0.05*psitilde_bs_0_2 + 1.75*y*psitilde_bs_0_2 - 0.7*psitilde_bs_0_1;
+    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_1_1 = 2.5*y + 1.5;
+    const double psitilde_bs_1_2 = 0.54*psitilde_bs_1_1 + 2.1*y*psitilde_bs_1_1 - 0.56*psitilde_bs_1_0;
+    const double psitilde_bs_2_0 = 1;
+    const double psitilde_bs_2_1 = 3.5*y + 2.5;
+    const double psitilde_bs_3_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 7.071067812e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050808e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.73205081*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
-    const double basisvalue3 = 2.738612788e+00*psitilde_a_2*scalings_y_2*psitilde_bs_2_0;
-    const double basisvalue4 = 2.121320344e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_1;
-    const double basisvalue5 = 1.224744871e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
-    const double basisvalue6 = 3.741657387e+00*psitilde_a_3*scalings_y_3*psitilde_bs_3_0;
-    const double basisvalue7 = 3.162277660e+00*psitilde_a_2*scalings_y_2*psitilde_bs_2_1;
-    const double basisvalue8 = 2.449489743e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_2;
-    const double basisvalue9 = 1.414213562e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_3;
+    const double basisvalue3 = 2.73861279*psitilde_a_2*scalings_y_2*psitilde_bs_2_0;
+    const double basisvalue4 = 2.12132034*psitilde_a_1*scalings_y_1*psitilde_bs_1_1;
+    const double basisvalue5 = 1.22474487*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
+    const double basisvalue6 = 3.74165739*psitilde_a_3*scalings_y_3*psitilde_bs_3_0;
+    const double basisvalue7 = 3.16227766*psitilde_a_2*scalings_y_2*psitilde_bs_2_1;
+    const double basisvalue8 = 2.44948974*psitilde_a_1*scalings_y_1*psitilde_bs_1_2;
+    const double basisvalue9 = 1.41421356*psitilde_a_0*scalings_y_0*psitilde_bs_0_3;
     
     // Table(s) of coefficients
     const static double coefficients0[10][10] = \
-    {{4.714045208e-02, -2.886751346e-02, -1.666666667e-02, 7.824607964e-02, 6.060915267e-02, 3.499271061e-02, -6.013377943e-02, -5.082231954e-02, -3.936679944e-02, -2.272843225e-02},
-    {4.714045208e-02, 2.886751346e-02, -1.666666667e-02, 7.824607964e-02, -6.060915267e-02, 3.499271061e-02, 6.013377943e-02, -5.082231954e-02, 3.936679944e-02, -2.272843225e-02},
-    {4.714045208e-02, 0.000000000e+00, 3.333333333e-02, 0.000000000e+00, 0.000000000e+00, 1.049781318e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 9.091372901e-02},
-    {1.060660172e-01, 2.598076211e-01, -1.500000000e-01, 1.173691195e-01, 6.060915267e-02, -7.873359888e-02, 0.000000000e+00, 1.016446391e-01, -1.312226648e-01, 9.091372901e-02},
-    {1.060660172e-01, 0.000000000e+00, 3.000000000e-01, 0.000000000e+00, 1.515228817e-01, 2.624453296e-02, 0.000000000e+00, 0.000000000e+00, 1.312226648e-01, -1.363705935e-01},
-    {1.060660172e-01, -2.598076211e-01, -1.500000000e-01, 1.173691195e-01, -6.060915267e-02, -7.873359888e-02, 0.000000000e+00, 1.016446391e-01, 1.312226648e-01, 9.091372901e-02},
-    {1.060660172e-01, 0.000000000e+00, 3.000000000e-01, 0.000000000e+00, -1.515228817e-01, 2.624453296e-02, 0.000000000e+00, 0.000000000e+00, -1.312226648e-01, -1.363705935e-01},
-    {1.060660172e-01, -2.598076211e-01, -1.500000000e-01, -7.824607964e-02, 9.091372901e-02, 9.622995418e-02, 1.804013383e-01, 5.082231954e-02, -1.312226648e-02, -2.272843225e-02},
-    {1.060660172e-01, 2.598076211e-01, -1.500000000e-01, -7.824607964e-02, -9.091372901e-02, 9.622995418e-02, -1.804013383e-01, 5.082231954e-02, 1.312226648e-02, -2.272843225e-02},
-    {6.363961031e-01, 0.000000000e+00, 0.000000000e+00, -2.347382389e-01, 0.000000000e+00, -2.624453296e-01, 0.000000000e+00, -2.032892782e-01, 0.000000000e+00, 9.091372901e-02}};
+    {{0.0471404521, -0.0288675135, -0.0166666667, 0.0782460796, 0.0606091527, 0.0349927106, -0.0601337794, -0.0508223195, -0.0393667994, -0.0227284323},
+    {0.0471404521, 0.0288675135, -0.0166666667, 0.0782460796, -0.0606091527, 0.0349927106, 0.0601337794, -0.0508223195, 0.0393667994, -0.0227284323},
+    {0.0471404521, 0, 0.0333333333, 0, 0, 0.104978132, 0, 0, 0, 0.090913729},
+    {0.106066017, 0.259807621, -0.15, 0.117369119, 0.0606091527, -0.0787335989, 0, 0.101644639, -0.131222665, 0.090913729},
+    {0.106066017, 0, 0.3, 0, 0.151522882, 0.026244533, 0, 0, 0.131222665, -0.136370594},
+    {0.106066017, -0.259807621, -0.15, 0.117369119, -0.0606091527, -0.0787335989, 0, 0.101644639, 0.131222665, 0.090913729},
+    {0.106066017, 0, 0.3, 0, -0.151522882, 0.026244533, 0, 0, -0.131222665, -0.136370594},
+    {0.106066017, -0.259807621, -0.15, -0.0782460796, 0.090913729, 0.0962299542, 0.180401338, 0.0508223195, -0.0131222665, -0.0227284323},
+    {0.106066017, 0.259807621, -0.15, -0.0782460796, -0.090913729, 0.0962299542, -0.180401338, 0.0508223195, 0.0131222665, -0.0227284323},
+    {0.636396103, 0, 0, -0.234738239, 0, -0.26244533, 0, -0.203289278, 0, 0.090913729}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -2458,7 +2458,7 @@ public:
                 J_10*coordinates[0] + J_00*coordinates[1]) / detJ;
     
     // Map coordinates to the reference square
-    if (std::abs(y - 1.0) < 1.000000000e-08)
+    if (std::abs(y - 1.0) < 1e-08)
       x = -1.0;
     else
       x = 2.0 *x/(1.0 - y) - 1.0;
@@ -2525,113 +2525,113 @@ public:
     
     // Reset values
     for (unsigned int j = 0; j < 1*num_derivatives; j++)
-      values[j] = 0.000000000e+00;
+      values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1.000000000e+00;
+    const double scalings_y_0 = 1;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_y_2 = scalings_y_1*(0.5 - 0.5*y);
     const double scalings_y_3 = scalings_y_2*(0.5 - 0.5*y);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1.000000000e+00;
+    const double psitilde_a_0 = 1;
     const double psitilde_a_1 = x;
-    const double psitilde_a_2 = 1.500000000e+00*x*psitilde_a_1 - 5.000000000e-01*psitilde_a_0;
-    const double psitilde_a_3 = 1.666666667e+00*x*psitilde_a_2 - 6.666666667e-01*psitilde_a_1;
+    const double psitilde_a_2 = 1.5*x*psitilde_a_1 - 0.5*psitilde_a_0;
+    const double psitilde_a_3 = 1.66666667*x*psitilde_a_2 - 0.666666667*psitilde_a_1;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.000000000e+00;
-    const double psitilde_bs_0_1 = 1.500000000e+00*y + 5.000000000e-01;
-    const double psitilde_bs_0_2 = 1.111111111e-01*psitilde_bs_0_1 + 1.666666667e+00*y*psitilde_bs_0_1 - 5.555555556e-01*psitilde_bs_0_0;
-    const double psitilde_bs_0_3 = 5.000000000e-02*psitilde_bs_0_2 + 1.750000000e+00*y*psitilde_bs_0_2 - 7.000000000e-01*psitilde_bs_0_1;
-    const double psitilde_bs_1_0 = 1.000000000e+00;
-    const double psitilde_bs_1_1 = 2.500000000e+00*y + 1.500000000e+00;
-    const double psitilde_bs_1_2 = 5.400000000e-01*psitilde_bs_1_1 + 2.100000000e+00*y*psitilde_bs_1_1 - 5.600000000e-01*psitilde_bs_1_0;
-    const double psitilde_bs_2_0 = 1.000000000e+00;
-    const double psitilde_bs_2_1 = 3.500000000e+00*y + 2.500000000e+00;
-    const double psitilde_bs_3_0 = 1.000000000e+00;
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_0_2 = 0.111111111*psitilde_bs_0_1 + 1.66666667*y*psitilde_bs_0_1 - 0.555555556*psitilde_bs_0_0;
+    const double psitilde_bs_0_3 = 0.05*psitilde_bs_0_2 + 1.75*y*psitilde_bs_0_2 - 0.7*psitilde_bs_0_1;
+    const double psitilde_bs_1_0 = 1;
+    const double psitilde_bs_1_1 = 2.5*y + 1.5;
+    const double psitilde_bs_1_2 = 0.54*psitilde_bs_1_1 + 2.1*y*psitilde_bs_1_1 - 0.56*psitilde_bs_1_0;
+    const double psitilde_bs_2_0 = 1;
+    const double psitilde_bs_2_1 = 3.5*y + 2.5;
+    const double psitilde_bs_3_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 7.071067812e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
-    const double basisvalue1 = 1.732050808e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
+    const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
+    const double basisvalue1 = 1.73205081*psitilde_a_1*scalings_y_1*psitilde_bs_1_0;
     const double basisvalue2 = psitilde_a_0*scalings_y_0*psitilde_bs_0_1;
-    const double basisvalue3 = 2.738612788e+00*psitilde_a_2*scalings_y_2*psitilde_bs_2_0;
-    const double basisvalue4 = 2.121320344e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_1;
-    const double basisvalue5 = 1.224744871e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
-    const double basisvalue6 = 3.741657387e+00*psitilde_a_3*scalings_y_3*psitilde_bs_3_0;
-    const double basisvalue7 = 3.162277660e+00*psitilde_a_2*scalings_y_2*psitilde_bs_2_1;
-    const double basisvalue8 = 2.449489743e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_2;
-    const double basisvalue9 = 1.414213562e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_3;
+    const double basisvalue3 = 2.73861279*psitilde_a_2*scalings_y_2*psitilde_bs_2_0;
+    const double basisvalue4 = 2.12132034*psitilde_a_1*scalings_y_1*psitilde_bs_1_1;
+    const double basisvalue5 = 1.22474487*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
+    const double basisvalue6 = 3.74165739*psitilde_a_3*scalings_y_3*psitilde_bs_3_0;
+    const double basisvalue7 = 3.16227766*psitilde_a_2*scalings_y_2*psitilde_bs_2_1;
+    const double basisvalue8 = 2.44948974*psitilde_a_1*scalings_y_1*psitilde_bs_1_2;
+    const double basisvalue9 = 1.41421356*psitilde_a_0*scalings_y_0*psitilde_bs_0_3;
     
     // Table(s) of coefficients
     const static double coefficients0[10][10] = \
-    {{4.714045208e-02, -2.886751346e-02, -1.666666667e-02, 7.824607964e-02, 6.060915267e-02, 3.499271061e-02, -6.013377943e-02, -5.082231954e-02, -3.936679944e-02, -2.272843225e-02},
-    {4.714045208e-02, 2.886751346e-02, -1.666666667e-02, 7.824607964e-02, -6.060915267e-02, 3.499271061e-02, 6.013377943e-02, -5.082231954e-02, 3.936679944e-02, -2.272843225e-02},
-    {4.714045208e-02, 0.000000000e+00, 3.333333333e-02, 0.000000000e+00, 0.000000000e+00, 1.049781318e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 9.091372901e-02},
-    {1.060660172e-01, 2.598076211e-01, -1.500000000e-01, 1.173691195e-01, 6.060915267e-02, -7.873359888e-02, 0.000000000e+00, 1.016446391e-01, -1.312226648e-01, 9.091372901e-02},
-    {1.060660172e-01, 0.000000000e+00, 3.000000000e-01, 0.000000000e+00, 1.515228817e-01, 2.624453296e-02, 0.000000000e+00, 0.000000000e+00, 1.312226648e-01, -1.363705935e-01},
-    {1.060660172e-01, -2.598076211e-01, -1.500000000e-01, 1.173691195e-01, -6.060915267e-02, -7.873359888e-02, 0.000000000e+00, 1.016446391e-01, 1.312226648e-01, 9.091372901e-02},
-    {1.060660172e-01, 0.000000000e+00, 3.000000000e-01, 0.000000000e+00, -1.515228817e-01, 2.624453296e-02, 0.000000000e+00, 0.000000000e+00, -1.312226648e-01, -1.363705935e-01},
-    {1.060660172e-01, -2.598076211e-01, -1.500000000e-01, -7.824607964e-02, 9.091372901e-02, 9.622995418e-02, 1.804013383e-01, 5.082231954e-02, -1.312226648e-02, -2.272843225e-02},
-    {1.060660172e-01, 2.598076211e-01, -1.500000000e-01, -7.824607964e-02, -9.091372901e-02, 9.622995418e-02, -1.804013383e-01, 5.082231954e-02, 1.312226648e-02, -2.272843225e-02},
-    {6.363961031e-01, 0.000000000e+00, 0.000000000e+00, -2.347382389e-01, 0.000000000e+00, -2.624453296e-01, 0.000000000e+00, -2.032892782e-01, 0.000000000e+00, 9.091372901e-02}};
+    {{0.0471404521, -0.0288675135, -0.0166666667, 0.0782460796, 0.0606091527, 0.0349927106, -0.0601337794, -0.0508223195, -0.0393667994, -0.0227284323},
+    {0.0471404521, 0.0288675135, -0.0166666667, 0.0782460796, -0.0606091527, 0.0349927106, 0.0601337794, -0.0508223195, 0.0393667994, -0.0227284323},
+    {0.0471404521, 0, 0.0333333333, 0, 0, 0.104978132, 0, 0, 0, 0.090913729},
+    {0.106066017, 0.259807621, -0.15, 0.117369119, 0.0606091527, -0.0787335989, 0, 0.101644639, -0.131222665, 0.090913729},
+    {0.106066017, 0, 0.3, 0, 0.151522882, 0.026244533, 0, 0, 0.131222665, -0.136370594},
+    {0.106066017, -0.259807621, -0.15, 0.117369119, -0.0606091527, -0.0787335989, 0, 0.101644639, 0.131222665, 0.090913729},
+    {0.106066017, 0, 0.3, 0, -0.151522882, 0.026244533, 0, 0, -0.131222665, -0.136370594},
+    {0.106066017, -0.259807621, -0.15, -0.0782460796, 0.090913729, 0.0962299542, 0.180401338, 0.0508223195, -0.0131222665, -0.0227284323},
+    {0.106066017, 0.259807621, -0.15, -0.0782460796, -0.090913729, 0.0962299542, -0.180401338, 0.0508223195, 0.0131222665, -0.0227284323},
+    {0.636396103, 0, 0, -0.234738239, 0, -0.26244533, 0, -0.203289278, 0, 0.090913729}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[10][10] = \
-    {{0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {4.898979486e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 9.486832981e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {4.000000000e+00, 0.000000000e+00, 7.071067812e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {5.291502622e+00, 0.000000000e+00, -2.993325909e+00, 1.366260102e+01, 0.000000000e+00, 6.110100927e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 4.381780460e+00, 0.000000000e+00, 0.000000000e+00, 1.252198067e+01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {3.464101615e+00, 0.000000000e+00, 7.838367177e+00, 0.000000000e+00, 0.000000000e+00, 8.400000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00}};
+    {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {4.89897949, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 9.48683298, 0, 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 7.07106781, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {5.29150262, 0, -2.99332591, 13.662601, 0, 0.611010093, 0, 0, 0, 0},
+    {0, 4.38178046, 0, 0, 12.5219807, 0, 0, 0, 0, 0},
+    {3.46410162, 0, 7.83836718, 0, 0, 8.4, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
     
     const static double dmats1[10][10] = \
-    {{0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.449489743e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {4.242640687e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.581988897e+00, 4.743416490e+00, -9.128709292e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.000000000e+00, 6.123724357e+00, 3.535533906e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {-2.309401077e+00, 0.000000000e+00, 8.164965809e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.645751311e+00, 5.184592559e+00, -1.496662955e+00, 6.831300511e+00, -1.058300524e+00, 3.055050463e-01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {2.236067977e+00, 2.190890230e+00, 2.529822128e+00, 8.082903769e+00, 6.260990337e+00, -1.807392228e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {1.732050808e+00, -5.091168825e+00, 3.919183588e+00, 0.000000000e+00, 9.699484522e+00, 4.200000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {5.000000000e+00, 0.000000000e+00, -2.828427125e+00, 0.000000000e+00, 0.000000000e+00, 1.212435565e+01, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00}};
+    {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {2.44948974, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {4.24264069, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {2.5819889, 4.74341649, -0.912870929, 0, 0, 0, 0, 0, 0, 0},
+    {2, 6.12372436, 3.53553391, 0, 0, 0, 0, 0, 0, 0},
+    {-2.30940108, 0, 8.16496581, 0, 0, 0, 0, 0, 0, 0},
+    {2.64575131, 5.18459256, -1.49666295, 6.83130051, -1.05830052, 0.305505046, 0, 0, 0, 0},
+    {2.23606798, 2.19089023, 2.52982213, 8.08290377, 6.26099034, -1.80739223, 0, 0, 0, 0},
+    {1.73205081, -5.09116882, 3.91918359, 0, 9.69948452, 4.2, 0, 0, 0, 0},
+    {5, 0, -2.82842712, 0, 0, 12.1243557, 0, 0, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
-    double coeff0_0 = 0.000000000e+00;
-    double coeff0_1 = 0.000000000e+00;
-    double coeff0_2 = 0.000000000e+00;
-    double coeff0_3 = 0.000000000e+00;
-    double coeff0_4 = 0.000000000e+00;
-    double coeff0_5 = 0.000000000e+00;
-    double coeff0_6 = 0.000000000e+00;
-    double coeff0_7 = 0.000000000e+00;
-    double coeff0_8 = 0.000000000e+00;
-    double coeff0_9 = 0.000000000e+00;
+    double coeff0_0 = 0;
+    double coeff0_1 = 0;
+    double coeff0_2 = 0;
+    double coeff0_3 = 0;
+    double coeff0_4 = 0;
+    double coeff0_5 = 0;
+    double coeff0_6 = 0;
+    double coeff0_7 = 0;
+    double coeff0_8 = 0;
+    double coeff0_9 = 0;
     
     // Declare new coefficients
-    double new_coeff0_0 = 0.000000000e+00;
-    double new_coeff0_1 = 0.000000000e+00;
-    double new_coeff0_2 = 0.000000000e+00;
-    double new_coeff0_3 = 0.000000000e+00;
-    double new_coeff0_4 = 0.000000000e+00;
-    double new_coeff0_5 = 0.000000000e+00;
-    double new_coeff0_6 = 0.000000000e+00;
-    double new_coeff0_7 = 0.000000000e+00;
-    double new_coeff0_8 = 0.000000000e+00;
-    double new_coeff0_9 = 0.000000000e+00;
+    double new_coeff0_0 = 0;
+    double new_coeff0_1 = 0;
+    double new_coeff0_2 = 0;
+    double new_coeff0_3 = 0;
+    double new_coeff0_4 = 0;
+    double new_coeff0_5 = 0;
+    double new_coeff0_6 = 0;
+    double new_coeff0_7 = 0;
+    double new_coeff0_8 = 0;
+    double new_coeff0_9 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
@@ -2732,9 +2732,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[10][1][2] = {{{0.000000000e+00, 0.000000000e+00}}, {{1.000000000e+00, 0.000000000e+00}}, {{0.000000000e+00, 1.000000000e+00}}, {{6.666666667e-01, 3.333333333e-01}}, {{3.333333333e-01, 6.666666667e-01}}, {{0.000000000e+00, 3.333333333e-01}}, {{0.000000000e+00, 6.666666667e-01}}, {{3.333333333e-01, 0.000000000e+00}}, {{6.666666667e-01, 0.000000000e+00}}, {{3.333333333e-01, 3.333333333e-01}}};
-    const static double W[10][1] = {{1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}};
-    const static double D[10][1][1] = {{{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}};
+    const static double X[10][1][2] = {{{0, 0}}, {{1, 0}}, {{0, 1}}, {{0.666666667, 0.333333333}}, {{0.333333333, 0.666666667}}, {{0, 0.333333333}}, {{0, 0.666666667}}, {{0.333333333, 0}}, {{0.666666667, 0}}, {{0.333333333, 0.333333333}}};
+    const static double W[10][1] = {{1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}};
+    const static double D[10][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -2961,20 +2961,20 @@ public:
     coordinates[1][1] = x[1][1];
     coordinates[2][0] = x[2][0];
     coordinates[2][1] = x[2][1];
-    coordinates[3][0] = 6.666666667e-01*x[1][0] + 3.333333333e-01*x[2][0];
-    coordinates[3][1] = 6.666666667e-01*x[1][1] + 3.333333333e-01*x[2][1];
-    coordinates[4][0] = 3.333333333e-01*x[1][0] + 6.666666667e-01*x[2][0];
-    coordinates[4][1] = 3.333333333e-01*x[1][1] + 6.666666667e-01*x[2][1];
-    coordinates[5][0] = 6.666666667e-01*x[0][0] + 3.333333333e-01*x[2][0];
-    coordinates[5][1] = 6.666666667e-01*x[0][1] + 3.333333333e-01*x[2][1];
-    coordinates[6][0] = 3.333333333e-01*x[0][0] + 6.666666667e-01*x[2][0];
-    coordinates[6][1] = 3.333333333e-01*x[0][1] + 6.666666667e-01*x[2][1];
-    coordinates[7][0] = 6.666666667e-01*x[0][0] + 3.333333333e-01*x[1][0];
-    coordinates[7][1] = 6.666666667e-01*x[0][1] + 3.333333333e-01*x[1][1];
-    coordinates[8][0] = 3.333333333e-01*x[0][0] + 6.666666667e-01*x[1][0];
-    coordinates[8][1] = 3.333333333e-01*x[0][1] + 6.666666667e-01*x[1][1];
-    coordinates[9][0] = 3.333333333e-01*x[0][0] + 3.333333333e-01*x[1][0] + 3.333333333e-01*x[2][0];
-    coordinates[9][1] = 3.333333333e-01*x[0][1] + 3.333333333e-01*x[1][1] + 3.333333333e-01*x[2][1];
+    coordinates[3][0] = 0.666666667*x[1][0] + 0.333333333*x[2][0];
+    coordinates[3][1] = 0.666666667*x[1][1] + 0.333333333*x[2][1];
+    coordinates[4][0] = 0.333333333*x[1][0] + 0.666666667*x[2][0];
+    coordinates[4][1] = 0.333333333*x[1][1] + 0.666666667*x[2][1];
+    coordinates[5][0] = 0.666666667*x[0][0] + 0.333333333*x[2][0];
+    coordinates[5][1] = 0.666666667*x[0][1] + 0.333333333*x[2][1];
+    coordinates[6][0] = 0.333333333*x[0][0] + 0.666666667*x[2][0];
+    coordinates[6][1] = 0.333333333*x[0][1] + 0.666666667*x[2][1];
+    coordinates[7][0] = 0.666666667*x[0][0] + 0.333333333*x[1][0];
+    coordinates[7][1] = 0.666666667*x[0][1] + 0.333333333*x[1][1];
+    coordinates[8][0] = 0.333333333*x[0][0] + 0.666666667*x[1][0];
+    coordinates[8][1] = 0.333333333*x[0][1] + 0.666666667*x[1][1];
+    coordinates[9][0] = 0.333333333*x[0][0] + 0.333333333*x[1][0] + 0.333333333*x[2][0];
+    coordinates[9][1] = 0.333333333*x[0][1] + 0.333333333*x[1][1] + 0.333333333*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -3152,20 +3152,20 @@ public:
     coordinates[1][1] = x[1][1];
     coordinates[2][0] = x[2][0];
     coordinates[2][1] = x[2][1];
-    coordinates[3][0] = 6.666666667e-01*x[1][0] + 3.333333333e-01*x[2][0];
-    coordinates[3][1] = 6.666666667e-01*x[1][1] + 3.333333333e-01*x[2][1];
-    coordinates[4][0] = 3.333333333e-01*x[1][0] + 6.666666667e-01*x[2][0];
-    coordinates[4][1] = 3.333333333e-01*x[1][1] + 6.666666667e-01*x[2][1];
-    coordinates[5][0] = 6.666666667e-01*x[0][0] + 3.333333333e-01*x[2][0];
-    coordinates[5][1] = 6.666666667e-01*x[0][1] + 3.333333333e-01*x[2][1];
-    coordinates[6][0] = 3.333333333e-01*x[0][0] + 6.666666667e-01*x[2][0];
-    coordinates[6][1] = 3.333333333e-01*x[0][1] + 6.666666667e-01*x[2][1];
-    coordinates[7][0] = 6.666666667e-01*x[0][0] + 3.333333333e-01*x[1][0];
-    coordinates[7][1] = 6.666666667e-01*x[0][1] + 3.333333333e-01*x[1][1];
-    coordinates[8][0] = 3.333333333e-01*x[0][0] + 6.666666667e-01*x[1][0];
-    coordinates[8][1] = 3.333333333e-01*x[0][1] + 6.666666667e-01*x[1][1];
-    coordinates[9][0] = 3.333333333e-01*x[0][0] + 3.333333333e-01*x[1][0] + 3.333333333e-01*x[2][0];
-    coordinates[9][1] = 3.333333333e-01*x[0][1] + 3.333333333e-01*x[1][1] + 3.333333333e-01*x[2][1];
+    coordinates[3][0] = 0.666666667*x[1][0] + 0.333333333*x[2][0];
+    coordinates[3][1] = 0.666666667*x[1][1] + 0.333333333*x[2][1];
+    coordinates[4][0] = 0.333333333*x[1][0] + 0.666666667*x[2][0];
+    coordinates[4][1] = 0.333333333*x[1][1] + 0.666666667*x[2][1];
+    coordinates[5][0] = 0.666666667*x[0][0] + 0.333333333*x[2][0];
+    coordinates[5][1] = 0.666666667*x[0][1] + 0.333333333*x[2][1];
+    coordinates[6][0] = 0.333333333*x[0][0] + 0.666666667*x[2][0];
+    coordinates[6][1] = 0.333333333*x[0][1] + 0.666666667*x[2][1];
+    coordinates[7][0] = 0.666666667*x[0][0] + 0.333333333*x[1][0];
+    coordinates[7][1] = 0.666666667*x[0][1] + 0.333333333*x[1][1];
+    coordinates[8][0] = 0.333333333*x[0][0] + 0.666666667*x[1][0];
+    coordinates[8][1] = 0.333333333*x[0][1] + 0.666666667*x[1][1];
+    coordinates[9][0] = 0.333333333*x[0][0] + 0.333333333*x[1][0] + 0.333333333*x[2][0];
+    coordinates[9][1] = 0.333333333*x[0][1] + 0.333333333*x[1][1] + 0.333333333*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -3249,16 +3249,16 @@ public:
     const double G0_9 = det*c0_0_0_9;
     
     // Compute element tensor
-    A[0] = 5.654761905e-03*G0_0 + 8.184523810e-04*G0_1 + 8.184523810e-04*G0_2 + 2.008928571e-03*G0_3 + 2.008928571e-03*G0_4 + 1.339285714e-03*G0_5 + 1.339285714e-03*G0_7 + 2.678571429e-03*G0_9;
-    A[1] = 8.184523810e-04*G0_0 + 5.654761905e-03*G0_1 + 8.184523810e-04*G0_2 + 1.339285714e-03*G0_3 + 2.008928571e-03*G0_5 + 2.008928571e-03*G0_6 + 1.339285714e-03*G0_8 + 2.678571429e-03*G0_9;
-    A[2] = 8.184523810e-04*G0_0 + 8.184523810e-04*G0_1 + 5.654761905e-03*G0_2 + 1.339285714e-03*G0_4 + 1.339285714e-03*G0_6 + 2.008928571e-03*G0_7 + 2.008928571e-03*G0_8 + 2.678571429e-03*G0_9;
-    A[3] = 2.008928571e-03*G0_0 + 1.339285714e-03*G0_1 + 4.017857143e-02*G0_3 - 1.406250000e-02*G0_4 - 4.017857143e-03*G0_5 - 1.004464286e-02*G0_6 - 1.004464286e-02*G0_7 + 2.008928571e-02*G0_8 + 1.205357143e-02*G0_9;
-    A[4] = 2.008928571e-03*G0_0 + 1.339285714e-03*G0_2 - 1.406250000e-02*G0_3 + 4.017857143e-02*G0_4 - 1.004464286e-02*G0_5 + 2.008928571e-02*G0_6 - 4.017857143e-03*G0_7 - 1.004464286e-02*G0_8 + 1.205357143e-02*G0_9;
-    A[5] = 1.339285714e-03*G0_0 + 2.008928571e-03*G0_1 - 4.017857143e-03*G0_3 - 1.004464286e-02*G0_4 + 4.017857143e-02*G0_5 - 1.406250000e-02*G0_6 + 2.008928571e-02*G0_7 - 1.004464286e-02*G0_8 + 1.205357143e-02*G0_9;
-    A[6] = 2.008928571e-03*G0_1 + 1.339285714e-03*G0_2 - 1.004464286e-02*G0_3 + 2.008928571e-02*G0_4 - 1.406250000e-02*G0_5 + 4.017857143e-02*G0_6 - 1.004464286e-02*G0_7 - 4.017857143e-03*G0_8 + 1.205357143e-02*G0_9;
-    A[7] = 1.339285714e-03*G0_0 + 2.008928571e-03*G0_2 - 1.004464286e-02*G0_3 - 4.017857143e-03*G0_4 + 2.008928571e-02*G0_5 - 1.004464286e-02*G0_6 + 4.017857143e-02*G0_7 - 1.406250000e-02*G0_8 + 1.205357143e-02*G0_9;
-    A[8] = 1.339285714e-03*G0_1 + 2.008928571e-03*G0_2 + 2.008928571e-02*G0_3 - 1.004464286e-02*G0_4 - 1.004464286e-02*G0_5 - 4.017857143e-03*G0_6 - 1.406250000e-02*G0_7 + 4.017857143e-02*G0_8 + 1.205357143e-02*G0_9;
-    A[9] = 2.678571429e-03*G0_0 + 2.678571429e-03*G0_1 + 2.678571429e-03*G0_2 + 1.205357143e-02*G0_3 + 1.205357143e-02*G0_4 + 1.205357143e-02*G0_5 + 1.205357143e-02*G0_6 + 1.205357143e-02*G0_7 + 1.205357143e-02*G0_8 + 1.446428571e-01*G0_9;
+    A[0] = 0.0056547619*G0_0 + 0.000818452381*G0_1 + 0.000818452381*G0_2 + 0.00200892857*G0_3 + 0.00200892857*G0_4 + 0.00133928571*G0_5 + 0.00133928571*G0_7 + 0.00267857143*G0_9;
+    A[1] = 0.000818452381*G0_0 + 0.0056547619*G0_1 + 0.000818452381*G0_2 + 0.00133928571*G0_3 + 0.00200892857*G0_5 + 0.00200892857*G0_6 + 0.00133928571*G0_8 + 0.00267857143*G0_9;
+    A[2] = 0.000818452381*G0_0 + 0.000818452381*G0_1 + 0.0056547619*G0_2 + 0.00133928571*G0_4 + 0.00133928571*G0_6 + 0.00200892857*G0_7 + 0.00200892857*G0_8 + 0.00267857143*G0_9;
+    A[3] = 0.00200892857*G0_0 + 0.00133928571*G0_1 + 0.0401785714*G0_3 - 0.0140625*G0_4 - 0.00401785714*G0_5 - 0.0100446429*G0_6 - 0.0100446429*G0_7 + 0.0200892857*G0_8 + 0.0120535714*G0_9;
+    A[4] = 0.00200892857*G0_0 + 0.00133928571*G0_2 - 0.0140625*G0_3 + 0.0401785714*G0_4 - 0.0100446429*G0_5 + 0.0200892857*G0_6 - 0.00401785714*G0_7 - 0.0100446429*G0_8 + 0.0120535714*G0_9;
+    A[5] = 0.00133928571*G0_0 + 0.00200892857*G0_1 - 0.00401785714*G0_3 - 0.0100446429*G0_4 + 0.0401785714*G0_5 - 0.0140625*G0_6 + 0.0200892857*G0_7 - 0.0100446429*G0_8 + 0.0120535714*G0_9;
+    A[6] = 0.00200892857*G0_1 + 0.00133928571*G0_2 - 0.0100446429*G0_3 + 0.0200892857*G0_4 - 0.0140625*G0_5 + 0.0401785714*G0_6 - 0.0100446429*G0_7 - 0.00401785714*G0_8 + 0.0120535714*G0_9;
+    A[7] = 0.00133928571*G0_0 + 0.00200892857*G0_2 - 0.0100446429*G0_3 - 0.00401785714*G0_4 + 0.0200892857*G0_5 - 0.0100446429*G0_6 + 0.0401785714*G0_7 - 0.0140625*G0_8 + 0.0120535714*G0_9;
+    A[8] = 0.00133928571*G0_1 + 0.00200892857*G0_2 + 0.0200892857*G0_3 - 0.0100446429*G0_4 - 0.0100446429*G0_5 - 0.00401785714*G0_6 - 0.0140625*G0_7 + 0.0401785714*G0_8 + 0.0120535714*G0_9;
+    A[9] = 0.00267857143*G0_0 + 0.00267857143*G0_1 + 0.00267857143*G0_2 + 0.0120535714*G0_3 + 0.0120535714*G0_4 + 0.0120535714*G0_5 + 0.0120535714*G0_6 + 0.0120535714*G0_7 + 0.0120535714*G0_8 + 0.144642857*G0_9;
   }
 
 };

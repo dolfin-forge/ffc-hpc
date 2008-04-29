@@ -113,55 +113,55 @@ public:
     double z = (C2 + d02*coordinates[0] + d12*coordinates[1] + d22*coordinates[2]) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z - 1.0) < 1.000000000e-08)
+    if (std::abs(y + z - 1.0) < 1e-08)
       x = 1.0;
     else
       x = -2.0 * x/(y + z - 1.0) - 1.0;
-    if (std::abs(z - 1.0) < 1.000000000e-08)
+    if (std::abs(z - 1.0) < 1e-08)
       y = -1.0;
     else
       y = 2.0 * y/(1.0 - z) - 1.0;
     z = 2.0 * z - 1.0;
     
     // Reset values
-    *values = 0.000000000e+00;
+    *values = 0;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1.000000000e+00;
+    const double scalings_y_0 = 1;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-    const double scalings_z_0 = 1.000000000e+00;
+    const double scalings_z_0 = 1;
     const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1.000000000e+00;
+    const double psitilde_a_0 = 1;
     const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.000000000e+00;
-    const double psitilde_bs_0_1 = 1.500000000e+00*y + 5.000000000e-01;
-    const double psitilde_bs_1_0 = 1.000000000e+00;
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
-    const double psitilde_cs_00_0 = 1.000000000e+00;
-    const double psitilde_cs_00_1 = 2.000000000e+00*z + 1.000000000e+00;
-    const double psitilde_cs_01_0 = 1.000000000e+00;
-    const double psitilde_cs_10_0 = 1.000000000e+00;
+    const double psitilde_cs_00_0 = 1;
+    const double psitilde_cs_00_1 = 2*z + 1;
+    const double psitilde_cs_01_0 = 1;
+    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 8.660254038e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.738612788e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.581138830e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.118033989e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.866025404*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.73861279*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.11803399*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{2.886751346e-01, -1.825741858e-01, -1.054092553e-01, -7.453559925e-02},
-    {2.886751346e-01, 1.825741858e-01, -1.054092553e-01, -7.453559925e-02},
-    {2.886751346e-01, 0.000000000e+00, 2.108185107e-01, -7.453559925e-02},
-    {2.886751346e-01, 0.000000000e+00, 0.000000000e+00, 2.236067977e-01}};
+    {{0.288675135, -0.182574186, -0.105409255, -0.0745355992},
+    {0.288675135, 0.182574186, -0.105409255, -0.0745355992},
+    {0.288675135, 0, 0.210818511, -0.0745355992},
+    {0.288675135, 0, 0, 0.223606798}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
@@ -239,11 +239,11 @@ public:
     double z = (C2 + d02*coordinates[0] + d12*coordinates[1] + d22*coordinates[2]) / detJ;
     
     // Map coordinates to the reference cube
-    if (std::abs(y + z - 1.0) < 1.000000000e-08)
+    if (std::abs(y + z - 1.0) < 1e-08)
       x = 1.0;
     else
       x = -2.0 * x/(y + z - 1.0) - 1.0;
-    if (std::abs(z - 1.0) < 1.000000000e-08)
+    if (std::abs(z - 1.0) < 1e-08)
       y = -1.0;
     else
       y = 2.0 * y/(1.0 - z) - 1.0;
@@ -310,80 +310,80 @@ public:
     
     // Reset values
     for (unsigned int j = 0; j < 1*num_derivatives; j++)
-      values[j] = 0.000000000e+00;
+      values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Generate scalings
-    const double scalings_y_0 = 1.000000000e+00;
+    const double scalings_y_0 = 1;
     const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-    const double scalings_z_0 = 1.000000000e+00;
+    const double scalings_z_0 = 1;
     const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
-    const double psitilde_a_0 = 1.000000000e+00;
+    const double psitilde_a_0 = 1;
     const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
-    const double psitilde_bs_0_0 = 1.000000000e+00;
-    const double psitilde_bs_0_1 = 1.500000000e+00*y + 5.000000000e-01;
-    const double psitilde_bs_1_0 = 1.000000000e+00;
+    const double psitilde_bs_0_0 = 1;
+    const double psitilde_bs_0_1 = 1.5*y + 0.5;
+    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
-    const double psitilde_cs_00_0 = 1.000000000e+00;
-    const double psitilde_cs_00_1 = 2.000000000e+00*z + 1.000000000e+00;
-    const double psitilde_cs_01_0 = 1.000000000e+00;
-    const double psitilde_cs_10_0 = 1.000000000e+00;
+    const double psitilde_cs_00_0 = 1;
+    const double psitilde_cs_00_1 = 2*z + 1;
+    const double psitilde_cs_01_0 = 1;
+    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
-    const double basisvalue0 = 8.660254038e-01*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.738612788e+00*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.581138830e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.118033989e+00*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
+    const double basisvalue0 = 0.866025404*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    const double basisvalue1 = 2.73861279*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
+    const double basisvalue2 = 1.58113883*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
+    const double basisvalue3 = 1.11803399*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
     const static double coefficients0[4][4] = \
-    {{2.886751346e-01, -1.825741858e-01, -1.054092553e-01, -7.453559925e-02},
-    {2.886751346e-01, 1.825741858e-01, -1.054092553e-01, -7.453559925e-02},
-    {2.886751346e-01, 0.000000000e+00, 2.108185107e-01, -7.453559925e-02},
-    {2.886751346e-01, 0.000000000e+00, 0.000000000e+00, 2.236067977e-01}};
+    {{0.288675135, -0.182574186, -0.105409255, -0.0745355992},
+    {0.288675135, 0.182574186, -0.105409255, -0.0745355992},
+    {0.288675135, 0, 0.210818511, -0.0745355992},
+    {0.288675135, 0, 0, 0.223606798}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
     const static double dmats0[4][4] = \
-    {{0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {6.324555320e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00}};
+    {{0, 0, 0, 0},
+    {6.32455532, 0, 0, 0},
+    {0, 0, 0, 0},
+    {0, 0, 0, 0}};
     
     const static double dmats1[4][4] = \
-    {{0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {3.162277660e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {5.477225575e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00}};
+    {{0, 0, 0, 0},
+    {3.16227766, 0, 0, 0},
+    {5.47722558, 0, 0, 0},
+    {0, 0, 0, 0}};
     
     const static double dmats2[4][4] = \
-    {{0.000000000e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {3.162277660e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {1.825741858e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00},
-    {5.163977795e+00, 0.000000000e+00, 0.000000000e+00, 0.000000000e+00}};
+    {{0, 0, 0, 0},
+    {3.16227766, 0, 0, 0},
+    {1.82574186, 0, 0, 0},
+    {5.16397779, 0, 0, 0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
-    double coeff0_0 = 0.000000000e+00;
-    double coeff0_1 = 0.000000000e+00;
-    double coeff0_2 = 0.000000000e+00;
-    double coeff0_3 = 0.000000000e+00;
+    double coeff0_0 = 0;
+    double coeff0_1 = 0;
+    double coeff0_2 = 0;
+    double coeff0_3 = 0;
     
     // Declare new coefficients
-    double new_coeff0_0 = 0.000000000e+00;
-    double new_coeff0_1 = 0.000000000e+00;
-    double new_coeff0_2 = 0.000000000e+00;
-    double new_coeff0_3 = 0.000000000e+00;
+    double new_coeff0_0 = 0;
+    double new_coeff0_1 = 0;
+    double new_coeff0_2 = 0;
+    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
@@ -467,9 +467,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0.000000000e+00, 0.000000000e+00, 0.000000000e+00}}, {{1.000000000e+00, 0.000000000e+00, 0.000000000e+00}}, {{0.000000000e+00, 1.000000000e+00, 0.000000000e+00}}, {{0.000000000e+00, 0.000000000e+00, 1.000000000e+00}}};
-    const static double W[4][1] = {{1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}, {1.000000000e+00}};
-    const static double D[4][1][1] = {{{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}, {{1.000000000e+00}}};
+    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
+    const static double W[4][1] = {{1}, {1}, {1}, {1}};
+    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -860,7 +860,7 @@ public:
     const double G1_3_2_3_2 = det*c0_1_0_3*c0_1_1_3*(Jinv_20*Jinv_20 + Jinv_21*Jinv_21 + Jinv_22*Jinv_22);
     
     // Compute element tensor
-    A[0] = 1.666666667e-02*G0_0_0 + 8.333333333e-03*G0_0_1 + 8.333333333e-03*G0_0_2 + 8.333333333e-03*G0_0_3 + 8.333333333e-03*G0_1_0 + 1.666666667e-02*G0_1_1 + 8.333333333e-03*G0_1_2 + 8.333333333e-03*G0_1_3 + 8.333333333e-03*G0_2_0 + 8.333333333e-03*G0_2_1 + 1.666666667e-02*G0_2_2 + 8.333333333e-03*G0_2_3 + 8.333333333e-03*G0_3_0 + 8.333333333e-03*G0_3_1 + 8.333333333e-03*G0_3_2 + 1.666666667e-02*G0_3_3 + 1.666666667e-01*G1_0_0_0_0 + 1.666666667e-01*G1_0_0_0_1 + 1.666666667e-01*G1_0_0_0_2 - 1.666666667e-01*G1_0_0_1_0 - 1.666666667e-01*G1_0_0_2_1 - 1.666666667e-01*G1_0_0_3_2 + 1.666666667e-01*G1_0_1_0_0 + 1.666666667e-01*G1_0_1_0_1 + 1.666666667e-01*G1_0_1_0_2 - 1.666666667e-01*G1_0_1_1_0 - 1.666666667e-01*G1_0_1_2_1 - 1.666666667e-01*G1_0_1_3_2 + 1.666666667e-01*G1_0_2_0_0 + 1.666666667e-01*G1_0_2_0_1 + 1.666666667e-01*G1_0_2_0_2 - 1.666666667e-01*G1_0_2_1_0 - 1.666666667e-01*G1_0_2_2_1 - 1.666666667e-01*G1_0_2_3_2 - 1.666666667e-01*G1_1_0_0_0 - 1.666666667e-01*G1_1_0_0_1 - 1.666666667e-01*G1_1_0_0_2 + 1.666666667e-01*G1_1_0_1_0 + 1.666666667e-01*G1_1_0_2_1 + 1.666666667e-01*G1_1_0_3_2 - 1.666666667e-01*G1_2_1_0_0 - 1.666666667e-01*G1_2_1_0_1 - 1.666666667e-01*G1_2_1_0_2 + 1.666666667e-01*G1_2_1_1_0 + 1.666666667e-01*G1_2_1_2_1 + 1.666666667e-01*G1_2_1_3_2 - 1.666666667e-01*G1_3_2_0_0 - 1.666666667e-01*G1_3_2_0_1 - 1.666666667e-01*G1_3_2_0_2 + 1.666666667e-01*G1_3_2_1_0 + 1.666666667e-01*G1_3_2_2_1 + 1.666666667e-01*G1_3_2_3_2;
+    A[0] = 0.0166666667*G0_0_0 + 0.00833333333*G0_0_1 + 0.00833333333*G0_0_2 + 0.00833333333*G0_0_3 + 0.00833333333*G0_1_0 + 0.0166666667*G0_1_1 + 0.00833333333*G0_1_2 + 0.00833333333*G0_1_3 + 0.00833333333*G0_2_0 + 0.00833333333*G0_2_1 + 0.0166666667*G0_2_2 + 0.00833333333*G0_2_3 + 0.00833333333*G0_3_0 + 0.00833333333*G0_3_1 + 0.00833333333*G0_3_2 + 0.0166666667*G0_3_3 + 0.166666667*G1_0_0_0_0 + 0.166666667*G1_0_0_0_1 + 0.166666667*G1_0_0_0_2 - 0.166666667*G1_0_0_1_0 - 0.166666667*G1_0_0_2_1 - 0.166666667*G1_0_0_3_2 + 0.166666667*G1_0_1_0_0 + 0.166666667*G1_0_1_0_1 + 0.166666667*G1_0_1_0_2 - 0.166666667*G1_0_1_1_0 - 0.166666667*G1_0_1_2_1 - 0.166666667*G1_0_1_3_2 + 0.166666667*G1_0_2_0_0 + 0.166666667*G1_0_2_0_1 + 0.166666667*G1_0_2_0_2 - 0.166666667*G1_0_2_1_0 - 0.166666667*G1_0_2_2_1 - 0.166666667*G1_0_2_3_2 - 0.166666667*G1_1_0_0_0 - 0.166666667*G1_1_0_0_1 - 0.166666667*G1_1_0_0_2 + 0.166666667*G1_1_0_1_0 + 0.166666667*G1_1_0_2_1 + 0.166666667*G1_1_0_3_2 - 0.166666667*G1_2_1_0_0 - 0.166666667*G1_2_1_0_1 - 0.166666667*G1_2_1_0_2 + 0.166666667*G1_2_1_1_0 + 0.166666667*G1_2_1_2_1 + 0.166666667*G1_2_1_3_2 - 0.166666667*G1_3_2_0_0 - 0.166666667*G1_3_2_0_1 - 0.166666667*G1_3_2_0_2 + 0.166666667*G1_3_2_1_0 + 0.166666667*G1_3_2_2_1 + 0.166666667*G1_3_2_3_2;
   }
 
 };
