@@ -743,7 +743,7 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
-    // Do nothing, integral is zero
+    A[0] = 0;
   }
 
 };
@@ -773,7 +773,7 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
-    // Do nothing, integral is zero
+    A[0] = 0;
   }
 
 };
@@ -876,7 +876,8 @@ public:
                                const ufc::cell& c,
                                unsigned int facet) const
   {
-    // Do nothing, integral is zero
+    A[0] = 0;
+    
   }
 
 };
@@ -907,7 +908,8 @@ public:
                                const ufc::cell& c,
                                unsigned int facet) const
   {
-    // Do nothing, integral is zero
+    A[0] = 0;
+    
   }
 
 };
@@ -938,7 +940,8 @@ public:
                                const ufc::cell& c,
                                unsigned int facet) const
   {
-    // Do nothing, integral is zero
+    A[0] = 0;
+    
   }
 
 };
@@ -969,7 +972,8 @@ public:
                                const ufc::cell& c,
                                unsigned int facet) const
   {
-    // Do nothing, integral is zero
+    A[0] = 0;
+    
   }
 
 };
@@ -1000,7 +1004,8 @@ public:
                                const ufc::cell& c,
                                unsigned int facet) const
   {
-    // Do nothing, integral is zero
+    A[0] = 0;
+    
   }
 
 };
