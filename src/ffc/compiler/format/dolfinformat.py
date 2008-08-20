@@ -6,6 +6,7 @@ __copyright__ = "Copyright (C) 2007 Anders Logg"
 __license__  = "GNU GPL version 3 or any later version"
 
 # Modified by Kristian B. Oelgaard 2007
+# Modified by Dag Lindbo, 2008
 
 # UFC code templates
 from ufc import *
@@ -39,7 +40,7 @@ def write(generated_forms, prefix, options):
     output += "\n"
 
     # Generate UFC code
-    output += ufcformat.generate_ufc(generated_forms, "UFC_" + prefix, options)
+    output += ufcformat.generate_ufc(generated_forms, "UFC_" + prefix, options, "combined")
 
     # Generate code for DOLFIN wrappers
     output += __generate_dolfin_wrappers(generated_forms, prefix, options)
