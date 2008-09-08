@@ -4180,7 +4180,9 @@ public:
     // Set scale factor
     const double det = std::abs(detJ);
     
+    // Number of operations to compute element tensor = 250
     // Compute geometry tensors
+    // Number of operations to compute decalrations = 18
     const double G0_0_0 = 1.0/(detJ*detJ)*det*(J_00*J_00 + J_10*J_10);
     const double G0_0_1 = 1.0/(detJ*detJ)*det*(J_00*J_01 + J_10*J_11);
     const double G0_1_0 = 1.0/(detJ*detJ)*det*(J_01*J_00 + J_11*J_10);
@@ -4189,6 +4191,7 @@ public:
     const double G2_ = 1.0/(detJ)*det;
     
     // Compute element tensor
+    // Number of operations to compute tensor = 232
     A[0] = 0.333333333*G0_0_0 - 0.0833333333*G0_0_1 - 0.0833333333*G0_1_0 + 0.0833333333*G0_1_1;
     A[1] = -0.166666667*G0_0_0 + 0.166666667*G0_0_1 + 0.0416666667*G0_1_0 - 0.166666667*G0_1_1;
     A[2] = 0.0833333333*G0_0_0 + 0.0833333333*G0_0_1 - 0.0833333333*G0_1_1;
@@ -7006,13 +7009,16 @@ public:
     // Set scale factor
     const double det = std::abs(detJ);
     
+    // Number of operations to compute element tensor = 2
     // Compute coefficients
     const double c0_0_0_0 = w[0][0];
     
     // Compute geometry tensors
+    // Number of operations to compute decalrations = 1
     const double G0_0 = det*c0_0_0_0;
     
     // Compute element tensor
+    // Number of operations to compute tensor = 1
     A[0] = 0;
     A[1] = 0;
     A[2] = 0;

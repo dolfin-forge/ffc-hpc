@@ -3524,13 +3524,16 @@ public:
     // Set scale factor
     const double det = std::abs(detJ);
     
+    // Number of operations to compute element tensor = 39
     // Compute geometry tensors
+    // Number of operations to compute decalrations = 16
     const double G0_0_0 = det*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01);
     const double G0_0_1 = det*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11);
     const double G0_1_0 = det*(Jinv_10*Jinv_00 + Jinv_11*Jinv_01);
     const double G0_1_1 = det*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11);
     
     // Compute element tensor
+    // Number of operations to compute tensor = 23
     A[0] = 0.5*G0_0_0 + 0.5*G0_0_1 + 0.5*G0_1_0 + 0.5*G0_1_1;
     A[1] = -0.5*G0_0_0 - 0.5*G0_1_0;
     A[2] = -0.5*G0_0_1 - 0.5*G0_1_1;
@@ -3600,6 +3603,7 @@ public:
     const double dx1 = x[v1][1] - x[v0][1];
     const double det = std::sqrt(dx0*dx0 + dx1*dx1);
     
+    // Number of operations to compute element tensor = 81
     // Compute coefficients
     const double c0_0_0_0 = w[0][0];
     const double c0_0_0_1 = w[0][1];
@@ -3608,6 +3612,7 @@ public:
     const double c1_2_0_0 = (1.0/w[1][0]);
     
     // Compute geometry tensors
+    // Number of operations to compute decalrations = 17
     const double G0_0_0_0 = det*c0_0_0_0*Jinv_00;
     const double G0_0_1_1 = det*c0_0_0_1*Jinv_01;
     const double G0_1_0_0 = det*c0_0_0_0*Jinv_10;
@@ -3622,6 +3627,7 @@ public:
     switch ( facet )
     {
     case 0:
+      // Number of operations to compute tensor = 64
       A[0] = 0;
       A[1] = 0.5*G0_0_0_0 + 0.5*G0_0_1_1 + 0.5*G0_1_0_0 + 0.5*G0_1_1_1;
       A[2] = 0.5*G0_0_0_0 + 0.5*G0_0_1_1 + 0.5*G0_1_0_0 + 0.5*G0_1_1_1;
@@ -3633,6 +3639,7 @@ public:
       A[8] = -0.5*G0_1_0_0 - 0.5*G0_1_1_1 - 0.5*G1_0_1_0 - 0.5*G1_1_1_1 + 2.66666667*G2_0;
       break;
     case 1:
+      // Number of operations to compute tensor = 64
       A[0] = 0.5*G0_0_0_0 + 0.5*G0_0_1_1 + 0.5*G0_1_0_0 + 0.5*G0_1_1_1 + 0.5*G1_0_0_0 + 0.5*G1_0_1_0 + 0.5*G1_1_0_1 + 0.5*G1_1_1_1 + 2.66666667*G2_0;
       A[1] = -0.5*G1_0_0_0 - 0.5*G1_1_0_1;
       A[2] = 0.5*G0_0_0_0 + 0.5*G0_0_1_1 + 0.5*G0_1_0_0 + 0.5*G0_1_1_1 - 0.5*G1_0_1_0 - 0.5*G1_1_1_1 + 1.33333333*G2_0;
@@ -3644,6 +3651,7 @@ public:
       A[8] = -0.5*G0_1_0_0 - 0.5*G0_1_1_1 - 0.5*G1_0_1_0 - 0.5*G1_1_1_1 + 2.66666667*G2_0;
       break;
     case 2:
+      // Number of operations to compute tensor = 64
       A[0] = 0.5*G0_0_0_0 + 0.5*G0_0_1_1 + 0.5*G0_1_0_0 + 0.5*G0_1_1_1 + 0.5*G1_0_0_0 + 0.5*G1_0_1_0 + 0.5*G1_1_0_1 + 0.5*G1_1_1_1 + 2.66666667*G2_0;
       A[1] = 0.5*G0_0_0_0 + 0.5*G0_0_1_1 + 0.5*G0_1_0_0 + 0.5*G0_1_1_1 - 0.5*G1_0_0_0 - 0.5*G1_1_0_1 + 1.33333333*G2_0;
       A[2] = -0.5*G1_0_1_0 - 0.5*G1_1_1_1;
@@ -3735,6 +3743,7 @@ public:
     const double dx1 = x0[v1][1] - x0[v0][1];
     const double det = std::sqrt(dx0*dx0 + dx1*dx1);
     
+    // Number of operations to compute element tensor = 376
     // Compute coefficients
     const double c0_0_0_0 = w[0][0];
     const double c0_0_0_1 = w[0][1];
@@ -3774,6 +3783,7 @@ public:
     const double c0_11_2_3 = w[0][3];
     
     // Compute geometry tensors
+    // Number of operations to compute decalrations = 88
     const double G0_0_0_0 = det*c0_0_0_0*Jinv0_00;
     const double G0_0_1_1 = det*c0_0_0_1*Jinv0_01;
     const double G0_1_0_0 = det*c0_0_0_0*Jinv0_10;
@@ -3822,6 +3832,7 @@ public:
       switch ( facet1 )
       {
       case 0:
+        // Number of operations to compute tensor = 288
         A[0] = 0;
         A[1] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1;
         A[2] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1;
@@ -3860,6 +3871,7 @@ public:
         A[35] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1 - 0.25*G7_2_1_0 - 0.25*G7_3_1_1 + 1.33333333*G11_0_2_2 + 1.33333333*G11_0_3_3;
         break;
       case 1:
+        // Number of operations to compute tensor = 288
         A[0] = 0;
         A[1] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1;
         A[2] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1;
@@ -3898,6 +3910,7 @@ public:
         A[35] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1 - 0.25*G7_2_1_0 - 0.25*G7_3_1_1 + 1.33333333*G11_0_2_2 + 1.33333333*G11_0_3_3;
         break;
       case 2:
+        // Number of operations to compute tensor = 288
         A[0] = 0;
         A[1] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1;
         A[2] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1;
@@ -3941,6 +3954,7 @@ public:
       switch ( facet1 )
       {
       case 0:
+        // Number of operations to compute tensor = 288
         A[0] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 + 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1 + 1.33333333*G8_0_0_0 + 1.33333333*G8_0_1_1;
         A[1] = -0.25*G4_0_0_0 - 0.25*G4_1_0_1;
         A[2] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 - 0.25*G4_0_1_0 - 0.25*G4_1_1_1 + 0.666666667*G8_0_0_0 + 0.666666667*G8_0_1_1;
@@ -3979,6 +3993,7 @@ public:
         A[35] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1 - 0.25*G7_2_1_0 - 0.25*G7_3_1_1 + 1.33333333*G11_0_2_2 + 1.33333333*G11_0_3_3;
         break;
       case 1:
+        // Number of operations to compute tensor = 288
         A[0] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 + 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1 + 1.33333333*G8_0_0_0 + 1.33333333*G8_0_1_1;
         A[1] = -0.25*G4_0_0_0 - 0.25*G4_1_0_1;
         A[2] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 - 0.25*G4_0_1_0 - 0.25*G4_1_1_1 + 0.666666667*G8_0_0_0 + 0.666666667*G8_0_1_1;
@@ -4017,6 +4032,7 @@ public:
         A[35] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1 - 0.25*G7_2_1_0 - 0.25*G7_3_1_1 + 1.33333333*G11_0_2_2 + 1.33333333*G11_0_3_3;
         break;
       case 2:
+        // Number of operations to compute tensor = 288
         A[0] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 + 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1 + 1.33333333*G8_0_0_0 + 1.33333333*G8_0_1_1;
         A[1] = -0.25*G4_0_0_0 - 0.25*G4_1_0_1;
         A[2] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 - 0.25*G4_0_1_0 - 0.25*G4_1_1_1 + 0.666666667*G8_0_0_0 + 0.666666667*G8_0_1_1;
@@ -4060,6 +4076,7 @@ public:
       switch ( facet1 )
       {
       case 0:
+        // Number of operations to compute tensor = 288
         A[0] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 + 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1 + 1.33333333*G8_0_0_0 + 1.33333333*G8_0_1_1;
         A[1] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 - 0.25*G4_0_0_0 - 0.25*G4_1_0_1 + 0.666666667*G8_0_0_0 + 0.666666667*G8_0_1_1;
         A[2] = -0.25*G4_0_1_0 - 0.25*G4_1_1_1;
@@ -4098,6 +4115,7 @@ public:
         A[35] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1 - 0.25*G7_2_1_0 - 0.25*G7_3_1_1 + 1.33333333*G11_0_2_2 + 1.33333333*G11_0_3_3;
         break;
       case 1:
+        // Number of operations to compute tensor = 288
         A[0] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 + 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1 + 1.33333333*G8_0_0_0 + 1.33333333*G8_0_1_1;
         A[1] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 - 0.25*G4_0_0_0 - 0.25*G4_1_0_1 + 0.666666667*G8_0_0_0 + 0.666666667*G8_0_1_1;
         A[2] = -0.25*G4_0_1_0 - 0.25*G4_1_1_1;
@@ -4136,6 +4154,7 @@ public:
         A[35] = -0.25*G3_1_2_0 - 0.25*G3_1_3_1 - 0.25*G7_2_1_0 - 0.25*G7_3_1_1 + 1.33333333*G11_0_2_2 + 1.33333333*G11_0_3_3;
         break;
       case 2:
+        // Number of operations to compute tensor = 288
         A[0] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 + 0.25*G4_0_0_0 + 0.25*G4_0_1_0 + 0.25*G4_1_0_1 + 0.25*G4_1_1_1 + 1.33333333*G8_0_0_0 + 1.33333333*G8_0_1_1;
         A[1] = 0.25*G0_0_0_0 + 0.25*G0_0_1_1 + 0.25*G0_1_0_0 + 0.25*G0_1_1_1 - 0.25*G4_0_0_0 - 0.25*G4_1_0_1 + 0.666666667*G8_0_0_0 + 0.666666667*G8_0_1_1;
         A[2] = -0.25*G4_0_1_0 - 0.25*G4_1_1_1;
@@ -6091,17 +6110,20 @@ public:
     // Set scale factor
     const double det = std::abs(detJ);
     
+    // Number of operations to compute element tensor = 18
     // Compute coefficients
     const double c0_0_0_0 = w[0][0];
     const double c0_0_0_1 = w[0][1];
     const double c0_0_0_2 = w[0][2];
     
     // Compute geometry tensors
+    // Number of operations to compute decalrations = 3
     const double G0_0 = det*c0_0_0_0;
     const double G0_1 = det*c0_0_0_1;
     const double G0_2 = det*c0_0_0_2;
     
     // Compute element tensor
+    // Number of operations to compute tensor = 15
     A[0] = 0.0833333333*G0_0 + 0.0416666667*G0_1 + 0.0416666667*G0_2;
     A[1] = 0.0416666667*G0_0 + 0.0833333333*G0_1 + 0.0416666667*G0_2;
     A[2] = 0.0416666667*G0_0 + 0.0416666667*G0_1 + 0.0833333333*G0_2;
@@ -6156,12 +6178,14 @@ public:
     const double dx1 = x[v1][1] - x[v0][1];
     const double det = std::sqrt(dx0*dx0 + dx1*dx1);
     
+    // Number of operations to compute element tensor = 9
     // Compute coefficients
     const double c1_0_0_0 = w[1][0];
     const double c1_0_0_1 = w[1][1];
     const double c1_0_0_2 = w[1][2];
     
     // Compute geometry tensors
+    // Number of operations to compute decalrations = 3
     const double G0_0 = det*c1_0_0_0;
     const double G0_1 = det*c1_0_0_1;
     const double G0_2 = det*c1_0_0_2;
@@ -6170,16 +6194,19 @@ public:
     switch ( facet )
     {
     case 0:
+      // Number of operations to compute tensor = 6
       A[0] = 0;
       A[1] = 0.333333333*G0_1 + 0.166666667*G0_2;
       A[2] = 0.166666667*G0_1 + 0.333333333*G0_2;
       break;
     case 1:
+      // Number of operations to compute tensor = 6
       A[0] = 0.333333333*G0_0 + 0.166666667*G0_2;
       A[1] = 0;
       A[2] = 0.166666667*G0_0 + 0.333333333*G0_2;
       break;
     case 2:
+      // Number of operations to compute tensor = 6
       A[0] = 0.333333333*G0_0 + 0.166666667*G0_1;
       A[1] = 0.166666667*G0_0 + 0.333333333*G0_1;
       A[2] = 0;

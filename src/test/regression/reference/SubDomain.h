@@ -832,6 +832,7 @@ public:
     // Set scale factor
     const double det = std::abs(detJ);
     
+    // Number of operations to compute element tensor = 11
     // Compute coefficients
     const double c0_0_0_0 = w[0][0];
     const double c0_0_0_1 = w[0][1];
@@ -839,12 +840,14 @@ public:
     const double c0_0_0_3 = w[0][3];
     
     // Compute geometry tensors
+    // Number of operations to compute decalrations = 4
     const double G0_0 = det*c0_0_0_0;
     const double G0_1 = det*c0_0_0_1;
     const double G0_2 = det*c0_0_0_2;
     const double G0_3 = det*c0_0_0_3;
     
     // Compute element tensor
+    // Number of operations to compute tensor = 7
     A[0] = 0.0416666667*G0_0 + 0.0416666667*G0_1 + 0.0416666667*G0_2 + 0.0416666667*G0_3;
   }
 
@@ -1066,6 +1069,7 @@ public:
                   - (x[v2][0]*x[v1][1] + x[v2][1]*x[v0][0] + x[v1][0]*x[v0][1]);
     const double det = std::sqrt(a0*a0 + a1*a1 + a2*a2);
     
+    // Number of operations to compute element tensor = 9
     // Compute coefficients
     const double c0_0_0_0 = w[0][0];
     const double c0_0_0_1 = w[0][1];
@@ -1073,6 +1077,7 @@ public:
     const double c0_0_0_3 = w[0][3];
     
     // Compute geometry tensors
+    // Number of operations to compute decalrations = 4
     const double G0_0 = det*c0_0_0_0;
     const double G0_1 = det*c0_0_0_1;
     const double G0_2 = det*c0_0_0_2;
@@ -1082,15 +1087,19 @@ public:
     switch ( facet )
     {
     case 0:
+      // Number of operations to compute tensor = 5
       A[0] = 0.166666667*G0_1 + 0.166666667*G0_2 + 0.166666667*G0_3;
       break;
     case 1:
+      // Number of operations to compute tensor = 5
       A[0] = 0.166666667*G0_0 + 0.166666667*G0_2 + 0.166666667*G0_3;
       break;
     case 2:
+      // Number of operations to compute tensor = 5
       A[0] = 0.166666667*G0_0 + 0.166666667*G0_1 + 0.166666667*G0_3;
       break;
     case 3:
+      // Number of operations to compute tensor = 5
       A[0] = 0.166666667*G0_0 + 0.166666667*G0_1 + 0.166666667*G0_2;
       break;
     }

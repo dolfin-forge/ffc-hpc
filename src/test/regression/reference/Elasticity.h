@@ -6725,7 +6725,9 @@ public:
     // Set scale factor
     const double det = std::abs(detJ);
     
+    // Number of operations to compute element tensor = 1098
     // Compute geometry tensors
+    // Number of operations to compute decalrations = 378
     const double G0_0_0 = det*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01 + Jinv_02*Jinv_02);
     const double G0_0_1 = det*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11 + Jinv_02*Jinv_12);
     const double G0_0_2 = det*(Jinv_00*Jinv_20 + Jinv_01*Jinv_21 + Jinv_02*Jinv_22);
@@ -6818,6 +6820,7 @@ public:
     const double G1_2_2_2_2 = det*(Jinv_22*Jinv_22 + Jinv_22*Jinv_22);
     
     // Compute element tensor
+    // Number of operations to compute tensor = 720
     A[0] = 0.0833333333*G0_0_0 + 0.0833333333*G0_0_1 + 0.0833333333*G0_0_2 + 0.0833333333*G0_1_0 + 0.0833333333*G0_1_1 + 0.0833333333*G0_1_2 + 0.0833333333*G0_2_0 + 0.0833333333*G0_2_1 + 0.0833333333*G0_2_2 + 0.0416666667*G1_0_0_0_0 + 0.0416666667*G1_0_1_0_0 + 0.0416666667*G1_0_2_0_0 + 0.0416666667*G1_1_0_0_0 + 0.0416666667*G1_1_1_0_0 + 0.0416666667*G1_1_2_0_0 + 0.0416666667*G1_2_0_0_0 + 0.0416666667*G1_2_1_0_0 + 0.0416666667*G1_2_2_0_0;
     A[1] = -0.0833333333*G0_0_0 - 0.0833333333*G0_1_0 - 0.0833333333*G0_2_0 - 0.0416666667*G1_0_0_0_0 - 0.0416666667*G1_1_0_0_0 - 0.0416666667*G1_2_0_0_0;
     A[2] = -0.0833333333*G0_0_1 - 0.0833333333*G0_1_1 - 0.0833333333*G0_2_1 - 0.0416666667*G1_0_1_0_0 - 0.0416666667*G1_1_1_0_0 - 0.0416666667*G1_2_1_0_0;

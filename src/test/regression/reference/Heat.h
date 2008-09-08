@@ -2343,6 +2343,7 @@ public:
     // Set scale factor
     const double det = std::abs(detJ);
     
+    // Number of operations to compute element tensor = 178
     // Compute coefficients
     const double c1_1_0_0 = w[1][0];
     const double c0_1_1_0 = w[0][0];
@@ -2350,6 +2351,7 @@ public:
     const double c0_1_1_2 = w[0][2];
     
     // Compute geometry tensors
+    // Number of operations to compute decalrations = 73
     const double G0_ = det;
     const double G1_0_0_0_0 = det*c1_1_0_0*c0_1_1_0*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01);
     const double G1_0_0_0_1 = det*c1_1_0_0*c0_1_1_0*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11);
@@ -2365,6 +2367,7 @@ public:
     const double G1_0_2_1_1 = det*c1_1_0_0*c0_1_1_2*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11);
     
     // Compute element tensor
+    // Number of operations to compute tensor = 105
     A[0] = 0.0833333333*G0_ + 0.166666667*G1_0_0_0_0 + 0.166666667*G1_0_0_0_1 + 0.166666667*G1_0_0_1_0 + 0.166666667*G1_0_0_1_1 + 0.166666667*G1_0_1_0_0 + 0.166666667*G1_0_1_0_1 + 0.166666667*G1_0_1_1_0 + 0.166666667*G1_0_1_1_1 + 0.166666667*G1_0_2_0_0 + 0.166666667*G1_0_2_0_1 + 0.166666667*G1_0_2_1_0 + 0.166666667*G1_0_2_1_1;
     A[1] = 0.0416666667*G0_ - 0.166666667*G1_0_0_0_0 - 0.166666667*G1_0_0_1_0 - 0.166666667*G1_0_1_0_0 - 0.166666667*G1_0_1_1_0 - 0.166666667*G1_0_2_0_0 - 0.166666667*G1_0_2_1_0;
     A[2] = 0.0416666667*G0_ - 0.166666667*G1_0_0_0_1 - 0.166666667*G1_0_0_1_1 - 0.166666667*G1_0_1_0_1 - 0.166666667*G1_0_1_1_1 - 0.166666667*G1_0_2_0_1 - 0.166666667*G1_0_2_1_1;
@@ -4838,6 +4841,7 @@ public:
     // Set scale factor
     const double det = std::abs(detJ);
     
+    // Number of operations to compute element tensor = 42
     // Compute coefficients
     const double c0_0_0_0 = w[0][0];
     const double c0_0_0_1 = w[0][1];
@@ -4848,6 +4852,7 @@ public:
     const double c1_1_1_2 = w[1][2];
     
     // Compute geometry tensors
+    // Number of operations to compute decalrations = 9
     const double G0_0 = det*c0_0_0_0;
     const double G0_1 = det*c0_0_0_1;
     const double G0_2 = det*c0_0_0_2;
@@ -4856,6 +4861,7 @@ public:
     const double G1_0_2 = det*c2_1_0_0*c1_1_1_2;
     
     // Compute element tensor
+    // Number of operations to compute tensor = 33
     A[0] = 0.0833333333*G0_0 + 0.0416666667*G0_1 + 0.0416666667*G0_2 + 0.0833333333*G1_0_0 + 0.0416666667*G1_0_1 + 0.0416666667*G1_0_2;
     A[1] = 0.0416666667*G0_0 + 0.0833333333*G0_1 + 0.0416666667*G0_2 + 0.0416666667*G1_0_0 + 0.0833333333*G1_0_1 + 0.0416666667*G1_0_2;
     A[2] = 0.0416666667*G0_0 + 0.0416666667*G0_1 + 0.0833333333*G0_2 + 0.0416666667*G1_0_0 + 0.0416666667*G1_0_1 + 0.0833333333*G1_0_2;

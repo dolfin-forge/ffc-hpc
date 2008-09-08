@@ -2266,10 +2266,13 @@ public:
     // Set scale factor
     const double det = std::abs(detJ);
     
+    // Number of operations to compute element tensor = 281
     // Compute geometry tensors
+    // Number of operations to compute decalrations = 1
     const double G0_ = det;
     
     // Compute element tensor
+    // Number of operations to compute tensor = 280
     A[0] = 0.000595238095*G0_;
     A[1] = 7.44047619e-05*G0_;
     A[2] = 7.44047619e-05*G0_;
