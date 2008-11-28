@@ -571,13 +571,21 @@ Similarly, if \texttt{i} is an \texttt{Index} (free or fixed), then
 \index{\texttt{dot}}
 
 The operator \texttt{dot} accepts as arguments two logically
-vector-valued expressions and returns the inner product (dot product)
-of the two vectors:
+vector-valued or matrix-valued expressions. In the case of two
+vector-valued epxressions it returns the 
+inner product (dot product) of the two vectors:
 \begin{equation}
   \mbox{\texttt{dot(v, w)}} \leftrightarrow v \cdot w =
   \sum_{i=0}^{n-1} v_i w_i.
 \end{equation}
 Note that this operator is only defined for vectors of equal length.
+For two matrix-valued expressions, it returns the Frobenius inner
+product:
+\begin{equation}
+  \mbox{\texttt{dot(A, B)}} \leftrightarrow A : B =
+  \sum_{i=0}^{m-1}\sum_{j=0}^{n-1} A_{ij} B_{ij}.
+\end{equation}
+
 
 \subsection{Vector product: \texttt{cross(v, w)}}
 \index{vector product}
