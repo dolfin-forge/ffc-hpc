@@ -45,7 +45,7 @@ class QuadratureGenerator(CodeGenerator):
         CodeGenerator.__init__(self)
         self.optimise_level = 2
 
-    def generate_cell_integral(self, form_data, form_representation, sub_domain, format):
+    def generate_cell_integral(self, form_representation, sub_domain, format):
         """Generate dictionary of code for cell integral from the given
         form representation according to the given format"""
 
@@ -66,7 +66,7 @@ class QuadratureGenerator(CodeGenerator):
                                                      (tensors, None, None, Indent, format)
 
         # Get Jacobian snippet
-        jacobi_code = [format["generate jacobian"](form_data.cell_dimension, Integral.CELL)]
+        jacobi_code = [format["generate jacobian"](form_representation.cell_dimension, Integral.CELL)]
 
         # Remove unused declarations
         code = self.__remove_unused(jacobi_code, trans_set, format)
@@ -79,7 +79,7 @@ class QuadratureGenerator(CodeGenerator):
 
         return {"tabulate_tensor": code, "members":members_code}
 
-    def generate_exterior_facet_integral(self, form_data, form_representation, sub_domain, format):
+    def generate_exterior_facet_integral(self, form_representation, sub_domain, format):
         """Generate dictionary of code for exterior facet integral from the given
         form representation according to the given format"""
 
@@ -116,7 +116,7 @@ class QuadratureGenerator(CodeGenerator):
 
 
         # Get Jacobian snippet
-        jacobi_code = [format["generate jacobian"](form_data.cell_dimension, Integral.EXTERIOR_FACET)]
+        jacobi_code = [format["generate jacobian"](form_representation.cell_dimension, Integral.EXTERIOR_FACET)]
 
         # Remove unused declarations
         common = self.__remove_unused(jacobi_code, trans_set, format)
@@ -126,7 +126,7 @@ class QuadratureGenerator(CodeGenerator):
 
         return {"tabulate_tensor": (common, cases), "constructor":"// Do nothing", "members":members_code}
     
-    def generate_interior_facet_integral(self, form_data, form_representation, sub_domain, format):
+    def generate_interior_facet_integral(self, form_representation, sub_domain, format):
         """Generate dictionary of code for interior facet integral from the given
         form representation according to the given format"""
 
@@ -162,7 +162,7 @@ class QuadratureGenerator(CodeGenerator):
                 debug("Number of operations to compute tensor for facets (%d, %d): %d" % (i, j, num_ops))
 
         # Get Jacobian snippet
-        jacobi_code = [format["generate jacobian"](form_data.cell_dimension, Integral.INTERIOR_FACET)]
+        jacobi_code = [format["generate jacobian"](form_representation.cell_dimension, Integral.INTERIOR_FACET)]
 
         # Remove unused declarations
         common = self.__remove_unused(jacobi_code, trans_set, format)
