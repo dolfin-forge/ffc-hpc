@@ -3,7 +3,7 @@
 #
 # Test form for operators on Functions.
 #
-# Compile this form with FFC: ffc Poisson.form
+# Compile this form with FFC: ffc FunctionOperators.form
 
 element = FiniteElement("Lagrange", "triangle", 1)
 

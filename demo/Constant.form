@@ -3,7 +3,7 @@
 #
 # Test form for scalar and vector constants.
 #
-# Compile this form with FFC: ffc Poisson.form
+# Compile this form with FFC: ffc Constant.form
 
 element = FiniteElement("Lagrange", "triangle", 1)
 
