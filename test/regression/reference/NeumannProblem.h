@@ -3992,6 +3992,8 @@ public:
     A[35] = 0.5*G0_1_1;
   }
 
+private:
+    // No private members declared
 };
 
 /// This class defines the interface for the assembly of the global
@@ -10016,6 +10018,8 @@ public:
     A[5] = 0.0416666667*G0_3 + 0.0416666667*G0_4 + 0.0833333333*G0_5;
   }
 
+private:
+    // No private members declared
 };
 
 /// This class defines the interface for the tabulation of the
@@ -10116,6 +10120,8 @@ public:
     }
   }
 
+private:
+    // No private members declared
 };
 
 /// This class defines the interface for the assembly of the global

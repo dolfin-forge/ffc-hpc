@@ -746,6 +746,8 @@ public:
     A[0] = 0;
   }
 
+private:
+    // No private members declared
 };
 
 /// This class defines the interface for the tabulation of the cell
@@ -776,6 +778,8 @@ public:
     A[0] = 0;
   }
 
+private:
+    // No private members declared
 };
 
 /// This class defines the interface for the tabulation of the cell
@@ -851,6 +855,8 @@ public:
     A[0] = 0.0416666667*G0_0 + 0.0416666667*G0_1 + 0.0416666667*G0_2 + 0.0416666667*G0_3;
   }
 
+private:
+    // No private members declared
 };
 
 /// This class defines the interface for the tabulation of the
@@ -883,6 +889,8 @@ public:
     
   }
 
+private:
+    // No private members declared
 };
 
 /// This class defines the interface for the tabulation of the
@@ -915,6 +923,8 @@ public:
     
   }
 
+private:
+    // No private members declared
 };
 
 /// This class defines the interface for the tabulation of the
@@ -947,6 +957,8 @@ public:
     
   }
 
+private:
+    // No private members declared
 };
 
 /// This class defines the interface for the tabulation of the
@@ -979,6 +991,8 @@ public:
     
   }
 
+private:
+    // No private members declared
 };
 
 /// This class defines the interface for the tabulation of the
@@ -1011,6 +1025,8 @@ public:
     
   }
 
+private:
+    // No private members declared
 };
 
 /// This class defines the interface for the tabulation of the
@@ -1105,6 +1121,8 @@ public:
     }
   }
 
+private:
+    // No private members declared
 };
 
 /// This class defines the interface for the assembly of the global

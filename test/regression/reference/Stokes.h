@@ -7997,6 +7997,8 @@ public:
     A[224] = 0;
   }
 
+private:
+    // No private members declared
 };
 
 /// This class defines the interface for the assembly of the global
@@ -14249,6 +14251,8 @@ public:
     A[14] = 0;
   }
 
+private:
+    // No private members declared
 };
 
 /// This class defines the interface for the assembly of the global
