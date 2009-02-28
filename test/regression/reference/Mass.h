@@ -2675,8 +2675,6 @@ public:
     A[399] = 0.0160714286*G0_;
   }
 
-private:
-    // No private members declared
 };
 
 /// This class defines the interface for the assembly of the global

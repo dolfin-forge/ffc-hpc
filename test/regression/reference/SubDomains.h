@@ -1507,8 +1507,6 @@ public:
     A[15] = 0.0166666667*G0_;
   }
 
-private:
-    // No private members declared
 };
 
 /// This class defines the interface for the tabulation of the cell
@@ -1590,8 +1588,6 @@ public:
     A[15] = 0.166666667*G0_;
   }
 
-private:
-    // No private members declared
 };
 
 /// This class defines the interface for the tabulation of the
@@ -1737,8 +1733,6 @@ public:
     }
   }
 
-private:
-    // No private members declared
 };
 
 /// This class defines the interface for the tabulation of the
@@ -1884,8 +1878,6 @@ public:
     }
   }
 
-private:
-    // No private members declared
 };
 
 /// This class defines the interface for the tabulation of the
@@ -3061,8 +3053,6 @@ public:
     }
   }
 
-private:
-    // No private members declared
 };
 
 /// This class defines the interface for the tabulation of the
@@ -4238,8 +4228,6 @@ public:
     }
   }
 
-private:
-    // No private members declared
 };
 
 /// This class defines the interface for the assembly of the global
