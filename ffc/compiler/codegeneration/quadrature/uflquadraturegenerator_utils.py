@@ -49,7 +49,9 @@ class QuadratureTransformer(Transformer):
 
         # Create containers and variables
         self.used_psi_tables = set()
+        self.psi_tables_map = {}
         self.used_weights = set()
+        self.geo_consts = {}
         self.trans_set = set()
         self.functions = {}
         self.function_count = 0
@@ -83,7 +85,9 @@ class QuadratureTransformer(Transformer):
     def reset(self):
         # Reset containers
         self.used_psi_tables = set()
+        self.psi_tables_map = {}
         self.used_weights = set()
+        self.geo_consts = {}
         self.trans_set = set()
         self.functions = {}
         self.function_count = 0
@@ -92,7 +96,7 @@ class QuadratureTransformer(Transformer):
         self.facet0 = None
         self.facet1 = None
         if self._components:
-            raise RuntimeError("This list is supposed to be empty")
+            error("This list is supposed to be empty")
         # It should be zero but clear just to be sure
         self._components = []
 
@@ -102,7 +106,9 @@ class QuadratureTransformer(Transformer):
         print "\nQuadratureTransformer, name_map:\n", self.name_map
         print "\nQuadratureTransformer, unique_tables:\n", self.unique_tables
         print "\nQuadratureTransformer, used_psi_tables:\n", self.used_psi_tables
+        print "\nQuadratureTransformer, psi_tables_map:\n", self.psi_tables_map
         print "\nQuadratureTransformer, used_weights:\n", self.used_weights
+        print "\nQuadratureTransformer, geo_consts:\n", self.geo_consts
 
     # -------------------------------------------------------------------------
     # Start handling UFL classes
@@ -231,7 +237,8 @@ class QuadratureTransformer(Transformer):
         # Add sums and group if necessary
         for key, val in code.items():
             if len(val) > 1:
-                code[key] = format_group(format_add(val))
+                value = [v for v in val if v]
+                code[key] = format_group(format_add(value))
             else:
                 code[key] = val[0]
         return code
@@ -269,11 +276,13 @@ class QuadratureTransformer(Transformer):
                 l.sort()
                 # TODO: I think this check can be removed for speed since we
                 # just have a list of objects we should never get any conflicts here.
+                value = [v for v in val + not_permute if v]
                 if tuple(l) in code:
                     error("This key should not be in the code.")
-                code[tuple(l)] = format_mult(val + not_permute)
+                code[tuple(l)] = format_mult(value)
         else:
-            code[()] = format_mult(not_permute)
+            value = [v for v in not_permute if v]
+            code[()] = format_mult(value)
 
         return code
 
@@ -714,7 +723,8 @@ class QuadratureTransformer(Transformer):
             if ffc_element.value_mapping(component) == Mapping.AFFINE:
                 # Call function to create mapping and basis name
                 mapping, basis = self.__create_mapping_basis(component, deriv, ufl_basis_function, ffc_element)
-
+                if basis == None:
+                    continue
                 # Add transformation if needed
                 transforms = []
                 for i, direction in enumerate(derivatives):
@@ -722,16 +732,23 @@ class QuadratureTransformer(Transformer):
                     t = format_transform(Transform.JINV, ref, direction, self.restriction)
                     self.trans_set.add(t)
                     transforms.append(t)
+                # Only multiply by basis if it is present
+                if basis:
+                    prods = transforms + [basis]
+                else:
+                    prods = transforms
 
                 if mapping in code:
-                    code[mapping].append(format_mult(transforms + [basis]))
+                    code[mapping].append(format_mult(prods))
                 else:
-                    code[mapping] = [format_mult(transforms + [basis])]
+                    code[mapping] = [format_mult(prods)]
             # Handle non-affine mappings
             else:
                 for c in range(geo_dim):
                     # Call function to create mapping and basis name
                     mapping, basis = self.__create_mapping_basis(c + local_offset, deriv, ufl_basis_function, ffc_element)
+                    if basis == None:
+                        continue
 
                     # Multiply basis by appropriate transform
                     if ffc_element.value_mapping(component) == Mapping.COVARIANT_PIOLA:
@@ -755,10 +772,16 @@ class QuadratureTransformer(Transformer):
                         self.trans_set.add(t)
                         transforms.append(t)
 
-                    if mapping in code:
-                        code[mapping].append(format_mult(transforms + [basis]))
+                    # Only multiply by basis if it is present
+                    if basis:
+                        prods = transforms + [basis]
                     else:
-                        code[mapping] = [format_mult(transforms + [basis])]
+                        prods = transforms
+
+                    if mapping in code:
+                        code[mapping].append(format_mult(prods))
+                    else:
+                        code[mapping] = [format_mult(prods)]
 
         # Add sums and group if necessary
         for key, val in code.items():
@@ -766,7 +789,6 @@ class QuadratureTransformer(Transformer):
                 code[key] = format_group(format_add(val))
             else:
                 code[key] = val[0]
-
         return code
 
     def __create_mapping_basis(self, component, deriv, ufl_basis_function, ffc_element):
@@ -813,24 +835,40 @@ class QuadratureTransformer(Transformer):
         if self.restriction == Restriction.PLUS or self.restriction == Restriction.MINUS:
             space_dim *= 2
 
+        # Generate psi name and map to correct values
         name = generate_psi_name(element_counter, facet, component, deriv)
         name, non_zeros, zeros, ones = self.name_map[name]
         loop_index_range = shape(self.unique_tables[name])[1]
 
-        # Append the name to the set of used tables and create
-        # matrix access
-        basis = "0"
-        if not (zeros and self.optimise_options["ignore zero tables"]):
+        if zeros and self.optimise_options["ignore zero tables"]:
+            return (None, None)
+
+        # If the loop index range is one we can look up the first component
+        # in the psi array. If we only have ones we don't need the basis
+        basis = ""
+        if self.optimise_options["ignore ones"] and loop_index_range == 1 and ones:
+            loop_index = "0"
+        else:
+            # Add basis name to set of used tables and add
+            # matrix access
             self.used_psi_tables.add(name)
             basis = name + basis_access
 
         # Create the correct mapping of the basis function into the local
         # element tensor
         basis_map = loop_index
-        if non_zeros:
+        if non_zeros and basis_map == "0":
+            basis_map = str(non_zeros[1][0])
+        elif non_zeros:
             basis_map = format_nzc(non_zeros[0]) + format_array_access(basis_map)
         if offset:
             basis_map = format_group(format_add([basis_map, offset]))
+
+        # Try to evaluate basis map ("3 + 2" --> "5")
+        try:
+            basis_map = str(eval(basis_map))
+        except:
+            pass
 
         # Create mapping (index, map, loop_range, space_dim)
         # Example dx and ds: (0, j, 3, 3)
@@ -856,7 +894,7 @@ class QuadratureTransformer(Transformer):
         # Check that we don't take derivatives of QuadratureElements
         quad_element = local_elem.family() == "Quadrature"
         if derivatives and quad_element:
-            raise RuntimeError(ufl_function, "Derivatives of Quadrature elements are not supported")
+            error("Derivatives of Quadrature elements are not supported: " + str(ufl_function))
 
         # Handle tensor elements
         if len(local_comp) > 1:
@@ -987,6 +1025,7 @@ class QuadratureTransformer(Transformer):
         # Offset by element space dimension in case of negative restriction
         offset = {Restriction.PLUS: "", Restriction.MINUS: str(ffc_element.space_dimension()), None: ""}[self.restriction]
 
+        # Create basis name and map to correct basis and get info
         basis_name = generate_psi_name(element_counter, facet, component, deriv)
         basis_name, non_zeros, zeros, ones = self.name_map[basis_name]
 
@@ -1007,7 +1046,7 @@ class QuadratureTransformer(Transformer):
         if self.optimise_options["ignore ones"] and loop_index_range == 1 and ones:
             coefficient_access = "0"
             basis_name = ""
-        else:
+        elif not quad_element:
             # Add basis name to set of used tables and add
             # matrix access
             self.used_psi_tables.add(basis_name)
@@ -1028,7 +1067,7 @@ class QuadratureTransformer(Transformer):
         # If we have non zero column mapping but only one value just pick it
         if non_zeros and coefficient_access == "0":
             coefficient_access = str(non_zeros[1][0])
-        elif non_zeros:
+        elif non_zeros and not quad_element:
             coefficient_access = format_nzc(non_zeros[0]) + format_array_access(coefficient_access)
         if offset:
             coefficient_access = format_add([coefficient_access, offset])
@@ -1191,6 +1230,8 @@ def generate_code(integrand, transformer, Indent, format):
 
             index_j, entry, range_j, space_dim_j = key
             loop = ((indices[index_j], 0, range_j),)
+            if range_j == 1 and transformer.optimise_options["ignore ones"]:
+                loop = ()
             # Multiply number of operations to compute entries by range of loop
             prim_ops *= range_j
 
@@ -1207,8 +1248,14 @@ def generate_code(integrand, transformer, Indent, format):
             index_j, entry_j, range_j, space_dim_j = key0
             index_k, entry_k, range_k, space_dim_k = key1
 
+            loop = []
+            if not (range_j == 1 and transformer.optimise_options["ignore ones"]):
+                loop.append((indices[index_j], 0, range_j))
+            if not (range_k == 1 and transformer.optimise_options["ignore ones"]):
+                loop.append((indices[index_k], 0, range_k))
+
             entry = format_add([format_mult([entry_j, str(space_dim_k)]), entry_k])
-            loop = ((indices[index_j], 0, range_j), (indices[index_k], 0, range_k))
+            loop = tuple(loop)
 
             # Multiply number of operations to compute entries by range of loops
             prim_ops *= range_j*range_k
@@ -1504,6 +1551,7 @@ def contains_zeros(tables, format_epsilon):
                     # If we find a non-zero value break loop
                     zero = False
                     break
+        if zero:
             names.append(name)
     return names
 
@@ -1543,7 +1591,7 @@ def create_permutations(expr):
                 if not isinstance(val1, list):
                     val1 = [val1]
                 if tuple(key0 + key1) in new:
-                    raise RuntimeError("This is not supposed to happen.")
+                    error("This is not supposed to happen.")
                 new[tuple(key0 + key1)] = val0 + val1
 
         return new
