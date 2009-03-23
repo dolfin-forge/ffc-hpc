@@ -1605,7 +1605,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch ( d )
+    switch (d)
     {
     case 0:
       return true;
@@ -1688,7 +1688,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch ( facet )
+    switch (facet)
     {
     case 0:
       dofs[0] = 1;
@@ -1780,7 +1780,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch ( d )
+    switch (d)
     {
     case 0:
       return true;
@@ -1863,7 +1863,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch ( facet )
+    switch (facet)
     {
     case 0:
       dofs[0] = 1;
@@ -1955,7 +1955,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch ( d )
+    switch (d)
     {
     case 0:
       return true;
@@ -2038,7 +2038,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch ( facet )
+    switch (facet)
     {
     case 0:
       dofs[0] = 1;
@@ -2130,7 +2130,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch ( d )
+    switch (d)
     {
     case 0:
       return false;
@@ -2215,7 +2215,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch ( facet )
+    switch (facet)
     {
     case 0:
       
@@ -2616,7 +2616,7 @@ public:
   /// Create a new finite element for argument function i
   virtual ufc::finite_element* create_finite_element(unsigned int i) const
   {
-    switch ( i )
+    switch (i)
     {
     case 0:
       return new QuadratureElementBilinearForm_finite_element_0();
@@ -2637,7 +2637,7 @@ public:
   /// Create a new dof map for argument function i
   virtual ufc::dof_map* create_dof_map(unsigned int i) const
   {
-    switch ( i )
+    switch (i)
     {
     case 0:
       return new QuadratureElementBilinearForm_dof_map_0();
@@ -3605,7 +3605,7 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    switch ( i )
+    switch (i)
     {
     case 0:
       return new QuadratureElementLinearForm_finite_element_1_0();
@@ -4121,7 +4121,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch ( d )
+    switch (d)
     {
     case 0:
       return true;
@@ -4204,7 +4204,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch ( facet )
+    switch (facet)
     {
     case 0:
       dofs[0] = 1;
@@ -4296,7 +4296,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch ( d )
+    switch (d)
     {
     case 0:
       return false;
@@ -4381,7 +4381,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch ( facet )
+    switch (facet)
     {
     case 0:
       
@@ -4473,7 +4473,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch ( d )
+    switch (d)
     {
     case 0:
       return false;
@@ -4558,7 +4558,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch ( facet )
+    switch (facet)
     {
     case 0:
       
@@ -4650,7 +4650,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch ( d )
+    switch (d)
     {
     case 0:
       return false;
@@ -4745,7 +4745,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch ( facet )
+    switch (facet)
     {
     case 0:
       
@@ -4818,7 +4818,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    switch ( i )
+    switch (i)
     {
     case 0:
       return new QuadratureElementLinearForm_dof_map_1_0();
@@ -4864,7 +4864,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch ( d )
+    switch (d)
     {
     case 0:
       return true;
@@ -4947,7 +4947,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch ( facet )
+    switch (facet)
     {
     case 0:
       dofs[0] = 1;
@@ -5207,7 +5207,7 @@ public:
   /// Create a new finite element for argument function i
   virtual ufc::finite_element* create_finite_element(unsigned int i) const
   {
-    switch ( i )
+    switch (i)
     {
     case 0:
       return new QuadratureElementLinearForm_finite_element_0();
@@ -5225,7 +5225,7 @@ public:
   /// Create a new dof map for argument function i
   virtual ufc::dof_map* create_dof_map(unsigned int i) const
   {
-    switch ( i )
+    switch (i)
     {
     case 0:
       return new QuadratureElementLinearForm_dof_map_0();

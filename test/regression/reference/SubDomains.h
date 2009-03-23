@@ -1100,7 +1100,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch ( d )
+    switch (d)
     {
     case 0:
       return true;
@@ -1183,7 +1183,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch ( facet )
+    switch (facet)
     {
     case 0:
       dofs[0] = 1;
@@ -1280,7 +1280,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch ( d )
+    switch (d)
     {
     case 0:
       return true;
@@ -1363,7 +1363,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch ( facet )
+    switch (facet)
     {
     case 0:
       dofs[0] = 1;
@@ -4300,7 +4300,7 @@ public:
   /// Create a new finite element for argument function i
   virtual ufc::finite_element* create_finite_element(unsigned int i) const
   {
-    switch ( i )
+    switch (i)
     {
     case 0:
       return new SubDomainsBilinearForm_finite_element_0();
@@ -4315,7 +4315,7 @@ public:
   /// Create a new dof map for argument function i
   virtual ufc::dof_map* create_dof_map(unsigned int i) const
   {
-    switch ( i )
+    switch (i)
     {
     case 0:
       return new SubDomainsBilinearForm_dof_map_0();
@@ -4330,7 +4330,7 @@ public:
   /// Create a new cell integral on sub domain i
   virtual ufc::cell_integral* create_cell_integral(unsigned int i) const
   {
-    switch ( i )
+    switch (i)
     {
     case 0:
       return new SubDomainsBilinearForm_cell_integral_0();
@@ -4345,7 +4345,7 @@ public:
   /// Create a new exterior facet integral on sub domain i
   virtual ufc::exterior_facet_integral* create_exterior_facet_integral(unsigned int i) const
   {
-    switch ( i )
+    switch (i)
     {
     case 0:
       return new SubDomainsBilinearForm_exterior_facet_integral_0();
@@ -4360,7 +4360,7 @@ public:
   /// Create a new interior facet integral on sub domain i
   virtual ufc::interior_facet_integral* create_interior_facet_integral(unsigned int i) const
   {
-    switch ( i )
+    switch (i)
     {
     case 0:
       return new SubDomainsBilinearForm_interior_facet_integral_0();
