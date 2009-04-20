@@ -724,6 +724,9 @@ public:
 
 class SubDomainFunctional_cell_integral_0: public ufc::cell_integral
 {
+private:
+
+
 public:
 
   /// Constructor
@@ -743,7 +746,10 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
+    // Reset values of the element tensor block
     A[0] = 0;
+    
+    // Add all contributions to element tensor
   }
 
 };
@@ -754,6 +760,9 @@ public:
 
 class SubDomainFunctional_cell_integral_1: public ufc::cell_integral
 {
+private:
+
+
 public:
 
   /// Constructor
@@ -773,7 +782,10 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
+    // Reset values of the element tensor block
     A[0] = 0;
+    
+    // Add all contributions to element tensor
   }
 
 };
@@ -782,18 +794,18 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class SubDomainFunctional_cell_integral_2: public ufc::cell_integral
+class SubDomainFunctional_cell_integral_2_quadrature: public ufc::cell_integral
 {
 public:
 
   /// Constructor
-  SubDomainFunctional_cell_integral_2() : ufc::cell_integral()
+  SubDomainFunctional_cell_integral_2_quadrature() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~SubDomainFunctional_cell_integral_2()
+  virtual ~SubDomainFunctional_cell_integral_2_quadrature()
   {
     // Do nothing
   }
@@ -832,23 +844,72 @@ public:
     // Set scale factor
     const double det = std::abs(detJ);
     
-    // Number of operations to compute element tensor = 11
-    // Compute coefficients
-    const double c0_0_0_0 = w[0][0];
-    const double c0_0_0_1 = w[0][1];
-    const double c0_0_0_2 = w[0][2];
-    const double c0_0_0_3 = w[0][3];
     
-    // Compute geometry tensors
-    // Number of operations to compute decalrations = 4
-    const double G0_0 = det*c0_0_0_0;
-    const double G0_1 = det*c0_0_0_1;
-    const double G0_2 = det*c0_0_0_2;
-    const double G0_3 = det*c0_0_0_3;
+    // Array of quadrature weights
+    const static double W1 = 0.166666667;
     
-    // Compute element tensor
-    // Number of operations to compute tensor = 7
-    A[0] = 0.0416666667*G0_0 + 0.0416666667*G0_1 + 0.0416666667*G0_2 + 0.0416666667*G0_3;
+    
+    const static double FE0[1][4] = \
+    {{0.25, 0.25, 0.25, 0.25}};
+    
+    // Compute element tensor using UFL quadrature representation
+    // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
+    // Total number of operations to compute element tensor: 11
+    
+    // Loop quadrature points for integral
+    // Number of operations to compute element tensor for following IP loop = 11
+    // Only 1 integration point, omitting IP loop.
+    
+    // Function declarations
+    double F0 = 0;
+    
+    // Total number of operations to compute function values = 8
+    for (unsigned int r = 0; r < 4; r++)
+    {
+      F0 += FE0[0][r]*w[0][r];
+    }// end loop over 'r'
+    
+    // Number of operations for primary indices = 3
+    // Number of operations to compute entry = 3
+    A[0] += F0*W1*det;
+  }
+
+};
+
+/// This class defines the interface for the tabulation of the cell
+/// tensor corresponding to the local contribution to a form from
+/// the integral over a cell.
+
+class SubDomainFunctional_cell_integral_2: public ufc::cell_integral
+{
+private:
+
+  SubDomainFunctional_cell_integral_2_quadrature integral_2_quadrature;
+
+public:
+
+  /// Constructor
+  SubDomainFunctional_cell_integral_2() : ufc::cell_integral()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~SubDomainFunctional_cell_integral_2()
+  {
+    // Do nothing
+  }
+
+  /// Tabulate the tensor for the contribution from a local cell
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c) const
+  {
+    // Reset values of the element tensor block
+    A[0] = 0;
+    
+    // Add all contributions to element tensor
+    integral_2_quadrature.tabulate_tensor(A, w, c);
   }
 
 };
@@ -859,6 +920,9 @@ public:
 
 class SubDomainFunctional_exterior_facet_integral_0: public ufc::exterior_facet_integral
 {
+private:
+
+
 public:
 
   /// Constructor
@@ -879,7 +943,10 @@ public:
                                const ufc::cell& c,
                                unsigned int facet) const
   {
+    // Reset values of the element tensor block
     A[0] = 0;
+    
+    // Add all contributions to element tensor
   }
 
 };
@@ -890,6 +957,9 @@ public:
 
 class SubDomainFunctional_exterior_facet_integral_1: public ufc::exterior_facet_integral
 {
+private:
+
+
 public:
 
   /// Constructor
@@ -910,7 +980,10 @@ public:
                                const ufc::cell& c,
                                unsigned int facet) const
   {
+    // Reset values of the element tensor block
     A[0] = 0;
+    
+    // Add all contributions to element tensor
   }
 
 };
@@ -921,6 +994,9 @@ public:
 
 class SubDomainFunctional_exterior_facet_integral_2: public ufc::exterior_facet_integral
 {
+private:
+
+
 public:
 
   /// Constructor
@@ -941,7 +1017,10 @@ public:
                                const ufc::cell& c,
                                unsigned int facet) const
   {
+    // Reset values of the element tensor block
     A[0] = 0;
+    
+    // Add all contributions to element tensor
   }
 
 };
@@ -952,6 +1031,9 @@ public:
 
 class SubDomainFunctional_exterior_facet_integral_3: public ufc::exterior_facet_integral
 {
+private:
+
+
 public:
 
   /// Constructor
@@ -972,7 +1054,10 @@ public:
                                const ufc::cell& c,
                                unsigned int facet) const
   {
+    // Reset values of the element tensor block
     A[0] = 0;
+    
+    // Add all contributions to element tensor
   }
 
 };
@@ -983,6 +1068,9 @@ public:
 
 class SubDomainFunctional_exterior_facet_integral_4: public ufc::exterior_facet_integral
 {
+private:
+
+
 public:
 
   /// Constructor
@@ -1003,7 +1091,10 @@ public:
                                const ufc::cell& c,
                                unsigned int facet) const
   {
+    // Reset values of the element tensor block
     A[0] = 0;
+    
+    // Add all contributions to element tensor
   }
 
 };
@@ -1012,18 +1103,18 @@ public:
 /// exterior facet tensor corresponding to the local contribution to
 /// a form from the integral over an exterior facet.
 
-class SubDomainFunctional_exterior_facet_integral_5: public ufc::exterior_facet_integral
+class SubDomainFunctional_exterior_facet_integral_5_quadrature: public ufc::exterior_facet_integral
 {
 public:
 
   /// Constructor
-  SubDomainFunctional_exterior_facet_integral_5() : ufc::exterior_facet_integral()
+  SubDomainFunctional_exterior_facet_integral_5_quadrature() : ufc::exterior_facet_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~SubDomainFunctional_exterior_facet_integral_5()
+  virtual ~SubDomainFunctional_exterior_facet_integral_5_quadrature()
   {
     // Do nothing
   }
@@ -1064,40 +1155,155 @@ public:
                   - (x[v2][0]*x[v1][1] + x[v2][1]*x[v0][0] + x[v1][0]*x[v0][1]);
     const double det = std::sqrt(a0*a0 + a1*a1 + a2*a2);
     
-    // Number of operations to compute element tensor = 9
-    // Compute coefficients
-    const double c0_0_0_0 = w[0][0];
-    const double c0_0_0_1 = w[0][1];
-    const double c0_0_0_2 = w[0][2];
-    const double c0_0_0_3 = w[0][3];
     
-    // Compute geometry tensors
-    // Number of operations to compute decalrations = 4
-    const double G0_0 = det*c0_0_0_0;
-    const double G0_1 = det*c0_0_0_1;
-    const double G0_2 = det*c0_0_0_2;
-    const double G0_3 = det*c0_0_0_3;
+    // Array of quadrature weights
+    const static double W1 = 0.5;
     
-    // Compute element tensor for all facets
+    
+    const static double FE0_f0[1][4] = \
+    {{0, 0.333333333, 0.333333333, 0.333333333}};
+    
+    const static double FE0_f1[1][4] = \
+    {{0.333333333, 0, 0.333333333, 0.333333333}};
+    
+    const static double FE0_f2[1][4] = \
+    {{0.333333333, 0.333333333, 0, 0.333333333}};
+    
+    const static double FE0_f3[1][4] = \
+    {{0.333333333, 0.333333333, 0.333333333, 0}};
+    
+    // Compute element tensor using UFL quadrature representation
+    // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
     switch ( facet )
     {
     case 0:
-      // Number of operations to compute tensor = 5
-      A[0] = 0.166666667*G0_1 + 0.166666667*G0_2 + 0.166666667*G0_3;
+      {
+      // Total number of operations to compute element tensor (from this point): 11
+      
+      // Loop quadrature points for integral
+      // Number of operations to compute element tensor for following IP loop = 11
+      // Only 1 integration point, omitting IP loop.
+      
+      // Function declarations
+      double F0 = 0;
+      
+      // Total number of operations to compute function values = 8
+      for (unsigned int r = 0; r < 4; r++)
+      {
+        F0 += FE0_f0[0][r]*w[0][r];
+      }// end loop over 'r'
+      
+      // Number of operations for primary indices = 3
+      // Number of operations to compute entry = 3
+      A[0] += F0*W1*det;
+      }
       break;
     case 1:
-      // Number of operations to compute tensor = 5
-      A[0] = 0.166666667*G0_0 + 0.166666667*G0_2 + 0.166666667*G0_3;
+      {
+      // Total number of operations to compute element tensor (from this point): 11
+      
+      // Loop quadrature points for integral
+      // Number of operations to compute element tensor for following IP loop = 11
+      // Only 1 integration point, omitting IP loop.
+      
+      // Function declarations
+      double F0 = 0;
+      
+      // Total number of operations to compute function values = 8
+      for (unsigned int r = 0; r < 4; r++)
+      {
+        F0 += FE0_f1[0][r]*w[0][r];
+      }// end loop over 'r'
+      
+      // Number of operations for primary indices = 3
+      // Number of operations to compute entry = 3
+      A[0] += F0*W1*det;
+      }
       break;
     case 2:
-      // Number of operations to compute tensor = 5
-      A[0] = 0.166666667*G0_0 + 0.166666667*G0_1 + 0.166666667*G0_3;
+      {
+      // Total number of operations to compute element tensor (from this point): 11
+      
+      // Loop quadrature points for integral
+      // Number of operations to compute element tensor for following IP loop = 11
+      // Only 1 integration point, omitting IP loop.
+      
+      // Function declarations
+      double F0 = 0;
+      
+      // Total number of operations to compute function values = 8
+      for (unsigned int r = 0; r < 4; r++)
+      {
+        F0 += FE0_f2[0][r]*w[0][r];
+      }// end loop over 'r'
+      
+      // Number of operations for primary indices = 3
+      // Number of operations to compute entry = 3
+      A[0] += F0*W1*det;
+      }
       break;
     case 3:
-      // Number of operations to compute tensor = 5
-      A[0] = 0.166666667*G0_0 + 0.166666667*G0_1 + 0.166666667*G0_2;
+      {
+      // Total number of operations to compute element tensor (from this point): 11
+      
+      // Loop quadrature points for integral
+      // Number of operations to compute element tensor for following IP loop = 11
+      // Only 1 integration point, omitting IP loop.
+      
+      // Function declarations
+      double F0 = 0;
+      
+      // Total number of operations to compute function values = 8
+      for (unsigned int r = 0; r < 4; r++)
+      {
+        F0 += FE0_f3[0][r]*w[0][r];
+      }// end loop over 'r'
+      
+      // Number of operations for primary indices = 3
+      // Number of operations to compute entry = 3
+      A[0] += F0*W1*det;
+      }
       break;
     }
+  }
+
+};
+
+/// This class defines the interface for the tabulation of the
+/// exterior facet tensor corresponding to the local contribution to
+/// a form from the integral over an exterior facet.
+
+class SubDomainFunctional_exterior_facet_integral_5: public ufc::exterior_facet_integral
+{
+private:
+
+  SubDomainFunctional_exterior_facet_integral_5_quadrature integral_5_quadrature;
+
+public:
+
+  /// Constructor
+  SubDomainFunctional_exterior_facet_integral_5() : ufc::exterior_facet_integral()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~SubDomainFunctional_exterior_facet_integral_5()
+  {
+    // Do nothing
+  }
+
+  /// Tabulate the tensor for the contribution from a local exterior facet
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c,
+                               unsigned int facet) const
+  {
+    // Reset values of the element tensor block
+    A[0] = 0;
+    
+    // Add all contributions to element tensor
+    integral_5_quadrature.tabulate_tensor(A, w, c, facet);
   }
 
 };
@@ -1136,7 +1342,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "w0_a0[0, 1, 2, 3] | va0[0, 1, 2, 3]*dX(2) + w0_a0[0, 1, 2, 3] | va0[0, 1, 2, 3]*ds(5)";
+    return "Form([Integral(Function(FiniteElement('Lagrange', Cell('tetrahedron', 1), 1), 0), Measure('cell', 2, None)), Integral(Function(FiniteElement('Lagrange', Cell('tetrahedron', 1), 1), 0), Measure('exterior_facet', 5, None))])";
   }
 
   /// Return the rank of the global tensor (r)

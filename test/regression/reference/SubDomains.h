@@ -1432,8 +1432,104 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
+class SubDomainsBilinearForm_cell_integral_0_quadrature: public ufc::cell_integral
+{
+public:
+
+  /// Constructor
+  SubDomainsBilinearForm_cell_integral_0_quadrature() : ufc::cell_integral()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~SubDomainsBilinearForm_cell_integral_0_quadrature()
+  {
+    // Do nothing
+  }
+
+  /// Tabulate the tensor for the contribution from a local cell
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c) const
+  {
+    // Extract vertex coordinates
+    const double * const * x = c.coordinates;
+    
+    // Compute Jacobian of affine map from reference cell
+    const double J_00 = x[1][0] - x[0][0];
+    const double J_01 = x[2][0] - x[0][0];
+    const double J_02 = x[3][0] - x[0][0];
+    const double J_10 = x[1][1] - x[0][1];
+    const double J_11 = x[2][1] - x[0][1];
+    const double J_12 = x[3][1] - x[0][1];
+    const double J_20 = x[1][2] - x[0][2];
+    const double J_21 = x[2][2] - x[0][2];
+    const double J_22 = x[3][2] - x[0][2];
+      
+    // Compute sub determinants
+    const double d_00 = J_11*J_22 - J_12*J_21;
+    
+    const double d_10 = J_02*J_21 - J_01*J_22;
+    
+    const double d_20 = J_01*J_12 - J_02*J_11;
+      
+    // Compute determinant of Jacobian
+    double detJ = J_00*d_00 + J_10*d_10 + J_20*d_20;
+      
+    // Compute inverse of Jacobian
+    
+    // Set scale factor
+    const double det = std::abs(detJ);
+    
+    
+    // Array of quadrature weights
+    const static double W8[8] = {0.0369798564, 0.0160270406, 0.0211570065, 0.00916942992, 0.0369798564, 0.0160270406, 0.0211570065, 0.00916942992};
+    
+    
+    const static double FE0[8][4] = \
+    {{0.584747563, 0.156682637, 0.136054977, 0.122514823},
+    {0.303772765, 0.081395667, 0.0706797242, 0.544151844},
+    {0.245713325, 0.0658386871, 0.565933165, 0.122514823},
+    {0.127646562, 0.0342027932, 0.293998801, 0.544151844},
+    {0.156682637, 0.584747563, 0.136054977, 0.122514823},
+    {0.081395667, 0.303772765, 0.0706797242, 0.544151844},
+    {0.0658386871, 0.245713325, 0.565933165, 0.122514823},
+    {0.0342027932, 0.127646562, 0.293998801, 0.544151844}};
+    
+    // Compute element tensor using UFL quadrature representation
+    // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
+    // Total number of operations to compute element tensor: 512
+    
+    // Loop quadrature points for integral
+    // Number of operations to compute element tensor for following IP loop = 512
+    for (unsigned int ip = 0; ip < 8; ip++)
+    {
+      
+      // Number of operations for primary indices = 64
+      for (unsigned int j = 0; j < 4; j++)
+      {
+        for (unsigned int k = 0; k < 4; k++)
+        {
+          // Number of operations to compute entry = 4
+          A[j*4 + k] += FE0[ip][j]*FE0[ip][k]*W8[ip]*det;
+        }// end loop over 'k'
+      }// end loop over 'j'
+    }// end loop over 'ip'
+  }
+
+};
+
+/// This class defines the interface for the tabulation of the cell
+/// tensor corresponding to the local contribution to a form from
+/// the integral over a cell.
+
 class SubDomainsBilinearForm_cell_integral_0: public ufc::cell_integral
 {
+private:
+
+  SubDomainsBilinearForm_cell_integral_0_quadrature integral_0_quadrature;
+
 public:
 
   /// Constructor
@@ -1453,58 +1549,26 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
-    // Extract vertex coordinates
-    const double * const * x = c.coordinates;
+    // Reset values of the element tensor block
+    A[0] = 0;
+    A[1] = 0;
+    A[2] = 0;
+    A[3] = 0;
+    A[4] = 0;
+    A[5] = 0;
+    A[6] = 0;
+    A[7] = 0;
+    A[8] = 0;
+    A[9] = 0;
+    A[10] = 0;
+    A[11] = 0;
+    A[12] = 0;
+    A[13] = 0;
+    A[14] = 0;
+    A[15] = 0;
     
-    // Compute Jacobian of affine map from reference cell
-    const double J_00 = x[1][0] - x[0][0];
-    const double J_01 = x[2][0] - x[0][0];
-    const double J_02 = x[3][0] - x[0][0];
-    const double J_10 = x[1][1] - x[0][1];
-    const double J_11 = x[2][1] - x[0][1];
-    const double J_12 = x[3][1] - x[0][1];
-    const double J_20 = x[1][2] - x[0][2];
-    const double J_21 = x[2][2] - x[0][2];
-    const double J_22 = x[3][2] - x[0][2];
-      
-    // Compute sub determinants
-    const double d_00 = J_11*J_22 - J_12*J_21;
-    
-    const double d_10 = J_02*J_21 - J_01*J_22;
-    
-    const double d_20 = J_01*J_12 - J_02*J_11;
-      
-    // Compute determinant of Jacobian
-    double detJ = J_00*d_00 + J_10*d_10 + J_20*d_20;
-      
-    // Compute inverse of Jacobian
-    
-    // Set scale factor
-    const double det = std::abs(detJ);
-    
-    // Number of operations to compute element tensor = 17
-    // Compute geometry tensors
-    // Number of operations to compute decalrations = 1
-    const double G0_ = det;
-    
-    // Compute element tensor
-    // Number of operations to compute tensor = 16
-    A[0] = 0.0166666667*G0_;
-    A[1] = 0.00833333333*G0_;
-    A[2] = 0.00833333333*G0_;
-    A[3] = 0.00833333333*G0_;
-    A[4] = 0.00833333333*G0_;
-    A[5] = 0.0166666667*G0_;
-    A[6] = 0.00833333333*G0_;
-    A[7] = 0.00833333333*G0_;
-    A[8] = 0.00833333333*G0_;
-    A[9] = 0.00833333333*G0_;
-    A[10] = 0.0166666667*G0_;
-    A[11] = 0.00833333333*G0_;
-    A[12] = 0.00833333333*G0_;
-    A[13] = 0.00833333333*G0_;
-    A[14] = 0.00833333333*G0_;
-    A[15] = 0.0166666667*G0_;
+    // Add all contributions to element tensor
+    integral_0_quadrature.tabulate_tensor(A, w, c);
   }
 
 };
@@ -1513,18 +1577,18 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class SubDomainsBilinearForm_cell_integral_1: public ufc::cell_integral
+class SubDomainsBilinearForm_cell_integral_1_quadrature: public ufc::cell_integral
 {
 public:
 
   /// Constructor
-  SubDomainsBilinearForm_cell_integral_1() : ufc::cell_integral()
+  SubDomainsBilinearForm_cell_integral_1_quadrature() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~SubDomainsBilinearForm_cell_integral_1()
+  virtual ~SubDomainsBilinearForm_cell_integral_1_quadrature()
   {
     // Do nothing
   }
@@ -1563,29 +1627,271 @@ public:
     // Set scale factor
     const double det = std::abs(detJ);
     
-    // Number of operations to compute element tensor = 17
-    // Compute geometry tensors
-    // Number of operations to compute decalrations = 1
-    const double G0_ = det;
     
-    // Compute element tensor
-    // Number of operations to compute tensor = 16
-    A[0] = 0.166666667*G0_;
-    A[1] = 0.0833333333*G0_;
-    A[2] = 0.0833333333*G0_;
-    A[3] = 0.0833333333*G0_;
-    A[4] = 0.0833333333*G0_;
-    A[5] = 0.166666667*G0_;
-    A[6] = 0.0833333333*G0_;
-    A[7] = 0.0833333333*G0_;
-    A[8] = 0.0833333333*G0_;
-    A[9] = 0.0833333333*G0_;
-    A[10] = 0.166666667*G0_;
-    A[11] = 0.0833333333*G0_;
-    A[12] = 0.0833333333*G0_;
-    A[13] = 0.0833333333*G0_;
-    A[14] = 0.0833333333*G0_;
-    A[15] = 0.166666667*G0_;
+    // Array of quadrature weights
+    const static double W8[8] = {0.0369798564, 0.0160270406, 0.0211570065, 0.00916942992, 0.0369798564, 0.0160270406, 0.0211570065, 0.00916942992};
+    
+    
+    const static double FE0[8][4] = \
+    {{0.584747563, 0.156682637, 0.136054977, 0.122514823},
+    {0.303772765, 0.081395667, 0.0706797242, 0.544151844},
+    {0.245713325, 0.0658386871, 0.565933165, 0.122514823},
+    {0.127646562, 0.0342027932, 0.293998801, 0.544151844},
+    {0.156682637, 0.584747563, 0.136054977, 0.122514823},
+    {0.081395667, 0.303772765, 0.0706797242, 0.544151844},
+    {0.0658386871, 0.245713325, 0.565933165, 0.122514823},
+    {0.0342027932, 0.127646562, 0.293998801, 0.544151844}};
+    
+    // Compute element tensor using UFL quadrature representation
+    // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
+    // Total number of operations to compute element tensor: 640
+    
+    // Loop quadrature points for integral
+    // Number of operations to compute element tensor for following IP loop = 640
+    for (unsigned int ip = 0; ip < 8; ip++)
+    {
+      
+      // Number of operations for primary indices = 80
+      for (unsigned int j = 0; j < 4; j++)
+      {
+        for (unsigned int k = 0; k < 4; k++)
+        {
+          // Number of operations to compute entry = 5
+          A[j*4 + k] += FE0[ip][k]*FE0[ip][j]*10*W8[ip]*det;
+        }// end loop over 'k'
+      }// end loop over 'j'
+    }// end loop over 'ip'
+  }
+
+};
+
+/// This class defines the interface for the tabulation of the cell
+/// tensor corresponding to the local contribution to a form from
+/// the integral over a cell.
+
+class SubDomainsBilinearForm_cell_integral_1: public ufc::cell_integral
+{
+private:
+
+  SubDomainsBilinearForm_cell_integral_1_quadrature integral_1_quadrature;
+
+public:
+
+  /// Constructor
+  SubDomainsBilinearForm_cell_integral_1() : ufc::cell_integral()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~SubDomainsBilinearForm_cell_integral_1()
+  {
+    // Do nothing
+  }
+
+  /// Tabulate the tensor for the contribution from a local cell
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c) const
+  {
+    // Reset values of the element tensor block
+    A[0] = 0;
+    A[1] = 0;
+    A[2] = 0;
+    A[3] = 0;
+    A[4] = 0;
+    A[5] = 0;
+    A[6] = 0;
+    A[7] = 0;
+    A[8] = 0;
+    A[9] = 0;
+    A[10] = 0;
+    A[11] = 0;
+    A[12] = 0;
+    A[13] = 0;
+    A[14] = 0;
+    A[15] = 0;
+    
+    // Add all contributions to element tensor
+    integral_1_quadrature.tabulate_tensor(A, w, c);
+  }
+
+};
+
+/// This class defines the interface for the tabulation of the
+/// exterior facet tensor corresponding to the local contribution to
+/// a form from the integral over an exterior facet.
+
+class SubDomainsBilinearForm_exterior_facet_integral_0_quadrature: public ufc::exterior_facet_integral
+{
+public:
+
+  /// Constructor
+  SubDomainsBilinearForm_exterior_facet_integral_0_quadrature() : ufc::exterior_facet_integral()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~SubDomainsBilinearForm_exterior_facet_integral_0_quadrature()
+  {
+    // Do nothing
+  }
+
+  /// Tabulate the tensor for the contribution from a local exterior facet
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c,
+                               unsigned int facet) const
+  {
+    // Extract vertex coordinates
+    const double * const * x = c.coordinates;
+    
+    // Compute Jacobian of affine map from reference cell
+      
+    // Compute sub determinants
+    
+    
+      
+    // Compute determinant of Jacobian
+      
+    // Compute inverse of Jacobian
+    
+    // Vertices on faces
+    static unsigned int face_vertices[4][3] = {{1, 2, 3}, {0, 2, 3}, {0, 1, 3}, {0, 1, 2}};
+    
+    // Get vertices
+    const unsigned int v0 = face_vertices[facet][0];
+    const unsigned int v1 = face_vertices[facet][1];
+    const unsigned int v2 = face_vertices[facet][2];
+    
+    // Compute scale factor (area of face scaled by area of reference triangle)
+    const double a0 = (x[v0][1]*x[v1][2] + x[v0][2]*x[v2][1] + x[v1][1]*x[v2][2])
+                  - (x[v2][1]*x[v1][2] + x[v2][2]*x[v0][1] + x[v1][1]*x[v0][2]);
+    const double a1 = (x[v0][2]*x[v1][0] + x[v0][0]*x[v2][2] + x[v1][2]*x[v2][0])
+                  - (x[v2][2]*x[v1][0] + x[v2][0]*x[v0][2] + x[v1][2]*x[v0][0]);
+    const double a2 = (x[v0][0]*x[v1][1] + x[v0][1]*x[v2][0] + x[v1][0]*x[v2][1])
+                  - (x[v2][0]*x[v1][1] + x[v2][1]*x[v0][0] + x[v1][0]*x[v0][1]);
+    const double det = std::sqrt(a0*a0 + a1*a1 + a2*a2);
+    
+    
+    // Array of quadrature weights
+    const static double W4[4] = {0.159020691, 0.0909793091, 0.159020691, 0.0909793091};
+    
+    
+    const static double FE0_f0[4][4] = \
+    {{0, 0.666390246, 0.178558728, 0.155051026},
+    {0, 0.280019915, 0.0750311102, 0.644948974},
+    {0, 0.178558728, 0.666390246, 0.155051026},
+    {0, 0.0750311102, 0.280019915, 0.644948974}};
+    
+    const static double FE0_f1[4][4] = \
+    {{0.666390246, 0, 0.178558728, 0.155051026},
+    {0.280019915, 0, 0.0750311102, 0.644948974},
+    {0.178558728, 0, 0.666390246, 0.155051026},
+    {0.0750311102, 0, 0.280019915, 0.644948974}};
+    
+    const static double FE0_f2[4][4] = \
+    {{0.666390246, 0.178558728, 0, 0.155051026},
+    {0.280019915, 0.0750311102, 0, 0.644948974},
+    {0.178558728, 0.666390246, 0, 0.155051026},
+    {0.0750311102, 0.280019915, 0, 0.644948974}};
+    
+    const static double FE0_f3[4][4] = \
+    {{0.666390246, 0.178558728, 0.155051026, 0},
+    {0.280019915, 0.0750311102, 0.644948974, 0},
+    {0.178558728, 0.666390246, 0.155051026, 0},
+    {0.0750311102, 0.280019915, 0.644948974, 0}};
+    
+    // Compute element tensor using UFL quadrature representation
+    // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
+    switch ( facet )
+    {
+    case 0:
+      {
+      // Total number of operations to compute element tensor (from this point): 256
+      
+      // Loop quadrature points for integral
+      // Number of operations to compute element tensor for following IP loop = 256
+      for (unsigned int ip = 0; ip < 4; ip++)
+      {
+        
+        // Number of operations for primary indices = 64
+        for (unsigned int j = 0; j < 4; j++)
+        {
+          for (unsigned int k = 0; k < 4; k++)
+          {
+            // Number of operations to compute entry = 4
+            A[j*4 + k] += FE0_f0[ip][j]*FE0_f0[ip][k]*W4[ip]*det;
+          }// end loop over 'k'
+        }// end loop over 'j'
+      }// end loop over 'ip'
+      }
+      break;
+    case 1:
+      {
+      // Total number of operations to compute element tensor (from this point): 256
+      
+      // Loop quadrature points for integral
+      // Number of operations to compute element tensor for following IP loop = 256
+      for (unsigned int ip = 0; ip < 4; ip++)
+      {
+        
+        // Number of operations for primary indices = 64
+        for (unsigned int j = 0; j < 4; j++)
+        {
+          for (unsigned int k = 0; k < 4; k++)
+          {
+            // Number of operations to compute entry = 4
+            A[j*4 + k] += FE0_f1[ip][j]*FE0_f1[ip][k]*W4[ip]*det;
+          }// end loop over 'k'
+        }// end loop over 'j'
+      }// end loop over 'ip'
+      }
+      break;
+    case 2:
+      {
+      // Total number of operations to compute element tensor (from this point): 256
+      
+      // Loop quadrature points for integral
+      // Number of operations to compute element tensor for following IP loop = 256
+      for (unsigned int ip = 0; ip < 4; ip++)
+      {
+        
+        // Number of operations for primary indices = 64
+        for (unsigned int j = 0; j < 4; j++)
+        {
+          for (unsigned int k = 0; k < 4; k++)
+          {
+            // Number of operations to compute entry = 4
+            A[j*4 + k] += FE0_f2[ip][j]*FE0_f2[ip][k]*W4[ip]*det;
+          }// end loop over 'k'
+        }// end loop over 'j'
+      }// end loop over 'ip'
+      }
+      break;
+    case 3:
+      {
+      // Total number of operations to compute element tensor (from this point): 256
+      
+      // Loop quadrature points for integral
+      // Number of operations to compute element tensor for following IP loop = 256
+      for (unsigned int ip = 0; ip < 4; ip++)
+      {
+        
+        // Number of operations for primary indices = 64
+        for (unsigned int j = 0; j < 4; j++)
+        {
+          for (unsigned int k = 0; k < 4; k++)
+          {
+            // Number of operations to compute entry = 4
+            A[j*4 + k] += FE0_f3[ip][j]*FE0_f3[ip][k]*W4[ip]*det;
+          }// end loop over 'k'
+        }// end loop over 'j'
+      }// end loop over 'ip'
+      }
+      break;
+    }
   }
 
 };
@@ -1596,6 +1902,10 @@ public:
 
 class SubDomainsBilinearForm_exterior_facet_integral_0: public ufc::exterior_facet_integral
 {
+private:
+
+  SubDomainsBilinearForm_exterior_facet_integral_0_quadrature integral_0_quadrature;
+
 public:
 
   /// Constructor
@@ -1616,121 +1926,26 @@ public:
                                const ufc::cell& c,
                                unsigned int facet) const
   {
-    // Extract vertex coordinates
-    const double * const * x = c.coordinates;
+    // Reset values of the element tensor block
+    A[0] = 0;
+    A[1] = 0;
+    A[2] = 0;
+    A[3] = 0;
+    A[4] = 0;
+    A[5] = 0;
+    A[6] = 0;
+    A[7] = 0;
+    A[8] = 0;
+    A[9] = 0;
+    A[10] = 0;
+    A[11] = 0;
+    A[12] = 0;
+    A[13] = 0;
+    A[14] = 0;
+    A[15] = 0;
     
-    // Compute Jacobian of affine map from reference cell
-      
-    // Compute sub determinants
-    
-    
-      
-    // Compute determinant of Jacobian
-      
-    // Compute inverse of Jacobian
-    
-    // Vertices on faces
-    static unsigned int face_vertices[4][3] = {{1, 2, 3}, {0, 2, 3}, {0, 1, 3}, {0, 1, 2}};
-    
-    // Get vertices
-    const unsigned int v0 = face_vertices[facet][0];
-    const unsigned int v1 = face_vertices[facet][1];
-    const unsigned int v2 = face_vertices[facet][2];
-    
-    // Compute scale factor (area of face scaled by area of reference triangle)
-    const double a0 = (x[v0][1]*x[v1][2] + x[v0][2]*x[v2][1] + x[v1][1]*x[v2][2])
-                  - (x[v2][1]*x[v1][2] + x[v2][2]*x[v0][1] + x[v1][1]*x[v0][2]);
-    const double a1 = (x[v0][2]*x[v1][0] + x[v0][0]*x[v2][2] + x[v1][2]*x[v2][0])
-                  - (x[v2][2]*x[v1][0] + x[v2][0]*x[v0][2] + x[v1][2]*x[v0][0]);
-    const double a2 = (x[v0][0]*x[v1][1] + x[v0][1]*x[v2][0] + x[v1][0]*x[v2][1])
-                  - (x[v2][0]*x[v1][1] + x[v2][1]*x[v0][0] + x[v1][0]*x[v0][1]);
-    const double det = std::sqrt(a0*a0 + a1*a1 + a2*a2);
-    
-    // Number of operations to compute element tensor = 10
-    // Compute geometry tensors
-    // Number of operations to compute decalrations = 1
-    const double G0_ = det;
-    
-    // Compute element tensor for all facets
-    switch ( facet )
-    {
-    case 0:
-      // Number of operations to compute tensor = 9
-      A[0] = 0;
-      A[1] = 0;
-      A[2] = 0;
-      A[3] = 0;
-      A[4] = 0;
-      A[5] = 0.0833333333*G0_;
-      A[6] = 0.0416666667*G0_;
-      A[7] = 0.0416666667*G0_;
-      A[8] = 0;
-      A[9] = 0.0416666667*G0_;
-      A[10] = 0.0833333333*G0_;
-      A[11] = 0.0416666667*G0_;
-      A[12] = 0;
-      A[13] = 0.0416666667*G0_;
-      A[14] = 0.0416666667*G0_;
-      A[15] = 0.0833333333*G0_;
-      break;
-    case 1:
-      // Number of operations to compute tensor = 9
-      A[0] = 0.0833333333*G0_;
-      A[1] = 0;
-      A[2] = 0.0416666667*G0_;
-      A[3] = 0.0416666667*G0_;
-      A[4] = 0;
-      A[5] = 0;
-      A[6] = 0;
-      A[7] = 0;
-      A[8] = 0.0416666667*G0_;
-      A[9] = 0;
-      A[10] = 0.0833333333*G0_;
-      A[11] = 0.0416666667*G0_;
-      A[12] = 0.0416666667*G0_;
-      A[13] = 0;
-      A[14] = 0.0416666667*G0_;
-      A[15] = 0.0833333333*G0_;
-      break;
-    case 2:
-      // Number of operations to compute tensor = 9
-      A[0] = 0.0833333333*G0_;
-      A[1] = 0.0416666667*G0_;
-      A[2] = 0;
-      A[3] = 0.0416666667*G0_;
-      A[4] = 0.0416666667*G0_;
-      A[5] = 0.0833333333*G0_;
-      A[6] = 0;
-      A[7] = 0.0416666667*G0_;
-      A[8] = 0;
-      A[9] = 0;
-      A[10] = 0;
-      A[11] = 0;
-      A[12] = 0.0416666667*G0_;
-      A[13] = 0.0416666667*G0_;
-      A[14] = 0;
-      A[15] = 0.0833333333*G0_;
-      break;
-    case 3:
-      // Number of operations to compute tensor = 9
-      A[0] = 0.0833333333*G0_;
-      A[1] = 0.0416666667*G0_;
-      A[2] = 0.0416666667*G0_;
-      A[3] = 0;
-      A[4] = 0.0416666667*G0_;
-      A[5] = 0.0833333333*G0_;
-      A[6] = 0.0416666667*G0_;
-      A[7] = 0;
-      A[8] = 0.0416666667*G0_;
-      A[9] = 0.0416666667*G0_;
-      A[10] = 0.0833333333*G0_;
-      A[11] = 0;
-      A[12] = 0;
-      A[13] = 0;
-      A[14] = 0;
-      A[15] = 0;
-      break;
-    }
+    // Add all contributions to element tensor
+    integral_0_quadrature.tabulate_tensor(A, w, c, facet);
   }
 
 };
@@ -1739,18 +1954,18 @@ public:
 /// exterior facet tensor corresponding to the local contribution to
 /// a form from the integral over an exterior facet.
 
-class SubDomainsBilinearForm_exterior_facet_integral_1: public ufc::exterior_facet_integral
+class SubDomainsBilinearForm_exterior_facet_integral_1_quadrature: public ufc::exterior_facet_integral
 {
 public:
 
   /// Constructor
-  SubDomainsBilinearForm_exterior_facet_integral_1() : ufc::exterior_facet_integral()
+  SubDomainsBilinearForm_exterior_facet_integral_1_quadrature() : ufc::exterior_facet_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~SubDomainsBilinearForm_exterior_facet_integral_1()
+  virtual ~SubDomainsBilinearForm_exterior_facet_integral_1_quadrature()
   {
     // Do nothing
   }
@@ -1791,89 +2006,640 @@ public:
                   - (x[v2][0]*x[v1][1] + x[v2][1]*x[v0][0] + x[v1][0]*x[v0][1]);
     const double det = std::sqrt(a0*a0 + a1*a1 + a2*a2);
     
-    // Number of operations to compute element tensor = 10
-    // Compute geometry tensors
-    // Number of operations to compute decalrations = 1
-    const double G0_ = det;
     
-    // Compute element tensor for all facets
+    // Array of quadrature weights
+    const static double W4[4] = {0.159020691, 0.0909793091, 0.159020691, 0.0909793091};
+    
+    
+    const static double FE0_f0[4][4] = \
+    {{0, 0.666390246, 0.178558728, 0.155051026},
+    {0, 0.280019915, 0.0750311102, 0.644948974},
+    {0, 0.178558728, 0.666390246, 0.155051026},
+    {0, 0.0750311102, 0.280019915, 0.644948974}};
+    
+    const static double FE0_f1[4][4] = \
+    {{0.666390246, 0, 0.178558728, 0.155051026},
+    {0.280019915, 0, 0.0750311102, 0.644948974},
+    {0.178558728, 0, 0.666390246, 0.155051026},
+    {0.0750311102, 0, 0.280019915, 0.644948974}};
+    
+    const static double FE0_f2[4][4] = \
+    {{0.666390246, 0.178558728, 0, 0.155051026},
+    {0.280019915, 0.0750311102, 0, 0.644948974},
+    {0.178558728, 0.666390246, 0, 0.155051026},
+    {0.0750311102, 0.280019915, 0, 0.644948974}};
+    
+    const static double FE0_f3[4][4] = \
+    {{0.666390246, 0.178558728, 0.155051026, 0},
+    {0.280019915, 0.0750311102, 0.644948974, 0},
+    {0.178558728, 0.666390246, 0.155051026, 0},
+    {0.0750311102, 0.280019915, 0.644948974, 0}};
+    
+    // Compute element tensor using UFL quadrature representation
+    // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
     switch ( facet )
     {
     case 0:
-      // Number of operations to compute tensor = 9
-      A[0] = 0;
-      A[1] = 0;
-      A[2] = 0;
-      A[3] = 0;
-      A[4] = 0;
-      A[5] = 0.166666667*G0_;
-      A[6] = 0.0833333333*G0_;
-      A[7] = 0.0833333333*G0_;
-      A[8] = 0;
-      A[9] = 0.0833333333*G0_;
-      A[10] = 0.166666667*G0_;
-      A[11] = 0.0833333333*G0_;
-      A[12] = 0;
-      A[13] = 0.0833333333*G0_;
-      A[14] = 0.0833333333*G0_;
-      A[15] = 0.166666667*G0_;
+      {
+      // Total number of operations to compute element tensor (from this point): 320
+      
+      // Loop quadrature points for integral
+      // Number of operations to compute element tensor for following IP loop = 320
+      for (unsigned int ip = 0; ip < 4; ip++)
+      {
+        
+        // Number of operations for primary indices = 80
+        for (unsigned int j = 0; j < 4; j++)
+        {
+          for (unsigned int k = 0; k < 4; k++)
+          {
+            // Number of operations to compute entry = 5
+            A[j*4 + k] += FE0_f0[ip][k]*FE0_f0[ip][j]*2*W4[ip]*det;
+          }// end loop over 'k'
+        }// end loop over 'j'
+      }// end loop over 'ip'
+      }
       break;
     case 1:
-      // Number of operations to compute tensor = 9
-      A[0] = 0.166666667*G0_;
-      A[1] = 0;
-      A[2] = 0.0833333333*G0_;
-      A[3] = 0.0833333333*G0_;
-      A[4] = 0;
-      A[5] = 0;
-      A[6] = 0;
-      A[7] = 0;
-      A[8] = 0.0833333333*G0_;
-      A[9] = 0;
-      A[10] = 0.166666667*G0_;
-      A[11] = 0.0833333333*G0_;
-      A[12] = 0.0833333333*G0_;
-      A[13] = 0;
-      A[14] = 0.0833333333*G0_;
-      A[15] = 0.166666667*G0_;
+      {
+      // Total number of operations to compute element tensor (from this point): 320
+      
+      // Loop quadrature points for integral
+      // Number of operations to compute element tensor for following IP loop = 320
+      for (unsigned int ip = 0; ip < 4; ip++)
+      {
+        
+        // Number of operations for primary indices = 80
+        for (unsigned int j = 0; j < 4; j++)
+        {
+          for (unsigned int k = 0; k < 4; k++)
+          {
+            // Number of operations to compute entry = 5
+            A[j*4 + k] += FE0_f1[ip][k]*FE0_f1[ip][j]*2*W4[ip]*det;
+          }// end loop over 'k'
+        }// end loop over 'j'
+      }// end loop over 'ip'
+      }
       break;
     case 2:
-      // Number of operations to compute tensor = 9
-      A[0] = 0.166666667*G0_;
-      A[1] = 0.0833333333*G0_;
-      A[2] = 0;
-      A[3] = 0.0833333333*G0_;
-      A[4] = 0.0833333333*G0_;
-      A[5] = 0.166666667*G0_;
-      A[6] = 0;
-      A[7] = 0.0833333333*G0_;
-      A[8] = 0;
-      A[9] = 0;
-      A[10] = 0;
-      A[11] = 0;
-      A[12] = 0.0833333333*G0_;
-      A[13] = 0.0833333333*G0_;
-      A[14] = 0;
-      A[15] = 0.166666667*G0_;
+      {
+      // Total number of operations to compute element tensor (from this point): 320
+      
+      // Loop quadrature points for integral
+      // Number of operations to compute element tensor for following IP loop = 320
+      for (unsigned int ip = 0; ip < 4; ip++)
+      {
+        
+        // Number of operations for primary indices = 80
+        for (unsigned int j = 0; j < 4; j++)
+        {
+          for (unsigned int k = 0; k < 4; k++)
+          {
+            // Number of operations to compute entry = 5
+            A[j*4 + k] += FE0_f2[ip][k]*FE0_f2[ip][j]*2*W4[ip]*det;
+          }// end loop over 'k'
+        }// end loop over 'j'
+      }// end loop over 'ip'
+      }
       break;
     case 3:
-      // Number of operations to compute tensor = 9
-      A[0] = 0.166666667*G0_;
-      A[1] = 0.0833333333*G0_;
-      A[2] = 0.0833333333*G0_;
-      A[3] = 0;
-      A[4] = 0.0833333333*G0_;
-      A[5] = 0.166666667*G0_;
-      A[6] = 0.0833333333*G0_;
-      A[7] = 0;
-      A[8] = 0.0833333333*G0_;
-      A[9] = 0.0833333333*G0_;
-      A[10] = 0.166666667*G0_;
-      A[11] = 0;
-      A[12] = 0;
-      A[13] = 0;
-      A[14] = 0;
-      A[15] = 0;
+      {
+      // Total number of operations to compute element tensor (from this point): 320
+      
+      // Loop quadrature points for integral
+      // Number of operations to compute element tensor for following IP loop = 320
+      for (unsigned int ip = 0; ip < 4; ip++)
+      {
+        
+        // Number of operations for primary indices = 80
+        for (unsigned int j = 0; j < 4; j++)
+        {
+          for (unsigned int k = 0; k < 4; k++)
+          {
+            // Number of operations to compute entry = 5
+            A[j*4 + k] += FE0_f3[ip][k]*FE0_f3[ip][j]*2*W4[ip]*det;
+          }// end loop over 'k'
+        }// end loop over 'j'
+      }// end loop over 'ip'
+      }
+      break;
+    }
+  }
+
+};
+
+/// This class defines the interface for the tabulation of the
+/// exterior facet tensor corresponding to the local contribution to
+/// a form from the integral over an exterior facet.
+
+class SubDomainsBilinearForm_exterior_facet_integral_1: public ufc::exterior_facet_integral
+{
+private:
+
+  SubDomainsBilinearForm_exterior_facet_integral_1_quadrature integral_1_quadrature;
+
+public:
+
+  /// Constructor
+  SubDomainsBilinearForm_exterior_facet_integral_1() : ufc::exterior_facet_integral()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~SubDomainsBilinearForm_exterior_facet_integral_1()
+  {
+    // Do nothing
+  }
+
+  /// Tabulate the tensor for the contribution from a local exterior facet
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c,
+                               unsigned int facet) const
+  {
+    // Reset values of the element tensor block
+    A[0] = 0;
+    A[1] = 0;
+    A[2] = 0;
+    A[3] = 0;
+    A[4] = 0;
+    A[5] = 0;
+    A[6] = 0;
+    A[7] = 0;
+    A[8] = 0;
+    A[9] = 0;
+    A[10] = 0;
+    A[11] = 0;
+    A[12] = 0;
+    A[13] = 0;
+    A[14] = 0;
+    A[15] = 0;
+    
+    // Add all contributions to element tensor
+    integral_1_quadrature.tabulate_tensor(A, w, c, facet);
+  }
+
+};
+
+/// This class defines the interface for the tabulation of the
+/// interior facet tensor corresponding to the local contribution to
+/// a form from the integral over an interior facet.
+
+class SubDomainsBilinearForm_interior_facet_integral_0_quadrature: public ufc::interior_facet_integral
+{
+public:
+
+  /// Constructor
+  SubDomainsBilinearForm_interior_facet_integral_0_quadrature() : ufc::interior_facet_integral()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~SubDomainsBilinearForm_interior_facet_integral_0_quadrature()
+  {
+    // Do nothing
+  }
+
+  /// Tabulate the tensor for the contribution from a local interior facet
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c0,
+                               const ufc::cell& c1,
+                               unsigned int facet0,
+                               unsigned int facet1) const
+  {
+    // Extract vertex coordinates
+    const double * const * x0 = c0.coordinates;
+    
+    // Compute Jacobian of affine map from reference cell
+      
+    // Compute sub determinants
+    
+    
+      
+    // Compute determinant of Jacobian
+      
+    // Compute inverse of Jacobian
+    
+    // Extract vertex coordinates
+    
+    // Compute Jacobian of affine map from reference cell
+      
+    // Compute sub determinants
+    
+    
+      
+    // Compute determinant of Jacobian
+      
+    // Compute inverse of Jacobian
+    
+    // Vertices on faces
+    static unsigned int face_vertices[4][3] = {{1, 2, 3}, {0, 2, 3}, {0, 1, 3}, {0, 1, 2}};
+    
+    // Get vertices
+    const unsigned int v0 = face_vertices[facet0][0];
+    const unsigned int v1 = face_vertices[facet0][1];
+    const unsigned int v2 = face_vertices[facet0][2];
+    
+    // Compute scale factor (area of face scaled by area of reference triangle)
+    const double a0 = (x0[v0][1]*x0[v1][2] + x0[v0][2]*x0[v2][1] + x0[v1][1]*x0[v2][2])
+                  - (x0[v2][1]*x0[v1][2] + x0[v2][2]*x0[v0][1] + x0[v1][1]*x0[v0][2]);
+    const double a1 = (x0[v0][2]*x0[v1][0] + x0[v0][0]*x0[v2][2] + x0[v1][2]*x0[v2][0])
+                  - (x0[v2][2]*x0[v1][0] + x0[v2][0]*x0[v0][2] + x0[v1][2]*x0[v0][0]);
+    const double a2 = (x0[v0][0]*x0[v1][1] + x0[v0][1]*x0[v2][0] + x0[v1][0]*x0[v2][1])
+                  - (x0[v2][0]*x0[v1][1] + x0[v2][1]*x0[v0][0] + x0[v1][0]*x0[v0][1]);
+    const double det = std::sqrt(a0*a0 + a1*a1 + a2*a2);
+    
+    
+    // Array of quadrature weights
+    const static double W4[4] = {0.159020691, 0.0909793091, 0.159020691, 0.0909793091};
+    
+    
+    const static double FE0_f0[4][4] = \
+    {{0, 0.666390246, 0.178558728, 0.155051026},
+    {0, 0.280019915, 0.0750311102, 0.644948974},
+    {0, 0.178558728, 0.666390246, 0.155051026},
+    {0, 0.0750311102, 0.280019915, 0.644948974}};
+    
+    const static double FE0_f1[4][4] = \
+    {{0.666390246, 0, 0.178558728, 0.155051026},
+    {0.280019915, 0, 0.0750311102, 0.644948974},
+    {0.178558728, 0, 0.666390246, 0.155051026},
+    {0.0750311102, 0, 0.280019915, 0.644948974}};
+    
+    const static double FE0_f2[4][4] = \
+    {{0.666390246, 0.178558728, 0, 0.155051026},
+    {0.280019915, 0.0750311102, 0, 0.644948974},
+    {0.178558728, 0.666390246, 0, 0.155051026},
+    {0.0750311102, 0.280019915, 0, 0.644948974}};
+    
+    const static double FE0_f3[4][4] = \
+    {{0.666390246, 0.178558728, 0.155051026, 0},
+    {0.280019915, 0.0750311102, 0.644948974, 0},
+    {0.178558728, 0.666390246, 0.155051026, 0},
+    {0.0750311102, 0.280019915, 0.644948974, 0}};
+    
+    // Compute element tensor using UFL quadrature representation
+    // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
+    switch ( facet0 )
+    {
+    case 0:
+      switch ( facet1 )
+      {
+      case 0:
+        {
+        // Total number of operations to compute element tensor (from this point): 256
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 256
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 64
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 4
+              A[j*8 + k] += FE0_f0[ip][j]*FE0_f0[ip][k]*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
+        break;
+      case 1:
+        {
+        // Total number of operations to compute element tensor (from this point): 256
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 256
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 64
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 4
+              A[j*8 + k] += FE0_f0[ip][j]*FE0_f0[ip][k]*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
+        break;
+      case 2:
+        {
+        // Total number of operations to compute element tensor (from this point): 256
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 256
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 64
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 4
+              A[j*8 + k] += FE0_f0[ip][j]*FE0_f0[ip][k]*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
+        break;
+      case 3:
+        {
+        // Total number of operations to compute element tensor (from this point): 256
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 256
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 64
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 4
+              A[j*8 + k] += FE0_f0[ip][j]*FE0_f0[ip][k]*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
+        break;
+      }
+      break;
+    case 1:
+      switch ( facet1 )
+      {
+      case 0:
+        {
+        // Total number of operations to compute element tensor (from this point): 256
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 256
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 64
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 4
+              A[j*8 + k] += FE0_f1[ip][j]*FE0_f1[ip][k]*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
+        break;
+      case 1:
+        {
+        // Total number of operations to compute element tensor (from this point): 256
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 256
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 64
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 4
+              A[j*8 + k] += FE0_f1[ip][j]*FE0_f1[ip][k]*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
+        break;
+      case 2:
+        {
+        // Total number of operations to compute element tensor (from this point): 256
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 256
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 64
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 4
+              A[j*8 + k] += FE0_f1[ip][j]*FE0_f1[ip][k]*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
+        break;
+      case 3:
+        {
+        // Total number of operations to compute element tensor (from this point): 256
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 256
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 64
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 4
+              A[j*8 + k] += FE0_f1[ip][j]*FE0_f1[ip][k]*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
+        break;
+      }
+      break;
+    case 2:
+      switch ( facet1 )
+      {
+      case 0:
+        {
+        // Total number of operations to compute element tensor (from this point): 256
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 256
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 64
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 4
+              A[j*8 + k] += FE0_f2[ip][j]*FE0_f2[ip][k]*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
+        break;
+      case 1:
+        {
+        // Total number of operations to compute element tensor (from this point): 256
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 256
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 64
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 4
+              A[j*8 + k] += FE0_f2[ip][j]*FE0_f2[ip][k]*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
+        break;
+      case 2:
+        {
+        // Total number of operations to compute element tensor (from this point): 256
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 256
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 64
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 4
+              A[j*8 + k] += FE0_f2[ip][j]*FE0_f2[ip][k]*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
+        break;
+      case 3:
+        {
+        // Total number of operations to compute element tensor (from this point): 256
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 256
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 64
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 4
+              A[j*8 + k] += FE0_f2[ip][j]*FE0_f2[ip][k]*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
+        break;
+      }
+      break;
+    case 3:
+      switch ( facet1 )
+      {
+      case 0:
+        {
+        // Total number of operations to compute element tensor (from this point): 256
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 256
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 64
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 4
+              A[j*8 + k] += FE0_f3[ip][j]*FE0_f3[ip][k]*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
+        break;
+      case 1:
+        {
+        // Total number of operations to compute element tensor (from this point): 256
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 256
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 64
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 4
+              A[j*8 + k] += FE0_f3[ip][j]*FE0_f3[ip][k]*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
+        break;
+      case 2:
+        {
+        // Total number of operations to compute element tensor (from this point): 256
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 256
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 64
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 4
+              A[j*8 + k] += FE0_f3[ip][j]*FE0_f3[ip][k]*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
+        break;
+      case 3:
+        {
+        // Total number of operations to compute element tensor (from this point): 256
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 256
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 64
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 4
+              A[j*8 + k] += FE0_f3[ip][j]*FE0_f3[ip][k]*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
+        break;
+      }
       break;
     }
   }
@@ -1886,6 +2652,10 @@ public:
 
 class SubDomainsBilinearForm_interior_facet_integral_0: public ufc::interior_facet_integral
 {
+private:
+
+  SubDomainsBilinearForm_interior_facet_integral_0_quadrature integral_0_quadrature;
+
 public:
 
   /// Constructor
@@ -1908,1149 +2678,74 @@ public:
                                unsigned int facet0,
                                unsigned int facet1) const
   {
-    // Extract vertex coordinates
-    const double * const * x0 = c0.coordinates;
+    // Reset values of the element tensor block
+    A[0] = 0;
+    A[1] = 0;
+    A[2] = 0;
+    A[3] = 0;
+    A[4] = 0;
+    A[5] = 0;
+    A[6] = 0;
+    A[7] = 0;
+    A[8] = 0;
+    A[9] = 0;
+    A[10] = 0;
+    A[11] = 0;
+    A[12] = 0;
+    A[13] = 0;
+    A[14] = 0;
+    A[15] = 0;
+    A[16] = 0;
+    A[17] = 0;
+    A[18] = 0;
+    A[19] = 0;
+    A[20] = 0;
+    A[21] = 0;
+    A[22] = 0;
+    A[23] = 0;
+    A[24] = 0;
+    A[25] = 0;
+    A[26] = 0;
+    A[27] = 0;
+    A[28] = 0;
+    A[29] = 0;
+    A[30] = 0;
+    A[31] = 0;
+    A[32] = 0;
+    A[33] = 0;
+    A[34] = 0;
+    A[35] = 0;
+    A[36] = 0;
+    A[37] = 0;
+    A[38] = 0;
+    A[39] = 0;
+    A[40] = 0;
+    A[41] = 0;
+    A[42] = 0;
+    A[43] = 0;
+    A[44] = 0;
+    A[45] = 0;
+    A[46] = 0;
+    A[47] = 0;
+    A[48] = 0;
+    A[49] = 0;
+    A[50] = 0;
+    A[51] = 0;
+    A[52] = 0;
+    A[53] = 0;
+    A[54] = 0;
+    A[55] = 0;
+    A[56] = 0;
+    A[57] = 0;
+    A[58] = 0;
+    A[59] = 0;
+    A[60] = 0;
+    A[61] = 0;
+    A[62] = 0;
+    A[63] = 0;
     
-    // Compute Jacobian of affine map from reference cell
-      
-    // Compute sub determinants
-    
-    
-      
-    // Compute determinant of Jacobian
-      
-    // Compute inverse of Jacobian
-    
-    // Extract vertex coordinates
-    
-    // Compute Jacobian of affine map from reference cell
-      
-    // Compute sub determinants
-    
-    
-      
-    // Compute determinant of Jacobian
-      
-    // Compute inverse of Jacobian
-    
-    // Vertices on faces
-    static unsigned int face_vertices[4][3] = {{1, 2, 3}, {0, 2, 3}, {0, 1, 3}, {0, 1, 2}};
-    
-    // Get vertices
-    const unsigned int v0 = face_vertices[facet0][0];
-    const unsigned int v1 = face_vertices[facet0][1];
-    const unsigned int v2 = face_vertices[facet0][2];
-    
-    // Compute scale factor (area of face scaled by area of reference triangle)
-    const double a0 = (x0[v0][1]*x0[v1][2] + x0[v0][2]*x0[v2][1] + x0[v1][1]*x0[v2][2])
-                  - (x0[v2][1]*x0[v1][2] + x0[v2][2]*x0[v0][1] + x0[v1][1]*x0[v0][2]);
-    const double a1 = (x0[v0][2]*x0[v1][0] + x0[v0][0]*x0[v2][2] + x0[v1][2]*x0[v2][0])
-                  - (x0[v2][2]*x0[v1][0] + x0[v2][0]*x0[v0][2] + x0[v1][2]*x0[v0][0]);
-    const double a2 = (x0[v0][0]*x0[v1][1] + x0[v0][1]*x0[v2][0] + x0[v1][0]*x0[v2][1])
-                  - (x0[v2][0]*x0[v1][1] + x0[v2][1]*x0[v0][0] + x0[v1][0]*x0[v0][1]);
-    const double det = std::sqrt(a0*a0 + a1*a1 + a2*a2);
-    
-    // Number of operations to compute element tensor = 10
-    // Compute geometry tensors
-    // Number of operations to compute decalrations = 1
-    const double G0_ = det;
-    
-    // Compute element tensor for all facet-facet combinations
-    switch ( facet0 )
-    {
-    case 0:
-      switch ( facet1 )
-      {
-      case 0:
-        // Number of operations to compute tensor = 9
-        A[0] = 0;
-        A[1] = 0;
-        A[2] = 0;
-        A[3] = 0;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0;
-        A[9] = 0.0833333333*G0_;
-        A[10] = 0.0416666667*G0_;
-        A[11] = 0.0416666667*G0_;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0;
-        A[17] = 0.0416666667*G0_;
-        A[18] = 0.0833333333*G0_;
-        A[19] = 0.0416666667*G0_;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0;
-        A[25] = 0.0416666667*G0_;
-        A[26] = 0.0416666667*G0_;
-        A[27] = 0.0833333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
-        break;
-      case 1:
-        // Number of operations to compute tensor = 9
-        A[0] = 0;
-        A[1] = 0;
-        A[2] = 0;
-        A[3] = 0;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0;
-        A[9] = 0.0833333333*G0_;
-        A[10] = 0.0416666667*G0_;
-        A[11] = 0.0416666667*G0_;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0;
-        A[17] = 0.0416666667*G0_;
-        A[18] = 0.0833333333*G0_;
-        A[19] = 0.0416666667*G0_;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0;
-        A[25] = 0.0416666667*G0_;
-        A[26] = 0.0416666667*G0_;
-        A[27] = 0.0833333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
-        break;
-      case 2:
-        // Number of operations to compute tensor = 9
-        A[0] = 0;
-        A[1] = 0;
-        A[2] = 0;
-        A[3] = 0;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0;
-        A[9] = 0.0833333333*G0_;
-        A[10] = 0.0416666667*G0_;
-        A[11] = 0.0416666667*G0_;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0;
-        A[17] = 0.0416666667*G0_;
-        A[18] = 0.0833333333*G0_;
-        A[19] = 0.0416666667*G0_;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0;
-        A[25] = 0.0416666667*G0_;
-        A[26] = 0.0416666667*G0_;
-        A[27] = 0.0833333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
-        break;
-      case 3:
-        // Number of operations to compute tensor = 9
-        A[0] = 0;
-        A[1] = 0;
-        A[2] = 0;
-        A[3] = 0;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0;
-        A[9] = 0.0833333333*G0_;
-        A[10] = 0.0416666667*G0_;
-        A[11] = 0.0416666667*G0_;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0;
-        A[17] = 0.0416666667*G0_;
-        A[18] = 0.0833333333*G0_;
-        A[19] = 0.0416666667*G0_;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0;
-        A[25] = 0.0416666667*G0_;
-        A[26] = 0.0416666667*G0_;
-        A[27] = 0.0833333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
-        break;
-      }
-      break;
-    case 1:
-      switch ( facet1 )
-      {
-      case 0:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.0833333333*G0_;
-        A[1] = 0;
-        A[2] = 0.0416666667*G0_;
-        A[3] = 0.0416666667*G0_;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0;
-        A[9] = 0;
-        A[10] = 0;
-        A[11] = 0;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0.0416666667*G0_;
-        A[17] = 0;
-        A[18] = 0.0833333333*G0_;
-        A[19] = 0.0416666667*G0_;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0.0416666667*G0_;
-        A[25] = 0;
-        A[26] = 0.0416666667*G0_;
-        A[27] = 0.0833333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
-        break;
-      case 1:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.0833333333*G0_;
-        A[1] = 0;
-        A[2] = 0.0416666667*G0_;
-        A[3] = 0.0416666667*G0_;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0;
-        A[9] = 0;
-        A[10] = 0;
-        A[11] = 0;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0.0416666667*G0_;
-        A[17] = 0;
-        A[18] = 0.0833333333*G0_;
-        A[19] = 0.0416666667*G0_;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0.0416666667*G0_;
-        A[25] = 0;
-        A[26] = 0.0416666667*G0_;
-        A[27] = 0.0833333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
-        break;
-      case 2:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.0833333333*G0_;
-        A[1] = 0;
-        A[2] = 0.0416666667*G0_;
-        A[3] = 0.0416666667*G0_;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0;
-        A[9] = 0;
-        A[10] = 0;
-        A[11] = 0;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0.0416666667*G0_;
-        A[17] = 0;
-        A[18] = 0.0833333333*G0_;
-        A[19] = 0.0416666667*G0_;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0.0416666667*G0_;
-        A[25] = 0;
-        A[26] = 0.0416666667*G0_;
-        A[27] = 0.0833333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
-        break;
-      case 3:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.0833333333*G0_;
-        A[1] = 0;
-        A[2] = 0.0416666667*G0_;
-        A[3] = 0.0416666667*G0_;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0;
-        A[9] = 0;
-        A[10] = 0;
-        A[11] = 0;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0.0416666667*G0_;
-        A[17] = 0;
-        A[18] = 0.0833333333*G0_;
-        A[19] = 0.0416666667*G0_;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0.0416666667*G0_;
-        A[25] = 0;
-        A[26] = 0.0416666667*G0_;
-        A[27] = 0.0833333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
-        break;
-      }
-      break;
-    case 2:
-      switch ( facet1 )
-      {
-      case 0:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.0833333333*G0_;
-        A[1] = 0.0416666667*G0_;
-        A[2] = 0;
-        A[3] = 0.0416666667*G0_;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0.0416666667*G0_;
-        A[9] = 0.0833333333*G0_;
-        A[10] = 0;
-        A[11] = 0.0416666667*G0_;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0;
-        A[17] = 0;
-        A[18] = 0;
-        A[19] = 0;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0.0416666667*G0_;
-        A[25] = 0.0416666667*G0_;
-        A[26] = 0;
-        A[27] = 0.0833333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
-        break;
-      case 1:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.0833333333*G0_;
-        A[1] = 0.0416666667*G0_;
-        A[2] = 0;
-        A[3] = 0.0416666667*G0_;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0.0416666667*G0_;
-        A[9] = 0.0833333333*G0_;
-        A[10] = 0;
-        A[11] = 0.0416666667*G0_;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0;
-        A[17] = 0;
-        A[18] = 0;
-        A[19] = 0;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0.0416666667*G0_;
-        A[25] = 0.0416666667*G0_;
-        A[26] = 0;
-        A[27] = 0.0833333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
-        break;
-      case 2:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.0833333333*G0_;
-        A[1] = 0.0416666667*G0_;
-        A[2] = 0;
-        A[3] = 0.0416666667*G0_;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0.0416666667*G0_;
-        A[9] = 0.0833333333*G0_;
-        A[10] = 0;
-        A[11] = 0.0416666667*G0_;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0;
-        A[17] = 0;
-        A[18] = 0;
-        A[19] = 0;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0.0416666667*G0_;
-        A[25] = 0.0416666667*G0_;
-        A[26] = 0;
-        A[27] = 0.0833333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
-        break;
-      case 3:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.0833333333*G0_;
-        A[1] = 0.0416666667*G0_;
-        A[2] = 0;
-        A[3] = 0.0416666667*G0_;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0.0416666667*G0_;
-        A[9] = 0.0833333333*G0_;
-        A[10] = 0;
-        A[11] = 0.0416666667*G0_;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0;
-        A[17] = 0;
-        A[18] = 0;
-        A[19] = 0;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0.0416666667*G0_;
-        A[25] = 0.0416666667*G0_;
-        A[26] = 0;
-        A[27] = 0.0833333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
-        break;
-      }
-      break;
-    case 3:
-      switch ( facet1 )
-      {
-      case 0:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.0833333333*G0_;
-        A[1] = 0.0416666667*G0_;
-        A[2] = 0.0416666667*G0_;
-        A[3] = 0;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0.0416666667*G0_;
-        A[9] = 0.0833333333*G0_;
-        A[10] = 0.0416666667*G0_;
-        A[11] = 0;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0.0416666667*G0_;
-        A[17] = 0.0416666667*G0_;
-        A[18] = 0.0833333333*G0_;
-        A[19] = 0;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0;
-        A[25] = 0;
-        A[26] = 0;
-        A[27] = 0;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
-        break;
-      case 1:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.0833333333*G0_;
-        A[1] = 0.0416666667*G0_;
-        A[2] = 0.0416666667*G0_;
-        A[3] = 0;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0.0416666667*G0_;
-        A[9] = 0.0833333333*G0_;
-        A[10] = 0.0416666667*G0_;
-        A[11] = 0;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0.0416666667*G0_;
-        A[17] = 0.0416666667*G0_;
-        A[18] = 0.0833333333*G0_;
-        A[19] = 0;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0;
-        A[25] = 0;
-        A[26] = 0;
-        A[27] = 0;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
-        break;
-      case 2:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.0833333333*G0_;
-        A[1] = 0.0416666667*G0_;
-        A[2] = 0.0416666667*G0_;
-        A[3] = 0;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0.0416666667*G0_;
-        A[9] = 0.0833333333*G0_;
-        A[10] = 0.0416666667*G0_;
-        A[11] = 0;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0.0416666667*G0_;
-        A[17] = 0.0416666667*G0_;
-        A[18] = 0.0833333333*G0_;
-        A[19] = 0;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0;
-        A[25] = 0;
-        A[26] = 0;
-        A[27] = 0;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
-        break;
-      case 3:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.0833333333*G0_;
-        A[1] = 0.0416666667*G0_;
-        A[2] = 0.0416666667*G0_;
-        A[3] = 0;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0.0416666667*G0_;
-        A[9] = 0.0833333333*G0_;
-        A[10] = 0.0416666667*G0_;
-        A[11] = 0;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0.0416666667*G0_;
-        A[17] = 0.0416666667*G0_;
-        A[18] = 0.0833333333*G0_;
-        A[19] = 0;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0;
-        A[25] = 0;
-        A[26] = 0;
-        A[27] = 0;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
-        break;
-      }
-      break;
-    }
+    // Add all contributions to element tensor
+    integral_0_quadrature.tabulate_tensor(A, w, c0, c1, facet0, facet1);
   }
 
 };
@@ -3059,18 +2754,18 @@ public:
 /// interior facet tensor corresponding to the local contribution to
 /// a form from the integral over an interior facet.
 
-class SubDomainsBilinearForm_interior_facet_integral_1: public ufc::interior_facet_integral
+class SubDomainsBilinearForm_interior_facet_integral_1_quadrature: public ufc::interior_facet_integral
 {
 public:
 
   /// Constructor
-  SubDomainsBilinearForm_interior_facet_integral_1() : ufc::interior_facet_integral()
+  SubDomainsBilinearForm_interior_facet_integral_1_quadrature() : ufc::interior_facet_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~SubDomainsBilinearForm_interior_facet_integral_1()
+  virtual ~SubDomainsBilinearForm_interior_facet_integral_1_quadrature()
   {
     // Do nothing
   }
@@ -3125,284 +2820,125 @@ public:
                   - (x0[v2][0]*x0[v1][1] + x0[v2][1]*x0[v0][0] + x0[v1][0]*x0[v0][1]);
     const double det = std::sqrt(a0*a0 + a1*a1 + a2*a2);
     
-    // Number of operations to compute element tensor = 10
-    // Compute geometry tensors
-    // Number of operations to compute decalrations = 1
-    const double G0_ = det;
     
-    // Compute element tensor for all facet-facet combinations
+    // Array of quadrature weights
+    const static double W4[4] = {0.159020691, 0.0909793091, 0.159020691, 0.0909793091};
+    
+    
+    const static double FE0_f0[4][4] = \
+    {{0, 0.666390246, 0.178558728, 0.155051026},
+    {0, 0.280019915, 0.0750311102, 0.644948974},
+    {0, 0.178558728, 0.666390246, 0.155051026},
+    {0, 0.0750311102, 0.280019915, 0.644948974}};
+    
+    const static double FE0_f1[4][4] = \
+    {{0.666390246, 0, 0.178558728, 0.155051026},
+    {0.280019915, 0, 0.0750311102, 0.644948974},
+    {0.178558728, 0, 0.666390246, 0.155051026},
+    {0.0750311102, 0, 0.280019915, 0.644948974}};
+    
+    const static double FE0_f2[4][4] = \
+    {{0.666390246, 0.178558728, 0, 0.155051026},
+    {0.280019915, 0.0750311102, 0, 0.644948974},
+    {0.178558728, 0.666390246, 0, 0.155051026},
+    {0.0750311102, 0.280019915, 0, 0.644948974}};
+    
+    const static double FE0_f3[4][4] = \
+    {{0.666390246, 0.178558728, 0.155051026, 0},
+    {0.280019915, 0.0750311102, 0.644948974, 0},
+    {0.178558728, 0.666390246, 0.155051026, 0},
+    {0.0750311102, 0.280019915, 0.644948974, 0}};
+    
+    // Compute element tensor using UFL quadrature representation
+    // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
     switch ( facet0 )
     {
     case 0:
       switch ( facet1 )
       {
       case 0:
-        // Number of operations to compute tensor = 9
-        A[0] = 0;
-        A[1] = 0;
-        A[2] = 0;
-        A[3] = 0;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0;
-        A[9] = 0.358333333*G0_;
-        A[10] = 0.179166667*G0_;
-        A[11] = 0.179166667*G0_;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0;
-        A[17] = 0.179166667*G0_;
-        A[18] = 0.358333333*G0_;
-        A[19] = 0.179166667*G0_;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0;
-        A[25] = 0.179166667*G0_;
-        A[26] = 0.179166667*G0_;
-        A[27] = 0.358333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
+        {
+        // Total number of operations to compute element tensor (from this point): 320
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 320
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 80
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 5
+              A[j*8 + k] += FE0_f0[ip][k]*FE0_f0[ip][j]*4.3*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
         break;
       case 1:
-        // Number of operations to compute tensor = 9
-        A[0] = 0;
-        A[1] = 0;
-        A[2] = 0;
-        A[3] = 0;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0;
-        A[9] = 0.358333333*G0_;
-        A[10] = 0.179166667*G0_;
-        A[11] = 0.179166667*G0_;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0;
-        A[17] = 0.179166667*G0_;
-        A[18] = 0.358333333*G0_;
-        A[19] = 0.179166667*G0_;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0;
-        A[25] = 0.179166667*G0_;
-        A[26] = 0.179166667*G0_;
-        A[27] = 0.358333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
+        {
+        // Total number of operations to compute element tensor (from this point): 320
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 320
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 80
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 5
+              A[j*8 + k] += FE0_f0[ip][k]*FE0_f0[ip][j]*4.3*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
         break;
       case 2:
-        // Number of operations to compute tensor = 9
-        A[0] = 0;
-        A[1] = 0;
-        A[2] = 0;
-        A[3] = 0;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0;
-        A[9] = 0.358333333*G0_;
-        A[10] = 0.179166667*G0_;
-        A[11] = 0.179166667*G0_;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0;
-        A[17] = 0.179166667*G0_;
-        A[18] = 0.358333333*G0_;
-        A[19] = 0.179166667*G0_;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0;
-        A[25] = 0.179166667*G0_;
-        A[26] = 0.179166667*G0_;
-        A[27] = 0.358333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
+        {
+        // Total number of operations to compute element tensor (from this point): 320
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 320
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 80
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 5
+              A[j*8 + k] += FE0_f0[ip][k]*FE0_f0[ip][j]*4.3*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
         break;
       case 3:
-        // Number of operations to compute tensor = 9
-        A[0] = 0;
-        A[1] = 0;
-        A[2] = 0;
-        A[3] = 0;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0;
-        A[9] = 0.358333333*G0_;
-        A[10] = 0.179166667*G0_;
-        A[11] = 0.179166667*G0_;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0;
-        A[17] = 0.179166667*G0_;
-        A[18] = 0.358333333*G0_;
-        A[19] = 0.179166667*G0_;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0;
-        A[25] = 0.179166667*G0_;
-        A[26] = 0.179166667*G0_;
-        A[27] = 0.358333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
+        {
+        // Total number of operations to compute element tensor (from this point): 320
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 320
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 80
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 5
+              A[j*8 + k] += FE0_f0[ip][k]*FE0_f0[ip][j]*4.3*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
         break;
       }
       break;
@@ -3410,272 +2946,88 @@ public:
       switch ( facet1 )
       {
       case 0:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.358333333*G0_;
-        A[1] = 0;
-        A[2] = 0.179166667*G0_;
-        A[3] = 0.179166667*G0_;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0;
-        A[9] = 0;
-        A[10] = 0;
-        A[11] = 0;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0.179166667*G0_;
-        A[17] = 0;
-        A[18] = 0.358333333*G0_;
-        A[19] = 0.179166667*G0_;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0.179166667*G0_;
-        A[25] = 0;
-        A[26] = 0.179166667*G0_;
-        A[27] = 0.358333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
+        {
+        // Total number of operations to compute element tensor (from this point): 320
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 320
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 80
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 5
+              A[j*8 + k] += FE0_f1[ip][k]*FE0_f1[ip][j]*4.3*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
         break;
       case 1:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.358333333*G0_;
-        A[1] = 0;
-        A[2] = 0.179166667*G0_;
-        A[3] = 0.179166667*G0_;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0;
-        A[9] = 0;
-        A[10] = 0;
-        A[11] = 0;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0.179166667*G0_;
-        A[17] = 0;
-        A[18] = 0.358333333*G0_;
-        A[19] = 0.179166667*G0_;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0.179166667*G0_;
-        A[25] = 0;
-        A[26] = 0.179166667*G0_;
-        A[27] = 0.358333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
+        {
+        // Total number of operations to compute element tensor (from this point): 320
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 320
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 80
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 5
+              A[j*8 + k] += FE0_f1[ip][k]*FE0_f1[ip][j]*4.3*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
         break;
       case 2:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.358333333*G0_;
-        A[1] = 0;
-        A[2] = 0.179166667*G0_;
-        A[3] = 0.179166667*G0_;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0;
-        A[9] = 0;
-        A[10] = 0;
-        A[11] = 0;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0.179166667*G0_;
-        A[17] = 0;
-        A[18] = 0.358333333*G0_;
-        A[19] = 0.179166667*G0_;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0.179166667*G0_;
-        A[25] = 0;
-        A[26] = 0.179166667*G0_;
-        A[27] = 0.358333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
+        {
+        // Total number of operations to compute element tensor (from this point): 320
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 320
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 80
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 5
+              A[j*8 + k] += FE0_f1[ip][k]*FE0_f1[ip][j]*4.3*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
         break;
       case 3:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.358333333*G0_;
-        A[1] = 0;
-        A[2] = 0.179166667*G0_;
-        A[3] = 0.179166667*G0_;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0;
-        A[9] = 0;
-        A[10] = 0;
-        A[11] = 0;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0.179166667*G0_;
-        A[17] = 0;
-        A[18] = 0.358333333*G0_;
-        A[19] = 0.179166667*G0_;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0.179166667*G0_;
-        A[25] = 0;
-        A[26] = 0.179166667*G0_;
-        A[27] = 0.358333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
+        {
+        // Total number of operations to compute element tensor (from this point): 320
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 320
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 80
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 5
+              A[j*8 + k] += FE0_f1[ip][k]*FE0_f1[ip][j]*4.3*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
         break;
       }
       break;
@@ -3683,272 +3035,88 @@ public:
       switch ( facet1 )
       {
       case 0:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.358333333*G0_;
-        A[1] = 0.179166667*G0_;
-        A[2] = 0;
-        A[3] = 0.179166667*G0_;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0.179166667*G0_;
-        A[9] = 0.358333333*G0_;
-        A[10] = 0;
-        A[11] = 0.179166667*G0_;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0;
-        A[17] = 0;
-        A[18] = 0;
-        A[19] = 0;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0.179166667*G0_;
-        A[25] = 0.179166667*G0_;
-        A[26] = 0;
-        A[27] = 0.358333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
+        {
+        // Total number of operations to compute element tensor (from this point): 320
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 320
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 80
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 5
+              A[j*8 + k] += FE0_f2[ip][k]*FE0_f2[ip][j]*4.3*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
         break;
       case 1:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.358333333*G0_;
-        A[1] = 0.179166667*G0_;
-        A[2] = 0;
-        A[3] = 0.179166667*G0_;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0.179166667*G0_;
-        A[9] = 0.358333333*G0_;
-        A[10] = 0;
-        A[11] = 0.179166667*G0_;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0;
-        A[17] = 0;
-        A[18] = 0;
-        A[19] = 0;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0.179166667*G0_;
-        A[25] = 0.179166667*G0_;
-        A[26] = 0;
-        A[27] = 0.358333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
+        {
+        // Total number of operations to compute element tensor (from this point): 320
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 320
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 80
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 5
+              A[j*8 + k] += FE0_f2[ip][k]*FE0_f2[ip][j]*4.3*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
         break;
       case 2:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.358333333*G0_;
-        A[1] = 0.179166667*G0_;
-        A[2] = 0;
-        A[3] = 0.179166667*G0_;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0.179166667*G0_;
-        A[9] = 0.358333333*G0_;
-        A[10] = 0;
-        A[11] = 0.179166667*G0_;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0;
-        A[17] = 0;
-        A[18] = 0;
-        A[19] = 0;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0.179166667*G0_;
-        A[25] = 0.179166667*G0_;
-        A[26] = 0;
-        A[27] = 0.358333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
+        {
+        // Total number of operations to compute element tensor (from this point): 320
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 320
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 80
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 5
+              A[j*8 + k] += FE0_f2[ip][k]*FE0_f2[ip][j]*4.3*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
         break;
       case 3:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.358333333*G0_;
-        A[1] = 0.179166667*G0_;
-        A[2] = 0;
-        A[3] = 0.179166667*G0_;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0.179166667*G0_;
-        A[9] = 0.358333333*G0_;
-        A[10] = 0;
-        A[11] = 0.179166667*G0_;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0;
-        A[17] = 0;
-        A[18] = 0;
-        A[19] = 0;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0.179166667*G0_;
-        A[25] = 0.179166667*G0_;
-        A[26] = 0;
-        A[27] = 0.358333333*G0_;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
+        {
+        // Total number of operations to compute element tensor (from this point): 320
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 320
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 80
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 5
+              A[j*8 + k] += FE0_f2[ip][k]*FE0_f2[ip][j]*4.3*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
         break;
       }
       break;
@@ -3956,276 +3124,196 @@ public:
       switch ( facet1 )
       {
       case 0:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.358333333*G0_;
-        A[1] = 0.179166667*G0_;
-        A[2] = 0.179166667*G0_;
-        A[3] = 0;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0.179166667*G0_;
-        A[9] = 0.358333333*G0_;
-        A[10] = 0.179166667*G0_;
-        A[11] = 0;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0.179166667*G0_;
-        A[17] = 0.179166667*G0_;
-        A[18] = 0.358333333*G0_;
-        A[19] = 0;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0;
-        A[25] = 0;
-        A[26] = 0;
-        A[27] = 0;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
+        {
+        // Total number of operations to compute element tensor (from this point): 320
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 320
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 80
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 5
+              A[j*8 + k] += FE0_f3[ip][k]*FE0_f3[ip][j]*4.3*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
         break;
       case 1:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.358333333*G0_;
-        A[1] = 0.179166667*G0_;
-        A[2] = 0.179166667*G0_;
-        A[3] = 0;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0.179166667*G0_;
-        A[9] = 0.358333333*G0_;
-        A[10] = 0.179166667*G0_;
-        A[11] = 0;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0.179166667*G0_;
-        A[17] = 0.179166667*G0_;
-        A[18] = 0.358333333*G0_;
-        A[19] = 0;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0;
-        A[25] = 0;
-        A[26] = 0;
-        A[27] = 0;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
+        {
+        // Total number of operations to compute element tensor (from this point): 320
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 320
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 80
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 5
+              A[j*8 + k] += FE0_f3[ip][k]*FE0_f3[ip][j]*4.3*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
         break;
       case 2:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.358333333*G0_;
-        A[1] = 0.179166667*G0_;
-        A[2] = 0.179166667*G0_;
-        A[3] = 0;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0.179166667*G0_;
-        A[9] = 0.358333333*G0_;
-        A[10] = 0.179166667*G0_;
-        A[11] = 0;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0.179166667*G0_;
-        A[17] = 0.179166667*G0_;
-        A[18] = 0.358333333*G0_;
-        A[19] = 0;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0;
-        A[25] = 0;
-        A[26] = 0;
-        A[27] = 0;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
+        {
+        // Total number of operations to compute element tensor (from this point): 320
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 320
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 80
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 5
+              A[j*8 + k] += FE0_f3[ip][k]*FE0_f3[ip][j]*4.3*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
         break;
       case 3:
-        // Number of operations to compute tensor = 9
-        A[0] = 0.358333333*G0_;
-        A[1] = 0.179166667*G0_;
-        A[2] = 0.179166667*G0_;
-        A[3] = 0;
-        A[4] = 0;
-        A[5] = 0;
-        A[6] = 0;
-        A[7] = 0;
-        A[8] = 0.179166667*G0_;
-        A[9] = 0.358333333*G0_;
-        A[10] = 0.179166667*G0_;
-        A[11] = 0;
-        A[12] = 0;
-        A[13] = 0;
-        A[14] = 0;
-        A[15] = 0;
-        A[16] = 0.179166667*G0_;
-        A[17] = 0.179166667*G0_;
-        A[18] = 0.358333333*G0_;
-        A[19] = 0;
-        A[20] = 0;
-        A[21] = 0;
-        A[22] = 0;
-        A[23] = 0;
-        A[24] = 0;
-        A[25] = 0;
-        A[26] = 0;
-        A[27] = 0;
-        A[28] = 0;
-        A[29] = 0;
-        A[30] = 0;
-        A[31] = 0;
-        A[32] = 0;
-        A[33] = 0;
-        A[34] = 0;
-        A[35] = 0;
-        A[36] = 0;
-        A[37] = 0;
-        A[38] = 0;
-        A[39] = 0;
-        A[40] = 0;
-        A[41] = 0;
-        A[42] = 0;
-        A[43] = 0;
-        A[44] = 0;
-        A[45] = 0;
-        A[46] = 0;
-        A[47] = 0;
-        A[48] = 0;
-        A[49] = 0;
-        A[50] = 0;
-        A[51] = 0;
-        A[52] = 0;
-        A[53] = 0;
-        A[54] = 0;
-        A[55] = 0;
-        A[56] = 0;
-        A[57] = 0;
-        A[58] = 0;
-        A[59] = 0;
-        A[60] = 0;
-        A[61] = 0;
-        A[62] = 0;
-        A[63] = 0;
+        {
+        // Total number of operations to compute element tensor (from this point): 320
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 320
+        for (unsigned int ip = 0; ip < 4; ip++)
+        {
+          
+          // Number of operations for primary indices = 80
+          for (unsigned int j = 0; j < 4; j++)
+          {
+            for (unsigned int k = 0; k < 4; k++)
+            {
+              // Number of operations to compute entry = 5
+              A[j*8 + k] += FE0_f3[ip][k]*FE0_f3[ip][j]*4.3*W4[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        }
         break;
       }
       break;
     }
+  }
+
+};
+
+/// This class defines the interface for the tabulation of the
+/// interior facet tensor corresponding to the local contribution to
+/// a form from the integral over an interior facet.
+
+class SubDomainsBilinearForm_interior_facet_integral_1: public ufc::interior_facet_integral
+{
+private:
+
+  SubDomainsBilinearForm_interior_facet_integral_1_quadrature integral_1_quadrature;
+
+public:
+
+  /// Constructor
+  SubDomainsBilinearForm_interior_facet_integral_1() : ufc::interior_facet_integral()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~SubDomainsBilinearForm_interior_facet_integral_1()
+  {
+    // Do nothing
+  }
+
+  /// Tabulate the tensor for the contribution from a local interior facet
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c0,
+                               const ufc::cell& c1,
+                               unsigned int facet0,
+                               unsigned int facet1) const
+  {
+    // Reset values of the element tensor block
+    A[0] = 0;
+    A[1] = 0;
+    A[2] = 0;
+    A[3] = 0;
+    A[4] = 0;
+    A[5] = 0;
+    A[6] = 0;
+    A[7] = 0;
+    A[8] = 0;
+    A[9] = 0;
+    A[10] = 0;
+    A[11] = 0;
+    A[12] = 0;
+    A[13] = 0;
+    A[14] = 0;
+    A[15] = 0;
+    A[16] = 0;
+    A[17] = 0;
+    A[18] = 0;
+    A[19] = 0;
+    A[20] = 0;
+    A[21] = 0;
+    A[22] = 0;
+    A[23] = 0;
+    A[24] = 0;
+    A[25] = 0;
+    A[26] = 0;
+    A[27] = 0;
+    A[28] = 0;
+    A[29] = 0;
+    A[30] = 0;
+    A[31] = 0;
+    A[32] = 0;
+    A[33] = 0;
+    A[34] = 0;
+    A[35] = 0;
+    A[36] = 0;
+    A[37] = 0;
+    A[38] = 0;
+    A[39] = 0;
+    A[40] = 0;
+    A[41] = 0;
+    A[42] = 0;
+    A[43] = 0;
+    A[44] = 0;
+    A[45] = 0;
+    A[46] = 0;
+    A[47] = 0;
+    A[48] = 0;
+    A[49] = 0;
+    A[50] = 0;
+    A[51] = 0;
+    A[52] = 0;
+    A[53] = 0;
+    A[54] = 0;
+    A[55] = 0;
+    A[56] = 0;
+    A[57] = 0;
+    A[58] = 0;
+    A[59] = 0;
+    A[60] = 0;
+    A[61] = 0;
+    A[62] = 0;
+    A[63] = 0;
+    
+    // Add all contributions to element tensor
+    integral_1_quadrature.tabulate_tensor(A, w, c0, c1, facet0, facet1);
   }
 
 };
@@ -4264,7 +3352,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return " | vi0[0, 1, 2, 3]*vi1[0, 1, 2, 3]*dX(0) + 10.0 | vi0[0, 1, 2, 3]*vi1[0, 1, 2, 3]*dX(1) +  | vi0[0, 1, 2, 3]*vi1[0, 1, 2, 3]*ds(0) + 2.0 | vi0[0, 1, 2, 3]*vi1[0, 1, 2, 3]*ds(1) +  | vi0[0, 1, 2, 3](+)*vi1[0, 1, 2, 3](+)*dS(0) + 4.3 | vi0[0, 1, 2, 3](+)*vi1[0, 1, 2, 3](+)*dS(1)";
+    return "Form([Integral(Product(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1), 1), 0), BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1), 1), 1)), Measure('cell', 0, None)), Integral(Product(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1), 1), 1), Product(FloatValue(10.0, (), (), {}), BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1), 1), 0))), Measure('cell', 1, None)), Integral(Product(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1), 1), 0), BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1), 1), 1)), Measure('exterior_facet', 0, None)), Integral(Product(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1), 1), 1), Product(FloatValue(2.0, (), (), {}), BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1), 1), 0))), Measure('exterior_facet', 1, None)), Integral(Product(PositiveRestricted(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1), 1), 0)), PositiveRestricted(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1), 1), 1))), Measure('interior_facet', 0, None)), Integral(Product(PositiveRestricted(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1), 1), 1)), Product(FloatValue(4.2999999999999998, (), (), {}), PositiveRestricted(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1), 1), 0)))), Measure('interior_facet', 1, None))])";
   }
 
   /// Return the rank of the global tensor (r)

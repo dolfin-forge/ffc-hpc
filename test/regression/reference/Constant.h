@@ -1718,18 +1718,18 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class ConstantBilinearForm_cell_integral_0: public ufc::cell_integral
+class ConstantBilinearForm_cell_integral_0_quadrature: public ufc::cell_integral
 {
 public:
 
   /// Constructor
-  ConstantBilinearForm_cell_integral_0() : ufc::cell_integral()
+  ConstantBilinearForm_cell_integral_0_quadrature() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~ConstantBilinearForm_cell_integral_0()
+  virtual ~ConstantBilinearForm_cell_integral_0_quadrature()
   {
     // Do nothing
   }
@@ -1760,28 +1760,80 @@ public:
     // Set scale factor
     const double det = std::abs(detJ);
     
-    // Number of operations to compute element tensor = 43
-    // Compute coefficients
-    const double c0_0_0_0 = w[0][0];
     
-    // Compute geometry tensors
-    // Number of operations to compute decalrations = 20
-    const double G0_0_0_0 = det*c0_0_0_0*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01);
-    const double G0_0_0_1 = det*c0_0_0_0*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11);
-    const double G0_0_1_0 = det*c0_0_0_0*(Jinv_10*Jinv_00 + Jinv_11*Jinv_01);
-    const double G0_0_1_1 = det*c0_0_0_0*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11);
+    // Array of quadrature weights
+    const static double W1 = 0.5;
     
-    // Compute element tensor
-    // Number of operations to compute tensor = 23
-    A[0] = 0.5*G0_0_0_0 + 0.5*G0_0_0_1 + 0.5*G0_0_1_0 + 0.5*G0_0_1_1;
-    A[1] = -0.5*G0_0_0_0 - 0.5*G0_0_1_0;
-    A[2] = -0.5*G0_0_0_1 - 0.5*G0_0_1_1;
-    A[3] = -0.5*G0_0_0_0 - 0.5*G0_0_0_1;
-    A[4] = 0.5*G0_0_0_0;
-    A[5] = 0.5*G0_0_0_1;
-    A[6] = -0.5*G0_0_1_0 - 0.5*G0_0_1_1;
-    A[7] = 0.5*G0_0_1_0;
-    A[8] = 0.5*G0_0_1_1;
+    
+    const static double FE0_D10[1][3] = \
+    {{-1, 1, 0}};
+    
+    const static double FE0_D01[1][3] = \
+    {{-1, 0, 1}};
+    
+    // Compute element tensor using UFL quadrature representation
+    // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
+    // Total number of operations to compute element tensor: 171
+    
+    // Loop quadrature points for integral
+    // Number of operations to compute element tensor for following IP loop = 171
+    // Only 1 integration point, omitting IP loop.
+    
+    // Number of operations for primary indices = 171
+    for (unsigned int j = 0; j < 3; j++)
+    {
+      for (unsigned int k = 0; k < 3; k++)
+      {
+        // Number of operations to compute entry = 19
+        A[j*3 + k] += ((Jinv_00*FE0_D10[0][j] + Jinv_10*FE0_D01[0][j])*(Jinv_00*FE0_D10[0][k] + Jinv_10*FE0_D01[0][k]) + (Jinv_01*FE0_D10[0][j] + Jinv_11*FE0_D01[0][j])*(Jinv_01*FE0_D10[0][k] + Jinv_11*FE0_D01[0][k]))*w[0][0]*W1*det;
+      }// end loop over 'k'
+    }// end loop over 'j'
+  }
+
+};
+
+/// This class defines the interface for the tabulation of the cell
+/// tensor corresponding to the local contribution to a form from
+/// the integral over a cell.
+
+class ConstantBilinearForm_cell_integral_0: public ufc::cell_integral
+{
+private:
+
+  ConstantBilinearForm_cell_integral_0_quadrature integral_0_quadrature;
+
+public:
+
+  /// Constructor
+  ConstantBilinearForm_cell_integral_0() : ufc::cell_integral()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~ConstantBilinearForm_cell_integral_0()
+  {
+    // Do nothing
+  }
+
+  /// Tabulate the tensor for the contribution from a local cell
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c) const
+  {
+    // Reset values of the element tensor block
+    A[0] = 0;
+    A[1] = 0;
+    A[2] = 0;
+    A[3] = 0;
+    A[4] = 0;
+    A[5] = 0;
+    A[6] = 0;
+    A[7] = 0;
+    A[8] = 0;
+    
+    // Add all contributions to element tensor
+    integral_0_quadrature.tabulate_tensor(A, w, c);
   }
 
 };
@@ -1820,7 +1872,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "w0_a0[0](dXa1[0, 1]/dxb0[0, 1])(dXa2[0, 1]/dxb0[0, 1]) | va0[0]*((d/dXa1[0, 1])vi0[0, 1, 2])*((d/dXa2[0, 1])vi1[0, 1, 2])*dX(0)";
+    return "Form([Integral(Product(Constant(Cell('triangle', 1), 0), IndexSum(Product(Indexed(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1), 1), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), Indexed(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1), 1), 1), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2}))), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)
@@ -4266,18 +4318,18 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class ConstantLinearForm_cell_integral_0: public ufc::cell_integral
+class ConstantLinearForm_cell_integral_0_quadrature: public ufc::cell_integral
 {
 public:
 
   /// Constructor
-  ConstantLinearForm_cell_integral_0() : ufc::cell_integral()
+  ConstantLinearForm_cell_integral_0_quadrature() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~ConstantLinearForm_cell_integral_0()
+  virtual ~ConstantLinearForm_cell_integral_0_quadrature()
   {
     // Do nothing
   }
@@ -4308,23 +4360,71 @@ public:
     // Set scale factor
     const double det = std::abs(detJ);
     
-    // Number of operations to compute element tensor = 21
-    // Compute coefficients
-    const double c0_0_0_0 = w[0][0];
-    const double c0_0_0_1 = w[0][1];
     
-    // Compute geometry tensors
-    // Number of operations to compute decalrations = 8
-    const double G0_0_0_0 = det*c0_0_0_0*Jinv_00;
-    const double G0_0_1_0 = det*c0_0_0_0*Jinv_10;
-    const double G0_1_0_1 = det*c0_0_0_1*Jinv_01;
-    const double G0_1_1_1 = det*c0_0_0_1*Jinv_11;
+    // Array of quadrature weights
+    const static double W1 = 0.5;
     
-    // Compute element tensor
-    // Number of operations to compute tensor = 13
-    A[0] = -0.5*G0_0_0_0 - 0.5*G0_0_1_0 - 0.5*G0_1_0_1 - 0.5*G0_1_1_1;
-    A[1] = 0.5*G0_0_0_0 + 0.5*G0_1_0_1;
-    A[2] = 0.5*G0_0_1_0 + 0.5*G0_1_1_1;
+    
+    const static double FE0_D10[1][3] = \
+    {{-1, 1, 0}};
+    
+    const static double FE0_D01[1][3] = \
+    {{-1, 0, 1}};
+    
+    // Compute element tensor using UFL quadrature representation
+    // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
+    // Total number of operations to compute element tensor: 36
+    
+    // Loop quadrature points for integral
+    // Number of operations to compute element tensor for following IP loop = 36
+    // Only 1 integration point, omitting IP loop.
+    
+    // Number of operations for primary indices = 36
+    for (unsigned int j = 0; j < 3; j++)
+    {
+      // Number of operations to compute entry = 12
+      A[j] += ((Jinv_00*FE0_D10[0][j] + Jinv_10*FE0_D01[0][j])*w[0][0] + (Jinv_01*FE0_D10[0][j] + Jinv_11*FE0_D01[0][j])*w[0][1])*W1*det;
+    }// end loop over 'j'
+  }
+
+};
+
+/// This class defines the interface for the tabulation of the cell
+/// tensor corresponding to the local contribution to a form from
+/// the integral over a cell.
+
+class ConstantLinearForm_cell_integral_0: public ufc::cell_integral
+{
+private:
+
+  ConstantLinearForm_cell_integral_0_quadrature integral_0_quadrature;
+
+public:
+
+  /// Constructor
+  ConstantLinearForm_cell_integral_0() : ufc::cell_integral()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~ConstantLinearForm_cell_integral_0()
+  {
+    // Do nothing
+  }
+
+  /// Tabulate the tensor for the contribution from a local cell
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c) const
+  {
+    // Reset values of the element tensor block
+    A[0] = 0;
+    A[1] = 0;
+    A[2] = 0;
+    
+    // Add all contributions to element tensor
+    integral_0_quadrature.tabulate_tensor(A, w, c);
   }
 
 };
@@ -4363,7 +4463,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "w0_a0[0, 1](dXa1[0, 1]/dxa2[0, 1]) | va0[0, 1][a2[0, 1]]*((d/dXa1[0, 1])vi0[0, 1, 2])*dX(0)";
+    return "Form([Integral(IndexSum(Product(Indexed(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1), 1), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), Indexed(VectorConstant(Cell('triangle', 1), 2, 0), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)

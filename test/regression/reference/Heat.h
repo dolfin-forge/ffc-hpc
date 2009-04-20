@@ -2301,18 +2301,18 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class HeatBilinearForm_cell_integral_0: public ufc::cell_integral
+class HeatBilinearForm_cell_integral_0_quadrature: public ufc::cell_integral
 {
 public:
 
   /// Constructor
-  HeatBilinearForm_cell_integral_0() : ufc::cell_integral()
+  HeatBilinearForm_cell_integral_0_quadrature() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~HeatBilinearForm_cell_integral_0()
+  virtual ~HeatBilinearForm_cell_integral_0_quadrature()
   {
     // Do nothing
   }
@@ -2343,40 +2343,103 @@ public:
     // Set scale factor
     const double det = std::abs(detJ);
     
-    // Number of operations to compute element tensor = 178
-    // Compute coefficients
-    const double c1_1_0_0 = w[1][0];
-    const double c0_1_1_0 = w[0][0];
-    const double c0_1_1_1 = w[0][1];
-    const double c0_1_1_2 = w[0][2];
     
-    // Compute geometry tensors
-    // Number of operations to compute decalrations = 73
-    const double G0_ = det;
-    const double G1_0_0_0_0 = det*c1_1_0_0*c0_1_1_0*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01);
-    const double G1_0_0_0_1 = det*c1_1_0_0*c0_1_1_0*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11);
-    const double G1_0_0_1_0 = det*c1_1_0_0*c0_1_1_0*(Jinv_10*Jinv_00 + Jinv_11*Jinv_01);
-    const double G1_0_0_1_1 = det*c1_1_0_0*c0_1_1_0*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11);
-    const double G1_0_1_0_0 = det*c1_1_0_0*c0_1_1_1*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01);
-    const double G1_0_1_0_1 = det*c1_1_0_0*c0_1_1_1*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11);
-    const double G1_0_1_1_0 = det*c1_1_0_0*c0_1_1_1*(Jinv_10*Jinv_00 + Jinv_11*Jinv_01);
-    const double G1_0_1_1_1 = det*c1_1_0_0*c0_1_1_1*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11);
-    const double G1_0_2_0_0 = det*c1_1_0_0*c0_1_1_2*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01);
-    const double G1_0_2_0_1 = det*c1_1_0_0*c0_1_1_2*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11);
-    const double G1_0_2_1_0 = det*c1_1_0_0*c0_1_1_2*(Jinv_10*Jinv_00 + Jinv_11*Jinv_01);
-    const double G1_0_2_1_1 = det*c1_1_0_0*c0_1_1_2*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11);
+    // Array of quadrature weights
+    const static double W4[4] = {0.159020691, 0.0909793091, 0.159020691, 0.0909793091};
     
-    // Compute element tensor
-    // Number of operations to compute tensor = 105
-    A[0] = 0.0833333333*G0_ + 0.166666667*G1_0_0_0_0 + 0.166666667*G1_0_0_0_1 + 0.166666667*G1_0_0_1_0 + 0.166666667*G1_0_0_1_1 + 0.166666667*G1_0_1_0_0 + 0.166666667*G1_0_1_0_1 + 0.166666667*G1_0_1_1_0 + 0.166666667*G1_0_1_1_1 + 0.166666667*G1_0_2_0_0 + 0.166666667*G1_0_2_0_1 + 0.166666667*G1_0_2_1_0 + 0.166666667*G1_0_2_1_1;
-    A[1] = 0.0416666667*G0_ - 0.166666667*G1_0_0_0_0 - 0.166666667*G1_0_0_1_0 - 0.166666667*G1_0_1_0_0 - 0.166666667*G1_0_1_1_0 - 0.166666667*G1_0_2_0_0 - 0.166666667*G1_0_2_1_0;
-    A[2] = 0.0416666667*G0_ - 0.166666667*G1_0_0_0_1 - 0.166666667*G1_0_0_1_1 - 0.166666667*G1_0_1_0_1 - 0.166666667*G1_0_1_1_1 - 0.166666667*G1_0_2_0_1 - 0.166666667*G1_0_2_1_1;
-    A[3] = 0.0416666667*G0_ - 0.166666667*G1_0_0_0_0 - 0.166666667*G1_0_0_0_1 - 0.166666667*G1_0_1_0_0 - 0.166666667*G1_0_1_0_1 - 0.166666667*G1_0_2_0_0 - 0.166666667*G1_0_2_0_1;
-    A[4] = 0.0833333333*G0_ + 0.166666667*G1_0_0_0_0 + 0.166666667*G1_0_1_0_0 + 0.166666667*G1_0_2_0_0;
-    A[5] = 0.0416666667*G0_ + 0.166666667*G1_0_0_0_1 + 0.166666667*G1_0_1_0_1 + 0.166666667*G1_0_2_0_1;
-    A[6] = 0.0416666667*G0_ - 0.166666667*G1_0_0_1_0 - 0.166666667*G1_0_0_1_1 - 0.166666667*G1_0_1_1_0 - 0.166666667*G1_0_1_1_1 - 0.166666667*G1_0_2_1_0 - 0.166666667*G1_0_2_1_1;
-    A[7] = 0.0416666667*G0_ + 0.166666667*G1_0_0_1_0 + 0.166666667*G1_0_1_1_0 + 0.166666667*G1_0_2_1_0;
-    A[8] = 0.0833333333*G0_ + 0.166666667*G1_0_0_1_1 + 0.166666667*G1_0_1_1_1 + 0.166666667*G1_0_2_1_1;
+    
+    const static double FE0_D10[4][3] = \
+    {{-1, 1, 0},
+    {-1, 1, 0},
+    {-1, 1, 0},
+    {-1, 1, 0}};
+    
+    const static double FE0_D01[4][3] = \
+    {{-1, 0, 1},
+    {-1, 0, 1},
+    {-1, 0, 1},
+    {-1, 0, 1}};
+    
+    const static double FE0[4][3] = \
+    {{0.666390246, 0.178558728, 0.155051026},
+    {0.280019915, 0.0750311102, 0.644948974},
+    {0.178558728, 0.666390246, 0.155051026},
+    {0.0750311102, 0.280019915, 0.644948974}};
+    
+    // Compute element tensor using UFL quadrature representation
+    // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
+    // Total number of operations to compute element tensor: 816
+    
+    // Loop quadrature points for integral
+    // Number of operations to compute element tensor for following IP loop = 816
+    for (unsigned int ip = 0; ip < 4; ip++)
+    {
+      
+      // Function declarations
+      double F0 = 0;
+      
+      // Total number of operations to compute function values = 6
+      for (unsigned int r = 0; r < 3; r++)
+      {
+        F0 += FE0[ip][r]*w[0][r];
+      }// end loop over 'r'
+      
+      // Number of operations for primary indices = 198
+      for (unsigned int j = 0; j < 3; j++)
+      {
+        for (unsigned int k = 0; k < 3; k++)
+        {
+          // Number of operations to compute entry = 22
+          A[j*3 + k] += (FE0[ip][j]*FE0[ip][k] + ((Jinv_00*FE0_D10[ip][j] + Jinv_10*FE0_D01[ip][j])*(Jinv_00*FE0_D10[ip][k] + Jinv_10*FE0_D01[ip][k]) + (Jinv_01*FE0_D10[ip][j] + Jinv_11*FE0_D01[ip][j])*(Jinv_01*FE0_D10[ip][k] + Jinv_11*FE0_D01[ip][k]))*w[1][0]*F0)*W4[ip]*det;
+        }// end loop over 'k'
+      }// end loop over 'j'
+    }// end loop over 'ip'
+  }
+
+};
+
+/// This class defines the interface for the tabulation of the cell
+/// tensor corresponding to the local contribution to a form from
+/// the integral over a cell.
+
+class HeatBilinearForm_cell_integral_0: public ufc::cell_integral
+{
+private:
+
+  HeatBilinearForm_cell_integral_0_quadrature integral_0_quadrature;
+
+public:
+
+  /// Constructor
+  HeatBilinearForm_cell_integral_0() : ufc::cell_integral()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~HeatBilinearForm_cell_integral_0()
+  {
+    // Do nothing
+  }
+
+  /// Tabulate the tensor for the contribution from a local cell
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c) const
+  {
+    // Reset values of the element tensor block
+    A[0] = 0;
+    A[1] = 0;
+    A[2] = 0;
+    A[3] = 0;
+    A[4] = 0;
+    A[5] = 0;
+    A[6] = 0;
+    A[7] = 0;
+    A[8] = 0;
+    
+    // Add all contributions to element tensor
+    integral_0_quadrature.tabulate_tensor(A, w, c);
   }
 
 };
@@ -2415,7 +2478,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return " | vi0[0, 1, 2]*vi1[0, 1, 2]*dX(0) + w1_a0[0]w0_a1[0, 1, 2](dXa2[0, 1]/dxb0[0, 1])(dXa3[0, 1]/dxb0[0, 1]) | va0[0]*va1[0, 1, 2]*((d/dXa2[0, 1])vi0[0, 1, 2])*((d/dXa3[0, 1])vi1[0, 1, 2])*dX(0)";
+    return "Form([Integral(Sum(Product(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1), 1), 0), BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1), 1), 1)), Product(IndexSum(Product(Indexed(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1), 1), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), Indexed(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1), 1), 1), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Product(Constant(Cell('triangle', 1), 1), Function(FiniteElement('Lagrange', Cell('triangle', 1), 1), 0)))), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)
@@ -4803,18 +4866,18 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class HeatLinearForm_cell_integral_0: public ufc::cell_integral
+class HeatLinearForm_cell_integral_0_quadrature: public ufc::cell_integral
 {
 public:
 
   /// Constructor
-  HeatLinearForm_cell_integral_0() : ufc::cell_integral()
+  HeatLinearForm_cell_integral_0_quadrature() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~HeatLinearForm_cell_integral_0()
+  virtual ~HeatLinearForm_cell_integral_0_quadrature()
   {
     // Do nothing
   }
@@ -4841,30 +4904,84 @@ public:
     // Set scale factor
     const double det = std::abs(detJ);
     
-    // Number of operations to compute element tensor = 42
-    // Compute coefficients
-    const double c0_0_0_0 = w[0][0];
-    const double c0_0_0_1 = w[0][1];
-    const double c0_0_0_2 = w[0][2];
-    const double c2_1_0_0 = w[2][0];
-    const double c1_1_1_0 = w[1][0];
-    const double c1_1_1_1 = w[1][1];
-    const double c1_1_1_2 = w[1][2];
     
-    // Compute geometry tensors
-    // Number of operations to compute decalrations = 9
-    const double G0_0 = det*c0_0_0_0;
-    const double G0_1 = det*c0_0_0_1;
-    const double G0_2 = det*c0_0_0_2;
-    const double G1_0_0 = det*c2_1_0_0*c1_1_1_0;
-    const double G1_0_1 = det*c2_1_0_0*c1_1_1_1;
-    const double G1_0_2 = det*c2_1_0_0*c1_1_1_2;
+    // Array of quadrature weights
+    const static double W4[4] = {0.159020691, 0.0909793091, 0.159020691, 0.0909793091};
     
-    // Compute element tensor
-    // Number of operations to compute tensor = 33
-    A[0] = 0.0833333333*G0_0 + 0.0416666667*G0_1 + 0.0416666667*G0_2 + 0.0833333333*G1_0_0 + 0.0416666667*G1_0_1 + 0.0416666667*G1_0_2;
-    A[1] = 0.0416666667*G0_0 + 0.0833333333*G0_1 + 0.0416666667*G0_2 + 0.0416666667*G1_0_0 + 0.0833333333*G1_0_1 + 0.0416666667*G1_0_2;
-    A[2] = 0.0416666667*G0_0 + 0.0416666667*G0_1 + 0.0833333333*G0_2 + 0.0416666667*G1_0_0 + 0.0416666667*G1_0_1 + 0.0833333333*G1_0_2;
+    
+    const static double FE0[4][3] = \
+    {{0.666390246, 0.178558728, 0.155051026},
+    {0.280019915, 0.0750311102, 0.644948974},
+    {0.178558728, 0.666390246, 0.155051026},
+    {0.0750311102, 0.280019915, 0.644948974}};
+    
+    // Compute element tensor using UFL quadrature representation
+    // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
+    // Total number of operations to compute element tensor: 132
+    
+    // Loop quadrature points for integral
+    // Number of operations to compute element tensor for following IP loop = 132
+    for (unsigned int ip = 0; ip < 4; ip++)
+    {
+      
+      // Function declarations
+      double F0 = 0;
+      double F1 = 0;
+      
+      // Total number of operations to compute function values = 12
+      for (unsigned int r = 0; r < 3; r++)
+      {
+        F0 += FE0[ip][r]*w[0][r];
+        F1 += FE0[ip][r]*w[1][r];
+      }// end loop over 'r'
+      
+      // Number of operations for primary indices = 21
+      for (unsigned int j = 0; j < 3; j++)
+      {
+        // Number of operations to compute entry = 7
+        A[j] += (FE0[ip][j]*F0 + FE0[ip][j]*w[2][0]*F1)*W4[ip]*det;
+      }// end loop over 'j'
+    }// end loop over 'ip'
+  }
+
+};
+
+/// This class defines the interface for the tabulation of the cell
+/// tensor corresponding to the local contribution to a form from
+/// the integral over a cell.
+
+class HeatLinearForm_cell_integral_0: public ufc::cell_integral
+{
+private:
+
+  HeatLinearForm_cell_integral_0_quadrature integral_0_quadrature;
+
+public:
+
+  /// Constructor
+  HeatLinearForm_cell_integral_0() : ufc::cell_integral()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~HeatLinearForm_cell_integral_0()
+  {
+    // Do nothing
+  }
+
+  /// Tabulate the tensor for the contribution from a local cell
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c) const
+  {
+    // Reset values of the element tensor block
+    A[0] = 0;
+    A[1] = 0;
+    A[2] = 0;
+    
+    // Add all contributions to element tensor
+    integral_0_quadrature.tabulate_tensor(A, w, c);
   }
 
 };
@@ -4903,7 +5020,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "w0_a0[0, 1, 2] | vi0[0, 1, 2]*va0[0, 1, 2]*dX(0) + w2_a0[0]w1_a1[0, 1, 2] | va0[0]*vi0[0, 1, 2]*va1[0, 1, 2]*dX(0)";
+    return "Form([Integral(Sum(Product(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1), 1), 0), Function(FiniteElement('Lagrange', Cell('triangle', 1), 1), 0)), Product(Function(FiniteElement('Lagrange', Cell('triangle', 1), 1), 1), Product(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1), 1), 0), Constant(Cell('triangle', 1), 2)))), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)

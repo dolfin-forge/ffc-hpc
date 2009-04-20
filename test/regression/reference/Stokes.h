@@ -7710,18 +7710,18 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class StokesBilinearForm_cell_integral_0: public ufc::cell_integral
+class StokesBilinearForm_cell_integral_0_quadrature: public ufc::cell_integral
 {
 public:
 
   /// Constructor
-  StokesBilinearForm_cell_integral_0() : ufc::cell_integral()
+  StokesBilinearForm_cell_integral_0_quadrature() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~StokesBilinearForm_cell_integral_0()
+  virtual ~StokesBilinearForm_cell_integral_0_quadrature()
   {
     // Do nothing
   }
@@ -7752,45 +7752,115 @@ public:
     // Set scale factor
     const double det = std::abs(detJ);
     
-    // Number of operations to compute element tensor = 332
-    // Compute geometry tensors
-    // Number of operations to compute decalrations = 24
-    const double G0_0_0 = det*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01);
-    const double G0_0_1 = det*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11);
-    const double G0_1_0 = det*(Jinv_10*Jinv_00 + Jinv_11*Jinv_01);
-    const double G0_1_1 = det*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11);
-    const double G1_0_0 = det*Jinv_00;
-    const double G1_0_1 = det*Jinv_01;
-    const double G1_1_0 = det*Jinv_10;
-    const double G1_1_1 = det*Jinv_11;
-    const double G2_0_0 = det*Jinv_00;
-    const double G2_0_1 = det*Jinv_01;
-    const double G2_1_0 = det*Jinv_10;
-    const double G2_1_1 = det*Jinv_11;
     
-    // Compute element tensor
-    // Number of operations to compute tensor = 308
-    A[0] = 0.5*G0_0_0 + 0.5*G0_0_1 + 0.5*G0_1_0 + 0.5*G0_1_1;
-    A[1] = 0.166666667*G0_0_0 + 0.166666667*G0_1_0;
-    A[2] = 0.166666667*G0_0_1 + 0.166666667*G0_1_1;
+    // Array of quadrature weights
+    const static double W4[4] = {0.159020691, 0.0909793091, 0.159020691, 0.0909793091};
+    
+    
+    const static double FE0_C0_D10[4][15] = \
+    {{-1.66556098, -0.285765087, 0, 0.620204103, -0.620204103, 1.95132607, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {-0.120079662, -0.699875559, 0, 2.5797959, -2.5797959, 0.819955221, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0.285765087, 1.66556098, 0, 0.620204103, -0.620204103, -1.95132607, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0.699875559, 0.120079662, 0, 2.5797959, -2.5797959, -0.819955221, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
+    
+    const static double FE0_C1_D01[4][15] = \
+    {{0, 0, 0, 0, 0, 0, -1.66556098, 0, -0.379795897, 0.714234913, 2.04535688, -0.714234913, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, -0.120079662, 0, 1.5797959, 0.300124441, -1.45971624, -0.300124441, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0.285765087, 0, -0.379795897, 2.66556098, 0.0940308102, -2.66556098, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0.699875559, 0, 1.5797959, 1.12007966, -2.27967146, -1.12007966, 0, 0, 0}};
+    
+    const static double FE0_C0_D01[4][15] = \
+    {{-1.66556098, 0, -0.379795897, 0.714234913, 2.04535688, -0.714234913, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {-0.120079662, 0, 1.5797959, 0.300124441, -1.45971624, -0.300124441, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0.285765087, 0, -0.379795897, 2.66556098, 0.0940308102, -2.66556098, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0.699875559, 0, 1.5797959, 1.12007966, -2.27967146, -1.12007966, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
+    
+    const static double FE0_C1_D10[4][15] = \
+    {{0, 0, 0, 0, 0, 0, -1.66556098, -0.285765087, 0, 0.620204103, -0.620204103, 1.95132607, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, -0.120079662, -0.699875559, 0, 2.5797959, -2.5797959, 0.819955221, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0.285765087, 1.66556098, 0, 0.620204103, -0.620204103, -1.95132607, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0.699875559, 0.120079662, 0, 2.5797959, -2.5797959, -0.819955221, 0, 0, 0}};
+    
+    const static double FE0_C2[4][15] = \
+    {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.666390246, 0.178558728, 0.155051026},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.280019915, 0.0750311102, 0.644948974},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.178558728, 0.666390246, 0.155051026},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.0750311102, 0.280019915, 0.644948974}};
+    
+    // Compute element tensor using UFL quadrature representation
+    // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
+    // Total number of operations to compute element tensor: 47700
+    
+    // Loop quadrature points for integral
+    // Number of operations to compute element tensor for following IP loop = 47700
+    for (unsigned int ip = 0; ip < 4; ip++)
+    {
+      
+      // Number of operations for primary indices = 11925
+      for (unsigned int j = 0; j < 15; j++)
+      {
+        for (unsigned int k = 0; k < 15; k++)
+        {
+          // Number of operations to compute entry = 53
+          A[j*15 + k] += (FE0_C2[ip][j]*((Jinv_00*FE0_C0_D10[ip][k] + Jinv_10*FE0_C0_D01[ip][k]) + (Jinv_01*FE0_C1_D10[ip][k] + Jinv_11*FE0_C1_D01[ip][k])) + (FE0_C2[ip][k]*((Jinv_00*FE0_C0_D10[ip][j] + Jinv_10*FE0_C0_D01[ip][j]) + (Jinv_01*FE0_C1_D10[ip][j] + Jinv_11*FE0_C1_D01[ip][j]))*-1 + (((Jinv_00*FE0_C0_D10[ip][j] + Jinv_10*FE0_C0_D01[ip][j])*(Jinv_00*FE0_C0_D10[ip][k] + Jinv_10*FE0_C0_D01[ip][k]) + (Jinv_01*FE0_C0_D10[ip][j] + Jinv_11*FE0_C0_D01[ip][j])*(Jinv_01*FE0_C0_D10[ip][k] + Jinv_11*FE0_C0_D01[ip][k])) + ((Jinv_00*FE0_C1_D10[ip][j] + Jinv_10*FE0_C1_D01[ip][j])*(Jinv_00*FE0_C1_D10[ip][k] + Jinv_10*FE0_C1_D01[ip][k]) + (Jinv_01*FE0_C1_D10[ip][j] + Jinv_11*FE0_C1_D01[ip][j])*(Jinv_01*FE0_C1_D10[ip][k] + Jinv_11*FE0_C1_D01[ip][k])))))*W4[ip]*det;
+        }// end loop over 'k'
+      }// end loop over 'j'
+    }// end loop over 'ip'
+  }
+
+};
+
+/// This class defines the interface for the tabulation of the cell
+/// tensor corresponding to the local contribution to a form from
+/// the integral over a cell.
+
+class StokesBilinearForm_cell_integral_0: public ufc::cell_integral
+{
+private:
+
+  StokesBilinearForm_cell_integral_0_quadrature integral_0_quadrature;
+
+public:
+
+  /// Constructor
+  StokesBilinearForm_cell_integral_0() : ufc::cell_integral()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~StokesBilinearForm_cell_integral_0()
+  {
+    // Do nothing
+  }
+
+  /// Tabulate the tensor for the contribution from a local cell
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c) const
+  {
+    // Reset values of the element tensor block
+    A[0] = 0;
+    A[1] = 0;
+    A[2] = 0;
     A[3] = 0;
-    A[4] = -0.666666667*G0_0_1 - 0.666666667*G0_1_1;
-    A[5] = -0.666666667*G0_0_0 - 0.666666667*G0_1_0;
+    A[4] = 0;
+    A[5] = 0;
     A[6] = 0;
     A[7] = 0;
     A[8] = 0;
     A[9] = 0;
     A[10] = 0;
     A[11] = 0;
-    A[12] = 0.166666667*G1_0_0 + 0.166666667*G1_1_0;
+    A[12] = 0;
     A[13] = 0;
     A[14] = 0;
-    A[15] = 0.166666667*G0_0_0 + 0.166666667*G0_0_1;
-    A[16] = 0.5*G0_0_0;
-    A[17] = -0.166666667*G0_0_1;
-    A[18] = 0.666666667*G0_0_1;
+    A[15] = 0;
+    A[16] = 0;
+    A[17] = 0;
+    A[18] = 0;
     A[19] = 0;
-    A[20] = -0.666666667*G0_0_0 - 0.666666667*G0_0_1;
+    A[20] = 0;
     A[21] = 0;
     A[22] = 0;
     A[23] = 0;
@@ -7798,13 +7868,13 @@ public:
     A[25] = 0;
     A[26] = 0;
     A[27] = 0;
-    A[28] = -0.166666667*G1_0_0;
+    A[28] = 0;
     A[29] = 0;
-    A[30] = 0.166666667*G0_1_0 + 0.166666667*G0_1_1;
-    A[31] = -0.166666667*G0_1_0;
-    A[32] = 0.5*G0_1_1;
-    A[33] = 0.666666667*G0_1_0;
-    A[34] = -0.666666667*G0_1_0 - 0.666666667*G0_1_1;
+    A[30] = 0;
+    A[31] = 0;
+    A[32] = 0;
+    A[33] = 0;
+    A[34] = 0;
     A[35] = 0;
     A[36] = 0;
     A[37] = 0;
@@ -7814,65 +7884,65 @@ public:
     A[41] = 0;
     A[42] = 0;
     A[43] = 0;
-    A[44] = -0.166666667*G1_1_0;
+    A[44] = 0;
     A[45] = 0;
-    A[46] = 0.666666667*G0_1_0;
-    A[47] = 0.666666667*G0_0_1;
-    A[48] = 1.33333333*G0_0_0 + 0.666666667*G0_0_1 + 0.666666667*G0_1_0 + 1.33333333*G0_1_1;
-    A[49] = -1.33333333*G0_0_0 - 0.666666667*G0_0_1 - 0.666666667*G0_1_0;
-    A[50] = -0.666666667*G0_0_1 - 0.666666667*G0_1_0 - 1.33333333*G0_1_1;
+    A[46] = 0;
+    A[47] = 0;
+    A[48] = 0;
+    A[49] = 0;
+    A[50] = 0;
     A[51] = 0;
     A[52] = 0;
     A[53] = 0;
     A[54] = 0;
     A[55] = 0;
     A[56] = 0;
-    A[57] = -0.166666667*G1_0_0 - 0.166666667*G1_1_0;
-    A[58] = -0.166666667*G1_0_0 - 0.333333333*G1_1_0;
-    A[59] = -0.333333333*G1_0_0 - 0.166666667*G1_1_0;
-    A[60] = -0.666666667*G0_1_0 - 0.666666667*G0_1_1;
+    A[57] = 0;
+    A[58] = 0;
+    A[59] = 0;
+    A[60] = 0;
     A[61] = 0;
-    A[62] = -0.666666667*G0_0_1 - 0.666666667*G0_1_1;
-    A[63] = -1.33333333*G0_0_0 - 0.666666667*G0_0_1 - 0.666666667*G0_1_0;
-    A[64] = 1.33333333*G0_0_0 + 0.666666667*G0_0_1 + 0.666666667*G0_1_0 + 1.33333333*G0_1_1;
-    A[65] = 0.666666667*G0_0_1 + 0.666666667*G0_1_0;
+    A[62] = 0;
+    A[63] = 0;
+    A[64] = 0;
+    A[65] = 0;
     A[66] = 0;
     A[67] = 0;
     A[68] = 0;
     A[69] = 0;
     A[70] = 0;
     A[71] = 0;
-    A[72] = 0.166666667*G1_0_0 - 0.166666667*G1_1_0;
-    A[73] = 0.166666667*G1_0_0;
-    A[74] = 0.333333333*G1_0_0 + 0.166666667*G1_1_0;
-    A[75] = -0.666666667*G0_0_0 - 0.666666667*G0_0_1;
-    A[76] = -0.666666667*G0_0_0 - 0.666666667*G0_1_0;
+    A[72] = 0;
+    A[73] = 0;
+    A[74] = 0;
+    A[75] = 0;
+    A[76] = 0;
     A[77] = 0;
-    A[78] = -0.666666667*G0_0_1 - 0.666666667*G0_1_0 - 1.33333333*G0_1_1;
-    A[79] = 0.666666667*G0_0_1 + 0.666666667*G0_1_0;
-    A[80] = 1.33333333*G0_0_0 + 0.666666667*G0_0_1 + 0.666666667*G0_1_0 + 1.33333333*G0_1_1;
+    A[78] = 0;
+    A[79] = 0;
+    A[80] = 0;
     A[81] = 0;
     A[82] = 0;
     A[83] = 0;
     A[84] = 0;
     A[85] = 0;
     A[86] = 0;
-    A[87] = -0.166666667*G1_0_0 + 0.166666667*G1_1_0;
-    A[88] = 0.166666667*G1_0_0 + 0.333333333*G1_1_0;
-    A[89] = 0.166666667*G1_1_0;
+    A[87] = 0;
+    A[88] = 0;
+    A[89] = 0;
     A[90] = 0;
     A[91] = 0;
     A[92] = 0;
     A[93] = 0;
     A[94] = 0;
     A[95] = 0;
-    A[96] = 0.5*G0_0_0 + 0.5*G0_0_1 + 0.5*G0_1_0 + 0.5*G0_1_1;
-    A[97] = 0.166666667*G0_0_0 + 0.166666667*G0_1_0;
-    A[98] = 0.166666667*G0_0_1 + 0.166666667*G0_1_1;
+    A[96] = 0;
+    A[97] = 0;
+    A[98] = 0;
     A[99] = 0;
-    A[100] = -0.666666667*G0_0_1 - 0.666666667*G0_1_1;
-    A[101] = -0.666666667*G0_0_0 - 0.666666667*G0_1_0;
-    A[102] = 0.166666667*G1_0_1 + 0.166666667*G1_1_1;
+    A[100] = 0;
+    A[101] = 0;
+    A[102] = 0;
     A[103] = 0;
     A[104] = 0;
     A[105] = 0;
@@ -7881,14 +7951,14 @@ public:
     A[108] = 0;
     A[109] = 0;
     A[110] = 0;
-    A[111] = 0.166666667*G0_0_0 + 0.166666667*G0_0_1;
-    A[112] = 0.5*G0_0_0;
-    A[113] = -0.166666667*G0_0_1;
-    A[114] = 0.666666667*G0_0_1;
+    A[111] = 0;
+    A[112] = 0;
+    A[113] = 0;
+    A[114] = 0;
     A[115] = 0;
-    A[116] = -0.666666667*G0_0_0 - 0.666666667*G0_0_1;
+    A[116] = 0;
     A[117] = 0;
-    A[118] = -0.166666667*G1_0_1;
+    A[118] = 0;
     A[119] = 0;
     A[120] = 0;
     A[121] = 0;
@@ -7896,15 +7966,15 @@ public:
     A[123] = 0;
     A[124] = 0;
     A[125] = 0;
-    A[126] = 0.166666667*G0_1_0 + 0.166666667*G0_1_1;
-    A[127] = -0.166666667*G0_1_0;
-    A[128] = 0.5*G0_1_1;
-    A[129] = 0.666666667*G0_1_0;
-    A[130] = -0.666666667*G0_1_0 - 0.666666667*G0_1_1;
+    A[126] = 0;
+    A[127] = 0;
+    A[128] = 0;
+    A[129] = 0;
+    A[130] = 0;
     A[131] = 0;
     A[132] = 0;
     A[133] = 0;
-    A[134] = -0.166666667*G1_1_1;
+    A[134] = 0;
     A[135] = 0;
     A[136] = 0;
     A[137] = 0;
@@ -7912,89 +7982,92 @@ public:
     A[139] = 0;
     A[140] = 0;
     A[141] = 0;
-    A[142] = 0.666666667*G0_1_0;
-    A[143] = 0.666666667*G0_0_1;
-    A[144] = 1.33333333*G0_0_0 + 0.666666667*G0_0_1 + 0.666666667*G0_1_0 + 1.33333333*G0_1_1;
-    A[145] = -1.33333333*G0_0_0 - 0.666666667*G0_0_1 - 0.666666667*G0_1_0;
-    A[146] = -0.666666667*G0_0_1 - 0.666666667*G0_1_0 - 1.33333333*G0_1_1;
-    A[147] = -0.166666667*G1_0_1 - 0.166666667*G1_1_1;
-    A[148] = -0.166666667*G1_0_1 - 0.333333333*G1_1_1;
-    A[149] = -0.333333333*G1_0_1 - 0.166666667*G1_1_1;
+    A[142] = 0;
+    A[143] = 0;
+    A[144] = 0;
+    A[145] = 0;
+    A[146] = 0;
+    A[147] = 0;
+    A[148] = 0;
+    A[149] = 0;
     A[150] = 0;
     A[151] = 0;
     A[152] = 0;
     A[153] = 0;
     A[154] = 0;
     A[155] = 0;
-    A[156] = -0.666666667*G0_1_0 - 0.666666667*G0_1_1;
+    A[156] = 0;
     A[157] = 0;
-    A[158] = -0.666666667*G0_0_1 - 0.666666667*G0_1_1;
-    A[159] = -1.33333333*G0_0_0 - 0.666666667*G0_0_1 - 0.666666667*G0_1_0;
-    A[160] = 1.33333333*G0_0_0 + 0.666666667*G0_0_1 + 0.666666667*G0_1_0 + 1.33333333*G0_1_1;
-    A[161] = 0.666666667*G0_0_1 + 0.666666667*G0_1_0;
-    A[162] = 0.166666667*G1_0_1 - 0.166666667*G1_1_1;
-    A[163] = 0.166666667*G1_0_1;
-    A[164] = 0.333333333*G1_0_1 + 0.166666667*G1_1_1;
+    A[158] = 0;
+    A[159] = 0;
+    A[160] = 0;
+    A[161] = 0;
+    A[162] = 0;
+    A[163] = 0;
+    A[164] = 0;
     A[165] = 0;
     A[166] = 0;
     A[167] = 0;
     A[168] = 0;
     A[169] = 0;
     A[170] = 0;
-    A[171] = -0.666666667*G0_0_0 - 0.666666667*G0_0_1;
-    A[172] = -0.666666667*G0_0_0 - 0.666666667*G0_1_0;
+    A[171] = 0;
+    A[172] = 0;
     A[173] = 0;
-    A[174] = -0.666666667*G0_0_1 - 0.666666667*G0_1_0 - 1.33333333*G0_1_1;
-    A[175] = 0.666666667*G0_0_1 + 0.666666667*G0_1_0;
-    A[176] = 1.33333333*G0_0_0 + 0.666666667*G0_0_1 + 0.666666667*G0_1_0 + 1.33333333*G0_1_1;
-    A[177] = -0.166666667*G1_0_1 + 0.166666667*G1_1_1;
-    A[178] = 0.166666667*G1_0_1 + 0.333333333*G1_1_1;
-    A[179] = 0.166666667*G1_1_1;
-    A[180] = -0.166666667*G2_0_0 - 0.166666667*G2_1_0;
+    A[174] = 0;
+    A[175] = 0;
+    A[176] = 0;
+    A[177] = 0;
+    A[178] = 0;
+    A[179] = 0;
+    A[180] = 0;
     A[181] = 0;
     A[182] = 0;
-    A[183] = 0.166666667*G2_0_0 + 0.166666667*G2_1_0;
-    A[184] = -0.166666667*G2_0_0 + 0.166666667*G2_1_0;
-    A[185] = 0.166666667*G2_0_0 - 0.166666667*G2_1_0;
-    A[186] = -0.166666667*G2_0_1 - 0.166666667*G2_1_1;
+    A[183] = 0;
+    A[184] = 0;
+    A[185] = 0;
+    A[186] = 0;
     A[187] = 0;
     A[188] = 0;
-    A[189] = 0.166666667*G2_0_1 + 0.166666667*G2_1_1;
-    A[190] = -0.166666667*G2_0_1 + 0.166666667*G2_1_1;
-    A[191] = 0.166666667*G2_0_1 - 0.166666667*G2_1_1;
+    A[189] = 0;
+    A[190] = 0;
+    A[191] = 0;
     A[192] = 0;
     A[193] = 0;
     A[194] = 0;
     A[195] = 0;
-    A[196] = 0.166666667*G2_0_0;
+    A[196] = 0;
     A[197] = 0;
-    A[198] = 0.166666667*G2_0_0 + 0.333333333*G2_1_0;
-    A[199] = -0.166666667*G2_0_0;
-    A[200] = -0.166666667*G2_0_0 - 0.333333333*G2_1_0;
+    A[198] = 0;
+    A[199] = 0;
+    A[200] = 0;
     A[201] = 0;
-    A[202] = 0.166666667*G2_0_1;
+    A[202] = 0;
     A[203] = 0;
-    A[204] = 0.166666667*G2_0_1 + 0.333333333*G2_1_1;
-    A[205] = -0.166666667*G2_0_1;
-    A[206] = -0.166666667*G2_0_1 - 0.333333333*G2_1_1;
+    A[204] = 0;
+    A[205] = 0;
+    A[206] = 0;
     A[207] = 0;
     A[208] = 0;
     A[209] = 0;
     A[210] = 0;
     A[211] = 0;
-    A[212] = 0.166666667*G2_1_0;
-    A[213] = 0.333333333*G2_0_0 + 0.166666667*G2_1_0;
-    A[214] = -0.333333333*G2_0_0 - 0.166666667*G2_1_0;
-    A[215] = -0.166666667*G2_1_0;
+    A[212] = 0;
+    A[213] = 0;
+    A[214] = 0;
+    A[215] = 0;
     A[216] = 0;
     A[217] = 0;
-    A[218] = 0.166666667*G2_1_1;
-    A[219] = 0.333333333*G2_0_1 + 0.166666667*G2_1_1;
-    A[220] = -0.333333333*G2_0_1 - 0.166666667*G2_1_1;
-    A[221] = -0.166666667*G2_1_1;
+    A[218] = 0;
+    A[219] = 0;
+    A[220] = 0;
+    A[221] = 0;
     A[222] = 0;
     A[223] = 0;
     A[224] = 0;
+    
+    // Add all contributions to element tensor
+    integral_0_quadrature.tabulate_tensor(A, w, c);
   }
 
 };
@@ -8033,7 +8106,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "(dXa0[0, 1]/dxb0[0, 1])(dXa1[0, 1]/dxb0[0, 1]) | ((d/dXa0[0, 1])vi0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14][b0[0, 1]])*((d/dXa1[0, 1])vi1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14][b0[0, 1]])*dX(0) + -(dXa0[0, 1]/dxa1[0, 1]) | ((d/dXa0[0, 1])vi0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14][a1[0, 1]])*vi1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14][2]*dX(0) + (dXa0[0, 1]/dxa1[0, 1]) | vi0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14][2]*((d/dXa0[0, 1])vi1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14][a1[0, 1]])*dX(0)";
+    return "Form([Integral(Sum(Product(IndexSum(Indexed(ListTensor(Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 2, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 1), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 2, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 1), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), Indexed(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 2, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3}))), Sum(IndexSum(IndexSum(Product(Indexed(ComponentTensor(Indexed(ListTensor(Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 2, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 0), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 2, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 0), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(1), Index(2)), {Index(2): 2, Index(1): 2})), MultiIndex((Index(3), Index(4)), {Index(4): 2, Index(3): 2})), Indexed(ComponentTensor(Indexed(ListTensor(Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 2, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 1), MultiIndex((Index(5),), {Index(5): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 2, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 1), MultiIndex((Index(5),), {Index(5): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(6),), {Index(6): 2})), MultiIndex((Index(5), Index(6)), {Index(5): 2, Index(6): 2})), MultiIndex((Index(3), Index(4)), {Index(4): 2, Index(3): 2}))), MultiIndex((Index(3),), {Index(3): 2})), MultiIndex((Index(4),), {Index(4): 2})), Product(IntValue(-1, (), (), {}), Product(IndexSum(Indexed(ListTensor(Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 2, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 0), MultiIndex((Index(7),), {Index(7): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 2, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 0), MultiIndex((Index(7),), {Index(7): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(7),), {Index(7): 2})), MultiIndex((Index(7),), {Index(7): 2})), Indexed(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 2, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 1), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3})))))), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)
@@ -14162,18 +14235,18 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class StokesLinearForm_cell_integral_0: public ufc::cell_integral
+class StokesLinearForm_cell_integral_0_quadrature: public ufc::cell_integral
 {
 public:
 
   /// Constructor
-  StokesLinearForm_cell_integral_0() : ufc::cell_integral()
+  StokesLinearForm_cell_integral_0_quadrature() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~StokesLinearForm_cell_integral_0()
+  virtual ~StokesLinearForm_cell_integral_0_quadrature()
   {
     // Do nothing
   }
@@ -14200,53 +14273,134 @@ public:
     // Set scale factor
     const double det = std::abs(detJ);
     
-    // Number of operations to compute element tensor = 96
-    // Compute coefficients
-    const double c0_0_0_0 = w[0][0];
-    const double c0_0_0_1 = w[0][1];
-    const double c0_0_0_2 = w[0][2];
-    const double c0_0_0_3 = w[0][3];
-    const double c0_0_0_4 = w[0][4];
-    const double c0_0_0_5 = w[0][5];
-    const double c0_0_0_6 = w[0][6];
-    const double c0_0_0_7 = w[0][7];
-    const double c0_0_0_8 = w[0][8];
-    const double c0_0_0_9 = w[0][9];
-    const double c0_0_0_10 = w[0][10];
-    const double c0_0_0_11 = w[0][11];
     
-    // Compute geometry tensors
-    // Number of operations to compute decalrations = 12
-    const double G0_0 = det*c0_0_0_0;
-    const double G0_1 = det*c0_0_0_1;
-    const double G0_2 = det*c0_0_0_2;
-    const double G0_3 = det*c0_0_0_3;
-    const double G0_4 = det*c0_0_0_4;
-    const double G0_5 = det*c0_0_0_5;
-    const double G0_6 = det*c0_0_0_6;
-    const double G0_7 = det*c0_0_0_7;
-    const double G0_8 = det*c0_0_0_8;
-    const double G0_9 = det*c0_0_0_9;
-    const double G0_10 = det*c0_0_0_10;
-    const double G0_11 = det*c0_0_0_11;
+    // Array of quadrature weights
+    const static double W9[9] = {0.0558144205, 0.0636780851, 0.0193963833, 0.0893030728, 0.101884936, 0.0310342133, 0.0558144205, 0.0636780851, 0.0193963833};
     
-    // Compute element tensor
-    // Number of operations to compute tensor = 84
-    A[0] = 0.0166666667*G0_0 - 0.00277777778*G0_1 - 0.00277777778*G0_2 - 0.0111111111*G0_3;
-    A[1] = -0.00277777778*G0_0 + 0.0166666667*G0_1 - 0.00277777778*G0_2 - 0.0111111111*G0_4;
-    A[2] = -0.00277777778*G0_0 - 0.00277777778*G0_1 + 0.0166666667*G0_2 - 0.0111111111*G0_5;
-    A[3] = -0.0111111111*G0_0 + 0.0888888889*G0_3 + 0.0444444444*G0_4 + 0.0444444444*G0_5;
-    A[4] = -0.0111111111*G0_1 + 0.0444444444*G0_3 + 0.0888888889*G0_4 + 0.0444444444*G0_5;
-    A[5] = -0.0111111111*G0_2 + 0.0444444444*G0_3 + 0.0444444444*G0_4 + 0.0888888889*G0_5;
-    A[6] = 0.0166666667*G0_6 - 0.00277777778*G0_7 - 0.00277777778*G0_8 - 0.0111111111*G0_9;
-    A[7] = -0.00277777778*G0_6 + 0.0166666667*G0_7 - 0.00277777778*G0_8 - 0.0111111111*G0_10;
-    A[8] = -0.00277777778*G0_6 - 0.00277777778*G0_7 + 0.0166666667*G0_8 - 0.0111111111*G0_11;
-    A[9] = -0.0111111111*G0_6 + 0.0888888889*G0_9 + 0.0444444444*G0_10 + 0.0444444444*G0_11;
-    A[10] = -0.0111111111*G0_7 + 0.0444444444*G0_9 + 0.0888888889*G0_10 + 0.0444444444*G0_11;
-    A[11] = -0.0111111111*G0_8 + 0.0444444444*G0_9 + 0.0444444444*G0_10 + 0.0888888889*G0_11;
+    
+    const static double FE1_C0[9][12] = \
+    {{0.499278833, -0.0816158216, -0.0728923064, 0.0363981898, 0.286562342, 0.332268763, 0, 0, 0, 0, 0, 0},
+    {0.0251290591, -0.0576951799, -0.0741406383, 0.109006742, 0.858208264, 0.139491754, 0, 0, 0, 0, 0, 0},
+    {-0.117413197, -0.0227857341, 0.453155394, 0.0753983311, 0.593609805, 0.0180354017, 0, 0, 0, 0, 0, 0},
+    {-0.0403700665, -0.0403700665, -0.0728923064, 0.161480266, 0.161480266, 0.830671908, 0, 0, 0, 0, 0, 0},
+    {-0.120901876, -0.120901876, -0.0741406383, 0.483607503, 0.483607503, 0.348729384, 0, 0, 0, 0, 0, 0},
+    {-0.083626017, -0.083626017, 0.453155394, 0.334504068, 0.334504068, 0.0450885042, 0, 0, 0, 0, 0, 0},
+    {-0.0816158216, 0.499278833, -0.0728923064, 0.286562342, 0.0363981898, 0.332268763, 0, 0, 0, 0, 0, 0},
+    {-0.0576951799, 0.0251290591, -0.0741406383, 0.858208264, 0.109006742, 0.139491754, 0, 0, 0, 0, 0, 0},
+    {-0.0227857341, -0.117413197, 0.453155394, 0.593609805, 0.0753983311, 0.0180354017, 0, 0, 0, 0, 0, 0}};
+    
+    const static double FE1_C1[9][12] = \
+    {{0, 0, 0, 0, 0, 0, 0.499278833, -0.0816158216, -0.0728923064, 0.0363981898, 0.286562342, 0.332268763},
+    {0, 0, 0, 0, 0, 0, 0.0251290591, -0.0576951799, -0.0741406383, 0.109006742, 0.858208264, 0.139491754},
+    {0, 0, 0, 0, 0, 0, -0.117413197, -0.0227857341, 0.453155394, 0.0753983311, 0.593609805, 0.0180354017},
+    {0, 0, 0, 0, 0, 0, -0.0403700665, -0.0403700665, -0.0728923064, 0.161480266, 0.161480266, 0.830671908},
+    {0, 0, 0, 0, 0, 0, -0.120901876, -0.120901876, -0.0741406383, 0.483607503, 0.483607503, 0.348729384},
+    {0, 0, 0, 0, 0, 0, -0.083626017, -0.083626017, 0.453155394, 0.334504068, 0.334504068, 0.0450885042},
+    {0, 0, 0, 0, 0, 0, -0.0816158216, 0.499278833, -0.0728923064, 0.286562342, 0.0363981898, 0.332268763},
+    {0, 0, 0, 0, 0, 0, -0.0576951799, 0.0251290591, -0.0741406383, 0.858208264, 0.109006742, 0.139491754},
+    {0, 0, 0, 0, 0, 0, -0.0227857341, -0.117413197, 0.453155394, 0.593609805, 0.0753983311, 0.0180354017}};
+    
+    const static double FE0_C1[9][15] = \
+    {{0, 0, 0, 0, 0, 0, 0.499278833, -0.0816158216, -0.0728923064, 0.0363981898, 0.286562342, 0.332268763, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0.0251290591, -0.0576951799, -0.0741406383, 0.109006742, 0.858208264, 0.139491754, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, -0.117413197, -0.0227857341, 0.453155394, 0.0753983311, 0.593609805, 0.0180354017, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, -0.0403700665, -0.0403700665, -0.0728923064, 0.161480266, 0.161480266, 0.830671908, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, -0.120901876, -0.120901876, -0.0741406383, 0.483607503, 0.483607503, 0.348729384, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, -0.083626017, -0.083626017, 0.453155394, 0.334504068, 0.334504068, 0.0450885042, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, -0.0816158216, 0.499278833, -0.0728923064, 0.286562342, 0.0363981898, 0.332268763, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, -0.0576951799, 0.0251290591, -0.0741406383, 0.858208264, 0.109006742, 0.139491754, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, -0.0227857341, -0.117413197, 0.453155394, 0.593609805, 0.0753983311, 0.0180354017, 0, 0, 0}};
+    
+    const static double FE0_C0[9][15] = \
+    {{0.499278833, -0.0816158216, -0.0728923064, 0.0363981898, 0.286562342, 0.332268763, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0.0251290591, -0.0576951799, -0.0741406383, 0.109006742, 0.858208264, 0.139491754, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {-0.117413197, -0.0227857341, 0.453155394, 0.0753983311, 0.593609805, 0.0180354017, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {-0.0403700665, -0.0403700665, -0.0728923064, 0.161480266, 0.161480266, 0.830671908, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {-0.120901876, -0.120901876, -0.0741406383, 0.483607503, 0.483607503, 0.348729384, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {-0.083626017, -0.083626017, 0.453155394, 0.334504068, 0.334504068, 0.0450885042, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {-0.0816158216, 0.499278833, -0.0728923064, 0.286562342, 0.0363981898, 0.332268763, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {-0.0576951799, 0.0251290591, -0.0741406383, 0.858208264, 0.109006742, 0.139491754, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {-0.0227857341, -0.117413197, 0.453155394, 0.593609805, 0.0753983311, 0.0180354017, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
+    
+    // Compute element tensor using UFL quadrature representation
+    // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
+    // Total number of operations to compute element tensor: 1242
+    
+    // Loop quadrature points for integral
+    // Number of operations to compute element tensor for following IP loop = 1242
+    for (unsigned int ip = 0; ip < 9; ip++)
+    {
+      
+      // Function declarations
+      double F0 = 0;
+      double F1 = 0;
+      
+      // Total number of operations to compute function values = 48
+      for (unsigned int r = 0; r < 12; r++)
+      {
+        F0 += FE1_C0[ip][r]*w[0][r];
+        F1 += FE1_C1[ip][r]*w[0][r];
+      }// end loop over 'r'
+      
+      // Number of operations for primary indices = 90
+      for (unsigned int j = 0; j < 15; j++)
+      {
+        // Number of operations to compute entry = 6
+        A[j] += (FE0_C0[ip][j]*F0 + FE0_C1[ip][j]*F1)*W9[ip]*det;
+      }// end loop over 'j'
+    }// end loop over 'ip'
+  }
+
+};
+
+/// This class defines the interface for the tabulation of the cell
+/// tensor corresponding to the local contribution to a form from
+/// the integral over a cell.
+
+class StokesLinearForm_cell_integral_0: public ufc::cell_integral
+{
+private:
+
+  StokesLinearForm_cell_integral_0_quadrature integral_0_quadrature;
+
+public:
+
+  /// Constructor
+  StokesLinearForm_cell_integral_0() : ufc::cell_integral()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~StokesLinearForm_cell_integral_0()
+  {
+    // Do nothing
+  }
+
+  /// Tabulate the tensor for the contribution from a local cell
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c) const
+  {
+    // Reset values of the element tensor block
+    A[0] = 0;
+    A[1] = 0;
+    A[2] = 0;
+    A[3] = 0;
+    A[4] = 0;
+    A[5] = 0;
+    A[6] = 0;
+    A[7] = 0;
+    A[8] = 0;
+    A[9] = 0;
+    A[10] = 0;
+    A[11] = 0;
     A[12] = 0;
     A[13] = 0;
     A[14] = 0;
+    
+    // Add all contributions to element tensor
+    integral_0_quadrature.tabulate_tensor(A, w, c);
   }
 
 };
@@ -14285,7 +14439,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "w0_a0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] | vi0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14][b0[0, 1]]*va0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][b0[0, 1]]*dX(0)";
+    return "Form([Integral(IndexSum(Product(Indexed(Function(VectorElement('Lagrange', Cell('triangle', 1), 2, 2), 0), MultiIndex((Index(0),), {Index(0): 2})), Indexed(ListTensor(Indexed(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 2, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(0),), {FixedIndex(0): 3})), Indexed(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 2, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(1),), {FixedIndex(1): 3}))), MultiIndex((Index(0),), {Index(0): 2}))), MultiIndex((Index(0),), {Index(0): 2})), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)
