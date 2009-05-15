@@ -10,18 +10,18 @@
 
 /// This class defines the interface for a finite element.
 
-class MixedMixedElement_finite_element_0_0_0: public ufc::finite_element
+class mixedmixedelement_0_finite_element_0_0_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  MixedMixedElement_finite_element_0_0_0() : ufc::finite_element()
+  mixedmixedelement_0_finite_element_0_0_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~MixedMixedElement_finite_element_0_0_0()
+  virtual ~mixedmixedelement_0_finite_element_0_0_0()
   {
     // Do nothing
   }
@@ -537,25 +537,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new MixedMixedElement_finite_element_0_0_0();
+    return new mixedmixedelement_0_finite_element_0_0_0();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class MixedMixedElement_finite_element_0_0_1: public ufc::finite_element
+class mixedmixedelement_0_finite_element_0_0_1: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  MixedMixedElement_finite_element_0_0_1() : ufc::finite_element()
+  mixedmixedelement_0_finite_element_0_0_1() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~MixedMixedElement_finite_element_0_0_1()
+  virtual ~mixedmixedelement_0_finite_element_0_0_1()
   {
     // Do nothing
   }
@@ -1071,25 +1071,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new MixedMixedElement_finite_element_0_0_1();
+    return new mixedmixedelement_0_finite_element_0_0_1();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class MixedMixedElement_finite_element_0_0: public ufc::finite_element
+class mixedmixedelement_0_finite_element_0_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  MixedMixedElement_finite_element_0_0() : ufc::finite_element()
+  mixedmixedelement_0_finite_element_0_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~MixedMixedElement_finite_element_0_0()
+  virtual ~mixedmixedelement_0_finite_element_0_0()
   {
     // Do nothing
   }
@@ -1880,13 +1880,13 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new MixedMixedElement_finite_element_0_0_0();
+      return new mixedmixedelement_0_finite_element_0_0_0();
       break;
     case 1:
-      return new MixedMixedElement_finite_element_0_0_1();
+      return new mixedmixedelement_0_finite_element_0_0_1();
       break;
     }
     return 0;
@@ -1896,18 +1896,18 @@ public:
 
 /// This class defines the interface for a finite element.
 
-class MixedMixedElement_finite_element_0_1_0: public ufc::finite_element
+class mixedmixedelement_0_finite_element_0_1_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  MixedMixedElement_finite_element_0_1_0() : ufc::finite_element()
+  mixedmixedelement_0_finite_element_0_1_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~MixedMixedElement_finite_element_0_1_0()
+  virtual ~mixedmixedelement_0_finite_element_0_1_0()
   {
     // Do nothing
   }
@@ -2423,25 +2423,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new MixedMixedElement_finite_element_0_1_0();
+    return new mixedmixedelement_0_finite_element_0_1_0();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class MixedMixedElement_finite_element_0_1_1: public ufc::finite_element
+class mixedmixedelement_0_finite_element_0_1_1: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  MixedMixedElement_finite_element_0_1_1() : ufc::finite_element()
+  mixedmixedelement_0_finite_element_0_1_1() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~MixedMixedElement_finite_element_0_1_1()
+  virtual ~mixedmixedelement_0_finite_element_0_1_1()
   {
     // Do nothing
   }
@@ -2957,25 +2957,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new MixedMixedElement_finite_element_0_1_1();
+    return new mixedmixedelement_0_finite_element_0_1_1();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class MixedMixedElement_finite_element_0_1: public ufc::finite_element
+class mixedmixedelement_0_finite_element_0_1: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  MixedMixedElement_finite_element_0_1() : ufc::finite_element()
+  mixedmixedelement_0_finite_element_0_1() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~MixedMixedElement_finite_element_0_1()
+  virtual ~mixedmixedelement_0_finite_element_0_1()
   {
     // Do nothing
   }
@@ -3766,13 +3766,13 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new MixedMixedElement_finite_element_0_1_0();
+      return new mixedmixedelement_0_finite_element_0_1_0();
       break;
     case 1:
-      return new MixedMixedElement_finite_element_0_1_1();
+      return new mixedmixedelement_0_finite_element_0_1_1();
       break;
     }
     return 0;
@@ -3782,18 +3782,18 @@ public:
 
 /// This class defines the interface for a finite element.
 
-class MixedMixedElement_finite_element_0: public ufc::finite_element
+class mixedmixedelement_0_finite_element_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  MixedMixedElement_finite_element_0() : ufc::finite_element()
+  mixedmixedelement_0_finite_element_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~MixedMixedElement_finite_element_0()
+  virtual ~mixedmixedelement_0_finite_element_0()
   {
     // Do nothing
   }
@@ -5118,13 +5118,13 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new MixedMixedElement_finite_element_0_0();
+      return new mixedmixedelement_0_finite_element_0_0();
       break;
     case 1:
-      return new MixedMixedElement_finite_element_0_1();
+      return new mixedmixedelement_0_finite_element_0_1();
       break;
     }
     return 0;
@@ -5135,7 +5135,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class MixedMixedElement_dof_map_0_0_0: public ufc::dof_map
+class mixedmixedelement_0_dof_map_0_0_0: public ufc::dof_map
 {
 private:
 
@@ -5144,13 +5144,13 @@ private:
 public:
 
   /// Constructor
-  MixedMixedElement_dof_map_0_0_0() : ufc::dof_map()
+  mixedmixedelement_0_dof_map_0_0_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~MixedMixedElement_dof_map_0_0_0()
+  virtual ~mixedmixedelement_0_dof_map_0_0_0()
   {
     // Do nothing
   }
@@ -5164,7 +5164,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -5258,7 +5258,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -5324,7 +5324,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new MixedMixedElement_dof_map_0_0_0();
+    return new mixedmixedelement_0_dof_map_0_0_0();
   }
 
 };
@@ -5332,7 +5332,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class MixedMixedElement_dof_map_0_0_1: public ufc::dof_map
+class mixedmixedelement_0_dof_map_0_0_1: public ufc::dof_map
 {
 private:
 
@@ -5341,13 +5341,13 @@ private:
 public:
 
   /// Constructor
-  MixedMixedElement_dof_map_0_0_1() : ufc::dof_map()
+  mixedmixedelement_0_dof_map_0_0_1() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~MixedMixedElement_dof_map_0_0_1()
+  virtual ~mixedmixedelement_0_dof_map_0_0_1()
   {
     // Do nothing
   }
@@ -5361,7 +5361,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -5455,7 +5455,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -5521,7 +5521,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new MixedMixedElement_dof_map_0_0_1();
+    return new mixedmixedelement_0_dof_map_0_0_1();
   }
 
 };
@@ -5529,7 +5529,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class MixedMixedElement_dof_map_0_0: public ufc::dof_map
+class mixedmixedelement_0_dof_map_0_0: public ufc::dof_map
 {
 private:
 
@@ -5538,13 +5538,13 @@ private:
 public:
 
   /// Constructor
-  MixedMixedElement_dof_map_0_0() : ufc::dof_map()
+  mixedmixedelement_0_dof_map_0_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~MixedMixedElement_dof_map_0_0()
+  virtual ~mixedmixedelement_0_dof_map_0_0()
   {
     // Do nothing
   }
@@ -5558,7 +5558,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -5665,7 +5665,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -5763,13 +5763,13 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new MixedMixedElement_dof_map_0_0_0();
+      return new mixedmixedelement_0_dof_map_0_0_0();
       break;
     case 1:
-      return new MixedMixedElement_dof_map_0_0_1();
+      return new mixedmixedelement_0_dof_map_0_0_1();
       break;
     }
     return 0;
@@ -5780,7 +5780,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class MixedMixedElement_dof_map_0_1_0: public ufc::dof_map
+class mixedmixedelement_0_dof_map_0_1_0: public ufc::dof_map
 {
 private:
 
@@ -5789,13 +5789,13 @@ private:
 public:
 
   /// Constructor
-  MixedMixedElement_dof_map_0_1_0() : ufc::dof_map()
+  mixedmixedelement_0_dof_map_0_1_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~MixedMixedElement_dof_map_0_1_0()
+  virtual ~mixedmixedelement_0_dof_map_0_1_0()
   {
     // Do nothing
   }
@@ -5809,7 +5809,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -5903,7 +5903,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -5969,7 +5969,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new MixedMixedElement_dof_map_0_1_0();
+    return new mixedmixedelement_0_dof_map_0_1_0();
   }
 
 };
@@ -5977,7 +5977,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class MixedMixedElement_dof_map_0_1_1: public ufc::dof_map
+class mixedmixedelement_0_dof_map_0_1_1: public ufc::dof_map
 {
 private:
 
@@ -5986,13 +5986,13 @@ private:
 public:
 
   /// Constructor
-  MixedMixedElement_dof_map_0_1_1() : ufc::dof_map()
+  mixedmixedelement_0_dof_map_0_1_1() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~MixedMixedElement_dof_map_0_1_1()
+  virtual ~mixedmixedelement_0_dof_map_0_1_1()
   {
     // Do nothing
   }
@@ -6006,7 +6006,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -6100,7 +6100,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -6166,7 +6166,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new MixedMixedElement_dof_map_0_1_1();
+    return new mixedmixedelement_0_dof_map_0_1_1();
   }
 
 };
@@ -6174,7 +6174,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class MixedMixedElement_dof_map_0_1: public ufc::dof_map
+class mixedmixedelement_0_dof_map_0_1: public ufc::dof_map
 {
 private:
 
@@ -6183,13 +6183,13 @@ private:
 public:
 
   /// Constructor
-  MixedMixedElement_dof_map_0_1() : ufc::dof_map()
+  mixedmixedelement_0_dof_map_0_1() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~MixedMixedElement_dof_map_0_1()
+  virtual ~mixedmixedelement_0_dof_map_0_1()
   {
     // Do nothing
   }
@@ -6203,7 +6203,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -6310,7 +6310,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -6408,13 +6408,13 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new MixedMixedElement_dof_map_0_1_0();
+      return new mixedmixedelement_0_dof_map_0_1_0();
       break;
     case 1:
-      return new MixedMixedElement_dof_map_0_1_1();
+      return new mixedmixedelement_0_dof_map_0_1_1();
       break;
     }
     return 0;
@@ -6425,7 +6425,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class MixedMixedElement_dof_map_0: public ufc::dof_map
+class mixedmixedelement_0_dof_map_0: public ufc::dof_map
 {
 private:
 
@@ -6434,13 +6434,13 @@ private:
 public:
 
   /// Constructor
-  MixedMixedElement_dof_map_0() : ufc::dof_map()
+  mixedmixedelement_0_dof_map_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~MixedMixedElement_dof_map_0()
+  virtual ~mixedmixedelement_0_dof_map_0()
   {
     // Do nothing
   }
@@ -6454,7 +6454,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -6587,7 +6587,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -6749,13 +6749,13 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new MixedMixedElement_dof_map_0_0();
+      return new mixedmixedelement_0_dof_map_0_0();
       break;
     case 1:
-      return new MixedMixedElement_dof_map_0_1();
+      return new mixedmixedelement_0_dof_map_0_1();
       break;
     }
     return 0;
@@ -6778,18 +6778,18 @@ public:
 /// sequence of basis functions of Vj and w1, w2, ..., wn are given
 /// fixed functions (coefficients).
 
-class MixedMixedElement: public ufc::form
+class mixedmixedelement_form_0: public ufc::form
 {
 public:
 
   /// Constructor
-  MixedMixedElement() : ufc::form()
+  mixedmixedelement_form_0() : ufc::form()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~MixedMixedElement()
+  virtual ~mixedmixedelement_form_0()
   {
     // Do nothing
   }

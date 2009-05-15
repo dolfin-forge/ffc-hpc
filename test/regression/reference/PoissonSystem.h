@@ -10,18 +10,18 @@
 
 /// This class defines the interface for a finite element.
 
-class PoissonSystemBilinearForm_finite_element_0_0: public ufc::finite_element
+class poissonsystem_0_finite_element_0_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  PoissonSystemBilinearForm_finite_element_0_0() : ufc::finite_element()
+  poissonsystem_0_finite_element_0_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~PoissonSystemBilinearForm_finite_element_0_0()
+  virtual ~poissonsystem_0_finite_element_0_0()
   {
     // Do nothing
   }
@@ -424,25 +424,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new PoissonSystemBilinearForm_finite_element_0_0();
+    return new poissonsystem_0_finite_element_0_0();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class PoissonSystemBilinearForm_finite_element_0_1: public ufc::finite_element
+class poissonsystem_0_finite_element_0_1: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  PoissonSystemBilinearForm_finite_element_0_1() : ufc::finite_element()
+  poissonsystem_0_finite_element_0_1() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~PoissonSystemBilinearForm_finite_element_0_1()
+  virtual ~poissonsystem_0_finite_element_0_1()
   {
     // Do nothing
   }
@@ -845,25 +845,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new PoissonSystemBilinearForm_finite_element_0_1();
+    return new poissonsystem_0_finite_element_0_1();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class PoissonSystemBilinearForm_finite_element_0: public ufc::finite_element
+class poissonsystem_0_finite_element_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  PoissonSystemBilinearForm_finite_element_0() : ufc::finite_element()
+  poissonsystem_0_finite_element_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~PoissonSystemBilinearForm_finite_element_0()
+  virtual ~poissonsystem_0_finite_element_0()
   {
     // Do nothing
   }
@@ -1428,13 +1428,13 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new PoissonSystemBilinearForm_finite_element_0_0();
+      return new poissonsystem_0_finite_element_0_0();
       break;
     case 1:
-      return new PoissonSystemBilinearForm_finite_element_0_1();
+      return new poissonsystem_0_finite_element_0_1();
       break;
     }
     return 0;
@@ -1444,18 +1444,18 @@ public:
 
 /// This class defines the interface for a finite element.
 
-class PoissonSystemBilinearForm_finite_element_1_0: public ufc::finite_element
+class poissonsystem_0_finite_element_1_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  PoissonSystemBilinearForm_finite_element_1_0() : ufc::finite_element()
+  poissonsystem_0_finite_element_1_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~PoissonSystemBilinearForm_finite_element_1_0()
+  virtual ~poissonsystem_0_finite_element_1_0()
   {
     // Do nothing
   }
@@ -1858,25 +1858,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new PoissonSystemBilinearForm_finite_element_1_0();
+    return new poissonsystem_0_finite_element_1_0();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class PoissonSystemBilinearForm_finite_element_1_1: public ufc::finite_element
+class poissonsystem_0_finite_element_1_1: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  PoissonSystemBilinearForm_finite_element_1_1() : ufc::finite_element()
+  poissonsystem_0_finite_element_1_1() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~PoissonSystemBilinearForm_finite_element_1_1()
+  virtual ~poissonsystem_0_finite_element_1_1()
   {
     // Do nothing
   }
@@ -2279,25 +2279,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new PoissonSystemBilinearForm_finite_element_1_1();
+    return new poissonsystem_0_finite_element_1_1();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class PoissonSystemBilinearForm_finite_element_1: public ufc::finite_element
+class poissonsystem_0_finite_element_1: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  PoissonSystemBilinearForm_finite_element_1() : ufc::finite_element()
+  poissonsystem_0_finite_element_1() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~PoissonSystemBilinearForm_finite_element_1()
+  virtual ~poissonsystem_0_finite_element_1()
   {
     // Do nothing
   }
@@ -2862,13 +2862,13 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new PoissonSystemBilinearForm_finite_element_1_0();
+      return new poissonsystem_0_finite_element_1_0();
       break;
     case 1:
-      return new PoissonSystemBilinearForm_finite_element_1_1();
+      return new poissonsystem_0_finite_element_1_1();
       break;
     }
     return 0;
@@ -2879,7 +2879,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class PoissonSystemBilinearForm_dof_map_0_0: public ufc::dof_map
+class poissonsystem_0_dof_map_0_0: public ufc::dof_map
 {
 private:
 
@@ -2888,13 +2888,13 @@ private:
 public:
 
   /// Constructor
-  PoissonSystemBilinearForm_dof_map_0_0() : ufc::dof_map()
+  poissonsystem_0_dof_map_0_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~PoissonSystemBilinearForm_dof_map_0_0()
+  virtual ~poissonsystem_0_dof_map_0_0()
   {
     // Do nothing
   }
@@ -2908,7 +2908,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -2993,7 +2993,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -3039,7 +3039,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new PoissonSystemBilinearForm_dof_map_0_0();
+    return new poissonsystem_0_dof_map_0_0();
   }
 
 };
@@ -3047,7 +3047,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class PoissonSystemBilinearForm_dof_map_0_1: public ufc::dof_map
+class poissonsystem_0_dof_map_0_1: public ufc::dof_map
 {
 private:
 
@@ -3056,13 +3056,13 @@ private:
 public:
 
   /// Constructor
-  PoissonSystemBilinearForm_dof_map_0_1() : ufc::dof_map()
+  poissonsystem_0_dof_map_0_1() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~PoissonSystemBilinearForm_dof_map_0_1()
+  virtual ~poissonsystem_0_dof_map_0_1()
   {
     // Do nothing
   }
@@ -3076,7 +3076,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -3161,7 +3161,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -3207,7 +3207,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new PoissonSystemBilinearForm_dof_map_0_1();
+    return new poissonsystem_0_dof_map_0_1();
   }
 
 };
@@ -3215,7 +3215,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class PoissonSystemBilinearForm_dof_map_0: public ufc::dof_map
+class poissonsystem_0_dof_map_0: public ufc::dof_map
 {
 private:
 
@@ -3224,13 +3224,13 @@ private:
 public:
 
   /// Constructor
-  PoissonSystemBilinearForm_dof_map_0() : ufc::dof_map()
+  poissonsystem_0_dof_map_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~PoissonSystemBilinearForm_dof_map_0()
+  virtual ~poissonsystem_0_dof_map_0()
   {
     // Do nothing
   }
@@ -3244,7 +3244,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -3333,7 +3333,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -3391,13 +3391,13 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new PoissonSystemBilinearForm_dof_map_0_0();
+      return new poissonsystem_0_dof_map_0_0();
       break;
     case 1:
-      return new PoissonSystemBilinearForm_dof_map_0_1();
+      return new poissonsystem_0_dof_map_0_1();
       break;
     }
     return 0;
@@ -3408,7 +3408,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class PoissonSystemBilinearForm_dof_map_1_0: public ufc::dof_map
+class poissonsystem_0_dof_map_1_0: public ufc::dof_map
 {
 private:
 
@@ -3417,13 +3417,13 @@ private:
 public:
 
   /// Constructor
-  PoissonSystemBilinearForm_dof_map_1_0() : ufc::dof_map()
+  poissonsystem_0_dof_map_1_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~PoissonSystemBilinearForm_dof_map_1_0()
+  virtual ~poissonsystem_0_dof_map_1_0()
   {
     // Do nothing
   }
@@ -3437,7 +3437,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -3522,7 +3522,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -3568,7 +3568,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new PoissonSystemBilinearForm_dof_map_1_0();
+    return new poissonsystem_0_dof_map_1_0();
   }
 
 };
@@ -3576,7 +3576,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class PoissonSystemBilinearForm_dof_map_1_1: public ufc::dof_map
+class poissonsystem_0_dof_map_1_1: public ufc::dof_map
 {
 private:
 
@@ -3585,13 +3585,13 @@ private:
 public:
 
   /// Constructor
-  PoissonSystemBilinearForm_dof_map_1_1() : ufc::dof_map()
+  poissonsystem_0_dof_map_1_1() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~PoissonSystemBilinearForm_dof_map_1_1()
+  virtual ~poissonsystem_0_dof_map_1_1()
   {
     // Do nothing
   }
@@ -3605,7 +3605,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -3690,7 +3690,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -3736,7 +3736,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new PoissonSystemBilinearForm_dof_map_1_1();
+    return new poissonsystem_0_dof_map_1_1();
   }
 
 };
@@ -3744,7 +3744,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class PoissonSystemBilinearForm_dof_map_1: public ufc::dof_map
+class poissonsystem_0_dof_map_1: public ufc::dof_map
 {
 private:
 
@@ -3753,13 +3753,13 @@ private:
 public:
 
   /// Constructor
-  PoissonSystemBilinearForm_dof_map_1() : ufc::dof_map()
+  poissonsystem_0_dof_map_1() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~PoissonSystemBilinearForm_dof_map_1()
+  virtual ~poissonsystem_0_dof_map_1()
   {
     // Do nothing
   }
@@ -3773,7 +3773,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -3862,7 +3862,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -3920,13 +3920,13 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new PoissonSystemBilinearForm_dof_map_1_0();
+      return new poissonsystem_0_dof_map_1_0();
       break;
     case 1:
-      return new PoissonSystemBilinearForm_dof_map_1_1();
+      return new poissonsystem_0_dof_map_1_1();
       break;
     }
     return 0;
@@ -3938,18 +3938,18 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class PoissonSystemBilinearForm_cell_integral_0_quadrature: public ufc::cell_integral
+class poissonsystem_0_cell_integral_0_quadrature: public ufc::cell_integral
 {
 public:
 
   /// Constructor
-  PoissonSystemBilinearForm_cell_integral_0_quadrature() : ufc::cell_integral()
+  poissonsystem_0_cell_integral_0_quadrature() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~PoissonSystemBilinearForm_cell_integral_0_quadrature()
+  virtual ~poissonsystem_0_cell_integral_0_quadrature()
   {
     // Do nothing
   }
@@ -4022,22 +4022,22 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class PoissonSystemBilinearForm_cell_integral_0: public ufc::cell_integral
+class poissonsystem_0_cell_integral_0: public ufc::cell_integral
 {
 private:
 
-  PoissonSystemBilinearForm_cell_integral_0_quadrature integral_0_quadrature;
+  poissonsystem_0_cell_integral_0_quadrature integral_0_quadrature;
 
 public:
 
   /// Constructor
-  PoissonSystemBilinearForm_cell_integral_0() : ufc::cell_integral()
+  poissonsystem_0_cell_integral_0() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~PoissonSystemBilinearForm_cell_integral_0()
+  virtual ~poissonsystem_0_cell_integral_0()
   {
     // Do nothing
   }
@@ -4106,18 +4106,18 @@ public:
 /// sequence of basis functions of Vj and w1, w2, ..., wn are given
 /// fixed functions (coefficients).
 
-class PoissonSystemBilinearForm: public ufc::form
+class poissonsystem_form_0: public ufc::form
 {
 public:
 
   /// Constructor
-  PoissonSystemBilinearForm() : ufc::form()
+  poissonsystem_form_0() : ufc::form()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~PoissonSystemBilinearForm()
+  virtual ~poissonsystem_form_0()
   {
     // Do nothing
   }
@@ -4161,13 +4161,13 @@ public:
   /// Create a new finite element for argument function i
   virtual ufc::finite_element* create_finite_element(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new PoissonSystemBilinearForm_finite_element_0();
+      return new poissonsystem_0_finite_element_0();
       break;
     case 1:
-      return new PoissonSystemBilinearForm_finite_element_1();
+      return new poissonsystem_0_finite_element_1();
       break;
     }
     return 0;
@@ -4176,13 +4176,13 @@ public:
   /// Create a new dof map for argument function i
   virtual ufc::dof_map* create_dof_map(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new PoissonSystemBilinearForm_dof_map_0();
+      return new poissonsystem_0_dof_map_0();
       break;
     case 1:
-      return new PoissonSystemBilinearForm_dof_map_1();
+      return new poissonsystem_0_dof_map_1();
       break;
     }
     return 0;
@@ -4191,7 +4191,7 @@ public:
   /// Create a new cell integral on sub domain i
   virtual ufc::cell_integral* create_cell_integral(unsigned int i) const
   {
-    return new PoissonSystemBilinearForm_cell_integral_0();
+    return new poissonsystem_0_cell_integral_0();
   }
 
   /// Create a new exterior facet integral on sub domain i
@@ -4210,18 +4210,18 @@ public:
 
 /// This class defines the interface for a finite element.
 
-class PoissonSystemLinearForm_finite_element_0_0: public ufc::finite_element
+class poissonsystem_1_finite_element_0_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  PoissonSystemLinearForm_finite_element_0_0() : ufc::finite_element()
+  poissonsystem_1_finite_element_0_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~PoissonSystemLinearForm_finite_element_0_0()
+  virtual ~poissonsystem_1_finite_element_0_0()
   {
     // Do nothing
   }
@@ -4624,25 +4624,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new PoissonSystemLinearForm_finite_element_0_0();
+    return new poissonsystem_1_finite_element_0_0();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class PoissonSystemLinearForm_finite_element_0_1: public ufc::finite_element
+class poissonsystem_1_finite_element_0_1: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  PoissonSystemLinearForm_finite_element_0_1() : ufc::finite_element()
+  poissonsystem_1_finite_element_0_1() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~PoissonSystemLinearForm_finite_element_0_1()
+  virtual ~poissonsystem_1_finite_element_0_1()
   {
     // Do nothing
   }
@@ -5045,25 +5045,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new PoissonSystemLinearForm_finite_element_0_1();
+    return new poissonsystem_1_finite_element_0_1();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class PoissonSystemLinearForm_finite_element_0: public ufc::finite_element
+class poissonsystem_1_finite_element_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  PoissonSystemLinearForm_finite_element_0() : ufc::finite_element()
+  poissonsystem_1_finite_element_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~PoissonSystemLinearForm_finite_element_0()
+  virtual ~poissonsystem_1_finite_element_0()
   {
     // Do nothing
   }
@@ -5628,13 +5628,13 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new PoissonSystemLinearForm_finite_element_0_0();
+      return new poissonsystem_1_finite_element_0_0();
       break;
     case 1:
-      return new PoissonSystemLinearForm_finite_element_0_1();
+      return new poissonsystem_1_finite_element_0_1();
       break;
     }
     return 0;
@@ -5644,18 +5644,18 @@ public:
 
 /// This class defines the interface for a finite element.
 
-class PoissonSystemLinearForm_finite_element_1_0: public ufc::finite_element
+class poissonsystem_1_finite_element_1_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  PoissonSystemLinearForm_finite_element_1_0() : ufc::finite_element()
+  poissonsystem_1_finite_element_1_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~PoissonSystemLinearForm_finite_element_1_0()
+  virtual ~poissonsystem_1_finite_element_1_0()
   {
     // Do nothing
   }
@@ -6058,25 +6058,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new PoissonSystemLinearForm_finite_element_1_0();
+    return new poissonsystem_1_finite_element_1_0();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class PoissonSystemLinearForm_finite_element_1_1: public ufc::finite_element
+class poissonsystem_1_finite_element_1_1: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  PoissonSystemLinearForm_finite_element_1_1() : ufc::finite_element()
+  poissonsystem_1_finite_element_1_1() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~PoissonSystemLinearForm_finite_element_1_1()
+  virtual ~poissonsystem_1_finite_element_1_1()
   {
     // Do nothing
   }
@@ -6479,25 +6479,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new PoissonSystemLinearForm_finite_element_1_1();
+    return new poissonsystem_1_finite_element_1_1();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class PoissonSystemLinearForm_finite_element_1: public ufc::finite_element
+class poissonsystem_1_finite_element_1: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  PoissonSystemLinearForm_finite_element_1() : ufc::finite_element()
+  poissonsystem_1_finite_element_1() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~PoissonSystemLinearForm_finite_element_1()
+  virtual ~poissonsystem_1_finite_element_1()
   {
     // Do nothing
   }
@@ -7062,13 +7062,13 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new PoissonSystemLinearForm_finite_element_1_0();
+      return new poissonsystem_1_finite_element_1_0();
       break;
     case 1:
-      return new PoissonSystemLinearForm_finite_element_1_1();
+      return new poissonsystem_1_finite_element_1_1();
       break;
     }
     return 0;
@@ -7079,7 +7079,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class PoissonSystemLinearForm_dof_map_0_0: public ufc::dof_map
+class poissonsystem_1_dof_map_0_0: public ufc::dof_map
 {
 private:
 
@@ -7088,13 +7088,13 @@ private:
 public:
 
   /// Constructor
-  PoissonSystemLinearForm_dof_map_0_0() : ufc::dof_map()
+  poissonsystem_1_dof_map_0_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~PoissonSystemLinearForm_dof_map_0_0()
+  virtual ~poissonsystem_1_dof_map_0_0()
   {
     // Do nothing
   }
@@ -7108,7 +7108,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -7193,7 +7193,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -7239,7 +7239,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new PoissonSystemLinearForm_dof_map_0_0();
+    return new poissonsystem_1_dof_map_0_0();
   }
 
 };
@@ -7247,7 +7247,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class PoissonSystemLinearForm_dof_map_0_1: public ufc::dof_map
+class poissonsystem_1_dof_map_0_1: public ufc::dof_map
 {
 private:
 
@@ -7256,13 +7256,13 @@ private:
 public:
 
   /// Constructor
-  PoissonSystemLinearForm_dof_map_0_1() : ufc::dof_map()
+  poissonsystem_1_dof_map_0_1() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~PoissonSystemLinearForm_dof_map_0_1()
+  virtual ~poissonsystem_1_dof_map_0_1()
   {
     // Do nothing
   }
@@ -7276,7 +7276,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -7361,7 +7361,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -7407,7 +7407,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new PoissonSystemLinearForm_dof_map_0_1();
+    return new poissonsystem_1_dof_map_0_1();
   }
 
 };
@@ -7415,7 +7415,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class PoissonSystemLinearForm_dof_map_0: public ufc::dof_map
+class poissonsystem_1_dof_map_0: public ufc::dof_map
 {
 private:
 
@@ -7424,13 +7424,13 @@ private:
 public:
 
   /// Constructor
-  PoissonSystemLinearForm_dof_map_0() : ufc::dof_map()
+  poissonsystem_1_dof_map_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~PoissonSystemLinearForm_dof_map_0()
+  virtual ~poissonsystem_1_dof_map_0()
   {
     // Do nothing
   }
@@ -7444,7 +7444,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -7533,7 +7533,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -7591,13 +7591,13 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new PoissonSystemLinearForm_dof_map_0_0();
+      return new poissonsystem_1_dof_map_0_0();
       break;
     case 1:
-      return new PoissonSystemLinearForm_dof_map_0_1();
+      return new poissonsystem_1_dof_map_0_1();
       break;
     }
     return 0;
@@ -7608,7 +7608,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class PoissonSystemLinearForm_dof_map_1_0: public ufc::dof_map
+class poissonsystem_1_dof_map_1_0: public ufc::dof_map
 {
 private:
 
@@ -7617,13 +7617,13 @@ private:
 public:
 
   /// Constructor
-  PoissonSystemLinearForm_dof_map_1_0() : ufc::dof_map()
+  poissonsystem_1_dof_map_1_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~PoissonSystemLinearForm_dof_map_1_0()
+  virtual ~poissonsystem_1_dof_map_1_0()
   {
     // Do nothing
   }
@@ -7637,7 +7637,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -7722,7 +7722,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -7768,7 +7768,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new PoissonSystemLinearForm_dof_map_1_0();
+    return new poissonsystem_1_dof_map_1_0();
   }
 
 };
@@ -7776,7 +7776,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class PoissonSystemLinearForm_dof_map_1_1: public ufc::dof_map
+class poissonsystem_1_dof_map_1_1: public ufc::dof_map
 {
 private:
 
@@ -7785,13 +7785,13 @@ private:
 public:
 
   /// Constructor
-  PoissonSystemLinearForm_dof_map_1_1() : ufc::dof_map()
+  poissonsystem_1_dof_map_1_1() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~PoissonSystemLinearForm_dof_map_1_1()
+  virtual ~poissonsystem_1_dof_map_1_1()
   {
     // Do nothing
   }
@@ -7805,7 +7805,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -7890,7 +7890,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -7936,7 +7936,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new PoissonSystemLinearForm_dof_map_1_1();
+    return new poissonsystem_1_dof_map_1_1();
   }
 
 };
@@ -7944,7 +7944,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class PoissonSystemLinearForm_dof_map_1: public ufc::dof_map
+class poissonsystem_1_dof_map_1: public ufc::dof_map
 {
 private:
 
@@ -7953,13 +7953,13 @@ private:
 public:
 
   /// Constructor
-  PoissonSystemLinearForm_dof_map_1() : ufc::dof_map()
+  poissonsystem_1_dof_map_1() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~PoissonSystemLinearForm_dof_map_1()
+  virtual ~poissonsystem_1_dof_map_1()
   {
     // Do nothing
   }
@@ -7973,7 +7973,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -8062,7 +8062,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -8120,13 +8120,13 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new PoissonSystemLinearForm_dof_map_1_0();
+      return new poissonsystem_1_dof_map_1_0();
       break;
     case 1:
-      return new PoissonSystemLinearForm_dof_map_1_1();
+      return new poissonsystem_1_dof_map_1_1();
       break;
     }
     return 0;
@@ -8138,18 +8138,18 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class PoissonSystemLinearForm_cell_integral_0_quadrature: public ufc::cell_integral
+class poissonsystem_1_cell_integral_0_quadrature: public ufc::cell_integral
 {
 public:
 
   /// Constructor
-  PoissonSystemLinearForm_cell_integral_0_quadrature() : ufc::cell_integral()
+  poissonsystem_1_cell_integral_0_quadrature() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~PoissonSystemLinearForm_cell_integral_0_quadrature()
+  virtual ~poissonsystem_1_cell_integral_0_quadrature()
   {
     // Do nothing
   }
@@ -8228,22 +8228,22 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class PoissonSystemLinearForm_cell_integral_0: public ufc::cell_integral
+class poissonsystem_1_cell_integral_0: public ufc::cell_integral
 {
 private:
 
-  PoissonSystemLinearForm_cell_integral_0_quadrature integral_0_quadrature;
+  poissonsystem_1_cell_integral_0_quadrature integral_0_quadrature;
 
 public:
 
   /// Constructor
-  PoissonSystemLinearForm_cell_integral_0() : ufc::cell_integral()
+  poissonsystem_1_cell_integral_0() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~PoissonSystemLinearForm_cell_integral_0()
+  virtual ~poissonsystem_1_cell_integral_0()
   {
     // Do nothing
   }
@@ -8282,18 +8282,18 @@ public:
 /// sequence of basis functions of Vj and w1, w2, ..., wn are given
 /// fixed functions (coefficients).
 
-class PoissonSystemLinearForm: public ufc::form
+class poissonsystem_form_1: public ufc::form
 {
 public:
 
   /// Constructor
-  PoissonSystemLinearForm() : ufc::form()
+  poissonsystem_form_1() : ufc::form()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~PoissonSystemLinearForm()
+  virtual ~poissonsystem_form_1()
   {
     // Do nothing
   }
@@ -8337,13 +8337,13 @@ public:
   /// Create a new finite element for argument function i
   virtual ufc::finite_element* create_finite_element(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new PoissonSystemLinearForm_finite_element_0();
+      return new poissonsystem_1_finite_element_0();
       break;
     case 1:
-      return new PoissonSystemLinearForm_finite_element_1();
+      return new poissonsystem_1_finite_element_1();
       break;
     }
     return 0;
@@ -8352,13 +8352,13 @@ public:
   /// Create a new dof map for argument function i
   virtual ufc::dof_map* create_dof_map(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new PoissonSystemLinearForm_dof_map_0();
+      return new poissonsystem_1_dof_map_0();
       break;
     case 1:
-      return new PoissonSystemLinearForm_dof_map_1();
+      return new poissonsystem_1_dof_map_1();
       break;
     }
     return 0;
@@ -8367,7 +8367,7 @@ public:
   /// Create a new cell integral on sub domain i
   virtual ufc::cell_integral* create_cell_integral(unsigned int i) const
   {
-    return new PoissonSystemLinearForm_cell_integral_0();
+    return new poissonsystem_1_cell_integral_0();
   }
 
   /// Create a new exterior facet integral on sub domain i

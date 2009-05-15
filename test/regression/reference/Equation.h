@@ -10,18 +10,18 @@
 
 /// This class defines the interface for a finite element.
 
-class EquationBilinearForm_finite_element_0: public ufc::finite_element
+class equation_0_finite_element_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  EquationBilinearForm_finite_element_0() : ufc::finite_element()
+  equation_0_finite_element_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~EquationBilinearForm_finite_element_0()
+  virtual ~equation_0_finite_element_0()
   {
     // Do nothing
   }
@@ -424,25 +424,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new EquationBilinearForm_finite_element_0();
+    return new equation_0_finite_element_0();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class EquationBilinearForm_finite_element_1: public ufc::finite_element
+class equation_0_finite_element_1: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  EquationBilinearForm_finite_element_1() : ufc::finite_element()
+  equation_0_finite_element_1() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~EquationBilinearForm_finite_element_1()
+  virtual ~equation_0_finite_element_1()
   {
     // Do nothing
   }
@@ -845,7 +845,7 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new EquationBilinearForm_finite_element_1();
+    return new equation_0_finite_element_1();
   }
 
 };
@@ -853,7 +853,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class EquationBilinearForm_dof_map_0: public ufc::dof_map
+class equation_0_dof_map_0: public ufc::dof_map
 {
 private:
 
@@ -862,13 +862,13 @@ private:
 public:
 
   /// Constructor
-  EquationBilinearForm_dof_map_0() : ufc::dof_map()
+  equation_0_dof_map_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~EquationBilinearForm_dof_map_0()
+  virtual ~equation_0_dof_map_0()
   {
     // Do nothing
   }
@@ -882,7 +882,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -967,7 +967,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -1013,7 +1013,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new EquationBilinearForm_dof_map_0();
+    return new equation_0_dof_map_0();
   }
 
 };
@@ -1021,7 +1021,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class EquationBilinearForm_dof_map_1: public ufc::dof_map
+class equation_0_dof_map_1: public ufc::dof_map
 {
 private:
 
@@ -1030,13 +1030,13 @@ private:
 public:
 
   /// Constructor
-  EquationBilinearForm_dof_map_1() : ufc::dof_map()
+  equation_0_dof_map_1() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~EquationBilinearForm_dof_map_1()
+  virtual ~equation_0_dof_map_1()
   {
     // Do nothing
   }
@@ -1050,7 +1050,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -1135,7 +1135,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -1181,7 +1181,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new EquationBilinearForm_dof_map_1();
+    return new equation_0_dof_map_1();
   }
 
 };
@@ -1190,18 +1190,18 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class EquationBilinearForm_cell_integral_0_quadrature: public ufc::cell_integral
+class equation_0_cell_integral_0_quadrature: public ufc::cell_integral
 {
 public:
 
   /// Constructor
-  EquationBilinearForm_cell_integral_0_quadrature() : ufc::cell_integral()
+  equation_0_cell_integral_0_quadrature() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~EquationBilinearForm_cell_integral_0_quadrature()
+  virtual ~equation_0_cell_integral_0_quadrature()
   {
     // Do nothing
   }
@@ -1282,22 +1282,22 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class EquationBilinearForm_cell_integral_0: public ufc::cell_integral
+class equation_0_cell_integral_0: public ufc::cell_integral
 {
 private:
 
-  EquationBilinearForm_cell_integral_0_quadrature integral_0_quadrature;
+  equation_0_cell_integral_0_quadrature integral_0_quadrature;
 
 public:
 
   /// Constructor
-  EquationBilinearForm_cell_integral_0() : ufc::cell_integral()
+  equation_0_cell_integral_0() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~EquationBilinearForm_cell_integral_0()
+  virtual ~equation_0_cell_integral_0()
   {
     // Do nothing
   }
@@ -1339,18 +1339,18 @@ public:
 /// sequence of basis functions of Vj and w1, w2, ..., wn are given
 /// fixed functions (coefficients).
 
-class EquationBilinearForm: public ufc::form
+class equation_form_0: public ufc::form
 {
 public:
 
   /// Constructor
-  EquationBilinearForm() : ufc::form()
+  equation_form_0() : ufc::form()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~EquationBilinearForm()
+  virtual ~equation_form_0()
   {
     // Do nothing
   }
@@ -1394,13 +1394,13 @@ public:
   /// Create a new finite element for argument function i
   virtual ufc::finite_element* create_finite_element(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new EquationBilinearForm_finite_element_0();
+      return new equation_0_finite_element_0();
       break;
     case 1:
-      return new EquationBilinearForm_finite_element_1();
+      return new equation_0_finite_element_1();
       break;
     }
     return 0;
@@ -1409,13 +1409,13 @@ public:
   /// Create a new dof map for argument function i
   virtual ufc::dof_map* create_dof_map(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new EquationBilinearForm_dof_map_0();
+      return new equation_0_dof_map_0();
       break;
     case 1:
-      return new EquationBilinearForm_dof_map_1();
+      return new equation_0_dof_map_1();
       break;
     }
     return 0;
@@ -1424,7 +1424,7 @@ public:
   /// Create a new cell integral on sub domain i
   virtual ufc::cell_integral* create_cell_integral(unsigned int i) const
   {
-    return new EquationBilinearForm_cell_integral_0();
+    return new equation_0_cell_integral_0();
   }
 
   /// Create a new exterior facet integral on sub domain i
@@ -1443,18 +1443,18 @@ public:
 
 /// This class defines the interface for a finite element.
 
-class EquationLinearForm_finite_element_0: public ufc::finite_element
+class equation_1_finite_element_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  EquationLinearForm_finite_element_0() : ufc::finite_element()
+  equation_1_finite_element_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~EquationLinearForm_finite_element_0()
+  virtual ~equation_1_finite_element_0()
   {
     // Do nothing
   }
@@ -1857,25 +1857,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new EquationLinearForm_finite_element_0();
+    return new equation_1_finite_element_0();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class EquationLinearForm_finite_element_1: public ufc::finite_element
+class equation_1_finite_element_1: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  EquationLinearForm_finite_element_1() : ufc::finite_element()
+  equation_1_finite_element_1() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~EquationLinearForm_finite_element_1()
+  virtual ~equation_1_finite_element_1()
   {
     // Do nothing
   }
@@ -2278,7 +2278,7 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new EquationLinearForm_finite_element_1();
+    return new equation_1_finite_element_1();
   }
 
 };
@@ -2286,7 +2286,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class EquationLinearForm_dof_map_0: public ufc::dof_map
+class equation_1_dof_map_0: public ufc::dof_map
 {
 private:
 
@@ -2295,13 +2295,13 @@ private:
 public:
 
   /// Constructor
-  EquationLinearForm_dof_map_0() : ufc::dof_map()
+  equation_1_dof_map_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~EquationLinearForm_dof_map_0()
+  virtual ~equation_1_dof_map_0()
   {
     // Do nothing
   }
@@ -2315,7 +2315,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -2400,7 +2400,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -2446,7 +2446,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new EquationLinearForm_dof_map_0();
+    return new equation_1_dof_map_0();
   }
 
 };
@@ -2454,7 +2454,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class EquationLinearForm_dof_map_1: public ufc::dof_map
+class equation_1_dof_map_1: public ufc::dof_map
 {
 private:
 
@@ -2463,13 +2463,13 @@ private:
 public:
 
   /// Constructor
-  EquationLinearForm_dof_map_1() : ufc::dof_map()
+  equation_1_dof_map_1() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~EquationLinearForm_dof_map_1()
+  virtual ~equation_1_dof_map_1()
   {
     // Do nothing
   }
@@ -2483,7 +2483,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -2568,7 +2568,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -2614,7 +2614,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new EquationLinearForm_dof_map_1();
+    return new equation_1_dof_map_1();
   }
 
 };
@@ -2623,18 +2623,18 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class EquationLinearForm_cell_integral_0_quadrature: public ufc::cell_integral
+class equation_1_cell_integral_0_quadrature: public ufc::cell_integral
 {
 public:
 
   /// Constructor
-  EquationLinearForm_cell_integral_0_quadrature() : ufc::cell_integral()
+  equation_1_cell_integral_0_quadrature() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~EquationLinearForm_cell_integral_0_quadrature()
+  virtual ~equation_1_cell_integral_0_quadrature()
   {
     // Do nothing
   }
@@ -2725,22 +2725,22 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class EquationLinearForm_cell_integral_0: public ufc::cell_integral
+class equation_1_cell_integral_0: public ufc::cell_integral
 {
 private:
 
-  EquationLinearForm_cell_integral_0_quadrature integral_0_quadrature;
+  equation_1_cell_integral_0_quadrature integral_0_quadrature;
 
 public:
 
   /// Constructor
-  EquationLinearForm_cell_integral_0() : ufc::cell_integral()
+  equation_1_cell_integral_0() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~EquationLinearForm_cell_integral_0()
+  virtual ~equation_1_cell_integral_0()
   {
     // Do nothing
   }
@@ -2776,18 +2776,18 @@ public:
 /// sequence of basis functions of Vj and w1, w2, ..., wn are given
 /// fixed functions (coefficients).
 
-class EquationLinearForm: public ufc::form
+class equation_form_1: public ufc::form
 {
 public:
 
   /// Constructor
-  EquationLinearForm() : ufc::form()
+  equation_form_1() : ufc::form()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~EquationLinearForm()
+  virtual ~equation_form_1()
   {
     // Do nothing
   }
@@ -2831,13 +2831,13 @@ public:
   /// Create a new finite element for argument function i
   virtual ufc::finite_element* create_finite_element(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new EquationLinearForm_finite_element_0();
+      return new equation_1_finite_element_0();
       break;
     case 1:
-      return new EquationLinearForm_finite_element_1();
+      return new equation_1_finite_element_1();
       break;
     }
     return 0;
@@ -2846,13 +2846,13 @@ public:
   /// Create a new dof map for argument function i
   virtual ufc::dof_map* create_dof_map(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new EquationLinearForm_dof_map_0();
+      return new equation_1_dof_map_0();
       break;
     case 1:
-      return new EquationLinearForm_dof_map_1();
+      return new equation_1_dof_map_1();
       break;
     }
     return 0;
@@ -2861,7 +2861,7 @@ public:
   /// Create a new cell integral on sub domain i
   virtual ufc::cell_integral* create_cell_integral(unsigned int i) const
   {
-    return new EquationLinearForm_cell_integral_0();
+    return new equation_1_cell_integral_0();
   }
 
   /// Create a new exterior facet integral on sub domain i

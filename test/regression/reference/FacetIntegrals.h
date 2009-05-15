@@ -10,18 +10,18 @@
 
 /// This class defines the interface for a finite element.
 
-class FacetIntegralsBilinearForm_finite_element_0: public ufc::finite_element
+class facetintegrals_0_finite_element_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  FacetIntegralsBilinearForm_finite_element_0() : ufc::finite_element()
+  facetintegrals_0_finite_element_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~FacetIntegralsBilinearForm_finite_element_0()
+  virtual ~facetintegrals_0_finite_element_0()
   {
     // Do nothing
   }
@@ -424,25 +424,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new FacetIntegralsBilinearForm_finite_element_0();
+    return new facetintegrals_0_finite_element_0();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class FacetIntegralsBilinearForm_finite_element_1: public ufc::finite_element
+class facetintegrals_0_finite_element_1: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  FacetIntegralsBilinearForm_finite_element_1() : ufc::finite_element()
+  facetintegrals_0_finite_element_1() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~FacetIntegralsBilinearForm_finite_element_1()
+  virtual ~facetintegrals_0_finite_element_1()
   {
     // Do nothing
   }
@@ -845,25 +845,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new FacetIntegralsBilinearForm_finite_element_1();
+    return new facetintegrals_0_finite_element_1();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class FacetIntegralsBilinearForm_finite_element_2_0: public ufc::finite_element
+class facetintegrals_0_finite_element_2_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  FacetIntegralsBilinearForm_finite_element_2_0() : ufc::finite_element()
+  facetintegrals_0_finite_element_2_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~FacetIntegralsBilinearForm_finite_element_2_0()
+  virtual ~facetintegrals_0_finite_element_2_0()
   {
     // Do nothing
   }
@@ -1232,25 +1232,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new FacetIntegralsBilinearForm_finite_element_2_0();
+    return new facetintegrals_0_finite_element_2_0();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class FacetIntegralsBilinearForm_finite_element_2_1: public ufc::finite_element
+class facetintegrals_0_finite_element_2_1: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  FacetIntegralsBilinearForm_finite_element_2_1() : ufc::finite_element()
+  facetintegrals_0_finite_element_2_1() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~FacetIntegralsBilinearForm_finite_element_2_1()
+  virtual ~facetintegrals_0_finite_element_2_1()
   {
     // Do nothing
   }
@@ -1619,25 +1619,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new FacetIntegralsBilinearForm_finite_element_2_1();
+    return new facetintegrals_0_finite_element_2_1();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class FacetIntegralsBilinearForm_finite_element_2: public ufc::finite_element
+class facetintegrals_0_finite_element_2: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  FacetIntegralsBilinearForm_finite_element_2() : ufc::finite_element()
+  facetintegrals_0_finite_element_2() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~FacetIntegralsBilinearForm_finite_element_2()
+  virtual ~facetintegrals_0_finite_element_2()
   {
     // Do nothing
   }
@@ -2134,13 +2134,13 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new FacetIntegralsBilinearForm_finite_element_2_0();
+      return new facetintegrals_0_finite_element_2_0();
       break;
     case 1:
-      return new FacetIntegralsBilinearForm_finite_element_2_1();
+      return new facetintegrals_0_finite_element_2_1();
       break;
     }
     return 0;
@@ -2151,7 +2151,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class FacetIntegralsBilinearForm_dof_map_0: public ufc::dof_map
+class facetintegrals_0_dof_map_0: public ufc::dof_map
 {
 private:
 
@@ -2160,13 +2160,13 @@ private:
 public:
 
   /// Constructor
-  FacetIntegralsBilinearForm_dof_map_0() : ufc::dof_map()
+  facetintegrals_0_dof_map_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~FacetIntegralsBilinearForm_dof_map_0()
+  virtual ~facetintegrals_0_dof_map_0()
   {
     // Do nothing
   }
@@ -2180,7 +2180,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return false;
@@ -2265,7 +2265,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       
@@ -2308,7 +2308,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new FacetIntegralsBilinearForm_dof_map_0();
+    return new facetintegrals_0_dof_map_0();
   }
 
 };
@@ -2316,7 +2316,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class FacetIntegralsBilinearForm_dof_map_1: public ufc::dof_map
+class facetintegrals_0_dof_map_1: public ufc::dof_map
 {
 private:
 
@@ -2325,13 +2325,13 @@ private:
 public:
 
   /// Constructor
-  FacetIntegralsBilinearForm_dof_map_1() : ufc::dof_map()
+  facetintegrals_0_dof_map_1() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~FacetIntegralsBilinearForm_dof_map_1()
+  virtual ~facetintegrals_0_dof_map_1()
   {
     // Do nothing
   }
@@ -2345,7 +2345,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return false;
@@ -2430,7 +2430,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       
@@ -2473,7 +2473,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new FacetIntegralsBilinearForm_dof_map_1();
+    return new facetintegrals_0_dof_map_1();
   }
 
 };
@@ -2481,7 +2481,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class FacetIntegralsBilinearForm_dof_map_2_0: public ufc::dof_map
+class facetintegrals_0_dof_map_2_0: public ufc::dof_map
 {
 private:
 
@@ -2490,13 +2490,13 @@ private:
 public:
 
   /// Constructor
-  FacetIntegralsBilinearForm_dof_map_2_0() : ufc::dof_map()
+  facetintegrals_0_dof_map_2_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~FacetIntegralsBilinearForm_dof_map_2_0()
+  virtual ~facetintegrals_0_dof_map_2_0()
   {
     // Do nothing
   }
@@ -2510,7 +2510,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return false;
@@ -2593,7 +2593,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       
@@ -2632,7 +2632,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new FacetIntegralsBilinearForm_dof_map_2_0();
+    return new facetintegrals_0_dof_map_2_0();
   }
 
 };
@@ -2640,7 +2640,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class FacetIntegralsBilinearForm_dof_map_2_1: public ufc::dof_map
+class facetintegrals_0_dof_map_2_1: public ufc::dof_map
 {
 private:
 
@@ -2649,13 +2649,13 @@ private:
 public:
 
   /// Constructor
-  FacetIntegralsBilinearForm_dof_map_2_1() : ufc::dof_map()
+  facetintegrals_0_dof_map_2_1() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~FacetIntegralsBilinearForm_dof_map_2_1()
+  virtual ~facetintegrals_0_dof_map_2_1()
   {
     // Do nothing
   }
@@ -2669,7 +2669,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return false;
@@ -2752,7 +2752,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       
@@ -2791,7 +2791,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new FacetIntegralsBilinearForm_dof_map_2_1();
+    return new facetintegrals_0_dof_map_2_1();
   }
 
 };
@@ -2799,7 +2799,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class FacetIntegralsBilinearForm_dof_map_2: public ufc::dof_map
+class facetintegrals_0_dof_map_2: public ufc::dof_map
 {
 private:
 
@@ -2808,13 +2808,13 @@ private:
 public:
 
   /// Constructor
-  FacetIntegralsBilinearForm_dof_map_2() : ufc::dof_map()
+  facetintegrals_0_dof_map_2() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~FacetIntegralsBilinearForm_dof_map_2()
+  virtual ~facetintegrals_0_dof_map_2()
   {
     // Do nothing
   }
@@ -2828,7 +2828,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return false;
@@ -2913,7 +2913,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       
@@ -2954,13 +2954,13 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new FacetIntegralsBilinearForm_dof_map_2_0();
+      return new facetintegrals_0_dof_map_2_0();
       break;
     case 1:
-      return new FacetIntegralsBilinearForm_dof_map_2_1();
+      return new facetintegrals_0_dof_map_2_1();
       break;
     }
     return 0;
@@ -2972,18 +2972,18 @@ public:
 /// exterior facet tensor corresponding to the local contribution to
 /// a form from the integral over an exterior facet.
 
-class FacetIntegralsBilinearForm_exterior_facet_integral_0_quadrature: public ufc::exterior_facet_integral
+class facetintegrals_0_exterior_facet_integral_0_quadrature: public ufc::exterior_facet_integral
 {
 public:
 
   /// Constructor
-  FacetIntegralsBilinearForm_exterior_facet_integral_0_quadrature() : ufc::exterior_facet_integral()
+  facetintegrals_0_exterior_facet_integral_0_quadrature() : ufc::exterior_facet_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~FacetIntegralsBilinearForm_exterior_facet_integral_0_quadrature()
+  virtual ~facetintegrals_0_exterior_facet_integral_0_quadrature()
   {
     // Do nothing
   }
@@ -3108,22 +3108,22 @@ public:
 /// exterior facet tensor corresponding to the local contribution to
 /// a form from the integral over an exterior facet.
 
-class FacetIntegralsBilinearForm_exterior_facet_integral_0: public ufc::exterior_facet_integral
+class facetintegrals_0_exterior_facet_integral_0: public ufc::exterior_facet_integral
 {
 private:
 
-  FacetIntegralsBilinearForm_exterior_facet_integral_0_quadrature integral_0_quadrature;
+  facetintegrals_0_exterior_facet_integral_0_quadrature integral_0_quadrature;
 
 public:
 
   /// Constructor
-  FacetIntegralsBilinearForm_exterior_facet_integral_0() : ufc::exterior_facet_integral()
+  facetintegrals_0_exterior_facet_integral_0() : ufc::exterior_facet_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~FacetIntegralsBilinearForm_exterior_facet_integral_0()
+  virtual ~facetintegrals_0_exterior_facet_integral_0()
   {
     // Do nothing
   }
@@ -3155,18 +3155,18 @@ public:
 /// interior facet tensor corresponding to the local contribution to
 /// a form from the integral over an interior facet.
 
-class FacetIntegralsBilinearForm_interior_facet_integral_0_quadrature: public ufc::interior_facet_integral
+class facetintegrals_0_interior_facet_integral_0_quadrature: public ufc::interior_facet_integral
 {
 public:
 
   /// Constructor
-  FacetIntegralsBilinearForm_interior_facet_integral_0_quadrature() : ufc::interior_facet_integral()
+  facetintegrals_0_interior_facet_integral_0_quadrature() : ufc::interior_facet_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~FacetIntegralsBilinearForm_interior_facet_integral_0_quadrature()
+  virtual ~facetintegrals_0_interior_facet_integral_0_quadrature()
   {
     // Do nothing
   }
@@ -3523,22 +3523,22 @@ public:
 /// interior facet tensor corresponding to the local contribution to
 /// a form from the integral over an interior facet.
 
-class FacetIntegralsBilinearForm_interior_facet_integral_0: public ufc::interior_facet_integral
+class facetintegrals_0_interior_facet_integral_0: public ufc::interior_facet_integral
 {
 private:
 
-  FacetIntegralsBilinearForm_interior_facet_integral_0_quadrature integral_0_quadrature;
+  facetintegrals_0_interior_facet_integral_0_quadrature integral_0_quadrature;
 
 public:
 
   /// Constructor
-  FacetIntegralsBilinearForm_interior_facet_integral_0() : ufc::interior_facet_integral()
+  facetintegrals_0_interior_facet_integral_0() : ufc::interior_facet_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~FacetIntegralsBilinearForm_interior_facet_integral_0()
+  virtual ~facetintegrals_0_interior_facet_integral_0()
   {
     // Do nothing
   }
@@ -3610,18 +3610,18 @@ public:
 /// sequence of basis functions of Vj and w1, w2, ..., wn are given
 /// fixed functions (coefficients).
 
-class FacetIntegralsBilinearForm: public ufc::form
+class facetintegrals_form_0: public ufc::form
 {
 public:
 
   /// Constructor
-  FacetIntegralsBilinearForm() : ufc::form()
+  facetintegrals_form_0() : ufc::form()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~FacetIntegralsBilinearForm()
+  virtual ~facetintegrals_form_0()
   {
     // Do nothing
   }
@@ -3665,16 +3665,16 @@ public:
   /// Create a new finite element for argument function i
   virtual ufc::finite_element* create_finite_element(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new FacetIntegralsBilinearForm_finite_element_0();
+      return new facetintegrals_0_finite_element_0();
       break;
     case 1:
-      return new FacetIntegralsBilinearForm_finite_element_1();
+      return new facetintegrals_0_finite_element_1();
       break;
     case 2:
-      return new FacetIntegralsBilinearForm_finite_element_2();
+      return new facetintegrals_0_finite_element_2();
       break;
     }
     return 0;
@@ -3683,16 +3683,16 @@ public:
   /// Create a new dof map for argument function i
   virtual ufc::dof_map* create_dof_map(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new FacetIntegralsBilinearForm_dof_map_0();
+      return new facetintegrals_0_dof_map_0();
       break;
     case 1:
-      return new FacetIntegralsBilinearForm_dof_map_1();
+      return new facetintegrals_0_dof_map_1();
       break;
     case 2:
-      return new FacetIntegralsBilinearForm_dof_map_2();
+      return new facetintegrals_0_dof_map_2();
       break;
     }
     return 0;
@@ -3707,13 +3707,13 @@ public:
   /// Create a new exterior facet integral on sub domain i
   virtual ufc::exterior_facet_integral* create_exterior_facet_integral(unsigned int i) const
   {
-    return new FacetIntegralsBilinearForm_exterior_facet_integral_0();
+    return new facetintegrals_0_exterior_facet_integral_0();
   }
 
   /// Create a new interior facet integral on sub domain i
   virtual ufc::interior_facet_integral* create_interior_facet_integral(unsigned int i) const
   {
-    return new FacetIntegralsBilinearForm_interior_facet_integral_0();
+    return new facetintegrals_0_interior_facet_integral_0();
   }
 
 };

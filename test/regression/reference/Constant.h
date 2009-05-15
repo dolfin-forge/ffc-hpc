@@ -10,18 +10,18 @@
 
 /// This class defines the interface for a finite element.
 
-class ConstantBilinearForm_finite_element_0: public ufc::finite_element
+class constant_0_finite_element_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  ConstantBilinearForm_finite_element_0() : ufc::finite_element()
+  constant_0_finite_element_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~ConstantBilinearForm_finite_element_0()
+  virtual ~constant_0_finite_element_0()
   {
     // Do nothing
   }
@@ -424,25 +424,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new ConstantBilinearForm_finite_element_0();
+    return new constant_0_finite_element_0();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class ConstantBilinearForm_finite_element_1: public ufc::finite_element
+class constant_0_finite_element_1: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  ConstantBilinearForm_finite_element_1() : ufc::finite_element()
+  constant_0_finite_element_1() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~ConstantBilinearForm_finite_element_1()
+  virtual ~constant_0_finite_element_1()
   {
     // Do nothing
   }
@@ -845,25 +845,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new ConstantBilinearForm_finite_element_1();
+    return new constant_0_finite_element_1();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class ConstantBilinearForm_finite_element_2: public ufc::finite_element
+class constant_0_finite_element_2: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  ConstantBilinearForm_finite_element_2() : ufc::finite_element()
+  constant_0_finite_element_2() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~ConstantBilinearForm_finite_element_2()
+  virtual ~constant_0_finite_element_2()
   {
     // Do nothing
   }
@@ -1232,7 +1232,7 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new ConstantBilinearForm_finite_element_2();
+    return new constant_0_finite_element_2();
   }
 
 };
@@ -1240,7 +1240,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class ConstantBilinearForm_dof_map_0: public ufc::dof_map
+class constant_0_dof_map_0: public ufc::dof_map
 {
 private:
 
@@ -1249,13 +1249,13 @@ private:
 public:
 
   /// Constructor
-  ConstantBilinearForm_dof_map_0() : ufc::dof_map()
+  constant_0_dof_map_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~ConstantBilinearForm_dof_map_0()
+  virtual ~constant_0_dof_map_0()
   {
     // Do nothing
   }
@@ -1269,7 +1269,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -1354,7 +1354,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -1400,7 +1400,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new ConstantBilinearForm_dof_map_0();
+    return new constant_0_dof_map_0();
   }
 
 };
@@ -1408,7 +1408,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class ConstantBilinearForm_dof_map_1: public ufc::dof_map
+class constant_0_dof_map_1: public ufc::dof_map
 {
 private:
 
@@ -1417,13 +1417,13 @@ private:
 public:
 
   /// Constructor
-  ConstantBilinearForm_dof_map_1() : ufc::dof_map()
+  constant_0_dof_map_1() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~ConstantBilinearForm_dof_map_1()
+  virtual ~constant_0_dof_map_1()
   {
     // Do nothing
   }
@@ -1437,7 +1437,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -1522,7 +1522,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -1568,7 +1568,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new ConstantBilinearForm_dof_map_1();
+    return new constant_0_dof_map_1();
   }
 
 };
@@ -1576,7 +1576,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class ConstantBilinearForm_dof_map_2: public ufc::dof_map
+class constant_0_dof_map_2: public ufc::dof_map
 {
 private:
 
@@ -1585,13 +1585,13 @@ private:
 public:
 
   /// Constructor
-  ConstantBilinearForm_dof_map_2() : ufc::dof_map()
+  constant_0_dof_map_2() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~ConstantBilinearForm_dof_map_2()
+  virtual ~constant_0_dof_map_2()
   {
     // Do nothing
   }
@@ -1605,7 +1605,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return false;
@@ -1688,7 +1688,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       
@@ -1727,7 +1727,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new ConstantBilinearForm_dof_map_2();
+    return new constant_0_dof_map_2();
   }
 
 };
@@ -1736,18 +1736,18 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class ConstantBilinearForm_cell_integral_0_quadrature: public ufc::cell_integral
+class constant_0_cell_integral_0_quadrature: public ufc::cell_integral
 {
 public:
 
   /// Constructor
-  ConstantBilinearForm_cell_integral_0_quadrature() : ufc::cell_integral()
+  constant_0_cell_integral_0_quadrature() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~ConstantBilinearForm_cell_integral_0_quadrature()
+  virtual ~constant_0_cell_integral_0_quadrature()
   {
     // Do nothing
   }
@@ -1814,22 +1814,22 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class ConstantBilinearForm_cell_integral_0: public ufc::cell_integral
+class constant_0_cell_integral_0: public ufc::cell_integral
 {
 private:
 
-  ConstantBilinearForm_cell_integral_0_quadrature integral_0_quadrature;
+  constant_0_cell_integral_0_quadrature integral_0_quadrature;
 
 public:
 
   /// Constructor
-  ConstantBilinearForm_cell_integral_0() : ufc::cell_integral()
+  constant_0_cell_integral_0() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~ConstantBilinearForm_cell_integral_0()
+  virtual ~constant_0_cell_integral_0()
   {
     // Do nothing
   }
@@ -1871,18 +1871,18 @@ public:
 /// sequence of basis functions of Vj and w1, w2, ..., wn are given
 /// fixed functions (coefficients).
 
-class ConstantBilinearForm: public ufc::form
+class constant_form_0: public ufc::form
 {
 public:
 
   /// Constructor
-  ConstantBilinearForm() : ufc::form()
+  constant_form_0() : ufc::form()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~ConstantBilinearForm()
+  virtual ~constant_form_0()
   {
     // Do nothing
   }
@@ -1926,16 +1926,16 @@ public:
   /// Create a new finite element for argument function i
   virtual ufc::finite_element* create_finite_element(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new ConstantBilinearForm_finite_element_0();
+      return new constant_0_finite_element_0();
       break;
     case 1:
-      return new ConstantBilinearForm_finite_element_1();
+      return new constant_0_finite_element_1();
       break;
     case 2:
-      return new ConstantBilinearForm_finite_element_2();
+      return new constant_0_finite_element_2();
       break;
     }
     return 0;
@@ -1944,16 +1944,16 @@ public:
   /// Create a new dof map for argument function i
   virtual ufc::dof_map* create_dof_map(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new ConstantBilinearForm_dof_map_0();
+      return new constant_0_dof_map_0();
       break;
     case 1:
-      return new ConstantBilinearForm_dof_map_1();
+      return new constant_0_dof_map_1();
       break;
     case 2:
-      return new ConstantBilinearForm_dof_map_2();
+      return new constant_0_dof_map_2();
       break;
     }
     return 0;
@@ -1962,7 +1962,7 @@ public:
   /// Create a new cell integral on sub domain i
   virtual ufc::cell_integral* create_cell_integral(unsigned int i) const
   {
-    return new ConstantBilinearForm_cell_integral_0();
+    return new constant_0_cell_integral_0();
   }
 
   /// Create a new exterior facet integral on sub domain i
@@ -1981,18 +1981,18 @@ public:
 
 /// This class defines the interface for a finite element.
 
-class ConstantLinearForm_finite_element_0: public ufc::finite_element
+class constant_1_finite_element_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  ConstantLinearForm_finite_element_0() : ufc::finite_element()
+  constant_1_finite_element_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~ConstantLinearForm_finite_element_0()
+  virtual ~constant_1_finite_element_0()
   {
     // Do nothing
   }
@@ -2395,25 +2395,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new ConstantLinearForm_finite_element_0();
+    return new constant_1_finite_element_0();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class ConstantLinearForm_finite_element_1_0: public ufc::finite_element
+class constant_1_finite_element_1_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  ConstantLinearForm_finite_element_1_0() : ufc::finite_element()
+  constant_1_finite_element_1_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~ConstantLinearForm_finite_element_1_0()
+  virtual ~constant_1_finite_element_1_0()
   {
     // Do nothing
   }
@@ -2782,25 +2782,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new ConstantLinearForm_finite_element_1_0();
+    return new constant_1_finite_element_1_0();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class ConstantLinearForm_finite_element_1_1: public ufc::finite_element
+class constant_1_finite_element_1_1: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  ConstantLinearForm_finite_element_1_1() : ufc::finite_element()
+  constant_1_finite_element_1_1() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~ConstantLinearForm_finite_element_1_1()
+  virtual ~constant_1_finite_element_1_1()
   {
     // Do nothing
   }
@@ -3169,25 +3169,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new ConstantLinearForm_finite_element_1_1();
+    return new constant_1_finite_element_1_1();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class ConstantLinearForm_finite_element_1: public ufc::finite_element
+class constant_1_finite_element_1: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  ConstantLinearForm_finite_element_1() : ufc::finite_element()
+  constant_1_finite_element_1() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~ConstantLinearForm_finite_element_1()
+  virtual ~constant_1_finite_element_1()
   {
     // Do nothing
   }
@@ -3684,13 +3684,13 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new ConstantLinearForm_finite_element_1_0();
+      return new constant_1_finite_element_1_0();
       break;
     case 1:
-      return new ConstantLinearForm_finite_element_1_1();
+      return new constant_1_finite_element_1_1();
       break;
     }
     return 0;
@@ -3701,7 +3701,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class ConstantLinearForm_dof_map_0: public ufc::dof_map
+class constant_1_dof_map_0: public ufc::dof_map
 {
 private:
 
@@ -3710,13 +3710,13 @@ private:
 public:
 
   /// Constructor
-  ConstantLinearForm_dof_map_0() : ufc::dof_map()
+  constant_1_dof_map_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~ConstantLinearForm_dof_map_0()
+  virtual ~constant_1_dof_map_0()
   {
     // Do nothing
   }
@@ -3730,7 +3730,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -3815,7 +3815,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -3861,7 +3861,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new ConstantLinearForm_dof_map_0();
+    return new constant_1_dof_map_0();
   }
 
 };
@@ -3869,7 +3869,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class ConstantLinearForm_dof_map_1_0: public ufc::dof_map
+class constant_1_dof_map_1_0: public ufc::dof_map
 {
 private:
 
@@ -3878,13 +3878,13 @@ private:
 public:
 
   /// Constructor
-  ConstantLinearForm_dof_map_1_0() : ufc::dof_map()
+  constant_1_dof_map_1_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~ConstantLinearForm_dof_map_1_0()
+  virtual ~constant_1_dof_map_1_0()
   {
     // Do nothing
   }
@@ -3898,7 +3898,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return false;
@@ -3981,7 +3981,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       
@@ -4020,7 +4020,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new ConstantLinearForm_dof_map_1_0();
+    return new constant_1_dof_map_1_0();
   }
 
 };
@@ -4028,7 +4028,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class ConstantLinearForm_dof_map_1_1: public ufc::dof_map
+class constant_1_dof_map_1_1: public ufc::dof_map
 {
 private:
 
@@ -4037,13 +4037,13 @@ private:
 public:
 
   /// Constructor
-  ConstantLinearForm_dof_map_1_1() : ufc::dof_map()
+  constant_1_dof_map_1_1() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~ConstantLinearForm_dof_map_1_1()
+  virtual ~constant_1_dof_map_1_1()
   {
     // Do nothing
   }
@@ -4057,7 +4057,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return false;
@@ -4140,7 +4140,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       
@@ -4179,7 +4179,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new ConstantLinearForm_dof_map_1_1();
+    return new constant_1_dof_map_1_1();
   }
 
 };
@@ -4187,7 +4187,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class ConstantLinearForm_dof_map_1: public ufc::dof_map
+class constant_1_dof_map_1: public ufc::dof_map
 {
 private:
 
@@ -4196,13 +4196,13 @@ private:
 public:
 
   /// Constructor
-  ConstantLinearForm_dof_map_1() : ufc::dof_map()
+  constant_1_dof_map_1() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~ConstantLinearForm_dof_map_1()
+  virtual ~constant_1_dof_map_1()
   {
     // Do nothing
   }
@@ -4216,7 +4216,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return false;
@@ -4301,7 +4301,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       
@@ -4342,13 +4342,13 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new ConstantLinearForm_dof_map_1_0();
+      return new constant_1_dof_map_1_0();
       break;
     case 1:
-      return new ConstantLinearForm_dof_map_1_1();
+      return new constant_1_dof_map_1_1();
       break;
     }
     return 0;
@@ -4360,18 +4360,18 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class ConstantLinearForm_cell_integral_0_quadrature: public ufc::cell_integral
+class constant_1_cell_integral_0_quadrature: public ufc::cell_integral
 {
 public:
 
   /// Constructor
-  ConstantLinearForm_cell_integral_0_quadrature() : ufc::cell_integral()
+  constant_1_cell_integral_0_quadrature() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~ConstantLinearForm_cell_integral_0_quadrature()
+  virtual ~constant_1_cell_integral_0_quadrature()
   {
     // Do nothing
   }
@@ -4435,22 +4435,22 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class ConstantLinearForm_cell_integral_0: public ufc::cell_integral
+class constant_1_cell_integral_0: public ufc::cell_integral
 {
 private:
 
-  ConstantLinearForm_cell_integral_0_quadrature integral_0_quadrature;
+  constant_1_cell_integral_0_quadrature integral_0_quadrature;
 
 public:
 
   /// Constructor
-  ConstantLinearForm_cell_integral_0() : ufc::cell_integral()
+  constant_1_cell_integral_0() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~ConstantLinearForm_cell_integral_0()
+  virtual ~constant_1_cell_integral_0()
   {
     // Do nothing
   }
@@ -4486,18 +4486,18 @@ public:
 /// sequence of basis functions of Vj and w1, w2, ..., wn are given
 /// fixed functions (coefficients).
 
-class ConstantLinearForm: public ufc::form
+class constant_form_1: public ufc::form
 {
 public:
 
   /// Constructor
-  ConstantLinearForm() : ufc::form()
+  constant_form_1() : ufc::form()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~ConstantLinearForm()
+  virtual ~constant_form_1()
   {
     // Do nothing
   }
@@ -4541,13 +4541,13 @@ public:
   /// Create a new finite element for argument function i
   virtual ufc::finite_element* create_finite_element(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new ConstantLinearForm_finite_element_0();
+      return new constant_1_finite_element_0();
       break;
     case 1:
-      return new ConstantLinearForm_finite_element_1();
+      return new constant_1_finite_element_1();
       break;
     }
     return 0;
@@ -4556,13 +4556,13 @@ public:
   /// Create a new dof map for argument function i
   virtual ufc::dof_map* create_dof_map(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new ConstantLinearForm_dof_map_0();
+      return new constant_1_dof_map_0();
       break;
     case 1:
-      return new ConstantLinearForm_dof_map_1();
+      return new constant_1_dof_map_1();
       break;
     }
     return 0;
@@ -4571,7 +4571,7 @@ public:
   /// Create a new cell integral on sub domain i
   virtual ufc::cell_integral* create_cell_integral(unsigned int i) const
   {
-    return new ConstantLinearForm_cell_integral_0();
+    return new constant_1_cell_integral_0();
   }
 
   /// Create a new exterior facet integral on sub domain i

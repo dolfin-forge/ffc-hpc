@@ -10,18 +10,18 @@
 
 /// This class defines the interface for a finite element.
 
-class SubDomainFunctional_finite_element_0: public ufc::finite_element
+class subdomain_0_finite_element_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  SubDomainFunctional_finite_element_0() : ufc::finite_element()
+  subdomain_0_finite_element_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~SubDomainFunctional_finite_element_0()
+  virtual ~subdomain_0_finite_element_0()
   {
     // Do nothing
   }
@@ -533,7 +533,7 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new SubDomainFunctional_finite_element_0();
+    return new subdomain_0_finite_element_0();
   }
 
 };
@@ -541,7 +541,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class SubDomainFunctional_dof_map_0: public ufc::dof_map
+class subdomain_0_dof_map_0: public ufc::dof_map
 {
 private:
 
@@ -550,13 +550,13 @@ private:
 public:
 
   /// Constructor
-  SubDomainFunctional_dof_map_0() : ufc::dof_map()
+  subdomain_0_dof_map_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~SubDomainFunctional_dof_map_0()
+  virtual ~subdomain_0_dof_map_0()
   {
     // Do nothing
   }
@@ -570,7 +570,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -659,7 +659,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -719,7 +719,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new SubDomainFunctional_dof_map_0();
+    return new subdomain_0_dof_map_0();
   }
 
 };
@@ -728,7 +728,7 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class SubDomainFunctional_cell_integral_0: public ufc::cell_integral
+class subdomain_0_cell_integral_0: public ufc::cell_integral
 {
 private:
 
@@ -736,13 +736,13 @@ private:
 public:
 
   /// Constructor
-  SubDomainFunctional_cell_integral_0() : ufc::cell_integral()
+  subdomain_0_cell_integral_0() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~SubDomainFunctional_cell_integral_0()
+  virtual ~subdomain_0_cell_integral_0()
   {
     // Do nothing
   }
@@ -764,7 +764,7 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class SubDomainFunctional_cell_integral_1: public ufc::cell_integral
+class subdomain_0_cell_integral_1: public ufc::cell_integral
 {
 private:
 
@@ -772,13 +772,13 @@ private:
 public:
 
   /// Constructor
-  SubDomainFunctional_cell_integral_1() : ufc::cell_integral()
+  subdomain_0_cell_integral_1() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~SubDomainFunctional_cell_integral_1()
+  virtual ~subdomain_0_cell_integral_1()
   {
     // Do nothing
   }
@@ -800,18 +800,18 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class SubDomainFunctional_cell_integral_2_quadrature: public ufc::cell_integral
+class subdomain_0_cell_integral_2_quadrature: public ufc::cell_integral
 {
 public:
 
   /// Constructor
-  SubDomainFunctional_cell_integral_2_quadrature() : ufc::cell_integral()
+  subdomain_0_cell_integral_2_quadrature() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~SubDomainFunctional_cell_integral_2_quadrature()
+  virtual ~subdomain_0_cell_integral_2_quadrature()
   {
     // Do nothing
   }
@@ -886,22 +886,22 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class SubDomainFunctional_cell_integral_2: public ufc::cell_integral
+class subdomain_0_cell_integral_2: public ufc::cell_integral
 {
 private:
 
-  SubDomainFunctional_cell_integral_2_quadrature integral_2_quadrature;
+  subdomain_0_cell_integral_2_quadrature integral_2_quadrature;
 
 public:
 
   /// Constructor
-  SubDomainFunctional_cell_integral_2() : ufc::cell_integral()
+  subdomain_0_cell_integral_2() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~SubDomainFunctional_cell_integral_2()
+  virtual ~subdomain_0_cell_integral_2()
   {
     // Do nothing
   }
@@ -924,7 +924,7 @@ public:
 /// exterior facet tensor corresponding to the local contribution to
 /// a form from the integral over an exterior facet.
 
-class SubDomainFunctional_exterior_facet_integral_0: public ufc::exterior_facet_integral
+class subdomain_0_exterior_facet_integral_0: public ufc::exterior_facet_integral
 {
 private:
 
@@ -932,13 +932,13 @@ private:
 public:
 
   /// Constructor
-  SubDomainFunctional_exterior_facet_integral_0() : ufc::exterior_facet_integral()
+  subdomain_0_exterior_facet_integral_0() : ufc::exterior_facet_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~SubDomainFunctional_exterior_facet_integral_0()
+  virtual ~subdomain_0_exterior_facet_integral_0()
   {
     // Do nothing
   }
@@ -961,7 +961,7 @@ public:
 /// exterior facet tensor corresponding to the local contribution to
 /// a form from the integral over an exterior facet.
 
-class SubDomainFunctional_exterior_facet_integral_1: public ufc::exterior_facet_integral
+class subdomain_0_exterior_facet_integral_1: public ufc::exterior_facet_integral
 {
 private:
 
@@ -969,13 +969,13 @@ private:
 public:
 
   /// Constructor
-  SubDomainFunctional_exterior_facet_integral_1() : ufc::exterior_facet_integral()
+  subdomain_0_exterior_facet_integral_1() : ufc::exterior_facet_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~SubDomainFunctional_exterior_facet_integral_1()
+  virtual ~subdomain_0_exterior_facet_integral_1()
   {
     // Do nothing
   }
@@ -998,7 +998,7 @@ public:
 /// exterior facet tensor corresponding to the local contribution to
 /// a form from the integral over an exterior facet.
 
-class SubDomainFunctional_exterior_facet_integral_2: public ufc::exterior_facet_integral
+class subdomain_0_exterior_facet_integral_2: public ufc::exterior_facet_integral
 {
 private:
 
@@ -1006,13 +1006,13 @@ private:
 public:
 
   /// Constructor
-  SubDomainFunctional_exterior_facet_integral_2() : ufc::exterior_facet_integral()
+  subdomain_0_exterior_facet_integral_2() : ufc::exterior_facet_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~SubDomainFunctional_exterior_facet_integral_2()
+  virtual ~subdomain_0_exterior_facet_integral_2()
   {
     // Do nothing
   }
@@ -1035,7 +1035,7 @@ public:
 /// exterior facet tensor corresponding to the local contribution to
 /// a form from the integral over an exterior facet.
 
-class SubDomainFunctional_exterior_facet_integral_3: public ufc::exterior_facet_integral
+class subdomain_0_exterior_facet_integral_3: public ufc::exterior_facet_integral
 {
 private:
 
@@ -1043,13 +1043,13 @@ private:
 public:
 
   /// Constructor
-  SubDomainFunctional_exterior_facet_integral_3() : ufc::exterior_facet_integral()
+  subdomain_0_exterior_facet_integral_3() : ufc::exterior_facet_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~SubDomainFunctional_exterior_facet_integral_3()
+  virtual ~subdomain_0_exterior_facet_integral_3()
   {
     // Do nothing
   }
@@ -1072,7 +1072,7 @@ public:
 /// exterior facet tensor corresponding to the local contribution to
 /// a form from the integral over an exterior facet.
 
-class SubDomainFunctional_exterior_facet_integral_4: public ufc::exterior_facet_integral
+class subdomain_0_exterior_facet_integral_4: public ufc::exterior_facet_integral
 {
 private:
 
@@ -1080,13 +1080,13 @@ private:
 public:
 
   /// Constructor
-  SubDomainFunctional_exterior_facet_integral_4() : ufc::exterior_facet_integral()
+  subdomain_0_exterior_facet_integral_4() : ufc::exterior_facet_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~SubDomainFunctional_exterior_facet_integral_4()
+  virtual ~subdomain_0_exterior_facet_integral_4()
   {
     // Do nothing
   }
@@ -1109,18 +1109,18 @@ public:
 /// exterior facet tensor corresponding to the local contribution to
 /// a form from the integral over an exterior facet.
 
-class SubDomainFunctional_exterior_facet_integral_5_quadrature: public ufc::exterior_facet_integral
+class subdomain_0_exterior_facet_integral_5_quadrature: public ufc::exterior_facet_integral
 {
 public:
 
   /// Constructor
-  SubDomainFunctional_exterior_facet_integral_5_quadrature() : ufc::exterior_facet_integral()
+  subdomain_0_exterior_facet_integral_5_quadrature() : ufc::exterior_facet_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~SubDomainFunctional_exterior_facet_integral_5_quadrature()
+  virtual ~subdomain_0_exterior_facet_integral_5_quadrature()
   {
     // Do nothing
   }
@@ -1279,22 +1279,22 @@ public:
 /// exterior facet tensor corresponding to the local contribution to
 /// a form from the integral over an exterior facet.
 
-class SubDomainFunctional_exterior_facet_integral_5: public ufc::exterior_facet_integral
+class subdomain_0_exterior_facet_integral_5: public ufc::exterior_facet_integral
 {
 private:
 
-  SubDomainFunctional_exterior_facet_integral_5_quadrature integral_5_quadrature;
+  subdomain_0_exterior_facet_integral_5_quadrature integral_5_quadrature;
 
 public:
 
   /// Constructor
-  SubDomainFunctional_exterior_facet_integral_5() : ufc::exterior_facet_integral()
+  subdomain_0_exterior_facet_integral_5() : ufc::exterior_facet_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~SubDomainFunctional_exterior_facet_integral_5()
+  virtual ~subdomain_0_exterior_facet_integral_5()
   {
     // Do nothing
   }
@@ -1329,18 +1329,18 @@ public:
 /// sequence of basis functions of Vj and w1, w2, ..., wn are given
 /// fixed functions (coefficients).
 
-class SubDomainFunctional: public ufc::form
+class subdomain_form_0: public ufc::form
 {
 public:
 
   /// Constructor
-  SubDomainFunctional() : ufc::form()
+  subdomain_form_0() : ufc::form()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~SubDomainFunctional()
+  virtual ~subdomain_form_0()
   {
     // Do nothing
   }
@@ -1384,28 +1384,28 @@ public:
   /// Create a new finite element for argument function i
   virtual ufc::finite_element* create_finite_element(unsigned int i) const
   {
-    return new SubDomainFunctional_finite_element_0();
+    return new subdomain_0_finite_element_0();
   }
   
   /// Create a new dof map for argument function i
   virtual ufc::dof_map* create_dof_map(unsigned int i) const
   {
-    return new SubDomainFunctional_dof_map_0();
+    return new subdomain_0_dof_map_0();
   }
 
   /// Create a new cell integral on sub domain i
   virtual ufc::cell_integral* create_cell_integral(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new SubDomainFunctional_cell_integral_0();
+      return new subdomain_0_cell_integral_0();
       break;
     case 1:
-      return new SubDomainFunctional_cell_integral_1();
+      return new subdomain_0_cell_integral_1();
       break;
     case 2:
-      return new SubDomainFunctional_cell_integral_2();
+      return new subdomain_0_cell_integral_2();
       break;
     }
     return 0;
@@ -1414,25 +1414,25 @@ public:
   /// Create a new exterior facet integral on sub domain i
   virtual ufc::exterior_facet_integral* create_exterior_facet_integral(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new SubDomainFunctional_exterior_facet_integral_0();
+      return new subdomain_0_exterior_facet_integral_0();
       break;
     case 1:
-      return new SubDomainFunctional_exterior_facet_integral_1();
+      return new subdomain_0_exterior_facet_integral_1();
       break;
     case 2:
-      return new SubDomainFunctional_exterior_facet_integral_2();
+      return new subdomain_0_exterior_facet_integral_2();
       break;
     case 3:
-      return new SubDomainFunctional_exterior_facet_integral_3();
+      return new subdomain_0_exterior_facet_integral_3();
       break;
     case 4:
-      return new SubDomainFunctional_exterior_facet_integral_4();
+      return new subdomain_0_exterior_facet_integral_4();
       break;
     case 5:
-      return new SubDomainFunctional_exterior_facet_integral_5();
+      return new subdomain_0_exterior_facet_integral_5();
       break;
     }
     return 0;

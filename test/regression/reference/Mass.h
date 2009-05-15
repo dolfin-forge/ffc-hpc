@@ -10,18 +10,18 @@
 
 /// This class defines the interface for a finite element.
 
-class MassBilinearForm_finite_element_0: public ufc::finite_element
+class mass_0_finite_element_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  MassBilinearForm_finite_element_0() : ufc::finite_element()
+  mass_0_finite_element_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~MassBilinearForm_finite_element_0()
+  virtual ~mass_0_finite_element_0()
   {
     // Do nothing
   }
@@ -831,25 +831,25 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new MassBilinearForm_finite_element_0();
+    return new mass_0_finite_element_0();
   }
 
 };
 
 /// This class defines the interface for a finite element.
 
-class MassBilinearForm_finite_element_1: public ufc::finite_element
+class mass_0_finite_element_1: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  MassBilinearForm_finite_element_1() : ufc::finite_element()
+  mass_0_finite_element_1() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~MassBilinearForm_finite_element_1()
+  virtual ~mass_0_finite_element_1()
   {
     // Do nothing
   }
@@ -1659,7 +1659,7 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new MassBilinearForm_finite_element_1();
+    return new mass_0_finite_element_1();
   }
 
 };
@@ -1667,7 +1667,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class MassBilinearForm_dof_map_0: public ufc::dof_map
+class mass_0_dof_map_0: public ufc::dof_map
 {
 private:
 
@@ -1676,13 +1676,13 @@ private:
 public:
 
   /// Constructor
-  MassBilinearForm_dof_map_0() : ufc::dof_map()
+  mass_0_dof_map_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~MassBilinearForm_dof_map_0()
+  virtual ~mass_0_dof_map_0()
   {
     // Do nothing
   }
@@ -1696,7 +1696,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -1803,7 +1803,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -1939,7 +1939,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new MassBilinearForm_dof_map_0();
+    return new mass_0_dof_map_0();
   }
 
 };
@@ -1947,7 +1947,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class MassBilinearForm_dof_map_1: public ufc::dof_map
+class mass_0_dof_map_1: public ufc::dof_map
 {
 private:
 
@@ -1956,13 +1956,13 @@ private:
 public:
 
   /// Constructor
-  MassBilinearForm_dof_map_1() : ufc::dof_map()
+  mass_0_dof_map_1() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~MassBilinearForm_dof_map_1()
+  virtual ~mass_0_dof_map_1()
   {
     // Do nothing
   }
@@ -1976,7 +1976,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -2083,7 +2083,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -2219,7 +2219,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new MassBilinearForm_dof_map_1();
+    return new mass_0_dof_map_1();
   }
 
 };
@@ -2228,18 +2228,18 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class MassBilinearForm_cell_integral_0_quadrature: public ufc::cell_integral
+class mass_0_cell_integral_0_quadrature: public ufc::cell_integral
 {
 public:
 
   /// Constructor
-  MassBilinearForm_cell_integral_0_quadrature() : ufc::cell_integral()
+  mass_0_cell_integral_0_quadrature() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~MassBilinearForm_cell_integral_0_quadrature()
+  virtual ~mass_0_cell_integral_0_quadrature()
   {
     // Do nothing
   }
@@ -2376,22 +2376,22 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class MassBilinearForm_cell_integral_0: public ufc::cell_integral
+class mass_0_cell_integral_0: public ufc::cell_integral
 {
 private:
 
-  MassBilinearForm_cell_integral_0_quadrature integral_0_quadrature;
+  mass_0_cell_integral_0_quadrature integral_0_quadrature;
 
 public:
 
   /// Constructor
-  MassBilinearForm_cell_integral_0() : ufc::cell_integral()
+  mass_0_cell_integral_0() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~MassBilinearForm_cell_integral_0()
+  virtual ~mass_0_cell_integral_0()
   {
     // Do nothing
   }
@@ -2824,18 +2824,18 @@ public:
 /// sequence of basis functions of Vj and w1, w2, ..., wn are given
 /// fixed functions (coefficients).
 
-class MassBilinearForm: public ufc::form
+class mass_form_0: public ufc::form
 {
 public:
 
   /// Constructor
-  MassBilinearForm() : ufc::form()
+  mass_form_0() : ufc::form()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~MassBilinearForm()
+  virtual ~mass_form_0()
   {
     // Do nothing
   }
@@ -2879,13 +2879,13 @@ public:
   /// Create a new finite element for argument function i
   virtual ufc::finite_element* create_finite_element(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new MassBilinearForm_finite_element_0();
+      return new mass_0_finite_element_0();
       break;
     case 1:
-      return new MassBilinearForm_finite_element_1();
+      return new mass_0_finite_element_1();
       break;
     }
     return 0;
@@ -2894,13 +2894,13 @@ public:
   /// Create a new dof map for argument function i
   virtual ufc::dof_map* create_dof_map(unsigned int i) const
   {
-    switch (i)
+    switch ( i )
     {
     case 0:
-      return new MassBilinearForm_dof_map_0();
+      return new mass_0_dof_map_0();
       break;
     case 1:
-      return new MassBilinearForm_dof_map_1();
+      return new mass_0_dof_map_1();
       break;
     }
     return 0;
@@ -2909,7 +2909,7 @@ public:
   /// Create a new cell integral on sub domain i
   virtual ufc::cell_integral* create_cell_integral(unsigned int i) const
   {
-    return new MassBilinearForm_cell_integral_0();
+    return new mass_0_cell_integral_0();
   }
 
   /// Create a new exterior facet integral on sub domain i

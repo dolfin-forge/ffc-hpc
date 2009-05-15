@@ -10,18 +10,18 @@
 
 /// This class defines the interface for a finite element.
 
-class P5tet_finite_element_0: public ufc::finite_element
+class p5tet_0_finite_element_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  P5tet_finite_element_0() : ufc::finite_element()
+  p5tet_0_finite_element_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~P5tet_finite_element_0()
+  virtual ~p5tet_0_finite_element_0()
   {
     // Do nothing
   }
@@ -1477,7 +1477,7 @@ public:
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
-    return new P5tet_finite_element_0();
+    return new p5tet_0_finite_element_0();
   }
 
 };
@@ -1485,7 +1485,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class P5tet_dof_map_0: public ufc::dof_map
+class p5tet_0_dof_map_0: public ufc::dof_map
 {
 private:
 
@@ -1494,13 +1494,13 @@ private:
 public:
 
   /// Constructor
-  P5tet_dof_map_0() : ufc::dof_map()
+  p5tet_0_dof_map_0() : ufc::dof_map()
   {
     __global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~P5tet_dof_map_0()
+  virtual ~p5tet_0_dof_map_0()
   {
     // Do nothing
   }
@@ -1514,7 +1514,7 @@ public:
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(unsigned int d) const
   {
-    switch (d)
+    switch ( d )
     {
     case 0:
       return true;
@@ -1658,7 +1658,7 @@ public:
   virtual void tabulate_facet_dofs(unsigned int* dofs,
                                    unsigned int facet) const
   {
-    switch (facet)
+    switch ( facet )
     {
     case 0:
       dofs[0] = 1;
@@ -1946,7 +1946,7 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
-    return new P5tet_dof_map_0();
+    return new p5tet_0_dof_map_0();
   }
 
 };
@@ -1966,18 +1966,18 @@ public:
 /// sequence of basis functions of Vj and w1, w2, ..., wn are given
 /// fixed functions (coefficients).
 
-class P5tet: public ufc::form
+class p5tet_form_0: public ufc::form
 {
 public:
 
   /// Constructor
-  P5tet() : ufc::form()
+  p5tet_form_0() : ufc::form()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~P5tet()
+  virtual ~p5tet_form_0()
   {
     // Do nothing
   }
