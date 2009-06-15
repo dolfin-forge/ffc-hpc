@@ -7662,53 +7662,53 @@ public:
     const static double W4[4] = {0.159020691, 0.0909793091, 0.159020691, 0.0909793091};
     
     
-    const static double FE0_C1_D01[4][9] = \
-    {{0, 0, 0, -1, 0, 1, 0, 0, 0},
-    {0, 0, 0, -1, 0, 1, 0, 0, 0},
-    {0, 0, 0, -1, 0, 1, 0, 0, 0},
-    {0, 0, 0, -1, 0, 1, 0, 0, 0}};
-    
-    const static double FE0_C2_D10[4][9] = \
-    {{0, 0, 0, 0, 0, 0, -1, 1, 0},
-    {0, 0, 0, 0, 0, 0, -1, 1, 0},
-    {0, 0, 0, 0, 0, 0, -1, 1, 0},
-    {0, 0, 0, 0, 0, 0, -1, 1, 0}};
-    
-    const static double FE0_C1_D10[4][9] = \
-    {{0, 0, 0, -1, 1, 0, 0, 0, 0},
-    {0, 0, 0, -1, 1, 0, 0, 0, 0},
-    {0, 0, 0, -1, 1, 0, 0, 0, 0},
-    {0, 0, 0, -1, 1, 0, 0, 0, 0}};
-    
-    const static double FE0_C0_D10[4][9] = \
-    {{-1, 1, 0, 0, 0, 0, 0, 0, 0},
-    {-1, 1, 0, 0, 0, 0, 0, 0, 0},
-    {-1, 1, 0, 0, 0, 0, 0, 0, 0},
-    {-1, 1, 0, 0, 0, 0, 0, 0, 0}};
-    
-    const static double FE0_C0_D01[4][9] = \
-    {{-1, 0, 1, 0, 0, 0, 0, 0, 0},
-    {-1, 0, 1, 0, 0, 0, 0, 0, 0},
-    {-1, 0, 1, 0, 0, 0, 0, 0, 0},
-    {-1, 0, 1, 0, 0, 0, 0, 0, 0}};
-    
-    const static double FE0_C2_D01[4][9] = \
-    {{0, 0, 0, 0, 0, 0, -1, 0, 1},
-    {0, 0, 0, 0, 0, 0, -1, 0, 1},
-    {0, 0, 0, 0, 0, 0, -1, 0, 1},
-    {0, 0, 0, 0, 0, 0, -1, 0, 1}};
-    
-    const static double FE1[4][3] = \
+    const static double FE0[4][3] = \
     {{0.666390246, 0.178558728, 0.155051026},
     {0.280019915, 0.0750311102, 0.644948974},
     {0.178558728, 0.666390246, 0.155051026},
     {0.0750311102, 0.280019915, 0.644948974}};
     
-    const static double FE0_C2[4][9] = \
+    const static double FE1_C1_D01[4][9] = \
+    {{0, 0, 0, -1, 0, 1, 0, 0, 0},
+    {0, 0, 0, -1, 0, 1, 0, 0, 0},
+    {0, 0, 0, -1, 0, 1, 0, 0, 0},
+    {0, 0, 0, -1, 0, 1, 0, 0, 0}};
+    
+    const static double FE1_C2[4][9] = \
     {{0, 0, 0, 0, 0, 0, 0.666390246, 0.178558728, 0.155051026},
     {0, 0, 0, 0, 0, 0, 0.280019915, 0.0750311102, 0.644948974},
     {0, 0, 0, 0, 0, 0, 0.178558728, 0.666390246, 0.155051026},
     {0, 0, 0, 0, 0, 0, 0.0750311102, 0.280019915, 0.644948974}};
+    
+    const static double FE1_C1_D10[4][9] = \
+    {{0, 0, 0, -1, 1, 0, 0, 0, 0},
+    {0, 0, 0, -1, 1, 0, 0, 0, 0},
+    {0, 0, 0, -1, 1, 0, 0, 0, 0},
+    {0, 0, 0, -1, 1, 0, 0, 0, 0}};
+    
+    const static double FE1_C2_D10[4][9] = \
+    {{0, 0, 0, 0, 0, 0, -1, 1, 0},
+    {0, 0, 0, 0, 0, 0, -1, 1, 0},
+    {0, 0, 0, 0, 0, 0, -1, 1, 0},
+    {0, 0, 0, 0, 0, 0, -1, 1, 0}};
+    
+    const static double FE1_C2_D01[4][9] = \
+    {{0, 0, 0, 0, 0, 0, -1, 0, 1},
+    {0, 0, 0, 0, 0, 0, -1, 0, 1},
+    {0, 0, 0, 0, 0, 0, -1, 0, 1},
+    {0, 0, 0, 0, 0, 0, -1, 0, 1}};
+    
+    const static double FE1_C0_D01[4][9] = \
+    {{-1, 0, 1, 0, 0, 0, 0, 0, 0},
+    {-1, 0, 1, 0, 0, 0, 0, 0, 0},
+    {-1, 0, 1, 0, 0, 0, 0, 0, 0},
+    {-1, 0, 1, 0, 0, 0, 0, 0, 0}};
+    
+    const static double FE1_C0_D10[4][9] = \
+    {{-1, 1, 0, 0, 0, 0, 0, 0, 0},
+    {-1, 1, 0, 0, 0, 0, 0, 0, 0},
+    {-1, 1, 0, 0, 0, 0, 0, 0, 0},
+    {-1, 1, 0, 0, 0, 0, 0, 0, 0}};
     
     // Compute element tensor using UFL quadrature representation
     // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
@@ -7725,7 +7725,7 @@ public:
       // Total number of operations to compute function values = 6
       for (unsigned int r = 0; r < 3; r++)
       {
-        F0 += FE1[ip][r]*w[0][r];
+        F0 += FE0[ip][r]*w[0][r];
       }// end loop over 'r'
       
       // Number of operations for primary indices = 5832
@@ -7734,7 +7734,7 @@ public:
         for (unsigned int k = 0; k < 9; k++)
         {
           // Number of operations to compute entry = 72
-          A[j*9 + k] += (((Jinv_00*FE0_C2_D10[ip][j] + Jinv_10*FE0_C2_D01[ip][j])*(Jinv_00*FE0_C2_D10[ip][k] + Jinv_10*FE0_C2_D01[ip][k]) + (Jinv_01*FE0_C2_D10[ip][j] + Jinv_11*FE0_C2_D01[ip][j])*(Jinv_01*FE0_C2_D10[ip][k] + Jinv_11*FE0_C2_D01[ip][k]))*F0*0.2*F0 + (FE0_C2[ip][j]*((Jinv_00*FE0_C0_D10[ip][k] + Jinv_10*FE0_C0_D01[ip][k]) + (Jinv_01*FE0_C1_D10[ip][k] + Jinv_11*FE0_C1_D01[ip][k])) + (FE0_C2[ip][k]*((Jinv_00*FE0_C0_D10[ip][j] + Jinv_10*FE0_C0_D01[ip][j]) + (Jinv_01*FE0_C1_D10[ip][j] + Jinv_11*FE0_C1_D01[ip][j]))*-1 + (((Jinv_00*FE0_C0_D10[ip][j] + Jinv_10*FE0_C0_D01[ip][j])*(Jinv_00*FE0_C0_D10[ip][k] + Jinv_10*FE0_C0_D01[ip][k]) + (Jinv_01*FE0_C0_D10[ip][j] + Jinv_11*FE0_C0_D01[ip][j])*(Jinv_01*FE0_C0_D10[ip][k] + Jinv_11*FE0_C0_D01[ip][k])) + ((Jinv_00*FE0_C1_D10[ip][j] + Jinv_10*FE0_C1_D01[ip][j])*(Jinv_00*FE0_C1_D10[ip][k] + Jinv_10*FE0_C1_D01[ip][k]) + (Jinv_01*FE0_C1_D10[ip][j] + Jinv_11*FE0_C1_D01[ip][j])*(Jinv_01*FE0_C1_D10[ip][k] + Jinv_11*FE0_C1_D01[ip][k]))))))*W4[ip]*det;
+          A[j*9 + k] += (((Jinv_00*FE1_C2_D10[ip][j] + Jinv_10*FE1_C2_D01[ip][j])*(Jinv_00*FE1_C2_D10[ip][k] + Jinv_10*FE1_C2_D01[ip][k]) + (Jinv_01*FE1_C2_D10[ip][j] + Jinv_11*FE1_C2_D01[ip][j])*(Jinv_01*FE1_C2_D10[ip][k] + Jinv_11*FE1_C2_D01[ip][k]))*F0*0.2*F0 + (FE1_C2[ip][j]*((Jinv_00*FE1_C0_D10[ip][k] + Jinv_10*FE1_C0_D01[ip][k]) + (Jinv_01*FE1_C1_D10[ip][k] + Jinv_11*FE1_C1_D01[ip][k])) + (FE1_C2[ip][k]*((Jinv_00*FE1_C0_D10[ip][j] + Jinv_10*FE1_C0_D01[ip][j]) + (Jinv_01*FE1_C1_D10[ip][j] + Jinv_11*FE1_C1_D01[ip][j]))*-1 + (((Jinv_00*FE1_C0_D10[ip][j] + Jinv_10*FE1_C0_D01[ip][j])*(Jinv_00*FE1_C0_D10[ip][k] + Jinv_10*FE1_C0_D01[ip][k]) + (Jinv_01*FE1_C0_D10[ip][j] + Jinv_11*FE1_C0_D01[ip][j])*(Jinv_01*FE1_C0_D10[ip][k] + Jinv_11*FE1_C0_D01[ip][k])) + ((Jinv_00*FE1_C1_D10[ip][j] + Jinv_10*FE1_C1_D01[ip][j])*(Jinv_00*FE1_C1_D10[ip][k] + Jinv_10*FE1_C1_D01[ip][k]) + (Jinv_01*FE1_C1_D10[ip][j] + Jinv_11*FE1_C1_D01[ip][j])*(Jinv_01*FE1_C1_D10[ip][k] + Jinv_11*FE1_C1_D01[ip][k]))))))*W4[ip]*det;
         }// end loop over 'k'
       }// end loop over 'j'
     }// end loop over 'ip'
@@ -7894,7 +7894,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Sum(Product(IndexSum(Product(Indexed(ComponentTensor(Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((FixedIndex(2),), {})), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), Indexed(ComponentTensor(Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 1), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((FixedIndex(2),), {})), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Product(Function(FiniteElement('Lagrange', Cell('triangle', 1), 1), 0), Product(FloatValue(0.20000000000000001, (), (), {}), Function(FiniteElement('Lagrange', Cell('triangle', 1), 1), 0)))), Sum(Product(IndexSum(Indexed(ListTensor(Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 1), MultiIndex((Index(3),), {Index(3): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 1), MultiIndex((Index(3),), {Index(3): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(3),), {Index(3): 2})), MultiIndex((Index(3),), {Index(3): 2})), Indexed(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3}))), Sum(IndexSum(IndexSum(Product(Indexed(ComponentTensor(Indexed(ListTensor(Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 0), MultiIndex((Index(4),), {Index(4): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 0), MultiIndex((Index(4),), {Index(4): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(5),), {Index(5): 2})), MultiIndex((Index(4), Index(5)), {Index(4): 2, Index(5): 2})), MultiIndex((Index(6), Index(7)), {Index(7): 2, Index(6): 2})), Indexed(ComponentTensor(Indexed(ListTensor(Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 1), MultiIndex((Index(8),), {Index(8): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 1), MultiIndex((Index(8),), {Index(8): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(9),), {Index(9): 2})), MultiIndex((Index(8), Index(9)), {Index(8): 2, Index(9): 2})), MultiIndex((Index(6), Index(7)), {Index(7): 2, Index(6): 2}))), MultiIndex((Index(6),), {Index(6): 2})), MultiIndex((Index(7),), {Index(7): 2})), Product(IntValue(-1, (), (), {}), Product(IndexSum(Indexed(ListTensor(Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 0), MultiIndex((Index(10),), {Index(10): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 0), MultiIndex((Index(10),), {Index(10): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(10),), {Index(10): 2})), MultiIndex((Index(10),), {Index(10): 2})), Indexed(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 1), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3}))))))), Measure('cell', 0, None))])";
+    return "Form([Integral(Sum(Product(IndexSum(Product(Indexed(ComponentTensor(Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)], **{'value_shape': (3,) }), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((FixedIndex(2),), {})), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), Indexed(ComponentTensor(Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)], **{'value_shape': (3,) }), 1), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((FixedIndex(2),), {})), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Product(Function(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Product(FloatValue(0.20000000000000001, (), (), {}), Function(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0)))), Sum(Product(IndexSum(Indexed(ListTensor(Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)], **{'value_shape': (3,) }), 1), MultiIndex((Index(3),), {Index(3): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)], **{'value_shape': (3,) }), 1), MultiIndex((Index(3),), {Index(3): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(3),), {Index(3): 2})), MultiIndex((Index(3),), {Index(3): 2})), Indexed(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3}))), Sum(IndexSum(IndexSum(Product(Indexed(ComponentTensor(Indexed(ListTensor(Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)], **{'value_shape': (3,) }), 0), MultiIndex((Index(4),), {Index(4): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)], **{'value_shape': (3,) }), 0), MultiIndex((Index(4),), {Index(4): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(5),), {Index(5): 2})), MultiIndex((Index(4), Index(5)), {Index(4): 2, Index(5): 2})), MultiIndex((Index(6), Index(7)), {Index(7): 2, Index(6): 2})), Indexed(ComponentTensor(Indexed(ListTensor(Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)], **{'value_shape': (3,) }), 1), MultiIndex((Index(8),), {Index(8): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)], **{'value_shape': (3,) }), 1), MultiIndex((Index(8),), {Index(8): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(9),), {Index(9): 2})), MultiIndex((Index(8), Index(9)), {Index(8): 2, Index(9): 2})), MultiIndex((Index(6), Index(7)), {Index(7): 2, Index(6): 2}))), MultiIndex((Index(6),), {Index(6): 2})), MultiIndex((Index(7),), {Index(7): 2})), Product(IntValue(-1, (), (), {}), Product(IndexSum(Indexed(ListTensor(Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)], **{'value_shape': (3,) }), 0), MultiIndex((Index(10),), {Index(10): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)], **{'value_shape': (3,) }), 0), MultiIndex((Index(10),), {Index(10): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(10),), {Index(10): 2})), MultiIndex((Index(10),), {Index(10): 2})), Indexed(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)], **{'value_shape': (3,) }), 1), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3}))))))), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)
@@ -14093,47 +14093,47 @@ public:
     const static double W4[4] = {0.159020691, 0.0909793091, 0.159020691, 0.0909793091};
     
     
-    const static double FE1_C0[4][9] = \
-    {{0.666390246, 0.178558728, 0.155051026, 0, 0, 0, 0, 0, 0},
-    {0.280019915, 0.0750311102, 0.644948974, 0, 0, 0, 0, 0, 0},
-    {0.178558728, 0.666390246, 0.155051026, 0, 0, 0, 0, 0, 0},
-    {0.0750311102, 0.280019915, 0.644948974, 0, 0, 0, 0, 0, 0}};
+    const static double FE1_C0[4][6] = \
+    {{0.666390246, 0.178558728, 0.155051026, 0, 0, 0},
+    {0.280019915, 0.0750311102, 0.644948974, 0, 0, 0},
+    {0.178558728, 0.666390246, 0.155051026, 0, 0, 0},
+    {0.0750311102, 0.280019915, 0.644948974, 0, 0, 0}};
     
-    const static double FE1_C1[4][9] = \
-    {{0, 0, 0, 0.666390246, 0.178558728, 0.155051026, 0, 0, 0},
-    {0, 0, 0, 0.280019915, 0.0750311102, 0.644948974, 0, 0, 0},
-    {0, 0, 0, 0.178558728, 0.666390246, 0.155051026, 0, 0, 0},
-    {0, 0, 0, 0.0750311102, 0.280019915, 0.644948974, 0, 0, 0}};
-    
-    const static double FE1_C2_D10[4][9] = \
-    {{0, 0, 0, 0, 0, 0, -1, 1, 0},
-    {0, 0, 0, 0, 0, 0, -1, 1, 0},
-    {0, 0, 0, 0, 0, 0, -1, 1, 0},
-    {0, 0, 0, 0, 0, 0, -1, 1, 0}};
-    
-    const static double FE2[4][3] = \
-    {{0.666390246, 0.178558728, 0.155051026},
-    {0.280019915, 0.0750311102, 0.644948974},
-    {0.178558728, 0.666390246, 0.155051026},
-    {0.0750311102, 0.280019915, 0.644948974}};
-    
-    const static double FE1_C2_D01[4][9] = \
-    {{0, 0, 0, 0, 0, 0, -1, 0, 1},
-    {0, 0, 0, 0, 0, 0, -1, 0, 1},
-    {0, 0, 0, 0, 0, 0, -1, 0, 1},
-    {0, 0, 0, 0, 0, 0, -1, 0, 1}};
-    
-    const static double FE0_C1[4][6] = \
+    const static double FE1_C1[4][6] = \
     {{0, 0, 0, 0.666390246, 0.178558728, 0.155051026},
     {0, 0, 0, 0.280019915, 0.0750311102, 0.644948974},
     {0, 0, 0, 0.178558728, 0.666390246, 0.155051026},
     {0, 0, 0, 0.0750311102, 0.280019915, 0.644948974}};
     
-    const static double FE0_C0[4][6] = \
-    {{0.666390246, 0.178558728, 0.155051026, 0, 0, 0},
-    {0.280019915, 0.0750311102, 0.644948974, 0, 0, 0},
-    {0.178558728, 0.666390246, 0.155051026, 0, 0, 0},
-    {0.0750311102, 0.280019915, 0.644948974, 0, 0, 0}};
+    const static double FE2_C2_D10[4][9] = \
+    {{0, 0, 0, 0, 0, 0, -1, 1, 0},
+    {0, 0, 0, 0, 0, 0, -1, 1, 0},
+    {0, 0, 0, 0, 0, 0, -1, 1, 0},
+    {0, 0, 0, 0, 0, 0, -1, 1, 0}};
+    
+    const static double FE2_C2_D01[4][9] = \
+    {{0, 0, 0, 0, 0, 0, -1, 0, 1},
+    {0, 0, 0, 0, 0, 0, -1, 0, 1},
+    {0, 0, 0, 0, 0, 0, -1, 0, 1},
+    {0, 0, 0, 0, 0, 0, -1, 0, 1}};
+    
+    const static double FE2_C1[4][9] = \
+    {{0, 0, 0, 0.666390246, 0.178558728, 0.155051026, 0, 0, 0},
+    {0, 0, 0, 0.280019915, 0.0750311102, 0.644948974, 0, 0, 0},
+    {0, 0, 0, 0.178558728, 0.666390246, 0.155051026, 0, 0, 0},
+    {0, 0, 0, 0.0750311102, 0.280019915, 0.644948974, 0, 0, 0}};
+    
+    const static double FE2_C0[4][9] = \
+    {{0.666390246, 0.178558728, 0.155051026, 0, 0, 0, 0, 0, 0},
+    {0.280019915, 0.0750311102, 0.644948974, 0, 0, 0, 0, 0, 0},
+    {0.178558728, 0.666390246, 0.155051026, 0, 0, 0, 0, 0, 0},
+    {0.0750311102, 0.280019915, 0.644948974, 0, 0, 0, 0, 0, 0}};
+    
+    const static double FE0[4][3] = \
+    {{0.666390246, 0.178558728, 0.155051026},
+    {0.280019915, 0.0750311102, 0.644948974},
+    {0.178558728, 0.666390246, 0.155051026},
+    {0.0750311102, 0.280019915, 0.644948974}};
     
     // Compute element tensor using UFL quadrature representation
     // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
@@ -14152,21 +14152,21 @@ public:
       // Total number of operations to compute function values = 6
       for (unsigned int r = 0; r < 3; r++)
       {
-        F1 += FE2[ip][r]*w[1][r];
+        F1 += FE0[ip][r]*w[1][r];
       }// end loop over 'r'
       
       // Total number of operations to compute function values = 24
       for (unsigned int r = 0; r < 6; r++)
       {
-        F0 += FE0_C0[ip][r]*w[0][r];
-        F2 += FE0_C1[ip][r]*w[0][r];
+        F0 += FE1_C0[ip][r]*w[0][r];
+        F2 += FE1_C1[ip][r]*w[0][r];
       }// end loop over 'r'
       
       // Number of operations for primary indices = 180
       for (unsigned int j = 0; j < 9; j++)
       {
         // Number of operations to compute entry = 20
-        A[j] += ((FE1_C0[ip][j] + (Jinv_00*FE1_C2_D10[ip][j] + Jinv_10*FE1_C2_D01[ip][j])*F1*0.2*F1)*F0 + (FE1_C1[ip][j] + (Jinv_01*FE1_C2_D10[ip][j] + Jinv_11*FE1_C2_D01[ip][j])*F1*0.2*F1)*F2)*W4[ip]*det;
+        A[j] += ((FE2_C0[ip][j] + (Jinv_00*FE2_C2_D10[ip][j] + Jinv_10*FE2_C2_D01[ip][j])*F1*0.2*F1)*F0 + (FE2_C1[ip][j] + (Jinv_01*FE2_C2_D10[ip][j] + Jinv_11*FE2_C2_D01[ip][j])*F1*0.2*F1)*F2)*W4[ip]*det;
       }// end loop over 'j'
     }// end loop over 'ip'
   }
@@ -14253,7 +14253,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(IndexSum(Product(Indexed(Function(VectorElement('Lagrange', Cell('triangle', 1), 1, 2), 0), MultiIndex((Index(0),), {Index(0): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(ComponentTensor(Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 0), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((FixedIndex(2),), {})), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(2),), {Index(2): 2})), Product(Function(FiniteElement('Lagrange', Cell('triangle', 1), 1), 1), Product(FloatValue(0.20000000000000001, (), (), {}), Function(FiniteElement('Lagrange', Cell('triangle', 1), 1), 1)))), MultiIndex((Index(2),), {Index(2): 2})), ListTensor(Indexed(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(0),), {FixedIndex(0): 3})), Indexed(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1), 1)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(1),), {FixedIndex(1): 3})))), MultiIndex((Index(0),), {Index(0): 2}))), MultiIndex((Index(0),), {Index(0): 2})), Measure('cell', 0, None))])";
+    return "Form([Integral(IndexSum(Product(Indexed(Function(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 0), MultiIndex((Index(0),), {Index(0): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(ComponentTensor(Indexed(SpatialDerivative(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)], **{'value_shape': (3,) }), 0), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((FixedIndex(2),), {})), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(2),), {Index(2): 2})), Product(Function(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1), Product(FloatValue(0.20000000000000001, (), (), {}), Function(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1)))), MultiIndex((Index(2),), {Index(2): 2})), ListTensor(Indexed(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(0),), {FixedIndex(0): 3})), Indexed(BasisFunction(MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(1),), {FixedIndex(1): 3})))), MultiIndex((Index(0),), {Index(0): 2}))), MultiIndex((Index(0),), {Index(0): 2})), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)
