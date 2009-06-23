@@ -3018,8 +3018,9 @@ public:
     
     // Array of quadrature weights
     const static double W2[2] = {0.5, 0.5};
+    // Quadrature points on the UFC reference element: (0.21132486540518713,), (0.78867513459481287,)
     
-    
+    // Value of basis functions at quadrature points.
     const static double FE0_f0[2][3] = \
     {{0, 0.788675135, 0.211324865},
     {0, 0.211324865, 0.788675135}};
@@ -3031,6 +3032,7 @@ public:
     const static double FE0_f2[2][3] = \
     {{0.788675135, 0.211324865, 0},
     {0.211324865, 0.788675135, 0}};
+    
     
     // Compute element tensor using UFL quadrature representation
     // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
@@ -3230,8 +3232,9 @@ public:
     
     // Array of quadrature weights
     const static double W2[2] = {0.5, 0.5};
+    // Quadrature points on the UFC reference element: (0.21132486540518713,), (0.78867513459481287,)
     
-    
+    // Value of basis functions at quadrature points.
     const static double FE0_f2[2][3] = \
     {{0.788675135, 0.211324865, 0},
     {0.211324865, 0.788675135, 0}};
@@ -3251,6 +3254,7 @@ public:
     const static double FE0_f0_D10[2][3] = \
     {{-1, 1, 0},
     {-1, 1, 0}};
+    
     
     // Compute element tensor using UFL quadrature representation
     // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
