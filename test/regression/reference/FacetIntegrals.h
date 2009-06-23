@@ -3018,7 +3018,7 @@ public:
     
     // Array of quadrature weights
     const static double W2[2] = {0.5, 0.5};
-    // Quadrature points on the UFC reference element: (0.21132486540518713,), (0.78867513459481287,)
+    // Quadrature points on the UFC reference element: (0.211324865), (0.788675135)
     
     // Value of basis functions at quadrature points.
     const static double FE0_f0[2][3] = \
@@ -3232,7 +3232,7 @@ public:
     
     // Array of quadrature weights
     const static double W2[2] = {0.5, 0.5};
-    // Quadrature points on the UFC reference element: (0.21132486540518713,), (0.78867513459481287,)
+    // Quadrature points on the UFC reference element: (0.211324865), (0.788675135)
     
     // Value of basis functions at quadrature points.
     const static double FE0_f2[2][3] = \
