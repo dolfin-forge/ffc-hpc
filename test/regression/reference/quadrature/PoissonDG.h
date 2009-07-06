@@ -3954,26 +3954,26 @@ public:
       {
       case 0:
         {
-        // Total number of operations to compute element tensor (from this point): 2952
+        // Total number of operations to compute element tensor (from this point): 3024
         
         // Loop quadrature points for integral
-        // Number of operations to compute element tensor for following IP loop = 2952
+        // Number of operations to compute element tensor for following IP loop = 3024
         for (unsigned int ip = 0; ip < 2; ip++)
         {
           
-          // Number of operations for primary indices = 1476
+          // Number of operations for primary indices = 1512
           for (unsigned int j = 0; j < 3; j++)
           {
             for (unsigned int k = 0; k < 3; k++)
             {
-              // Number of operations to compute entry = 41
-              A[(j + 3)*6 + k] += ((FE0_f0[ip][j]*w[0][2]*FE0_f0[ip][k]*w[0][0] + FE0_f0[ip][j]*w[0][3]*FE0_f0[ip][k]*w[0][1])*4/(w[1][0]) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][3])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[j*6 + (k + 3)] += ((FE0_f0[ip][j]*w[0][0]*FE0_f0[ip][k]*w[0][2] + FE0_f0[ip][j]*w[0][1]*FE0_f0[ip][k]*w[0][3])*4/(w[1][0]) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][1])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[j*6 + k] += ((FE0_f0[ip][j]*w[0][0]*FE0_f0[ip][k]*w[0][0] + FE0_f0[ip][j]*w[0][1]*FE0_f0[ip][k]*w[0][1])*4/(w[1][0]) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][1])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[(j + 3)*6 + (k + 3)] += ((FE0_f0[ip][j]*w[0][2]*FE0_f0[ip][k]*w[0][2] + FE0_f0[ip][j]*w[0][3]*FE0_f0[ip][k]*w[0][3])*4/(w[1][0]) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][3])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[(j + 3)*6 + k] += ((FE0_f0[ip][j]*w[0][2]*FE0_f0[ip][k]*w[0][0] + FE0_f0[ip][j]*w[0][3]*FE0_f0[ip][k]*w[0][1])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][3])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[j*6 + (k + 3)] += ((FE0_f0[ip][j]*w[0][0]*FE0_f0[ip][k]*w[0][2] + FE0_f0[ip][j]*w[0][1]*FE0_f0[ip][k]*w[0][3])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][1])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[j*6 + k] += ((FE0_f0[ip][j]*w[0][0]*FE0_f0[ip][k]*w[0][0] + FE0_f0[ip][j]*w[0][1]*FE0_f0[ip][k]*w[0][1])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][1])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[(j + 3)*6 + (k + 3)] += ((FE0_f0[ip][j]*w[0][2]*FE0_f0[ip][k]*w[0][2] + FE0_f0[ip][j]*w[0][3]*FE0_f0[ip][k]*w[0][3])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][3])*-1))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
@@ -3981,26 +3981,26 @@ public:
         break;
       case 1:
         {
-        // Total number of operations to compute element tensor (from this point): 2952
+        // Total number of operations to compute element tensor (from this point): 3024
         
         // Loop quadrature points for integral
-        // Number of operations to compute element tensor for following IP loop = 2952
+        // Number of operations to compute element tensor for following IP loop = 3024
         for (unsigned int ip = 0; ip < 2; ip++)
         {
           
-          // Number of operations for primary indices = 1476
+          // Number of operations for primary indices = 1512
           for (unsigned int j = 0; j < 3; j++)
           {
             for (unsigned int k = 0; k < 3; k++)
             {
-              // Number of operations to compute entry = 41
-              A[(j + 3)*6 + k] += ((FE0_f1[ip][j]*w[0][2]*FE0_f0[ip][k]*w[0][0] + FE0_f1[ip][j]*w[0][3]*FE0_f0[ip][k]*w[0][1])*4/(w[1][0]) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][3])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[j*6 + (k + 3)] += ((FE0_f0[ip][j]*w[0][0]*FE0_f1[ip][k]*w[0][2] + FE0_f0[ip][j]*w[0][1]*FE0_f1[ip][k]*w[0][3])*4/(w[1][0]) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][1])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[j*6 + k] += ((FE0_f0[ip][j]*w[0][0]*FE0_f0[ip][k]*w[0][0] + FE0_f0[ip][j]*w[0][1]*FE0_f0[ip][k]*w[0][1])*4/(w[1][0]) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][1])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[(j + 3)*6 + (k + 3)] += ((FE0_f1[ip][j]*w[0][2]*FE0_f1[ip][k]*w[0][2] + FE0_f1[ip][j]*w[0][3]*FE0_f1[ip][k]*w[0][3])*4/(w[1][0]) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][3])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[(j + 3)*6 + k] += ((FE0_f1[ip][j]*w[0][2]*FE0_f0[ip][k]*w[0][0] + FE0_f1[ip][j]*w[0][3]*FE0_f0[ip][k]*w[0][1])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][3])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[j*6 + (k + 3)] += ((FE0_f0[ip][j]*w[0][0]*FE0_f1[ip][k]*w[0][2] + FE0_f0[ip][j]*w[0][1]*FE0_f1[ip][k]*w[0][3])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][1])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[j*6 + k] += ((FE0_f0[ip][j]*w[0][0]*FE0_f0[ip][k]*w[0][0] + FE0_f0[ip][j]*w[0][1]*FE0_f0[ip][k]*w[0][1])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][1])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[(j + 3)*6 + (k + 3)] += ((FE0_f1[ip][j]*w[0][2]*FE0_f1[ip][k]*w[0][2] + FE0_f1[ip][j]*w[0][3]*FE0_f1[ip][k]*w[0][3])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][3])*-1))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
@@ -4008,26 +4008,26 @@ public:
         break;
       case 2:
         {
-        // Total number of operations to compute element tensor (from this point): 2952
+        // Total number of operations to compute element tensor (from this point): 3024
         
         // Loop quadrature points for integral
-        // Number of operations to compute element tensor for following IP loop = 2952
+        // Number of operations to compute element tensor for following IP loop = 3024
         for (unsigned int ip = 0; ip < 2; ip++)
         {
           
-          // Number of operations for primary indices = 1476
+          // Number of operations for primary indices = 1512
           for (unsigned int j = 0; j < 3; j++)
           {
             for (unsigned int k = 0; k < 3; k++)
             {
-              // Number of operations to compute entry = 41
-              A[(j + 3)*6 + k] += ((FE0_f2[ip][j]*w[0][2]*FE0_f0[ip][k]*w[0][0] + FE0_f2[ip][j]*w[0][3]*FE0_f0[ip][k]*w[0][1])*4/(w[1][0]) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][3])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[j*6 + (k + 3)] += ((FE0_f0[ip][j]*w[0][0]*FE0_f2[ip][k]*w[0][2] + FE0_f0[ip][j]*w[0][1]*FE0_f2[ip][k]*w[0][3])*4/(w[1][0]) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][1])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[j*6 + k] += ((FE0_f0[ip][j]*w[0][0]*FE0_f0[ip][k]*w[0][0] + FE0_f0[ip][j]*w[0][1]*FE0_f0[ip][k]*w[0][1])*4/(w[1][0]) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][1])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[(j + 3)*6 + (k + 3)] += ((FE0_f2[ip][j]*w[0][2]*FE0_f2[ip][k]*w[0][2] + FE0_f2[ip][j]*w[0][3]*FE0_f2[ip][k]*w[0][3])*4/(w[1][0]) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][3])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[(j + 3)*6 + k] += ((FE0_f2[ip][j]*w[0][2]*FE0_f0[ip][k]*w[0][0] + FE0_f2[ip][j]*w[0][3]*FE0_f0[ip][k]*w[0][1])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][3])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[j*6 + (k + 3)] += ((FE0_f0[ip][j]*w[0][0]*FE0_f2[ip][k]*w[0][2] + FE0_f0[ip][j]*w[0][1]*FE0_f2[ip][k]*w[0][3])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][1])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[j*6 + k] += ((FE0_f0[ip][j]*w[0][0]*FE0_f0[ip][k]*w[0][0] + FE0_f0[ip][j]*w[0][1]*FE0_f0[ip][k]*w[0][1])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][1])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[(j + 3)*6 + (k + 3)] += ((FE0_f2[ip][j]*w[0][2]*FE0_f2[ip][k]*w[0][2] + FE0_f2[ip][j]*w[0][3]*FE0_f2[ip][k]*w[0][3])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][3])*-1))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
@@ -4040,26 +4040,26 @@ public:
       {
       case 0:
         {
-        // Total number of operations to compute element tensor (from this point): 2952
+        // Total number of operations to compute element tensor (from this point): 3024
         
         // Loop quadrature points for integral
-        // Number of operations to compute element tensor for following IP loop = 2952
+        // Number of operations to compute element tensor for following IP loop = 3024
         for (unsigned int ip = 0; ip < 2; ip++)
         {
           
-          // Number of operations for primary indices = 1476
+          // Number of operations for primary indices = 1512
           for (unsigned int j = 0; j < 3; j++)
           {
             for (unsigned int k = 0; k < 3; k++)
             {
-              // Number of operations to compute entry = 41
-              A[(j + 3)*6 + k] += ((FE0_f0[ip][j]*w[0][2]*FE0_f1[ip][k]*w[0][0] + FE0_f0[ip][j]*w[0][3]*FE0_f1[ip][k]*w[0][1])*4/(w[1][0]) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][3])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[j*6 + (k + 3)] += ((FE0_f1[ip][j]*w[0][0]*FE0_f0[ip][k]*w[0][2] + FE0_f1[ip][j]*w[0][1]*FE0_f0[ip][k]*w[0][3])*4/(w[1][0]) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][1])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[j*6 + k] += ((FE0_f1[ip][j]*w[0][0]*FE0_f1[ip][k]*w[0][0] + FE0_f1[ip][j]*w[0][1]*FE0_f1[ip][k]*w[0][1])*4/(w[1][0]) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][1])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[(j + 3)*6 + (k + 3)] += ((FE0_f0[ip][j]*w[0][2]*FE0_f0[ip][k]*w[0][2] + FE0_f0[ip][j]*w[0][3]*FE0_f0[ip][k]*w[0][3])*4/(w[1][0]) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][3])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[(j + 3)*6 + k] += ((FE0_f0[ip][j]*w[0][2]*FE0_f1[ip][k]*w[0][0] + FE0_f0[ip][j]*w[0][3]*FE0_f1[ip][k]*w[0][1])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][3])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[j*6 + (k + 3)] += ((FE0_f1[ip][j]*w[0][0]*FE0_f0[ip][k]*w[0][2] + FE0_f1[ip][j]*w[0][1]*FE0_f0[ip][k]*w[0][3])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][1])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[j*6 + k] += ((FE0_f1[ip][j]*w[0][0]*FE0_f1[ip][k]*w[0][0] + FE0_f1[ip][j]*w[0][1]*FE0_f1[ip][k]*w[0][1])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][1])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[(j + 3)*6 + (k + 3)] += ((FE0_f0[ip][j]*w[0][2]*FE0_f0[ip][k]*w[0][2] + FE0_f0[ip][j]*w[0][3]*FE0_f0[ip][k]*w[0][3])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][3])*-1))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
@@ -4067,26 +4067,26 @@ public:
         break;
       case 1:
         {
-        // Total number of operations to compute element tensor (from this point): 2952
+        // Total number of operations to compute element tensor (from this point): 3024
         
         // Loop quadrature points for integral
-        // Number of operations to compute element tensor for following IP loop = 2952
+        // Number of operations to compute element tensor for following IP loop = 3024
         for (unsigned int ip = 0; ip < 2; ip++)
         {
           
-          // Number of operations for primary indices = 1476
+          // Number of operations for primary indices = 1512
           for (unsigned int j = 0; j < 3; j++)
           {
             for (unsigned int k = 0; k < 3; k++)
             {
-              // Number of operations to compute entry = 41
-              A[(j + 3)*6 + k] += ((FE0_f1[ip][j]*w[0][2]*FE0_f1[ip][k]*w[0][0] + FE0_f1[ip][j]*w[0][3]*FE0_f1[ip][k]*w[0][1])*4/(w[1][0]) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][3])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[j*6 + (k + 3)] += ((FE0_f1[ip][j]*w[0][0]*FE0_f1[ip][k]*w[0][2] + FE0_f1[ip][j]*w[0][1]*FE0_f1[ip][k]*w[0][3])*4/(w[1][0]) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][1])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[j*6 + k] += ((FE0_f1[ip][j]*w[0][0]*FE0_f1[ip][k]*w[0][0] + FE0_f1[ip][j]*w[0][1]*FE0_f1[ip][k]*w[0][1])*4/(w[1][0]) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][1])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[(j + 3)*6 + (k + 3)] += ((FE0_f1[ip][j]*w[0][2]*FE0_f1[ip][k]*w[0][2] + FE0_f1[ip][j]*w[0][3]*FE0_f1[ip][k]*w[0][3])*4/(w[1][0]) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][3])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[(j + 3)*6 + k] += ((FE0_f1[ip][j]*w[0][2]*FE0_f1[ip][k]*w[0][0] + FE0_f1[ip][j]*w[0][3]*FE0_f1[ip][k]*w[0][1])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][3])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[j*6 + (k + 3)] += ((FE0_f1[ip][j]*w[0][0]*FE0_f1[ip][k]*w[0][2] + FE0_f1[ip][j]*w[0][1]*FE0_f1[ip][k]*w[0][3])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][1])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[j*6 + k] += ((FE0_f1[ip][j]*w[0][0]*FE0_f1[ip][k]*w[0][0] + FE0_f1[ip][j]*w[0][1]*FE0_f1[ip][k]*w[0][1])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][1])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[(j + 3)*6 + (k + 3)] += ((FE0_f1[ip][j]*w[0][2]*FE0_f1[ip][k]*w[0][2] + FE0_f1[ip][j]*w[0][3]*FE0_f1[ip][k]*w[0][3])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][3])*-1))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
@@ -4094,26 +4094,26 @@ public:
         break;
       case 2:
         {
-        // Total number of operations to compute element tensor (from this point): 2952
+        // Total number of operations to compute element tensor (from this point): 3024
         
         // Loop quadrature points for integral
-        // Number of operations to compute element tensor for following IP loop = 2952
+        // Number of operations to compute element tensor for following IP loop = 3024
         for (unsigned int ip = 0; ip < 2; ip++)
         {
           
-          // Number of operations for primary indices = 1476
+          // Number of operations for primary indices = 1512
           for (unsigned int j = 0; j < 3; j++)
           {
             for (unsigned int k = 0; k < 3; k++)
             {
-              // Number of operations to compute entry = 41
-              A[(j + 3)*6 + k] += ((FE0_f2[ip][j]*w[0][2]*FE0_f1[ip][k]*w[0][0] + FE0_f2[ip][j]*w[0][3]*FE0_f1[ip][k]*w[0][1])*4/(w[1][0]) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][3])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[j*6 + (k + 3)] += ((FE0_f1[ip][j]*w[0][0]*FE0_f2[ip][k]*w[0][2] + FE0_f1[ip][j]*w[0][1]*FE0_f2[ip][k]*w[0][3])*4/(w[1][0]) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][1])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[j*6 + k] += ((FE0_f1[ip][j]*w[0][0]*FE0_f1[ip][k]*w[0][0] + FE0_f1[ip][j]*w[0][1]*FE0_f1[ip][k]*w[0][1])*4/(w[1][0]) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][1])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[(j + 3)*6 + (k + 3)] += ((FE0_f2[ip][j]*w[0][2]*FE0_f2[ip][k]*w[0][2] + FE0_f2[ip][j]*w[0][3]*FE0_f2[ip][k]*w[0][3])*4/(w[1][0]) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][3])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[(j + 3)*6 + k] += ((FE0_f2[ip][j]*w[0][2]*FE0_f1[ip][k]*w[0][0] + FE0_f2[ip][j]*w[0][3]*FE0_f1[ip][k]*w[0][1])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][3])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[j*6 + (k + 3)] += ((FE0_f1[ip][j]*w[0][0]*FE0_f2[ip][k]*w[0][2] + FE0_f1[ip][j]*w[0][1]*FE0_f2[ip][k]*w[0][3])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][1])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[j*6 + k] += ((FE0_f1[ip][j]*w[0][0]*FE0_f1[ip][k]*w[0][0] + FE0_f1[ip][j]*w[0][1]*FE0_f1[ip][k]*w[0][1])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][1])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[(j + 3)*6 + (k + 3)] += ((FE0_f2[ip][j]*w[0][2]*FE0_f2[ip][k]*w[0][2] + FE0_f2[ip][j]*w[0][3]*FE0_f2[ip][k]*w[0][3])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][3])*-1))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
@@ -4126,26 +4126,26 @@ public:
       {
       case 0:
         {
-        // Total number of operations to compute element tensor (from this point): 2952
+        // Total number of operations to compute element tensor (from this point): 3024
         
         // Loop quadrature points for integral
-        // Number of operations to compute element tensor for following IP loop = 2952
+        // Number of operations to compute element tensor for following IP loop = 3024
         for (unsigned int ip = 0; ip < 2; ip++)
         {
           
-          // Number of operations for primary indices = 1476
+          // Number of operations for primary indices = 1512
           for (unsigned int j = 0; j < 3; j++)
           {
             for (unsigned int k = 0; k < 3; k++)
             {
-              // Number of operations to compute entry = 41
-              A[(j + 3)*6 + k] += ((FE0_f0[ip][j]*w[0][2]*FE0_f2[ip][k]*w[0][0] + FE0_f0[ip][j]*w[0][3]*FE0_f2[ip][k]*w[0][1])*4/(w[1][0]) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][3])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[j*6 + (k + 3)] += ((FE0_f2[ip][j]*w[0][0]*FE0_f0[ip][k]*w[0][2] + FE0_f2[ip][j]*w[0][1]*FE0_f0[ip][k]*w[0][3])*4/(w[1][0]) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][1])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[j*6 + k] += ((FE0_f2[ip][j]*w[0][0]*FE0_f2[ip][k]*w[0][0] + FE0_f2[ip][j]*w[0][1]*FE0_f2[ip][k]*w[0][1])*4/(w[1][0]) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][1])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[(j + 3)*6 + (k + 3)] += ((FE0_f0[ip][j]*w[0][2]*FE0_f0[ip][k]*w[0][2] + FE0_f0[ip][j]*w[0][3]*FE0_f0[ip][k]*w[0][3])*4/(w[1][0]) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][3])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[(j + 3)*6 + k] += ((FE0_f0[ip][j]*w[0][2]*FE0_f2[ip][k]*w[0][0] + FE0_f0[ip][j]*w[0][3]*FE0_f2[ip][k]*w[0][1])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][3])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[j*6 + (k + 3)] += ((FE0_f2[ip][j]*w[0][0]*FE0_f0[ip][k]*w[0][2] + FE0_f2[ip][j]*w[0][1]*FE0_f0[ip][k]*w[0][3])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][1])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[j*6 + k] += ((FE0_f2[ip][j]*w[0][0]*FE0_f2[ip][k]*w[0][0] + FE0_f2[ip][j]*w[0][1]*FE0_f2[ip][k]*w[0][1])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][1])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[(j + 3)*6 + (k + 3)] += ((FE0_f0[ip][j]*w[0][2]*FE0_f0[ip][k]*w[0][2] + FE0_f0[ip][j]*w[0][3]*FE0_f0[ip][k]*w[0][3])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f0[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f0[ip][j]*w[0][3])*-1))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
@@ -4153,26 +4153,26 @@ public:
         break;
       case 1:
         {
-        // Total number of operations to compute element tensor (from this point): 2952
+        // Total number of operations to compute element tensor (from this point): 3024
         
         // Loop quadrature points for integral
-        // Number of operations to compute element tensor for following IP loop = 2952
+        // Number of operations to compute element tensor for following IP loop = 3024
         for (unsigned int ip = 0; ip < 2; ip++)
         {
           
-          // Number of operations for primary indices = 1476
+          // Number of operations for primary indices = 1512
           for (unsigned int j = 0; j < 3; j++)
           {
             for (unsigned int k = 0; k < 3; k++)
             {
-              // Number of operations to compute entry = 41
-              A[(j + 3)*6 + k] += ((FE0_f1[ip][j]*w[0][2]*FE0_f2[ip][k]*w[0][0] + FE0_f1[ip][j]*w[0][3]*FE0_f2[ip][k]*w[0][1])*4/(w[1][0]) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][3])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[j*6 + (k + 3)] += ((FE0_f2[ip][j]*w[0][0]*FE0_f1[ip][k]*w[0][2] + FE0_f2[ip][j]*w[0][1]*FE0_f1[ip][k]*w[0][3])*4/(w[1][0]) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][1])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[j*6 + k] += ((FE0_f2[ip][j]*w[0][0]*FE0_f2[ip][k]*w[0][0] + FE0_f2[ip][j]*w[0][1]*FE0_f2[ip][k]*w[0][1])*4/(w[1][0]) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][1])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[(j + 3)*6 + (k + 3)] += ((FE0_f1[ip][j]*w[0][2]*FE0_f1[ip][k]*w[0][2] + FE0_f1[ip][j]*w[0][3]*FE0_f1[ip][k]*w[0][3])*4/(w[1][0]) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][3])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[(j + 3)*6 + k] += ((FE0_f1[ip][j]*w[0][2]*FE0_f2[ip][k]*w[0][0] + FE0_f1[ip][j]*w[0][3]*FE0_f2[ip][k]*w[0][1])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][3])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[j*6 + (k + 3)] += ((FE0_f2[ip][j]*w[0][0]*FE0_f1[ip][k]*w[0][2] + FE0_f2[ip][j]*w[0][1]*FE0_f1[ip][k]*w[0][3])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][1])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[j*6 + k] += ((FE0_f2[ip][j]*w[0][0]*FE0_f2[ip][k]*w[0][0] + FE0_f2[ip][j]*w[0][1]*FE0_f2[ip][k]*w[0][1])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][1])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[(j + 3)*6 + (k + 3)] += ((FE0_f1[ip][j]*w[0][2]*FE0_f1[ip][k]*w[0][2] + FE0_f1[ip][j]*w[0][3]*FE0_f1[ip][k]*w[0][3])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f1[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f1[ip][j]*w[0][3])*-1))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
@@ -4180,26 +4180,26 @@ public:
         break;
       case 2:
         {
-        // Total number of operations to compute element tensor (from this point): 2952
+        // Total number of operations to compute element tensor (from this point): 3024
         
         // Loop quadrature points for integral
-        // Number of operations to compute element tensor for following IP loop = 2952
+        // Number of operations to compute element tensor for following IP loop = 3024
         for (unsigned int ip = 0; ip < 2; ip++)
         {
           
-          // Number of operations for primary indices = 1476
+          // Number of operations for primary indices = 1512
           for (unsigned int j = 0; j < 3; j++)
           {
             for (unsigned int k = 0; k < 3; k++)
             {
-              // Number of operations to compute entry = 41
-              A[(j + 3)*6 + k] += ((FE0_f2[ip][j]*w[0][2]*FE0_f2[ip][k]*w[0][0] + FE0_f2[ip][j]*w[0][3]*FE0_f2[ip][k]*w[0][1])*4/(w[1][0]) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][3])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[j*6 + (k + 3)] += ((FE0_f2[ip][j]*w[0][0]*FE0_f2[ip][k]*w[0][2] + FE0_f2[ip][j]*w[0][1]*FE0_f2[ip][k]*w[0][3])*4/(w[1][0]) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][1])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[j*6 + k] += ((FE0_f2[ip][j]*w[0][0]*FE0_f2[ip][k]*w[0][0] + FE0_f2[ip][j]*w[0][1]*FE0_f2[ip][k]*w[0][1])*4/(w[1][0]) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][1])*-1))*W2[ip]*det;
-              // Number of operations to compute entry = 41
-              A[(j + 3)*6 + (k + 3)] += ((FE0_f2[ip][j]*w[0][2]*FE0_f2[ip][k]*w[0][2] + FE0_f2[ip][j]*w[0][3]*FE0_f2[ip][k]*w[0][3])*4/(w[1][0]) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][3])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[(j + 3)*6 + k] += ((FE0_f2[ip][j]*w[0][2]*FE0_f2[ip][k]*w[0][0] + FE0_f2[ip][j]*w[0][3]*FE0_f2[ip][k]*w[0][1])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][3])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[j*6 + (k + 3)] += ((FE0_f2[ip][j]*w[0][0]*FE0_f2[ip][k]*w[0][2] + FE0_f2[ip][j]*w[0][1]*FE0_f2[ip][k]*w[0][3])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][2] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][0] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][1])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[j*6 + k] += ((FE0_f2[ip][j]*w[0][0]*FE0_f2[ip][k]*w[0][0] + FE0_f2[ip][j]*w[0][1]*FE0_f2[ip][k]*w[0][1])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][1])*-1 + ((Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][0] + (Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][1])*-1))*W2[ip]*det;
+              // Number of operations to compute entry = 42
+              A[(j + 3)*6 + (k + 3)] += ((FE0_f2[ip][j]*w[0][2]*FE0_f2[ip][k]*w[0][2] + FE0_f2[ip][j]*w[0][3]*FE0_f2[ip][k]*w[0][3])*4/((w[1][1] + w[1][0])/(2)) + (((Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f2_D01[ip][j])*0.5*FE0_f2[ip][k]*w[0][3])*-1 + ((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][2] + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f2_D01[ip][k])*0.5*FE0_f2[ip][j]*w[0][3])*-1))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
@@ -4322,7 +4322,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(IndexSum(Product(Indexed(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), Indexed(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Measure('cell', 0, None)), Integral(Sum(Product(Division(FloatValue(4.0, (), (), {}), PositiveRestricted(Constant(Cell('triangle', 1, Space(2)), 1))), IndexSum(Product(Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0)), MultiIndex((Index(3),), {Index(3): 2})), NegativeRestricted(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(3),), {Index(3): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0)), MultiIndex((Index(4),), {Index(4): 2})), PositiveRestricted(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(4),), {Index(4): 2}))), MultiIndex((Index(5),), {Index(5): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0)), MultiIndex((Index(6),), {Index(6): 2})), NegativeRestricted(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(6),), {Index(6): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0)), MultiIndex((Index(7),), {Index(7): 2})), PositiveRestricted(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(7),), {Index(7): 2}))), MultiIndex((Index(5),), {Index(5): 2}))), MultiIndex((Index(5),), {Index(5): 2}))), Sum(Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(FloatValue(0.5, (), (), {}), Indexed(Sum(NegativeRestricted(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(8),), {Index(8): 2})), MultiIndex((Index(8),), {Index(8): 2}))), PositiveRestricted(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(9),), {Index(9): 2})), MultiIndex((Index(9),), {Index(9): 2})))), MultiIndex((Index(10),), {Index(10): 2}))), MultiIndex((Index(10),), {Index(10): 2})), MultiIndex((Index(11),), {Index(11): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0)), MultiIndex((Index(12),), {Index(12): 2})), NegativeRestricted(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(12),), {Index(12): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0)), MultiIndex((Index(13),), {Index(13): 2})), PositiveRestricted(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(13),), {Index(13): 2}))), MultiIndex((Index(11),), {Index(11): 2}))), MultiIndex((Index(11),), {Index(11): 2}))), Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(FloatValue(0.5, (), (), {}), Indexed(Sum(NegativeRestricted(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(14),), {Index(14): 2})), MultiIndex((Index(14),), {Index(14): 2}))), PositiveRestricted(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(15),), {Index(15): 2})), MultiIndex((Index(15),), {Index(15): 2})))), MultiIndex((Index(16),), {Index(16): 2}))), MultiIndex((Index(16),), {Index(16): 2})), MultiIndex((Index(17),), {Index(17): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0)), MultiIndex((Index(18),), {Index(18): 2})), NegativeRestricted(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(18),), {Index(18): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0)), MultiIndex((Index(19),), {Index(19): 2})), PositiveRestricted(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(19),), {Index(19): 2}))), MultiIndex((Index(17),), {Index(17): 2}))), MultiIndex((Index(17),), {Index(17): 2}))))), Measure('interior_facet', 0, None)), Integral(Sum(Product(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), Product(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Division(FloatValue(8.0, (), (), {}), Constant(Cell('triangle', 1, Space(2)), 1)))), Sum(Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Indexed(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0), MultiIndex((Index(20),), {Index(20): 2}))), MultiIndex((Index(20),), {Index(20): 2})), MultiIndex((Index(21),), {Index(21): 2})), Indexed(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(21),), {Index(21): 2}))), MultiIndex((Index(21),), {Index(21): 2}))), Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), Indexed(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0), MultiIndex((Index(23),), {Index(23): 2}))), MultiIndex((Index(23),), {Index(23): 2})), MultiIndex((Index(24),), {Index(24): 2})), Indexed(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(25),), {Index(25): 2})), MultiIndex((Index(25),), {Index(25): 2})), MultiIndex((Index(24),), {Index(24): 2}))), MultiIndex((Index(24),), {Index(24): 2}))))), Measure('exterior_facet', 0, None))])";
+    return "Form([Integral(IndexSum(Product(Indexed(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), Indexed(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Measure('cell', 0, None)), Integral(Sum(Product(Division(FloatValue(4.0, (), (), {}), Division(Sum(NegativeRestricted(Constant(Cell('triangle', 1, Space(2)), 1)), PositiveRestricted(Constant(Cell('triangle', 1, Space(2)), 1))), FloatValue(2.0, (), (), {}))), IndexSum(Product(Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0)), MultiIndex((Index(3),), {Index(3): 2})), NegativeRestricted(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(3),), {Index(3): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0)), MultiIndex((Index(4),), {Index(4): 2})), PositiveRestricted(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(4),), {Index(4): 2}))), MultiIndex((Index(5),), {Index(5): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0)), MultiIndex((Index(6),), {Index(6): 2})), NegativeRestricted(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(6),), {Index(6): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0)), MultiIndex((Index(7),), {Index(7): 2})), PositiveRestricted(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(7),), {Index(7): 2}))), MultiIndex((Index(5),), {Index(5): 2}))), MultiIndex((Index(5),), {Index(5): 2}))), Sum(Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(FloatValue(0.5, (), (), {}), Indexed(Sum(NegativeRestricted(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(8),), {Index(8): 2})), MultiIndex((Index(8),), {Index(8): 2}))), PositiveRestricted(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(9),), {Index(9): 2})), MultiIndex((Index(9),), {Index(9): 2})))), MultiIndex((Index(10),), {Index(10): 2}))), MultiIndex((Index(10),), {Index(10): 2})), MultiIndex((Index(11),), {Index(11): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0)), MultiIndex((Index(12),), {Index(12): 2})), NegativeRestricted(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(12),), {Index(12): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0)), MultiIndex((Index(13),), {Index(13): 2})), PositiveRestricted(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(13),), {Index(13): 2}))), MultiIndex((Index(11),), {Index(11): 2}))), MultiIndex((Index(11),), {Index(11): 2}))), Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(FloatValue(0.5, (), (), {}), Indexed(Sum(NegativeRestricted(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(14),), {Index(14): 2})), MultiIndex((Index(14),), {Index(14): 2}))), PositiveRestricted(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(15),), {Index(15): 2})), MultiIndex((Index(15),), {Index(15): 2})))), MultiIndex((Index(16),), {Index(16): 2}))), MultiIndex((Index(16),), {Index(16): 2})), MultiIndex((Index(17),), {Index(17): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0)), MultiIndex((Index(18),), {Index(18): 2})), NegativeRestricted(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(18),), {Index(18): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0)), MultiIndex((Index(19),), {Index(19): 2})), PositiveRestricted(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(19),), {Index(19): 2}))), MultiIndex((Index(17),), {Index(17): 2}))), MultiIndex((Index(17),), {Index(17): 2}))))), Measure('interior_facet', 0, None)), Integral(Sum(Product(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), Product(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Division(FloatValue(8.0, (), (), {}), Constant(Cell('triangle', 1, Space(2)), 1)))), Sum(Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Indexed(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0), MultiIndex((Index(20),), {Index(20): 2}))), MultiIndex((Index(20),), {Index(20): 2})), MultiIndex((Index(21),), {Index(21): 2})), Indexed(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(21),), {Index(21): 2}))), MultiIndex((Index(21),), {Index(21): 2}))), Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), Indexed(VectorConstant(Cell('triangle', 1, Space(2)), 2, 0), MultiIndex((Index(23),), {Index(23): 2}))), MultiIndex((Index(23),), {Index(23): 2})), MultiIndex((Index(24),), {Index(24): 2})), Indexed(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(25),), {Index(25): 2})), MultiIndex((Index(25),), {Index(25): 2})), MultiIndex((Index(24),), {Index(24): 2}))), MultiIndex((Index(24),), {Index(24): 2}))))), Measure('exterior_facet', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)
