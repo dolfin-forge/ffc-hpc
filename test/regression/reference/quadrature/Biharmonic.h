@@ -124,7 +124,7 @@ public:
     const double basisvalue5 = 1.22474487*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
     
     // Table(s) of coefficients
-    const static double coefficients0[6][6] = \
+    static const double coefficients0[6][6] = \
     {{0, -0.173205081, -0.1, 0.121716124, 0.0942809042, 0.0544331054},
     {0, 0.173205081, -0.1, 0.121716124, -0.0942809042, 0.0544331054},
     {0, 0, 0.2, 0, 0, 0.163299316},
@@ -281,7 +281,7 @@ public:
     const double basisvalue5 = 1.22474487*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
     
     // Table(s) of coefficients
-    const static double coefficients0[6][6] = \
+    static const double coefficients0[6][6] = \
     {{0, -0.173205081, -0.1, 0.121716124, 0.0942809042, 0.0544331054},
     {0, 0.173205081, -0.1, 0.121716124, -0.0942809042, 0.0544331054},
     {0, 0, 0.2, 0, 0, 0.163299316},
@@ -291,7 +291,7 @@ public:
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[6][6] = \
+    static const double dmats0[6][6] = \
     {{0, 0, 0, 0, 0, 0},
     {4.89897949, 0, 0, 0, 0, 0},
     {0, 0, 0, 0, 0, 0},
@@ -299,7 +299,7 @@ public:
     {4, 0, 7.07106781, 0, 0, 0},
     {0, 0, 0, 0, 0, 0}};
     
-    const static double dmats1[6][6] = \
+    static const double dmats1[6][6] = \
     {{0, 0, 0, 0, 0, 0},
     {2.44948974, 0, 0, 0, 0, 0},
     {4.24264069, 0, 0, 0, 0, 0},
@@ -410,9 +410,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[6][1][2] = {{{0, 0}}, {{1, 0}}, {{0, 1}}, {{0.5, 0.5}}, {{0, 0.5}}, {{0.5, 0}}};
-    const static double W[6][1] = {{1}, {1}, {1}, {1}, {1}, {1}};
-    const static double D[6][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}};
+    static const double X[6][1][2] = {{{0, 0}}, {{1, 0}}, {{0, 1}}, {{0.5, 0.5}}, {{0, 0.5}}, {{0.5, 0}}};
+    static const double W[6][1] = {{1}, {1}, {1}, {1}, {1}, {1}};
+    static const double D[6][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -594,7 +594,7 @@ public:
     const double basisvalue5 = 1.22474487*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
     
     // Table(s) of coefficients
-    const static double coefficients0[6][6] = \
+    static const double coefficients0[6][6] = \
     {{0, -0.173205081, -0.1, 0.121716124, 0.0942809042, 0.0544331054},
     {0, 0.173205081, -0.1, 0.121716124, -0.0942809042, 0.0544331054},
     {0, 0, 0.2, 0, 0, 0.163299316},
@@ -751,7 +751,7 @@ public:
     const double basisvalue5 = 1.22474487*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
     
     // Table(s) of coefficients
-    const static double coefficients0[6][6] = \
+    static const double coefficients0[6][6] = \
     {{0, -0.173205081, -0.1, 0.121716124, 0.0942809042, 0.0544331054},
     {0, 0.173205081, -0.1, 0.121716124, -0.0942809042, 0.0544331054},
     {0, 0, 0.2, 0, 0, 0.163299316},
@@ -761,7 +761,7 @@ public:
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[6][6] = \
+    static const double dmats0[6][6] = \
     {{0, 0, 0, 0, 0, 0},
     {4.89897949, 0, 0, 0, 0, 0},
     {0, 0, 0, 0, 0, 0},
@@ -769,7 +769,7 @@ public:
     {4, 0, 7.07106781, 0, 0, 0},
     {0, 0, 0, 0, 0, 0}};
     
-    const static double dmats1[6][6] = \
+    static const double dmats1[6][6] = \
     {{0, 0, 0, 0, 0, 0},
     {2.44948974, 0, 0, 0, 0, 0},
     {4.24264069, 0, 0, 0, 0, 0},
@@ -880,9 +880,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[6][1][2] = {{{0, 0}}, {{1, 0}}, {{0, 1}}, {{0.5, 0.5}}, {{0, 0.5}}, {{0.5, 0}}};
-    const static double W[6][1] = {{1}, {1}, {1}, {1}, {1}, {1}};
-    const static double D[6][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}};
+    static const double X[6][1][2] = {{{0, 0}}, {{1, 0}}, {{0, 1}}, {{0.5, 0.5}}, {{0, 0.5}}, {{0.5, 0}}};
+    static const double W[6][1] = {{1}, {1}, {1}, {1}, {1}, {1}};
+    static const double D[6][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -1050,7 +1050,7 @@ public:
     const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
     // Table(s) of coefficients
-    const static double coefficients0[1][1] = \
+    static const double coefficients0[1][1] = \
     {{1.41421356}};
     
     // Extract relevant coefficients
@@ -1183,15 +1183,15 @@ public:
     const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
     // Table(s) of coefficients
-    const static double coefficients0[1][1] = \
+    static const double coefficients0[1][1] = \
     {{1.41421356}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[1][1] = \
+    static const double dmats0[1][1] = \
     {{0}};
     
-    const static double dmats1[1][1] = \
+    static const double dmats1[1][1] = \
     {{0}};
     
     // Compute reference derivatives
@@ -1267,9 +1267,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[1][1][2] = {{{0.333333333, 0.333333333}}};
-    const static double W[1][1] = {{1}};
-    const static double D[1][1][1] = {{{1}}};
+    static const double X[1][1][2] = {{{0.333333333, 0.333333333}}};
+    static const double W[1][1] = {{1}};
+    static const double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -1437,7 +1437,7 @@ public:
     const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
     // Table(s) of coefficients
-    const static double coefficients0[1][1] = \
+    static const double coefficients0[1][1] = \
     {{1.41421356}};
     
     // Extract relevant coefficients
@@ -1570,15 +1570,15 @@ public:
     const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
     // Table(s) of coefficients
-    const static double coefficients0[1][1] = \
+    static const double coefficients0[1][1] = \
     {{1.41421356}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[1][1] = \
+    static const double dmats0[1][1] = \
     {{0}};
     
-    const static double dmats1[1][1] = \
+    static const double dmats1[1][1] = \
     {{0}};
     
     // Compute reference derivatives
@@ -1654,9 +1654,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[1][1][2] = {{{0.333333333, 0.333333333}}};
-    const static double W[1][1] = {{1}};
-    const static double D[1][1][1] = {{{1}}};
+    static const double X[1][1][2] = {{{0.333333333, 0.333333333}}};
+    static const double W[1][1] = {{1}};
+    static const double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -1827,7 +1827,7 @@ public:
       const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
       // Table(s) of coefficients
-      const static double coefficients0[1][1] =   \
+      static const double coefficients0[1][1] =   \
       {{1.41421356}};
     
       // Extract relevant coefficients
@@ -1855,7 +1855,7 @@ public:
       const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
       // Table(s) of coefficients
-      const static double coefficients0[1][1] =   \
+      static const double coefficients0[1][1] =   \
       {{1.41421356}};
     
       // Extract relevant coefficients
@@ -1992,15 +1992,15 @@ public:
       const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
       // Table(s) of coefficients
-      const static double coefficients0[1][1] =   \
+      static const double coefficients0[1][1] =   \
       {{1.41421356}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[1][1] =   \
+      static const double dmats0[1][1] =   \
       {{0}};
     
-      const static double dmats1[1][1] =   \
+      static const double dmats1[1][1] =   \
       {{0}};
     
       // Compute reference derivatives
@@ -2079,15 +2079,15 @@ public:
       const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
       // Table(s) of coefficients
-      const static double coefficients0[1][1] =   \
+      static const double coefficients0[1][1] =   \
       {{1.41421356}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[1][1] =   \
+      static const double dmats0[1][1] =   \
       {{0}};
     
-      const static double dmats1[1][1] =   \
+      static const double dmats1[1][1] =   \
       {{0}};
     
       // Compute reference derivatives
@@ -2165,9 +2165,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[2][1][2] = {{{0.333333333, 0.333333333}}, {{0.333333333, 0.333333333}}};
-    const static double W[2][1] = {{1}, {1}};
-    const static double D[2][1][2] = {{{1, 0}}, {{0, 1}}};
+    static const double X[2][1][2] = {{{0.333333333, 0.333333333}}, {{0.333333333, 0.333333333}}};
+    static const double W[2][1] = {{1}, {1}};
+    static const double D[2][1][2] = {{{1, 0}}, {{0, 1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -2348,7 +2348,7 @@ public:
     const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
     // Table(s) of coefficients
-    const static double coefficients0[1][1] = \
+    static const double coefficients0[1][1] = \
     {{1.41421356}};
     
     // Extract relevant coefficients
@@ -2481,15 +2481,15 @@ public:
     const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
     // Table(s) of coefficients
-    const static double coefficients0[1][1] = \
+    static const double coefficients0[1][1] = \
     {{1.41421356}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[1][1] = \
+    static const double dmats0[1][1] = \
     {{0}};
     
-    const static double dmats1[1][1] = \
+    static const double dmats1[1][1] = \
     {{0}};
     
     // Compute reference derivatives
@@ -2565,9 +2565,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[1][1][2] = {{{0.333333333, 0.333333333}}};
-    const static double W[1][1] = {{1}};
-    const static double D[1][1][1] = {{{1}}};
+    static const double X[1][1][2] = {{{0.333333333, 0.333333333}}};
+    static const double W[1][1] = {{1}};
+    static const double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -2735,7 +2735,7 @@ public:
     const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
     // Table(s) of coefficients
-    const static double coefficients0[1][1] = \
+    static const double coefficients0[1][1] = \
     {{1.41421356}};
     
     // Extract relevant coefficients
@@ -2868,15 +2868,15 @@ public:
     const double basisvalue0 = 0.707106781*psitilde_a_0*scalings_y_0*psitilde_bs_0_0;
     
     // Table(s) of coefficients
-    const static double coefficients0[1][1] = \
+    static const double coefficients0[1][1] = \
     {{1.41421356}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[1][1] = \
+    static const double dmats0[1][1] = \
     {{0}};
     
-    const static double dmats1[1][1] = \
+    static const double dmats1[1][1] = \
     {{0}};
     
     // Compute reference derivatives
@@ -2952,9 +2952,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[1][1][2] = {{{0.333333333, 0.333333333}}};
-    const static double W[1][1] = {{1}};
-    const static double D[1][1][1] = {{{1}}};
+    static const double X[1][1][2] = {{{0.333333333, 0.333333333}}};
+    static const double W[1][1] = {{1}};
+    static const double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -4238,17 +4238,17 @@ public:
     
     
     // Array of quadrature weights
-    const static double W1 = 0.5;
+    static const double W1 = 0.5;
     // Quadrature points on the UFC reference element: (0.333333333, 0.333333333)
     
     // Value of basis functions at quadrature points.
-    const static double FE0_D11[1][6] = \
+    static const double FE0_D11[1][6] = \
     {{4, 0, 0, 4, -4, -4}};
     
-    const static double FE0_D20[1][6] = \
+    static const double FE0_D20[1][6] = \
     {{4, 4, 0, 0, 0, -8}};
     
-    const static double FE0_D02[1][6] = \
+    static const double FE0_D02[1][6] = \
     {{4, 0, 4, 0, -8, 0}};
     
     
@@ -4424,43 +4424,43 @@ public:
     
     
     // Array of quadrature weights
-    const static double W2[2] = {0.5, 0.5};
+    static const double W2[2] = {0.5, 0.5};
     // Quadrature points on the UFC reference element: (0.211324865), (0.788675135)
     
     // Value of basis functions at quadrature points.
-    const static double FE0_f2_D02[2][6] = \
+    static const double FE0_f2_D02[2][6] = \
     {{4, 0, 4, 0, -8, 0},
     {4, 0, 4, 0, -8, 0}};
     
-    const static double FE0_f2_D01[2][6] = \
+    static const double FE0_f2_D01[2][6] = \
     {{-2.15470054, 0, -1, 0.845299462, 3.15470054, -0.845299462},
     {0.154700538, 0, -1, 3.15470054, 0.845299462, -3.15470054}};
     
-    const static double FE0_f0_D01[2][6] = \
+    static const double FE0_f0_D01[2][6] = \
     {{1, 0, -0.154700538, 3.15470054, -0.845299462, -3.15470054},
     {1, 0, 2.15470054, 0.845299462, -3.15470054, -0.845299462}};
     
-    const static double FE0_f0_D10[2][6] = \
+    static const double FE0_f0_D10[2][6] = \
     {{1, 2.15470054, 0, 0.845299462, -0.845299462, -3.15470054},
     {1, -0.154700538, 0, 3.15470054, -3.15470054, -0.845299462}};
     
-    const static double FE0_f2_D20[2][6] = \
+    static const double FE0_f2_D20[2][6] = \
     {{4, 4, 0, 0, 0, -8},
     {4, 4, 0, 0, 0, -8}};
     
-    const static double FE0_f1_D11[2][6] = \
+    static const double FE0_f1_D11[2][6] = \
     {{4, 0, 0, 4, -4, -4},
     {4, 0, 0, 4, -4, -4}};
     
-    const static double FE0_f1_D10[2][6] = \
+    static const double FE0_f1_D10[2][6] = \
     {{-2.15470054, -1, 0, 0.845299462, -0.845299462, 3.15470054},
     {0.154700538, -1, 0, 3.15470054, -3.15470054, 0.845299462}};
     
-    const static double FE0_f2_D10[2][6] = \
+    static const double FE0_f2_D10[2][6] = \
     {{-2.15470054, -0.154700538, 0, 0, 0, 2.30940108},
     {0.154700538, 2.15470054, 0, 0, 0, -2.30940108}};
     
-    const static double FE0_f1_D01[2][6] = \
+    static const double FE0_f1_D01[2][6] = \
     {{-2.15470054, 0, -0.154700538, 0, 2.30940108, 0},
     {0.154700538, 0, 2.15470054, 0, -2.30940108, 0}};
     
@@ -5167,7 +5167,7 @@ public:
     const double basisvalue5 = 1.22474487*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
     
     // Table(s) of coefficients
-    const static double coefficients0[6][6] = \
+    static const double coefficients0[6][6] = \
     {{0, -0.173205081, -0.1, 0.121716124, 0.0942809042, 0.0544331054},
     {0, 0.173205081, -0.1, 0.121716124, -0.0942809042, 0.0544331054},
     {0, 0, 0.2, 0, 0, 0.163299316},
@@ -5324,7 +5324,7 @@ public:
     const double basisvalue5 = 1.22474487*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
     
     // Table(s) of coefficients
-    const static double coefficients0[6][6] = \
+    static const double coefficients0[6][6] = \
     {{0, -0.173205081, -0.1, 0.121716124, 0.0942809042, 0.0544331054},
     {0, 0.173205081, -0.1, 0.121716124, -0.0942809042, 0.0544331054},
     {0, 0, 0.2, 0, 0, 0.163299316},
@@ -5334,7 +5334,7 @@ public:
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[6][6] = \
+    static const double dmats0[6][6] = \
     {{0, 0, 0, 0, 0, 0},
     {4.89897949, 0, 0, 0, 0, 0},
     {0, 0, 0, 0, 0, 0},
@@ -5342,7 +5342,7 @@ public:
     {4, 0, 7.07106781, 0, 0, 0},
     {0, 0, 0, 0, 0, 0}};
     
-    const static double dmats1[6][6] = \
+    static const double dmats1[6][6] = \
     {{0, 0, 0, 0, 0, 0},
     {2.44948974, 0, 0, 0, 0, 0},
     {4.24264069, 0, 0, 0, 0, 0},
@@ -5453,9 +5453,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[6][1][2] = {{{0, 0}}, {{1, 0}}, {{0, 1}}, {{0.5, 0.5}}, {{0, 0.5}}, {{0.5, 0}}};
-    const static double W[6][1] = {{1}, {1}, {1}, {1}, {1}, {1}};
-    const static double D[6][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}};
+    static const double X[6][1][2] = {{{0, 0}}, {{1, 0}}, {{0, 1}}, {{0.5, 0.5}}, {{0, 0.5}}, {{0.5, 0}}};
+    static const double W[6][1] = {{1}, {1}, {1}, {1}, {1}, {1}};
+    static const double D[6][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -5637,7 +5637,7 @@ public:
     const double basisvalue5 = 1.22474487*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
     
     // Table(s) of coefficients
-    const static double coefficients0[6][6] = \
+    static const double coefficients0[6][6] = \
     {{0, -0.173205081, -0.1, 0.121716124, 0.0942809042, 0.0544331054},
     {0, 0.173205081, -0.1, 0.121716124, -0.0942809042, 0.0544331054},
     {0, 0, 0.2, 0, 0, 0.163299316},
@@ -5794,7 +5794,7 @@ public:
     const double basisvalue5 = 1.22474487*psitilde_a_0*scalings_y_0*psitilde_bs_0_2;
     
     // Table(s) of coefficients
-    const static double coefficients0[6][6] = \
+    static const double coefficients0[6][6] = \
     {{0, -0.173205081, -0.1, 0.121716124, 0.0942809042, 0.0544331054},
     {0, 0.173205081, -0.1, 0.121716124, -0.0942809042, 0.0544331054},
     {0, 0, 0.2, 0, 0, 0.163299316},
@@ -5804,7 +5804,7 @@ public:
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[6][6] = \
+    static const double dmats0[6][6] = \
     {{0, 0, 0, 0, 0, 0},
     {4.89897949, 0, 0, 0, 0, 0},
     {0, 0, 0, 0, 0, 0},
@@ -5812,7 +5812,7 @@ public:
     {4, 0, 7.07106781, 0, 0, 0},
     {0, 0, 0, 0, 0, 0}};
     
-    const static double dmats1[6][6] = \
+    static const double dmats1[6][6] = \
     {{0, 0, 0, 0, 0, 0},
     {2.44948974, 0, 0, 0, 0, 0},
     {4.24264069, 0, 0, 0, 0, 0},
@@ -5923,9 +5923,9 @@ public:
                               const ufc::cell& c) const
   {
     // The reference points, direction and weights:
-    const static double X[6][1][2] = {{{0, 0}}, {{1, 0}}, {{0, 1}}, {{0.5, 0.5}}, {{0, 0.5}}, {{0.5, 0}}};
-    const static double W[6][1] = {{1}, {1}, {1}, {1}, {1}, {1}};
-    const static double D[6][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}};
+    static const double X[6][1][2] = {{{0, 0}}, {{1, 0}}, {{0, 1}}, {{0.5, 0.5}}, {{0, 0.5}}, {{0.5, 0}}};
+    static const double W[6][1] = {{1}, {1}, {1}, {1}, {1}, {1}};
+    static const double D[6][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}, {{1}}, {{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -6397,11 +6397,11 @@ public:
     
     
     // Array of quadrature weights
-    const static double W9[9] = {0.0558144205, 0.0636780851, 0.0193963833, 0.0893030728, 0.101884936, 0.0310342133, 0.0558144205, 0.0636780851, 0.0193963833};
+    static const double W9[9] = {0.0558144205, 0.0636780851, 0.0193963833, 0.0893030728, 0.101884936, 0.0310342133, 0.0558144205, 0.0636780851, 0.0193963833};
     // Quadrature points on the UFC reference element: (0.102717655, 0.0885879595), (0.0665540678, 0.409466864), (0.0239311323, 0.787659462), (0.45570602, 0.0885879595), (0.295266568, 0.409466864), (0.106170269, 0.787659462), (0.808694386, 0.0885879595), (0.523979068, 0.409466864), (0.188409406, 0.787659462)
     
     // Value of basis functions at quadrature points.
-    const static double FE0[9][6] = \
+    static const double FE0[9][6] = \
     {{0.499278833, -0.0816158216, -0.0728923064, 0.0363981898, 0.286562342, 0.332268763},
     {0.0251290591, -0.0576951799, -0.0741406383, 0.109006742, 0.858208264, 0.139491754},
     {-0.117413197, -0.0227857341, 0.453155394, 0.0753983311, 0.593609805, 0.0180354017},
