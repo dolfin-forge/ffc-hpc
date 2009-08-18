@@ -27,7 +27,7 @@ element = FiniteElement("Lagrange", "triangle", 1)
 
 v = TestFunction(element)
 u = TrialFunction(element)
-    
+
 a = v*u*dx
 \end{code}
 
@@ -51,7 +51,7 @@ element = FiniteElement("Lagrange", "triangle", 1)
 v = TestFunction(element)
 u = TrialFunction(element)
 f = Function(element)
-  
+
 a = dot(grad(v), grad(u))*dx
 L = v*f*dx
 \end{code}
@@ -78,11 +78,11 @@ equations,
 with $v$, $u$ and $f$ vector-valued can be implemented as follows:
 \begin{code}
 element = VectorElement("Lagrange", "triangle", 1)
-  
+
 v = TestFunction(element)
 u = TrialFunction(element)
 f = Function(element)
- 
+
 a = dot(grad(v), grad(u))*dx
 L = dot(v, f)*dx
 \end{code}
@@ -113,10 +113,10 @@ where
 can be implemented as follows:
 \begin{code}
 element = VectorElement("Lagrange", "tetrahedron", 1)
-  
+
 v = TestFunction(element)
 u = TrialFunction(element)
-  
+
 def epsilon(v):
     return 0.5*(grad(v) + transp(grad(v)))
 
@@ -146,7 +146,7 @@ with $w$ the frozen velocity from a previous iteration, can be
 conveniently implemented using index notation as follows:
 \begin{code}
 element = VectorElement("Lagrange", "tetrahedron", 1)
-  
+
 v = TestFunction(element)
 u = TrialFunction(element)
 w = Function(element)
@@ -236,9 +236,9 @@ TH = P2 + P1
 
 (v, q) = TestFunctions(TH)
 (u, p) = TrialFunctions(TH)
- 
+
 f = Function(P2)
- 
+
 a = (dot(grad(v), grad(u)) - div(v)*p + q*div(u))*dx
 L = dot(v, f)*dx
 \end{code}
@@ -308,7 +308,7 @@ where
 \begin{equation}
   \begin{split}
     a(v, u) &= \int_{\Omega} \nabla v \cdot \nabla u \dx \\
-    &+ \sum_S \int_S 
+    &+ \sum_S \int_S
     - \langle \nabla v \rangle \cdot \llbracket u \rrbracket_n
     - \llbracket v \rrbracket_n \cdot \langle \nabla u \rangle
     + (\alpha/h) \llbracket v \rrbracket_n \cdot \llbracket u \rrbracket_n \dS \\
@@ -379,7 +379,7 @@ u0= Function(element)
 f = Function(element)
 
 a = (1+u0*u0)*dot(grad(v), grad(u))*dx \
-  + 2*u0*u*dot(grad(v), grad(u0))*dx 
+  + 2*u0*u*dot(grad(v), grad(u0))*dx
 L = v*f*dx - (1+u0*u0)*dot(grad(v), grad(u0))*dx
 \end{code}
 \normalsize
@@ -494,7 +494,7 @@ Typical values of the relative residual for each Newton iteration for all 3
 approaches are shown in Table~\ref{tab:convergence1}. It is noted that the
 convergence rate is quadratic as it should be for all 3 methods.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \label{tab:convergence1}
 \linespread{1.2}\selectfont
   \begin{center}
@@ -522,7 +522,7 @@ the convergence rate as seen in Table~\ref{tab:convergence2}. Clearly, using
 the standard \texttt{FiniteElement} leads to a poor convergence whereas
 the \texttt{QuadratureElement} still leads to quadratic convergence.
 %
-\begin{table}[H]
+\begin{table}[htbp]
 \label{tab:convergence2}
 \linespread{1.2}\selectfont
   \begin{center}
