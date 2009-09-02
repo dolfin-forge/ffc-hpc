@@ -1212,8 +1212,8 @@ public:
                                const ufc::cell& c) const
   {
     // Number of operations to compute geometry tensor:     17
-    // Number of operations to compute tensor contraction:  41
-    // Total number of operations to compute cell tensor:   58
+    // Number of operations to compute tensor contraction:  73
+    // Total number of operations to compute cell tensor:   90
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
@@ -1238,21 +1238,25 @@ public:
     
     // Compute geometry tensor
     const double G0_ = det;
-    const double G1_0_0 = det*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01);
-    const double G1_0_1 = det*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11);
-    const double G1_1_0 = det*(Jinv_10*Jinv_00 + Jinv_11*Jinv_01);
-    const double G1_1_1 = det*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11);
+    const double G1_0_0 = det*Jinv_00*Jinv_00;
+    const double G1_0_1 = det*Jinv_00*Jinv_10;
+    const double G1_1_0 = det*Jinv_10*Jinv_00;
+    const double G1_1_1 = det*Jinv_10*Jinv_10;
+    const double G2_0_0 = det*Jinv_01*Jinv_01;
+    const double G2_0_1 = det*Jinv_01*Jinv_11;
+    const double G2_1_0 = det*Jinv_11*Jinv_01;
+    const double G2_1_1 = det*Jinv_11*Jinv_11;
     
     // Compute element tensor
-    A[0] += 0.0833333333*G0_ + 0.025*G1_0_0 + 0.025*G1_0_1 + 0.025*G1_1_0 + 0.025*G1_1_1;
-    A[1] += 0.0416666667*G0_ - 0.025*G1_0_0 - 0.025*G1_0_1;
-    A[2] += 0.0416666667*G0_ - 0.025*G1_1_0 - 0.025*G1_1_1;
-    A[3] += 0.0416666667*G0_ - 0.025*G1_0_0 - 0.025*G1_1_0;
-    A[4] += 0.0833333333*G0_ + 0.025*G1_0_0;
-    A[5] += 0.0416666667*G0_ + 0.025*G1_1_0;
-    A[6] += 0.0416666667*G0_ - 0.025*G1_0_1 - 0.025*G1_1_1;
-    A[7] += 0.0416666667*G0_ + 0.025*G1_0_1;
-    A[8] += 0.0833333333*G0_ + 0.025*G1_1_1;
+    A[0] += 0.0833333333*G0_ + 0.025*G1_0_0 + 0.025*G1_0_1 + 0.025*G1_1_0 + 0.025*G1_1_1 + 0.025*G2_0_0 + 0.025*G2_0_1 + 0.025*G2_1_0 + 0.025*G2_1_1;
+    A[1] += 0.0416666667*G0_ - 0.025*G1_0_0 - 0.025*G1_0_1 - 0.025*G2_0_0 - 0.025*G2_0_1;
+    A[2] += 0.0416666667*G0_ - 0.025*G1_1_0 - 0.025*G1_1_1 - 0.025*G2_1_0 - 0.025*G2_1_1;
+    A[3] += 0.0416666667*G0_ - 0.025*G1_0_0 - 0.025*G1_1_0 - 0.025*G2_0_0 - 0.025*G2_1_0;
+    A[4] += 0.0833333333*G0_ + 0.025*G1_0_0 + 0.025*G2_0_0;
+    A[5] += 0.0416666667*G0_ + 0.025*G1_1_0 + 0.025*G2_1_0;
+    A[6] += 0.0416666667*G0_ - 0.025*G1_0_1 - 0.025*G1_1_1 - 0.025*G2_0_1 - 0.025*G2_1_1;
+    A[7] += 0.0416666667*G0_ + 0.025*G1_0_1 + 0.025*G2_0_1;
+    A[8] += 0.0833333333*G0_ + 0.025*G1_1_1 + 0.025*G2_1_1;
   }
 
 };
@@ -1330,7 +1334,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Sum(Product(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1)), Product(FloatValue(0.10000000000000001, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(FloatValue(0.5, (), (), {}), SpatialDerivative(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(0),), {Index(0): 2}))), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), Indexed(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})))), Measure('cell', 0, None))])";
+    return "Form([Integral(Sum(Product(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1)), Product(FloatValue(0.10000000000000001, (), (), {}), Sum(Product(Product(FloatValue(0.5, (), (), {}), SpatialDerivative(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((FixedIndex(0),), {FixedIndex(0): 2}))), SpatialDerivative(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((FixedIndex(0),), {FixedIndex(0): 2}))), Product(Product(FloatValue(0.5, (), (), {}), SpatialDerivative(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((FixedIndex(1),), {FixedIndex(1): 2}))), SpatialDerivative(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((FixedIndex(1),), {FixedIndex(1): 2})))))), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)
@@ -2616,9 +2620,9 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
-    // Number of operations to compute geometry tensor:     43
-    // Number of operations to compute tensor contraction:  47
-    // Total number of operations to compute cell tensor:   90
+    // Number of operations to compute geometry tensor:     51
+    // Number of operations to compute tensor contraction:  79
+    // Total number of operations to compute cell tensor:   130
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
@@ -2645,19 +2649,27 @@ public:
     const double G0_0 = det*w[0][0];
     const double G0_1 = det*w[0][1];
     const double G0_2 = det*w[0][2];
-    const double G1_0_0_0 = det*w[0][0]*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01);
-    const double G1_0_0_1 = det*w[0][0]*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11);
-    const double G1_0_1_0 = det*w[0][0]*(Jinv_10*Jinv_00 + Jinv_11*Jinv_01);
-    const double G1_0_1_1 = det*w[0][0]*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11);
-    const double G1_1_0_0 = det*w[0][1]*(Jinv_00*Jinv_00 + Jinv_01*Jinv_01);
-    const double G1_1_0_1 = det*w[0][1]*(Jinv_00*Jinv_10 + Jinv_01*Jinv_11);
-    const double G1_2_1_0 = det*w[0][2]*(Jinv_10*Jinv_00 + Jinv_11*Jinv_01);
-    const double G1_2_1_1 = det*w[0][2]*(Jinv_10*Jinv_10 + Jinv_11*Jinv_11);
+    const double G1_0_0_0 = det*w[0][0]*Jinv_00*Jinv_00;
+    const double G1_0_0_1 = det*w[0][0]*Jinv_00*Jinv_10;
+    const double G1_0_1_0 = det*w[0][0]*Jinv_10*Jinv_00;
+    const double G1_0_1_1 = det*w[0][0]*Jinv_10*Jinv_10;
+    const double G1_1_0_0 = det*w[0][1]*Jinv_00*Jinv_00;
+    const double G1_1_0_1 = det*w[0][1]*Jinv_00*Jinv_10;
+    const double G1_2_1_0 = det*w[0][2]*Jinv_10*Jinv_00;
+    const double G1_2_1_1 = det*w[0][2]*Jinv_10*Jinv_10;
+    const double G2_0_0_0 = det*w[0][0]*Jinv_01*Jinv_01;
+    const double G2_0_0_1 = det*w[0][0]*Jinv_01*Jinv_11;
+    const double G2_0_1_0 = det*w[0][0]*Jinv_11*Jinv_01;
+    const double G2_0_1_1 = det*w[0][0]*Jinv_11*Jinv_11;
+    const double G2_1_0_0 = det*w[0][1]*Jinv_01*Jinv_01;
+    const double G2_1_0_1 = det*w[0][1]*Jinv_01*Jinv_11;
+    const double G2_2_1_0 = det*w[0][2]*Jinv_11*Jinv_01;
+    const double G2_2_1_1 = det*w[0][2]*Jinv_11*Jinv_11;
     
     // Compute element tensor
-    A[0] += 0.0833333333*G0_0 + 0.0416666667*G0_1 + 0.0416666667*G0_2 - 0.025*G1_0_0_0 - 0.025*G1_0_0_1 - 0.025*G1_0_1_0 - 0.025*G1_0_1_1 + 0.025*G1_1_0_0 + 0.025*G1_1_0_1 + 0.025*G1_2_1_0 + 0.025*G1_2_1_1;
-    A[1] += 0.0416666667*G0_0 + 0.0833333333*G0_1 + 0.0416666667*G0_2 + 0.025*G1_0_0_0 + 0.025*G1_0_1_0 - 0.025*G1_1_0_0 - 0.025*G1_2_1_0;
-    A[2] += 0.0416666667*G0_0 + 0.0416666667*G0_1 + 0.0833333333*G0_2 + 0.025*G1_0_0_1 + 0.025*G1_0_1_1 - 0.025*G1_1_0_1 - 0.025*G1_2_1_1;
+    A[0] += 0.0833333333*G0_0 + 0.0416666667*G0_1 + 0.0416666667*G0_2 - 0.025*G1_0_0_0 - 0.025*G1_0_0_1 - 0.025*G1_0_1_0 - 0.025*G1_0_1_1 + 0.025*G1_1_0_0 + 0.025*G1_1_0_1 + 0.025*G1_2_1_0 + 0.025*G1_2_1_1 - 0.025*G2_0_0_0 - 0.025*G2_0_0_1 - 0.025*G2_0_1_0 - 0.025*G2_0_1_1 + 0.025*G2_1_0_0 + 0.025*G2_1_0_1 + 0.025*G2_2_1_0 + 0.025*G2_2_1_1;
+    A[1] += 0.0416666667*G0_0 + 0.0833333333*G0_1 + 0.0416666667*G0_2 + 0.025*G1_0_0_0 + 0.025*G1_0_1_0 - 0.025*G1_1_0_0 - 0.025*G1_2_1_0 + 0.025*G2_0_0_0 + 0.025*G2_0_1_0 - 0.025*G2_1_0_0 - 0.025*G2_2_1_0;
+    A[2] += 0.0416666667*G0_0 + 0.0416666667*G0_1 + 0.0833333333*G0_2 + 0.025*G1_0_0_1 + 0.025*G1_0_1_1 - 0.025*G1_1_0_1 - 0.025*G1_2_1_1 + 0.025*G2_0_0_1 + 0.025*G2_0_1_1 - 0.025*G2_1_0_1 - 0.025*G2_2_1_1;
   }
 
 };
@@ -2735,7 +2747,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Product(IntValue(-1, (), (), {}), Sum(Product(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Product(IntValue(-1, (), (), {}), Function(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), Product(FloatValue(0.10000000000000001, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(FloatValue(0.5, (), (), {}), SpatialDerivative(Function(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(0),), {Index(0): 2}))), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), Indexed(ComponentTensor(SpatialDerivative(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2}))))), Measure('cell', 0, None))])";
+    return "Form([Integral(Product(IntValue(-1, (), (), {}), Sum(Product(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Product(IntValue(-1, (), (), {}), Function(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), Product(FloatValue(0.10000000000000001, (), (), {}), Sum(Product(Product(FloatValue(0.5, (), (), {}), SpatialDerivative(Function(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((FixedIndex(0),), {FixedIndex(0): 2}))), SpatialDerivative(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((FixedIndex(0),), {FixedIndex(0): 2}))), Product(Product(FloatValue(0.5, (), (), {}), SpatialDerivative(Function(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((FixedIndex(1),), {FixedIndex(1): 2}))), SpatialDerivative(BasisFunction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((FixedIndex(1),), {FixedIndex(1): 2}))))))), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)
