@@ -6257,9 +6257,9 @@ public:
     
     
     // Compute facet normals from the facet scale factor constants
-    const bool direction = dx1*(x[facet][0] - x[v0][0]) + dx0*(x[facet][1] - x[v0][1]) < 0;
+    const bool direction = dx1*(x[facet][0] - x[v0][0]) - dx0*(x[facet][1] - x[v0][1]) < 0;
     const double n0 = direction ? dx1 / det : -dx1 / det;
-    const double n1 = direction ? dx0 / det : -dx0 / det;
+    const double n1 = direction ? -dx0 / det : dx0 / det;
     
     
     
