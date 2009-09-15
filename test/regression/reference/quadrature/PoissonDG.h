@@ -3693,7 +3693,6 @@ public:
     // Compute facet normals from the facet scale factor constants
     
     
-    
     // Array of quadrature weights
     static const double W2[2] = {0.5, 0.5};
     // Quadrature points on the UFC reference element: (0.211324865), (0.788675135)
@@ -3911,6 +3910,7 @@ public:
     
     // Compute facet normals from the facet scale factor constants
     
+    // Compute facet normals from the facet scale factor constants
     
     
     // Array of quadrature weights
@@ -6307,7 +6307,6 @@ public:
     
     
     // Compute facet normals from the facet scale factor constants
-    
     
     
     // Array of quadrature weights

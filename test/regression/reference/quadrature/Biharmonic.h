@@ -4391,6 +4391,7 @@ public:
     
     // Compute facet normals from the facet scale factor constants
     
+    // Compute facet normals from the facet scale factor constants
     
     
     // Array of quadrature weights

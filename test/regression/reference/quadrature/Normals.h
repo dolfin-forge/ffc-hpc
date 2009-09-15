@@ -3985,7 +3985,6 @@ public:
     // Compute facet normals from the facet scale factor constants
     
     
-    
     // Array of quadrature weights
     static const double W2[2] = {0.5, 0.5};
     // Quadrature points on the UFC reference element: (0.211324865), (0.788675135)
@@ -6255,12 +6254,11 @@ public:
     const double dx1 = x[v1][1] - x[v0][1];
     const double det = std::sqrt(dx0*dx0 + dx1*dx1);
     
+    const bool direction = dx1*(x[facet][0] - x[v0][0]) - dx0*(x[facet][1] - x[v0][1]) < 0;
     
     // Compute facet normals from the facet scale factor constants
-    const bool direction = dx1*(x[facet][0] - x[v0][0]) - dx0*(x[facet][1] - x[v0][1]) < 0;
     const double n0 = direction ? dx1 / det : -dx1 / det;
     const double n1 = direction ? -dx0 / det : dx0 / det;
-    
     
     
     // Array of quadrature weights

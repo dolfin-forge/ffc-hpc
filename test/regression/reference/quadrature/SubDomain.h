@@ -1163,9 +1163,7 @@ public:
                   - (x[v2][0]*x[v1][1] + x[v2][1]*x[v0][0] + x[v1][0]*x[v0][1]);
     const double det = std::sqrt(a0*a0 + a1*a1 + a2*a2);
     
-    
     // Compute facet normals from the facet scale factor constants
-    
     
     
     // Array of quadrature weights
