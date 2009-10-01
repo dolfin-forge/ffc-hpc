@@ -2437,7 +2437,7 @@ public:
   /// Return the rank of the value space
   virtual unsigned int value_rank() const
   {
-    return 1;
+    return 2;
   }
 
   /// Return the dimension of the value space for axis i
