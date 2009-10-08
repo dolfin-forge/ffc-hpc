@@ -1238,11 +1238,11 @@ public:
     // Quadrature points on the UFC reference element: (0.333333333, 0.333333333)
     
     // Value of basis functions at quadrature points.
-    static const double FE0_D10[1][3] = \
-    {{-1, 1, 0}};
-    
     static const double FE0_D01[1][3] = \
     {{-1, 0, 1}};
+    
+    static const double FE0_D10[1][3] = \
+    {{-1, 1, 0}};
     
     
     // Compute element tensor using UFL quadrature representation
@@ -1433,11 +1433,11 @@ public:
     // Quadrature points on the UFC reference element: (0.333333333, 0.333333333)
     
     // Value of basis functions at quadrature points.
-    static const double FE0_D10[1][3] = \
-    {{-1, 1, 0}};
-    
     static const double FE0_D01[1][3] = \
     {{-1, 0, 1}};
+    
+    static const double FE0_D10[1][3] = \
+    {{-1, 1, 0}};
     
     static const double FE1_D01[9][3] = \
     {{-1, 0, 1},

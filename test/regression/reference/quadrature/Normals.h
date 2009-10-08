@@ -3990,21 +3990,13 @@ public:
     // Quadrature points on the UFC reference element: (0.211324865), (0.788675135)
     
     // Value of basis functions at quadrature points.
-    static const double FE0_f0_C1[2][6] = \
-    {{0, 0, 0, 0, 0.788675135, 0.211324865},
-    {0, 0, 0, 0, 0.211324865, 0.788675135}};
-    
     static const double FE0_f0_C0[2][6] = \
     {{0, 0.788675135, 0.211324865, 0, 0, 0},
     {0, 0.211324865, 0.788675135, 0, 0, 0}};
     
-    static const double FE0_f2_C1[2][6] = \
-    {{0, 0, 0, 0.788675135, 0.211324865, 0},
-    {0, 0, 0, 0.211324865, 0.788675135, 0}};
-    
-    static const double FE0_f2_C0[2][6] = \
-    {{0.788675135, 0.211324865, 0, 0, 0, 0},
-    {0.211324865, 0.788675135, 0, 0, 0, 0}};
+    static const double FE0_f0_C1[2][6] = \
+    {{0, 0, 0, 0, 0.788675135, 0.211324865},
+    {0, 0, 0, 0, 0.211324865, 0.788675135}};
     
     static const double FE0_f1_C0[2][6] = \
     {{0.788675135, 0, 0.211324865, 0, 0, 0},
@@ -4013,6 +4005,14 @@ public:
     static const double FE0_f1_C1[2][6] = \
     {{0, 0, 0, 0.788675135, 0, 0.211324865},
     {0, 0, 0, 0.211324865, 0, 0.788675135}};
+    
+    static const double FE0_f2_C0[2][6] = \
+    {{0.788675135, 0.211324865, 0, 0, 0, 0},
+    {0.211324865, 0.788675135, 0, 0, 0, 0}};
+    
+    static const double FE0_f2_C1[2][6] = \
+    {{0, 0, 0, 0.788675135, 0.211324865, 0},
+    {0, 0, 0, 0.211324865, 0.788675135, 0}};
     
     
     // Compute element tensor using UFL quadrature representation
@@ -6266,23 +6266,23 @@ public:
     // Quadrature points on the UFC reference element: (0.5)
     
     // Value of basis functions at quadrature points.
-    static const double FE0_f0_C1[1][6] = \
-    {{0, 0, 0, 0, 0.5, 0.5}};
-    
     static const double FE0_f0_C0[1][6] = \
     {{0, 0.5, 0.5, 0, 0, 0}};
     
-    static const double FE0_f2_C1[1][6] = \
-    {{0, 0, 0, 0.5, 0.5, 0}};
-    
-    static const double FE0_f2_C0[1][6] = \
-    {{0.5, 0.5, 0, 0, 0, 0}};
+    static const double FE0_f0_C1[1][6] = \
+    {{0, 0, 0, 0, 0.5, 0.5}};
     
     static const double FE0_f1_C0[1][6] = \
     {{0.5, 0, 0.5, 0, 0, 0}};
     
     static const double FE0_f1_C1[1][6] = \
     {{0, 0, 0, 0.5, 0, 0.5}};
+    
+    static const double FE0_f2_C0[1][6] = \
+    {{0.5, 0.5, 0, 0, 0, 0}};
+    
+    static const double FE0_f2_C1[1][6] = \
+    {{0, 0, 0, 0.5, 0.5, 0}};
     
     
     // Compute element tensor using UFL quadrature representation

@@ -6779,8 +6779,14 @@ public:
     // Quadrature points on the UFC reference element: (0.25, 0.25, 0.25)
     
     // Value of basis functions at quadrature points.
-    static const double FE0_C2_D001[1][12] = \
-    {{0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 1}};
+    static const double FE0_C0_D001[1][12] = \
+    {{-1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0}};
+    
+    static const double FE0_C0_D010[1][12] = \
+    {{-1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
+    
+    static const double FE0_C0_D100[1][12] = \
+    {{-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
     
     static const double FE0_C1_D001[1][12] = \
     {{0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0}};
@@ -6788,20 +6794,14 @@ public:
     static const double FE0_C1_D010[1][12] = \
     {{0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0, 0}};
     
-    static const double FE0_C2_D010[1][12] = \
-    {{0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 1, 0}};
-    
     static const double FE0_C1_D100[1][12] = \
     {{0, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, 0}};
     
-    static const double FE0_C0_D100[1][12] = \
-    {{-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
+    static const double FE0_C2_D001[1][12] = \
+    {{0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 1}};
     
-    static const double FE0_C0_D010[1][12] = \
-    {{-1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
-    
-    static const double FE0_C0_D001[1][12] = \
-    {{-1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0}};
+    static const double FE0_C2_D010[1][12] = \
+    {{0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 1, 0}};
     
     static const double FE0_C2_D100[1][12] = \
     {{0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0, 0}};

@@ -1241,11 +1241,11 @@ public:
     // Quadrature points on the UFC reference element: (0.178558728, 0.155051026), (0.0750311102, 0.644948974), (0.666390246, 0.155051026), (0.280019915, 0.644948974)
     
     // Value of basis functions at quadrature points.
-    static const double FE0_D10[1][3] = \
-    {{-1, 1, 0}};
-    
     static const double FE0_D01[1][3] = \
     {{-1, 0, 1}};
+    
+    static const double FE0_D10[1][3] = \
+    {{-1, 1, 0}};
     
     static const double FE1[4][3] = \
     {{0.666390246, 0.178558728, 0.155051026},
