@@ -7125,10 +7125,10 @@ public:
     // Quadrature points on the UFC reference element: (0.333333333, 0.333333333)
     
     // Value of basis functions at quadrature points.
-    static const double FE0_C2[1][7] = \
+    static const double FE1_C2[1][7] = \
     {{0, 0, 0, 0, 0, 0, 1}};
     
-    static const double FE1[1][1] = \
+    static const double FE0[1][1] = \
     {{1}};
     
     
@@ -7146,14 +7146,14 @@ public:
     // Total number of operations to compute function values = 2
     for (unsigned int r = 0; r < 1; r++)
     {
-      F0 += FE1[0][r]*w[0][r];
+      F0 += FE0[0][r]*w[0][r];
     }// end loop over 'r'
     
     // Number of operations for primary indices = 28
     for (unsigned int j = 0; j < 7; j++)
     {
       // Number of operations to compute entry = 4
-      A[j] += FE0_C2[0][j]*F0*W1*det;
+      A[j] += FE1_C2[0][j]*F0*W1*det;
     }// end loop over 'j'
   }
 

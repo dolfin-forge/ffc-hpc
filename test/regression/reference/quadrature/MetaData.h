@@ -1238,11 +1238,11 @@ public:
     // Quadrature points on the UFC reference element: (0.333333333, 0.333333333)
     
     // Value of basis functions at quadrature points.
-    static const double FE1_D01[1][3] = \
-    {{-1, 0, 1}};
-    
-    static const double FE1_D10[1][3] = \
+    static const double FE0_D10[1][3] = \
     {{-1, 1, 0}};
+    
+    static const double FE0_D01[1][3] = \
+    {{-1, 0, 1}};
     
     
     // Compute element tensor using UFL quadrature representation
@@ -1259,7 +1259,7 @@ public:
       for (unsigned int k = 0; k < 3; k++)
       {
         // Number of operations to compute entry = 19
-        A[j*3 + k] += ((Jinv_00*FE1_D10[0][j] + Jinv_10*FE1_D01[0][j])*(Jinv_00*FE1_D10[0][k] + Jinv_10*FE1_D01[0][k]) + (Jinv_01*FE1_D10[0][j] + Jinv_11*FE1_D01[0][j])*(Jinv_01*FE1_D10[0][k] + Jinv_11*FE1_D01[0][k]))*2*W1*det;
+        A[j*3 + k] += ((Jinv_00*FE0_D10[0][j] + Jinv_10*FE0_D01[0][j])*(Jinv_00*FE0_D10[0][k] + Jinv_10*FE0_D01[0][k]) + (Jinv_01*FE0_D10[0][j] + Jinv_11*FE0_D01[0][j])*(Jinv_01*FE0_D10[0][k] + Jinv_11*FE0_D01[0][k]))*2*W1*det;
       }// end loop over 'k'
     }// end loop over 'j'
   }
@@ -1433,18 +1433,13 @@ public:
     // Quadrature points on the UFC reference element: (0.333333333, 0.333333333)
     
     // Value of basis functions at quadrature points.
-    static const double FE0_D10[9][3] = \
-    {{-1, 1, 0},
-    {-1, 1, 0},
-    {-1, 1, 0},
-    {-1, 1, 0},
-    {-1, 1, 0},
-    {-1, 1, 0},
-    {-1, 1, 0},
-    {-1, 1, 0},
-    {-1, 1, 0}};
+    static const double FE0_D10[1][3] = \
+    {{-1, 1, 0}};
     
-    static const double FE0_D01[9][3] = \
+    static const double FE0_D01[1][3] = \
+    {{-1, 0, 1}};
+    
+    static const double FE1_D01[9][3] = \
     {{-1, 0, 1},
     {-1, 0, 1},
     {-1, 0, 1},
@@ -1455,11 +1450,16 @@ public:
     {-1, 0, 1},
     {-1, 0, 1}};
     
-    static const double FE1_D01[1][3] = \
-    {{-1, 0, 1}};
-    
-    static const double FE1_D10[1][3] = \
-    {{-1, 1, 0}};
+    static const double FE1_D10[9][3] = \
+    {{-1, 1, 0},
+    {-1, 1, 0},
+    {-1, 1, 0},
+    {-1, 1, 0},
+    {-1, 1, 0},
+    {-1, 1, 0},
+    {-1, 1, 0},
+    {-1, 1, 0},
+    {-1, 1, 0}};
     
     
     // Compute element tensor using UFL quadrature representation
@@ -1477,7 +1477,7 @@ public:
         for (unsigned int k = 0; k < 3; k++)
         {
           // Number of operations to compute entry = 18
-          A[j*3 + k] += ((Jinv_00*FE0_D10[ip][j] + Jinv_10*FE0_D01[ip][j])*(Jinv_00*FE0_D10[ip][k] + Jinv_10*FE0_D01[ip][k]) + (Jinv_01*FE0_D10[ip][j] + Jinv_11*FE0_D01[ip][j])*(Jinv_01*FE0_D10[ip][k] + Jinv_11*FE0_D01[ip][k]))*W9[ip]*det;
+          A[j*3 + k] += ((Jinv_00*FE1_D10[ip][j] + Jinv_10*FE1_D01[ip][j])*(Jinv_00*FE1_D10[ip][k] + Jinv_10*FE1_D01[ip][k]) + (Jinv_01*FE1_D10[ip][j] + Jinv_11*FE1_D01[ip][j])*(Jinv_01*FE1_D10[ip][k] + Jinv_11*FE1_D01[ip][k]))*W9[ip]*det;
         }// end loop over 'k'
       }// end loop over 'j'
     }// end loop over 'ip'
@@ -1492,7 +1492,7 @@ public:
       for (unsigned int k = 0; k < 3; k++)
       {
         // Number of operations to compute entry = 18
-        A[j*3 + k] += ((Jinv_00*FE1_D10[0][j] + Jinv_10*FE1_D01[0][j])*(Jinv_00*FE1_D10[0][k] + Jinv_10*FE1_D01[0][k]) + (Jinv_01*FE1_D10[0][j] + Jinv_11*FE1_D01[0][j])*(Jinv_01*FE1_D10[0][k] + Jinv_11*FE1_D01[0][k]))*W1*det;
+        A[j*3 + k] += ((Jinv_00*FE0_D10[0][j] + Jinv_10*FE0_D01[0][j])*(Jinv_00*FE0_D10[0][k] + Jinv_10*FE0_D01[0][k]) + (Jinv_01*FE0_D10[0][j] + Jinv_11*FE0_D01[0][j])*(Jinv_01*FE0_D10[0][k] + Jinv_11*FE0_D01[0][k]))*W1*det;
       }// end loop over 'k'
     }// end loop over 'j'
   }
