@@ -29,7 +29,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Lagrange', 'triangle', 2)";
+    return "FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)";
   }
 
   /// Return the cell shape
@@ -499,7 +499,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Lagrange', 'triangle', 2)";
+    return "FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)";
   }
 
   /// Return the cell shape
@@ -969,7 +969,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Lagrange', 'triangle', 2)";
+    return "FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)";
   }
 
   /// Return the cell shape
@@ -1439,7 +1439,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "Quadrature element with 4 quadrature point(s) (2x2) on a triangle";
+    return "FiniteElement('Quadrature', Cell('triangle', 1, Space(2)), 3)";
   }
 
   /// Return the cell shape
@@ -1599,7 +1599,7 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dof map for FiniteElement('Lagrange', 'triangle', 2)";
+    return "FFC dof map for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -1780,7 +1780,7 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dof map for FiniteElement('Lagrange', 'triangle', 2)";
+    return "FFC dof map for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -1961,7 +1961,7 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dof map for FiniteElement('Lagrange', 'triangle', 2)";
+    return "FFC dof map for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -2142,7 +2142,7 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dof map for Quadrature element with 4 quadrature point(s) (2x2) on a triangle";
+    return "FFC dof map for FiniteElement('Quadrature', Cell('triangle', 1, Space(2)), 3)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -2580,7 +2580,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Lagrange', 'triangle', 2)";
+    return "FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)";
   }
 
   /// Return the cell shape
@@ -3050,7 +3050,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "Quadrature element with 4 quadrature point(s) (2x2) on a triangle";
+    return "FiniteElement('Quadrature', Cell('triangle', 1, Space(2)), 3)";
   }
 
   /// Return the cell shape
@@ -3205,7 +3205,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "Quadrature element with 4 quadrature point(s) (2x2) on a triangle";
+    return "FiniteElement('Quadrature', Cell('triangle', 1, Space(2)), 3)";
   }
 
   /// Return the cell shape
@@ -3360,7 +3360,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "MixedElement([Quadrature element with 4 quadrature point(s) (2x2) on a triangle, Quadrature element with 4 quadrature point(s) (2x2) on a triangle])";
+    return "VectorElement('Quadrature', Cell('triangle', 1, Space(2)), 3, 2)";
   }
 
   /// Return the cell shape
@@ -3524,7 +3524,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Lagrange', 'triangle', 2)";
+    return "FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)";
   }
 
   /// Return the cell shape
@@ -3999,7 +3999,7 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dof map for FiniteElement('Lagrange', 'triangle', 2)";
+    return "FFC dof map for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -4180,7 +4180,7 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dof map for Quadrature element with 4 quadrature point(s) (2x2) on a triangle";
+    return "FFC dof map for FiniteElement('Quadrature', Cell('triangle', 1, Space(2)), 3)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -4348,7 +4348,7 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dof map for Quadrature element with 4 quadrature point(s) (2x2) on a triangle";
+    return "FFC dof map for FiniteElement('Quadrature', Cell('triangle', 1, Space(2)), 3)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -4516,7 +4516,7 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dof map for MixedElement([Quadrature element with 4 quadrature point(s) (2x2) on a triangle, Quadrature element with 4 quadrature point(s) (2x2) on a triangle])";
+    return "FFC dof map for VectorElement('Quadrature', Cell('triangle', 1, Space(2)), 3, 2)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -4706,7 +4706,7 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dof map for FiniteElement('Lagrange', 'triangle', 2)";
+    return "FFC dof map for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed

@@ -29,7 +29,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Lagrange', 'triangle', 3)";
+    return "FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3)";
   }
 
   /// Return the cell shape
@@ -563,7 +563,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Lagrange', 'triangle', 3)";
+    return "FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3)";
   }
 
   /// Return the cell shape
@@ -1097,7 +1097,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "MixedElement([FiniteElement('Lagrange', 'triangle', 3), FiniteElement('Lagrange', 'triangle', 3)])";
+    return "MixedElement(*[FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3)], **{'value_shape': (2,) })";
   }
 
   /// Return the cell shape
@@ -1915,7 +1915,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Lagrange', 'triangle', 3)";
+    return "FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3)";
   }
 
   /// Return the cell shape
@@ -2449,7 +2449,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Lagrange', 'triangle', 3)";
+    return "FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3)";
   }
 
   /// Return the cell shape
@@ -2983,7 +2983,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "MixedElement([FiniteElement('Lagrange', 'triangle', 3), FiniteElement('Lagrange', 'triangle', 3)])";
+    return "MixedElement(*[FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3)], **{'value_shape': (2,) })";
   }
 
   /// Return the cell shape
@@ -3801,7 +3801,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "MixedElement([MixedElement([FiniteElement('Lagrange', 'triangle', 3), FiniteElement('Lagrange', 'triangle', 3)]), MixedElement([FiniteElement('Lagrange', 'triangle', 3), FiniteElement('Lagrange', 'triangle', 3)])])";
+    return "MixedElement(*[MixedElement(*[FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3)], **{'value_shape': (2,) }), MixedElement(*[FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3)], **{'value_shape': (2,) })], **{'value_shape': (4,) })";
   }
 
   /// Return the cell shape
@@ -5158,7 +5158,7 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dof map for FiniteElement('Lagrange', 'triangle', 3)";
+    return "FFC dof map for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -5355,7 +5355,7 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dof map for FiniteElement('Lagrange', 'triangle', 3)";
+    return "FFC dof map for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -5552,7 +5552,7 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dof map for MixedElement([FiniteElement('Lagrange', 'triangle', 3), FiniteElement('Lagrange', 'triangle', 3)])";
+    return "FFC dof map for MixedElement(*[FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3)], **{'value_shape': (2,) })";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -5803,7 +5803,7 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dof map for FiniteElement('Lagrange', 'triangle', 3)";
+    return "FFC dof map for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -6000,7 +6000,7 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dof map for FiniteElement('Lagrange', 'triangle', 3)";
+    return "FFC dof map for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -6197,7 +6197,7 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dof map for MixedElement([FiniteElement('Lagrange', 'triangle', 3), FiniteElement('Lagrange', 'triangle', 3)])";
+    return "FFC dof map for MixedElement(*[FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3)], **{'value_shape': (2,) })";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -6448,7 +6448,7 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dof map for MixedElement([MixedElement([FiniteElement('Lagrange', 'triangle', 3), FiniteElement('Lagrange', 'triangle', 3)]), MixedElement([FiniteElement('Lagrange', 'triangle', 3), FiniteElement('Lagrange', 'triangle', 3)])])";
+    return "FFC dof map for MixedElement(*[MixedElement(*[FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3)], **{'value_shape': (2,) }), MixedElement(*[FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3)], **{'value_shape': (2,) })], **{'value_shape': (4,) })";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
