@@ -4278,13 +4278,13 @@ public:
     for (unsigned int ip = 0; ip < 4; ip++)
     {
       
-      // Number of operations for primary indices = 4557
+      // Number of operations for primary indices: 4557
       for (unsigned int j = 0; j < 7; j++)
       {
         for (unsigned int k = 0; k < 7; k++)
         {
-          // Number of operations to compute entry = 93
-          A[j*7 + k] += (FE0_C2[ip][j]*((Jinv_00*(1.0/detJ)*J_00*FE0_C0_D10[ip][k] + Jinv_00*(1.0/detJ)*J_01*FE0_C1_D10[ip][k] + Jinv_10*(1.0/detJ)*J_00*FE0_C0_D01[ip][k] + Jinv_10*(1.0/detJ)*J_01*FE0_C1_D01[ip][k]) + (Jinv_01*(1.0/detJ)*J_10*FE0_C0_D10[ip][k] + Jinv_01*(1.0/detJ)*J_11*FE0_C1_D10[ip][k] + Jinv_11*(1.0/detJ)*J_10*FE0_C0_D01[ip][k] + Jinv_11*(1.0/detJ)*J_11*FE0_C1_D01[ip][k])) + (FE0_C2[ip][k]*((Jinv_00*(1.0/detJ)*J_00*FE0_C0_D10[ip][j] + Jinv_00*(1.0/detJ)*J_01*FE0_C1_D10[ip][j] + Jinv_10*(1.0/detJ)*J_00*FE0_C0_D01[ip][j] + Jinv_10*(1.0/detJ)*J_01*FE0_C1_D01[ip][j]) + (Jinv_01*(1.0/detJ)*J_10*FE0_C0_D10[ip][j] + Jinv_01*(1.0/detJ)*J_11*FE0_C1_D10[ip][j] + Jinv_11*(1.0/detJ)*J_10*FE0_C0_D01[ip][j] + Jinv_11*(1.0/detJ)*J_11*FE0_C1_D01[ip][j]))*-1 + (((1.0/detJ)*J_00*FE0_C0[ip][j] + (1.0/detJ)*J_01*FE0_C1[ip][j])*((1.0/detJ)*J_00*FE0_C0[ip][k] + (1.0/detJ)*J_01*FE0_C1[ip][k]) + ((1.0/detJ)*J_10*FE0_C0[ip][j] + (1.0/detJ)*J_11*FE0_C1[ip][j])*((1.0/detJ)*J_10*FE0_C0[ip][k] + (1.0/detJ)*J_11*FE0_C1[ip][k]))))*W4[ip]*det;
+          // Number of operations to compute entry: 93
+          A[j*7 + k] += (((Jinv_00*(1.0/detJ)*J_00*FE0_C0_D10[ip][k] + Jinv_00*(1.0/detJ)*J_01*FE0_C1_D10[ip][k] + Jinv_10*(1.0/detJ)*J_00*FE0_C0_D01[ip][k] + Jinv_10*(1.0/detJ)*J_01*FE0_C1_D01[ip][k]) + (Jinv_01*(1.0/detJ)*J_10*FE0_C0_D10[ip][k] + Jinv_01*(1.0/detJ)*J_11*FE0_C1_D10[ip][k] + Jinv_11*(1.0/detJ)*J_10*FE0_C0_D01[ip][k] + Jinv_11*(1.0/detJ)*J_11*FE0_C1_D01[ip][k]))*FE0_C2[ip][j] + (((Jinv_01*(1.0/detJ)*J_10*FE0_C0_D10[ip][j] + Jinv_01*(1.0/detJ)*J_11*FE0_C1_D10[ip][j] + Jinv_11*(1.0/detJ)*J_10*FE0_C0_D01[ip][j] + Jinv_11*(1.0/detJ)*J_11*FE0_C1_D01[ip][j]) + (Jinv_00*(1.0/detJ)*J_00*FE0_C0_D10[ip][j] + Jinv_00*(1.0/detJ)*J_01*FE0_C1_D10[ip][j] + Jinv_10*(1.0/detJ)*J_00*FE0_C0_D01[ip][j] + Jinv_10*(1.0/detJ)*J_01*FE0_C1_D01[ip][j]))*FE0_C2[ip][k]*-1 + (((1.0/detJ)*J_00*FE0_C0[ip][j] + (1.0/detJ)*J_01*FE0_C1[ip][j])*((1.0/detJ)*J_00*FE0_C0[ip][k] + (1.0/detJ)*J_01*FE0_C1[ip][k]) + ((1.0/detJ)*J_10*FE0_C0[ip][j] + (1.0/detJ)*J_11*FE0_C1[ip][j])*((1.0/detJ)*J_10*FE0_C0[ip][k] + (1.0/detJ)*J_11*FE0_C1[ip][k]))))*W4[ip]*det;
         }// end loop over 'k'
       }// end loop over 'j'
     }// end loop over 'ip'
@@ -7149,10 +7149,10 @@ public:
       F0 += FE0[0][r]*w[0][r];
     }// end loop over 'r'
     
-    // Number of operations for primary indices = 28
+    // Number of operations for primary indices: 28
     for (unsigned int j = 0; j < 7; j++)
     {
-      // Number of operations to compute entry = 4
+      // Number of operations to compute entry: 4
       A[j] += FE1_C2[0][j]*F0*W1*det;
     }// end loop over 'j'
   }

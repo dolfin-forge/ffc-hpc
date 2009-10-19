@@ -1520,12 +1520,12 @@ public:
     for (unsigned int ip = 0; ip < 8; ip++)
     {
       
-      // Number of operations for primary indices = 64
+      // Number of operations for primary indices: 64
       for (unsigned int j = 0; j < 4; j++)
       {
         for (unsigned int k = 0; k < 4; k++)
         {
-          // Number of operations to compute entry = 4
+          // Number of operations to compute entry: 4
           A[j*4 + k] += FE0[ip][j]*FE0[ip][k]*W8[ip]*det;
         }// end loop over 'k'
       }// end loop over 'j'
@@ -1653,12 +1653,12 @@ public:
     for (unsigned int ip = 0; ip < 8; ip++)
     {
       
-      // Number of operations for primary indices = 80
+      // Number of operations for primary indices: 80
       for (unsigned int j = 0; j < 4; j++)
       {
         for (unsigned int k = 0; k < 4; k++)
         {
-          // Number of operations to compute entry = 5
+          // Number of operations to compute entry: 5
           A[j*4 + k] += FE0[ip][k]*FE0[ip][j]*10*W8[ip]*det;
         }// end loop over 'k'
       }// end loop over 'j'
@@ -1808,12 +1808,12 @@ public:
       for (unsigned int ip = 0; ip < 4; ip++)
       {
         
-        // Number of operations for primary indices = 64
+        // Number of operations for primary indices: 64
         for (unsigned int j = 0; j < 4; j++)
         {
           for (unsigned int k = 0; k < 4; k++)
           {
-            // Number of operations to compute entry = 4
+            // Number of operations to compute entry: 4
             A[j*4 + k] += FE0_f0[ip][j]*FE0_f0[ip][k]*W4[ip]*det;
           }// end loop over 'k'
         }// end loop over 'j'
@@ -1829,12 +1829,12 @@ public:
       for (unsigned int ip = 0; ip < 4; ip++)
       {
         
-        // Number of operations for primary indices = 64
+        // Number of operations for primary indices: 64
         for (unsigned int j = 0; j < 4; j++)
         {
           for (unsigned int k = 0; k < 4; k++)
           {
-            // Number of operations to compute entry = 4
+            // Number of operations to compute entry: 4
             A[j*4 + k] += FE0_f1[ip][j]*FE0_f1[ip][k]*W4[ip]*det;
           }// end loop over 'k'
         }// end loop over 'j'
@@ -1850,12 +1850,12 @@ public:
       for (unsigned int ip = 0; ip < 4; ip++)
       {
         
-        // Number of operations for primary indices = 64
+        // Number of operations for primary indices: 64
         for (unsigned int j = 0; j < 4; j++)
         {
           for (unsigned int k = 0; k < 4; k++)
           {
-            // Number of operations to compute entry = 4
+            // Number of operations to compute entry: 4
             A[j*4 + k] += FE0_f2[ip][j]*FE0_f2[ip][k]*W4[ip]*det;
           }// end loop over 'k'
         }// end loop over 'j'
@@ -1871,12 +1871,12 @@ public:
       for (unsigned int ip = 0; ip < 4; ip++)
       {
         
-        // Number of operations for primary indices = 64
+        // Number of operations for primary indices: 64
         for (unsigned int j = 0; j < 4; j++)
         {
           for (unsigned int k = 0; k < 4; k++)
           {
-            // Number of operations to compute entry = 4
+            // Number of operations to compute entry: 4
             A[j*4 + k] += FE0_f3[ip][j]*FE0_f3[ip][k]*W4[ip]*det;
           }// end loop over 'k'
         }// end loop over 'j'
@@ -2030,12 +2030,12 @@ public:
       for (unsigned int ip = 0; ip < 4; ip++)
       {
         
-        // Number of operations for primary indices = 80
+        // Number of operations for primary indices: 80
         for (unsigned int j = 0; j < 4; j++)
         {
           for (unsigned int k = 0; k < 4; k++)
           {
-            // Number of operations to compute entry = 5
+            // Number of operations to compute entry: 5
             A[j*4 + k] += FE0_f0[ip][k]*FE0_f0[ip][j]*2*W4[ip]*det;
           }// end loop over 'k'
         }// end loop over 'j'
@@ -2051,12 +2051,12 @@ public:
       for (unsigned int ip = 0; ip < 4; ip++)
       {
         
-        // Number of operations for primary indices = 80
+        // Number of operations for primary indices: 80
         for (unsigned int j = 0; j < 4; j++)
         {
           for (unsigned int k = 0; k < 4; k++)
           {
-            // Number of operations to compute entry = 5
+            // Number of operations to compute entry: 5
             A[j*4 + k] += FE0_f1[ip][k]*FE0_f1[ip][j]*2*W4[ip]*det;
           }// end loop over 'k'
         }// end loop over 'j'
@@ -2072,12 +2072,12 @@ public:
       for (unsigned int ip = 0; ip < 4; ip++)
       {
         
-        // Number of operations for primary indices = 80
+        // Number of operations for primary indices: 80
         for (unsigned int j = 0; j < 4; j++)
         {
           for (unsigned int k = 0; k < 4; k++)
           {
-            // Number of operations to compute entry = 5
+            // Number of operations to compute entry: 5
             A[j*4 + k] += FE0_f2[ip][k]*FE0_f2[ip][j]*2*W4[ip]*det;
           }// end loop over 'k'
         }// end loop over 'j'
@@ -2093,12 +2093,12 @@ public:
       for (unsigned int ip = 0; ip < 4; ip++)
       {
         
-        // Number of operations for primary indices = 80
+        // Number of operations for primary indices: 80
         for (unsigned int j = 0; j < 4; j++)
         {
           for (unsigned int k = 0; k < 4; k++)
           {
-            // Number of operations to compute entry = 5
+            // Number of operations to compute entry: 5
             A[j*4 + k] += FE0_f3[ip][k]*FE0_f3[ip][j]*2*W4[ip]*det;
           }// end loop over 'k'
         }// end loop over 'j'
@@ -2270,12 +2270,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 64
+          // Number of operations for primary indices: 64
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 4
+              // Number of operations to compute entry: 4
               A[j*8 + k] += FE0_f0[ip][j]*FE0_f0[ip][k]*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2291,12 +2291,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 64
+          // Number of operations for primary indices: 64
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 4
+              // Number of operations to compute entry: 4
               A[j*8 + k] += FE0_f0[ip][j]*FE0_f0[ip][k]*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2312,12 +2312,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 64
+          // Number of operations for primary indices: 64
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 4
+              // Number of operations to compute entry: 4
               A[j*8 + k] += FE0_f0[ip][j]*FE0_f0[ip][k]*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2333,12 +2333,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 64
+          // Number of operations for primary indices: 64
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 4
+              // Number of operations to compute entry: 4
               A[j*8 + k] += FE0_f0[ip][j]*FE0_f0[ip][k]*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2359,12 +2359,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 64
+          // Number of operations for primary indices: 64
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 4
+              // Number of operations to compute entry: 4
               A[j*8 + k] += FE0_f1[ip][j]*FE0_f1[ip][k]*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2380,12 +2380,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 64
+          // Number of operations for primary indices: 64
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 4
+              // Number of operations to compute entry: 4
               A[j*8 + k] += FE0_f1[ip][j]*FE0_f1[ip][k]*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2401,12 +2401,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 64
+          // Number of operations for primary indices: 64
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 4
+              // Number of operations to compute entry: 4
               A[j*8 + k] += FE0_f1[ip][j]*FE0_f1[ip][k]*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2422,12 +2422,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 64
+          // Number of operations for primary indices: 64
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 4
+              // Number of operations to compute entry: 4
               A[j*8 + k] += FE0_f1[ip][j]*FE0_f1[ip][k]*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2448,12 +2448,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 64
+          // Number of operations for primary indices: 64
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 4
+              // Number of operations to compute entry: 4
               A[j*8 + k] += FE0_f2[ip][j]*FE0_f2[ip][k]*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2469,12 +2469,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 64
+          // Number of operations for primary indices: 64
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 4
+              // Number of operations to compute entry: 4
               A[j*8 + k] += FE0_f2[ip][j]*FE0_f2[ip][k]*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2490,12 +2490,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 64
+          // Number of operations for primary indices: 64
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 4
+              // Number of operations to compute entry: 4
               A[j*8 + k] += FE0_f2[ip][j]*FE0_f2[ip][k]*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2511,12 +2511,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 64
+          // Number of operations for primary indices: 64
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 4
+              // Number of operations to compute entry: 4
               A[j*8 + k] += FE0_f2[ip][j]*FE0_f2[ip][k]*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2537,12 +2537,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 64
+          // Number of operations for primary indices: 64
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 4
+              // Number of operations to compute entry: 4
               A[j*8 + k] += FE0_f3[ip][j]*FE0_f3[ip][k]*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2558,12 +2558,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 64
+          // Number of operations for primary indices: 64
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 4
+              // Number of operations to compute entry: 4
               A[j*8 + k] += FE0_f3[ip][j]*FE0_f3[ip][k]*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2579,12 +2579,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 64
+          // Number of operations for primary indices: 64
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 4
+              // Number of operations to compute entry: 4
               A[j*8 + k] += FE0_f3[ip][j]*FE0_f3[ip][k]*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2600,12 +2600,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 64
+          // Number of operations for primary indices: 64
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 4
+              // Number of operations to compute entry: 4
               A[j*8 + k] += FE0_f3[ip][j]*FE0_f3[ip][k]*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2781,12 +2781,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 80
+          // Number of operations for primary indices: 80
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 5
+              // Number of operations to compute entry: 5
               A[j*8 + k] += FE0_f0[ip][k]*FE0_f0[ip][j]*4.3*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2802,12 +2802,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 80
+          // Number of operations for primary indices: 80
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 5
+              // Number of operations to compute entry: 5
               A[j*8 + k] += FE0_f0[ip][k]*FE0_f0[ip][j]*4.3*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2823,12 +2823,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 80
+          // Number of operations for primary indices: 80
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 5
+              // Number of operations to compute entry: 5
               A[j*8 + k] += FE0_f0[ip][k]*FE0_f0[ip][j]*4.3*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2844,12 +2844,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 80
+          // Number of operations for primary indices: 80
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 5
+              // Number of operations to compute entry: 5
               A[j*8 + k] += FE0_f0[ip][k]*FE0_f0[ip][j]*4.3*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2870,12 +2870,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 80
+          // Number of operations for primary indices: 80
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 5
+              // Number of operations to compute entry: 5
               A[j*8 + k] += FE0_f1[ip][k]*FE0_f1[ip][j]*4.3*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2891,12 +2891,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 80
+          // Number of operations for primary indices: 80
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 5
+              // Number of operations to compute entry: 5
               A[j*8 + k] += FE0_f1[ip][k]*FE0_f1[ip][j]*4.3*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2912,12 +2912,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 80
+          // Number of operations for primary indices: 80
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 5
+              // Number of operations to compute entry: 5
               A[j*8 + k] += FE0_f1[ip][k]*FE0_f1[ip][j]*4.3*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2933,12 +2933,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 80
+          // Number of operations for primary indices: 80
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 5
+              // Number of operations to compute entry: 5
               A[j*8 + k] += FE0_f1[ip][k]*FE0_f1[ip][j]*4.3*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2959,12 +2959,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 80
+          // Number of operations for primary indices: 80
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 5
+              // Number of operations to compute entry: 5
               A[j*8 + k] += FE0_f2[ip][k]*FE0_f2[ip][j]*4.3*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -2980,12 +2980,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 80
+          // Number of operations for primary indices: 80
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 5
+              // Number of operations to compute entry: 5
               A[j*8 + k] += FE0_f2[ip][k]*FE0_f2[ip][j]*4.3*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -3001,12 +3001,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 80
+          // Number of operations for primary indices: 80
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 5
+              // Number of operations to compute entry: 5
               A[j*8 + k] += FE0_f2[ip][k]*FE0_f2[ip][j]*4.3*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -3022,12 +3022,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 80
+          // Number of operations for primary indices: 80
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 5
+              // Number of operations to compute entry: 5
               A[j*8 + k] += FE0_f2[ip][k]*FE0_f2[ip][j]*4.3*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -3048,12 +3048,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 80
+          // Number of operations for primary indices: 80
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 5
+              // Number of operations to compute entry: 5
               A[j*8 + k] += FE0_f3[ip][k]*FE0_f3[ip][j]*4.3*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -3069,12 +3069,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 80
+          // Number of operations for primary indices: 80
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 5
+              // Number of operations to compute entry: 5
               A[j*8 + k] += FE0_f3[ip][k]*FE0_f3[ip][j]*4.3*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -3090,12 +3090,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 80
+          // Number of operations for primary indices: 80
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 5
+              // Number of operations to compute entry: 5
               A[j*8 + k] += FE0_f3[ip][k]*FE0_f3[ip][j]*4.3*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
@@ -3111,12 +3111,12 @@ public:
         for (unsigned int ip = 0; ip < 4; ip++)
         {
           
-          // Number of operations for primary indices = 80
+          // Number of operations for primary indices: 80
           for (unsigned int j = 0; j < 4; j++)
           {
             for (unsigned int k = 0; k < 4; k++)
             {
-              // Number of operations to compute entry = 5
+              // Number of operations to compute entry: 5
               A[j*8 + k] += FE0_f3[ip][k]*FE0_f3[ip][j]*4.3*W4[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'

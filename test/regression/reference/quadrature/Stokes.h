@@ -7858,13 +7858,13 @@ public:
     for (unsigned int ip = 0; ip < 4; ip++)
     {
       
-      // Number of operations for primary indices = 11925
+      // Number of operations for primary indices: 11925
       for (unsigned int j = 0; j < 15; j++)
       {
         for (unsigned int k = 0; k < 15; k++)
         {
-          // Number of operations to compute entry = 53
-          A[j*15 + k] += (FE0_C2[ip][j]*((Jinv_00*FE0_C0_D10[ip][k] + Jinv_10*FE0_C0_D01[ip][k]) + (Jinv_01*FE0_C1_D10[ip][k] + Jinv_11*FE0_C1_D01[ip][k])) + (FE0_C2[ip][k]*((Jinv_00*FE0_C0_D10[ip][j] + Jinv_10*FE0_C0_D01[ip][j]) + (Jinv_01*FE0_C1_D10[ip][j] + Jinv_11*FE0_C1_D01[ip][j]))*-1 + (((Jinv_00*FE0_C0_D10[ip][j] + Jinv_10*FE0_C0_D01[ip][j])*(Jinv_00*FE0_C0_D10[ip][k] + Jinv_10*FE0_C0_D01[ip][k]) + (Jinv_01*FE0_C0_D10[ip][j] + Jinv_11*FE0_C0_D01[ip][j])*(Jinv_01*FE0_C0_D10[ip][k] + Jinv_11*FE0_C0_D01[ip][k])) + ((Jinv_00*FE0_C1_D10[ip][j] + Jinv_10*FE0_C1_D01[ip][j])*(Jinv_00*FE0_C1_D10[ip][k] + Jinv_10*FE0_C1_D01[ip][k]) + (Jinv_01*FE0_C1_D10[ip][j] + Jinv_11*FE0_C1_D01[ip][j])*(Jinv_01*FE0_C1_D10[ip][k] + Jinv_11*FE0_C1_D01[ip][k])))))*W4[ip]*det;
+          // Number of operations to compute entry: 53
+          A[j*15 + k] += (((Jinv_01*FE0_C1_D10[ip][k] + Jinv_11*FE0_C1_D01[ip][k]) + (Jinv_00*FE0_C0_D10[ip][k] + Jinv_10*FE0_C0_D01[ip][k]))*FE0_C2[ip][j] + (((Jinv_01*FE0_C1_D10[ip][j] + Jinv_11*FE0_C1_D01[ip][j]) + (Jinv_00*FE0_C0_D10[ip][j] + Jinv_10*FE0_C0_D01[ip][j]))*FE0_C2[ip][k]*-1 + (((Jinv_00*FE0_C1_D10[ip][j] + Jinv_10*FE0_C1_D01[ip][j])*(Jinv_00*FE0_C1_D10[ip][k] + Jinv_10*FE0_C1_D01[ip][k]) + (Jinv_01*FE0_C1_D10[ip][j] + Jinv_11*FE0_C1_D01[ip][j])*(Jinv_01*FE0_C1_D10[ip][k] + Jinv_11*FE0_C1_D01[ip][k])) + ((Jinv_00*FE0_C0_D10[ip][j] + Jinv_10*FE0_C0_D01[ip][j])*(Jinv_00*FE0_C0_D10[ip][k] + Jinv_10*FE0_C0_D01[ip][k]) + (Jinv_01*FE0_C0_D10[ip][j] + Jinv_11*FE0_C0_D01[ip][j])*(Jinv_01*FE0_C0_D10[ip][k] + Jinv_11*FE0_C0_D01[ip][k])))))*W4[ip]*det;
         }// end loop over 'k'
       }// end loop over 'j'
     }// end loop over 'ip'
@@ -14231,10 +14231,10 @@ public:
         F1 += FE0_C1[ip][r]*w[0][r];
       }// end loop over 'r'
       
-      // Number of operations for primary indices = 90
+      // Number of operations for primary indices: 90
       for (unsigned int j = 0; j < 15; j++)
       {
-        // Number of operations to compute entry = 6
+        // Number of operations to compute entry: 6
         A[j] += (FE1_C0[ip][j]*F0 + FE1_C1[ip][j]*F1)*W9[ip]*det;
       }// end loop over 'j'
     }// end loop over 'ip'

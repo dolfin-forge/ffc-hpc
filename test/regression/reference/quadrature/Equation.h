@@ -1266,12 +1266,12 @@ public:
     for (unsigned int ip = 0; ip < 4; ip++)
     {
       
-      // Number of operations for primary indices = 207
+      // Number of operations for primary indices: 207
       for (unsigned int j = 0; j < 3; j++)
       {
         for (unsigned int k = 0; k < 3; k++)
         {
-          // Number of operations to compute entry = 23
+          // Number of operations to compute entry: 23
           A[j*3 + k] += (FE0[ip][j]*FE0[ip][k] + ((Jinv_00*FE0_D10[ip][k] + Jinv_10*FE0_D01[ip][k])*0.5*(Jinv_00*FE0_D10[ip][j] + Jinv_10*FE0_D01[ip][j]) + (Jinv_01*FE0_D10[ip][k] + Jinv_11*FE0_D01[ip][k])*0.5*(Jinv_01*FE0_D10[ip][j] + Jinv_11*FE0_D01[ip][j]))*0.1)*W4[ip]*det;
         }// end loop over 'k'
       }// end loop over 'j'
@@ -2707,10 +2707,10 @@ public:
         F2 += FE0_D01[ip][r]*w[0][r];
       }// end loop over 'r'
       
-      // Number of operations for primary indices = 75
+      // Number of operations for primary indices: 75
       for (unsigned int j = 0; j < 3; j++)
       {
-        // Number of operations to compute entry = 25
+        // Number of operations to compute entry: 25
         A[j] += (FE0[ip][j]*-1*F0 + ((Jinv_00*FE0_D10[ip][j] + Jinv_10*FE0_D01[ip][j])*0.5*(Jinv_00*F1 + Jinv_10*F2) + (Jinv_01*FE0_D10[ip][j] + Jinv_11*FE0_D01[ip][j])*0.5*(Jinv_01*F1 + Jinv_11*F2))*0.1)*-1*W4[ip]*det;
       }// end loop over 'j'
     }// end loop over 'ip'

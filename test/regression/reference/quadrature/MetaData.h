@@ -1253,13 +1253,13 @@ public:
     // Number of operations to compute element tensor for following IP loop = 171
     // Only 1 integration point, omitting IP loop.
     
-    // Number of operations for primary indices = 171
+    // Number of operations for primary indices: 171
     for (unsigned int j = 0; j < 3; j++)
     {
       for (unsigned int k = 0; k < 3; k++)
       {
-        // Number of operations to compute entry = 19
-        A[j*3 + k] += ((Jinv_00*FE0_D10[0][j] + Jinv_10*FE0_D01[0][j])*(Jinv_00*FE0_D10[0][k] + Jinv_10*FE0_D01[0][k]) + (Jinv_01*FE0_D10[0][j] + Jinv_11*FE0_D01[0][j])*(Jinv_01*FE0_D10[0][k] + Jinv_11*FE0_D01[0][k]))*2*W1*det;
+        // Number of operations to compute entry: 19
+        A[j*3 + k] += 2*((Jinv_01*FE0_D10[0][j] + Jinv_11*FE0_D01[0][j])*(Jinv_01*FE0_D10[0][k] + Jinv_11*FE0_D01[0][k]) + (Jinv_00*FE0_D10[0][j] + Jinv_10*FE0_D01[0][j])*(Jinv_00*FE0_D10[0][k] + Jinv_10*FE0_D01[0][k]))*W1*det;
       }// end loop over 'k'
     }// end loop over 'j'
   }
@@ -1471,12 +1471,12 @@ public:
     for (unsigned int ip = 0; ip < 9; ip++)
     {
       
-      // Number of operations for primary indices = 162
+      // Number of operations for primary indices: 162
       for (unsigned int j = 0; j < 3; j++)
       {
         for (unsigned int k = 0; k < 3; k++)
         {
-          // Number of operations to compute entry = 18
+          // Number of operations to compute entry: 18
           A[j*3 + k] += ((Jinv_00*FE1_D10[ip][j] + Jinv_10*FE1_D01[ip][j])*(Jinv_00*FE1_D10[ip][k] + Jinv_10*FE1_D01[ip][k]) + (Jinv_01*FE1_D10[ip][j] + Jinv_11*FE1_D01[ip][j])*(Jinv_01*FE1_D10[ip][k] + Jinv_11*FE1_D01[ip][k]))*W9[ip]*det;
         }// end loop over 'k'
       }// end loop over 'j'
@@ -1486,13 +1486,13 @@ public:
     // Number of operations to compute element tensor for following IP loop = 162
     // Only 1 integration point, omitting IP loop.
     
-    // Number of operations for primary indices = 162
+    // Number of operations for primary indices: 162
     for (unsigned int j = 0; j < 3; j++)
     {
       for (unsigned int k = 0; k < 3; k++)
       {
-        // Number of operations to compute entry = 18
-        A[j*3 + k] += ((Jinv_00*FE0_D10[0][j] + Jinv_10*FE0_D01[0][j])*(Jinv_00*FE0_D10[0][k] + Jinv_10*FE0_D01[0][k]) + (Jinv_01*FE0_D10[0][j] + Jinv_11*FE0_D01[0][j])*(Jinv_01*FE0_D10[0][k] + Jinv_11*FE0_D01[0][k]))*W1*det;
+        // Number of operations to compute entry: 18
+        A[j*3 + k] += ((Jinv_01*FE0_D10[0][j] + Jinv_11*FE0_D01[0][j])*(Jinv_01*FE0_D10[0][k] + Jinv_11*FE0_D01[0][k]) + (Jinv_00*FE0_D10[0][j] + Jinv_10*FE0_D01[0][j])*(Jinv_00*FE0_D10[0][k] + Jinv_10*FE0_D01[0][k]))*W1*det;
       }// end loop over 'k'
     }// end loop over 'j'
   }

@@ -2470,13 +2470,13 @@ public:
         F1 += FE0[ip][r]*w[0][r];
       }// end loop over 'r'
       
-      // Number of operations for primary indices = 225
+      // Number of operations for primary indices: 225
       for (unsigned int j = 0; j < 3; j++)
       {
         for (unsigned int k = 0; k < 3; k++)
         {
-          // Number of operations to compute entry = 25
-          A[j*3 + k] += (FE0[ip][j]*FE0[ip][k]*std::sqrt(F1*F0)*F0 + ((Jinv_00*FE0_D10[ip][j] + Jinv_10*FE0_D01[ip][j])*(Jinv_00*FE0_D10[ip][k] + Jinv_10*FE0_D01[ip][k]) + (Jinv_01*FE0_D10[ip][j] + Jinv_11*FE0_D01[ip][j])*(Jinv_01*FE0_D10[ip][k] + Jinv_11*FE0_D01[ip][k]))*std::sqrt(1/(std::abs(1/(F1))))*std::sqrt(F0))*W9[ip]*det;
+          // Number of operations to compute entry: 25
+          A[j*3 + k] += (((Jinv_01*FE0_D10[ip][j] + Jinv_11*FE0_D01[ip][j])*(Jinv_01*FE0_D10[ip][k] + Jinv_11*FE0_D01[ip][k]) + (Jinv_00*FE0_D10[ip][j] + Jinv_10*FE0_D01[ip][j])*(Jinv_00*FE0_D10[ip][k] + Jinv_10*FE0_D01[ip][k]))*std::sqrt(1/(std::abs(1/(F1))))*std::sqrt(F0) + FE0[ip][j]*FE0[ip][k]*std::sqrt(F1*F0)*F0)*W9[ip]*det;
         }// end loop over 'k'
       }// end loop over 'j'
     }// end loop over 'ip'

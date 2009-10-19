@@ -2360,12 +2360,12 @@ public:
     for (unsigned int ip = 0; ip < 64; ip++)
     {
       
-      // Number of operations for primary indices = 1600
+      // Number of operations for primary indices: 1600
       for (unsigned int j = 0; j < 20; j++)
       {
         for (unsigned int k = 0; k < 20; k++)
         {
-          // Number of operations to compute entry = 4
+          // Number of operations to compute entry: 4
           A[j*20 + k] += FE0[ip][j]*FE0[ip][k]*W64[ip]*det;
         }// end loop over 'k'
       }// end loop over 'j'

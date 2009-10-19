@@ -858,15 +858,15 @@ public:
       // Total number of operations to compute function values = 32
       for (unsigned int r = 0; r < 4; r++)
       {
-        F0 += FE0[ip][r]*w[0][r];
-        F1 += FE0_D100[ip][r]*w[0][r];
-        F2 += FE0_D010[ip][r]*w[0][r];
-        F3 += FE0_D001[ip][r]*w[0][r];
+        F0 += FE0_D100[ip][r]*w[0][r];
+        F1 += FE0_D010[ip][r]*w[0][r];
+        F2 += FE0_D001[ip][r]*w[0][r];
+        F3 += FE0[ip][r]*w[0][r];
       }// end loop over 'r'
       
-      // Number of operations for primary indices = 40
-      // Number of operations to compute entry = 40
-      A[0] += (F0*F0 + ((Jinv_02*F1 + Jinv_12*F2 + Jinv_22*F3)*(Jinv_02*F1 + Jinv_12*F2 + Jinv_22*F3) + ((Jinv_00*F1 + Jinv_10*F2 + Jinv_20*F3)*(Jinv_00*F1 + Jinv_10*F2 + Jinv_20*F3) + (Jinv_01*F1 + Jinv_11*F2 + Jinv_21*F3)*(Jinv_01*F1 + Jinv_11*F2 + Jinv_21*F3))))*W8[ip]*det;
+      // Number of operations for primary indices: 40
+      // Number of operations to compute entry: 40
+      A[0] += (F3*F3 + ((Jinv_00*F0 + Jinv_10*F1 + Jinv_20*F2)*(Jinv_00*F0 + Jinv_10*F1 + Jinv_20*F2) + (Jinv_01*F0 + Jinv_11*F1 + Jinv_21*F2)*(Jinv_01*F0 + Jinv_11*F1 + Jinv_21*F2) + (Jinv_02*F0 + Jinv_12*F1 + Jinv_22*F2)*(Jinv_02*F0 + Jinv_12*F1 + Jinv_22*F2)))*W8[ip]*det;
     }// end loop over 'ip'
   }
 

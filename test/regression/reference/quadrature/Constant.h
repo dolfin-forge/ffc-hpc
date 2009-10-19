@@ -1799,13 +1799,13 @@ public:
     // Number of operations to compute element tensor for following IP loop = 171
     // Only 1 integration point, omitting IP loop.
     
-    // Number of operations for primary indices = 171
+    // Number of operations for primary indices: 171
     for (unsigned int j = 0; j < 3; j++)
     {
       for (unsigned int k = 0; k < 3; k++)
       {
-        // Number of operations to compute entry = 19
-        A[j*3 + k] += ((Jinv_00*FE0_D10[0][j] + Jinv_10*FE0_D01[0][j])*(Jinv_00*FE0_D10[0][k] + Jinv_10*FE0_D01[0][k]) + (Jinv_01*FE0_D10[0][j] + Jinv_11*FE0_D01[0][j])*(Jinv_01*FE0_D10[0][k] + Jinv_11*FE0_D01[0][k]))*w[0][0]*W1*det;
+        // Number of operations to compute entry: 19
+        A[j*3 + k] += ((Jinv_01*FE0_D10[0][j] + Jinv_11*FE0_D01[0][j])*(Jinv_01*FE0_D10[0][k] + Jinv_11*FE0_D01[0][k]) + (Jinv_00*FE0_D10[0][j] + Jinv_10*FE0_D01[0][j])*(Jinv_00*FE0_D10[0][k] + Jinv_10*FE0_D01[0][k]))*w[0][0]*W1*det;
       }// end loop over 'k'
     }// end loop over 'j'
   }
@@ -4418,10 +4418,10 @@ public:
     // Number of operations to compute element tensor for following IP loop = 36
     // Only 1 integration point, omitting IP loop.
     
-    // Number of operations for primary indices = 36
+    // Number of operations for primary indices: 36
     for (unsigned int j = 0; j < 3; j++)
     {
-      // Number of operations to compute entry = 12
+      // Number of operations to compute entry: 12
       A[j] += ((Jinv_00*FE0_D10[0][j] + Jinv_10*FE0_D01[0][j])*w[0][0] + (Jinv_01*FE0_D10[0][j] + Jinv_11*FE0_D01[0][j])*w[0][1])*W1*det;
     }// end loop over 'j'
   }

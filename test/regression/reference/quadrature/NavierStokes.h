@@ -10265,18 +10265,18 @@ public:
       // Total number of operations to compute function values = 72
       for (unsigned int r = 0; r < 12; r++)
       {
-        F0 += FE0_C2[ip][r]*w[0][r];
-        F1 += FE0_C0[ip][r]*w[0][r];
-        F2 += FE0_C1[ip][r]*w[0][r];
+        F0 += FE0_C0[ip][r]*w[0][r];
+        F1 += FE0_C1[ip][r]*w[0][r];
+        F2 += FE0_C2[ip][r]*w[0][r];
       }// end loop over 'r'
       
-      // Number of operations for primary indices = 10656
+      // Number of operations for primary indices: 10656
       for (unsigned int j = 0; j < 12; j++)
       {
         for (unsigned int k = 0; k < 12; k++)
         {
-          // Number of operations to compute entry = 74
-          A[j*12 + k] += ((FE0_C2[ip][j]*F0*(Jinv_02*FE0_C2_D100[ip][k] + Jinv_12*FE0_C2_D010[ip][k] + Jinv_22*FE0_C2_D001[ip][k]) + (FE0_C0[ip][j]*F0*(Jinv_02*FE0_C0_D100[ip][k] + Jinv_12*FE0_C0_D010[ip][k] + Jinv_22*FE0_C0_D001[ip][k]) + FE0_C1[ip][j]*F0*(Jinv_02*FE0_C1_D100[ip][k] + Jinv_12*FE0_C1_D010[ip][k] + Jinv_22*FE0_C1_D001[ip][k]))) + ((FE0_C2[ip][j]*F1*(Jinv_00*FE0_C2_D100[ip][k] + Jinv_10*FE0_C2_D010[ip][k] + Jinv_20*FE0_C2_D001[ip][k]) + (FE0_C0[ip][j]*F1*(Jinv_00*FE0_C0_D100[ip][k] + Jinv_10*FE0_C0_D010[ip][k] + Jinv_20*FE0_C0_D001[ip][k]) + FE0_C1[ip][j]*F1*(Jinv_00*FE0_C1_D100[ip][k] + Jinv_10*FE0_C1_D010[ip][k] + Jinv_20*FE0_C1_D001[ip][k]))) + (FE0_C2[ip][j]*F2*(Jinv_01*FE0_C2_D100[ip][k] + Jinv_11*FE0_C2_D010[ip][k] + Jinv_21*FE0_C2_D001[ip][k]) + (FE0_C0[ip][j]*F2*(Jinv_01*FE0_C0_D100[ip][k] + Jinv_11*FE0_C0_D010[ip][k] + Jinv_21*FE0_C0_D001[ip][k]) + FE0_C1[ip][j]*F2*(Jinv_01*FE0_C1_D100[ip][k] + Jinv_11*FE0_C1_D010[ip][k] + Jinv_21*FE0_C1_D001[ip][k])))))*W8[ip]*det;
+          // Number of operations to compute entry: 74
+          A[j*12 + k] += (((Jinv_02*FE0_C0_D100[ip][k] + Jinv_12*FE0_C0_D010[ip][k] + Jinv_22*FE0_C0_D001[ip][k])*FE0_C0[ip][j]*F2 + (Jinv_02*FE0_C1_D100[ip][k] + Jinv_12*FE0_C1_D010[ip][k] + Jinv_22*FE0_C1_D001[ip][k])*FE0_C1[ip][j]*F2 + (Jinv_02*FE0_C2_D100[ip][k] + Jinv_12*FE0_C2_D010[ip][k] + Jinv_22*FE0_C2_D001[ip][k])*FE0_C2[ip][j]*F2) + ((Jinv_00*FE0_C0_D100[ip][k] + Jinv_10*FE0_C0_D010[ip][k] + Jinv_20*FE0_C0_D001[ip][k])*FE0_C0[ip][j]*F0 + (Jinv_00*FE0_C1_D100[ip][k] + Jinv_10*FE0_C1_D010[ip][k] + Jinv_20*FE0_C1_D001[ip][k])*FE0_C1[ip][j]*F0 + (Jinv_00*FE0_C2_D100[ip][k] + Jinv_10*FE0_C2_D010[ip][k] + Jinv_20*FE0_C2_D001[ip][k])*FE0_C2[ip][j]*F0) + ((Jinv_01*FE0_C0_D100[ip][k] + Jinv_11*FE0_C0_D010[ip][k] + Jinv_21*FE0_C0_D001[ip][k])*FE0_C0[ip][j]*F1 + (Jinv_01*FE0_C1_D100[ip][k] + Jinv_11*FE0_C1_D010[ip][k] + Jinv_21*FE0_C1_D001[ip][k])*FE0_C1[ip][j]*F1 + (Jinv_01*FE0_C2_D100[ip][k] + Jinv_11*FE0_C2_D010[ip][k] + Jinv_21*FE0_C2_D001[ip][k])*FE0_C2[ip][j]*F1))*W8[ip]*det;
         }// end loop over 'k'
       }// end loop over 'j'
     }// end loop over 'ip'

@@ -877,8 +877,8 @@ public:
       F0 += FE0[0][r]*w[0][r];
     }// end loop over 'r'
     
-    // Number of operations for primary indices = 3
-    // Number of operations to compute entry = 3
+    // Number of operations for primary indices: 3
+    // Number of operations to compute entry: 3
     A[0] += F0*W1*det;
   }
 
@@ -1205,8 +1205,8 @@ public:
         F0 += FE0_f0[0][r]*w[0][r];
       }// end loop over 'r'
       
-      // Number of operations for primary indices = 3
-      // Number of operations to compute entry = 3
+      // Number of operations for primary indices: 3
+      // Number of operations to compute entry: 3
       A[0] += F0*W1*det;
       }
       break;
@@ -1227,8 +1227,8 @@ public:
         F0 += FE0_f1[0][r]*w[0][r];
       }// end loop over 'r'
       
-      // Number of operations for primary indices = 3
-      // Number of operations to compute entry = 3
+      // Number of operations for primary indices: 3
+      // Number of operations to compute entry: 3
       A[0] += F0*W1*det;
       }
       break;
@@ -1249,8 +1249,8 @@ public:
         F0 += FE0_f2[0][r]*w[0][r];
       }// end loop over 'r'
       
-      // Number of operations for primary indices = 3
-      // Number of operations to compute entry = 3
+      // Number of operations for primary indices: 3
+      // Number of operations to compute entry: 3
       A[0] += F0*W1*det;
       }
       break;
@@ -1271,8 +1271,8 @@ public:
         F0 += FE0_f3[0][r]*w[0][r];
       }// end loop over 'r'
       
-      // Number of operations for primary indices = 3
-      // Number of operations to compute entry = 3
+      // Number of operations for primary indices: 3
+      // Number of operations to compute entry: 3
       A[0] += F0*W1*det;
       }
       break;
