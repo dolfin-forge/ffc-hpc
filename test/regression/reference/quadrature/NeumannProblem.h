@@ -4013,7 +4013,7 @@ public:
       for (unsigned int k = 0; k < 6; k++)
       {
         // Number of operations to compute entry: 34
-        A[j*6 + k] += (((Jinv_01*FE0_C1_D10[0][j] + Jinv_11*FE0_C1_D01[0][j])*(Jinv_01*FE0_C1_D10[0][k] + Jinv_11*FE0_C1_D01[0][k]) + (Jinv_00*FE0_C1_D10[0][j] + Jinv_10*FE0_C1_D01[0][j])*(Jinv_00*FE0_C1_D10[0][k] + Jinv_10*FE0_C1_D01[0][k])) + ((Jinv_01*FE0_C0_D10[0][j] + Jinv_11*FE0_C0_D01[0][j])*(Jinv_01*FE0_C0_D10[0][k] + Jinv_11*FE0_C0_D01[0][k]) + (Jinv_00*FE0_C0_D10[0][j] + Jinv_10*FE0_C0_D01[0][j])*(Jinv_00*FE0_C0_D10[0][k] + Jinv_10*FE0_C0_D01[0][k])))*W1*det;
+        A[j*6 + k] += (((Jinv_01*FE0_C0_D10[0][j] + Jinv_11*FE0_C0_D01[0][j])*(Jinv_01*FE0_C0_D10[0][k] + Jinv_11*FE0_C0_D01[0][k]) + (Jinv_01*FE0_C1_D10[0][j] + Jinv_11*FE0_C1_D01[0][j])*(Jinv_01*FE0_C1_D10[0][k] + Jinv_11*FE0_C1_D01[0][k])) + ((Jinv_00*FE0_C1_D10[0][j] + Jinv_10*FE0_C1_D01[0][j])*(Jinv_00*FE0_C1_D10[0][k] + Jinv_10*FE0_C1_D01[0][k]) + (Jinv_00*FE0_C0_D10[0][j] + Jinv_10*FE0_C0_D01[0][j])*(Jinv_00*FE0_C0_D10[0][k] + Jinv_10*FE0_C0_D01[0][k])))*W1*det;
       }// end loop over 'k'
     }// end loop over 'j'
   }
@@ -4093,7 +4093,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(IndexSum(IndexSum(Product(Indexed(ComponentTensor(Indexed(SpatialDerivative(BasisFunction(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(0), Index(1)), {Index(0): 2, Index(1): 2})), MultiIndex((Index(2), Index(3)), {Index(2): 2, Index(3): 2})), Indexed(ComponentTensor(Indexed(SpatialDerivative(BasisFunction(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 1), MultiIndex((Index(4),), {Index(4): 2})), MultiIndex((Index(5),), {Index(5): 2})), MultiIndex((Index(4), Index(5)), {Index(4): 2, Index(5): 2})), MultiIndex((Index(2), Index(3)), {Index(2): 2, Index(3): 2}))), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(3),), {Index(3): 2})), Measure('cell', 0, None))])";
+    return "Form([Integral(IndexSum(IndexSum(Product(Indexed(ComponentTensor(Indexed(SpatialDerivative(BasisFunction(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(1), Index(0)), {Index(0): 2, Index(1): 2})), MultiIndex((Index(2), Index(3)), {Index(2): 2, Index(3): 2})), Indexed(ComponentTensor(Indexed(SpatialDerivative(BasisFunction(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 1), MultiIndex((Index(4),), {Index(4): 2})), MultiIndex((Index(5),), {Index(5): 2})), MultiIndex((Index(5), Index(4)), {Index(4): 2, Index(5): 2})), MultiIndex((Index(2), Index(3)), {Index(2): 2, Index(3): 2}))), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(3),), {Index(3): 2})), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)
