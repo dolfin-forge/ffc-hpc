@@ -2447,7 +2447,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Product(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 3), 0), BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 3), 1)), Measure('cell', 0, None))])";
+    return "Form([Integral(Product(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 3), 0), Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 3), 1)), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)
