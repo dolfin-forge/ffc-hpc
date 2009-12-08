@@ -868,7 +868,7 @@ public:
     // Number of operations to compute element tensor for following IP loop = 11
     // Only 1 integration point, omitting IP loop.
     
-    // Function declarations
+    // Coefficient declarations
     double F0 = 0;
     
     // Total number of operations to compute function values = 8
@@ -1196,7 +1196,7 @@ public:
       // Number of operations to compute element tensor for following IP loop = 11
       // Only 1 integration point, omitting IP loop.
       
-      // Function declarations
+      // Coefficient declarations
       double F0 = 0;
       
       // Total number of operations to compute function values = 8
@@ -1218,7 +1218,7 @@ public:
       // Number of operations to compute element tensor for following IP loop = 11
       // Only 1 integration point, omitting IP loop.
       
-      // Function declarations
+      // Coefficient declarations
       double F0 = 0;
       
       // Total number of operations to compute function values = 8
@@ -1240,7 +1240,7 @@ public:
       // Number of operations to compute element tensor for following IP loop = 11
       // Only 1 integration point, omitting IP loop.
       
-      // Function declarations
+      // Coefficient declarations
       double F0 = 0;
       
       // Total number of operations to compute function values = 8
@@ -1262,7 +1262,7 @@ public:
       // Number of operations to compute element tensor for following IP loop = 11
       // Only 1 integration point, omitting IP loop.
       
-      // Function declarations
+      // Coefficient declarations
       double F0 = 0;
       
       // Total number of operations to compute function values = 8
@@ -1354,7 +1354,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Function(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0), Measure('cell', 2, None)), Integral(Function(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0), Measure('exterior_facet', 5, None))])";
+    return "Form([Integral(Coefficient(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0), Measure('cell', 2, None)), Integral(Coefficient(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0), Measure('exterior_facet', 5, None))])";
   }
 
   /// Return the rank of the global tensor (r)
