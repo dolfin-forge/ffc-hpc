@@ -196,11 +196,13 @@ def main(args):
             for order in element["orders"]:
                 ufl_element = FiniteElement(element["family"], shape, order)
                 print "Compiling element: ", str(ufl_element)
-                compile_element(ufl_element)
+                error = compile_element(ufl_element)
+                if error:
+                    continue
                 print "Computing values"
                 values[repr(ufl_element)] = compute_values(ufl_element)
 
-    # Evaluate basis for single elements
+    # Evaluate basis for mixed elements
     print "\nComputing evaluate_basis for mixed elements"
     for ufl_element in mixed_elements:
         print "Compiling element: ", str(ufl_element)
@@ -210,11 +212,8 @@ def main(args):
         print "Computing values"
         values[repr(ufl_element)] = compute_values(ufl_element)
 
-    # Remove temporary directory
-    os.chdir(os.pardir)
-    shutil.rmtree("tmp")
-
     # Load or update reference values
+    os.chdir(os.pardir)
     if os.path.isfile("reference.pickle"):
         reference = pickle.load(open("reference.pickle", "r"))
     else:
@@ -223,7 +222,13 @@ def main(args):
         return 0
 
     # Check results
-    return check_results(values, reference)
+    error = check_results(values, reference)
+
+    if not error:
+        # Remove temporary directory
+        shutil.rmtree("tmp")
+
+    return error
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
