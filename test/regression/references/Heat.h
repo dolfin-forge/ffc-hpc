@@ -1344,11 +1344,6 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      12
-    // Number of operations (multiply-add pairs) for geometry tensor:    36
-    // Number of operations (multiply-add pairs) for tensor contraction: 52
-    // Total number of operations (multiply-add pairs):                  100
-    
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
     
@@ -1362,39 +1357,62 @@ public:
     double detJ_ = J_00*J_11 - J_01*J_10;
     
     // Compute inverse of Jacobian
-    const double K_00 =  J_11 / detJ_;
-    const double K_01 = -J_01 / detJ_;
-    const double K_10 = -J_10 / detJ_;
-    const double K_11 =  J_00 / detJ_;
     
     // Set scale factor
     const double det = std::abs(detJ_);
     
-    // Compute geometry tensor
-    const double G0_ = det;
-    const double G1_0_0_0_0 = det*(w[0][0]*w[1][0]*((K_00*K_00 + K_01*K_01)));
-    const double G1_0_0_1_0 = det*(w[0][1]*w[1][0]*((K_00*K_00 + K_01*K_01)));
-    const double G1_0_0_2_0 = det*(w[0][2]*w[1][0]*((K_00*K_00 + K_01*K_01)));
-    const double G1_0_1_0_0 = det*(w[0][0]*w[1][0]*((K_00*K_10 + K_01*K_11)));
-    const double G1_0_1_1_0 = det*(w[0][1]*w[1][0]*((K_00*K_10 + K_01*K_11)));
-    const double G1_0_1_2_0 = det*(w[0][2]*w[1][0]*((K_00*K_10 + K_01*K_11)));
-    const double G1_1_0_0_0 = det*(w[0][0]*w[1][0]*((K_10*K_00 + K_11*K_01)));
-    const double G1_1_0_1_0 = det*(w[0][1]*w[1][0]*((K_10*K_00 + K_11*K_01)));
-    const double G1_1_0_2_0 = det*(w[0][2]*w[1][0]*((K_10*K_00 + K_11*K_01)));
-    const double G1_1_1_0_0 = det*(w[0][0]*w[1][0]*((K_10*K_10 + K_11*K_11)));
-    const double G1_1_1_1_0 = det*(w[0][1]*w[1][0]*((K_10*K_10 + K_11*K_11)));
-    const double G1_1_1_2_0 = det*(w[0][2]*w[1][0]*((K_10*K_10 + K_11*K_11)));
+    // Array of quadrature weights
+    static const double W4[4] = {0.159020690871988, 0.0909793091280113, 0.159020690871988, 0.0909793091280113};
+    // Quadrature points on the UFC reference element: (0.178558728263616, 0.155051025721682), (0.0750311102226081, 0.644948974278318), (0.666390246014701, 0.155051025721682), (0.280019915499074, 0.644948974278318)
     
-    // Compute element tensor
-    A[0] = 0.0833333*G0_ + 0.166667*G1_0_0_0_0 + 0.166667*G1_0_0_1_0 + 0.166667*G1_0_0_2_0 + 0.166667*G1_0_1_0_0 + 0.166667*G1_0_1_1_0 + 0.166667*G1_0_1_2_0 + 0.166667*G1_1_0_0_0 + 0.166667*G1_1_0_1_0 + 0.166667*G1_1_0_2_0 + 0.166667*G1_1_1_0_0 + 0.166667*G1_1_1_1_0 + 0.166667*G1_1_1_2_0;
-    A[1] = 0.0416667*G0_ - 0.166667*G1_0_0_0_0 - 0.166667*G1_0_0_1_0 - 0.166667*G1_0_0_2_0 - 0.166667*G1_1_0_0_0 - 0.166667*G1_1_0_1_0 - 0.166667*G1_1_0_2_0;
-    A[2] = 0.0416667*G0_ - 0.166667*G1_0_1_0_0 - 0.166667*G1_0_1_1_0 - 0.166667*G1_0_1_2_0 - 0.166667*G1_1_1_0_0 - 0.166667*G1_1_1_1_0 - 0.166667*G1_1_1_2_0;
-    A[3] = 0.0416667*G0_ - 0.166667*G1_0_0_0_0 - 0.166667*G1_0_0_1_0 - 0.166667*G1_0_0_2_0 - 0.166667*G1_0_1_0_0 - 0.166667*G1_0_1_1_0 - 0.166667*G1_0_1_2_0;
-    A[4] = 0.0833333*G0_ + 0.166667*G1_0_0_0_0 + 0.166667*G1_0_0_1_0 + 0.166667*G1_0_0_2_0;
-    A[5] = 0.0416667*G0_ + 0.166667*G1_0_1_0_0 + 0.166667*G1_0_1_1_0 + 0.166667*G1_0_1_2_0;
-    A[6] = 0.0416667*G0_ - 0.166667*G1_1_0_0_0 - 0.166667*G1_1_0_1_0 - 0.166667*G1_1_0_2_0 - 0.166667*G1_1_1_0_0 - 0.166667*G1_1_1_1_0 - 0.166667*G1_1_1_2_0;
-    A[7] = 0.0416667*G0_ + 0.166667*G1_1_0_0_0 + 0.166667*G1_1_0_1_0 + 0.166667*G1_1_0_2_0;
-    A[8] = 0.0833333*G0_ + 0.166667*G1_1_1_0_0 + 0.166667*G1_1_1_1_0 + 0.166667*G1_1_1_2_0;
+    // Value of basis functions at quadrature points.
+    static const double FE0[4][3] = \
+    {{0.666390246014701, 0.178558728263616, 0.155051025721682},
+    {0.280019915499074, 0.0750311102226081, 0.644948974278318},
+    {0.178558728263616, 0.666390246014701, 0.155051025721682},
+    {0.0750311102226081, 0.280019915499074, 0.644948974278318}};
+    
+    static const double FE0_D01[4][3] = \
+    {{-1, 0, 1},
+    {-1, 0, 1},
+    {-1, 0, 1},
+    {-1, 0, 1}};
+    
+    static const double FE0_D10[4][3] = \
+    {{-1, 1, 0},
+    {-1, 1, 0},
+    {-1, 1, 0},
+    {-1, 1, 0}};
+    
+    
+    // Compute element tensor using UFL quadrature representation
+    // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
+    // Total number of operations to compute element tensor: 816
+    
+    // Loop quadrature points for integral
+    // Number of operations to compute element tensor for following IP loop = 816
+    for (unsigned int ip = 0; ip < 4; ip++)
+    {
+      
+      // Coefficient declarations
+      double F0 = 0;
+      
+      // Total number of operations to compute function values = 6
+      for (unsigned int r = 0; r < 3; r++)
+      {
+        F0 += FE0[ip][r]*w[0][r];
+      }// end loop over 'r'
+      
+      // Number of operations for primary indices: 198
+      for (unsigned int j = 0; j < 3; j++)
+      {
+        for (unsigned int k = 0; k < 3; k++)
+        {
+          // Number of operations to compute entry: 22
+          A[j*3 + k] += (((Jinv_01*FE0_D10[ip][j] + Jinv_11*FE0_D01[ip][j])*(Jinv_01*FE0_D10[ip][k] + Jinv_11*FE0_D01[ip][k]) + (Jinv_00*FE0_D10[ip][j] + Jinv_10*FE0_D01[ip][j])*(Jinv_00*FE0_D10[ip][k] + Jinv_10*FE0_D01[ip][k]))*F0*w[1][0] + FE0[ip][j]*FE0[ip][k])*W4[ip]*det;
+        }// end loop over 'k'
+      }// end loop over 'j'
+    }// end loop over 'ip'
   }
 
 };
