@@ -1,8 +1,8 @@
 
 Testing form
 ------------
-0_signature = Form([Integral(Product(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0), Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1)), Measure('cell', 0, None)), Integral(Product(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1), Product(FloatValue(10.0, (), (), {}), Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0))), Measure('cell', 1, None)), Integral(Product(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0), Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1)), Measure('exterior_facet', 0, None)), Integral(Product(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1), Product(FloatValue(2.0, (), (), {}), Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0))), Measure('exterior_facet', 1, None)), Integral(Product(PositiveRestricted(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0)), PositiveRestricted(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1))), Measure('interior_facet', 0, None)), Integral(Product(PositiveRestricted(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1)), Product(FloatValue(4.2999999999999998, (), (), {}), PositiveRestricted(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0)))), Measure('interior_facet', 1, None))])
-1_rank = Form([Integral(Product(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0), Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1)), Measure('cell', 0, None)), Integral(Product(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1), Product(FloatValue(10.0, (), (), {}), Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0))), Measure('cell', 1, None)), Integral(Product(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0), Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1)), Measure('exterior_facet', 0, None)), Integral(Product(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1), Product(FloatValue(2.0, (), (), {}), Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0))), Measure('exterior_facet', 1, None)), Integral(Product(PositiveRestricted(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0)), PositiveRestricted(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1))), Measure('interior_facet', 0, None)), Integral(Product(PositiveRestricted(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1)), Product(FloatValue(4.2999999999999998, (), (), {}), PositiveRestricted(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0)))), Measure('interior_facet', 1, None))])
+0_signature = Form([Integral(Product(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0), BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1)), Measure('cell', 0, None)), Integral(Product(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1), Product(FloatValue(10.0, (), (), {}), BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0))), Measure('cell', 1, None)), Integral(Product(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0), BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1)), Measure('exterior_facet', 0, None)), Integral(Product(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1), Product(FloatValue(2.0, (), (), {}), BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0))), Measure('exterior_facet', 1, None)), Integral(Product(PositiveRestricted(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0)), PositiveRestricted(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1))), Measure('interior_facet', 0, None)), Integral(Product(PositiveRestricted(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1)), Product(FloatValue(4.2999999999999998, (), (), {}), PositiveRestricted(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0)))), Measure('interior_facet', 1, None))])
+1_rank = Form([Integral(Product(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0), BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1)), Measure('cell', 0, None)), Integral(Product(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1), Product(FloatValue(10.0, (), (), {}), BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0))), Measure('cell', 1, None)), Integral(Product(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0), BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1)), Measure('exterior_facet', 0, None)), Integral(Product(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1), Product(FloatValue(2.0, (), (), {}), BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0))), Measure('exterior_facet', 1, None)), Integral(Product(PositiveRestricted(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0)), PositiveRestricted(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1))), Measure('interior_facet', 0, None)), Integral(Product(PositiveRestricted(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 1)), Product(FloatValue(4.2999999999999998, (), (), {}), PositiveRestricted(BasisFunction(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1), 0)))), Measure('interior_facet', 1, None))])
 2_num_coefficients = 0
 3_num_cell_integrals = 2
 4_num_exterior_facet_integrals = 2
@@ -14,32 +14,32 @@ Testing finite_element
 7_cell_shape = 3
 8_space_dimension = 4
 9_value_rank = 0
-10_evaluate_basis:_0 = -3.42205
-11_evaluate_basis:_1 = 1.81908
-12_evaluate_basis:_2 = -0.801482
-13_evaluate_basis:_3 = 3.40445
-14_evaluate_basis_all = -3.42205 1.81908 -0.801482 3.40445
-15_evaluate_basis_derivatives_0_0 = -3.42205
+10_evaluate_basis:_0 = 0.681553
+11_evaluate_basis:_1 = -1.63957
+12_evaluate_basis:_2 = 0.0811633
+13_evaluate_basis:_3 = 1.87686
+14_evaluate_basis_all = 1.87686 0 0 0
+15_evaluate_basis_derivatives_0_0 = 0.681553
 16_evaluate_basis_derivatives_0_1 = 0.799465 -2.14772 0.457532
 17_evaluate_basis_derivatives_0_2 = 0 0 0 0 0 0 0 0 0
-18_evaluate_basis_derivatives_1_0 = 1.81908
-19_evaluate_basis_derivatives_1_1 = -0.799465 2.14772 -0.457532
+18_evaluate_basis_derivatives_1_0 = -1.63957
+19_evaluate_basis_derivatives_1_1 = 0.910197 1.13166 2.19518
 20_evaluate_basis_derivatives_1_2 = 0 0 0 0 0 0 0 0 0
-21_evaluate_basis_derivatives_2_0 = -0.801482
-22_evaluate_basis_derivatives_2_1 = 0 0 0
+21_evaluate_basis_derivatives_2_0 = 0.0811633
+22_evaluate_basis_derivatives_2_1 = -0.0279873 1.36895 -1.53809
 23_evaluate_basis_derivatives_2_2 = 0 0 0 0 0 0 0 0 0
-24_evaluate_basis_derivatives_3_0 = 3.40445
-25_evaluate_basis_derivatives_3_1 = 0 0 0
+24_evaluate_basis_derivatives_3_0 = 1.87686
+25_evaluate_basis_derivatives_3_1 = -1.68167 -0.352884 -1.11463
 26_evaluate_basis_derivatives_3_2 = 0 0 0 0 0 0 0 0 0
-27_evaluate_basis_derivatives_all_0 = -3.42205 1.81908 -0.801482 3.40445
-28_evaluate_basis_derivatives_all_1 = 0.799465 -2.14772 0.457532 -0.799465 2.14772 -0.457532 0 0 0 0 0 0
-29_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+27_evaluate_basis_derivatives_all_0 = 0 0 0 0
+28_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0 0 0 0 0 0 0
+29_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.13436e-321 2.37152e-322 0 2.96439e-323 2.122e-314 5.87801e+250 3.28476e-317 6.64424e-319 4.94066e-324 6.64345e-319 2.122e-314 3.67146e+228 6.19181e+223 1.46026e-319
 30_evaluate_dof_0 = 0.1377
 31_evaluate_dof_1 = 0.353248
 32_evaluate_dof_2 = 0.145236
 33_evaluate_dof_3 = 0.044352
-34_evaluate_dofs = 0.1377 0.353248 0.145236 0.044352
-35_interpolate_vertex_values = 0.1377 0.353248 0.145236 0.044352
+34_evaluate_dofs = 0 0 0 0
+35_interpolate_vertex_values = 0 0 0 0
 36_num_sub_elements = 0
 
 Testing finite_element
@@ -48,37 +48,37 @@ Testing finite_element
 38_cell_shape = 3
 39_space_dimension = 4
 40_value_rank = 0
-41_evaluate_basis:_0 = -3.42205
-42_evaluate_basis:_1 = 1.81908
-43_evaluate_basis:_2 = -0.801482
-44_evaluate_basis:_3 = 3.40445
-45_evaluate_basis_all = -3.42205 1.81908 -0.801482 3.40445
-46_evaluate_basis_derivatives_0_0 = -3.42205
+41_evaluate_basis:_0 = 0.681553
+42_evaluate_basis:_1 = -1.63957
+43_evaluate_basis:_2 = 0.0811633
+44_evaluate_basis:_3 = 1.87686
+45_evaluate_basis_all = 1.87686 6.94933e-310 0 0
+46_evaluate_basis_derivatives_0_0 = 0.681553
 47_evaluate_basis_derivatives_0_1 = 0.799465 -2.14772 0.457532
 48_evaluate_basis_derivatives_0_2 = 0 0 0 0 0 0 0 0 0
-49_evaluate_basis_derivatives_1_0 = 1.81908
-50_evaluate_basis_derivatives_1_1 = -0.799465 2.14772 -0.457532
+49_evaluate_basis_derivatives_1_0 = -1.63957
+50_evaluate_basis_derivatives_1_1 = 0.910197 1.13166 2.19518
 51_evaluate_basis_derivatives_1_2 = 0 0 0 0 0 0 0 0 0
-52_evaluate_basis_derivatives_2_0 = -0.801482
-53_evaluate_basis_derivatives_2_1 = 0 0 0
+52_evaluate_basis_derivatives_2_0 = 0.0811633
+53_evaluate_basis_derivatives_2_1 = -0.0279873 1.36895 -1.53809
 54_evaluate_basis_derivatives_2_2 = 0 0 0 0 0 0 0 0 0
-55_evaluate_basis_derivatives_3_0 = 3.40445
-56_evaluate_basis_derivatives_3_1 = 0 0 0
+55_evaluate_basis_derivatives_3_0 = 1.87686
+56_evaluate_basis_derivatives_3_1 = -1.68167 -0.352884 -1.11463
 57_evaluate_basis_derivatives_3_2 = 0 0 0 0 0 0 0 0 0
-58_evaluate_basis_derivatives_all_0 = -3.42205 1.81908 -0.801482 3.40445
-59_evaluate_basis_derivatives_all_1 = 0.799465 -2.14772 0.457532 -0.799465 2.14772 -0.457532 0 0 0 0 0 0
-60_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+58_evaluate_basis_derivatives_all_0 = 0 0 0 0
+59_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0 0 0 0 0 0 0
+60_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.13436e-321 2.37152e-322 0 2.96439e-323 2.122e-314 5.87801e+250 3.28476e-317 6.64424e-319 4.94066e-324 6.64345e-319 2.122e-314 3.67146e+228 6.19181e+223 1.46026e-319
 61_evaluate_dof_0 = 0.1377
 62_evaluate_dof_1 = 0.353248
 63_evaluate_dof_2 = 0.145236
 64_evaluate_dof_3 = 0.044352
-65_evaluate_dofs = 0.1377 0.353248 0.145236 0.044352
-66_interpolate_vertex_values = 0.1377 0.353248 0.145236 0.044352
+65_evaluate_dofs = 0 0 0 0
+66_interpolate_vertex_values = 0 0 0 0
 67_num_sub_elements = 0
 
 Testing dof_map
 ---------------
-68_signature = FFC dofmap for FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+68_signature = FFC dof map for FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
 69_needs_mesh_entities_0 = 1
 70_needs_mesh_entities_1 = 0
 71_needs_mesh_entities_2 = 0
@@ -91,7 +91,7 @@ Testing dof_map
 78_max_local_dimension = 4
 79_geometric_dimension = 3
 80_num_facet_dofs = 3
-81_num_entity_dofs_0 = 1
+81_num_entity_dofs_0 = 0
 82_num_entity_dofs_1 = 0
 83_num_entity_dofs_2 = 0
 84_num_entity_dofs_3 = 0
@@ -100,10 +100,10 @@ Testing dof_map
 87_tabulate_dofs_1 = 0 2 3
 88_tabulate_dofs_2 = 0 1 3
 89_tabulate_dofs_3 = 0 1 2
-90_tabulate_entity_dofs_0_0 = 0
-91_tabulate_entity_dofs_0_1 = 1
-92_tabulate_entity_dofs_0_2 = 2
-93_tabulate_entity_dofs_0_3 = 3
+90_tabulate_entity_dofs_0_0 =
+91_tabulate_entity_dofs_0_1 =
+92_tabulate_entity_dofs_0_2 =
+93_tabulate_entity_dofs_0_3 =
 94_tabulate_entity_dofs_1_0 =
 95_tabulate_entity_dofs_1_1 =
 96_tabulate_entity_dofs_1_2 =
@@ -123,7 +123,7 @@ Testing dof_map
 
 Testing dof_map
 ---------------
-110_signature = FFC dofmap for FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+110_signature = FFC dof map for FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
 111_needs_mesh_entities_0 = 1
 112_needs_mesh_entities_1 = 0
 113_needs_mesh_entities_2 = 0
@@ -136,7 +136,7 @@ Testing dof_map
 120_max_local_dimension = 4
 121_geometric_dimension = 3
 122_num_facet_dofs = 3
-123_num_entity_dofs_0 = 1
+123_num_entity_dofs_0 = 0
 124_num_entity_dofs_1 = 0
 125_num_entity_dofs_2 = 0
 126_num_entity_dofs_3 = 0
@@ -145,10 +145,10 @@ Testing dof_map
 129_tabulate_dofs_1 = 0 2 3
 130_tabulate_dofs_2 = 0 1 3
 131_tabulate_dofs_3 = 0 1 2
-132_tabulate_entity_dofs_0_0 = 0
-133_tabulate_entity_dofs_0_1 = 1
-134_tabulate_entity_dofs_0_2 = 2
-135_tabulate_entity_dofs_0_3 = 3
+132_tabulate_entity_dofs_0_0 =
+133_tabulate_entity_dofs_0_1 =
+134_tabulate_entity_dofs_0_2 =
+135_tabulate_entity_dofs_0_3 =
 136_tabulate_entity_dofs_1_0 =
 137_tabulate_entity_dofs_1_1 =
 138_tabulate_entity_dofs_1_2 =
@@ -168,60 +168,60 @@ Testing dof_map
 
 Testing cell_integral
 ---------------------
-152_tabulate_tensor = 0.00273934 0.00136967 0.00136967 0.00136967 0.00136967 0.00273934 0.00136967 0.00136967 0.00136967 0.00136967 0.00273934 0.00136967 0.00136967 0.00136967 0.00136967 0.00273934
+152_tabulate_tensor = 0.00273933 0.00136967 0.00136967 0.00136967 0.00136967 0.00273933 0.00136967 0.00136967 0.00136967 0.00136967 0.00273933 0.00136967 0.00136967 0.00136967 0.00136967 0.00273933
 
 Testing cell_integral
 ---------------------
-153_tabulate_tensor = 0.0273934 0.0136967 0.0136967 0.0136967 0.0136967 0.0273934 0.0136967 0.0136967 0.0136967 0.0136967 0.0273934 0.0136967 0.0136967 0.0136967 0.0136967 0.0273934
+153_tabulate_tensor = 0.0273933 0.0136967 0.0136967 0.0136967 0.0136967 0.0273933 0.0136967 0.0136967 0.0136967 0.0136967 0.0273933 0.0136967 0.0136967 0.0136967 0.0136967 0.0273933
 
 Testing exterior_facet_integral
 -------------------------------
-154_tabulate_tensor_0 = 0.032008 -0.048012 -0.048012 0 -0.048012 0.0960241 0.0800199 0 -0.048012 0.0800199 0.0960241 0 0 0 0 0
-155_tabulate_tensor_1 = 0.036051 0 0.036051 0 0 0 0 0 0.036051 0 0.108153 0 0 0 0 0
-156_tabulate_tensor_2 = 0.0282048 0.0282048 0 0 0.0282048 0.0846146 0 0 0 0 0 0 0 0 0 0
-157_tabulate_tensor_3 = 0.0280529 0.0280529 0 0 0.0280529 0.0841588 0 0 0 0 0 0 0 0 0 0
+154_tabulate_tensor_0 = 0 0 0 0 0 0.032008 0.016004 0.016004 0 0.016004 0.032008 0.016004 0 0.016004 0.016004 0.032008
+155_tabulate_tensor_1 = 0.036051 0 0.0180255 0.0180255 0 0 0 0 0.0180255 0 0.036051 0.0180255 0.0180255 0 0.0180255 0.036051
+156_tabulate_tensor_2 = 0.0282049 0.0141024 0 0.0141024 0.0141024 0.0282049 0 0.0141024 0 0 0 0 0.0141024 0.0141024 0 0.0282049
+157_tabulate_tensor_3 = 0.0280529 0.0140265 0.0140265 0 0.0140265 0.0280529 0.0140265 0 0.0140265 0.0140265 0.0280529 0 0 0 0 0
 
 Testing exterior_facet_integral
 -------------------------------
-158_tabulate_tensor_0 = 0.0640162 -0.0960241 -0.0960241 0 -0.0960241 0.192048 0.16004 0 -0.0960241 0.16004 0.192048 0 0 0 0 0
-159_tabulate_tensor_1 = 0.0721021 0 0.0721021 0 0 0 0 0 0.0721021 0 0.216306 0 0 0 0 0
-160_tabulate_tensor_2 = 0.0564098 0.0564098 0 0 0.0564098 0.169229 0 0 0 0 0 0 0 0 0 0
-161_tabulate_tensor_3 = 0.056106 0.056106 0 0 0.056106 0.168318 0 0 0 0 0 0 0 0 0 0
+158_tabulate_tensor_0 = 0 0 0 0 0 0.0640161 0.032008 0.032008 0 0.032008 0.0640161 0.032008 0 0.032008 0.032008 0.0640161
+159_tabulate_tensor_1 = 0.0721019 0 0.036051 0.036051 0 0 0 0 0.036051 0 0.0721019 0.036051 0.036051 0 0.036051 0.0721019
+160_tabulate_tensor_2 = 0.0564097 0.0282049 0 0.0282049 0.0282049 0.0564097 0 0.0282049 0 0 0 0 0.0282049 0.0282049 0 0.0564097
+161_tabulate_tensor_3 = 0.0561059 0.0280529 0.0280529 0 0.0280529 0.0561059 0.0280529 0 0.0280529 0.0280529 0.0561059 0 0 0 0 0
 
 Testing interior_facet_integral
 -------------------------------
-162_tabulate_tensor_0_0 = 0.032008 -0.048012 -0.048012 0 0 0 0 0 -0.048012 0.0960241 0.0800199 0 0 0 0 0 -0.048012 0.0800199 0.0960241 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-163_tabulate_tensor_0_1 = 0.032008 -0.048012 -0.048012 0 0 0 0 0 -0.048012 0.0960241 0.0800199 0 0 0 0 0 -0.048012 0.0800199 0.0960241 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-164_tabulate_tensor_0_2 = 0.032008 -0.048012 -0.048012 0 0 0 0 0 -0.048012 0.0960241 0.0800199 0 0 0 0 0 -0.048012 0.0800199 0.0960241 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-165_tabulate_tensor_0_3 = 0.032008 -0.048012 -0.048012 0 0 0 0 0 -0.048012 0.0960241 0.0800199 0 0 0 0 0 -0.048012 0.0800199 0.0960241 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-166_tabulate_tensor_1_0 = 0.036051 0 0.036051 0 0 0 0 0 0 0 0 0 0 0 0 0 0.036051 0 0.108153 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-167_tabulate_tensor_1_1 = 0.036051 0 0.036051 0 0 0 0 0 0 0 0 0 0 0 0 0 0.036051 0 0.108153 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-168_tabulate_tensor_1_2 = 0.036051 0 0.036051 0 0 0 0 0 0 0 0 0 0 0 0 0 0.036051 0 0.108153 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-169_tabulate_tensor_1_3 = 0.036051 0 0.036051 0 0 0 0 0 0 0 0 0 0 0 0 0 0.036051 0 0.108153 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-170_tabulate_tensor_2_0 = 0.0282048 0.0282048 0 0 0 0 0 0 0.0282048 0.0846146 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-171_tabulate_tensor_2_1 = 0.0282048 0.0282048 0 0 0 0 0 0 0.0282048 0.0846146 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-172_tabulate_tensor_2_2 = 0.0282048 0.0282048 0 0 0 0 0 0 0.0282048 0.0846146 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-173_tabulate_tensor_2_3 = 0.0282048 0.0282048 0 0 0 0 0 0 0.0282048 0.0846146 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-174_tabulate_tensor_3_0 = 0.0280529 0.0280529 0 0 0 0 0 0 0.0280529 0.0841588 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-175_tabulate_tensor_3_1 = 0.0280529 0.0280529 0 0 0 0 0 0 0.0280529 0.0841588 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-176_tabulate_tensor_3_2 = 0.0280529 0.0280529 0 0 0 0 0 0 0.0280529 0.0841588 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-177_tabulate_tensor_3_3 = 0.0280529 0.0280529 0 0 0 0 0 0 0.0280529 0.0841588 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+162_tabulate_tensor_0_0 = 0 0 0 0 0 0 0 0 0 0.032008 0.016004 0.016004 0 0 0 0 0 0.016004 0.032008 0.016004 0 0 0 0 0 0.016004 0.016004 0.032008 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+163_tabulate_tensor_0_1 = 0 0 0 0 0 0 0 0 0 0.032008 0.016004 0.016004 0 0 0 0 0 0.016004 0.032008 0.016004 0 0 0 0 0 0.016004 0.016004 0.032008 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+164_tabulate_tensor_0_2 = 0 0 0 0 0 0 0 0 0 0.032008 0.016004 0.016004 0 0 0 0 0 0.016004 0.032008 0.016004 0 0 0 0 0 0.016004 0.016004 0.032008 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+165_tabulate_tensor_0_3 = 0 0 0 0 0 0 0 0 0 0.032008 0.016004 0.016004 0 0 0 0 0 0.016004 0.032008 0.016004 0 0 0 0 0 0.016004 0.016004 0.032008 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+166_tabulate_tensor_1_0 = 0.036051 0 0.0180255 0.0180255 0 0 0 0 0 0 0 0 0 0 0 0 0.0180255 0 0.036051 0.0180255 0 0 0 0 0.0180255 0 0.0180255 0.036051 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+167_tabulate_tensor_1_1 = 0.036051 0 0.0180255 0.0180255 0 0 0 0 0 0 0 0 0 0 0 0 0.0180255 0 0.036051 0.0180255 0 0 0 0 0.0180255 0 0.0180255 0.036051 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+168_tabulate_tensor_1_2 = 0.036051 0 0.0180255 0.0180255 0 0 0 0 0 0 0 0 0 0 0 0 0.0180255 0 0.036051 0.0180255 0 0 0 0 0.0180255 0 0.0180255 0.036051 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+169_tabulate_tensor_1_3 = 0.036051 0 0.0180255 0.0180255 0 0 0 0 0 0 0 0 0 0 0 0 0.0180255 0 0.036051 0.0180255 0 0 0 0 0.0180255 0 0.0180255 0.036051 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+170_tabulate_tensor_2_0 = 0.0282049 0.0141024 0 0.0141024 0 0 0 0 0.0141024 0.0282049 0 0.0141024 0 0 0 0 0 0 0 0 0 0 0 0 0.0141024 0.0141024 0 0.0282049 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+171_tabulate_tensor_2_1 = 0.0282049 0.0141024 0 0.0141024 0 0 0 0 0.0141024 0.0282049 0 0.0141024 0 0 0 0 0 0 0 0 0 0 0 0 0.0141024 0.0141024 0 0.0282049 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+172_tabulate_tensor_2_2 = 0.0282049 0.0141024 0 0.0141024 0 0 0 0 0.0141024 0.0282049 0 0.0141024 0 0 0 0 0 0 0 0 0 0 0 0 0.0141024 0.0141024 0 0.0282049 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+173_tabulate_tensor_2_3 = 0.0282049 0.0141024 0 0.0141024 0 0 0 0 0.0141024 0.0282049 0 0.0141024 0 0 0 0 0 0 0 0 0 0 0 0 0.0141024 0.0141024 0 0.0282049 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+174_tabulate_tensor_3_0 = 0.0280529 0.0140265 0.0140265 0 0 0 0 0 0.0140265 0.0280529 0.0140265 0 0 0 0 0 0.0140265 0.0140265 0.0280529 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+175_tabulate_tensor_3_1 = 0.0280529 0.0140265 0.0140265 0 0 0 0 0 0.0140265 0.0280529 0.0140265 0 0 0 0 0 0.0140265 0.0140265 0.0280529 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+176_tabulate_tensor_3_2 = 0.0280529 0.0140265 0.0140265 0 0 0 0 0 0.0140265 0.0280529 0.0140265 0 0 0 0 0 0.0140265 0.0140265 0.0280529 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+177_tabulate_tensor_3_3 = 0.0280529 0.0140265 0.0140265 0 0 0 0 0 0.0140265 0.0280529 0.0140265 0 0 0 0 0 0.0140265 0.0140265 0.0280529 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 
 Testing interior_facet_integral
 -------------------------------
-178_tabulate_tensor_0_0 = 0.137634 -0.206452 -0.206452 0 0 0 0 0 -0.206452 0.412904 0.344086 0 0 0 0 0 -0.206452 0.344086 0.412904 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-179_tabulate_tensor_0_1 = 0.137634 -0.206452 -0.206452 0 0 0 0 0 -0.206452 0.412904 0.344086 0 0 0 0 0 -0.206452 0.344086 0.412904 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-180_tabulate_tensor_0_2 = 0.137634 -0.206452 -0.206452 0 0 0 0 0 -0.206452 0.412904 0.344086 0 0 0 0 0 -0.206452 0.344086 0.412904 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-181_tabulate_tensor_0_3 = 0.137634 -0.206452 -0.206452 0 0 0 0 0 -0.206452 0.412904 0.344086 0 0 0 0 0 -0.206452 0.344086 0.412904 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-182_tabulate_tensor_1_0 = 0.155019 0 0.155019 0 0 0 0 0 0 0 0 0 0 0 0 0 0.155019 0 0.465057 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-183_tabulate_tensor_1_1 = 0.155019 0 0.155019 0 0 0 0 0 0 0 0 0 0 0 0 0 0.155019 0 0.465057 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-184_tabulate_tensor_1_2 = 0.155019 0 0.155019 0 0 0 0 0 0 0 0 0 0 0 0 0 0.155019 0 0.465057 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-185_tabulate_tensor_1_3 = 0.155019 0 0.155019 0 0 0 0 0 0 0 0 0 0 0 0 0 0.155019 0 0.465057 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-186_tabulate_tensor_2_0 = 0.121281 0.121281 0 0 0 0 0 0 0.121281 0.363843 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-187_tabulate_tensor_2_1 = 0.121281 0.121281 0 0 0 0 0 0 0.121281 0.363843 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-188_tabulate_tensor_2_2 = 0.121281 0.121281 0 0 0 0 0 0 0.121281 0.363843 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-189_tabulate_tensor_2_3 = 0.121281 0.121281 0 0 0 0 0 0 0.121281 0.363843 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-190_tabulate_tensor_3_0 = 0.120627 0.120627 0 0 0 0 0 0 0.120627 0.361883 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-191_tabulate_tensor_3_1 = 0.120627 0.120627 0 0 0 0 0 0 0.120627 0.361883 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-192_tabulate_tensor_3_2 = 0.120627 0.120627 0 0 0 0 0 0 0.120627 0.361883 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-193_tabulate_tensor_3_3 = 0.120627 0.120627 0 0 0 0 0 0 0.120627 0.361883 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+178_tabulate_tensor_0_0 = 0 0 0 0 0 0 0 0 0 0.137635 0.0688173 0.0688173 0 0 0 0 0 0.0688173 0.137635 0.0688173 0 0 0 0 0 0.0688173 0.0688173 0.137635 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+179_tabulate_tensor_0_1 = 0 0 0 0 0 0 0 0 0 0.137635 0.0688173 0.0688173 0 0 0 0 0 0.0688173 0.137635 0.0688173 0 0 0 0 0 0.0688173 0.0688173 0.137635 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+180_tabulate_tensor_0_2 = 0 0 0 0 0 0 0 0 0 0.137635 0.0688173 0.0688173 0 0 0 0 0 0.0688173 0.137635 0.0688173 0 0 0 0 0 0.0688173 0.0688173 0.137635 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+181_tabulate_tensor_0_3 = 0 0 0 0 0 0 0 0 0 0.137635 0.0688173 0.0688173 0 0 0 0 0 0.0688173 0.137635 0.0688173 0 0 0 0 0 0.0688173 0.0688173 0.137635 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+182_tabulate_tensor_1_0 = 0.155019 0 0.0775096 0.0775096 0 0 0 0 0 0 0 0 0 0 0 0 0.0775096 0 0.155019 0.0775096 0 0 0 0 0.0775096 0 0.0775096 0.155019 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+183_tabulate_tensor_1_1 = 0.155019 0 0.0775096 0.0775096 0 0 0 0 0 0 0 0 0 0 0 0 0.0775096 0 0.155019 0.0775096 0 0 0 0 0.0775096 0 0.0775096 0.155019 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+184_tabulate_tensor_1_2 = 0.155019 0 0.0775096 0.0775096 0 0 0 0 0 0 0 0 0 0 0 0 0.0775096 0 0.155019 0.0775096 0 0 0 0 0.0775096 0 0.0775096 0.155019 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+185_tabulate_tensor_1_3 = 0.155019 0 0.0775096 0.0775096 0 0 0 0 0 0 0 0 0 0 0 0 0.0775096 0 0.155019 0.0775096 0 0 0 0 0.0775096 0 0.0775096 0.155019 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+186_tabulate_tensor_2_0 = 0.121281 0.0606404 0 0.0606404 0 0 0 0 0.0606404 0.121281 0 0.0606404 0 0 0 0 0 0 0 0 0 0 0 0 0.0606404 0.0606404 0 0.121281 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+187_tabulate_tensor_2_1 = 0.121281 0.0606404 0 0.0606404 0 0 0 0 0.0606404 0.121281 0 0.0606404 0 0 0 0 0 0 0 0 0 0 0 0 0.0606404 0.0606404 0 0.121281 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+188_tabulate_tensor_2_2 = 0.121281 0.0606404 0 0.0606404 0 0 0 0 0.0606404 0.121281 0 0.0606404 0 0 0 0 0 0 0 0 0 0 0 0 0.0606404 0.0606404 0 0.121281 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+189_tabulate_tensor_2_3 = 0.121281 0.0606404 0 0.0606404 0 0 0 0 0.0606404 0.121281 0 0.0606404 0 0 0 0 0 0 0 0 0 0 0 0 0.0606404 0.0606404 0 0.121281 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+190_tabulate_tensor_3_0 = 0.120628 0.0603138 0.0603138 0 0 0 0 0 0.0603138 0.120628 0.0603138 0 0 0 0 0 0.0603138 0.0603138 0.120628 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+191_tabulate_tensor_3_1 = 0.120628 0.0603138 0.0603138 0 0 0 0 0 0.0603138 0.120628 0.0603138 0 0 0 0 0 0.0603138 0.0603138 0.120628 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+192_tabulate_tensor_3_2 = 0.120628 0.0603138 0.0603138 0 0 0 0 0 0.0603138 0.120628 0.0603138 0 0 0 0 0 0.0603138 0.0603138 0.120628 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+193_tabulate_tensor_3_3 = 0.120628 0.0603138 0.0603138 0 0 0 0 0 0.0603138 0.120628 0.0603138 0 0 0 0 0 0.0603138 0.0603138 0.120628 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0

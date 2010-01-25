@@ -1,8 +1,8 @@
 
 Testing form
 ------------
-0_signature = Form([Integral(IndexSum(IndexSum(Product(Indexed(ComponentTensor(Indexed(SpatialDerivative(Argument(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(1), Index(0)), {Index(0): 2, Index(1): 2})), MultiIndex((Index(2), Index(3)), {Index(2): 2, Index(3): 2})), Indexed(ComponentTensor(Indexed(SpatialDerivative(Argument(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 1), MultiIndex((Index(4),), {Index(4): 2})), MultiIndex((Index(5),), {Index(5): 2})), MultiIndex((Index(5), Index(4)), {Index(4): 2, Index(5): 2})), MultiIndex((Index(2), Index(3)), {Index(2): 2, Index(3): 2}))), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(3),), {Index(3): 2})), Measure('cell', 0, None))])
-1_rank = Form([Integral(IndexSum(IndexSum(Product(Indexed(ComponentTensor(Indexed(SpatialDerivative(Argument(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(1), Index(0)), {Index(0): 2, Index(1): 2})), MultiIndex((Index(2), Index(3)), {Index(2): 2, Index(3): 2})), Indexed(ComponentTensor(Indexed(SpatialDerivative(Argument(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 1), MultiIndex((Index(4),), {Index(4): 2})), MultiIndex((Index(5),), {Index(5): 2})), MultiIndex((Index(5), Index(4)), {Index(4): 2, Index(5): 2})), MultiIndex((Index(2), Index(3)), {Index(2): 2, Index(3): 2}))), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(3),), {Index(3): 2})), Measure('cell', 0, None))])
+0_signature = Form([Integral(IndexSum(IndexSum(Product(Indexed(ComponentTensor(Indexed(SpatialDerivative(BasisFunction(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(1), Index(0)), {Index(0): 2, Index(1): 2})), MultiIndex((Index(2), Index(3)), {Index(2): 2, Index(3): 2})), Indexed(ComponentTensor(Indexed(SpatialDerivative(BasisFunction(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 1), MultiIndex((Index(4),), {Index(4): 2})), MultiIndex((Index(5),), {Index(5): 2})), MultiIndex((Index(5), Index(4)), {Index(4): 2, Index(5): 2})), MultiIndex((Index(2), Index(3)), {Index(2): 2, Index(3): 2}))), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(3),), {Index(3): 2})), Measure('cell', 0, None))])
+1_rank = Form([Integral(IndexSum(IndexSum(Product(Indexed(ComponentTensor(Indexed(SpatialDerivative(BasisFunction(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(1), Index(0)), {Index(0): 2, Index(1): 2})), MultiIndex((Index(2), Index(3)), {Index(2): 2, Index(3): 2})), Indexed(ComponentTensor(Indexed(SpatialDerivative(BasisFunction(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 1), MultiIndex((Index(4),), {Index(4): 2})), MultiIndex((Index(5),), {Index(5): 2})), MultiIndex((Index(5), Index(4)), {Index(4): 2, Index(5): 2})), MultiIndex((Index(2), Index(3)), {Index(2): 2, Index(3): 2}))), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(3),), {Index(3): 2})), Measure('cell', 0, None))])
 2_num_coefficients = 0
 3_num_cell_integrals = 1
 4_num_exterior_facet_integrals = 0
@@ -21,36 +21,36 @@ Testing finite_element
 14_evaluate_basis:_3 = 0 1.45197
 15_evaluate_basis:_4 = 0 2.05677
 16_evaluate_basis:_5 = 0 -2.50873
-17_evaluate_basis_all = 1.45197 0 2.05677 0 -2.50873 0 0 1.45197 0 2.05677 0 -2.50873
+17_evaluate_basis_all = 0 -2.50873 0 0 0 0 0 0 0 0 0 0
 18_evaluate_basis_derivatives_0_0 = 1.45197 0
 19_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258 0 0
 20_evaluate_basis_derivatives_0_2 = 0 0 0 0 0 0 0 0
 21_evaluate_basis_derivatives_1_0 = 2.05677 0
-22_evaluate_basis_derivatives_1_1 = -0.10917 2.29258 0 0
+22_evaluate_basis_derivatives_1_1 = -2.40175 0.436681 0 0
 23_evaluate_basis_derivatives_1_2 = 0 0 0 0 0 0 0 0
 24_evaluate_basis_derivatives_2_0 = -2.50873 0
-25_evaluate_basis_derivatives_2_1 = 0 0 0 0
+25_evaluate_basis_derivatives_2_1 = 2.29258 1.8559 0 0
 26_evaluate_basis_derivatives_2_2 = 0 0 0 0 0 0 0 0
 27_evaluate_basis_derivatives_3_0 = 0 1.45197
 28_evaluate_basis_derivatives_3_1 = 0 0 0.10917 -2.29258
 29_evaluate_basis_derivatives_3_2 = 0 0 0 0 0 0 0 0
 30_evaluate_basis_derivatives_4_0 = 0 2.05677
-31_evaluate_basis_derivatives_4_1 = 0 0 -0.10917 2.29258
+31_evaluate_basis_derivatives_4_1 = 0 0 -2.40175 0.436681
 32_evaluate_basis_derivatives_4_2 = 0 0 0 0 0 0 0 0
 33_evaluate_basis_derivatives_5_0 = 0 -2.50873
-34_evaluate_basis_derivatives_5_1 = 0 0 0 0
+34_evaluate_basis_derivatives_5_1 = 0 0 2.29258 1.8559
 35_evaluate_basis_derivatives_5_2 = 0 0 0 0 0 0 0 0
-36_evaluate_basis_derivatives_all_0 = 1.45197 0 2.05677 0 -2.50873 0 0 1.45197 0 2.05677 0 -2.50873
-37_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 0 0 -0.10917 2.29258 0 0 0 0 0 0 0 0 0.10917 -2.29258 0 0 -0.10917 2.29258 0 0 0 0
-38_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+36_evaluate_basis_derivatives_all_0 = 0 0 0 0 0 0 0 0 0 0 0 0
+37_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.13436e-321 2.37152e-322
+38_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.13436e-321 2.37152e-322 0 2.96439e-323 2.122e-314 5.87801e+250 3.28476e-317 6.64424e-319 4.94066e-324 6.64345e-319 2.122e-314 3.67146e+228 6.19181e+223 1.46026e-319 0 0 0 0 0 0 0 0 0 0 0 0
 39_evaluate_dof_0 = 0.306
 40_evaluate_dof_1 = 0.4256
 41_evaluate_dof_2 = 0.7644
 42_evaluate_dof_3 = 1.224
 43_evaluate_dof_4 = 1.7024
 44_evaluate_dof_5 = 3.0576
-45_evaluate_dofs = 0.306 0.4256 0.7644 1.224 1.7024 3.0576
-46_interpolate_vertex_values = 0.306 1.224 0.4256 1.7024 0.7644 3.0576
+45_evaluate_dofs = 0 0 0 0 0 0
+46_interpolate_vertex_values = 0 0 0 0 0 0
 47_num_sub_elements = 2
 
 Testing finite_element
@@ -62,24 +62,24 @@ Testing finite_element
 52_evaluate_basis:_0 = 1.45197
 53_evaluate_basis:_1 = 2.05677
 54_evaluate_basis:_2 = -2.50873
-55_evaluate_basis_all = 1.45197 2.05677 -2.50873
+55_evaluate_basis_all = -2.50873 6.94833e-310 2.05531e-321
 56_evaluate_basis_derivatives_0_0 = 1.45197
 57_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258
 58_evaluate_basis_derivatives_0_2 = 0 0 0 0
 59_evaluate_basis_derivatives_1_0 = 2.05677
-60_evaluate_basis_derivatives_1_1 = -0.10917 2.29258
+60_evaluate_basis_derivatives_1_1 = -2.40175 0.436681
 61_evaluate_basis_derivatives_1_2 = 0 0 0 0
 62_evaluate_basis_derivatives_2_0 = -2.50873
-63_evaluate_basis_derivatives_2_1 = 0 0
+63_evaluate_basis_derivatives_2_1 = 2.29258 1.8559
 64_evaluate_basis_derivatives_2_2 = 0 0 0 0
-65_evaluate_basis_derivatives_all_0 = 1.45197 2.05677 -2.50873
-66_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 -0.10917 2.29258 0 0
-67_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+65_evaluate_basis_derivatives_all_0 = 0 0 0
+66_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0
+67_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 2.29246e-321 3.95253e-322 0 1.63042e-322
 68_evaluate_dof_0 = 0.306
 69_evaluate_dof_1 = 0.4256
 70_evaluate_dof_2 = 0.7644
-71_evaluate_dofs = 0.306 0.4256 0.7644
-72_interpolate_vertex_values = 0.306 0.4256 0.7644
+71_evaluate_dofs = 0 0 0
+72_interpolate_vertex_values = 0 0 0
 73_num_sub_elements = 0
 
 Testing finite_element
@@ -91,24 +91,24 @@ Testing finite_element
 78_evaluate_basis:_0 = 1.45197
 79_evaluate_basis:_1 = 2.05677
 80_evaluate_basis:_2 = -2.50873
-81_evaluate_basis_all = 1.45197 2.05677 -2.50873
+81_evaluate_basis_all = -2.50873 0 0
 82_evaluate_basis_derivatives_0_0 = 1.45197
 83_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258
 84_evaluate_basis_derivatives_0_2 = 0 0 0 0
 85_evaluate_basis_derivatives_1_0 = 2.05677
-86_evaluate_basis_derivatives_1_1 = -0.10917 2.29258
+86_evaluate_basis_derivatives_1_1 = -2.40175 0.436681
 87_evaluate_basis_derivatives_1_2 = 0 0 0 0
 88_evaluate_basis_derivatives_2_0 = -2.50873
-89_evaluate_basis_derivatives_2_1 = 0 0
+89_evaluate_basis_derivatives_2_1 = 2.29258 1.8559
 90_evaluate_basis_derivatives_2_2 = 0 0 0 0
-91_evaluate_basis_derivatives_all_0 = 1.45197 2.05677 -2.50873
-92_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 -0.10917 2.29258 0 0
-93_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+91_evaluate_basis_derivatives_all_0 = 0 0 0
+92_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0
+93_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 2.29246e-321 3.95253e-322 0 1.63042e-322
 94_evaluate_dof_0 = 0.306
 95_evaluate_dof_1 = 0.4256
 96_evaluate_dof_2 = 0.7644
-97_evaluate_dofs = 0.306 0.4256 0.7644
-98_interpolate_vertex_values = 0.306 0.4256 0.7644
+97_evaluate_dofs = 0 0 0
+98_interpolate_vertex_values = 0 0 0
 99_num_sub_elements = 0
 
 Testing finite_element
@@ -124,36 +124,36 @@ Testing finite_element
 108_evaluate_basis:_3 = 0 1.45197
 109_evaluate_basis:_4 = 0 2.05677
 110_evaluate_basis:_5 = 0 -2.50873
-111_evaluate_basis_all = 1.45197 0 2.05677 0 -2.50873 0 0 1.45197 0 2.05677 0 -2.50873
+111_evaluate_basis_all = 0 -2.50873 0 0 0 0 0 0 0 0 0 0
 112_evaluate_basis_derivatives_0_0 = 1.45197 0
 113_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258 0 0
 114_evaluate_basis_derivatives_0_2 = 0 0 0 0 0 0 0 0
 115_evaluate_basis_derivatives_1_0 = 2.05677 0
-116_evaluate_basis_derivatives_1_1 = -0.10917 2.29258 0 0
+116_evaluate_basis_derivatives_1_1 = -2.40175 0.436681 0 0
 117_evaluate_basis_derivatives_1_2 = 0 0 0 0 0 0 0 0
 118_evaluate_basis_derivatives_2_0 = -2.50873 0
-119_evaluate_basis_derivatives_2_1 = 0 0 0 0
+119_evaluate_basis_derivatives_2_1 = 2.29258 1.8559 0 0
 120_evaluate_basis_derivatives_2_2 = 0 0 0 0 0 0 0 0
 121_evaluate_basis_derivatives_3_0 = 0 1.45197
 122_evaluate_basis_derivatives_3_1 = 0 0 0.10917 -2.29258
 123_evaluate_basis_derivatives_3_2 = 0 0 0 0 0 0 0 0
 124_evaluate_basis_derivatives_4_0 = 0 2.05677
-125_evaluate_basis_derivatives_4_1 = 0 0 -0.10917 2.29258
+125_evaluate_basis_derivatives_4_1 = 0 0 -2.40175 0.436681
 126_evaluate_basis_derivatives_4_2 = 0 0 0 0 0 0 0 0
 127_evaluate_basis_derivatives_5_0 = 0 -2.50873
-128_evaluate_basis_derivatives_5_1 = 0 0 0 0
+128_evaluate_basis_derivatives_5_1 = 0 0 2.29258 1.8559
 129_evaluate_basis_derivatives_5_2 = 0 0 0 0 0 0 0 0
-130_evaluate_basis_derivatives_all_0 = 1.45197 0 2.05677 0 -2.50873 0 0 1.45197 0 2.05677 0 -2.50873
-131_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 0 0 -0.10917 2.29258 0 0 0 0 0 0 0 0 0.10917 -2.29258 0 0 -0.10917 2.29258 0 0 0 0
-132_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+130_evaluate_basis_derivatives_all_0 = 0 0 0 0 0 0 0 0 0 0 0 0
+131_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.13436e-321 2.37152e-322
+132_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.13436e-321 2.37152e-322 0 2.96439e-323 2.122e-314 5.87801e+250 3.28476e-317 6.64424e-319 4.94066e-324 6.64345e-319 2.122e-314 3.67146e+228 6.19181e+223 1.46026e-319 0 0 0 0 0 0 0 0 0 0 0 0
 133_evaluate_dof_0 = 0.306
 134_evaluate_dof_1 = 0.4256
 135_evaluate_dof_2 = 0.7644
 136_evaluate_dof_3 = 1.224
 137_evaluate_dof_4 = 1.7024
 138_evaluate_dof_5 = 3.0576
-139_evaluate_dofs = 0.306 0.4256 0.7644 1.224 1.7024 3.0576
-140_interpolate_vertex_values = 0.306 1.224 0.4256 1.7024 0.7644 3.0576
+139_evaluate_dofs = 0 0 0 0 0 0
+140_interpolate_vertex_values = 0 0 0 0 0 0
 141_num_sub_elements = 2
 
 Testing finite_element
@@ -165,24 +165,24 @@ Testing finite_element
 146_evaluate_basis:_0 = 1.45197
 147_evaluate_basis:_1 = 2.05677
 148_evaluate_basis:_2 = -2.50873
-149_evaluate_basis_all = 1.45197 2.05677 -2.50873
+149_evaluate_basis_all = -2.50873 6.94833e-310 2.05531e-321
 150_evaluate_basis_derivatives_0_0 = 1.45197
 151_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258
 152_evaluate_basis_derivatives_0_2 = 0 0 0 0
 153_evaluate_basis_derivatives_1_0 = 2.05677
-154_evaluate_basis_derivatives_1_1 = -0.10917 2.29258
+154_evaluate_basis_derivatives_1_1 = -2.40175 0.436681
 155_evaluate_basis_derivatives_1_2 = 0 0 0 0
 156_evaluate_basis_derivatives_2_0 = -2.50873
-157_evaluate_basis_derivatives_2_1 = 0 0
+157_evaluate_basis_derivatives_2_1 = 2.29258 1.8559
 158_evaluate_basis_derivatives_2_2 = 0 0 0 0
-159_evaluate_basis_derivatives_all_0 = 1.45197 2.05677 -2.50873
-160_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 -0.10917 2.29258 0 0
-161_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+159_evaluate_basis_derivatives_all_0 = 0 0 0
+160_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0
+161_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 2.29246e-321 3.95253e-322 0 1.67982e-322
 162_evaluate_dof_0 = 0.306
 163_evaluate_dof_1 = 0.4256
 164_evaluate_dof_2 = 0.7644
-165_evaluate_dofs = 0.306 0.4256 0.7644
-166_interpolate_vertex_values = 0.306 0.4256 0.7644
+165_evaluate_dofs = 0 0 0
+166_interpolate_vertex_values = 0 0 0
 167_num_sub_elements = 0
 
 Testing finite_element
@@ -194,50 +194,50 @@ Testing finite_element
 172_evaluate_basis:_0 = 1.45197
 173_evaluate_basis:_1 = 2.05677
 174_evaluate_basis:_2 = -2.50873
-175_evaluate_basis_all = 1.45197 2.05677 -2.50873
+175_evaluate_basis_all = -2.50873 0 0
 176_evaluate_basis_derivatives_0_0 = 1.45197
 177_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258
 178_evaluate_basis_derivatives_0_2 = 0 0 0 0
 179_evaluate_basis_derivatives_1_0 = 2.05677
-180_evaluate_basis_derivatives_1_1 = -0.10917 2.29258
+180_evaluate_basis_derivatives_1_1 = -2.40175 0.436681
 181_evaluate_basis_derivatives_1_2 = 0 0 0 0
 182_evaluate_basis_derivatives_2_0 = -2.50873
-183_evaluate_basis_derivatives_2_1 = 0 0
+183_evaluate_basis_derivatives_2_1 = 2.29258 1.8559
 184_evaluate_basis_derivatives_2_2 = 0 0 0 0
-185_evaluate_basis_derivatives_all_0 = 1.45197 2.05677 -2.50873
-186_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 -0.10917 2.29258 0 0
-187_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+185_evaluate_basis_derivatives_all_0 = 0 0 0
+186_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0
+187_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 2.29246e-321 3.95253e-322 0 1.67982e-322
 188_evaluate_dof_0 = 0.306
 189_evaluate_dof_1 = 0.4256
 190_evaluate_dof_2 = 0.7644
-191_evaluate_dofs = 0.306 0.4256 0.7644
-192_interpolate_vertex_values = 0.306 0.4256 0.7644
+191_evaluate_dofs = 0 0 0
+192_interpolate_vertex_values = 0 0 0
 193_num_sub_elements = 0
 
 Testing dof_map
 ---------------
-194_signature = FFC dofmap for VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2)
+194_signature = FFC dof map for VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2)
 195_needs_mesh_entities_0 = 1
 196_needs_mesh_entities_1 = 0
 197_needs_mesh_entities_2 = 0
 198_init_mesh = 0
 199_init_cell = not used by FFC
 200_init_cell_finalize = not used by FFC
-201_global_dimension = 20004
+201_global_dimension = 20002
 202_local_dimension = 6
 203_max_local_dimension = 6
 204_geometric_dimension = 2
 205_num_facet_dofs = 4
-206_num_entity_dofs_0 = 2
+206_num_entity_dofs_0 = 0
 207_num_entity_dofs_1 = 0
 208_num_entity_dofs_2 = 0
 209_tabulate_dofs = 0 0 0 10001 10001 10001
 210_tabulate_dofs_0 = 1 2 4 5
 211_tabulate_dofs_1 = 0 2 3 5
 212_tabulate_dofs_2 = 0 1 3 4
-213_tabulate_entity_dofs_0_0 = 0 3
-214_tabulate_entity_dofs_0_1 = 1 4
-215_tabulate_entity_dofs_0_2 = 2 5
+213_tabulate_entity_dofs_0_0 =
+214_tabulate_entity_dofs_0_1 =
+215_tabulate_entity_dofs_0_2 =
 216_tabulate_entity_dofs_1_0 =
 217_tabulate_entity_dofs_1_1 =
 218_tabulate_entity_dofs_1_2 =
@@ -252,7 +252,7 @@ Testing dof_map
 
 Testing dof_map
 ---------------
-227_signature = FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
+227_signature = FFC dof map for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
 228_needs_mesh_entities_0 = 1
 229_needs_mesh_entities_1 = 0
 230_needs_mesh_entities_2 = 0
@@ -264,16 +264,16 @@ Testing dof_map
 236_max_local_dimension = 3
 237_geometric_dimension = 2
 238_num_facet_dofs = 2
-239_num_entity_dofs_0 = 1
+239_num_entity_dofs_0 = 0
 240_num_entity_dofs_1 = 0
 241_num_entity_dofs_2 = 0
 242_tabulate_dofs = 0 0 0
 243_tabulate_dofs_0 = 1 2
 244_tabulate_dofs_1 = 0 2
 245_tabulate_dofs_2 = 0 1
-246_tabulate_entity_dofs_0_0 = 0
-247_tabulate_entity_dofs_0_1 = 1
-248_tabulate_entity_dofs_0_2 = 2
+246_tabulate_entity_dofs_0_0 =
+247_tabulate_entity_dofs_0_1 =
+248_tabulate_entity_dofs_0_2 =
 249_tabulate_entity_dofs_1_0 =
 250_tabulate_entity_dofs_1_1 =
 251_tabulate_entity_dofs_1_2 =
@@ -285,7 +285,7 @@ Testing dof_map
 
 Testing dof_map
 ---------------
-257_signature = FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
+257_signature = FFC dof map for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
 258_needs_mesh_entities_0 = 1
 259_needs_mesh_entities_1 = 0
 260_needs_mesh_entities_2 = 0
@@ -297,16 +297,16 @@ Testing dof_map
 266_max_local_dimension = 3
 267_geometric_dimension = 2
 268_num_facet_dofs = 2
-269_num_entity_dofs_0 = 1
+269_num_entity_dofs_0 = 0
 270_num_entity_dofs_1 = 0
 271_num_entity_dofs_2 = 0
 272_tabulate_dofs = 0 0 0
 273_tabulate_dofs_0 = 1 2
 274_tabulate_dofs_1 = 0 2
 275_tabulate_dofs_2 = 0 1
-276_tabulate_entity_dofs_0_0 = 0
-277_tabulate_entity_dofs_0_1 = 1
-278_tabulate_entity_dofs_0_2 = 2
+276_tabulate_entity_dofs_0_0 =
+277_tabulate_entity_dofs_0_1 =
+278_tabulate_entity_dofs_0_2 =
 279_tabulate_entity_dofs_1_0 =
 280_tabulate_entity_dofs_1_1 =
 281_tabulate_entity_dofs_1_2 =
@@ -318,28 +318,28 @@ Testing dof_map
 
 Testing dof_map
 ---------------
-287_signature = FFC dofmap for VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2)
+287_signature = FFC dof map for VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2)
 288_needs_mesh_entities_0 = 1
 289_needs_mesh_entities_1 = 0
 290_needs_mesh_entities_2 = 0
 291_init_mesh = 0
 292_init_cell = not used by FFC
 293_init_cell_finalize = not used by FFC
-294_global_dimension = 20004
+294_global_dimension = 20002
 295_local_dimension = 6
 296_max_local_dimension = 6
 297_geometric_dimension = 2
 298_num_facet_dofs = 4
-299_num_entity_dofs_0 = 2
+299_num_entity_dofs_0 = 0
 300_num_entity_dofs_1 = 0
 301_num_entity_dofs_2 = 0
 302_tabulate_dofs = 0 0 0 10001 10001 10001
 303_tabulate_dofs_0 = 1 2 4 5
 304_tabulate_dofs_1 = 0 2 3 5
 305_tabulate_dofs_2 = 0 1 3 4
-306_tabulate_entity_dofs_0_0 = 0 3
-307_tabulate_entity_dofs_0_1 = 1 4
-308_tabulate_entity_dofs_0_2 = 2 5
+306_tabulate_entity_dofs_0_0 =
+307_tabulate_entity_dofs_0_1 =
+308_tabulate_entity_dofs_0_2 =
 309_tabulate_entity_dofs_1_0 =
 310_tabulate_entity_dofs_1_1 =
 311_tabulate_entity_dofs_1_2 =
@@ -354,7 +354,7 @@ Testing dof_map
 
 Testing dof_map
 ---------------
-320_signature = FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
+320_signature = FFC dof map for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
 321_needs_mesh_entities_0 = 1
 322_needs_mesh_entities_1 = 0
 323_needs_mesh_entities_2 = 0
@@ -366,16 +366,16 @@ Testing dof_map
 329_max_local_dimension = 3
 330_geometric_dimension = 2
 331_num_facet_dofs = 2
-332_num_entity_dofs_0 = 1
+332_num_entity_dofs_0 = 0
 333_num_entity_dofs_1 = 0
 334_num_entity_dofs_2 = 0
 335_tabulate_dofs = 0 0 0
 336_tabulate_dofs_0 = 1 2
 337_tabulate_dofs_1 = 0 2
 338_tabulate_dofs_2 = 0 1
-339_tabulate_entity_dofs_0_0 = 0
-340_tabulate_entity_dofs_0_1 = 1
-341_tabulate_entity_dofs_0_2 = 2
+339_tabulate_entity_dofs_0_0 =
+340_tabulate_entity_dofs_0_1 =
+341_tabulate_entity_dofs_0_2 =
 342_tabulate_entity_dofs_1_0 =
 343_tabulate_entity_dofs_1_1 =
 344_tabulate_entity_dofs_1_2 =
@@ -387,7 +387,7 @@ Testing dof_map
 
 Testing dof_map
 ---------------
-350_signature = FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
+350_signature = FFC dof map for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
 351_needs_mesh_entities_0 = 1
 352_needs_mesh_entities_1 = 0
 353_needs_mesh_entities_2 = 0
@@ -399,16 +399,16 @@ Testing dof_map
 359_max_local_dimension = 3
 360_geometric_dimension = 2
 361_num_facet_dofs = 2
-362_num_entity_dofs_0 = 1
+362_num_entity_dofs_0 = 0
 363_num_entity_dofs_1 = 0
 364_num_entity_dofs_2 = 0
 365_tabulate_dofs = 0 0 0
 366_tabulate_dofs_0 = 1 2
 367_tabulate_dofs_1 = 0 2
 368_tabulate_dofs_2 = 0 1
-369_tabulate_entity_dofs_0_0 = 0
-370_tabulate_entity_dofs_0_1 = 1
-371_tabulate_entity_dofs_0_2 = 2
+369_tabulate_entity_dofs_0_0 =
+370_tabulate_entity_dofs_0_1 =
+371_tabulate_entity_dofs_0_2 =
 372_tabulate_entity_dofs_1_0 =
 373_tabulate_entity_dofs_1_1 =
 374_tabulate_entity_dofs_1_2 =
@@ -420,12 +420,12 @@ Testing dof_map
 
 Testing cell_integral
 ---------------------
-380_tabulate_tensor = 0.0536148 0.0536148 0.0536148 0 0 0 0.0536148 0.0536148 0.0536148 0 0 0 0.0536148 0.0536148 0.0536148 0 0 0 0 0 0 0.0536148 0.0536148 0.0536148 0 0 0 0.0536148 0.0536148 0.0536148 0 0 0 0.0536148 0.0536148 0.0536148
+380_tabulate_tensor = 0.482533 -0.115721 -0.366812 0 0 0 -0.115721 0.545852 -0.430131 0 0 0 -0.366812 -0.430131 0.796943 0 0 0 0 0 0 0.482533 -0.115721 -0.366812 0 0 0 -0.115721 0.545852 -0.430131 0 0 0 -0.366812 -0.430131 0.796943
 
 Testing form
 ------------
-381_signature = Form([Integral(IndexSum(Product(Indexed(Argument(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 0), MultiIndex((Index(0),), {Index(0): 2})), Indexed(Coefficient(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 0), MultiIndex((Index(0),), {Index(0): 2}))), MultiIndex((Index(0),), {Index(0): 2})), Measure('cell', 0, None)), Integral(IndexSum(Product(Indexed(Argument(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 0), MultiIndex((Index(1),), {Index(1): 2})), Indexed(Coefficient(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 1), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Measure('exterior_facet', 0, None))])
-382_rank = Form([Integral(IndexSum(Product(Indexed(Argument(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 0), MultiIndex((Index(0),), {Index(0): 2})), Indexed(Coefficient(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 0), MultiIndex((Index(0),), {Index(0): 2}))), MultiIndex((Index(0),), {Index(0): 2})), Measure('cell', 0, None)), Integral(IndexSum(Product(Indexed(Argument(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 0), MultiIndex((Index(1),), {Index(1): 2})), Indexed(Coefficient(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 1), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Measure('exterior_facet', 0, None))])
+381_signature = Form([Integral(IndexSum(Product(Indexed(BasisFunction(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 0), MultiIndex((Index(0),), {Index(0): 2})), Indexed(Function(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 0), MultiIndex((Index(0),), {Index(0): 2}))), MultiIndex((Index(0),), {Index(0): 2})), Measure('cell', 0, None)), Integral(IndexSum(Product(Indexed(BasisFunction(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 0), MultiIndex((Index(1),), {Index(1): 2})), Indexed(Function(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 1), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Measure('exterior_facet', 0, None))])
+382_rank = Form([Integral(IndexSum(Product(Indexed(BasisFunction(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 0), MultiIndex((Index(0),), {Index(0): 2})), Indexed(Function(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 0), MultiIndex((Index(0),), {Index(0): 2}))), MultiIndex((Index(0),), {Index(0): 2})), Measure('cell', 0, None)), Integral(IndexSum(Product(Indexed(BasisFunction(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 0), MultiIndex((Index(1),), {Index(1): 2})), Indexed(Function(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2), 1), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Measure('exterior_facet', 0, None))])
 383_num_coefficients = 2
 384_num_cell_integrals = 1
 385_num_exterior_facet_integrals = 1
@@ -444,36 +444,36 @@ Testing finite_element
 395_evaluate_basis:_3 = 0 1.45197
 396_evaluate_basis:_4 = 0 2.05677
 397_evaluate_basis:_5 = 0 -2.50873
-398_evaluate_basis_all = 1.45197 0 2.05677 0 -2.50873 0 0 1.45197 0 2.05677 0 -2.50873
+398_evaluate_basis_all = 0 -2.50873 1.31017e-316 6.37345e-322 1.31021e-316 6.94833e-310 1.58101e-322 1.58101e-322 1.31018e-316 0.76 3.16202e-322 1.58101e-322
 399_evaluate_basis_derivatives_0_0 = 1.45197 0
 400_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258 0 0
 401_evaluate_basis_derivatives_0_2 = 0 0 0 0 0 0 0 0
 402_evaluate_basis_derivatives_1_0 = 2.05677 0
-403_evaluate_basis_derivatives_1_1 = -0.10917 2.29258 0 0
+403_evaluate_basis_derivatives_1_1 = -2.40175 0.436681 0 0
 404_evaluate_basis_derivatives_1_2 = 0 0 0 0 0 0 0 0
 405_evaluate_basis_derivatives_2_0 = -2.50873 0
-406_evaluate_basis_derivatives_2_1 = 0 0 0 0
+406_evaluate_basis_derivatives_2_1 = 2.29258 1.8559 0 0
 407_evaluate_basis_derivatives_2_2 = 0 0 0 0 0 0 0 0
 408_evaluate_basis_derivatives_3_0 = 0 1.45197
 409_evaluate_basis_derivatives_3_1 = 0 0 0.10917 -2.29258
 410_evaluate_basis_derivatives_3_2 = 0 0 0 0 0 0 0 0
 411_evaluate_basis_derivatives_4_0 = 0 2.05677
-412_evaluate_basis_derivatives_4_1 = 0 0 -0.10917 2.29258
+412_evaluate_basis_derivatives_4_1 = 0 0 -2.40175 0.436681
 413_evaluate_basis_derivatives_4_2 = 0 0 0 0 0 0 0 0
 414_evaluate_basis_derivatives_5_0 = 0 -2.50873
-415_evaluate_basis_derivatives_5_1 = 0 0 0 0
+415_evaluate_basis_derivatives_5_1 = 0 0 2.29258 1.8559
 416_evaluate_basis_derivatives_5_2 = 0 0 0 0 0 0 0 0
-417_evaluate_basis_derivatives_all_0 = 1.45197 0 2.05677 0 -2.50873 0 0 1.45197 0 2.05677 0 -2.50873
-418_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 0 0 -0.10917 2.29258 0 0 0 0 0 0 0 0 0.10917 -2.29258 0 0 -0.10917 2.29258 0 0 0 0
-419_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+417_evaluate_basis_derivatives_all_0 = 0 0 0 0 0 0 0 0 1.31018e-316 0.76 3.16202e-322 1.58101e-322
+418_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0 0 0 1.31018e-316 0.76 3.16202e-322 1.58101e-322 1.31017e-316 0.34 0 1.63042e-322 1.31016e-316 6.94833e-310 1.73911e-321 2.37152e-322 0 6.42285e-323 2.122e-314 5.8266e+252
+419_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 1.31018e-316 0.76 3.16202e-322 1.58101e-322 1.31017e-316 0.34 0 1.63042e-322 1.31016e-316 6.94833e-310 1.73911e-321 2.37152e-322 0 6.42285e-323 2.122e-314 5.8266e+252 2.30074e-312 1.63042e-322 6.94833e-310 1.31018e-316 2.13436e-321 2.37152e-322 0 7.41098e-323 2.122e-314 5.28559e+180 1.6408e-306 6.63239e-319 1.31014e-316 6.94833e-310 1.58101e-322 1.58101e-322 1.31019e-316 0.76 3.16202e-322 1.58101e-322 1.31019e-316 0.34 0.83 1.63042e-322
 420_evaluate_dof_0 = 0.306
 421_evaluate_dof_1 = 0.4256
 422_evaluate_dof_2 = 0.7644
 423_evaluate_dof_3 = 1.224
 424_evaluate_dof_4 = 1.7024
 425_evaluate_dof_5 = 3.0576
-426_evaluate_dofs = 0.306 0.4256 0.7644 1.224 1.7024 3.0576
-427_interpolate_vertex_values = 0.306 1.224 0.4256 1.7024 0.7644 3.0576
+426_evaluate_dofs = 0 0 0 0 0 0
+427_interpolate_vertex_values = 0 0 0 0 0 0
 428_num_sub_elements = 2
 
 Testing finite_element
@@ -485,24 +485,24 @@ Testing finite_element
 433_evaluate_basis:_0 = 1.45197
 434_evaluate_basis:_1 = 2.05677
 435_evaluate_basis:_2 = -2.50873
-436_evaluate_basis_all = 1.45197 2.05677 -2.50873
+436_evaluate_basis_all = -2.50873 6.94833e-310 2.05531e-321
 437_evaluate_basis_derivatives_0_0 = 1.45197
 438_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258
 439_evaluate_basis_derivatives_0_2 = 0 0 0 0
 440_evaluate_basis_derivatives_1_0 = 2.05677
-441_evaluate_basis_derivatives_1_1 = -0.10917 2.29258
+441_evaluate_basis_derivatives_1_1 = -2.40175 0.436681
 442_evaluate_basis_derivatives_1_2 = 0 0 0 0
 443_evaluate_basis_derivatives_2_0 = -2.50873
-444_evaluate_basis_derivatives_2_1 = 0 0
+444_evaluate_basis_derivatives_2_1 = 2.29258 1.8559
 445_evaluate_basis_derivatives_2_2 = 0 0 0 0
-446_evaluate_basis_derivatives_all_0 = 1.45197 2.05677 -2.50873
-447_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 -0.10917 2.29258 0 0
-448_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+446_evaluate_basis_derivatives_all_0 = 0 0 0
+447_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0
+448_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 2.29246e-321 3.95253e-322 0 1.67982e-322
 449_evaluate_dof_0 = 0.306
 450_evaluate_dof_1 = 0.4256
 451_evaluate_dof_2 = 0.7644
-452_evaluate_dofs = 0.306 0.4256 0.7644
-453_interpolate_vertex_values = 0.306 0.4256 0.7644
+452_evaluate_dofs = 0 0 0
+453_interpolate_vertex_values = 0 0 0
 454_num_sub_elements = 0
 
 Testing finite_element
@@ -514,24 +514,24 @@ Testing finite_element
 459_evaluate_basis:_0 = 1.45197
 460_evaluate_basis:_1 = 2.05677
 461_evaluate_basis:_2 = -2.50873
-462_evaluate_basis_all = 1.45197 2.05677 -2.50873
+462_evaluate_basis_all = -2.50873 0 0
 463_evaluate_basis_derivatives_0_0 = 1.45197
 464_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258
 465_evaluate_basis_derivatives_0_2 = 0 0 0 0
 466_evaluate_basis_derivatives_1_0 = 2.05677
-467_evaluate_basis_derivatives_1_1 = -0.10917 2.29258
+467_evaluate_basis_derivatives_1_1 = -2.40175 0.436681
 468_evaluate_basis_derivatives_1_2 = 0 0 0 0
 469_evaluate_basis_derivatives_2_0 = -2.50873
-470_evaluate_basis_derivatives_2_1 = 0 0
+470_evaluate_basis_derivatives_2_1 = 2.29258 1.8559
 471_evaluate_basis_derivatives_2_2 = 0 0 0 0
-472_evaluate_basis_derivatives_all_0 = 1.45197 2.05677 -2.50873
-473_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 -0.10917 2.29258 0 0
-474_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+472_evaluate_basis_derivatives_all_0 = 0 0 0
+473_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0
+474_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 2.29246e-321 3.95253e-322 0 1.67982e-322
 475_evaluate_dof_0 = 0.306
 476_evaluate_dof_1 = 0.4256
 477_evaluate_dof_2 = 0.7644
-478_evaluate_dofs = 0.306 0.4256 0.7644
-479_interpolate_vertex_values = 0.306 0.4256 0.7644
+478_evaluate_dofs = 0 0 0
+479_interpolate_vertex_values = 0 0 0
 480_num_sub_elements = 0
 
 Testing finite_element
@@ -547,36 +547,36 @@ Testing finite_element
 489_evaluate_basis:_3 = 0 1.45197
 490_evaluate_basis:_4 = 0 2.05677
 491_evaluate_basis:_5 = 0 -2.50873
-492_evaluate_basis_all = 1.45197 0 2.05677 0 -2.50873 0 0 1.45197 0 2.05677 0 -2.50873
+492_evaluate_basis_all = 0 -2.50873 0 0 0 0 0 0 1.31018e-316 0.76 3.16202e-322 1.58101e-322
 493_evaluate_basis_derivatives_0_0 = 1.45197 0
 494_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258 0 0
 495_evaluate_basis_derivatives_0_2 = 0 0 0 0 0 0 0 0
 496_evaluate_basis_derivatives_1_0 = 2.05677 0
-497_evaluate_basis_derivatives_1_1 = -0.10917 2.29258 0 0
+497_evaluate_basis_derivatives_1_1 = -2.40175 0.436681 0 0
 498_evaluate_basis_derivatives_1_2 = 0 0 0 0 0 0 0 0
 499_evaluate_basis_derivatives_2_0 = -2.50873 0
-500_evaluate_basis_derivatives_2_1 = 0 0 0 0
+500_evaluate_basis_derivatives_2_1 = 2.29258 1.8559 0 0
 501_evaluate_basis_derivatives_2_2 = 0 0 0 0 0 0 0 0
 502_evaluate_basis_derivatives_3_0 = 0 1.45197
 503_evaluate_basis_derivatives_3_1 = 0 0 0.10917 -2.29258
 504_evaluate_basis_derivatives_3_2 = 0 0 0 0 0 0 0 0
 505_evaluate_basis_derivatives_4_0 = 0 2.05677
-506_evaluate_basis_derivatives_4_1 = 0 0 -0.10917 2.29258
+506_evaluate_basis_derivatives_4_1 = 0 0 -2.40175 0.436681
 507_evaluate_basis_derivatives_4_2 = 0 0 0 0 0 0 0 0
 508_evaluate_basis_derivatives_5_0 = 0 -2.50873
-509_evaluate_basis_derivatives_5_1 = 0 0 0 0
+509_evaluate_basis_derivatives_5_1 = 0 0 2.29258 1.8559
 510_evaluate_basis_derivatives_5_2 = 0 0 0 0 0 0 0 0
-511_evaluate_basis_derivatives_all_0 = 1.45197 0 2.05677 0 -2.50873 0 0 1.45197 0 2.05677 0 -2.50873
-512_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 0 0 -0.10917 2.29258 0 0 0 0 0 0 0 0 0.10917 -2.29258 0 0 -0.10917 2.29258 0 0 0 0
-513_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+511_evaluate_basis_derivatives_all_0 = 0 0 0 0 0 0 0 0 1.31018e-316 0.76 3.16202e-322 1.58101e-322
+512_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0 0 0 1.31018e-316 0.76 3.16202e-322 1.58101e-322 1.31017e-316 0.34 0 1.63042e-322 1.31016e-316 6.94833e-310 1.73911e-321 2.37152e-322 0 6.42285e-323 2.122e-314 5.8266e+252
+513_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 1.31018e-316 0.76 3.16202e-322 1.58101e-322 1.31017e-316 0.34 0 1.63042e-322 1.31016e-316 6.94833e-310 1.73911e-321 2.37152e-322 0 6.42285e-323 2.122e-314 5.8266e+252 2.30074e-312 1.63042e-322 6.94833e-310 1.31018e-316 2.13436e-321 2.37152e-322 0 7.41098e-323 2.122e-314 5.28559e+180 1.6408e-306 6.63239e-319 1.31014e-316 6.94833e-310 1.58101e-322 1.58101e-322 1.31019e-316 0.76 3.16202e-322 1.58101e-322 1.31019e-316 0.34 0.83 1.63042e-322
 514_evaluate_dof_0 = 0.306
 515_evaluate_dof_1 = 0.4256
 516_evaluate_dof_2 = 0.7644
 517_evaluate_dof_3 = 1.224
 518_evaluate_dof_4 = 1.7024
 519_evaluate_dof_5 = 3.0576
-520_evaluate_dofs = 0.306 0.4256 0.7644 1.224 1.7024 3.0576
-521_interpolate_vertex_values = 0.306 1.224 0.4256 1.7024 0.7644 3.0576
+520_evaluate_dofs = 0 0 0 0 0 0
+521_interpolate_vertex_values = 0 0 0 0 0 0
 522_num_sub_elements = 2
 
 Testing finite_element
@@ -588,24 +588,24 @@ Testing finite_element
 527_evaluate_basis:_0 = 1.45197
 528_evaluate_basis:_1 = 2.05677
 529_evaluate_basis:_2 = -2.50873
-530_evaluate_basis_all = 1.45197 2.05677 -2.50873
+530_evaluate_basis_all = -2.50873 6.94833e-310 1.31019e-316
 531_evaluate_basis_derivatives_0_0 = 1.45197
 532_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258
 533_evaluate_basis_derivatives_0_2 = 0 0 0 0
 534_evaluate_basis_derivatives_1_0 = 2.05677
-535_evaluate_basis_derivatives_1_1 = -0.10917 2.29258
+535_evaluate_basis_derivatives_1_1 = -2.40175 0.436681
 536_evaluate_basis_derivatives_1_2 = 0 0 0 0
 537_evaluate_basis_derivatives_2_0 = -2.50873
-538_evaluate_basis_derivatives_2_1 = 0 0
+538_evaluate_basis_derivatives_2_1 = 2.29258 1.8559
 539_evaluate_basis_derivatives_2_2 = 0 0 0 0
-540_evaluate_basis_derivatives_all_0 = 1.45197 2.05677 -2.50873
-541_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 -0.10917 2.29258 0 0
-542_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+540_evaluate_basis_derivatives_all_0 = 0 0 0
+541_evaluate_basis_derivatives_all_1 = 0 0 0 0 1.00113 4.25478
+542_evaluate_basis_derivatives_all_2 = 0 0 0 0 1.00113 4.25478 6.07747e+247 4.79244e-322 1.31019e-316 6.94833e-310 -4.45739 4.25478
 543_evaluate_dof_0 = 0.306
 544_evaluate_dof_1 = 0.4256
 545_evaluate_dof_2 = 0.7644
-546_evaluate_dofs = 0.306 0.4256 0.7644
-547_interpolate_vertex_values = 0.306 0.4256 0.7644
+546_evaluate_dofs = 0 0 0
+547_interpolate_vertex_values = 0 0 0
 548_num_sub_elements = 0
 
 Testing finite_element
@@ -617,24 +617,24 @@ Testing finite_element
 553_evaluate_basis:_0 = 1.45197
 554_evaluate_basis:_1 = 2.05677
 555_evaluate_basis:_2 = -2.50873
-556_evaluate_basis_all = 1.45197 2.05677 -2.50873
+556_evaluate_basis_all = -2.50873 0 0
 557_evaluate_basis_derivatives_0_0 = 1.45197
 558_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258
 559_evaluate_basis_derivatives_0_2 = 0 0 0 0
 560_evaluate_basis_derivatives_1_0 = 2.05677
-561_evaluate_basis_derivatives_1_1 = -0.10917 2.29258
+561_evaluate_basis_derivatives_1_1 = -2.40175 0.436681
 562_evaluate_basis_derivatives_1_2 = 0 0 0 0
 563_evaluate_basis_derivatives_2_0 = -2.50873
-564_evaluate_basis_derivatives_2_1 = 0 0
+564_evaluate_basis_derivatives_2_1 = 2.29258 1.8559
 565_evaluate_basis_derivatives_2_2 = 0 0 0 0
-566_evaluate_basis_derivatives_all_0 = 1.45197 2.05677 -2.50873
-567_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 -0.10917 2.29258 0 0
-568_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+566_evaluate_basis_derivatives_all_0 = 0 0 0
+567_evaluate_basis_derivatives_all_1 = 0 0 0 0 1.00113 4.25478
+568_evaluate_basis_derivatives_all_2 = 0 0 0 0 1.00113 4.25478 6.07747e+247 4.79244e-322 1.31019e-316 6.94833e-310 -4.45739 4.25478
 569_evaluate_dof_0 = 0.306
 570_evaluate_dof_1 = 0.4256
 571_evaluate_dof_2 = 0.7644
-572_evaluate_dofs = 0.306 0.4256 0.7644
-573_interpolate_vertex_values = 0.306 0.4256 0.7644
+572_evaluate_dofs = 0 0 0
+573_interpolate_vertex_values = 0 0 0
 574_num_sub_elements = 0
 
 Testing finite_element
@@ -650,36 +650,36 @@ Testing finite_element
 583_evaluate_basis:_3 = 0 1.45197
 584_evaluate_basis:_4 = 0 2.05677
 585_evaluate_basis:_5 = 0 -2.50873
-586_evaluate_basis_all = 1.45197 0 2.05677 0 -2.50873 0 0 1.45197 0 2.05677 0 -2.50873
+586_evaluate_basis_all = 0 -2.50873 0 0 0 0 0 0 1.31018e-316 0.76 3.16202e-322 1.58101e-322
 587_evaluate_basis_derivatives_0_0 = 1.45197 0
 588_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258 0 0
 589_evaluate_basis_derivatives_0_2 = 0 0 0 0 0 0 0 0
 590_evaluate_basis_derivatives_1_0 = 2.05677 0
-591_evaluate_basis_derivatives_1_1 = -0.10917 2.29258 0 0
+591_evaluate_basis_derivatives_1_1 = -2.40175 0.436681 0 0
 592_evaluate_basis_derivatives_1_2 = 0 0 0 0 0 0 0 0
 593_evaluate_basis_derivatives_2_0 = -2.50873 0
-594_evaluate_basis_derivatives_2_1 = 0 0 0 0
+594_evaluate_basis_derivatives_2_1 = 2.29258 1.8559 0 0
 595_evaluate_basis_derivatives_2_2 = 0 0 0 0 0 0 0 0
 596_evaluate_basis_derivatives_3_0 = 0 1.45197
 597_evaluate_basis_derivatives_3_1 = 0 0 0.10917 -2.29258
 598_evaluate_basis_derivatives_3_2 = 0 0 0 0 0 0 0 0
 599_evaluate_basis_derivatives_4_0 = 0 2.05677
-600_evaluate_basis_derivatives_4_1 = 0 0 -0.10917 2.29258
+600_evaluate_basis_derivatives_4_1 = 0 0 -2.40175 0.436681
 601_evaluate_basis_derivatives_4_2 = 0 0 0 0 0 0 0 0
 602_evaluate_basis_derivatives_5_0 = 0 -2.50873
-603_evaluate_basis_derivatives_5_1 = 0 0 0 0
+603_evaluate_basis_derivatives_5_1 = 0 0 2.29258 1.8559
 604_evaluate_basis_derivatives_5_2 = 0 0 0 0 0 0 0 0
-605_evaluate_basis_derivatives_all_0 = 1.45197 0 2.05677 0 -2.50873 0 0 1.45197 0 2.05677 0 -2.50873
-606_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 0 0 -0.10917 2.29258 0 0 0 0 0 0 0 0 0.10917 -2.29258 0 0 -0.10917 2.29258 0 0 0 0
-607_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+605_evaluate_basis_derivatives_all_0 = 0 0 0 0 0 0 0 0 1.31018e-316 0.76 3.16202e-322 1.58101e-322
+606_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0 0 0 1.31018e-316 0.76 3.16202e-322 1.58101e-322 1.31017e-316 0.34 0 1.63042e-322 1.31016e-316 6.94833e-310 1.73911e-321 2.37152e-322 0 6.42285e-323 2.122e-314 5.8266e+252
+607_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 1.31018e-316 0.76 3.16202e-322 1.58101e-322 1.31017e-316 0.34 0 1.63042e-322 1.31016e-316 6.94833e-310 1.73911e-321 2.37152e-322 0 6.42285e-323 2.122e-314 5.8266e+252 2.30074e-312 1.63042e-322 6.94833e-310 1.31018e-316 2.13436e-321 2.37152e-322 0 7.41098e-323 2.122e-314 5.28559e+180 1.6408e-306 6.63239e-319 1.31014e-316 6.94833e-310 1.58101e-322 1.58101e-322 1.31019e-316 0.76 3.16202e-322 1.58101e-322 1.31019e-316 0.34 0.83 1.63042e-322
 608_evaluate_dof_0 = 0.306
 609_evaluate_dof_1 = 0.4256
 610_evaluate_dof_2 = 0.7644
 611_evaluate_dof_3 = 1.224
 612_evaluate_dof_4 = 1.7024
 613_evaluate_dof_5 = 3.0576
-614_evaluate_dofs = 0.306 0.4256 0.7644 1.224 1.7024 3.0576
-615_interpolate_vertex_values = 0.306 1.224 0.4256 1.7024 0.7644 3.0576
+614_evaluate_dofs = 0 0 0 0 0 0
+615_interpolate_vertex_values = 0 0 0 0 0 0
 616_num_sub_elements = 2
 
 Testing finite_element
@@ -691,24 +691,24 @@ Testing finite_element
 621_evaluate_basis:_0 = 1.45197
 622_evaluate_basis:_1 = 2.05677
 623_evaluate_basis:_2 = -2.50873
-624_evaluate_basis_all = 1.45197 2.05677 -2.50873
+624_evaluate_basis_all = -2.50873 6.94833e-310 -4.45739
 625_evaluate_basis_derivatives_0_0 = 1.45197
 626_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258
 627_evaluate_basis_derivatives_0_2 = 0 0 0 0
 628_evaluate_basis_derivatives_1_0 = 2.05677
-629_evaluate_basis_derivatives_1_1 = -0.10917 2.29258
+629_evaluate_basis_derivatives_1_1 = -2.40175 0.436681
 630_evaluate_basis_derivatives_1_2 = 0 0 0 0
 631_evaluate_basis_derivatives_2_0 = -2.50873
-632_evaluate_basis_derivatives_2_1 = 0 0
+632_evaluate_basis_derivatives_2_1 = 2.29258 1.8559
 633_evaluate_basis_derivatives_2_2 = 0 0 0 0
-634_evaluate_basis_derivatives_all_0 = 1.45197 2.05677 -2.50873
-635_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 -0.10917 2.29258 0 0
-636_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+634_evaluate_basis_derivatives_all_0 = 0 0 0
+635_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 2.42092e-322
+636_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 2.42092e-322 1.31019e-316 6.94833e-310 0.810435 3.44435 2.13436e-321 2.37152e-322
 637_evaluate_dof_0 = 0.306
 638_evaluate_dof_1 = 0.4256
 639_evaluate_dof_2 = 0.7644
-640_evaluate_dofs = 0.306 0.4256 0.7644
-641_interpolate_vertex_values = 0.306 0.4256 0.7644
+640_evaluate_dofs = 0 0 0
+641_interpolate_vertex_values = 0 0 0
 642_num_sub_elements = 0
 
 Testing finite_element
@@ -720,50 +720,50 @@ Testing finite_element
 647_evaluate_basis:_0 = 1.45197
 648_evaluate_basis:_1 = 2.05677
 649_evaluate_basis:_2 = -2.50873
-650_evaluate_basis_all = 1.45197 2.05677 -2.50873
+650_evaluate_basis_all = -2.50873 0 0
 651_evaluate_basis_derivatives_0_0 = 1.45197
 652_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258
 653_evaluate_basis_derivatives_0_2 = 0 0 0 0
 654_evaluate_basis_derivatives_1_0 = 2.05677
-655_evaluate_basis_derivatives_1_1 = -0.10917 2.29258
+655_evaluate_basis_derivatives_1_1 = -2.40175 0.436681
 656_evaluate_basis_derivatives_1_2 = 0 0 0 0
 657_evaluate_basis_derivatives_2_0 = -2.50873
-658_evaluate_basis_derivatives_2_1 = 0 0
+658_evaluate_basis_derivatives_2_1 = 2.29258 1.8559
 659_evaluate_basis_derivatives_2_2 = 0 0 0 0
-660_evaluate_basis_derivatives_all_0 = 1.45197 2.05677 -2.50873
-661_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 -0.10917 2.29258 0 0
-662_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+660_evaluate_basis_derivatives_all_0 = 0 0 0
+661_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 2.42092e-322
+662_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 2.42092e-322 1.31019e-316 6.94833e-310 0.810435 3.44435 2.13436e-321 2.37152e-322
 663_evaluate_dof_0 = 0.306
 664_evaluate_dof_1 = 0.4256
 665_evaluate_dof_2 = 0.7644
-666_evaluate_dofs = 0.306 0.4256 0.7644
-667_interpolate_vertex_values = 0.306 0.4256 0.7644
+666_evaluate_dofs = 0 0 0
+667_interpolate_vertex_values = 0 0 0
 668_num_sub_elements = 0
 
 Testing dof_map
 ---------------
-669_signature = FFC dofmap for VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2)
+669_signature = FFC dof map for VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2)
 670_needs_mesh_entities_0 = 1
 671_needs_mesh_entities_1 = 0
 672_needs_mesh_entities_2 = 0
 673_init_mesh = 0
 674_init_cell = not used by FFC
 675_init_cell_finalize = not used by FFC
-676_global_dimension = 20004
+676_global_dimension = 20002
 677_local_dimension = 6
 678_max_local_dimension = 6
 679_geometric_dimension = 2
 680_num_facet_dofs = 4
-681_num_entity_dofs_0 = 2
+681_num_entity_dofs_0 = 0
 682_num_entity_dofs_1 = 0
 683_num_entity_dofs_2 = 0
 684_tabulate_dofs = 0 0 0 10001 10001 10001
 685_tabulate_dofs_0 = 1 2 4 5
 686_tabulate_dofs_1 = 0 2 3 5
 687_tabulate_dofs_2 = 0 1 3 4
-688_tabulate_entity_dofs_0_0 = 0 3
-689_tabulate_entity_dofs_0_1 = 1 4
-690_tabulate_entity_dofs_0_2 = 2 5
+688_tabulate_entity_dofs_0_0 =
+689_tabulate_entity_dofs_0_1 =
+690_tabulate_entity_dofs_0_2 =
 691_tabulate_entity_dofs_1_0 =
 692_tabulate_entity_dofs_1_1 =
 693_tabulate_entity_dofs_1_2 =
@@ -778,7 +778,7 @@ Testing dof_map
 
 Testing dof_map
 ---------------
-702_signature = FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
+702_signature = FFC dof map for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
 703_needs_mesh_entities_0 = 1
 704_needs_mesh_entities_1 = 0
 705_needs_mesh_entities_2 = 0
@@ -790,16 +790,16 @@ Testing dof_map
 711_max_local_dimension = 3
 712_geometric_dimension = 2
 713_num_facet_dofs = 2
-714_num_entity_dofs_0 = 1
+714_num_entity_dofs_0 = 0
 715_num_entity_dofs_1 = 0
 716_num_entity_dofs_2 = 0
 717_tabulate_dofs = 0 0 0
 718_tabulate_dofs_0 = 1 2
 719_tabulate_dofs_1 = 0 2
 720_tabulate_dofs_2 = 0 1
-721_tabulate_entity_dofs_0_0 = 0
-722_tabulate_entity_dofs_0_1 = 1
-723_tabulate_entity_dofs_0_2 = 2
+721_tabulate_entity_dofs_0_0 =
+722_tabulate_entity_dofs_0_1 =
+723_tabulate_entity_dofs_0_2 =
 724_tabulate_entity_dofs_1_0 =
 725_tabulate_entity_dofs_1_1 =
 726_tabulate_entity_dofs_1_2 =
@@ -811,7 +811,7 @@ Testing dof_map
 
 Testing dof_map
 ---------------
-732_signature = FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
+732_signature = FFC dof map for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
 733_needs_mesh_entities_0 = 1
 734_needs_mesh_entities_1 = 0
 735_needs_mesh_entities_2 = 0
@@ -823,16 +823,16 @@ Testing dof_map
 741_max_local_dimension = 3
 742_geometric_dimension = 2
 743_num_facet_dofs = 2
-744_num_entity_dofs_0 = 1
+744_num_entity_dofs_0 = 0
 745_num_entity_dofs_1 = 0
 746_num_entity_dofs_2 = 0
 747_tabulate_dofs = 0 0 0
 748_tabulate_dofs_0 = 1 2
 749_tabulate_dofs_1 = 0 2
 750_tabulate_dofs_2 = 0 1
-751_tabulate_entity_dofs_0_0 = 0
-752_tabulate_entity_dofs_0_1 = 1
-753_tabulate_entity_dofs_0_2 = 2
+751_tabulate_entity_dofs_0_0 =
+752_tabulate_entity_dofs_0_1 =
+753_tabulate_entity_dofs_0_2 =
 754_tabulate_entity_dofs_1_0 =
 755_tabulate_entity_dofs_1_1 =
 756_tabulate_entity_dofs_1_2 =
@@ -844,28 +844,28 @@ Testing dof_map
 
 Testing dof_map
 ---------------
-762_signature = FFC dofmap for VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2)
+762_signature = FFC dof map for VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2)
 763_needs_mesh_entities_0 = 1
 764_needs_mesh_entities_1 = 0
 765_needs_mesh_entities_2 = 0
 766_init_mesh = 0
 767_init_cell = not used by FFC
 768_init_cell_finalize = not used by FFC
-769_global_dimension = 20004
+769_global_dimension = 20002
 770_local_dimension = 6
 771_max_local_dimension = 6
 772_geometric_dimension = 2
 773_num_facet_dofs = 4
-774_num_entity_dofs_0 = 2
+774_num_entity_dofs_0 = 0
 775_num_entity_dofs_1 = 0
 776_num_entity_dofs_2 = 0
 777_tabulate_dofs = 0 0 0 10001 10001 10001
 778_tabulate_dofs_0 = 1 2 4 5
 779_tabulate_dofs_1 = 0 2 3 5
 780_tabulate_dofs_2 = 0 1 3 4
-781_tabulate_entity_dofs_0_0 = 0 3
-782_tabulate_entity_dofs_0_1 = 1 4
-783_tabulate_entity_dofs_0_2 = 2 5
+781_tabulate_entity_dofs_0_0 =
+782_tabulate_entity_dofs_0_1 =
+783_tabulate_entity_dofs_0_2 =
 784_tabulate_entity_dofs_1_0 =
 785_tabulate_entity_dofs_1_1 =
 786_tabulate_entity_dofs_1_2 =
@@ -880,7 +880,7 @@ Testing dof_map
 
 Testing dof_map
 ---------------
-795_signature = FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
+795_signature = FFC dof map for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
 796_needs_mesh_entities_0 = 1
 797_needs_mesh_entities_1 = 0
 798_needs_mesh_entities_2 = 0
@@ -892,16 +892,16 @@ Testing dof_map
 804_max_local_dimension = 3
 805_geometric_dimension = 2
 806_num_facet_dofs = 2
-807_num_entity_dofs_0 = 1
+807_num_entity_dofs_0 = 0
 808_num_entity_dofs_1 = 0
 809_num_entity_dofs_2 = 0
 810_tabulate_dofs = 0 0 0
 811_tabulate_dofs_0 = 1 2
 812_tabulate_dofs_1 = 0 2
 813_tabulate_dofs_2 = 0 1
-814_tabulate_entity_dofs_0_0 = 0
-815_tabulate_entity_dofs_0_1 = 1
-816_tabulate_entity_dofs_0_2 = 2
+814_tabulate_entity_dofs_0_0 =
+815_tabulate_entity_dofs_0_1 =
+816_tabulate_entity_dofs_0_2 =
 817_tabulate_entity_dofs_1_0 =
 818_tabulate_entity_dofs_1_1 =
 819_tabulate_entity_dofs_1_2 =
@@ -913,7 +913,7 @@ Testing dof_map
 
 Testing dof_map
 ---------------
-825_signature = FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
+825_signature = FFC dof map for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
 826_needs_mesh_entities_0 = 1
 827_needs_mesh_entities_1 = 0
 828_needs_mesh_entities_2 = 0
@@ -925,16 +925,16 @@ Testing dof_map
 834_max_local_dimension = 3
 835_geometric_dimension = 2
 836_num_facet_dofs = 2
-837_num_entity_dofs_0 = 1
+837_num_entity_dofs_0 = 0
 838_num_entity_dofs_1 = 0
 839_num_entity_dofs_2 = 0
 840_tabulate_dofs = 0 0 0
 841_tabulate_dofs_0 = 1 2
 842_tabulate_dofs_1 = 0 2
 843_tabulate_dofs_2 = 0 1
-844_tabulate_entity_dofs_0_0 = 0
-845_tabulate_entity_dofs_0_1 = 1
-846_tabulate_entity_dofs_0_2 = 2
+844_tabulate_entity_dofs_0_0 =
+845_tabulate_entity_dofs_0_1 =
+846_tabulate_entity_dofs_0_2 =
 847_tabulate_entity_dofs_1_0 =
 848_tabulate_entity_dofs_1_1 =
 849_tabulate_entity_dofs_1_2 =
@@ -946,28 +946,28 @@ Testing dof_map
 
 Testing dof_map
 ---------------
-855_signature = FFC dofmap for VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2)
+855_signature = FFC dof map for VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2)
 856_needs_mesh_entities_0 = 1
 857_needs_mesh_entities_1 = 0
 858_needs_mesh_entities_2 = 0
 859_init_mesh = 0
 860_init_cell = not used by FFC
 861_init_cell_finalize = not used by FFC
-862_global_dimension = 20004
+862_global_dimension = 20002
 863_local_dimension = 6
 864_max_local_dimension = 6
 865_geometric_dimension = 2
 866_num_facet_dofs = 4
-867_num_entity_dofs_0 = 2
+867_num_entity_dofs_0 = 0
 868_num_entity_dofs_1 = 0
 869_num_entity_dofs_2 = 0
 870_tabulate_dofs = 0 0 0 10001 10001 10001
 871_tabulate_dofs_0 = 1 2 4 5
 872_tabulate_dofs_1 = 0 2 3 5
 873_tabulate_dofs_2 = 0 1 3 4
-874_tabulate_entity_dofs_0_0 = 0 3
-875_tabulate_entity_dofs_0_1 = 1 4
-876_tabulate_entity_dofs_0_2 = 2 5
+874_tabulate_entity_dofs_0_0 =
+875_tabulate_entity_dofs_0_1 =
+876_tabulate_entity_dofs_0_2 =
 877_tabulate_entity_dofs_1_0 =
 878_tabulate_entity_dofs_1_1 =
 879_tabulate_entity_dofs_1_2 =
@@ -982,7 +982,7 @@ Testing dof_map
 
 Testing dof_map
 ---------------
-888_signature = FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
+888_signature = FFC dof map for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
 889_needs_mesh_entities_0 = 1
 890_needs_mesh_entities_1 = 0
 891_needs_mesh_entities_2 = 0
@@ -994,16 +994,16 @@ Testing dof_map
 897_max_local_dimension = 3
 898_geometric_dimension = 2
 899_num_facet_dofs = 2
-900_num_entity_dofs_0 = 1
+900_num_entity_dofs_0 = 0
 901_num_entity_dofs_1 = 0
 902_num_entity_dofs_2 = 0
 903_tabulate_dofs = 0 0 0
 904_tabulate_dofs_0 = 1 2
 905_tabulate_dofs_1 = 0 2
 906_tabulate_dofs_2 = 0 1
-907_tabulate_entity_dofs_0_0 = 0
-908_tabulate_entity_dofs_0_1 = 1
-909_tabulate_entity_dofs_0_2 = 2
+907_tabulate_entity_dofs_0_0 =
+908_tabulate_entity_dofs_0_1 =
+909_tabulate_entity_dofs_0_2 =
 910_tabulate_entity_dofs_1_0 =
 911_tabulate_entity_dofs_1_1 =
 912_tabulate_entity_dofs_1_2 =
@@ -1015,7 +1015,7 @@ Testing dof_map
 
 Testing dof_map
 ---------------
-918_signature = FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
+918_signature = FFC dof map for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)
 919_needs_mesh_entities_0 = 1
 920_needs_mesh_entities_1 = 0
 921_needs_mesh_entities_2 = 0
@@ -1027,16 +1027,16 @@ Testing dof_map
 927_max_local_dimension = 3
 928_geometric_dimension = 2
 929_num_facet_dofs = 2
-930_num_entity_dofs_0 = 1
+930_num_entity_dofs_0 = 0
 931_num_entity_dofs_1 = 0
 932_num_entity_dofs_2 = 0
 933_tabulate_dofs = 0 0 0
 934_tabulate_dofs_0 = 1 2
 935_tabulate_dofs_1 = 0 2
 936_tabulate_dofs_2 = 0 1
-937_tabulate_entity_dofs_0_0 = 0
-938_tabulate_entity_dofs_0_1 = 1
-939_tabulate_entity_dofs_0_2 = 2
+937_tabulate_entity_dofs_0_0 =
+938_tabulate_entity_dofs_0_1 =
+939_tabulate_entity_dofs_0_2 =
 940_tabulate_entity_dofs_1_0 =
 941_tabulate_entity_dofs_1_1 =
 942_tabulate_entity_dofs_1_2 =
@@ -1048,10 +1048,10 @@ Testing dof_map
 
 Testing cell_integral
 ---------------------
-948_tabulate_tensor = 0.00534334 0.00610667 0.00687 0.0145033 0.0152667 0.01603
+948_tabulate_tensor = 0.00534333 0.00610667 0.00687 0.0145033 0.0152667 0.01603
 
 Testing exterior_facet_integral
 -------------------------------
-949_tabulate_tensor_0 = 0 0.0840952 0 0 0.210238 0
-950_tabulate_tensor_1 = 0.0447214 0 0 0.178885 0 0
-951_tabulate_tensor_2 = 0.054037 0 0 0.216148 0 0
+949_tabulate_tensor_0 = 0 0.098111 0.112127 0 0.224254 0.23827
+950_tabulate_tensor_1 = 0.0745356 0 0.10435 0.2087 0 0.238514
+951_tabulate_tensor_2 = 0.0720494 0.0900617 0 0.23416 0.252173 0
