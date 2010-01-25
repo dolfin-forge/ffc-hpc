@@ -129,10 +129,10 @@ public:
     double n0 = 0;
     double n1 = 0;
     double n2 = 0;
-    double f1 = 0.5*(2 + y + z + 2*x );
-    double f2 = 0.25*(y + z )*(y + z );
-    double f3 = 0.5*(1 + z + 2*y );
-    double f4 = 0.5*(1  - z);
+    double f1 = 0.5*(2 + y + z + 2*x);
+    double f2 = 0.25*(y + z)*(y + z);
+    double f3 = 0.5*(1 + z + 2*y);
+    double f4 = 0.5*(1 - z);
     double f5 = f4*f4;
     
       // Compute basisvalues
@@ -140,27 +140,27 @@ public:
     basisvalues[1] = f1;
       for (unsigned int r = 0; r < 1; r++)
       {
-        idx1 = (2*1 + (1 + r )*(2 + r )*(3 + r )/6 );
-        idx2 = r*(1 + r )*(2 + r )/6 ;
-        basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y ) + (2 + z + 3*y )/2 );
+        idx1 = (2*1 + (1 + r)*(2 + r)*(3 + r)/6);
+        idx2 = r*(1 + r)*(2 + r)/6;
+        basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y) + (2 + z + 3*y)/2);
       }// end loop over 'r'
       for (unsigned int r = 0; r < 1; r++)
       {
-        for (unsigned int s = 0; s < (1  - r); s++)
+        for (unsigned int s = 0; s < (1 - r); s++)
         {
-          idx1 = (1 + (1 + r + s )*(2 + r + s )*(3 + r + s )/6 + (1 + s )*(2 + s )*(2 + s )/2 );
-          idx2 = ((1 + r + s )*(r + s )*(2 + r + s )/6 + s*(1 + s )*(1 + s )/2 );
-          basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s ) );
+          idx1 = (1 + (1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
+          idx2 = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
+          basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
-        for (unsigned int s = 0; s < (2  - r); s++)
+        for (unsigned int s = 0; s < (2 - r); s++)
         {
-          for (unsigned int t = 0; t < (2  - r - s); t++)
+          for (unsigned int t = 0; t < (2 - r - s); t++)
           {
-            idx1 = (t + (1 + r + s + t )*(r + s + t )*(2 + r + s + t )/6 + (1 + s + t )*(s + t )*(1 + s + t )/2 );
-            basisvalues[idx1] *= std::sqrt((0.5 + r )*(1 + r + s )*(1.5 + r + s + t ));
+            idx1 = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
+            basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s)*(1.5 + r + s + t));
           }// end loop over 't'
         }// end loop over 's'
       }// end loop over 'r'
@@ -194,10 +194,10 @@ public:
     double n0 = 0;
     double n1 = 0;
     double n2 = 0;
-    double f1 = 0.5*(2 + y + z + 2*x );
-    double f2 = 0.25*(y + z )*(y + z );
-    double f3 = 0.5*(1 + z + 2*y );
-    double f4 = 0.5*(1  - z);
+    double f1 = 0.5*(2 + y + z + 2*x);
+    double f2 = 0.25*(y + z)*(y + z);
+    double f3 = 0.5*(1 + z + 2*y);
+    double f4 = 0.5*(1 - z);
     double f5 = f4*f4;
     
       // Compute basisvalues
@@ -205,27 +205,27 @@ public:
     basisvalues[1] = f1;
       for (unsigned int r = 0; r < 1; r++)
       {
-        idx1 = (2*1 + (1 + r )*(2 + r )*(3 + r )/6 );
-        idx2 = r*(1 + r )*(2 + r )/6 ;
-        basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y ) + (2 + z + 3*y )/2 );
+        idx1 = (2*1 + (1 + r)*(2 + r)*(3 + r)/6);
+        idx2 = r*(1 + r)*(2 + r)/6;
+        basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y) + (2 + z + 3*y)/2);
       }// end loop over 'r'
       for (unsigned int r = 0; r < 1; r++)
       {
-        for (unsigned int s = 0; s < (1  - r); s++)
+        for (unsigned int s = 0; s < (1 - r); s++)
         {
-          idx1 = (1 + (1 + r + s )*(2 + r + s )*(3 + r + s )/6 + (1 + s )*(2 + s )*(2 + s )/2 );
-          idx2 = ((1 + r + s )*(r + s )*(2 + r + s )/6 + s*(1 + s )*(1 + s )/2 );
-          basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s ) );
+          idx1 = (1 + (1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
+          idx2 = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
+          basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
-        for (unsigned int s = 0; s < (2  - r); s++)
+        for (unsigned int s = 0; s < (2 - r); s++)
         {
-          for (unsigned int t = 0; t < (2  - r - s); t++)
+          for (unsigned int t = 0; t < (2 - r - s); t++)
           {
-            idx1 = (t + (1 + r + s + t )*(r + s + t )*(2 + r + s + t )/6 + (1 + s + t )*(s + t )*(1 + s + t )/2 );
-            basisvalues[idx1] *= std::sqrt((0.5 + r )*(1 + r + s )*(1.5 + r + s + t ));
+            idx1 = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
+            basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s)*(1.5 + r + s + t));
           }// end loop over 't'
         }// end loop over 's'
       }// end loop over 'r'
@@ -255,34 +255,34 @@ public:
       // Declare helper variables
     unsigned int idx1 = 0;
     unsigned int idx2 = 0;
-    double f1 = 0.5*(2 + y + z + 2*x );
+    double f1 = 0.5*(2 + y + z + 2*x);
     
       // Compute basisvalues
     basisvalues[0] = 1;
     basisvalues[1] = f1;
       for (unsigned int r = 0; r < 1; r++)
       {
-        idx1 = (2*1 + (1 + r )*(2 + r )*(3 + r )/6 );
-        idx2 = r*(1 + r )*(2 + r )/6 ;
-        basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y ) + (2 + z + 3*y )/2 );
+        idx1 = (2*1 + (1 + r)*(2 + r)*(3 + r)/6);
+        idx2 = r*(1 + r)*(2 + r)/6;
+        basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y) + (2 + z + 3*y)/2);
       }// end loop over 'r'
       for (unsigned int r = 0; r < 1; r++)
       {
-        for (unsigned int s = 0; s < (1  - r); s++)
+        for (unsigned int s = 0; s < (1 - r); s++)
         {
-          idx1 = (1 + (1 + r + s )*(2 + r + s )*(3 + r + s )/6 + (1 + s )*(2 + s )*(2 + s )/2 );
-          idx2 = ((1 + r + s )*(r + s )*(2 + r + s )/6 + s*(1 + s )*(1 + s )/2 );
-          basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s ) );
+          idx1 = (1 + (1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
+          idx2 = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
+          basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
-        for (unsigned int s = 0; s < (2  - r); s++)
+        for (unsigned int s = 0; s < (2 - r); s++)
         {
-          for (unsigned int t = 0; t < (2  - r - s); t++)
+          for (unsigned int t = 0; t < (2 - r - s); t++)
           {
-            idx1 = (t + (1 + r + s + t )*(r + s + t )*(2 + r + s + t )/6 + (1 + s + t )*(s + t )*(1 + s + t )/2 );
-            basisvalues[idx1] *= std::sqrt((0.5 + r )*(1 + r + s )*(1.5 + r + s + t ));
+            idx1 = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
+            basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s)*(1.5 + r + s + t));
           }// end loop over 't'
         }// end loop over 's'
       }// end loop over 'r'
@@ -457,10 +457,10 @@ public:
     double n0 = 0;
     double n1 = 0;
     double n2 = 0;
-    double f1 = 0.5*(2 + y + z + 2*x );
-    double f2 = 0.25*(y + z )*(y + z );
-    double f3 = 0.5*(1 + z + 2*y );
-    double f4 = 0.5*(1  - z);
+    double f1 = 0.5*(2 + y + z + 2*x);
+    double f2 = 0.25*(y + z)*(y + z);
+    double f3 = 0.5*(1 + z + 2*y);
+    double f4 = 0.5*(1 - z);
     double f5 = f4*f4;
     
       // Compute basisvalues
@@ -468,27 +468,27 @@ public:
     basisvalues[1] = f1;
       for (unsigned int r = 0; r < 1; r++)
       {
-        idx1 = (2*1 + (1 + r )*(2 + r )*(3 + r )/6 );
-        idx2 = r*(1 + r )*(2 + r )/6 ;
-        basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y ) + (2 + z + 3*y )/2 );
+        idx1 = (2*1 + (1 + r)*(2 + r)*(3 + r)/6);
+        idx2 = r*(1 + r)*(2 + r)/6;
+        basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y) + (2 + z + 3*y)/2);
       }// end loop over 'r'
       for (unsigned int r = 0; r < 1; r++)
       {
-        for (unsigned int s = 0; s < (1  - r); s++)
+        for (unsigned int s = 0; s < (1 - r); s++)
         {
-          idx1 = (1 + (1 + r + s )*(2 + r + s )*(3 + r + s )/6 + (1 + s )*(2 + s )*(2 + s )/2 );
-          idx2 = ((1 + r + s )*(r + s )*(2 + r + s )/6 + s*(1 + s )*(1 + s )/2 );
-          basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s ) );
+          idx1 = (1 + (1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
+          idx2 = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
+          basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
-        for (unsigned int s = 0; s < (2  - r); s++)
+        for (unsigned int s = 0; s < (2 - r); s++)
         {
-          for (unsigned int t = 0; t < (2  - r - s); t++)
+          for (unsigned int t = 0; t < (2 - r - s); t++)
           {
-            idx1 = (t + (1 + r + s + t )*(r + s + t )*(2 + r + s + t )/6 + (1 + s + t )*(s + t )*(1 + s + t )/2 );
-            basisvalues[idx1] *= std::sqrt((0.5 + r )*(1 + r + s )*(1.5 + r + s + t ));
+            idx1 = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
+            basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s)*(1.5 + r + s + t));
           }// end loop over 't'
         }// end loop over 's'
       }// end loop over 'r'
@@ -655,10 +655,10 @@ public:
     double n0 = 0;
     double n1 = 0;
     double n2 = 0;
-    double f1 = 0.5*(2 + y + z + 2*x );
-    double f2 = 0.25*(y + z )*(y + z );
-    double f3 = 0.5*(1 + z + 2*y );
-    double f4 = 0.5*(1  - z);
+    double f1 = 0.5*(2 + y + z + 2*x);
+    double f2 = 0.25*(y + z)*(y + z);
+    double f3 = 0.5*(1 + z + 2*y);
+    double f4 = 0.5*(1 - z);
     double f5 = f4*f4;
     
       // Compute basisvalues
@@ -666,27 +666,27 @@ public:
     basisvalues[1] = f1;
       for (unsigned int r = 0; r < 1; r++)
       {
-        idx1 = (2*1 + (1 + r )*(2 + r )*(3 + r )/6 );
-        idx2 = r*(1 + r )*(2 + r )/6 ;
-        basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y ) + (2 + z + 3*y )/2 );
+        idx1 = (2*1 + (1 + r)*(2 + r)*(3 + r)/6);
+        idx2 = r*(1 + r)*(2 + r)/6;
+        basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y) + (2 + z + 3*y)/2);
       }// end loop over 'r'
       for (unsigned int r = 0; r < 1; r++)
       {
-        for (unsigned int s = 0; s < (1  - r); s++)
+        for (unsigned int s = 0; s < (1 - r); s++)
         {
-          idx1 = (1 + (1 + r + s )*(2 + r + s )*(3 + r + s )/6 + (1 + s )*(2 + s )*(2 + s )/2 );
-          idx2 = ((1 + r + s )*(r + s )*(2 + r + s )/6 + s*(1 + s )*(1 + s )/2 );
-          basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s ) );
+          idx1 = (1 + (1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
+          idx2 = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
+          basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
-        for (unsigned int s = 0; s < (2  - r); s++)
+        for (unsigned int s = 0; s < (2 - r); s++)
         {
-          for (unsigned int t = 0; t < (2  - r - s); t++)
+          for (unsigned int t = 0; t < (2 - r - s); t++)
           {
-            idx1 = (t + (1 + r + s + t )*(r + s + t )*(2 + r + s + t )/6 + (1 + s + t )*(s + t )*(1 + s + t )/2 );
-            basisvalues[idx1] *= std::sqrt((0.5 + r )*(1 + r + s )*(1.5 + r + s + t ));
+            idx1 = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
+            basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s)*(1.5 + r + s + t));
           }// end loop over 't'
         }// end loop over 's'
       }// end loop over 'r'
@@ -849,34 +849,34 @@ public:
       // Declare helper variables
     unsigned int idx1 = 0;
     unsigned int idx2 = 0;
-    double f1 = 0.5*(2 + y + z + 2*x );
+    double f1 = 0.5*(2 + y + z + 2*x);
     
       // Compute basisvalues
     basisvalues[0] = 1;
     basisvalues[1] = f1;
       for (unsigned int r = 0; r < 1; r++)
       {
-        idx1 = (2*1 + (1 + r )*(2 + r )*(3 + r )/6 );
-        idx2 = r*(1 + r )*(2 + r )/6 ;
-        basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y ) + (2 + z + 3*y )/2 );
+        idx1 = (2*1 + (1 + r)*(2 + r)*(3 + r)/6);
+        idx2 = r*(1 + r)*(2 + r)/6;
+        basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y) + (2 + z + 3*y)/2);
       }// end loop over 'r'
       for (unsigned int r = 0; r < 1; r++)
       {
-        for (unsigned int s = 0; s < (1  - r); s++)
+        for (unsigned int s = 0; s < (1 - r); s++)
         {
-          idx1 = (1 + (1 + r + s )*(2 + r + s )*(3 + r + s )/6 + (1 + s )*(2 + s )*(2 + s )/2 );
-          idx2 = ((1 + r + s )*(r + s )*(2 + r + s )/6 + s*(1 + s )*(1 + s )/2 );
-          basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s ) );
+          idx1 = (1 + (1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
+          idx2 = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
+          basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
-        for (unsigned int s = 0; s < (2  - r); s++)
+        for (unsigned int s = 0; s < (2 - r); s++)
         {
-          for (unsigned int t = 0; t < (2  - r - s); t++)
+          for (unsigned int t = 0; t < (2 - r - s); t++)
           {
-            idx1 = (t + (1 + r + s + t )*(r + s + t )*(2 + r + s + t )/6 + (1 + s + t )*(s + t )*(1 + s + t )/2 );
-            basisvalues[idx1] *= std::sqrt((0.5 + r )*(1 + r + s )*(1.5 + r + s + t ));
+            idx1 = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
+            basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s)*(1.5 + r + s + t));
           }// end loop over 't'
         }// end loop over 's'
       }// end loop over 'r'
@@ -1076,12 +1076,9 @@ public:
     double y[3];
     
     const double * const * x = c.coordinates;
-    
-    // Evaluate degree of freedom of function
     switch (i)
     {
     case 0:
-      
       y[0] = x[0][0];
       y[1] = x[0][1];
       y[2] = x[0][2];
@@ -1089,7 +1086,6 @@ public:
       return vals[0];
       break;
     case 1:
-      
       y[0] = x[1][0];
       y[1] = x[1][1];
       y[2] = x[1][2];
@@ -1097,7 +1093,6 @@ public:
       return vals[0];
       break;
     case 2:
-      
       y[0] = x[2][0];
       y[1] = x[2][1];
       y[2] = x[2][2];
@@ -1105,7 +1100,6 @@ public:
       return vals[0];
       break;
     case 3:
-      
       y[0] = x[3][0];
       y[1] = x[3][1];
       y[2] = x[3][2];
@@ -1113,68 +1107,60 @@ public:
       return vals[0];
       break;
     case 4:
-      
       y[0] = x[0][0];
       y[1] = x[0][1];
       y[2] = x[0][2];
       f.evaluate(vals, y, c);
-      return vals[0];
+      return vals[1];
       break;
     case 5:
-      
       y[0] = x[1][0];
       y[1] = x[1][1];
       y[2] = x[1][2];
       f.evaluate(vals, y, c);
-      return vals[0];
+      return vals[1];
       break;
     case 6:
-      
       y[0] = x[2][0];
       y[1] = x[2][1];
       y[2] = x[2][2];
       f.evaluate(vals, y, c);
-      return vals[0];
+      return vals[1];
       break;
     case 7:
-      
       y[0] = x[3][0];
       y[1] = x[3][1];
       y[2] = x[3][2];
       f.evaluate(vals, y, c);
-      return vals[0];
+      return vals[1];
       break;
     case 8:
-      
       y[0] = x[0][0];
       y[1] = x[0][1];
       y[2] = x[0][2];
       f.evaluate(vals, y, c);
-      return vals[0];
+      return vals[2];
       break;
     case 9:
-      
       y[0] = x[1][0];
       y[1] = x[1][1];
       y[2] = x[1][2];
       f.evaluate(vals, y, c);
-      return vals[0];
+      return vals[2];
       break;
     case 10:
-      
       y[0] = x[2][0];
       y[1] = x[2][1];
       y[2] = x[2][2];
       f.evaluate(vals, y, c);
-      return vals[0];
+      return vals[2];
       break;
     case 11:
-      
       y[0] = x[3][0];
       y[1] = x[3][1];
       y[2] = x[3][2];
       f.evaluate(vals, y, c);
-      return vals[0];
+      return vals[2];
       break;
     }
     
@@ -1193,80 +1179,66 @@ public:
     double y[3];
     
     const double * const * x = c.coordinates;
-    
-    // Evaluate all degrees of freedom
-    
     y[0] = x[0][0];
     y[1] = x[0][1];
     y[2] = x[0][2];
     f.evaluate(vals, y, c);
     values[0] = vals[0];
-    
     y[0] = x[1][0];
     y[1] = x[1][1];
     y[2] = x[1][2];
     f.evaluate(vals, y, c);
     values[1] = vals[0];
-    
     y[0] = x[2][0];
     y[1] = x[2][1];
     y[2] = x[2][2];
     f.evaluate(vals, y, c);
     values[2] = vals[0];
-    
     y[0] = x[3][0];
     y[1] = x[3][1];
     y[2] = x[3][2];
     f.evaluate(vals, y, c);
     values[3] = vals[0];
-    
     y[0] = x[0][0];
     y[1] = x[0][1];
     y[2] = x[0][2];
     f.evaluate(vals, y, c);
-    values[4] = vals[0];
-    
+    values[4] = vals[1];
     y[0] = x[1][0];
     y[1] = x[1][1];
     y[2] = x[1][2];
     f.evaluate(vals, y, c);
-    values[5] = vals[0];
-    
+    values[5] = vals[1];
     y[0] = x[2][0];
     y[1] = x[2][1];
     y[2] = x[2][2];
     f.evaluate(vals, y, c);
-    values[6] = vals[0];
-    
+    values[6] = vals[1];
     y[0] = x[3][0];
     y[1] = x[3][1];
     y[2] = x[3][2];
     f.evaluate(vals, y, c);
-    values[7] = vals[0];
-    
+    values[7] = vals[1];
     y[0] = x[0][0];
     y[1] = x[0][1];
     y[2] = x[0][2];
     f.evaluate(vals, y, c);
-    values[8] = vals[0];
-    
+    values[8] = vals[2];
     y[0] = x[1][0];
     y[1] = x[1][1];
     y[2] = x[1][2];
     f.evaluate(vals, y, c);
-    values[9] = vals[0];
-    
+    values[9] = vals[2];
     y[0] = x[2][0];
     y[1] = x[2][1];
     y[2] = x[2][2];
     f.evaluate(vals, y, c);
-    values[10] = vals[0];
-    
+    values[10] = vals[2];
     y[0] = x[3][0];
     y[1] = x[3][1];
     y[2] = x[3][2];
     f.evaluate(vals, y, c);
-    values[11] = vals[0];
+    values[11] = vals[2];
   }
 
   /// Interpolate vertex values from dof values
@@ -1434,34 +1406,34 @@ public:
     // Declare helper variables
     unsigned int idx1 = 0;
     unsigned int idx2 = 0;
-    double f1 = 0.5*(2 + y + z + 2*x );
+    double f1 = 0.5*(2 + y + z + 2*x);
     
     // Compute basisvalues
     basisvalues[0] = 1;
     basisvalues[1] = f1;
     for (unsigned int r = 0; r < 1; r++)
     {
-      idx1 = (2*1 + (1 + r )*(2 + r )*(3 + r )/6 );
-      idx2 = r*(1 + r )*(2 + r )/6 ;
-      basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y ) + (2 + z + 3*y )/2 );
+      idx1 = (2*1 + (1 + r)*(2 + r)*(3 + r)/6);
+      idx2 = r*(1 + r)*(2 + r)/6;
+      basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y) + (2 + z + 3*y)/2);
     }// end loop over 'r'
     for (unsigned int r = 0; r < 1; r++)
     {
-      for (unsigned int s = 0; s < (1  - r); s++)
+      for (unsigned int s = 0; s < (1 - r); s++)
       {
-        idx1 = (1 + (1 + r + s )*(2 + r + s )*(3 + r + s )/6 + (1 + s )*(2 + s )*(2 + s )/2 );
-        idx2 = ((1 + r + s )*(r + s )*(2 + r + s )/6 + s*(1 + s )*(1 + s )/2 );
-        basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s ) );
+        idx1 = (1 + (1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
+        idx2 = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
+        basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
     for (unsigned int r = 0; r < 2; r++)
     {
-      for (unsigned int s = 0; s < (2  - r); s++)
+      for (unsigned int s = 0; s < (2 - r); s++)
       {
-        for (unsigned int t = 0; t < (2  - r - s); t++)
+        for (unsigned int t = 0; t < (2 - r - s); t++)
         {
-          idx1 = (t + (1 + r + s + t )*(r + s + t )*(2 + r + s + t )/6 + (1 + s + t )*(s + t )*(1 + s + t )/2 );
-          basisvalues[idx1] *= std::sqrt((0.5 + r )*(1 + r + s )*(1.5 + r + s + t ));
+          idx1 = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
+          basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s)*(1.5 + r + s + t));
         }// end loop over 't'
       }// end loop over 's'
     }// end loop over 'r'
@@ -1625,34 +1597,34 @@ public:
     // Declare helper variables
     unsigned int idx1 = 0;
     unsigned int idx2 = 0;
-    double f1 = 0.5*(2 + y + z + 2*x );
+    double f1 = 0.5*(2 + y + z + 2*x);
     
     // Compute basisvalues
     basisvalues[0] = 1;
     basisvalues[1] = f1;
     for (unsigned int r = 0; r < 1; r++)
     {
-      idx1 = (2*1 + (1 + r )*(2 + r )*(3 + r )/6 );
-      idx2 = r*(1 + r )*(2 + r )/6 ;
-      basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y ) + (2 + z + 3*y )/2 );
+      idx1 = (2*1 + (1 + r)*(2 + r)*(3 + r)/6);
+      idx2 = r*(1 + r)*(2 + r)/6;
+      basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y) + (2 + z + 3*y)/2);
     }// end loop over 'r'
     for (unsigned int r = 0; r < 1; r++)
     {
-      for (unsigned int s = 0; s < (1  - r); s++)
+      for (unsigned int s = 0; s < (1 - r); s++)
       {
-        idx1 = (1 + (1 + r + s )*(2 + r + s )*(3 + r + s )/6 + (1 + s )*(2 + s )*(2 + s )/2 );
-        idx2 = ((1 + r + s )*(r + s )*(2 + r + s )/6 + s*(1 + s )*(1 + s )/2 );
-        basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s ) );
+        idx1 = (1 + (1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
+        idx2 = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
+        basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
     for (unsigned int r = 0; r < 2; r++)
     {
-      for (unsigned int s = 0; s < (2  - r); s++)
+      for (unsigned int s = 0; s < (2 - r); s++)
       {
-        for (unsigned int t = 0; t < (2  - r - s); t++)
+        for (unsigned int t = 0; t < (2 - r - s); t++)
         {
-          idx1 = (t + (1 + r + s + t )*(r + s + t )*(2 + r + s + t )/6 + (1 + s + t )*(s + t )*(1 + s + t )/2 );
-          basisvalues[idx1] *= std::sqrt((0.5 + r )*(1 + r + s )*(1.5 + r + s + t ));
+          idx1 = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
+          basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s)*(1.5 + r + s + t));
         }// end loop over 't'
       }// end loop over 's'
     }// end loop over 'r'
@@ -1850,12 +1822,9 @@ public:
     double y[3];
     
     const double * const * x = c.coordinates;
-    
-    // Evaluate degree of freedom of function
     switch (i)
     {
     case 0:
-      
       y[0] = x[0][0];
       y[1] = x[0][1];
       y[2] = x[0][2];
@@ -1863,7 +1832,6 @@ public:
       return vals[0];
       break;
     case 1:
-      
       y[0] = x[1][0];
       y[1] = x[1][1];
       y[2] = x[1][2];
@@ -1871,7 +1839,6 @@ public:
       return vals[0];
       break;
     case 2:
-      
       y[0] = x[2][0];
       y[1] = x[2][1];
       y[2] = x[2][2];
@@ -1879,7 +1846,6 @@ public:
       return vals[0];
       break;
     case 3:
-      
       y[0] = x[3][0];
       y[1] = x[3][1];
       y[2] = x[3][2];
@@ -1903,27 +1869,21 @@ public:
     double y[3];
     
     const double * const * x = c.coordinates;
-    
-    // Evaluate all degrees of freedom
-    
     y[0] = x[0][0];
     y[1] = x[0][1];
     y[2] = x[0][2];
     f.evaluate(vals, y, c);
     values[0] = vals[0];
-    
     y[0] = x[1][0];
     y[1] = x[1][1];
     y[2] = x[1][2];
     f.evaluate(vals, y, c);
     values[1] = vals[0];
-    
     y[0] = x[2][0];
     y[1] = x[2][1];
     y[2] = x[2][2];
     f.evaluate(vals, y, c);
     values[2] = vals[0];
-    
     y[0] = x[3][0];
     y[1] = x[3][1];
     y[2] = x[3][2];
