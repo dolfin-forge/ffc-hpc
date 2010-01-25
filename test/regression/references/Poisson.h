@@ -17,7 +17,7 @@ public:
   /// Constructor
   poisson_finite_element_0() : ufc::finite_element()
   {
-    // Do nothing
+    // Do nothings
   }
 
   /// Destructor
@@ -64,26 +64,26 @@ public:
   {
     // Extract vertex coordinates
     const double * const * element_coordinates = c.coordinates;
-    
+
     // Compute Jacobian of affine map from reference cell
     const double J_00 = element_coordinates[1][0] - element_coordinates[0][0];
     const double J_01 = element_coordinates[2][0] - element_coordinates[0][0];
     const double J_10 = element_coordinates[1][1] - element_coordinates[0][1];
     const double J_11 = element_coordinates[2][1] - element_coordinates[0][1];
-    
+
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
-    
+
     // Compute inverse of Jacobian
     // const double Jinv_00 =  J_11 / detJ;
     // const double Jinv_01 = -J_01 / detJ;
     // const double Jinv_10 = -J_10 / detJ;
     // const double Jinv_11 =  J_00 / detJ;
-    
+
     // Compute constants
     const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
     const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
+
     // Get coordinates and map to the reference (FIAT) element
     double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
     double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
@@ -93,7 +93,7 @@ public:
     const unsigned int dof = i;
     // Array of basisvalues
     double basisvalues[3] = {0, 0, 0};
-    
+
     // Declare helper variables
     unsigned int rr = 0;
     unsigned int ss = 0;
@@ -104,7 +104,7 @@ public:
     double tmp0 = (1 + y + 2*x)/2;
     // double tmp1 = (1 - y)/2;
     // double tmp2 = tmp1*tmp1;
-    
+
     // Compute basisvalues
     basisvalues[0] = 1;
     basisvalues[1] = tmp0;
@@ -122,13 +122,13 @@ public:
         basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
-    
+
     // Table(s) of coefficients
     static const double coefficients0[3][3] = \
     {{0.471404520791032, -0.288675134594813, -0.166666666666667},
     {0.471404520791032, 0.288675134594813, -0.166666666666667},
     {0.471404520791032, 0, 0.333333333333333}};
-    
+
     // Compute value(s).
     for (unsigned int r = 0; r < 3; r++)
     {
@@ -143,7 +143,7 @@ public:
   {
     // Helper variable to hold values of a single dof.
     double dof_values = 0;
-    
+
     // Loop dofs and call evaluate_basis.
     for (unsigned int r = 0; r < 3; r++)
     {
@@ -161,38 +161,38 @@ public:
   {
     // Extract vertex coordinates
     const double * const * element_coordinates = c.coordinates;
-    
+
     // Compute Jacobian of affine map from reference cell
     const double J_00 = element_coordinates[1][0] - element_coordinates[0][0];
     const double J_01 = element_coordinates[2][0] - element_coordinates[0][0];
     const double J_10 = element_coordinates[1][1] - element_coordinates[0][1];
     const double J_11 = element_coordinates[2][1] - element_coordinates[0][1];
-    
+
     // Compute determinant of Jacobian
     const double detJ = J_00*J_11 - J_01*J_10;
-    
+
     // Compute inverse of Jacobian
     // const double Jinv_00 =  J_11 / detJ;
     // const double Jinv_01 = -J_01 / detJ;
     // const double Jinv_10 = -J_10 / detJ;
     // const double Jinv_11 =  J_00 / detJ;
-    
+
     // Compute constants
     const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
     const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
+
     // Get coordinates and map to the reference (FIAT) element
     double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
     double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
-    
+
     // Compute number of derivatives.
     unsigned int  num_derivatives = 1;
-    
+
     for (unsigned int r = 0; r < n; r++)
     {
       num_derivatives *= 2;
     }// end loop over 'r'
-    
+
     // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
     for (unsigned int row = 0; row < num_derivatives; row++)
@@ -201,7 +201,7 @@ public:
       for (unsigned int col = 0; col < n; col++)
         combinations[row][col] = 0;
     }
-    
+
     // Generate combinations of derivatives
     for (unsigned int row = 1; row < num_derivatives; row++)
     {
@@ -219,21 +219,21 @@ public:
         }
       }
     }
-    
+
     // Compute inverse of Jacobian
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
-    
+
     // Declare transformation matrix
     // Declare pointer to two dimensional array and initialise
     double **transform = new double *[num_derivatives];
-    
+
     for (unsigned int j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
       for (unsigned int k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
-    
+
     // Construct transformation matrix
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
@@ -243,18 +243,18 @@ public:
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
-    
+
     // Reset values. Assuming that values is always an array.
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
       values[r] = 0;
     }// end loop over 'r'
-    
+
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     // Array of basisvalues
     double basisvalues[3] = {0, 0, 0};
-    
+
     // Declare helper variables
     unsigned int rr = 0;
     unsigned int ss = 0;
@@ -265,7 +265,7 @@ public:
     double tmp0 = (1 + y + 2*x)/2;
     // double tmp1 = (1 - y)/2;
     // double tmp2 = tmp1*tmp1;
-    
+
     // Compute basisvalues
     basisvalues[0] = 1;
     basisvalues[1] = tmp0;
@@ -283,24 +283,24 @@ public:
         basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
-    
+
     // Table(s) of coefficients
     static const double coefficients0[3][3] = \
     {{0.471404520791032, -0.288675134594813, -0.166666666666667},
     {0.471404520791032, 0.288675134594813, -0.166666666666667},
     {0.471404520791032, 0, 0.333333333333333}};
-    
+
     // Tables of derivatives of the polynomial base (transpose).
     static const double dmats0[3][3] = \
     {{0, 0, 0},
     {4.89897948556636, 0, 0},
     {0, 0, 0}};
-    
+
     static const double dmats1[3][3] = \
     {{0, 0, 0},
     {2.44948974278318, 0, 0},
     {4.24264068711928, 0, 0}};
-    
+
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
@@ -308,19 +308,19 @@ public:
     {
       derivatives[r] = 0;
     }// end loop over 'r'
-    
+
     // Declare derivative matrix (of polynomial basis).
     double dmats[3][3] = \
     {{1, 0, 0},
     {0, 1, 0},
     {0, 0, 1}};
-    
+
     // Declare (auxiliary) derivative matrix (of polynomial basis).
     double dmats_old[3][3] = \
     {{1, 0, 0},
     {0, 1, 0},
     {0, 0, 1}};
-    
+
     // Loop possible derivatives.
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
@@ -334,10 +334,10 @@ public:
           {
           dmats[t][u] = 1;
           }
-          
+
         }// end loop over 'u'
       }// end loop over 't'
-      
+
       // Looping derivative order to generate dmats.
       for (unsigned int s = 0; s < n; s++)
       {
@@ -350,7 +350,7 @@ public:
             dmats[t][u] = 0;
           }// end loop over 'u'
         }// end loop over 't'
-        
+
         // Update dmats using an inner product.
         if (s == 0)
         {
@@ -365,7 +365,7 @@ public:
           }// end loop over 'u'
         }// end loop over 't'
         }
-        
+
         if (s == 1)
         {
         for (unsigned int t = 0; t < 3; t++)
@@ -379,7 +379,7 @@ public:
           }// end loop over 'u'
         }// end loop over 't'
         }
-        
+
       }// end loop over 's'
       for (unsigned int s = 0; s < 3; s++)
       {
@@ -389,7 +389,7 @@ public:
         }// end loop over 't'
       }// end loop over 's'
     }// end loop over 'r'
-    
+
     // Transform derivatives back to physical element
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
@@ -398,10 +398,10 @@ public:
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    
+
     // Delete pointer to array of derivatives on FIAT element
     delete [] derivatives;
-    
+
     // Delete pointer to array of combinations of derivatives and transform
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
@@ -420,19 +420,19 @@ public:
   {
     // Compute number of derivatives.
     unsigned int  num_derivatives = 1;
-    
+
     for (unsigned int r = 0; r < n; r++)
     {
       num_derivatives *= 2;
     }// end loop over 'r'
-    
+
     // Helper variable to hold values of a single dof.
     double *dof_values = new double [num_derivatives];
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
       dof_values[r] = 0;
     }// end loop over 'r'
-    
+
     // Loop dofs and call evaluate_basis_derivatives.
     for (unsigned int r = 0; r < 3; r++)
     {
@@ -442,7 +442,7 @@ public:
         values[r*num_derivatives + s] = dof_values[s];
       }// end loop over 's'
     }// end loop over 'r'
-    
+
     // Delete pointer.
     delete [] dof_values;
   }
@@ -454,10 +454,10 @@ public:
   {
     // Declare variables for result of evaluation
     double vals[1];
-    
+
     // Declare variable for physical coordinates
     double y[2];
-    
+
     const double * const * x = c.coordinates;
     switch (i)
     {
@@ -483,7 +483,7 @@ public:
       break;
     }
     }
-    
+
     return 0.0;
   }
 
@@ -494,10 +494,10 @@ public:
   {
     // Declare variables for result of evaluation
     double vals[1];
-    
+
     // Declare variable for physical coordinates
     double y[2];
-    
+
     const double * const * x = c.coordinates;
     y[0] = x[0][0];
     y[1] = x[0][1];
@@ -585,7 +585,7 @@ public:
       break;
     }
     }
-    
+
     return false;
   }
 
@@ -657,7 +657,7 @@ public:
       break;
     }
     }
-    
+
     return 0;
   }
 
@@ -693,7 +693,7 @@ public:
       break;
     }
     }
-    
+
   }
 
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
@@ -704,7 +704,7 @@ public:
     {
     throw std::runtime_error("d is larger than dimension (2)");
     }
-    
+
     switch (d)
     {
     case 0: {
@@ -712,7 +712,7 @@ public:
       {
       throw std::runtime_error("i is larger than number of entities (2)");
       }
-      
+
       switch (i)
       {
       case 0: {
@@ -728,19 +728,19 @@ public:
         break;
       }
       }
-      
+
       break;
     }
     case 1: {
-      
+
       break;
     }
     case 2: {
-      
+
       break;
     }
     }
-    
+
   }
 
   /// Tabulate the coordinates of all dofs on a cell
@@ -748,7 +748,7 @@ public:
                                     const ufc::cell& c) const
   {
     const double * const * x = c.coordinates;
-    
+
     coordinates[0][0] = x[0][0];
     coordinates[0][1] = x[0][1];
     coordinates[1][0] = x[1][0];
@@ -800,34 +800,34 @@ public:
     // Number of operations (multiply-add pairs) for geometry tensor:    8
     // Number of operations (multiply-add pairs) for tensor contraction: 13
     // Total number of operations (multiply-add pairs):                  33
-    
+
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
-    
+
     // Compute Jacobian of affine map from reference cell
     const double J_00 = x[1][0] - x[0][0];
     const double J_01 = x[2][0] - x[0][0];
     const double J_10 = x[1][1] - x[0][1];
     const double J_11 = x[2][1] - x[0][1];
-    
+
     // Compute determinant of Jacobian
     double detJ = J_00*J_11 - J_01*J_10;
-    
+
     // Compute inverse of Jacobian
     const double K_00 =  J_11 / detJ;
     const double K_01 = -J_01 / detJ;
     const double K_10 = -J_10 / detJ;
     const double K_11 =  J_00 / detJ;
-    
+
     // Set scale factor
     const double det = std::abs(detJ);
-    
+
     // Compute geometry tensor
     const double G0_0_0 = det*(K_00*K_00 + K_01*K_01);
     const double G0_0_1 = det*(K_00*K_10 + K_01*K_11);
     const double G0_1_0 = det*(K_10*K_00 + K_11*K_01);
     const double G0_1_1 = det*(K_10*K_10 + K_11*K_11);
-    
+
     // Compute element tensor
     A[0] = 0.5*G0_0_0 + 0.5*G0_0_1 + 0.5*G0_1_0 + 0.5*G0_1_1;
     A[1] = (-0.5)*G0_0_0 - 0.5*G0_1_0;
@@ -871,33 +871,33 @@ public:
     // Number of operations (multiply-add pairs) for geometry tensor:    3
     // Number of operations (multiply-add pairs) for tensor contraction: 7
     // Total number of operations (multiply-add pairs):                  22
-    
+
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
-    
+
     // Compute Jacobian of affine map from reference cell
     const double J_00 = x[1][0] - x[0][0];
     const double J_01 = x[2][0] - x[0][0];
     const double J_10 = x[1][1] - x[0][1];
     const double J_11 = x[2][1] - x[0][1];
-    
+
     // Compute determinant of Jacobian
     double detJ = J_00*J_11 - J_01*J_10;
-    
+
     // Compute inverse of Jacobian
     // const double K_00 =  J_11 / detJ;
     // const double K_01 = -J_01 / detJ;
     // const double K_10 = -J_10 / detJ;
     // const double K_11 =  J_00 / detJ;
-    
+
     // Set scale factor
     const double det = std::abs(detJ);
-    
+
     // Compute geometry tensor
     const double G0_0 = det*w[0][0]*(1.0);
     const double G0_1 = det*w[0][1]*(1.0);
     const double G0_2 = det*w[0][2]*(1.0);
-    
+
     // Compute element tensor
     A[0] = 0.0833333*G0_0 + 0.0416667*G0_1 + 0.0416667*G0_2;
     A[1] = 0.0416667*G0_0 + 0.0833333*G0_1 + 0.0416667*G0_2;
@@ -991,7 +991,7 @@ public:
       break;
     }
     }
-    
+
     return 0;
   }
 
@@ -1013,7 +1013,7 @@ public:
       break;
     }
     }
-    
+
     return 0;
   }
 
@@ -1031,7 +1031,7 @@ public:
       break;
     }
     }
-    
+
     return 0;
   }
 
@@ -1133,7 +1133,7 @@ public:
       break;
     }
     }
-    
+
     return 0;
   }
 
@@ -1155,7 +1155,7 @@ public:
       break;
     }
     }
-    
+
     return 0;
   }
 
@@ -1173,7 +1173,7 @@ public:
       break;
     }
     }
-    
+
     return 0;
   }
 

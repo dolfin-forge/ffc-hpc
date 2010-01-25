@@ -1,414 +1,410 @@
 
 Testing form
 ------------
-check tensor_size = 9
-0_signature: Form([Integral(IndexSum(Product(Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Measure('cell', 0, None)), Integral(Sum(Product(Division(FloatValue(4.0, (), (), {}), Division(Sum(NegativeRestricted(Constant(Cell('triangle', 1, Space(2)), 0)), PositiveRestricted(Constant(Cell('triangle', 1, Space(2)), 0))), FloatValue(2.0, (), (), {}))), IndexSum(Product(Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(3),), {Index(3): 2})), NegativeRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(3),), {Index(3): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(4),), {Index(4): 2})), PositiveRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(4),), {Index(4): 2}))), MultiIndex((Index(5),), {Index(5): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(6),), {Index(6): 2})), NegativeRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(6),), {Index(6): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(7),), {Index(7): 2})), PositiveRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(7),), {Index(7): 2}))), MultiIndex((Index(5),), {Index(5): 2}))), MultiIndex((Index(5),), {Index(5): 2}))), Sum(Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(FloatValue(0.5, (), (), {}), Indexed(Sum(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(8),), {Index(8): 2})), MultiIndex((Index(8),), {Index(8): 2}))), PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(9),), {Index(9): 2})), MultiIndex((Index(9),), {Index(9): 2})))), MultiIndex((Index(10),), {Index(10): 2}))), MultiIndex((Index(10),), {Index(10): 2})), MultiIndex((Index(11),), {Index(11): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(12),), {Index(12): 2})), NegativeRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(12),), {Index(12): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(13),), {Index(13): 2})), PositiveRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(13),), {Index(13): 2}))), MultiIndex((Index(11),), {Index(11): 2}))), MultiIndex((Index(11),), {Index(11): 2}))), Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(FloatValue(0.5, (), (), {}), Indexed(Sum(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(14),), {Index(14): 2})), MultiIndex((Index(14),), {Index(14): 2}))), PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(15),), {Index(15): 2})), MultiIndex((Index(15),), {Index(15): 2})))), MultiIndex((Index(16),), {Index(16): 2}))), MultiIndex((Index(16),), {Index(16): 2})), MultiIndex((Index(17),), {Index(17): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(18),), {Index(18): 2})), NegativeRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(18),), {Index(18): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(19),), {Index(19): 2})), PositiveRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(19),), {Index(19): 2}))), MultiIndex((Index(17),), {Index(17): 2}))), MultiIndex((Index(17),), {Index(17): 2}))))), Measure('interior_facet', 0, None)), Integral(Sum(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Division(FloatValue(8.0, (), (), {}), Constant(Cell('triangle', 1, Space(2)), 0)))), Sum(Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Indexed(FacetNormal(Cell('triangle', 1, Space(2))), MultiIndex((Index(20),), {Index(20): 2}))), MultiIndex((Index(20),), {Index(20): 2})), MultiIndex((Index(21),), {Index(21): 2})), Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(21),), {Index(21): 2}))), MultiIndex((Index(21),), {Index(21): 2}))), Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), Indexed(FacetNormal(Cell('triangle', 1, Space(2))), MultiIndex((Index(23),), {Index(23): 2}))), MultiIndex((Index(23),), {Index(23): 2})), MultiIndex((Index(24),), {Index(24): 2})), Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(25),), {Index(25): 2})), MultiIndex((Index(25),), {Index(25): 2})), MultiIndex((Index(24),), {Index(24): 2}))), MultiIndex((Index(24),), {Index(24): 2}))))), Measure('exterior_facet', 0, None))])
-1_rank: Form([Integral(IndexSum(Product(Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Measure('cell', 0, None)), Integral(Sum(Product(Division(FloatValue(4.0, (), (), {}), Division(Sum(NegativeRestricted(Constant(Cell('triangle', 1, Space(2)), 0)), PositiveRestricted(Constant(Cell('triangle', 1, Space(2)), 0))), FloatValue(2.0, (), (), {}))), IndexSum(Product(Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(3),), {Index(3): 2})), NegativeRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(3),), {Index(3): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(4),), {Index(4): 2})), PositiveRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(4),), {Index(4): 2}))), MultiIndex((Index(5),), {Index(5): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(6),), {Index(6): 2})), NegativeRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(6),), {Index(6): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(7),), {Index(7): 2})), PositiveRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(7),), {Index(7): 2}))), MultiIndex((Index(5),), {Index(5): 2}))), MultiIndex((Index(5),), {Index(5): 2}))), Sum(Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(FloatValue(0.5, (), (), {}), Indexed(Sum(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(8),), {Index(8): 2})), MultiIndex((Index(8),), {Index(8): 2}))), PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(9),), {Index(9): 2})), MultiIndex((Index(9),), {Index(9): 2})))), MultiIndex((Index(10),), {Index(10): 2}))), MultiIndex((Index(10),), {Index(10): 2})), MultiIndex((Index(11),), {Index(11): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(12),), {Index(12): 2})), NegativeRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(12),), {Index(12): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(13),), {Index(13): 2})), PositiveRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(13),), {Index(13): 2}))), MultiIndex((Index(11),), {Index(11): 2}))), MultiIndex((Index(11),), {Index(11): 2}))), Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(FloatValue(0.5, (), (), {}), Indexed(Sum(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(14),), {Index(14): 2})), MultiIndex((Index(14),), {Index(14): 2}))), PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(15),), {Index(15): 2})), MultiIndex((Index(15),), {Index(15): 2})))), MultiIndex((Index(16),), {Index(16): 2}))), MultiIndex((Index(16),), {Index(16): 2})), MultiIndex((Index(17),), {Index(17): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(18),), {Index(18): 2})), NegativeRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(18),), {Index(18): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(19),), {Index(19): 2})), PositiveRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(19),), {Index(19): 2}))), MultiIndex((Index(17),), {Index(17): 2}))), MultiIndex((Index(17),), {Index(17): 2}))))), Measure('interior_facet', 0, None)), Integral(Sum(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Division(FloatValue(8.0, (), (), {}), Constant(Cell('triangle', 1, Space(2)), 0)))), Sum(Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Indexed(FacetNormal(Cell('triangle', 1, Space(2))), MultiIndex((Index(20),), {Index(20): 2}))), MultiIndex((Index(20),), {Index(20): 2})), MultiIndex((Index(21),), {Index(21): 2})), Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(21),), {Index(21): 2}))), MultiIndex((Index(21),), {Index(21): 2}))), Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), Indexed(FacetNormal(Cell('triangle', 1, Space(2))), MultiIndex((Index(23),), {Index(23): 2}))), MultiIndex((Index(23),), {Index(23): 2})), MultiIndex((Index(24),), {Index(24): 2})), Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(25),), {Index(25): 2})), MultiIndex((Index(25),), {Index(25): 2})), MultiIndex((Index(24),), {Index(24): 2}))), MultiIndex((Index(24),), {Index(24): 2}))))), Measure('exterior_facet', 0, None))])
-2_num_coefficients: 1
-3_num_cell_integrals: 1
-4_num_exterior_facet_integrals: 1
-5_num_interior_facet_integrals: 1
+0_signature = Form([Integral(IndexSum(Product(Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Measure('cell', 0, None)), Integral(Sum(Product(Division(FloatValue(4.0, (), (), {}), Division(Sum(NegativeRestricted(Constant(Cell('triangle', 1, Space(2)), 0)), PositiveRestricted(Constant(Cell('triangle', 1, Space(2)), 0))), FloatValue(2.0, (), (), {}))), IndexSum(Product(Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(3),), {Index(3): 2})), NegativeRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(3),), {Index(3): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(4),), {Index(4): 2})), PositiveRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(4),), {Index(4): 2}))), MultiIndex((Index(5),), {Index(5): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(6),), {Index(6): 2})), NegativeRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(6),), {Index(6): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(7),), {Index(7): 2})), PositiveRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(7),), {Index(7): 2}))), MultiIndex((Index(5),), {Index(5): 2}))), MultiIndex((Index(5),), {Index(5): 2}))), Sum(Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(FloatValue(0.5, (), (), {}), Indexed(Sum(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(8),), {Index(8): 2})), MultiIndex((Index(8),), {Index(8): 2}))), PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(9),), {Index(9): 2})), MultiIndex((Index(9),), {Index(9): 2})))), MultiIndex((Index(10),), {Index(10): 2}))), MultiIndex((Index(10),), {Index(10): 2})), MultiIndex((Index(11),), {Index(11): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(12),), {Index(12): 2})), NegativeRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(12),), {Index(12): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(13),), {Index(13): 2})), PositiveRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(13),), {Index(13): 2}))), MultiIndex((Index(11),), {Index(11): 2}))), MultiIndex((Index(11),), {Index(11): 2}))), Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(FloatValue(0.5, (), (), {}), Indexed(Sum(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(14),), {Index(14): 2})), MultiIndex((Index(14),), {Index(14): 2}))), PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(15),), {Index(15): 2})), MultiIndex((Index(15),), {Index(15): 2})))), MultiIndex((Index(16),), {Index(16): 2}))), MultiIndex((Index(16),), {Index(16): 2})), MultiIndex((Index(17),), {Index(17): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(18),), {Index(18): 2})), NegativeRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(18),), {Index(18): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(19),), {Index(19): 2})), PositiveRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(19),), {Index(19): 2}))), MultiIndex((Index(17),), {Index(17): 2}))), MultiIndex((Index(17),), {Index(17): 2}))))), Measure('interior_facet', 0, None)), Integral(Sum(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Division(FloatValue(8.0, (), (), {}), Constant(Cell('triangle', 1, Space(2)), 0)))), Sum(Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Indexed(FacetNormal(Cell('triangle', 1, Space(2))), MultiIndex((Index(20),), {Index(20): 2}))), MultiIndex((Index(20),), {Index(20): 2})), MultiIndex((Index(21),), {Index(21): 2})), Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(21),), {Index(21): 2}))), MultiIndex((Index(21),), {Index(21): 2}))), Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), Indexed(FacetNormal(Cell('triangle', 1, Space(2))), MultiIndex((Index(23),), {Index(23): 2}))), MultiIndex((Index(23),), {Index(23): 2})), MultiIndex((Index(24),), {Index(24): 2})), Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(25),), {Index(25): 2})), MultiIndex((Index(25),), {Index(25): 2})), MultiIndex((Index(24),), {Index(24): 2}))), MultiIndex((Index(24),), {Index(24): 2}))))), Measure('exterior_facet', 0, None))])
+1_rank = Form([Integral(IndexSum(Product(Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Measure('cell', 0, None)), Integral(Sum(Product(Division(FloatValue(4.0, (), (), {}), Division(Sum(NegativeRestricted(Constant(Cell('triangle', 1, Space(2)), 0)), PositiveRestricted(Constant(Cell('triangle', 1, Space(2)), 0))), FloatValue(2.0, (), (), {}))), IndexSum(Product(Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(3),), {Index(3): 2})), NegativeRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(3),), {Index(3): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(4),), {Index(4): 2})), PositiveRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(4),), {Index(4): 2}))), MultiIndex((Index(5),), {Index(5): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(6),), {Index(6): 2})), NegativeRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(6),), {Index(6): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(7),), {Index(7): 2})), PositiveRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(7),), {Index(7): 2}))), MultiIndex((Index(5),), {Index(5): 2}))), MultiIndex((Index(5),), {Index(5): 2}))), Sum(Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(FloatValue(0.5, (), (), {}), Indexed(Sum(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(8),), {Index(8): 2})), MultiIndex((Index(8),), {Index(8): 2}))), PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(9),), {Index(9): 2})), MultiIndex((Index(9),), {Index(9): 2})))), MultiIndex((Index(10),), {Index(10): 2}))), MultiIndex((Index(10),), {Index(10): 2})), MultiIndex((Index(11),), {Index(11): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(12),), {Index(12): 2})), NegativeRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(12),), {Index(12): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(13),), {Index(13): 2})), PositiveRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), MultiIndex((Index(13),), {Index(13): 2}))), MultiIndex((Index(11),), {Index(11): 2}))), MultiIndex((Index(11),), {Index(11): 2}))), Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(FloatValue(0.5, (), (), {}), Indexed(Sum(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(14),), {Index(14): 2})), MultiIndex((Index(14),), {Index(14): 2}))), PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(15),), {Index(15): 2})), MultiIndex((Index(15),), {Index(15): 2})))), MultiIndex((Index(16),), {Index(16): 2}))), MultiIndex((Index(16),), {Index(16): 2})), MultiIndex((Index(17),), {Index(17): 2})), Indexed(Sum(ComponentTensor(Product(Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(18),), {Index(18): 2})), NegativeRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(18),), {Index(18): 2})), ComponentTensor(Product(Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(19),), {Index(19): 2})), PositiveRestricted(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), MultiIndex((Index(19),), {Index(19): 2}))), MultiIndex((Index(17),), {Index(17): 2}))), MultiIndex((Index(17),), {Index(17): 2}))))), Measure('interior_facet', 0, None)), Integral(Sum(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Division(FloatValue(8.0, (), (), {}), Constant(Cell('triangle', 1, Space(2)), 0)))), Sum(Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Indexed(FacetNormal(Cell('triangle', 1, Space(2))), MultiIndex((Index(20),), {Index(20): 2}))), MultiIndex((Index(20),), {Index(20): 2})), MultiIndex((Index(21),), {Index(21): 2})), Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(21),), {Index(21): 2}))), MultiIndex((Index(21),), {Index(21): 2}))), Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1), Indexed(FacetNormal(Cell('triangle', 1, Space(2))), MultiIndex((Index(23),), {Index(23): 2}))), MultiIndex((Index(23),), {Index(23): 2})), MultiIndex((Index(24),), {Index(24): 2})), Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(25),), {Index(25): 2})), MultiIndex((Index(25),), {Index(25): 2})), MultiIndex((Index(24),), {Index(24): 2}))), MultiIndex((Index(24),), {Index(24): 2}))))), Measure('exterior_facet', 0, None))])
+2_num_coefficients = 1
+3_num_cell_integrals = 1
+4_num_exterior_facet_integrals = 1
+5_num_interior_facet_integrals = 1
 
 Testing finite_element
 ----------------------
-6_signature: FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
-7_cell_shape: 1
-8_space_dimension: 3
-9_value_rank: 0
-10_evaluate_basis:_0: 1.45197
-11_evaluate_basis:_1: 2.05677
-12_evaluate_basis:_2: -2.50873
-13_evaluate_basis_all: 1.45197 2.05677 -2.50873
-14_evaluate_basis_derivatives_0_0: 1.45197
-15_evaluate_basis_derivatives_0_1: 0.10917 -2.29258
-16_evaluate_basis_derivatives_0_2: 0 0 0 0
-17_evaluate_basis_derivatives_1_0: 2.05677
-18_evaluate_basis_derivatives_1_1: -0.10917 2.29258
-19_evaluate_basis_derivatives_1_2: 0 0 0 0
-20_evaluate_basis_derivatives_2_0: -2.50873
-21_evaluate_basis_derivatives_2_1: 0 0
-22_evaluate_basis_derivatives_2_2: 0 0 0 0
-23_evaluate_basis_derivatives_all_0: 1.45197 2.05677 -2.50873
-24_evaluate_basis_derivatives_all_1: 0.10917 -2.29258 -0.10917 2.29258 0 0
-25_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0
-26_evaluate_dof_0: 0.306
-27_evaluate_dof_1: 0.4256
-28_evaluate_dof_2: 0.7644
-29_evaluate_dofs: 0.306 0.4256 0.7644
-30_interpolate_vertex_values: 0.306 0.4256 0.7644
-31_num_sub_elements: 0
+6_signature = FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
+7_cell_shape = 1
+8_space_dimension = 3
+9_value_rank = 0
+10_evaluate_basis:_0 = 1.45197
+11_evaluate_basis:_1 = 2.05677
+12_evaluate_basis:_2 = -2.50873
+13_evaluate_basis_all = 1.45197 2.05677 -2.50873
+14_evaluate_basis_derivatives_0_0 = 1.45197
+15_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258
+16_evaluate_basis_derivatives_0_2 = 0 0 0 0
+17_evaluate_basis_derivatives_1_0 = 2.05677
+18_evaluate_basis_derivatives_1_1 = -0.10917 2.29258
+19_evaluate_basis_derivatives_1_2 = 0 0 0 0
+20_evaluate_basis_derivatives_2_0 = -2.50873
+21_evaluate_basis_derivatives_2_1 = 0 0
+22_evaluate_basis_derivatives_2_2 = 0 0 0 0
+23_evaluate_basis_derivatives_all_0 = 1.45197 2.05677 -2.50873
+24_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 -0.10917 2.29258 0 0
+25_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+26_evaluate_dof_0 = 0.306
+27_evaluate_dof_1 = 0.4256
+28_evaluate_dof_2 = 0.7644
+29_evaluate_dofs = 0.306 0.4256 0.7644
+30_interpolate_vertex_values = 0.306 0.4256 0.7644
+31_num_sub_elements = 0
 
 Testing finite_element
 ----------------------
-32_signature: FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
-33_cell_shape: 1
-34_space_dimension: 3
-35_value_rank: 0
-36_evaluate_basis:_0: 1.45197
-37_evaluate_basis:_1: 2.05677
-38_evaluate_basis:_2: -2.50873
-39_evaluate_basis_all: 1.45197 2.05677 -2.50873
-40_evaluate_basis_derivatives_0_0: 1.45197
-41_evaluate_basis_derivatives_0_1: 0.10917 -2.29258
-42_evaluate_basis_derivatives_0_2: 0 0 0 0
-43_evaluate_basis_derivatives_1_0: 2.05677
-44_evaluate_basis_derivatives_1_1: -0.10917 2.29258
-45_evaluate_basis_derivatives_1_2: 0 0 0 0
-46_evaluate_basis_derivatives_2_0: -2.50873
-47_evaluate_basis_derivatives_2_1: 0 0
-48_evaluate_basis_derivatives_2_2: 0 0 0 0
-49_evaluate_basis_derivatives_all_0: 1.45197 2.05677 -2.50873
-50_evaluate_basis_derivatives_all_1: 0.10917 -2.29258 -0.10917 2.29258 0 0
-51_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0
-52_evaluate_dof_0: 0.306
-53_evaluate_dof_1: 0.4256
-54_evaluate_dof_2: 0.7644
-55_evaluate_dofs: 0.306 0.4256 0.7644
-56_interpolate_vertex_values: 0.306 0.4256 0.7644
-57_num_sub_elements: 0
+32_signature = FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
+33_cell_shape = 1
+34_space_dimension = 3
+35_value_rank = 0
+36_evaluate_basis:_0 = 1.45197
+37_evaluate_basis:_1 = 2.05677
+38_evaluate_basis:_2 = -2.50873
+39_evaluate_basis_all = 1.45197 2.05677 -2.50873
+40_evaluate_basis_derivatives_0_0 = 1.45197
+41_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258
+42_evaluate_basis_derivatives_0_2 = 0 0 0 0
+43_evaluate_basis_derivatives_1_0 = 2.05677
+44_evaluate_basis_derivatives_1_1 = -0.10917 2.29258
+45_evaluate_basis_derivatives_1_2 = 0 0 0 0
+46_evaluate_basis_derivatives_2_0 = -2.50873
+47_evaluate_basis_derivatives_2_1 = 0 0
+48_evaluate_basis_derivatives_2_2 = 0 0 0 0
+49_evaluate_basis_derivatives_all_0 = 1.45197 2.05677 -2.50873
+50_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 -0.10917 2.29258 0 0
+51_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+52_evaluate_dof_0 = 0.306
+53_evaluate_dof_1 = 0.4256
+54_evaluate_dof_2 = 0.7644
+55_evaluate_dofs = 0.306 0.4256 0.7644
+56_interpolate_vertex_values = 0.306 0.4256 0.7644
+57_num_sub_elements = 0
 
 Testing finite_element
 ----------------------
-58_signature: FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
-59_cell_shape: 1
-60_space_dimension: 1
-61_value_rank: 0
-62_evaluate_basis:_0: 1
-63_evaluate_basis_all: 1
-64_evaluate_basis_derivatives_0_0: 1
-65_evaluate_basis_derivatives_0_1: 0 0
-66_evaluate_basis_derivatives_0_2: 0 0 0 0
-67_evaluate_basis_derivatives_all_0: 1
-68_evaluate_basis_derivatives_all_1: 0 0
-69_evaluate_basis_derivatives_all_2: 0 0 0 0
-70_evaluate_dof_0: 0.509689
-71_evaluate_dofs: 0.509689
-72_interpolate_vertex_values: 0.509689 0.509689 0.509689
-73_num_sub_elements: 0
+58_signature = FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
+59_cell_shape = 1
+60_space_dimension = 1
+61_value_rank = 0
+62_evaluate_basis:_0 = 1
+63_evaluate_basis_all = 1
+64_evaluate_basis_derivatives_0_0 = 1
+65_evaluate_basis_derivatives_0_1 = 0 0
+66_evaluate_basis_derivatives_0_2 = 0 0 0 0
+67_evaluate_basis_derivatives_all_0 = 1
+68_evaluate_basis_derivatives_all_1 = 0 0
+69_evaluate_basis_derivatives_all_2 = 0 0 0 0
+70_evaluate_dof_0 = 0.509689
+71_evaluate_dofs = 0.509689
+72_interpolate_vertex_values = 0.509689 0.509689 0.509689
+73_num_sub_elements = 0
 
 Testing dof_map
 ---------------
-74_signature: FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
-75_needs_mesh_entities_0: 0
-76_needs_mesh_entities_1: 0
-77_needs_mesh_entities_2: 1
-78_init_mesh: 0
-79_init_cell: not used by FFC
-80_init_cell_finalize: not used by FFC
-81_global_dimension: 30009
-82_local_dimension: 3
-83_max_local_dimension: 3
-84_geometric_dimension: 2
-85_num_facet_dofs: 0
-86_num_entity_dofs_0: 0
-87_num_entity_dofs_1: 0
-88_num_entity_dofs_2: 3
-89_tabulate_dofs: 0 1 2
-90_tabulate_dofs_0:
-91_tabulate_dofs_1:
-92_tabulate_dofs_2:
-93_tabulate_entity_dofs_0_0:
-94_tabulate_entity_dofs_0_1:
-95_tabulate_entity_dofs_0_2:
-96_tabulate_entity_dofs_1_0:
-97_tabulate_entity_dofs_1_1:
-98_tabulate_entity_dofs_1_2:
-99_tabulate_entity_dofs_2_0: 0 1 2
-100_tabulate_coordinates_0: 0.9 0.34
-101_tabulate_coordinates_1: 0.56 0.76
-102_tabulate_coordinates_2: 0.98 0.78
-103_num_sub_dof_maps: 0
+74_signature = FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
+75_needs_mesh_entities_0 = 0
+76_needs_mesh_entities_1 = 0
+77_needs_mesh_entities_2 = 1
+78_init_mesh = 0
+79_init_cell = not used by FFC
+80_init_cell_finalize = not used by FFC
+81_global_dimension = 30009
+82_local_dimension = 3
+83_max_local_dimension = 3
+84_geometric_dimension = 2
+85_num_facet_dofs = 0
+86_num_entity_dofs_0 = 0
+87_num_entity_dofs_1 = 0
+88_num_entity_dofs_2 = 3
+89_tabulate_dofs = 0 1 2
+90_tabulate_dofs_0 =
+91_tabulate_dofs_1 =
+92_tabulate_dofs_2 =
+93_tabulate_entity_dofs_0_0 =
+94_tabulate_entity_dofs_0_1 =
+95_tabulate_entity_dofs_0_2 =
+96_tabulate_entity_dofs_1_0 =
+97_tabulate_entity_dofs_1_1 =
+98_tabulate_entity_dofs_1_2 =
+99_tabulate_entity_dofs_2_0 = 0 1 2
+100_tabulate_coordinates_0 = 0.9 0.34
+101_tabulate_coordinates_1 = 0.56 0.76
+102_tabulate_coordinates_2 = 0.98 0.78
+103_num_sub_dof_maps = 0
 
 Testing dof_map
 ---------------
-104_signature: FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
-105_needs_mesh_entities_0: 0
-106_needs_mesh_entities_1: 0
-107_needs_mesh_entities_2: 1
-108_init_mesh: 0
-109_init_cell: not used by FFC
-110_init_cell_finalize: not used by FFC
-111_global_dimension: 30009
-112_local_dimension: 3
-113_max_local_dimension: 3
-114_geometric_dimension: 2
-115_num_facet_dofs: 0
-116_num_entity_dofs_0: 0
-117_num_entity_dofs_1: 0
-118_num_entity_dofs_2: 3
-119_tabulate_dofs: 0 1 2
-120_tabulate_dofs_0:
-121_tabulate_dofs_1:
-122_tabulate_dofs_2:
-123_tabulate_entity_dofs_0_0:
-124_tabulate_entity_dofs_0_1:
-125_tabulate_entity_dofs_0_2:
-126_tabulate_entity_dofs_1_0:
-127_tabulate_entity_dofs_1_1:
-128_tabulate_entity_dofs_1_2:
-129_tabulate_entity_dofs_2_0: 0 1 2
-130_tabulate_coordinates_0: 0.9 0.34
-131_tabulate_coordinates_1: 0.56 0.76
-132_tabulate_coordinates_2: 0.98 0.78
-133_num_sub_dof_maps: 0
+104_signature = FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
+105_needs_mesh_entities_0 = 0
+106_needs_mesh_entities_1 = 0
+107_needs_mesh_entities_2 = 1
+108_init_mesh = 0
+109_init_cell = not used by FFC
+110_init_cell_finalize = not used by FFC
+111_global_dimension = 30009
+112_local_dimension = 3
+113_max_local_dimension = 3
+114_geometric_dimension = 2
+115_num_facet_dofs = 0
+116_num_entity_dofs_0 = 0
+117_num_entity_dofs_1 = 0
+118_num_entity_dofs_2 = 3
+119_tabulate_dofs = 0 1 2
+120_tabulate_dofs_0 =
+121_tabulate_dofs_1 =
+122_tabulate_dofs_2 =
+123_tabulate_entity_dofs_0_0 =
+124_tabulate_entity_dofs_0_1 =
+125_tabulate_entity_dofs_0_2 =
+126_tabulate_entity_dofs_1_0 =
+127_tabulate_entity_dofs_1_1 =
+128_tabulate_entity_dofs_1_2 =
+129_tabulate_entity_dofs_2_0 = 0 1 2
+130_tabulate_coordinates_0 = 0.9 0.34
+131_tabulate_coordinates_1 = 0.56 0.76
+132_tabulate_coordinates_2 = 0.98 0.78
+133_num_sub_dof_maps = 0
 
 Testing dof_map
 ---------------
-134_signature: FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
-135_needs_mesh_entities_0: 0
-136_needs_mesh_entities_1: 0
-137_needs_mesh_entities_2: 1
-138_init_mesh: 0
-139_init_cell: not used by FFC
-140_init_cell_finalize: not used by FFC
-141_global_dimension: 10001
-142_local_dimension: 1
-143_max_local_dimension: 1
-144_geometric_dimension: 2
-145_num_facet_dofs: 0
-146_num_entity_dofs_0: 0
-147_num_entity_dofs_1: 0
-148_num_entity_dofs_2: 1
-149_tabulate_dofs: 0
-150_tabulate_dofs_0:
-151_tabulate_dofs_1:
-152_tabulate_dofs_2:
-153_tabulate_entity_dofs_0_0:
-154_tabulate_entity_dofs_0_1:
-155_tabulate_entity_dofs_0_2:
-156_tabulate_entity_dofs_1_0:
-157_tabulate_entity_dofs_1_1:
-158_tabulate_entity_dofs_1_2:
-159_tabulate_entity_dofs_2_0: 0
-160_tabulate_coordinates_0: 0.813333 0.626666
-161_num_sub_dof_maps: 0
+134_signature = FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
+135_needs_mesh_entities_0 = 0
+136_needs_mesh_entities_1 = 0
+137_needs_mesh_entities_2 = 1
+138_init_mesh = 0
+139_init_cell = not used by FFC
+140_init_cell_finalize = not used by FFC
+141_global_dimension = 10001
+142_local_dimension = 1
+143_max_local_dimension = 1
+144_geometric_dimension = 2
+145_num_facet_dofs = 0
+146_num_entity_dofs_0 = 0
+147_num_entity_dofs_1 = 0
+148_num_entity_dofs_2 = 1
+149_tabulate_dofs = 0
+150_tabulate_dofs_0 =
+151_tabulate_dofs_1 =
+152_tabulate_dofs_2 =
+153_tabulate_entity_dofs_0_0 =
+154_tabulate_entity_dofs_0_1 =
+155_tabulate_entity_dofs_0_2 =
+156_tabulate_entity_dofs_1_0 =
+157_tabulate_entity_dofs_1_1 =
+158_tabulate_entity_dofs_1_2 =
+159_tabulate_entity_dofs_2_0 = 0
+160_tabulate_coordinates_0 = 0.813333 0.626666
+161_num_sub_dof_maps = 0
 
 Testing cell_integral
 ---------------------
-tensor_size = 9
-162_tabulate_tensor: 0.482533 -0.115721 -0.366812 -0.115721 0.545852 -0.430131 -0.366812 -0.430131 0.796943
+162_tabulate_tensor = 0.482533 -0.115721 -0.366812 -0.115721 0.545852 -0.430131 -0.366812 -0.430131 0.796943
 
 Testing exterior_facet_integral
 -------------------------------
-163_tabulate_tensor_0: 0 0.366812 -0.366812 0.366812 17.1334 -0.796943 -0.366812 -0.796943 0.796943
-164_tabulate_tensor_1: 17.6571 0.912664 -0.796943 0.912664 17.1334 -0.796943 -0.796943 -0.796943 0.796943
-165_tabulate_tensor_2: 38.5383 0.482533 0 0.482533 17.1334 -0.796943 0 -0.796943 0.796943
+163_tabulate_tensor_0 = 0 0.366812 -0.366812 0.366812 17.1334 -0.796943 -0.366812 -0.796943 0.796943
+164_tabulate_tensor_1 = 17.6571 0.912664 -0.796943 0.912664 17.1334 -0.796943 -0.796943 -0.796943 0.796943
+165_tabulate_tensor_2 = 38.5383 0.482533 0 0.482533 17.1334 -0.796943 0 -0.796943 0.796943
 
 Testing interior_facet_integral
 -------------------------------
-166_tabulate_tensor_0_0: 6.92701e-310 0.241266 0 0 -0.241266 2.77171e-321 0.241266 16.7033 -0.183406 0.241266 -16.819 -0.183406 1.16971e+214 -0.183406 0 0 0.183406 0 0 0.241266 0 0 -0.241266 0 -0.241266 -16.819 0.183406 -0.241266 16.9348 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 1.59864e-317 0.183406 6.60709e-319
-167_tabulate_tensor_0_1: 6.92701e-310 0.482533 0 -0.241266 -0.241266 2.77171e-321 0.482533 33.4066 -0.366812 -16.2786 -16.8769 -0.366812 1.16971e+214 -0.366812 0 0.183406 0.183406 0 -0.241266 -16.2786 0.183406 16.3365 -0.183406 0.183406 -0.241266 -16.8769 0.183406 -0.183406 16.9348 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 0.183406 0.183406 6.60709e-319
-168_tabulate_tensor_0_2: 6.92701e-310 0.723799 0 -0.482533 -0.241266 2.77171e-321 0.723799 50.1099 -0.550218 -32.7986 -16.9348 -0.550218 1.16971e+214 -0.550218 0 0.366812 0.183406 0 -0.482533 -32.7986 0.366812 32.673 -0.125546 0.366812 -0.241266 -16.9348 0.183406 -0.125546 16.9348 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 0.366812 0.183406 6.60709e-319
-169_tabulate_tensor_1_0: 17.7728 0.996725 -0.215066 -0.540393 -17.799 -0.215066 0.996725 50.1099 -0.550218 -32.7986 -17.2077 -0.550218 1.16971e+214 -0.550218 0 0.366812 0.398472 0 -0.540393 -32.7986 0.366812 32.673 -0.0676856 0.366812 -17.799 -17.2077 0.398472 -0.0676856 34.2774 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 0.366812 0.398472 6.60709e-319
-170_tabulate_tensor_1_1: 35.5456 1.26965 -0.430131 -18.4289 -17.5261 -0.430131 1.26965 50.1099 -0.550218 -33.0715 -17.2077 -0.550218 1.16971e+214 -0.550218 0 0.581878 0.398472 0 -18.4289 -33.0715 0.581878 50.6773 -0.340611 0.581878 -17.5261 -17.2077 0.398472 -0.340611 34.2774 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 0.581878 0.398472 6.60709e-319
-171_tabulate_tensor_1_2: 53.3185 1.54258 -0.645197 -36.3175 -17.2532 -0.645197 1.54258 50.1099 -0.550218 -33.3444 -17.2077 -0.550218 1.16971e+214 -0.550218 0 0.796943 0.398472 0 -36.3175 -33.3444 0.796943 68.6815 -0.613537 0.796943 -17.2532 -17.2077 0.398472 -0.613537 34.2774 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 0.796943 0.398472 6.60709e-319
-172_tabulate_tensor_2_0: 74.5665 1.32751 -0.246725 -36.5009 -38.8996 -0.246725 1.32751 50.1099 -0.550218 -33.3444 -16.9926 -0.550218 1.16971e+214 -0.550218 0 0.796943 0 0 -36.5009 -33.3444 0.796943 68.6815 -0.430131 0.796943 -38.8996 -16.9926 0 -0.430131 56.3224 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 0.796943 0 6.60709e-319
-173_tabulate_tensor_2_1: 95.8145 1.11245 0.151747 -58.1157 -39.1147 0.151747 1.11245 50.1099 -0.550218 -33.1293 -16.9926 -0.550218 1.16971e+214 -0.550218 0 0.398472 0 0 -58.1157 -33.1293 0.398472 90.6632 -0.215066 0.398472 -39.1147 -16.9926 0 -0.215066 56.3224 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 0.398472 0 6.60709e-319
-174_tabulate_tensor_2_2: 117.062 0.89738 0.550218 -79.7305 -39.3298 0.550218 0.89738 50.1099 -0.550218 -32.9143 -16.9926 -0.550218 1.16971e+214 -0.550218 0 1.66533e-16 0 0 -79.7305 -32.9143 1.66533e-16 112.645 2.77556e-17 1.66533e-16 -39.3298 -16.9926 0 2.77556e-17 56.3224 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 1.66533e-16 0 6.60709e-319
+166_tabulate_tensor_0_0 = 6.90614e-310 0.241266 0 0 -0.241266 2.77171e-321 0.241266 16.7033 -0.183406 0.241266 -16.819 -0.183406 1.16971e+214 -0.183406 0 0 0.183406 0 0 0.241266 0 0 -0.241266 0 -0.241266 -16.819 0.183406 -0.241266 16.9348 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 1.59864e-317 0.183406 6.60709e-319
+167_tabulate_tensor_0_1 = 6.90614e-310 0.482533 0 -0.241266 -0.241266 2.77171e-321 0.482533 33.4066 -0.366812 -16.2786 -16.8769 -0.366812 1.16971e+214 -0.366812 0 0.183406 0.183406 0 -0.241266 -16.2786 0.183406 16.3365 -0.183406 0.183406 -0.241266 -16.8769 0.183406 -0.183406 16.9348 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 0.183406 0.183406 6.60709e-319
+168_tabulate_tensor_0_2 = 6.90614e-310 0.723799 0 -0.482533 -0.241266 2.77171e-321 0.723799 50.1099 -0.550218 -32.7986 -16.9348 -0.550218 1.16971e+214 -0.550218 0 0.366812 0.183406 0 -0.482533 -32.7986 0.366812 32.673 -0.125546 0.366812 -0.241266 -16.9348 0.183406 -0.125546 16.9348 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 0.366812 0.183406 6.60709e-319
+169_tabulate_tensor_1_0 = 17.7728 0.996725 -0.215066 -0.540393 -17.799 -0.215066 0.996725 50.1099 -0.550218 -32.7986 -17.2077 -0.550218 1.16971e+214 -0.550218 0 0.366812 0.398472 0 -0.540393 -32.7986 0.366812 32.673 -0.0676856 0.366812 -17.799 -17.2077 0.398472 -0.0676856 34.2774 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 0.366812 0.398472 6.60709e-319
+170_tabulate_tensor_1_1 = 35.5456 1.26965 -0.430131 -18.4289 -17.5261 -0.430131 1.26965 50.1099 -0.550218 -33.0715 -17.2077 -0.550218 1.16971e+214 -0.550218 0 0.581878 0.398472 0 -18.4289 -33.0715 0.581878 50.6773 -0.340611 0.581878 -17.5261 -17.2077 0.398472 -0.340611 34.2774 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 0.581878 0.398472 6.60709e-319
+171_tabulate_tensor_1_2 = 53.3185 1.54258 -0.645197 -36.3175 -17.2532 -0.645197 1.54258 50.1099 -0.550218 -33.3444 -17.2077 -0.550218 1.16971e+214 -0.550218 0 0.796943 0.398472 0 -36.3175 -33.3444 0.796943 68.6815 -0.613537 0.796943 -17.2532 -17.2077 0.398472 -0.613537 34.2774 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 0.796943 0.398472 6.60709e-319
+172_tabulate_tensor_2_0 = 74.5665 1.32751 -0.246725 -36.5009 -38.8996 -0.246725 1.32751 50.1099 -0.550218 -33.3444 -16.9926 -0.550218 1.16971e+214 -0.550218 0 0.796943 0 0 -36.5009 -33.3444 0.796943 68.6815 -0.430131 0.796943 -38.8996 -16.9926 0 -0.430131 56.3224 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 0.796943 0 6.60709e-319
+173_tabulate_tensor_2_1 = 95.8145 1.11245 0.151747 -58.1157 -39.1147 0.151747 1.11245 50.1099 -0.550218 -33.1293 -16.9926 -0.550218 1.16971e+214 -0.550218 0 0.398472 0 0 -58.1157 -33.1293 0.398472 90.6632 -0.215066 0.398472 -39.1147 -16.9926 0 -0.215066 56.3224 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 0.398472 0 6.60709e-319
+174_tabulate_tensor_2_2 = 117.062 0.89738 0.550218 -79.7305 -39.3298 0.550218 0.89738 50.1099 -0.550218 -32.9143 -16.9926 -0.550218 1.16971e+214 -0.550218 0 1.66533e-16 0 0 -79.7305 -32.9143 1.66533e-16 112.645 2.77556e-17 1.66533e-16 -39.3298 -16.9926 0 2.77556e-17 56.3224 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 1.66533e-16 0 6.60709e-319
 
 Testing form
 ------------
-check tensor_size = 3
-175_signature: Form([Integral(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0)), Measure('cell', 0, None)), Integral(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1)), Measure('exterior_facet', 0, None))])
-176_rank: Form([Integral(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0)), Measure('cell', 0, None)), Integral(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1)), Measure('exterior_facet', 0, None))])
-177_num_coefficients: 2
-178_num_cell_integrals: 1
-179_num_exterior_facet_integrals: 1
-180_num_interior_facet_integrals: 0
+175_signature = Form([Integral(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0)), Measure('cell', 0, None)), Integral(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1)), Measure('exterior_facet', 0, None))])
+176_rank = Form([Integral(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0)), Measure('cell', 0, None)), Integral(Product(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1), 1)), Measure('exterior_facet', 0, None))])
+177_num_coefficients = 2
+178_num_cell_integrals = 1
+179_num_exterior_facet_integrals = 1
+180_num_interior_facet_integrals = 0
 
 Testing finite_element
 ----------------------
-181_signature: FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
-182_cell_shape: 1
-183_space_dimension: 3
-184_value_rank: 0
-185_evaluate_basis:_0: 1.45197
-186_evaluate_basis:_1: 2.05677
-187_evaluate_basis:_2: -2.50873
-188_evaluate_basis_all: 1.45197 2.05677 -2.50873
-189_evaluate_basis_derivatives_0_0: 1.45197
-190_evaluate_basis_derivatives_0_1: 0.10917 -2.29258
-191_evaluate_basis_derivatives_0_2: 0 0 0 0
-192_evaluate_basis_derivatives_1_0: 2.05677
-193_evaluate_basis_derivatives_1_1: -0.10917 2.29258
-194_evaluate_basis_derivatives_1_2: 0 0 0 0
-195_evaluate_basis_derivatives_2_0: -2.50873
-196_evaluate_basis_derivatives_2_1: 0 0
-197_evaluate_basis_derivatives_2_2: 0 0 0 0
-198_evaluate_basis_derivatives_all_0: 1.45197 2.05677 -2.50873
-199_evaluate_basis_derivatives_all_1: 0.10917 -2.29258 -0.10917 2.29258 0 0
-200_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0
-201_evaluate_dof_0: 0.306
-202_evaluate_dof_1: 0.4256
-203_evaluate_dof_2: 0.7644
-204_evaluate_dofs: 0.306 0.4256 0.7644
-205_interpolate_vertex_values: 0.306 0.4256 0.7644
-206_num_sub_elements: 0
+181_signature = FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
+182_cell_shape = 1
+183_space_dimension = 3
+184_value_rank = 0
+185_evaluate_basis:_0 = 1.45197
+186_evaluate_basis:_1 = 2.05677
+187_evaluate_basis:_2 = -2.50873
+188_evaluate_basis_all = 1.45197 2.05677 -2.50873
+189_evaluate_basis_derivatives_0_0 = 1.45197
+190_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258
+191_evaluate_basis_derivatives_0_2 = 0 0 0 0
+192_evaluate_basis_derivatives_1_0 = 2.05677
+193_evaluate_basis_derivatives_1_1 = -0.10917 2.29258
+194_evaluate_basis_derivatives_1_2 = 0 0 0 0
+195_evaluate_basis_derivatives_2_0 = -2.50873
+196_evaluate_basis_derivatives_2_1 = 0 0
+197_evaluate_basis_derivatives_2_2 = 0 0 0 0
+198_evaluate_basis_derivatives_all_0 = 1.45197 2.05677 -2.50873
+199_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 -0.10917 2.29258 0 0
+200_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+201_evaluate_dof_0 = 0.306
+202_evaluate_dof_1 = 0.4256
+203_evaluate_dof_2 = 0.7644
+204_evaluate_dofs = 0.306 0.4256 0.7644
+205_interpolate_vertex_values = 0.306 0.4256 0.7644
+206_num_sub_elements = 0
 
 Testing finite_element
 ----------------------
-207_signature: FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
-208_cell_shape: 1
-209_space_dimension: 3
-210_value_rank: 0
-211_evaluate_basis:_0: 1.45197
-212_evaluate_basis:_1: 2.05677
-213_evaluate_basis:_2: -2.50873
-214_evaluate_basis_all: 1.45197 2.05677 -2.50873
-215_evaluate_basis_derivatives_0_0: 1.45197
-216_evaluate_basis_derivatives_0_1: 0.10917 -2.29258
-217_evaluate_basis_derivatives_0_2: 0 0 0 0
-218_evaluate_basis_derivatives_1_0: 2.05677
-219_evaluate_basis_derivatives_1_1: -0.10917 2.29258
-220_evaluate_basis_derivatives_1_2: 0 0 0 0
-221_evaluate_basis_derivatives_2_0: -2.50873
-222_evaluate_basis_derivatives_2_1: 0 0
-223_evaluate_basis_derivatives_2_2: 0 0 0 0
-224_evaluate_basis_derivatives_all_0: 1.45197 2.05677 -2.50873
-225_evaluate_basis_derivatives_all_1: 0.10917 -2.29258 -0.10917 2.29258 0 0
-226_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0
-227_evaluate_dof_0: 0.306
-228_evaluate_dof_1: 0.4256
-229_evaluate_dof_2: 0.7644
-230_evaluate_dofs: 0.306 0.4256 0.7644
-231_interpolate_vertex_values: 0.306 0.4256 0.7644
-232_num_sub_elements: 0
+207_signature = FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
+208_cell_shape = 1
+209_space_dimension = 3
+210_value_rank = 0
+211_evaluate_basis:_0 = 1.45197
+212_evaluate_basis:_1 = 2.05677
+213_evaluate_basis:_2 = -2.50873
+214_evaluate_basis_all = 1.45197 2.05677 -2.50873
+215_evaluate_basis_derivatives_0_0 = 1.45197
+216_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258
+217_evaluate_basis_derivatives_0_2 = 0 0 0 0
+218_evaluate_basis_derivatives_1_0 = 2.05677
+219_evaluate_basis_derivatives_1_1 = -0.10917 2.29258
+220_evaluate_basis_derivatives_1_2 = 0 0 0 0
+221_evaluate_basis_derivatives_2_0 = -2.50873
+222_evaluate_basis_derivatives_2_1 = 0 0
+223_evaluate_basis_derivatives_2_2 = 0 0 0 0
+224_evaluate_basis_derivatives_all_0 = 1.45197 2.05677 -2.50873
+225_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 -0.10917 2.29258 0 0
+226_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+227_evaluate_dof_0 = 0.306
+228_evaluate_dof_1 = 0.4256
+229_evaluate_dof_2 = 0.7644
+230_evaluate_dofs = 0.306 0.4256 0.7644
+231_interpolate_vertex_values = 0.306 0.4256 0.7644
+232_num_sub_elements = 0
 
 Testing finite_element
 ----------------------
-233_signature: FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
-234_cell_shape: 1
-235_space_dimension: 3
-236_value_rank: 0
-237_evaluate_basis:_0: 1.45197
-238_evaluate_basis:_1: 2.05677
-239_evaluate_basis:_2: -2.50873
-240_evaluate_basis_all: 1.45197 2.05677 -2.50873
-241_evaluate_basis_derivatives_0_0: 1.45197
-242_evaluate_basis_derivatives_0_1: 0.10917 -2.29258
-243_evaluate_basis_derivatives_0_2: 0 0 0 0
-244_evaluate_basis_derivatives_1_0: 2.05677
-245_evaluate_basis_derivatives_1_1: -0.10917 2.29258
-246_evaluate_basis_derivatives_1_2: 0 0 0 0
-247_evaluate_basis_derivatives_2_0: -2.50873
-248_evaluate_basis_derivatives_2_1: 0 0
-249_evaluate_basis_derivatives_2_2: 0 0 0 0
-250_evaluate_basis_derivatives_all_0: 1.45197 2.05677 -2.50873
-251_evaluate_basis_derivatives_all_1: 0.10917 -2.29258 -0.10917 2.29258 0 0
-252_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0
-253_evaluate_dof_0: 0.306
-254_evaluate_dof_1: 0.4256
-255_evaluate_dof_2: 0.7644
-256_evaluate_dofs: 0.306 0.4256 0.7644
-257_interpolate_vertex_values: 0.306 0.4256 0.7644
-258_num_sub_elements: 0
+233_signature = FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
+234_cell_shape = 1
+235_space_dimension = 3
+236_value_rank = 0
+237_evaluate_basis:_0 = 1.45197
+238_evaluate_basis:_1 = 2.05677
+239_evaluate_basis:_2 = -2.50873
+240_evaluate_basis_all = 1.45197 2.05677 -2.50873
+241_evaluate_basis_derivatives_0_0 = 1.45197
+242_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258
+243_evaluate_basis_derivatives_0_2 = 0 0 0 0
+244_evaluate_basis_derivatives_1_0 = 2.05677
+245_evaluate_basis_derivatives_1_1 = -0.10917 2.29258
+246_evaluate_basis_derivatives_1_2 = 0 0 0 0
+247_evaluate_basis_derivatives_2_0 = -2.50873
+248_evaluate_basis_derivatives_2_1 = 0 0
+249_evaluate_basis_derivatives_2_2 = 0 0 0 0
+250_evaluate_basis_derivatives_all_0 = 1.45197 2.05677 -2.50873
+251_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 -0.10917 2.29258 0 0
+252_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+253_evaluate_dof_0 = 0.306
+254_evaluate_dof_1 = 0.4256
+255_evaluate_dof_2 = 0.7644
+256_evaluate_dofs = 0.306 0.4256 0.7644
+257_interpolate_vertex_values = 0.306 0.4256 0.7644
+258_num_sub_elements = 0
 
 Testing dof_map
 ---------------
-259_signature: FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
-260_needs_mesh_entities_0: 0
-261_needs_mesh_entities_1: 0
-262_needs_mesh_entities_2: 1
-263_init_mesh: 0
-264_init_cell: not used by FFC
-265_init_cell_finalize: not used by FFC
-266_global_dimension: 30009
-267_local_dimension: 3
-268_max_local_dimension: 3
-269_geometric_dimension: 2
-270_num_facet_dofs: 0
-271_num_entity_dofs_0: 0
-272_num_entity_dofs_1: 0
-273_num_entity_dofs_2: 3
-274_tabulate_dofs: 0 1 2
-275_tabulate_dofs_0:
-276_tabulate_dofs_1:
-277_tabulate_dofs_2:
-278_tabulate_entity_dofs_0_0:
-279_tabulate_entity_dofs_0_1:
-280_tabulate_entity_dofs_0_2:
-281_tabulate_entity_dofs_1_0:
-282_tabulate_entity_dofs_1_1:
-283_tabulate_entity_dofs_1_2:
-284_tabulate_entity_dofs_2_0: 0 1 2
-285_tabulate_coordinates_0: 0.9 0.34
-286_tabulate_coordinates_1: 0.56 0.76
-287_tabulate_coordinates_2: 0.98 0.78
-288_num_sub_dof_maps: 0
+259_signature = FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
+260_needs_mesh_entities_0 = 0
+261_needs_mesh_entities_1 = 0
+262_needs_mesh_entities_2 = 1
+263_init_mesh = 0
+264_init_cell = not used by FFC
+265_init_cell_finalize = not used by FFC
+266_global_dimension = 30009
+267_local_dimension = 3
+268_max_local_dimension = 3
+269_geometric_dimension = 2
+270_num_facet_dofs = 0
+271_num_entity_dofs_0 = 0
+272_num_entity_dofs_1 = 0
+273_num_entity_dofs_2 = 3
+274_tabulate_dofs = 0 1 2
+275_tabulate_dofs_0 =
+276_tabulate_dofs_1 =
+277_tabulate_dofs_2 =
+278_tabulate_entity_dofs_0_0 =
+279_tabulate_entity_dofs_0_1 =
+280_tabulate_entity_dofs_0_2 =
+281_tabulate_entity_dofs_1_0 =
+282_tabulate_entity_dofs_1_1 =
+283_tabulate_entity_dofs_1_2 =
+284_tabulate_entity_dofs_2_0 = 0 1 2
+285_tabulate_coordinates_0 = 0.9 0.34
+286_tabulate_coordinates_1 = 0.56 0.76
+287_tabulate_coordinates_2 = 0.98 0.78
+288_num_sub_dof_maps = 0
 
 Testing dof_map
 ---------------
-289_signature: FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
-290_needs_mesh_entities_0: 0
-291_needs_mesh_entities_1: 0
-292_needs_mesh_entities_2: 1
-293_init_mesh: 0
-294_init_cell: not used by FFC
-295_init_cell_finalize: not used by FFC
-296_global_dimension: 30009
-297_local_dimension: 3
-298_max_local_dimension: 3
-299_geometric_dimension: 2
-300_num_facet_dofs: 0
-301_num_entity_dofs_0: 0
-302_num_entity_dofs_1: 0
-303_num_entity_dofs_2: 3
-304_tabulate_dofs: 0 1 2
-305_tabulate_dofs_0:
-306_tabulate_dofs_1:
-307_tabulate_dofs_2:
-308_tabulate_entity_dofs_0_0:
-309_tabulate_entity_dofs_0_1:
-310_tabulate_entity_dofs_0_2:
-311_tabulate_entity_dofs_1_0:
-312_tabulate_entity_dofs_1_1:
-313_tabulate_entity_dofs_1_2:
-314_tabulate_entity_dofs_2_0: 0 1 2
-315_tabulate_coordinates_0: 0.9 0.34
-316_tabulate_coordinates_1: 0.56 0.76
-317_tabulate_coordinates_2: 0.98 0.78
-318_num_sub_dof_maps: 0
+289_signature = FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
+290_needs_mesh_entities_0 = 0
+291_needs_mesh_entities_1 = 0
+292_needs_mesh_entities_2 = 1
+293_init_mesh = 0
+294_init_cell = not used by FFC
+295_init_cell_finalize = not used by FFC
+296_global_dimension = 30009
+297_local_dimension = 3
+298_max_local_dimension = 3
+299_geometric_dimension = 2
+300_num_facet_dofs = 0
+301_num_entity_dofs_0 = 0
+302_num_entity_dofs_1 = 0
+303_num_entity_dofs_2 = 3
+304_tabulate_dofs = 0 1 2
+305_tabulate_dofs_0 =
+306_tabulate_dofs_1 =
+307_tabulate_dofs_2 =
+308_tabulate_entity_dofs_0_0 =
+309_tabulate_entity_dofs_0_1 =
+310_tabulate_entity_dofs_0_2 =
+311_tabulate_entity_dofs_1_0 =
+312_tabulate_entity_dofs_1_1 =
+313_tabulate_entity_dofs_1_2 =
+314_tabulate_entity_dofs_2_0 = 0 1 2
+315_tabulate_coordinates_0 = 0.9 0.34
+316_tabulate_coordinates_1 = 0.56 0.76
+317_tabulate_coordinates_2 = 0.98 0.78
+318_num_sub_dof_maps = 0
 
 Testing dof_map
 ---------------
-319_signature: FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
-320_needs_mesh_entities_0: 0
-321_needs_mesh_entities_1: 0
-322_needs_mesh_entities_2: 1
-323_init_mesh: 0
-324_init_cell: not used by FFC
-325_init_cell_finalize: not used by FFC
-326_global_dimension: 30009
-327_local_dimension: 3
-328_max_local_dimension: 3
-329_geometric_dimension: 2
-330_num_facet_dofs: 0
-331_num_entity_dofs_0: 0
-332_num_entity_dofs_1: 0
-333_num_entity_dofs_2: 3
-334_tabulate_dofs: 0 1 2
-335_tabulate_dofs_0:
-336_tabulate_dofs_1:
-337_tabulate_dofs_2:
-338_tabulate_entity_dofs_0_0:
-339_tabulate_entity_dofs_0_1:
-340_tabulate_entity_dofs_0_2:
-341_tabulate_entity_dofs_1_0:
-342_tabulate_entity_dofs_1_1:
-343_tabulate_entity_dofs_1_2:
-344_tabulate_entity_dofs_2_0: 0 1 2
-345_tabulate_coordinates_0: 0.9 0.34
-346_tabulate_coordinates_1: 0.56 0.76
-347_tabulate_coordinates_2: 0.98 0.78
-348_num_sub_dof_maps: 0
+319_signature = FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 1)
+320_needs_mesh_entities_0 = 0
+321_needs_mesh_entities_1 = 0
+322_needs_mesh_entities_2 = 1
+323_init_mesh = 0
+324_init_cell = not used by FFC
+325_init_cell_finalize = not used by FFC
+326_global_dimension = 30009
+327_local_dimension = 3
+328_max_local_dimension = 3
+329_geometric_dimension = 2
+330_num_facet_dofs = 0
+331_num_entity_dofs_0 = 0
+332_num_entity_dofs_1 = 0
+333_num_entity_dofs_2 = 3
+334_tabulate_dofs = 0 1 2
+335_tabulate_dofs_0 =
+336_tabulate_dofs_1 =
+337_tabulate_dofs_2 =
+338_tabulate_entity_dofs_0_0 =
+339_tabulate_entity_dofs_0_1 =
+340_tabulate_entity_dofs_0_2 =
+341_tabulate_entity_dofs_1_0 =
+342_tabulate_entity_dofs_1_1 =
+343_tabulate_entity_dofs_1_2 =
+344_tabulate_entity_dofs_2_0 = 0 1 2
+345_tabulate_coordinates_0 = 0.9 0.34
+346_tabulate_coordinates_1 = 0.56 0.76
+347_tabulate_coordinates_2 = 0.98 0.78
+348_num_sub_dof_maps = 0
 
 Testing cell_integral
 ---------------------
-tensor_size = 3
-349_tabulate_tensor: 0.00534334 0.00610667 0.00687
+349_tabulate_tensor = 0.00534334 0.00610667 0.00687
 
 Testing exterior_facet_integral
 -------------------------------
-350_tabulate_tensor_0: 0 0.0840952 0
-351_tabulate_tensor_1: 0.0447214 0 0
-352_tabulate_tensor_2: 0.054037 0 0
+350_tabulate_tensor_0 = 0 0.0840952 0
+351_tabulate_tensor_1 = 0.0447214 0 0
+352_tabulate_tensor_2 = 0.054037 0 0

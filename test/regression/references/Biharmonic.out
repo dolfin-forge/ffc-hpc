@@ -1,462 +1,458 @@
 
 Testing form
 ------------
-check tensor_size = 36
-0_signature: Form([Integral(Product(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(3),), {Index(3): 2})), MultiIndex((Index(3),), {Index(3): 2})), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2}))), Measure('cell', 0, None)), Integral(Sum(Product(Division(PositiveRestricted(Constant(Cell('triangle', 1, Space(2)), 1)), PositiveRestricted(Constant(Cell('triangle', 1, Space(2)), 0))), Product(Sum(IndexSum(Product(Indexed(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(4),), {Index(4): 2})), MultiIndex((Index(4),), {Index(4): 2}))), MultiIndex((Index(5),), {Index(5): 2})), Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(5),), {Index(5): 2}))), MultiIndex((Index(5),), {Index(5): 2})), IndexSum(Product(Indexed(PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(6),), {Index(6): 2})), MultiIndex((Index(6),), {Index(6): 2}))), MultiIndex((Index(7),), {Index(7): 2})), Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(7),), {Index(7): 2}))), MultiIndex((Index(7),), {Index(7): 2}))), Sum(IndexSum(Product(Indexed(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(8),), {Index(8): 2})), MultiIndex((Index(8),), {Index(8): 2}))), MultiIndex((Index(9),), {Index(9): 2})), Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(9),), {Index(9): 2}))), MultiIndex((Index(9),), {Index(9): 2})), IndexSum(Product(Indexed(PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(10),), {Index(10): 2})), MultiIndex((Index(10),), {Index(10): 2}))), MultiIndex((Index(11),), {Index(11): 2})), Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(11),), {Index(11): 2}))), MultiIndex((Index(11),), {Index(11): 2}))))), Sum(Product(IntValue(-1, (), (), {}), Product(Product(FloatValue(0.5, (), (), {}), Sum(NegativeRestricted(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(12),), {Index(12): 2})), MultiIndex((Index(13),), {Index(13): 2})), MultiIndex((Index(13),), {Index(13): 2})), MultiIndex((Index(12),), {Index(12): 2})), MultiIndex((Index(12),), {Index(12): 2}))), PositiveRestricted(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(14),), {Index(14): 2})), MultiIndex((Index(15),), {Index(15): 2})), MultiIndex((Index(15),), {Index(15): 2})), MultiIndex((Index(14),), {Index(14): 2})), MultiIndex((Index(14),), {Index(14): 2}))))), Sum(IndexSum(Product(Indexed(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(16),), {Index(16): 2})), MultiIndex((Index(16),), {Index(16): 2}))), MultiIndex((Index(17),), {Index(17): 2})), Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(17),), {Index(17): 2}))), MultiIndex((Index(17),), {Index(17): 2})), IndexSum(Product(Indexed(PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(18),), {Index(18): 2})), MultiIndex((Index(18),), {Index(18): 2}))), MultiIndex((Index(19),), {Index(19): 2})), Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(19),), {Index(19): 2}))), MultiIndex((Index(19),), {Index(19): 2}))))), Product(IntValue(-1, (), (), {}), Product(Product(FloatValue(0.5, (), (), {}), Sum(NegativeRestricted(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(20),), {Index(20): 2})), MultiIndex((Index(21),), {Index(21): 2})), MultiIndex((Index(21),), {Index(21): 2})), MultiIndex((Index(20),), {Index(20): 2})), MultiIndex((Index(20),), {Index(20): 2}))), PositiveRestricted(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(23),), {Index(23): 2})), MultiIndex((Index(23),), {Index(23): 2})), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(22),), {Index(22): 2}))))), Sum(IndexSum(Product(Indexed(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(24),), {Index(24): 2})), MultiIndex((Index(24),), {Index(24): 2}))), MultiIndex((Index(25),), {Index(25): 2})), Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(25),), {Index(25): 2}))), MultiIndex((Index(25),), {Index(25): 2})), IndexSum(Product(Indexed(PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(26),), {Index(26): 2})), MultiIndex((Index(26),), {Index(26): 2}))), MultiIndex((Index(27),), {Index(27): 2})), Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(27),), {Index(27): 2}))), MultiIndex((Index(27),), {Index(27): 2}))))))), Measure('interior_facet', 0, None))])
-1_rank: Form([Integral(Product(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(3),), {Index(3): 2})), MultiIndex((Index(3),), {Index(3): 2})), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2}))), Measure('cell', 0, None)), Integral(Sum(Product(Division(PositiveRestricted(Constant(Cell('triangle', 1, Space(2)), 1)), PositiveRestricted(Constant(Cell('triangle', 1, Space(2)), 0))), Product(Sum(IndexSum(Product(Indexed(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(4),), {Index(4): 2})), MultiIndex((Index(4),), {Index(4): 2}))), MultiIndex((Index(5),), {Index(5): 2})), Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(5),), {Index(5): 2}))), MultiIndex((Index(5),), {Index(5): 2})), IndexSum(Product(Indexed(PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(6),), {Index(6): 2})), MultiIndex((Index(6),), {Index(6): 2}))), MultiIndex((Index(7),), {Index(7): 2})), Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(7),), {Index(7): 2}))), MultiIndex((Index(7),), {Index(7): 2}))), Sum(IndexSum(Product(Indexed(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(8),), {Index(8): 2})), MultiIndex((Index(8),), {Index(8): 2}))), MultiIndex((Index(9),), {Index(9): 2})), Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(9),), {Index(9): 2}))), MultiIndex((Index(9),), {Index(9): 2})), IndexSum(Product(Indexed(PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(10),), {Index(10): 2})), MultiIndex((Index(10),), {Index(10): 2}))), MultiIndex((Index(11),), {Index(11): 2})), Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(11),), {Index(11): 2}))), MultiIndex((Index(11),), {Index(11): 2}))))), Sum(Product(IntValue(-1, (), (), {}), Product(Product(FloatValue(0.5, (), (), {}), Sum(NegativeRestricted(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(12),), {Index(12): 2})), MultiIndex((Index(13),), {Index(13): 2})), MultiIndex((Index(13),), {Index(13): 2})), MultiIndex((Index(12),), {Index(12): 2})), MultiIndex((Index(12),), {Index(12): 2}))), PositiveRestricted(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(14),), {Index(14): 2})), MultiIndex((Index(15),), {Index(15): 2})), MultiIndex((Index(15),), {Index(15): 2})), MultiIndex((Index(14),), {Index(14): 2})), MultiIndex((Index(14),), {Index(14): 2}))))), Sum(IndexSum(Product(Indexed(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(16),), {Index(16): 2})), MultiIndex((Index(16),), {Index(16): 2}))), MultiIndex((Index(17),), {Index(17): 2})), Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(17),), {Index(17): 2}))), MultiIndex((Index(17),), {Index(17): 2})), IndexSum(Product(Indexed(PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(18),), {Index(18): 2})), MultiIndex((Index(18),), {Index(18): 2}))), MultiIndex((Index(19),), {Index(19): 2})), Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(19),), {Index(19): 2}))), MultiIndex((Index(19),), {Index(19): 2}))))), Product(IntValue(-1, (), (), {}), Product(Product(FloatValue(0.5, (), (), {}), Sum(NegativeRestricted(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(20),), {Index(20): 2})), MultiIndex((Index(21),), {Index(21): 2})), MultiIndex((Index(21),), {Index(21): 2})), MultiIndex((Index(20),), {Index(20): 2})), MultiIndex((Index(20),), {Index(20): 2}))), PositiveRestricted(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(23),), {Index(23): 2})), MultiIndex((Index(23),), {Index(23): 2})), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(22),), {Index(22): 2}))))), Sum(IndexSum(Product(Indexed(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(24),), {Index(24): 2})), MultiIndex((Index(24),), {Index(24): 2}))), MultiIndex((Index(25),), {Index(25): 2})), Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(25),), {Index(25): 2}))), MultiIndex((Index(25),), {Index(25): 2})), IndexSum(Product(Indexed(PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(26),), {Index(26): 2})), MultiIndex((Index(26),), {Index(26): 2}))), MultiIndex((Index(27),), {Index(27): 2})), Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(27),), {Index(27): 2}))), MultiIndex((Index(27),), {Index(27): 2}))))))), Measure('interior_facet', 0, None))])
-2_num_coefficients: 2
-3_num_cell_integrals: 1
-4_num_exterior_facet_integrals: 0
-5_num_interior_facet_integrals: 1
+0_signature = Form([Integral(Product(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(3),), {Index(3): 2})), MultiIndex((Index(3),), {Index(3): 2})), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2}))), Measure('cell', 0, None)), Integral(Sum(Product(Division(PositiveRestricted(Constant(Cell('triangle', 1, Space(2)), 1)), PositiveRestricted(Constant(Cell('triangle', 1, Space(2)), 0))), Product(Sum(IndexSum(Product(Indexed(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(4),), {Index(4): 2})), MultiIndex((Index(4),), {Index(4): 2}))), MultiIndex((Index(5),), {Index(5): 2})), Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(5),), {Index(5): 2}))), MultiIndex((Index(5),), {Index(5): 2})), IndexSum(Product(Indexed(PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(6),), {Index(6): 2})), MultiIndex((Index(6),), {Index(6): 2}))), MultiIndex((Index(7),), {Index(7): 2})), Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(7),), {Index(7): 2}))), MultiIndex((Index(7),), {Index(7): 2}))), Sum(IndexSum(Product(Indexed(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(8),), {Index(8): 2})), MultiIndex((Index(8),), {Index(8): 2}))), MultiIndex((Index(9),), {Index(9): 2})), Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(9),), {Index(9): 2}))), MultiIndex((Index(9),), {Index(9): 2})), IndexSum(Product(Indexed(PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(10),), {Index(10): 2})), MultiIndex((Index(10),), {Index(10): 2}))), MultiIndex((Index(11),), {Index(11): 2})), Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(11),), {Index(11): 2}))), MultiIndex((Index(11),), {Index(11): 2}))))), Sum(Product(IntValue(-1, (), (), {}), Product(Product(FloatValue(0.5, (), (), {}), Sum(NegativeRestricted(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(12),), {Index(12): 2})), MultiIndex((Index(13),), {Index(13): 2})), MultiIndex((Index(13),), {Index(13): 2})), MultiIndex((Index(12),), {Index(12): 2})), MultiIndex((Index(12),), {Index(12): 2}))), PositiveRestricted(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(14),), {Index(14): 2})), MultiIndex((Index(15),), {Index(15): 2})), MultiIndex((Index(15),), {Index(15): 2})), MultiIndex((Index(14),), {Index(14): 2})), MultiIndex((Index(14),), {Index(14): 2}))))), Sum(IndexSum(Product(Indexed(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(16),), {Index(16): 2})), MultiIndex((Index(16),), {Index(16): 2}))), MultiIndex((Index(17),), {Index(17): 2})), Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(17),), {Index(17): 2}))), MultiIndex((Index(17),), {Index(17): 2})), IndexSum(Product(Indexed(PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(18),), {Index(18): 2})), MultiIndex((Index(18),), {Index(18): 2}))), MultiIndex((Index(19),), {Index(19): 2})), Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(19),), {Index(19): 2}))), MultiIndex((Index(19),), {Index(19): 2}))))), Product(IntValue(-1, (), (), {}), Product(Product(FloatValue(0.5, (), (), {}), Sum(NegativeRestricted(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(20),), {Index(20): 2})), MultiIndex((Index(21),), {Index(21): 2})), MultiIndex((Index(21),), {Index(21): 2})), MultiIndex((Index(20),), {Index(20): 2})), MultiIndex((Index(20),), {Index(20): 2}))), PositiveRestricted(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(23),), {Index(23): 2})), MultiIndex((Index(23),), {Index(23): 2})), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(22),), {Index(22): 2}))))), Sum(IndexSum(Product(Indexed(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(24),), {Index(24): 2})), MultiIndex((Index(24),), {Index(24): 2}))), MultiIndex((Index(25),), {Index(25): 2})), Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(25),), {Index(25): 2}))), MultiIndex((Index(25),), {Index(25): 2})), IndexSum(Product(Indexed(PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(26),), {Index(26): 2})), MultiIndex((Index(26),), {Index(26): 2}))), MultiIndex((Index(27),), {Index(27): 2})), Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(27),), {Index(27): 2}))), MultiIndex((Index(27),), {Index(27): 2}))))))), Measure('interior_facet', 0, None))])
+1_rank = Form([Integral(Product(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(3),), {Index(3): 2})), MultiIndex((Index(3),), {Index(3): 2})), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2}))), Measure('cell', 0, None)), Integral(Sum(Product(Division(PositiveRestricted(Constant(Cell('triangle', 1, Space(2)), 1)), PositiveRestricted(Constant(Cell('triangle', 1, Space(2)), 0))), Product(Sum(IndexSum(Product(Indexed(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(4),), {Index(4): 2})), MultiIndex((Index(4),), {Index(4): 2}))), MultiIndex((Index(5),), {Index(5): 2})), Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(5),), {Index(5): 2}))), MultiIndex((Index(5),), {Index(5): 2})), IndexSum(Product(Indexed(PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(6),), {Index(6): 2})), MultiIndex((Index(6),), {Index(6): 2}))), MultiIndex((Index(7),), {Index(7): 2})), Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(7),), {Index(7): 2}))), MultiIndex((Index(7),), {Index(7): 2}))), Sum(IndexSum(Product(Indexed(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(8),), {Index(8): 2})), MultiIndex((Index(8),), {Index(8): 2}))), MultiIndex((Index(9),), {Index(9): 2})), Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(9),), {Index(9): 2}))), MultiIndex((Index(9),), {Index(9): 2})), IndexSum(Product(Indexed(PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(10),), {Index(10): 2})), MultiIndex((Index(10),), {Index(10): 2}))), MultiIndex((Index(11),), {Index(11): 2})), Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(11),), {Index(11): 2}))), MultiIndex((Index(11),), {Index(11): 2}))))), Sum(Product(IntValue(-1, (), (), {}), Product(Product(FloatValue(0.5, (), (), {}), Sum(NegativeRestricted(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(12),), {Index(12): 2})), MultiIndex((Index(13),), {Index(13): 2})), MultiIndex((Index(13),), {Index(13): 2})), MultiIndex((Index(12),), {Index(12): 2})), MultiIndex((Index(12),), {Index(12): 2}))), PositiveRestricted(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(14),), {Index(14): 2})), MultiIndex((Index(15),), {Index(15): 2})), MultiIndex((Index(15),), {Index(15): 2})), MultiIndex((Index(14),), {Index(14): 2})), MultiIndex((Index(14),), {Index(14): 2}))))), Sum(IndexSum(Product(Indexed(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(16),), {Index(16): 2})), MultiIndex((Index(16),), {Index(16): 2}))), MultiIndex((Index(17),), {Index(17): 2})), Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(17),), {Index(17): 2}))), MultiIndex((Index(17),), {Index(17): 2})), IndexSum(Product(Indexed(PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(18),), {Index(18): 2})), MultiIndex((Index(18),), {Index(18): 2}))), MultiIndex((Index(19),), {Index(19): 2})), Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(19),), {Index(19): 2}))), MultiIndex((Index(19),), {Index(19): 2}))))), Product(IntValue(-1, (), (), {}), Product(Product(FloatValue(0.5, (), (), {}), Sum(NegativeRestricted(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(20),), {Index(20): 2})), MultiIndex((Index(21),), {Index(21): 2})), MultiIndex((Index(21),), {Index(21): 2})), MultiIndex((Index(20),), {Index(20): 2})), MultiIndex((Index(20),), {Index(20): 2}))), PositiveRestricted(IndexSum(Indexed(ComponentTensor(SpatialDerivative(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(23),), {Index(23): 2})), MultiIndex((Index(23),), {Index(23): 2})), MultiIndex((Index(22),), {Index(22): 2})), MultiIndex((Index(22),), {Index(22): 2}))))), Sum(IndexSum(Product(Indexed(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(24),), {Index(24): 2})), MultiIndex((Index(24),), {Index(24): 2}))), MultiIndex((Index(25),), {Index(25): 2})), Indexed(NegativeRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(25),), {Index(25): 2}))), MultiIndex((Index(25),), {Index(25): 2})), IndexSum(Product(Indexed(PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(26),), {Index(26): 2})), MultiIndex((Index(26),), {Index(26): 2}))), MultiIndex((Index(27),), {Index(27): 2})), Indexed(PositiveRestricted(FacetNormal(Cell('triangle', 1, Space(2)))), MultiIndex((Index(27),), {Index(27): 2}))), MultiIndex((Index(27),), {Index(27): 2}))))))), Measure('interior_facet', 0, None))])
+2_num_coefficients = 2
+3_num_cell_integrals = 1
+4_num_exterior_facet_integrals = 0
+5_num_interior_facet_integrals = 1
 
 Testing finite_element
 ----------------------
-6_signature: FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)
-7_cell_shape: 1
-8_space_dimension: 6
-9_value_rank: 0
-10_evaluate_basis:_0: -2.89701
-11_evaluate_basis:_1: 0.742373
-12_evaluate_basis:_2: -1.70524
-13_evaluate_basis:_3: -3.83808
-14_evaluate_basis:_4: 2.23109
-15_evaluate_basis:_5: 6.46687
-16_evaluate_basis_all: -2.89701 0.742373 -1.70524 -3.83808 2.23109 6.46687
-17_evaluate_basis_derivatives_0_0: -2.89701
-18_evaluate_basis_derivatives_0_1: 0.524876 -11.0224
-19_evaluate_basis_derivatives_0_2: 0.0476726 -1.00113 -1.00113 21.0236
-20_evaluate_basis_derivatives_1_0: 0.742373
-21_evaluate_basis_derivatives_1_1: -0.788982 16.5686
-22_evaluate_basis_derivatives_1_2: 5.02809e-17 -1.0559e-15 -1.0559e-15 2.21739e-14
-23_evaluate_basis_derivatives_2_0: -1.70524
-24_evaluate_basis_derivatives_2_1: 0 0
-25_evaluate_basis_derivatives_2_2: 0 0 0 0
-26_evaluate_basis_derivatives_3_0: -3.83808
-27_evaluate_basis_derivatives_3_1: 1.09552 -23.0059
-28_evaluate_basis_derivatives_3_2: 0.0476726 -1.00113 -1.00113 21.0236
-29_evaluate_basis_derivatives_4_0: 2.23109
-30_evaluate_basis_derivatives_4_1: -1.09552 23.0059
-31_evaluate_basis_derivatives_4_2: -0.0476726 1.00113 1.00113 -21.0236
-32_evaluate_basis_derivatives_5_0: 6.46687
-33_evaluate_basis_derivatives_5_1: 0.264106 -5.54623
-34_evaluate_basis_derivatives_5_2: -0.0476726 1.00113 1.00113 -21.0236
-35_evaluate_basis_derivatives_all_0: -2.89701 0.742373 -1.70524 -3.83808 2.23109 6.46687
-36_evaluate_basis_derivatives_all_1: 0.524876 -11.0224 -0.788982 16.5686 0 0 1.09552 -23.0059 -1.09552 23.0059 0.264106 -5.54623
-37_evaluate_basis_derivatives_all_2: 0.0476726 -1.00113 -1.00113 21.0236 5.02809e-17 -1.0559e-15 -1.0559e-15 2.21739e-14 0 0 0 0 0.0476726 -1.00113 -1.00113 21.0236 -0.0476726 1.00113 1.00113 -21.0236 -0.0476726 1.00113 1.00113 -21.0236
-38_evaluate_dof_0: 0.306
-39_evaluate_dof_1: 0.4256
-40_evaluate_dof_2: 0.7644
-41_evaluate_dof_3: 0.5929
-42_evaluate_dof_4: 0.5264
-43_evaluate_dof_5: 0.4015
-44_evaluate_dofs: 0.306 0.4256 0.7644 0.5929 0.5264 0.4015
-45_interpolate_vertex_values: 0.306 0.4256 0.7644
-46_num_sub_elements: 0
+6_signature = FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)
+7_cell_shape = 1
+8_space_dimension = 6
+9_value_rank = 0
+10_evaluate_basis:_0 = -2.89701
+11_evaluate_basis:_1 = 0.742373
+12_evaluate_basis:_2 = -1.70524
+13_evaluate_basis:_3 = -3.83808
+14_evaluate_basis:_4 = 2.23109
+15_evaluate_basis:_5 = 6.46687
+16_evaluate_basis_all = -2.89701 0.742373 -1.70524 -3.83808 2.23109 6.46687
+17_evaluate_basis_derivatives_0_0 = -2.89701
+18_evaluate_basis_derivatives_0_1 = 0.524876 -11.0224
+19_evaluate_basis_derivatives_0_2 = 0.0476726 -1.00113 -1.00113 21.0236
+20_evaluate_basis_derivatives_1_0 = 0.742373
+21_evaluate_basis_derivatives_1_1 = -0.788982 16.5686
+22_evaluate_basis_derivatives_1_2 = 5.02809e-17 -1.0559e-15 -1.0559e-15 2.21739e-14
+23_evaluate_basis_derivatives_2_0 = -1.70524
+24_evaluate_basis_derivatives_2_1 = 0 0
+25_evaluate_basis_derivatives_2_2 = 0 0 0 0
+26_evaluate_basis_derivatives_3_0 = -3.83808
+27_evaluate_basis_derivatives_3_1 = 1.09552 -23.0059
+28_evaluate_basis_derivatives_3_2 = 0.0476726 -1.00113 -1.00113 21.0236
+29_evaluate_basis_derivatives_4_0 = 2.23109
+30_evaluate_basis_derivatives_4_1 = -1.09552 23.0059
+31_evaluate_basis_derivatives_4_2 = -0.0476726 1.00113 1.00113 -21.0236
+32_evaluate_basis_derivatives_5_0 = 6.46687
+33_evaluate_basis_derivatives_5_1 = 0.264106 -5.54623
+34_evaluate_basis_derivatives_5_2 = -0.0476726 1.00113 1.00113 -21.0236
+35_evaluate_basis_derivatives_all_0 = -2.89701 0.742373 -1.70524 -3.83808 2.23109 6.46687
+36_evaluate_basis_derivatives_all_1 = 0.524876 -11.0224 -0.788982 16.5686 0 0 1.09552 -23.0059 -1.09552 23.0059 0.264106 -5.54623
+37_evaluate_basis_derivatives_all_2 = 0.0476726 -1.00113 -1.00113 21.0236 5.02809e-17 -1.0559e-15 -1.0559e-15 2.21739e-14 0 0 0 0 0.0476726 -1.00113 -1.00113 21.0236 -0.0476726 1.00113 1.00113 -21.0236 -0.0476726 1.00113 1.00113 -21.0236
+38_evaluate_dof_0 = 0.306
+39_evaluate_dof_1 = 0.4256
+40_evaluate_dof_2 = 0.7644
+41_evaluate_dof_3 = 0.5929
+42_evaluate_dof_4 = 0.5264
+43_evaluate_dof_5 = 0.4015
+44_evaluate_dofs = 0.306 0.4256 0.7644 0.5929 0.5264 0.4015
+45_interpolate_vertex_values = 0.306 0.4256 0.7644
+46_num_sub_elements = 0
 
 Testing finite_element
 ----------------------
-47_signature: FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)
-48_cell_shape: 1
-49_space_dimension: 6
-50_value_rank: 0
-51_evaluate_basis:_0: -2.89701
-52_evaluate_basis:_1: 0.742373
-53_evaluate_basis:_2: -1.70524
-54_evaluate_basis:_3: -3.83808
-55_evaluate_basis:_4: 2.23109
-56_evaluate_basis:_5: 6.46687
-57_evaluate_basis_all: -2.89701 0.742373 -1.70524 -3.83808 2.23109 6.46687
-58_evaluate_basis_derivatives_0_0: -2.89701
-59_evaluate_basis_derivatives_0_1: 0.524876 -11.0224
-60_evaluate_basis_derivatives_0_2: 0.0476726 -1.00113 -1.00113 21.0236
-61_evaluate_basis_derivatives_1_0: 0.742373
-62_evaluate_basis_derivatives_1_1: -0.788982 16.5686
-63_evaluate_basis_derivatives_1_2: 5.02809e-17 -1.0559e-15 -1.0559e-15 2.21739e-14
-64_evaluate_basis_derivatives_2_0: -1.70524
-65_evaluate_basis_derivatives_2_1: 0 0
-66_evaluate_basis_derivatives_2_2: 0 0 0 0
-67_evaluate_basis_derivatives_3_0: -3.83808
-68_evaluate_basis_derivatives_3_1: 1.09552 -23.0059
-69_evaluate_basis_derivatives_3_2: 0.0476726 -1.00113 -1.00113 21.0236
-70_evaluate_basis_derivatives_4_0: 2.23109
-71_evaluate_basis_derivatives_4_1: -1.09552 23.0059
-72_evaluate_basis_derivatives_4_2: -0.0476726 1.00113 1.00113 -21.0236
-73_evaluate_basis_derivatives_5_0: 6.46687
-74_evaluate_basis_derivatives_5_1: 0.264106 -5.54623
-75_evaluate_basis_derivatives_5_2: -0.0476726 1.00113 1.00113 -21.0236
-76_evaluate_basis_derivatives_all_0: -2.89701 0.742373 -1.70524 -3.83808 2.23109 6.46687
-77_evaluate_basis_derivatives_all_1: 0.524876 -11.0224 -0.788982 16.5686 0 0 1.09552 -23.0059 -1.09552 23.0059 0.264106 -5.54623
-78_evaluate_basis_derivatives_all_2: 0.0476726 -1.00113 -1.00113 21.0236 5.02809e-17 -1.0559e-15 -1.0559e-15 2.21739e-14 0 0 0 0 0.0476726 -1.00113 -1.00113 21.0236 -0.0476726 1.00113 1.00113 -21.0236 -0.0476726 1.00113 1.00113 -21.0236
-79_evaluate_dof_0: 0.306
-80_evaluate_dof_1: 0.4256
-81_evaluate_dof_2: 0.7644
-82_evaluate_dof_3: 0.5929
-83_evaluate_dof_4: 0.5264
-84_evaluate_dof_5: 0.4015
-85_evaluate_dofs: 0.306 0.4256 0.7644 0.5929 0.5264 0.4015
-86_interpolate_vertex_values: 0.306 0.4256 0.7644
-87_num_sub_elements: 0
+47_signature = FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)
+48_cell_shape = 1
+49_space_dimension = 6
+50_value_rank = 0
+51_evaluate_basis:_0 = -2.89701
+52_evaluate_basis:_1 = 0.742373
+53_evaluate_basis:_2 = -1.70524
+54_evaluate_basis:_3 = -3.83808
+55_evaluate_basis:_4 = 2.23109
+56_evaluate_basis:_5 = 6.46687
+57_evaluate_basis_all = -2.89701 0.742373 -1.70524 -3.83808 2.23109 6.46687
+58_evaluate_basis_derivatives_0_0 = -2.89701
+59_evaluate_basis_derivatives_0_1 = 0.524876 -11.0224
+60_evaluate_basis_derivatives_0_2 = 0.0476726 -1.00113 -1.00113 21.0236
+61_evaluate_basis_derivatives_1_0 = 0.742373
+62_evaluate_basis_derivatives_1_1 = -0.788982 16.5686
+63_evaluate_basis_derivatives_1_2 = 5.02809e-17 -1.0559e-15 -1.0559e-15 2.21739e-14
+64_evaluate_basis_derivatives_2_0 = -1.70524
+65_evaluate_basis_derivatives_2_1 = 0 0
+66_evaluate_basis_derivatives_2_2 = 0 0 0 0
+67_evaluate_basis_derivatives_3_0 = -3.83808
+68_evaluate_basis_derivatives_3_1 = 1.09552 -23.0059
+69_evaluate_basis_derivatives_3_2 = 0.0476726 -1.00113 -1.00113 21.0236
+70_evaluate_basis_derivatives_4_0 = 2.23109
+71_evaluate_basis_derivatives_4_1 = -1.09552 23.0059
+72_evaluate_basis_derivatives_4_2 = -0.0476726 1.00113 1.00113 -21.0236
+73_evaluate_basis_derivatives_5_0 = 6.46687
+74_evaluate_basis_derivatives_5_1 = 0.264106 -5.54623
+75_evaluate_basis_derivatives_5_2 = -0.0476726 1.00113 1.00113 -21.0236
+76_evaluate_basis_derivatives_all_0 = -2.89701 0.742373 -1.70524 -3.83808 2.23109 6.46687
+77_evaluate_basis_derivatives_all_1 = 0.524876 -11.0224 -0.788982 16.5686 0 0 1.09552 -23.0059 -1.09552 23.0059 0.264106 -5.54623
+78_evaluate_basis_derivatives_all_2 = 0.0476726 -1.00113 -1.00113 21.0236 5.02809e-17 -1.0559e-15 -1.0559e-15 2.21739e-14 0 0 0 0 0.0476726 -1.00113 -1.00113 21.0236 -0.0476726 1.00113 1.00113 -21.0236 -0.0476726 1.00113 1.00113 -21.0236
+79_evaluate_dof_0 = 0.306
+80_evaluate_dof_1 = 0.4256
+81_evaluate_dof_2 = 0.7644
+82_evaluate_dof_3 = 0.5929
+83_evaluate_dof_4 = 0.5264
+84_evaluate_dof_5 = 0.4015
+85_evaluate_dofs = 0.306 0.4256 0.7644 0.5929 0.5264 0.4015
+86_interpolate_vertex_values = 0.306 0.4256 0.7644
+87_num_sub_elements = 0
 
 Testing finite_element
 ----------------------
-88_signature: FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
-89_cell_shape: 1
-90_space_dimension: 1
-91_value_rank: 0
-92_evaluate_basis:_0: 1
-93_evaluate_basis_all: 1
-94_evaluate_basis_derivatives_0_0: 1
-95_evaluate_basis_derivatives_0_1: 0 0
-96_evaluate_basis_derivatives_0_2: 0 0 0 0
-97_evaluate_basis_derivatives_all_0: 1
-98_evaluate_basis_derivatives_all_1: 0 0
-99_evaluate_basis_derivatives_all_2: 0 0 0 0
-100_evaluate_dof_0: 0.509689
-101_evaluate_dofs: 0.509689
-102_interpolate_vertex_values: 0.509689 0.509689 0.509689
-103_num_sub_elements: 0
+88_signature = FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
+89_cell_shape = 1
+90_space_dimension = 1
+91_value_rank = 0
+92_evaluate_basis:_0 = 1
+93_evaluate_basis_all = 1
+94_evaluate_basis_derivatives_0_0 = 1
+95_evaluate_basis_derivatives_0_1 = 0 0
+96_evaluate_basis_derivatives_0_2 = 0 0 0 0
+97_evaluate_basis_derivatives_all_0 = 1
+98_evaluate_basis_derivatives_all_1 = 0 0
+99_evaluate_basis_derivatives_all_2 = 0 0 0 0
+100_evaluate_dof_0 = 0.509689
+101_evaluate_dofs = 0.509689
+102_interpolate_vertex_values = 0.509689 0.509689 0.509689
+103_num_sub_elements = 0
 
 Testing finite_element
 ----------------------
-104_signature: FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
-105_cell_shape: 1
-106_space_dimension: 1
-107_value_rank: 0
-108_evaluate_basis:_0: 1
-109_evaluate_basis_all: 1
-110_evaluate_basis_derivatives_0_0: 1
-111_evaluate_basis_derivatives_0_1: 0 0
-112_evaluate_basis_derivatives_0_2: 0 0 0 0
-113_evaluate_basis_derivatives_all_0: 1
-114_evaluate_basis_derivatives_all_1: 0 0
-115_evaluate_basis_derivatives_all_2: 0 0 0 0
-116_evaluate_dof_0: 0.509689
-117_evaluate_dofs: 0.509689
-118_interpolate_vertex_values: 0.509689 0.509689 0.509689
-119_num_sub_elements: 0
+104_signature = FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
+105_cell_shape = 1
+106_space_dimension = 1
+107_value_rank = 0
+108_evaluate_basis:_0 = 1
+109_evaluate_basis_all = 1
+110_evaluate_basis_derivatives_0_0 = 1
+111_evaluate_basis_derivatives_0_1 = 0 0
+112_evaluate_basis_derivatives_0_2 = 0 0 0 0
+113_evaluate_basis_derivatives_all_0 = 1
+114_evaluate_basis_derivatives_all_1 = 0 0
+115_evaluate_basis_derivatives_all_2 = 0 0 0 0
+116_evaluate_dof_0 = 0.509689
+117_evaluate_dofs = 0.509689
+118_interpolate_vertex_values = 0.509689 0.509689 0.509689
+119_num_sub_elements = 0
 
 Testing dof_map
 ---------------
-120_signature: FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)
-121_needs_mesh_entities_0: 1
-122_needs_mesh_entities_1: 1
-123_needs_mesh_entities_2: 0
-124_init_mesh: 0
-125_init_cell: not used by FFC
-126_init_cell_finalize: not used by FFC
-127_global_dimension: 20002
-128_local_dimension: 6
-129_max_local_dimension: 6
-130_geometric_dimension: 2
-131_num_facet_dofs: 3
-132_num_entity_dofs_0: 1
-133_num_entity_dofs_1: 1
-134_num_entity_dofs_2: 0
-135_tabulate_dofs: 0 0 0 10001 10002 10003
-136_tabulate_dofs_0: 1 2 3
-137_tabulate_dofs_1: 0 2 4
-138_tabulate_dofs_2: 0 1 5
-139_tabulate_entity_dofs_0_0: 0
-140_tabulate_entity_dofs_0_1: 1
-141_tabulate_entity_dofs_0_2: 2
-142_tabulate_entity_dofs_1_0: 3
-143_tabulate_entity_dofs_1_1: 4
-144_tabulate_entity_dofs_1_2: 5
-145_tabulate_entity_dofs_2_0:
-146_tabulate_coordinates_0: 0.9 0.34
-147_tabulate_coordinates_1: 0.56 0.76
-148_tabulate_coordinates_2: 0.98 0.78
-149_tabulate_coordinates_3: 0.77 0.77
-150_tabulate_coordinates_4: 0.94 0.56
-151_tabulate_coordinates_5: 0.73 0.55
-152_num_sub_dof_maps: 0
+120_signature = FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)
+121_needs_mesh_entities_0 = 1
+122_needs_mesh_entities_1 = 1
+123_needs_mesh_entities_2 = 0
+124_init_mesh = 0
+125_init_cell = not used by FFC
+126_init_cell_finalize = not used by FFC
+127_global_dimension = 20002
+128_local_dimension = 6
+129_max_local_dimension = 6
+130_geometric_dimension = 2
+131_num_facet_dofs = 3
+132_num_entity_dofs_0 = 1
+133_num_entity_dofs_1 = 1
+134_num_entity_dofs_2 = 0
+135_tabulate_dofs = 0 0 0 10001 10002 10003
+136_tabulate_dofs_0 = 1 2 3
+137_tabulate_dofs_1 = 0 2 4
+138_tabulate_dofs_2 = 0 1 5
+139_tabulate_entity_dofs_0_0 = 0
+140_tabulate_entity_dofs_0_1 = 1
+141_tabulate_entity_dofs_0_2 = 2
+142_tabulate_entity_dofs_1_0 = 3
+143_tabulate_entity_dofs_1_1 = 4
+144_tabulate_entity_dofs_1_2 = 5
+145_tabulate_entity_dofs_2_0 =
+146_tabulate_coordinates_0 = 0.9 0.34
+147_tabulate_coordinates_1 = 0.56 0.76
+148_tabulate_coordinates_2 = 0.98 0.78
+149_tabulate_coordinates_3 = 0.77 0.77
+150_tabulate_coordinates_4 = 0.94 0.56
+151_tabulate_coordinates_5 = 0.73 0.55
+152_num_sub_dof_maps = 0
 
 Testing dof_map
 ---------------
-153_signature: FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)
-154_needs_mesh_entities_0: 1
-155_needs_mesh_entities_1: 1
-156_needs_mesh_entities_2: 0
-157_init_mesh: 0
-158_init_cell: not used by FFC
-159_init_cell_finalize: not used by FFC
-160_global_dimension: 20002
-161_local_dimension: 6
-162_max_local_dimension: 6
-163_geometric_dimension: 2
-164_num_facet_dofs: 3
-165_num_entity_dofs_0: 1
-166_num_entity_dofs_1: 1
-167_num_entity_dofs_2: 0
-168_tabulate_dofs: 0 0 0 10001 10002 10003
-169_tabulate_dofs_0: 1 2 3
-170_tabulate_dofs_1: 0 2 4
-171_tabulate_dofs_2: 0 1 5
-172_tabulate_entity_dofs_0_0: 0
-173_tabulate_entity_dofs_0_1: 1
-174_tabulate_entity_dofs_0_2: 2
-175_tabulate_entity_dofs_1_0: 3
-176_tabulate_entity_dofs_1_1: 4
-177_tabulate_entity_dofs_1_2: 5
-178_tabulate_entity_dofs_2_0:
-179_tabulate_coordinates_0: 0.9 0.34
-180_tabulate_coordinates_1: 0.56 0.76
-181_tabulate_coordinates_2: 0.98 0.78
-182_tabulate_coordinates_3: 0.77 0.77
-183_tabulate_coordinates_4: 0.94 0.56
-184_tabulate_coordinates_5: 0.73 0.55
-185_num_sub_dof_maps: 0
+153_signature = FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)
+154_needs_mesh_entities_0 = 1
+155_needs_mesh_entities_1 = 1
+156_needs_mesh_entities_2 = 0
+157_init_mesh = 0
+158_init_cell = not used by FFC
+159_init_cell_finalize = not used by FFC
+160_global_dimension = 20002
+161_local_dimension = 6
+162_max_local_dimension = 6
+163_geometric_dimension = 2
+164_num_facet_dofs = 3
+165_num_entity_dofs_0 = 1
+166_num_entity_dofs_1 = 1
+167_num_entity_dofs_2 = 0
+168_tabulate_dofs = 0 0 0 10001 10002 10003
+169_tabulate_dofs_0 = 1 2 3
+170_tabulate_dofs_1 = 0 2 4
+171_tabulate_dofs_2 = 0 1 5
+172_tabulate_entity_dofs_0_0 = 0
+173_tabulate_entity_dofs_0_1 = 1
+174_tabulate_entity_dofs_0_2 = 2
+175_tabulate_entity_dofs_1_0 = 3
+176_tabulate_entity_dofs_1_1 = 4
+177_tabulate_entity_dofs_1_2 = 5
+178_tabulate_entity_dofs_2_0 =
+179_tabulate_coordinates_0 = 0.9 0.34
+180_tabulate_coordinates_1 = 0.56 0.76
+181_tabulate_coordinates_2 = 0.98 0.78
+182_tabulate_coordinates_3 = 0.77 0.77
+183_tabulate_coordinates_4 = 0.94 0.56
+184_tabulate_coordinates_5 = 0.73 0.55
+185_num_sub_dof_maps = 0
 
 Testing dof_map
 ---------------
-186_signature: FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
-187_needs_mesh_entities_0: 0
-188_needs_mesh_entities_1: 0
-189_needs_mesh_entities_2: 1
-190_init_mesh: 0
-191_init_cell: not used by FFC
-192_init_cell_finalize: not used by FFC
-193_global_dimension: 10001
-194_local_dimension: 1
-195_max_local_dimension: 1
-196_geometric_dimension: 2
-197_num_facet_dofs: 0
-198_num_entity_dofs_0: 0
-199_num_entity_dofs_1: 0
-200_num_entity_dofs_2: 1
-201_tabulate_dofs: 0
-202_tabulate_dofs_0:
-203_tabulate_dofs_1:
-204_tabulate_dofs_2:
-205_tabulate_entity_dofs_0_0:
-206_tabulate_entity_dofs_0_1:
-207_tabulate_entity_dofs_0_2:
-208_tabulate_entity_dofs_1_0:
-209_tabulate_entity_dofs_1_1:
-210_tabulate_entity_dofs_1_2:
-211_tabulate_entity_dofs_2_0: 0
-212_tabulate_coordinates_0: 0.813333 0.626666
-213_num_sub_dof_maps: 0
+186_signature = FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
+187_needs_mesh_entities_0 = 0
+188_needs_mesh_entities_1 = 0
+189_needs_mesh_entities_2 = 1
+190_init_mesh = 0
+191_init_cell = not used by FFC
+192_init_cell_finalize = not used by FFC
+193_global_dimension = 10001
+194_local_dimension = 1
+195_max_local_dimension = 1
+196_geometric_dimension = 2
+197_num_facet_dofs = 0
+198_num_entity_dofs_0 = 0
+199_num_entity_dofs_1 = 0
+200_num_entity_dofs_2 = 1
+201_tabulate_dofs = 0
+202_tabulate_dofs_0 =
+203_tabulate_dofs_1 =
+204_tabulate_dofs_2 =
+205_tabulate_entity_dofs_0_0 =
+206_tabulate_entity_dofs_0_1 =
+207_tabulate_entity_dofs_0_2 =
+208_tabulate_entity_dofs_1_0 =
+209_tabulate_entity_dofs_1_1 =
+210_tabulate_entity_dofs_1_2 =
+211_tabulate_entity_dofs_2_0 = 0
+212_tabulate_coordinates_0 = 0.813333 0.626666
+213_num_sub_dof_maps = 0
 
 Testing dof_map
 ---------------
-214_signature: FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
-215_needs_mesh_entities_0: 0
-216_needs_mesh_entities_1: 0
-217_needs_mesh_entities_2: 1
-218_init_mesh: 0
-219_init_cell: not used by FFC
-220_init_cell_finalize: not used by FFC
-221_global_dimension: 10001
-222_local_dimension: 1
-223_max_local_dimension: 1
-224_geometric_dimension: 2
-225_num_facet_dofs: 0
-226_num_entity_dofs_0: 0
-227_num_entity_dofs_1: 0
-228_num_entity_dofs_2: 1
-229_tabulate_dofs: 0
-230_tabulate_dofs_0:
-231_tabulate_dofs_1:
-232_tabulate_dofs_2:
-233_tabulate_entity_dofs_0_0:
-234_tabulate_entity_dofs_0_1:
-235_tabulate_entity_dofs_0_2:
-236_tabulate_entity_dofs_1_0:
-237_tabulate_entity_dofs_1_1:
-238_tabulate_entity_dofs_1_2:
-239_tabulate_entity_dofs_2_0: 0
-240_tabulate_coordinates_0: 0.813333 0.626666
-241_num_sub_dof_maps: 0
+214_signature = FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
+215_needs_mesh_entities_0 = 0
+216_needs_mesh_entities_1 = 0
+217_needs_mesh_entities_2 = 1
+218_init_mesh = 0
+219_init_cell = not used by FFC
+220_init_cell_finalize = not used by FFC
+221_global_dimension = 10001
+222_local_dimension = 1
+223_max_local_dimension = 1
+224_geometric_dimension = 2
+225_num_facet_dofs = 0
+226_num_entity_dofs_0 = 0
+227_num_entity_dofs_1 = 0
+228_num_entity_dofs_2 = 1
+229_tabulate_dofs = 0
+230_tabulate_dofs_0 =
+231_tabulate_dofs_1 =
+232_tabulate_dofs_2 =
+233_tabulate_entity_dofs_0_0 =
+234_tabulate_entity_dofs_0_1 =
+235_tabulate_entity_dofs_0_2 =
+236_tabulate_entity_dofs_1_0 =
+237_tabulate_entity_dofs_1_1 =
+238_tabulate_entity_dofs_1_2 =
+239_tabulate_entity_dofs_2_0 = 0
+240_tabulate_coordinates_0 = 0.813333 0.626666
+241_num_sub_dof_maps = 0
 
 Testing cell_integral
 ---------------------
-tensor_size = 36
-242_tabulate_tensor: 40.6704 46.0072 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 47.0083 56.2991 75.9847 -82.0219 -69.9476 -22.0668 62.7131 80.2395 110.938 -119.752 -102.124 -32.2175 -71.6969 -78.5775 -119.752 129.267 110.237 34.7773 -61.8337 -69.9476 -102.124 110.237 94.0096 29.6578 -19.5071 -22.0668 -32.2175 35.5877 30.4682 12.8007
+242_tabulate_tensor = 40.6704 46.0072 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 47.0083 56.2991 75.9847 -82.0219 -69.9476 -22.0668 62.7131 80.2395 110.938 -119.752 -102.124 -32.2175 -71.6969 -78.5775 -119.752 129.267 110.237 34.7773 -61.8337 -69.9476 -102.124 110.237 94.0096 29.6578 -19.5071 -22.0668 -32.2175 35.5877 30.4682 12.8007
 
 Testing interior_facet_integral
 -------------------------------
-243_tabulate_tensor_0_0: -7.9526 -7.81488 -6.21551 0.340183 7.72921 13.9136 -2.21499 -3.68692 -10.5771 4.82149e+151 3.67195e+151 7.49993e+247 -7.81488 -7.12853 37.7899 39.8867 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 37.8072 75.4611 81.5456 -96.8968 -76.1631 -24.9473 76.7586 42.6989 105.062 -81.2851 -88.1788 -20.5936 -72.9769 -54.8166 -125.628 87.0924 110.578 28.6568 -99.3744 5.65094 -78.6211 54.4575 62.7526 0.804467 -33.0281 -42.5466 -8.71514 106.197 38.1974 18.3615 -5.8756 23.5024 6.9173e-310 -30.9168 -12.1866 -1.30605 5.8756 -23.5024 9.70226e-317 26.4595 14.9147 22.6383 38.4668 -55.78 -30.9168 10.4267 21.2506 32.8796 28.7037 -16.7274 -30.9168 -39.4399 -6.21499 -3.50026 13.9447 -31.257 -7.72921 26.7568 12.3826 1.17574e+214 6.07747e+247 2.50404e+262 -7.72921 -31.6335 -3.68692 -1.14652 11.6239 4.82149e+151 3.67195e+151 7.49993e+247 6.07696e+247 9.42157 0.457643 15.8118 4.37261e+150 2.75987e+257 6.20421e+223 -9.20109 -1.27999 -13.5211 9.27172e+199 4.26137e+257 2.84791 0.457643 -11.4854 27.3008 5.8756 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 3.15091e+161 4.16802e+150 -16.7274 13.1302 15.8118 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 5.56083 -5.8756 23.5024 0 -30.9168 -7.72921 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 -14.8749 -42.1741 70.6089 30.9168 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161
-244_tabulate_tensor_0_1: -15.9052 -15.6298 -12.431 0.680365 15.4584 27.8272 -15.9052 -10.1258 -21.1542 4.82149e+151 3.67195e+151 7.49993e+247 -15.6298 -14.2571 34.9094 33.7662 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 28.6061 81.9818 99.7476 -91.1545 -82.3786 -27.8278 90.804 5.15818 99.1865 -42.8183 -114.555 -18.6393 -74.2569 -61.7064 -100.852 94.9084 110.918 22.5363 -136.915 81.2495 -55.1187 -1.32251 94.6899 -12.8936 -46.5492 -14.9873 -33.2519 98.4558 45.9266 23.9223 -11.7512 47.0048 6.9173e-310 -61.8337 11.001 0.547559 11.7512 -23.5024 -23.5024 19.045 28.8283 41.0219 76.9337 -111.56 -61.8337 26.3595 22.321 54.3431 57.4074 -52.9811 -42.3074 -43.0333 -19.9052 -19.6298 -12.431 0.680365 15.4584 27.8272 1.81475 1.17574e+214 6.07747e+247 2.50404e+262 10.7113 -25.816 -10.1258 -6.28105 13.5783 4.82149e+151 3.67195e+151 7.49993e+247 6.07696e+247 6.79061 -5.52387 17.9854 4.37261e+150 2.75987e+257 6.20421e+223 -18.4022 -2.55998 -27.0422 9.27172e+199 4.26137e+257 -21.1542 -5.52387 -22.9709 34.1906 32.1621 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 3.15091e+161 4.16802e+150 -52.9811 40.3204 17.9854 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 23.7629 18.8996 -1.0344 -23.5024 -42.3074 10.7113 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 -9.1326 -34.3581 62.8681 23.5024 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161
-245_tabulate_tensor_0_2: -23.8578 -23.4446 -18.6465 1.02055 23.1876 41.7408 -29.5954 -16.5647 -31.7314 4.82149e+151 3.67195e+151 7.49993e+247 -23.4446 -21.3856 32.0289 27.6457 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 19.405 88.5026 117.95 -85.4122 -88.5941 -30.7082 104.849 -32.3825 93.3109 -4.35147 -140.93 -16.685 -75.5369 -68.5962 -76.0771 102.724 111.258 16.4158 -174.456 156.848 -31.6163 -57.1025 126.627 -26.5917 -60.0703 12.5721 -57.7887 90.715 53.6558 29.4832 -17.6268 70.5072 6.9173e-310 -92.7505 34.1887 2.40117 17.6268 -23.5024 -47.0048 11.6306 42.7419 59.4054 115.4 -167.34 -92.7505 42.2923 23.3914 75.8067 86.1111 -89.2347 -53.6979 -46.6268 -33.5954 -35.7593 -38.8067 32.6178 38.6461 28.8976 -8.75308 1.17574e+214 6.07747e+247 2.50404e+262 29.1518 -19.9985 -16.5647 -11.4156 15.5326 4.82149e+151 3.67195e+151 7.49993e+247 6.07696e+247 4.15965 -11.5054 20.159 4.37261e+150 2.75987e+257 6.20421e+223 -27.6033 -3.83997 -40.5632 9.27172e+199 4.26137e+257 -45.1564 -11.5054 -34.4563 41.0804 58.4486 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 3.15091e+161 4.16802e+150 -89.2347 67.5107 20.159 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 41.965 43.6749 -25.5712 -47.0048 -53.6979 29.1518 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 -3.39029 -26.5421 55.1273 16.0879 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161
-246_tabulate_tensor_1_0: -30.095 -31.6381 -21.4912 7.54129 15.964 59.719 -34.1128 -32.8702 -40.9683 4.82149e+151 3.67195e+151 7.49993e+247 -31.6381 -31.7317 25.5572 37.8985 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 6.88059 110.861 126.693 -79.397 -91.4388 -37.18 121.473 -40.4616 49.8639 39.8673 -138.857 -46.3529 -77.1917 -40.1182 -82.9669 110.386 117.779 26.6686 -182.535 156.848 0.700309 -98.1134 128.801 4.16649 -51.9911 -19.7446 -57.7887 82.0207 46.4323 26.1212 -61.0738 102.824 81.5956 -152.63 19.6962 33.3261 1.19786 -45.222 -19.4454 5.78722 60.7201 77.526 159.619 -208.351 -152.63 62.8652 44.7199 78.1242 117.877 -105.34 -88.6717 -50.9597 -38.1128 -42.3244 -36.7338 34.7913 24.1536 50.2261 -11.0717 1.17574e+214 6.07747e+247 2.50404e+262 31.0054 -15.016 -32.8702 -29.4428 -14.1353 4.82149e+151 3.67195e+151 7.49993e+247 6.07696e+247 -10.8888 -38.826 46.2226 4.37261e+150 2.75987e+257 6.20421e+223 -40.1277 -5.49477 -32.4841 9.27172e+199 4.26137e+257 -51.2565 -38.826 -47.7705 72.4784 65.3385 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 3.15091e+161 4.16802e+150 -105.34 86.0303 46.2226 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 50.7084 36.785 -25.5712 -19.4454 -88.6717 31.0054 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 2.62486 -18.8805 46.433 10.2446 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161
-247_tabulate_tensor_1_1: -36.3321 -39.8316 -24.3359 14.062 8.74045 77.6972 -35.1908 -32.9517 -50.2052 4.82149e+151 3.67195e+151 7.49993e+247 -39.8316 -42.0778 19.0855 48.1512 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 -5.64387 121.114 147.542 -92.0009 -94.2835 -43.6517 138.097 -48.5408 6.41685 84.0862 -126.949 -29.6284 -78.8465 -48.1973 -53.2996 61.8201 124.299 36.9213 -190.614 156.848 33.0169 -139.124 122.28 -6.08625 -43.912 -19.7446 -90.1054 123.032 39.2087 22.7592 -104.521 135.14 163.191 -212.51 -9.33385 -4.32284 -15.2311 -12.9054 -45.9223 83.0554 78.6983 95.6466 203.838 -249.362 -212.51 83.4381 72.7489 112.048 149.643 -146.351 -98.7398 -93.5993 -39.1908 -45.6327 -24.8257 28.2706 -4.87646 78.2551 -2.67857 1.17574e+214 6.07747e+247 2.50404e+262 48.9138 -46.5537 -32.9517 -32.1078 2.58912 4.82149e+151 3.67195e+151 7.49993e+247 6.07696e+247 4.78729 -36.5543 35.9699 4.37261e+150 2.75987e+257 6.20421e+223 -52.6522 -7.14958 -24.4049 9.27172e+199 4.26137e+257 -51.083 -36.5543 -61.0847 80.5575 95.5471 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 3.15091e+161 4.16802e+150 -146.351 79.5096 35.9699 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 71.5573 66.4524 -57.8878 -45.9223 -98.7398 48.9138 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 -9.97904 -67.4464 87.4439 87.5128 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161
-248_tabulate_tensor_1_2: -42.5693 -48.0251 -27.1806 20.5828 1.51686 95.6754 -36.2688 -33.0333 -59.4421 4.82149e+151 3.67195e+151 7.49993e+247 -48.0251 -52.4239 12.6137 58.404 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 -18.1683 131.366 168.391 -104.605 -97.1282 -50.1234 154.721 -56.62 -37.0302 128.305 -115.041 -12.9039 -80.5013 -56.2765 -23.6322 13.2541 130.82 47.174 -198.693 156.848 65.3336 -180.135 115.759 -16.339 -35.8328 -19.7446 -122.422 164.043 31.9851 19.3972 -147.968 167.457 244.787 -272.389 -38.3639 -41.9718 -31.66 19.4113 -72.3992 160.324 96.6765 113.767 248.057 -290.373 -272.389 104.011 100.778 145.972 181.409 -187.362 -108.808 -136.239 -40.2688 -48.941 -12.9176 21.7499 -33.9065 106.284 5.71455 1.17574e+214 6.07747e+247 2.50404e+262 66.8222 -78.0913 -33.0333 -34.7728 19.3136 4.82149e+151 3.67195e+151 7.49993e+247 6.07696e+247 20.4634 -34.2826 25.7171 4.37261e+150 2.75987e+257 6.20421e+223 -65.1767 -8.80438 -16.3258 9.27172e+199 4.26137e+257 -50.9096 -34.2826 -74.3989 88.6367 125.756 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 3.15091e+161 4.16802e+150 -187.362 72.9888 25.7171 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 92.4062 96.1198 -90.2044 -72.3992 -108.808 66.8222 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 -22.5829 -116.012 128.455 164.781 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161
-249_tabulate_tensor_2_0: -56.793 -60.1124 -48.2333 41.2523 26.762 97.1244 -48.7392 -43.0646 -76.6856 4.82149e+151 3.67195e+151 7.49993e+247 -60.1124 -40.8016 8.06269 50.3248 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 1.35171 75.1449 161.501 -84.6198 -118.181 -54.6745 131.688 -41.651 12.3987 112.544 -127.656 -7.56089 -85.2027 -77.9709 -10.8668 34.1565 151.49 39.0949 -183.724 156.848 5.45758 -147.819 122.649 -40.5765 -50.8018 40.1314 -122.422 136.483 57.2302 60.6495 -98.5391 107.581 217.885 -301.538 -7.55873 5.80042 29.8488 -64.6247 -123.461 155.335 98.1255 85.6101 232.296 -258.056 -301.538 143.312 89.1763 102.511 137.294 -98.3373 -81.2485 -153.646 -52.7392 -49.9489 -25.5327 28.6397 -3.10134 94.6825 -1.01867 1.17574e+214 6.07747e+247 2.50404e+262 72.6978 -64.7632 -43.0646 -10.1587 24.6566 4.82149e+151 3.67195e+151 7.49993e+247 6.07696e+247 63.5473 5.28134 -66.962 4.37261e+150 2.75987e+257 6.20421e+223 -45.6566 -13.5057 -31.2948 9.27172e+199 4.26137e+257 -51.0599 5.28134 -41.9631 -0.606616 112.99 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 3.15091e+161 4.16802e+150 -98.3373 54.9491 -66.962 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 85.5164 108.885 -90.2044 -123.461 -81.2485 72.6978 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 -2.59794 -95.11 100.896 159.792 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161
-250_tabulate_tensor_2_1: -71.0167 -72.1996 -69.286 61.9218 52.0071 98.5735 -57.7032 -57.2077 -93.9292 4.82149e+151 3.67195e+151 7.49993e+247 -72.1996 -29.1794 3.51165 42.2456 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 20.8717 67.0658 106.469 -60.8098 -139.234 -59.2255 108.655 -26.682 61.8275 96.7829 -123.396 -22.006 -89.904 -63.0019 -34.7648 57.9719 172.159 31.0157 -168.755 156.848 -54.4184 -115.502 101.98 -32.4973 -65.7708 40.1314 -62.546 104.167 82.4753 101.902 -49.1102 47.7051 190.983 -330.686 34.3667 40.5329 91.3577 -124.501 -198.683 152.266 99.5746 57.4529 216.535 -225.739 -330.686 182.613 51.4736 89.6574 93.1789 -66.0207 3.01877 -175.558 -61.7032 -28.7983 -21.2726 7.97017 38.8241 56.9798 31.1329 1.17574e+214 6.07747e+247 2.50404e+262 -4.48118 -38.1822 -57.2077 -11.5282 10.2115 4.82149e+151 3.67195e+151 7.49993e+247 6.07696e+247 54.6641 4.75749 -58.8829 4.37261e+150 2.75987e+257 6.20421e+223 -26.1366 -18.2071 -46.2638 9.27172e+199 4.26137e+257 -17.0237 4.75749 -9.52734 -15.5756 25.9505 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 3.15091e+161 4.16802e+150 -66.0207 34.2795 -58.8829 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 30.4844 84.9872 -30.3285 -198.683 3.01877 -4.48118 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 21.2121 -71.2946 68.5789 156.723 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161
-251_tabulate_tensor_2_2: -85.2404 -84.2868 -90.3388 82.5913 77.2522 100.022 -66.6671 -71.3508 -111.173 4.82149e+151 3.67195e+151 7.49993e+247 -84.2868 -17.5571 -1.03939 34.1665 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 40.3918 58.9866 51.4371 -36.9998 -160.286 -63.7766 85.6216 -11.713 111.256 81.0219 -119.136 -36.4512 -94.6054 -48.0329 -58.6627 81.7873 192.829 22.9366 -153.786 156.848 -114.294 -83.1854 81.3102 -24.4181 -80.7398 40.1314 -2.67002 71.85 107.72 143.154 0.318683 -12.1709 164.081 -359.835 76.2921 75.2653 152.867 -184.377 -273.904 149.197 101.024 29.2958 200.774 -193.423 -359.835 221.914 13.7709 76.8036 49.064 -33.7041 87.286 -197.471 -70.6671 -7.64761 -17.0125 -12.6993 80.7495 19.2771 63.2845 1.17574e+214 6.07747e+247 2.50404e+262 -81.6602 -11.6011 -71.3508 -12.8978 -4.23364 4.82149e+151 3.67195e+151 7.49993e+247 6.07696e+247 45.7809 4.23364 -50.8037 4.37261e+150 2.75987e+257 6.20421e+223 -6.61654 -22.9085 -61.2327 9.27172e+199 4.26137e+257 17.0125 4.23364 22.9085 -30.5446 -61.0892 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 3.15091e+161 4.16802e+150 -33.7041 13.61 -50.8037 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 -24.5476 61.0892 29.5475 -273.904 87.286 -81.6602 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 45.022 -47.4792 36.2623 153.654 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161
+243_tabulate_tensor_0_0 = -7.9526 -7.81488 -6.21551 0.340183 7.72921 13.9136 -2.21499 -3.68692 -10.5771 4.82149e+151 3.67195e+151 7.49993e+247 -7.81488 -7.12853 37.7899 39.8867 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 37.8072 75.4611 81.5456 -96.8968 -76.1631 -24.9473 76.7586 42.6989 105.062 -81.2851 -88.1788 -20.5936 -72.9769 -54.8166 -125.628 87.0924 110.578 28.6568 -99.3744 5.65094 -78.6211 54.4575 62.7526 0.804467 -33.0281 -42.5466 -8.71514 106.197 38.1974 18.3615 -5.8756 23.5024 6.95129e-310 -30.9168 -12.1866 -1.30605 5.8756 -23.5024 8.62767e-317 26.4595 14.9147 22.6383 38.4668 -55.78 -30.9168 10.4267 21.2506 32.8796 28.7037 -16.7274 -30.9168 -39.4399 -6.21499 -3.50026 13.9447 -31.257 -7.72921 26.7568 12.3826 1.17574e+214 6.07747e+247 2.50404e+262 -7.72921 -31.6335 -3.68692 -1.14652 11.6239 4.82149e+151 3.67195e+151 7.49993e+247 6.07696e+247 9.42157 0.457643 15.8118 4.37261e+150 2.75987e+257 6.20421e+223 -9.20109 -1.27999 -13.5211 9.27172e+199 4.26137e+257 2.84791 0.457643 -11.4854 27.3008 5.8756 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 3.15091e+161 4.16802e+150 -16.7274 13.1302 15.8118 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 5.56083 -5.8756 23.5024 0 -30.9168 -7.72921 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 -14.8749 -42.1741 70.6089 30.9168 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161
+244_tabulate_tensor_0_1 = -15.9052 -15.6298 -12.431 0.680365 15.4584 27.8272 -15.9052 -10.1258 -21.1542 4.82149e+151 3.67195e+151 7.49993e+247 -15.6298 -14.2571 34.9094 33.7662 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 28.6061 81.9818 99.7476 -91.1545 -82.3786 -27.8278 90.804 5.15818 99.1865 -42.8183 -114.555 -18.6393 -74.2569 -61.7064 -100.852 94.9084 110.918 22.5363 -136.915 81.2495 -55.1187 -1.32251 94.6899 -12.8936 -46.5492 -14.9873 -33.2519 98.4558 45.9266 23.9223 -11.7512 47.0048 6.95129e-310 -61.8337 11.001 0.547559 11.7512 -23.5024 -23.5024 19.045 28.8283 41.0219 76.9337 -111.56 -61.8337 26.3595 22.321 54.3431 57.4074 -52.9811 -42.3074 -43.0333 -19.9052 -19.6298 -12.431 0.680365 15.4584 27.8272 1.81475 1.17574e+214 6.07747e+247 2.50404e+262 10.7113 -25.816 -10.1258 -6.28105 13.5783 4.82149e+151 3.67195e+151 7.49993e+247 6.07696e+247 6.79061 -5.52387 17.9854 4.37261e+150 2.75987e+257 6.20421e+223 -18.4022 -2.55998 -27.0422 9.27172e+199 4.26137e+257 -21.1542 -5.52387 -22.9709 34.1906 32.1621 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 3.15091e+161 4.16802e+150 -52.9811 40.3204 17.9854 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 23.7629 18.8996 -1.0344 -23.5024 -42.3074 10.7113 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 -9.1326 -34.3581 62.8681 23.5024 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161
+245_tabulate_tensor_0_2 = -23.8578 -23.4446 -18.6465 1.02055 23.1876 41.7408 -29.5954 -16.5647 -31.7314 4.82149e+151 3.67195e+151 7.49993e+247 -23.4446 -21.3856 32.0289 27.6457 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 19.405 88.5026 117.95 -85.4122 -88.5941 -30.7082 104.849 -32.3825 93.3109 -4.35147 -140.93 -16.685 -75.5369 -68.5962 -76.0771 102.724 111.258 16.4158 -174.456 156.848 -31.6163 -57.1025 126.627 -26.5917 -60.0703 12.5721 -57.7887 90.715 53.6558 29.4832 -17.6268 70.5072 6.95129e-310 -92.7505 34.1887 2.40117 17.6268 -23.5024 -47.0048 11.6306 42.7419 59.4054 115.4 -167.34 -92.7505 42.2923 23.3914 75.8067 86.1111 -89.2347 -53.6979 -46.6268 -33.5954 -35.7593 -38.8067 32.6178 38.6461 28.8976 -8.75308 1.17574e+214 6.07747e+247 2.50404e+262 29.1518 -19.9985 -16.5647 -11.4156 15.5326 4.82149e+151 3.67195e+151 7.49993e+247 6.07696e+247 4.15965 -11.5054 20.159 4.37261e+150 2.75987e+257 6.20421e+223 -27.6033 -3.83997 -40.5632 9.27172e+199 4.26137e+257 -45.1564 -11.5054 -34.4563 41.0804 58.4486 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 3.15091e+161 4.16802e+150 -89.2347 67.5107 20.159 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 41.965 43.6749 -25.5712 -47.0048 -53.6979 29.1518 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 -3.39029 -26.5421 55.1273 16.0879 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161
+246_tabulate_tensor_1_0 = -30.095 -31.6381 -21.4912 7.54129 15.964 59.719 -34.1128 -32.8702 -40.9683 4.82149e+151 3.67195e+151 7.49993e+247 -31.6381 -31.7317 25.5572 37.8985 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 6.88059 110.861 126.693 -79.397 -91.4388 -37.18 121.473 -40.4616 49.8639 39.8673 -138.857 -46.3529 -77.1917 -40.1182 -82.9669 110.386 117.779 26.6686 -182.535 156.848 0.700309 -98.1134 128.801 4.16649 -51.9911 -19.7446 -57.7887 82.0207 46.4323 26.1212 -61.0738 102.824 81.5956 -152.63 19.6962 33.3261 1.19786 -45.222 -19.4454 5.78722 60.7201 77.526 159.619 -208.351 -152.63 62.8652 44.7199 78.1242 117.877 -105.34 -88.6717 -50.9597 -38.1128 -42.3244 -36.7338 34.7913 24.1536 50.2261 -11.0717 1.17574e+214 6.07747e+247 2.50404e+262 31.0054 -15.016 -32.8702 -29.4428 -14.1353 4.82149e+151 3.67195e+151 7.49993e+247 6.07696e+247 -10.8888 -38.826 46.2226 4.37261e+150 2.75987e+257 6.20421e+223 -40.1277 -5.49477 -32.4841 9.27172e+199 4.26137e+257 -51.2565 -38.826 -47.7705 72.4784 65.3385 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 3.15091e+161 4.16802e+150 -105.34 86.0303 46.2226 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 50.7084 36.785 -25.5712 -19.4454 -88.6717 31.0054 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 2.62486 -18.8805 46.433 10.2446 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161
+247_tabulate_tensor_1_1 = -36.3321 -39.8316 -24.3359 14.062 8.74045 77.6972 -35.1908 -32.9517 -50.2052 4.82149e+151 3.67195e+151 7.49993e+247 -39.8316 -42.0778 19.0855 48.1512 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 -5.64387 121.114 147.542 -92.0009 -94.2835 -43.6517 138.097 -48.5408 6.41685 84.0862 -126.949 -29.6284 -78.8465 -48.1973 -53.2996 61.8201 124.299 36.9213 -190.614 156.848 33.0169 -139.124 122.28 -6.08625 -43.912 -19.7446 -90.1054 123.032 39.2087 22.7592 -104.521 135.14 163.191 -212.51 -9.33385 -4.32284 -15.2311 -12.9054 -45.9223 83.0554 78.6983 95.6466 203.838 -249.362 -212.51 83.4381 72.7489 112.048 149.643 -146.351 -98.7398 -93.5993 -39.1908 -45.6327 -24.8257 28.2706 -4.87646 78.2551 -2.67857 1.17574e+214 6.07747e+247 2.50404e+262 48.9138 -46.5537 -32.9517 -32.1078 2.58912 4.82149e+151 3.67195e+151 7.49993e+247 6.07696e+247 4.78729 -36.5543 35.9699 4.37261e+150 2.75987e+257 6.20421e+223 -52.6522 -7.14958 -24.4049 9.27172e+199 4.26137e+257 -51.083 -36.5543 -61.0847 80.5575 95.5471 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 3.15091e+161 4.16802e+150 -146.351 79.5096 35.9699 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 71.5573 66.4524 -57.8878 -45.9223 -98.7398 48.9138 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 -9.97904 -67.4464 87.4439 87.5128 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161
+248_tabulate_tensor_1_2 = -42.5693 -48.0251 -27.1806 20.5828 1.51686 95.6754 -36.2688 -33.0333 -59.4421 4.82149e+151 3.67195e+151 7.49993e+247 -48.0251 -52.4239 12.6137 58.404 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 -18.1683 131.366 168.391 -104.605 -97.1282 -50.1234 154.721 -56.62 -37.0302 128.305 -115.041 -12.9039 -80.5013 -56.2765 -23.6322 13.2541 130.82 47.174 -198.693 156.848 65.3336 -180.135 115.759 -16.339 -35.8328 -19.7446 -122.422 164.043 31.9851 19.3972 -147.968 167.457 244.787 -272.389 -38.3639 -41.9718 -31.66 19.4113 -72.3992 160.324 96.6765 113.767 248.057 -290.373 -272.389 104.011 100.778 145.972 181.409 -187.362 -108.808 -136.239 -40.2688 -48.941 -12.9176 21.7499 -33.9065 106.284 5.71455 1.17574e+214 6.07747e+247 2.50404e+262 66.8222 -78.0913 -33.0333 -34.7728 19.3136 4.82149e+151 3.67195e+151 7.49993e+247 6.07696e+247 20.4634 -34.2826 25.7171 4.37261e+150 2.75987e+257 6.20421e+223 -65.1767 -8.80438 -16.3258 9.27172e+199 4.26137e+257 -50.9096 -34.2826 -74.3989 88.6367 125.756 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 3.15091e+161 4.16802e+150 -187.362 72.9888 25.7171 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 92.4062 96.1198 -90.2044 -72.3992 -108.808 66.8222 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 -22.5829 -116.012 128.455 164.781 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161
+249_tabulate_tensor_2_0 = -56.793 -60.1124 -48.2333 41.2523 26.762 97.1244 -48.7392 -43.0646 -76.6856 4.82149e+151 3.67195e+151 7.49993e+247 -60.1124 -40.8016 8.06269 50.3248 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 1.35171 75.1449 161.501 -84.6198 -118.181 -54.6745 131.688 -41.651 12.3987 112.544 -127.656 -7.56089 -85.2027 -77.9709 -10.8668 34.1565 151.49 39.0949 -183.724 156.848 5.45758 -147.819 122.649 -40.5765 -50.8018 40.1314 -122.422 136.483 57.2302 60.6495 -98.5391 107.581 217.885 -301.538 -7.55873 5.80042 29.8488 -64.6247 -123.461 155.335 98.1255 85.6101 232.296 -258.056 -301.538 143.312 89.1763 102.511 137.294 -98.3373 -81.2485 -153.646 -52.7392 -49.9489 -25.5327 28.6397 -3.10134 94.6825 -1.01867 1.17574e+214 6.07747e+247 2.50404e+262 72.6978 -64.7632 -43.0646 -10.1587 24.6566 4.82149e+151 3.67195e+151 7.49993e+247 6.07696e+247 63.5473 5.28134 -66.962 4.37261e+150 2.75987e+257 6.20421e+223 -45.6566 -13.5057 -31.2948 9.27172e+199 4.26137e+257 -51.0599 5.28134 -41.9631 -0.606616 112.99 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 3.15091e+161 4.16802e+150 -98.3373 54.9491 -66.962 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 85.5164 108.885 -90.2044 -123.461 -81.2485 72.6978 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 -2.59794 -95.11 100.896 159.792 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161
+250_tabulate_tensor_2_1 = -71.0167 -72.1996 -69.286 61.9218 52.0071 98.5735 -57.7032 -57.2077 -93.9292 4.82149e+151 3.67195e+151 7.49993e+247 -72.1996 -29.1794 3.51165 42.2456 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 20.8717 67.0658 106.469 -60.8098 -139.234 -59.2255 108.655 -26.682 61.8275 96.7829 -123.396 -22.006 -89.904 -63.0019 -34.7648 57.9719 172.159 31.0157 -168.755 156.848 -54.4184 -115.502 101.98 -32.4973 -65.7708 40.1314 -62.546 104.167 82.4753 101.902 -49.1102 47.7051 190.983 -330.686 34.3667 40.5329 91.3577 -124.501 -198.683 152.266 99.5746 57.4529 216.535 -225.739 -330.686 182.613 51.4736 89.6574 93.1789 -66.0207 3.01877 -175.558 -61.7032 -28.7983 -21.2726 7.97017 38.8241 56.9798 31.1329 1.17574e+214 6.07747e+247 2.50404e+262 -4.48118 -38.1822 -57.2077 -11.5282 10.2115 4.82149e+151 3.67195e+151 7.49993e+247 6.07696e+247 54.6641 4.75749 -58.8829 4.37261e+150 2.75987e+257 6.20421e+223 -26.1366 -18.2071 -46.2638 9.27172e+199 4.26137e+257 -17.0237 4.75749 -9.52734 -15.5756 25.9505 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 3.15091e+161 4.16802e+150 -66.0207 34.2795 -58.8829 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 30.4844 84.9872 -30.3285 -198.683 3.01877 -4.48118 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 21.2121 -71.2946 68.5789 156.723 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161
+251_tabulate_tensor_2_2 = -85.2404 -84.2868 -90.3388 82.5913 77.2522 100.022 -66.6671 -71.3508 -111.173 4.82149e+151 3.67195e+151 7.49993e+247 -84.2868 -17.5571 -1.03939 34.1665 3.34967e+150 4.82149e+151 3.67195e+151 7.50045e+247 40.3918 58.9866 51.4371 -36.9998 -160.286 -63.7766 85.6216 -11.713 111.256 81.0219 -119.136 -36.4512 -94.6054 -48.0329 -58.6627 81.7873 192.829 22.9366 -153.786 156.848 -114.294 -83.1854 81.3102 -24.4181 -80.7398 40.1314 -2.67002 71.85 107.72 143.154 0.318683 -12.1709 164.081 -359.835 76.2921 75.2653 152.867 -184.377 -273.904 149.197 101.024 29.2958 200.774 -193.423 -359.835 221.914 13.7709 76.8036 49.064 -33.7041 87.286 -197.471 -70.6671 -7.64761 -17.0125 -12.6993 80.7495 19.2771 63.2845 1.17574e+214 6.07747e+247 2.50404e+262 -81.6602 -11.6011 -71.3508 -12.8978 -4.23364 4.82149e+151 3.67195e+151 7.49993e+247 6.07696e+247 45.7809 4.23364 -50.8037 4.37261e+150 2.75987e+257 6.20421e+223 -6.61654 -22.9085 -61.2327 9.27172e+199 4.26137e+257 17.0125 4.23364 22.9085 -30.5446 -61.0892 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 3.15091e+161 4.16802e+150 -33.7041 13.61 -50.8037 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 -24.5476 61.0892 29.5475 -273.904 87.286 -81.6602 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 45.022 -47.4792 36.2623 153.654 4.26137e+257 9.27171e+199 3.15091e+161 1.16971e+214 4.26137e+257 9.27171e+199 3.15091e+161
 
 Testing form
 ------------
-check tensor_size = 6
-252_signature: Form([Integral(Product(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0)), Measure('cell', 0, None))])
-253_rank: Form([Integral(Product(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0)), Measure('cell', 0, None))])
-254_num_coefficients: 1
-255_num_cell_integrals: 1
-256_num_exterior_facet_integrals: 0
-257_num_interior_facet_integrals: 0
+252_signature = Form([Integral(Product(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0)), Measure('cell', 0, None))])
+253_rank = Form([Integral(Product(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0)), Measure('cell', 0, None))])
+254_num_coefficients = 1
+255_num_cell_integrals = 1
+256_num_exterior_facet_integrals = 0
+257_num_interior_facet_integrals = 0
 
 Testing finite_element
 ----------------------
-258_signature: FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)
-259_cell_shape: 1
-260_space_dimension: 6
-261_value_rank: 0
-262_evaluate_basis:_0: -2.89701
-263_evaluate_basis:_1: 0.742373
-264_evaluate_basis:_2: -1.70524
-265_evaluate_basis:_3: -3.83808
-266_evaluate_basis:_4: 2.23109
-267_evaluate_basis:_5: 6.46687
-268_evaluate_basis_all: -2.89701 0.742373 -1.70524 -3.83808 2.23109 6.46687
-269_evaluate_basis_derivatives_0_0: -2.89701
-270_evaluate_basis_derivatives_0_1: 0.524876 -11.0224
-271_evaluate_basis_derivatives_0_2: 0.0476726 -1.00113 -1.00113 21.0236
-272_evaluate_basis_derivatives_1_0: 0.742373
-273_evaluate_basis_derivatives_1_1: -0.788982 16.5686
-274_evaluate_basis_derivatives_1_2: 5.02809e-17 -1.0559e-15 -1.0559e-15 2.21739e-14
-275_evaluate_basis_derivatives_2_0: -1.70524
-276_evaluate_basis_derivatives_2_1: 0 0
-277_evaluate_basis_derivatives_2_2: 0 0 0 0
-278_evaluate_basis_derivatives_3_0: -3.83808
-279_evaluate_basis_derivatives_3_1: 1.09552 -23.0059
-280_evaluate_basis_derivatives_3_2: 0.0476726 -1.00113 -1.00113 21.0236
-281_evaluate_basis_derivatives_4_0: 2.23109
-282_evaluate_basis_derivatives_4_1: -1.09552 23.0059
-283_evaluate_basis_derivatives_4_2: -0.0476726 1.00113 1.00113 -21.0236
-284_evaluate_basis_derivatives_5_0: 6.46687
-285_evaluate_basis_derivatives_5_1: 0.264106 -5.54623
-286_evaluate_basis_derivatives_5_2: -0.0476726 1.00113 1.00113 -21.0236
-287_evaluate_basis_derivatives_all_0: -2.89701 0.742373 -1.70524 -3.83808 2.23109 6.46687
-288_evaluate_basis_derivatives_all_1: 0.524876 -11.0224 -0.788982 16.5686 0 0 1.09552 -23.0059 -1.09552 23.0059 0.264106 -5.54623
-289_evaluate_basis_derivatives_all_2: 0.0476726 -1.00113 -1.00113 21.0236 5.02809e-17 -1.0559e-15 -1.0559e-15 2.21739e-14 0 0 0 0 0.0476726 -1.00113 -1.00113 21.0236 -0.0476726 1.00113 1.00113 -21.0236 -0.0476726 1.00113 1.00113 -21.0236
-290_evaluate_dof_0: 0.306
-291_evaluate_dof_1: 0.4256
-292_evaluate_dof_2: 0.7644
-293_evaluate_dof_3: 0.5929
-294_evaluate_dof_4: 0.5264
-295_evaluate_dof_5: 0.4015
-296_evaluate_dofs: 0.306 0.4256 0.7644 0.5929 0.5264 0.4015
-297_interpolate_vertex_values: 0.306 0.4256 0.7644
-298_num_sub_elements: 0
+258_signature = FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)
+259_cell_shape = 1
+260_space_dimension = 6
+261_value_rank = 0
+262_evaluate_basis:_0 = -2.89701
+263_evaluate_basis:_1 = 0.742373
+264_evaluate_basis:_2 = -1.70524
+265_evaluate_basis:_3 = -3.83808
+266_evaluate_basis:_4 = 2.23109
+267_evaluate_basis:_5 = 6.46687
+268_evaluate_basis_all = -2.89701 0.742373 -1.70524 -3.83808 2.23109 6.46687
+269_evaluate_basis_derivatives_0_0 = -2.89701
+270_evaluate_basis_derivatives_0_1 = 0.524876 -11.0224
+271_evaluate_basis_derivatives_0_2 = 0.0476726 -1.00113 -1.00113 21.0236
+272_evaluate_basis_derivatives_1_0 = 0.742373
+273_evaluate_basis_derivatives_1_1 = -0.788982 16.5686
+274_evaluate_basis_derivatives_1_2 = 5.02809e-17 -1.0559e-15 -1.0559e-15 2.21739e-14
+275_evaluate_basis_derivatives_2_0 = -1.70524
+276_evaluate_basis_derivatives_2_1 = 0 0
+277_evaluate_basis_derivatives_2_2 = 0 0 0 0
+278_evaluate_basis_derivatives_3_0 = -3.83808
+279_evaluate_basis_derivatives_3_1 = 1.09552 -23.0059
+280_evaluate_basis_derivatives_3_2 = 0.0476726 -1.00113 -1.00113 21.0236
+281_evaluate_basis_derivatives_4_0 = 2.23109
+282_evaluate_basis_derivatives_4_1 = -1.09552 23.0059
+283_evaluate_basis_derivatives_4_2 = -0.0476726 1.00113 1.00113 -21.0236
+284_evaluate_basis_derivatives_5_0 = 6.46687
+285_evaluate_basis_derivatives_5_1 = 0.264106 -5.54623
+286_evaluate_basis_derivatives_5_2 = -0.0476726 1.00113 1.00113 -21.0236
+287_evaluate_basis_derivatives_all_0 = -2.89701 0.742373 -1.70524 -3.83808 2.23109 6.46687
+288_evaluate_basis_derivatives_all_1 = 0.524876 -11.0224 -0.788982 16.5686 0 0 1.09552 -23.0059 -1.09552 23.0059 0.264106 -5.54623
+289_evaluate_basis_derivatives_all_2 = 0.0476726 -1.00113 -1.00113 21.0236 5.02809e-17 -1.0559e-15 -1.0559e-15 2.21739e-14 0 0 0 0 0.0476726 -1.00113 -1.00113 21.0236 -0.0476726 1.00113 1.00113 -21.0236 -0.0476726 1.00113 1.00113 -21.0236
+290_evaluate_dof_0 = 0.306
+291_evaluate_dof_1 = 0.4256
+292_evaluate_dof_2 = 0.7644
+293_evaluate_dof_3 = 0.5929
+294_evaluate_dof_4 = 0.5264
+295_evaluate_dof_5 = 0.4015
+296_evaluate_dofs = 0.306 0.4256 0.7644 0.5929 0.5264 0.4015
+297_interpolate_vertex_values = 0.306 0.4256 0.7644
+298_num_sub_elements = 0
 
 Testing finite_element
 ----------------------
-299_signature: FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)
-300_cell_shape: 1
-301_space_dimension: 6
-302_value_rank: 0
-303_evaluate_basis:_0: -2.89701
-304_evaluate_basis:_1: 0.742373
-305_evaluate_basis:_2: -1.70524
-306_evaluate_basis:_3: -3.83808
-307_evaluate_basis:_4: 2.23109
-308_evaluate_basis:_5: 6.46687
-309_evaluate_basis_all: -2.89701 0.742373 -1.70524 -3.83808 2.23109 6.46687
-310_evaluate_basis_derivatives_0_0: -2.89701
-311_evaluate_basis_derivatives_0_1: 0.524876 -11.0224
-312_evaluate_basis_derivatives_0_2: 0.0476726 -1.00113 -1.00113 21.0236
-313_evaluate_basis_derivatives_1_0: 0.742373
-314_evaluate_basis_derivatives_1_1: -0.788982 16.5686
-315_evaluate_basis_derivatives_1_2: 5.02809e-17 -1.0559e-15 -1.0559e-15 2.21739e-14
-316_evaluate_basis_derivatives_2_0: -1.70524
-317_evaluate_basis_derivatives_2_1: 0 0
-318_evaluate_basis_derivatives_2_2: 0 0 0 0
-319_evaluate_basis_derivatives_3_0: -3.83808
-320_evaluate_basis_derivatives_3_1: 1.09552 -23.0059
-321_evaluate_basis_derivatives_3_2: 0.0476726 -1.00113 -1.00113 21.0236
-322_evaluate_basis_derivatives_4_0: 2.23109
-323_evaluate_basis_derivatives_4_1: -1.09552 23.0059
-324_evaluate_basis_derivatives_4_2: -0.0476726 1.00113 1.00113 -21.0236
-325_evaluate_basis_derivatives_5_0: 6.46687
-326_evaluate_basis_derivatives_5_1: 0.264106 -5.54623
-327_evaluate_basis_derivatives_5_2: -0.0476726 1.00113 1.00113 -21.0236
-328_evaluate_basis_derivatives_all_0: -2.89701 0.742373 -1.70524 -3.83808 2.23109 6.46687
-329_evaluate_basis_derivatives_all_1: 0.524876 -11.0224 -0.788982 16.5686 0 0 1.09552 -23.0059 -1.09552 23.0059 0.264106 -5.54623
-330_evaluate_basis_derivatives_all_2: 0.0476726 -1.00113 -1.00113 21.0236 5.02809e-17 -1.0559e-15 -1.0559e-15 2.21739e-14 0 0 0 0 0.0476726 -1.00113 -1.00113 21.0236 -0.0476726 1.00113 1.00113 -21.0236 -0.0476726 1.00113 1.00113 -21.0236
-331_evaluate_dof_0: 0.306
-332_evaluate_dof_1: 0.4256
-333_evaluate_dof_2: 0.7644
-334_evaluate_dof_3: 0.5929
-335_evaluate_dof_4: 0.5264
-336_evaluate_dof_5: 0.4015
-337_evaluate_dofs: 0.306 0.4256 0.7644 0.5929 0.5264 0.4015
-338_interpolate_vertex_values: 0.306 0.4256 0.7644
-339_num_sub_elements: 0
+299_signature = FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)
+300_cell_shape = 1
+301_space_dimension = 6
+302_value_rank = 0
+303_evaluate_basis:_0 = -2.89701
+304_evaluate_basis:_1 = 0.742373
+305_evaluate_basis:_2 = -1.70524
+306_evaluate_basis:_3 = -3.83808
+307_evaluate_basis:_4 = 2.23109
+308_evaluate_basis:_5 = 6.46687
+309_evaluate_basis_all = -2.89701 0.742373 -1.70524 -3.83808 2.23109 6.46687
+310_evaluate_basis_derivatives_0_0 = -2.89701
+311_evaluate_basis_derivatives_0_1 = 0.524876 -11.0224
+312_evaluate_basis_derivatives_0_2 = 0.0476726 -1.00113 -1.00113 21.0236
+313_evaluate_basis_derivatives_1_0 = 0.742373
+314_evaluate_basis_derivatives_1_1 = -0.788982 16.5686
+315_evaluate_basis_derivatives_1_2 = 5.02809e-17 -1.0559e-15 -1.0559e-15 2.21739e-14
+316_evaluate_basis_derivatives_2_0 = -1.70524
+317_evaluate_basis_derivatives_2_1 = 0 0
+318_evaluate_basis_derivatives_2_2 = 0 0 0 0
+319_evaluate_basis_derivatives_3_0 = -3.83808
+320_evaluate_basis_derivatives_3_1 = 1.09552 -23.0059
+321_evaluate_basis_derivatives_3_2 = 0.0476726 -1.00113 -1.00113 21.0236
+322_evaluate_basis_derivatives_4_0 = 2.23109
+323_evaluate_basis_derivatives_4_1 = -1.09552 23.0059
+324_evaluate_basis_derivatives_4_2 = -0.0476726 1.00113 1.00113 -21.0236
+325_evaluate_basis_derivatives_5_0 = 6.46687
+326_evaluate_basis_derivatives_5_1 = 0.264106 -5.54623
+327_evaluate_basis_derivatives_5_2 = -0.0476726 1.00113 1.00113 -21.0236
+328_evaluate_basis_derivatives_all_0 = -2.89701 0.742373 -1.70524 -3.83808 2.23109 6.46687
+329_evaluate_basis_derivatives_all_1 = 0.524876 -11.0224 -0.788982 16.5686 0 0 1.09552 -23.0059 -1.09552 23.0059 0.264106 -5.54623
+330_evaluate_basis_derivatives_all_2 = 0.0476726 -1.00113 -1.00113 21.0236 5.02809e-17 -1.0559e-15 -1.0559e-15 2.21739e-14 0 0 0 0 0.0476726 -1.00113 -1.00113 21.0236 -0.0476726 1.00113 1.00113 -21.0236 -0.0476726 1.00113 1.00113 -21.0236
+331_evaluate_dof_0 = 0.306
+332_evaluate_dof_1 = 0.4256
+333_evaluate_dof_2 = 0.7644
+334_evaluate_dof_3 = 0.5929
+335_evaluate_dof_4 = 0.5264
+336_evaluate_dof_5 = 0.4015
+337_evaluate_dofs = 0.306 0.4256 0.7644 0.5929 0.5264 0.4015
+338_interpolate_vertex_values = 0.306 0.4256 0.7644
+339_num_sub_elements = 0
 
 Testing dof_map
 ---------------
-340_signature: FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)
-341_needs_mesh_entities_0: 1
-342_needs_mesh_entities_1: 1
-343_needs_mesh_entities_2: 0
-344_init_mesh: 0
-345_init_cell: not used by FFC
-346_init_cell_finalize: not used by FFC
-347_global_dimension: 20002
-348_local_dimension: 6
-349_max_local_dimension: 6
-350_geometric_dimension: 2
-351_num_facet_dofs: 3
-352_num_entity_dofs_0: 1
-353_num_entity_dofs_1: 1
-354_num_entity_dofs_2: 0
-355_tabulate_dofs: 0 0 0 10001 10002 10003
-356_tabulate_dofs_0: 1 2 3
-357_tabulate_dofs_1: 0 2 4
-358_tabulate_dofs_2: 0 1 5
-359_tabulate_entity_dofs_0_0: 0
-360_tabulate_entity_dofs_0_1: 1
-361_tabulate_entity_dofs_0_2: 2
-362_tabulate_entity_dofs_1_0: 3
-363_tabulate_entity_dofs_1_1: 4
-364_tabulate_entity_dofs_1_2: 5
-365_tabulate_entity_dofs_2_0:
-366_tabulate_coordinates_0: 0.9 0.34
-367_tabulate_coordinates_1: 0.56 0.76
-368_tabulate_coordinates_2: 0.98 0.78
-369_tabulate_coordinates_3: 0.77 0.77
-370_tabulate_coordinates_4: 0.94 0.56
-371_tabulate_coordinates_5: 0.73 0.55
-372_num_sub_dof_maps: 0
+340_signature = FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)
+341_needs_mesh_entities_0 = 1
+342_needs_mesh_entities_1 = 1
+343_needs_mesh_entities_2 = 0
+344_init_mesh = 0
+345_init_cell = not used by FFC
+346_init_cell_finalize = not used by FFC
+347_global_dimension = 20002
+348_local_dimension = 6
+349_max_local_dimension = 6
+350_geometric_dimension = 2
+351_num_facet_dofs = 3
+352_num_entity_dofs_0 = 1
+353_num_entity_dofs_1 = 1
+354_num_entity_dofs_2 = 0
+355_tabulate_dofs = 0 0 0 10001 10002 10003
+356_tabulate_dofs_0 = 1 2 3
+357_tabulate_dofs_1 = 0 2 4
+358_tabulate_dofs_2 = 0 1 5
+359_tabulate_entity_dofs_0_0 = 0
+360_tabulate_entity_dofs_0_1 = 1
+361_tabulate_entity_dofs_0_2 = 2
+362_tabulate_entity_dofs_1_0 = 3
+363_tabulate_entity_dofs_1_1 = 4
+364_tabulate_entity_dofs_1_2 = 5
+365_tabulate_entity_dofs_2_0 =
+366_tabulate_coordinates_0 = 0.9 0.34
+367_tabulate_coordinates_1 = 0.56 0.76
+368_tabulate_coordinates_2 = 0.98 0.78
+369_tabulate_coordinates_3 = 0.77 0.77
+370_tabulate_coordinates_4 = 0.94 0.56
+371_tabulate_coordinates_5 = 0.73 0.55
+372_num_sub_dof_maps = 0
 
 Testing dof_map
 ---------------
-373_signature: FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)
-374_needs_mesh_entities_0: 1
-375_needs_mesh_entities_1: 1
-376_needs_mesh_entities_2: 0
-377_init_mesh: 0
-378_init_cell: not used by FFC
-379_init_cell_finalize: not used by FFC
-380_global_dimension: 20002
-381_local_dimension: 6
-382_max_local_dimension: 6
-383_geometric_dimension: 2
-384_num_facet_dofs: 3
-385_num_entity_dofs_0: 1
-386_num_entity_dofs_1: 1
-387_num_entity_dofs_2: 0
-388_tabulate_dofs: 0 0 0 10001 10002 10003
-389_tabulate_dofs_0: 1 2 3
-390_tabulate_dofs_1: 0 2 4
-391_tabulate_dofs_2: 0 1 5
-392_tabulate_entity_dofs_0_0: 0
-393_tabulate_entity_dofs_0_1: 1
-394_tabulate_entity_dofs_0_2: 2
-395_tabulate_entity_dofs_1_0: 3
-396_tabulate_entity_dofs_1_1: 4
-397_tabulate_entity_dofs_1_2: 5
-398_tabulate_entity_dofs_2_0:
-399_tabulate_coordinates_0: 0.9 0.34
-400_tabulate_coordinates_1: 0.56 0.76
-401_tabulate_coordinates_2: 0.98 0.78
-402_tabulate_coordinates_3: 0.77 0.77
-403_tabulate_coordinates_4: 0.94 0.56
-404_tabulate_coordinates_5: 0.73 0.55
-405_num_sub_dof_maps: 0
+373_signature = FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)
+374_needs_mesh_entities_0 = 1
+375_needs_mesh_entities_1 = 1
+376_needs_mesh_entities_2 = 0
+377_init_mesh = 0
+378_init_cell = not used by FFC
+379_init_cell_finalize = not used by FFC
+380_global_dimension = 20002
+381_local_dimension = 6
+382_max_local_dimension = 6
+383_geometric_dimension = 2
+384_num_facet_dofs = 3
+385_num_entity_dofs_0 = 1
+386_num_entity_dofs_1 = 1
+387_num_entity_dofs_2 = 0
+388_tabulate_dofs = 0 0 0 10001 10002 10003
+389_tabulate_dofs_0 = 1 2 3
+390_tabulate_dofs_1 = 0 2 4
+391_tabulate_dofs_2 = 0 1 5
+392_tabulate_entity_dofs_0_0 = 0
+393_tabulate_entity_dofs_0_1 = 1
+394_tabulate_entity_dofs_0_2 = 2
+395_tabulate_entity_dofs_1_0 = 3
+396_tabulate_entity_dofs_1_1 = 4
+397_tabulate_entity_dofs_1_2 = 5
+398_tabulate_entity_dofs_2_0 =
+399_tabulate_coordinates_0 = 0.9 0.34
+400_tabulate_coordinates_1 = 0.56 0.76
+401_tabulate_coordinates_2 = 0.98 0.78
+402_tabulate_coordinates_3 = 0.77 0.77
+403_tabulate_coordinates_4 = 0.94 0.56
+404_tabulate_coordinates_5 = 0.73 0.55
+405_num_sub_dof_maps = 0
 
 Testing cell_integral
 ---------------------
-tensor_size = 6
-406_tabulate_tensor: -0.000763332 -0.000610665 -0.000457997 0.0152667 0.0158773 0.016488
+406_tabulate_tensor = -0.000763332 -0.000610665 -0.000457997 0.0152667 0.0158773 0.016488

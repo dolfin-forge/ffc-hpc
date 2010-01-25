@@ -1,734 +1,730 @@
 
 Testing form
 ------------
-check tensor_size = 49
-0_signature: Form([Integral(Sum(Product(IndexSum(Indexed(ListTensor(Indexed(SpatialDerivative(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3}))), Sum(IndexSum(Product(Indexed(ListTensor(Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(0),), {FixedIndex(0): 3})), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(1),), {FixedIndex(1): 3}))), MultiIndex((Index(1),), {Index(1): 2})), Indexed(ListTensor(Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((FixedIndex(0),), {FixedIndex(0): 3})), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((FixedIndex(1),), {FixedIndex(1): 3}))), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Product(IntValue(-1, (), (), {}), Product(IndexSum(Indexed(ListTensor(Indexed(SpatialDerivative(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2})), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3})))))), Measure('cell', 0, None))])
-1_rank: Form([Integral(Sum(Product(IndexSum(Indexed(ListTensor(Indexed(SpatialDerivative(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3}))), Sum(IndexSum(Product(Indexed(ListTensor(Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(0),), {FixedIndex(0): 3})), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(1),), {FixedIndex(1): 3}))), MultiIndex((Index(1),), {Index(1): 2})), Indexed(ListTensor(Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((FixedIndex(0),), {FixedIndex(0): 3})), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((FixedIndex(1),), {FixedIndex(1): 3}))), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Product(IntValue(-1, (), (), {}), Product(IndexSum(Indexed(ListTensor(Indexed(SpatialDerivative(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2})), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3})))))), Measure('cell', 0, None))])
-2_num_coefficients: 0
-3_num_cell_integrals: 1
-4_num_exterior_facet_integrals: 0
-5_num_interior_facet_integrals: 0
+0_signature = Form([Integral(Sum(Product(IndexSum(Indexed(ListTensor(Indexed(SpatialDerivative(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3}))), Sum(IndexSum(Product(Indexed(ListTensor(Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(0),), {FixedIndex(0): 3})), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(1),), {FixedIndex(1): 3}))), MultiIndex((Index(1),), {Index(1): 2})), Indexed(ListTensor(Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((FixedIndex(0),), {FixedIndex(0): 3})), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((FixedIndex(1),), {FixedIndex(1): 3}))), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Product(IntValue(-1, (), (), {}), Product(IndexSum(Indexed(ListTensor(Indexed(SpatialDerivative(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2})), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3})))))), Measure('cell', 0, None))])
+1_rank = Form([Integral(Sum(Product(IndexSum(Indexed(ListTensor(Indexed(SpatialDerivative(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3}))), Sum(IndexSum(Product(Indexed(ListTensor(Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(0),), {FixedIndex(0): 3})), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(1),), {FixedIndex(1): 3}))), MultiIndex((Index(1),), {Index(1): 2})), Indexed(ListTensor(Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((FixedIndex(0),), {FixedIndex(0): 3})), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((FixedIndex(1),), {FixedIndex(1): 3}))), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Product(IntValue(-1, (), (), {}), Product(IndexSum(Indexed(ListTensor(Indexed(SpatialDerivative(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2})), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 1), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3})))))), Measure('cell', 0, None))])
+2_num_coefficients = 0
+3_num_cell_integrals = 1
+4_num_exterior_facet_integrals = 0
+5_num_interior_facet_integrals = 0
 
 Testing finite_element
 ----------------------
-6_signature: MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) })
-7_cell_shape: 1
-8_space_dimension: 7
-9_value_rank: 1
-10_value_dimension_0: 3
-11_evaluate_basis:_0: 1.88283 -7.82165 0
-12_evaluate_basis:_1: 7.68578 12.9488 0
-13_evaluate_basis:_2: 15.7968 3.66173 0
-14_evaluate_basis:_3: -23.5095 -9.22561 0
-15_evaluate_basis:_4: -1.87496 2.93282 0
-16_evaluate_basis:_5: 13.7362 4.59612 0
-17_evaluate_basis:_6: 0 0 1
-18_evaluate_basis_all: 1.88283 -7.82165 0 7.68578 12.9488 0 15.7968 3.66173 0 -23.5095 -9.22561 0 -1.87496 2.93282 0 13.7362 4.59612 0 0 0 1
-19_evaluate_basis_derivatives_0_0: 1.88283 -7.82165 0
-20_evaluate_basis_derivatives_0_1: -10.917 -10.917 0 0 0 0
-21_evaluate_basis_derivatives_0_2: 0 0 0 0 0 0 0 0 0 0 0 0
-22_evaluate_basis_derivatives_1_0: 7.68578 12.9488 0
-23_evaluate_basis_derivatives_1_1: 5.45852 5.45852 0 0 0 0
-24_evaluate_basis_derivatives_1_2: 0 0 0 0 0 0 0 0 0 0 0 0
-25_evaluate_basis_derivatives_2_0: 15.7968 3.66173 0
-26_evaluate_basis_derivatives_2_1: 10.917 10.917 0 0 0 0
-27_evaluate_basis_derivatives_2_2: 0 0 0 0 0 0 0 0 0 0 0 0
-28_evaluate_basis_derivatives_3_0: -23.5095 -9.22561 0
-29_evaluate_basis_derivatives_3_1: -5.45852 -5.45852 0 0 0 0
-30_evaluate_basis_derivatives_3_2: 0 0 0 0 0 0 0 0 0 0 0 0
-31_evaluate_basis_derivatives_4_0: -1.87496 2.93282 0
-32_evaluate_basis_derivatives_4_1: 5.45852 5.45852 -0.327511 6.87773 0 0
-33_evaluate_basis_derivatives_4_2: 0 0 0 0 0 0 0 0 0 0 0 0
-34_evaluate_basis_derivatives_5_0: 13.7362 4.59612 0
-35_evaluate_basis_derivatives_5_1: -10.917 -10.917 0.327511 -6.87773 0 0
-36_evaluate_basis_derivatives_5_2: 0 0 0 0 0 0 0 0 0 0 0 0
-37_evaluate_basis_derivatives_6_0: 0 0 1
-38_evaluate_basis_derivatives_6_1: 0 0 0 0 0 0
-39_evaluate_basis_derivatives_6_2: 0 0 0 0 0 0 0 0 0 0 0 0
-40_evaluate_basis_derivatives_all_0: 1.88283 -7.82165 0 7.68578 12.9488 0 15.7968 3.66173 0 -23.5095 -9.22561 0 -1.87496 2.93282 0 13.7362 4.59612 0 0 0 1
-41_evaluate_basis_derivatives_all_1: -10.917 -10.917 0 0 0 0 5.45852 5.45852 0 0 0 0 10.917 10.917 0 0 0 0 -5.45852 -5.45852 0 0 0 0 5.45852 5.45852 -0.327511 6.87773 0 0 -10.917 -10.917 0.327511 -6.87773 0 0 0 0 0 0 0 0
-42_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-43_evaluate_dof_0: -0.890867
-44_evaluate_dof_1: -1.07834
-45_evaluate_dof_2: 0.0541173
-46_evaluate_dof_3: 0.0724533
-47_evaluate_dof_4: 0.672128
-48_evaluate_dof_5: 0.743091
-49_evaluate_dof_6: 4.5872
-50_evaluate_dofs: -0.890867 -1.07834 0.0541173 0.0724533 0.672128 0.743091 4.5872
-51_interpolate_vertex_values: 0.328924 1.36182 4.5872 0.560848 1.70146 4.5872 0.760895 3.05006 4.5872
-52_num_sub_elements: 2
+6_signature = MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) })
+7_cell_shape = 1
+8_space_dimension = 7
+9_value_rank = 1
+10_value_dimension_0 = 3
+11_evaluate_basis:_0 = 1.88283 -7.82165 0
+12_evaluate_basis:_1 = 7.68578 12.9488 0
+13_evaluate_basis:_2 = 15.7968 3.66173 0
+14_evaluate_basis:_3 = -23.5095 -9.22561 0
+15_evaluate_basis:_4 = -1.87496 2.93282 0
+16_evaluate_basis:_5 = 13.7362 4.59612 0
+17_evaluate_basis:_6 = 0 0 1
+18_evaluate_basis_all = 1.88283 -7.82165 0 7.68578 12.9488 0 15.7968 3.66173 0 -23.5095 -9.22561 0 -1.87496 2.93282 0 13.7362 4.59612 0 0 0 1
+19_evaluate_basis_derivatives_0_0 = 1.88283 -7.82165 0
+20_evaluate_basis_derivatives_0_1 = -10.917 -10.917 0 0 0 0
+21_evaluate_basis_derivatives_0_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+22_evaluate_basis_derivatives_1_0 = 7.68578 12.9488 0
+23_evaluate_basis_derivatives_1_1 = 5.45852 5.45852 0 0 0 0
+24_evaluate_basis_derivatives_1_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+25_evaluate_basis_derivatives_2_0 = 15.7968 3.66173 0
+26_evaluate_basis_derivatives_2_1 = 10.917 10.917 0 0 0 0
+27_evaluate_basis_derivatives_2_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+28_evaluate_basis_derivatives_3_0 = -23.5095 -9.22561 0
+29_evaluate_basis_derivatives_3_1 = -5.45852 -5.45852 0 0 0 0
+30_evaluate_basis_derivatives_3_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+31_evaluate_basis_derivatives_4_0 = -1.87496 2.93282 0
+32_evaluate_basis_derivatives_4_1 = 5.45852 5.45852 -0.327511 6.87773 0 0
+33_evaluate_basis_derivatives_4_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+34_evaluate_basis_derivatives_5_0 = 13.7362 4.59612 0
+35_evaluate_basis_derivatives_5_1 = -10.917 -10.917 0.327511 -6.87773 0 0
+36_evaluate_basis_derivatives_5_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+37_evaluate_basis_derivatives_6_0 = 0 0 1
+38_evaluate_basis_derivatives_6_1 = 0 0 0 0 0 0
+39_evaluate_basis_derivatives_6_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+40_evaluate_basis_derivatives_all_0 = 1.88283 -7.82165 0 7.68578 12.9488 0 15.7968 3.66173 0 -23.5095 -9.22561 0 -1.87496 2.93282 0 13.7362 4.59612 0 0 0 1
+41_evaluate_basis_derivatives_all_1 = -10.917 -10.917 0 0 0 0 5.45852 5.45852 0 0 0 0 10.917 10.917 0 0 0 0 -5.45852 -5.45852 0 0 0 0 5.45852 5.45852 -0.327511 6.87773 0 0 -10.917 -10.917 0.327511 -6.87773 0 0 0 0 0 0 0 0
+42_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+43_evaluate_dof_0 = -0.890867
+44_evaluate_dof_1 = -1.07834
+45_evaluate_dof_2 = 0.0541173
+46_evaluate_dof_3 = 0.0724533
+47_evaluate_dof_4 = 0.672128
+48_evaluate_dof_5 = 0.743091
+49_evaluate_dof_6 = 4.5872
+50_evaluate_dofs = -0.890867 -1.07834 0.0541173 0.0724533 0.672128 0.743091 4.5872
+51_interpolate_vertex_values = 0.328924 1.36182 4.5872 0.560848 1.70146 4.5872 0.760895 3.05006 4.5872
+52_num_sub_elements = 2
 
 Testing finite_element
 ----------------------
-53_signature: FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1)
-54_cell_shape: 1
-55_space_dimension: 6
-56_value_rank: 1
-57_value_dimension_0: 2
-58_evaluate_basis:_0: 1.88283 -7.82165
-59_evaluate_basis:_1: 7.68578 12.9488
-60_evaluate_basis:_2: 15.7968 3.66173
-61_evaluate_basis:_3: -23.5095 -9.22561
-62_evaluate_basis:_4: -1.87496 2.93282
-63_evaluate_basis:_5: 13.7362 4.59612
-64_evaluate_basis_all: 1.88283 -7.82165 7.68578 12.9488 15.7968 3.66173 -23.5095 -9.22561 -1.87496 2.93282 13.7362 4.59612
-65_evaluate_basis_derivatives_0_0: 1.88283 -7.82165
-66_evaluate_basis_derivatives_0_1: -10.917 -10.917 0 0
-67_evaluate_basis_derivatives_0_2: 0 0 0 0 0 0 0 0
-68_evaluate_basis_derivatives_1_0: 7.68578 12.9488
-69_evaluate_basis_derivatives_1_1: 5.45852 5.45852 0 0
-70_evaluate_basis_derivatives_1_2: 0 0 0 0 0 0 0 0
-71_evaluate_basis_derivatives_2_0: 15.7968 3.66173
-72_evaluate_basis_derivatives_2_1: 10.917 10.917 0 0
-73_evaluate_basis_derivatives_2_2: 0 0 0 0 0 0 0 0
-74_evaluate_basis_derivatives_3_0: -23.5095 -9.22561
-75_evaluate_basis_derivatives_3_1: -5.45852 -5.45852 0 0
-76_evaluate_basis_derivatives_3_2: 0 0 0 0 0 0 0 0
-77_evaluate_basis_derivatives_4_0: -1.87496 2.93282
-78_evaluate_basis_derivatives_4_1: 5.45852 5.45852 -0.327511 6.87773
-79_evaluate_basis_derivatives_4_2: 0 0 0 0 0 0 0 0
-80_evaluate_basis_derivatives_5_0: 13.7362 4.59612
-81_evaluate_basis_derivatives_5_1: -10.917 -10.917 0.327511 -6.87773
-82_evaluate_basis_derivatives_5_2: 0 0 0 0 0 0 0 0
-83_evaluate_basis_derivatives_all_0: 1.88283 -7.82165 7.68578 12.9488 15.7968 3.66173 -23.5095 -9.22561 -1.87496 2.93282 13.7362 4.59612
-84_evaluate_basis_derivatives_all_1: -10.917 -10.917 0 0 5.45852 5.45852 0 0 10.917 10.917 0 0 -5.45852 -5.45852 0 0 5.45852 5.45852 -0.327511 6.87773 -10.917 -10.917 0.327511 -6.87773
-85_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-86_evaluate_dof_0: -0.890867
-87_evaluate_dof_1: -1.07834
-88_evaluate_dof_2: 0.0541173
-89_evaluate_dof_3: 0.0724533
-90_evaluate_dof_4: 0.672128
-91_evaluate_dof_5: 0.743091
-92_evaluate_dofs: -0.890867 -1.07834 0.0541173 0.0724533 0.672128 0.743091
-93_interpolate_vertex_values: 0.328924 1.36182 0.560848 1.70146 0.760895 3.05006
-94_num_sub_elements: 0
+53_signature = FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1)
+54_cell_shape = 1
+55_space_dimension = 6
+56_value_rank = 1
+57_value_dimension_0 = 2
+58_evaluate_basis:_0 = 1.88283 -7.82165
+59_evaluate_basis:_1 = 7.68578 12.9488
+60_evaluate_basis:_2 = 15.7968 3.66173
+61_evaluate_basis:_3 = -23.5095 -9.22561
+62_evaluate_basis:_4 = -1.87496 2.93282
+63_evaluate_basis:_5 = 13.7362 4.59612
+64_evaluate_basis_all = 1.88283 -7.82165 7.68578 12.9488 15.7968 3.66173 -23.5095 -9.22561 -1.87496 2.93282 13.7362 4.59612
+65_evaluate_basis_derivatives_0_0 = 1.88283 -7.82165
+66_evaluate_basis_derivatives_0_1 = -10.917 -10.917 0 0
+67_evaluate_basis_derivatives_0_2 = 0 0 0 0 0 0 0 0
+68_evaluate_basis_derivatives_1_0 = 7.68578 12.9488
+69_evaluate_basis_derivatives_1_1 = 5.45852 5.45852 0 0
+70_evaluate_basis_derivatives_1_2 = 0 0 0 0 0 0 0 0
+71_evaluate_basis_derivatives_2_0 = 15.7968 3.66173
+72_evaluate_basis_derivatives_2_1 = 10.917 10.917 0 0
+73_evaluate_basis_derivatives_2_2 = 0 0 0 0 0 0 0 0
+74_evaluate_basis_derivatives_3_0 = -23.5095 -9.22561
+75_evaluate_basis_derivatives_3_1 = -5.45852 -5.45852 0 0
+76_evaluate_basis_derivatives_3_2 = 0 0 0 0 0 0 0 0
+77_evaluate_basis_derivatives_4_0 = -1.87496 2.93282
+78_evaluate_basis_derivatives_4_1 = 5.45852 5.45852 -0.327511 6.87773
+79_evaluate_basis_derivatives_4_2 = 0 0 0 0 0 0 0 0
+80_evaluate_basis_derivatives_5_0 = 13.7362 4.59612
+81_evaluate_basis_derivatives_5_1 = -10.917 -10.917 0.327511 -6.87773
+82_evaluate_basis_derivatives_5_2 = 0 0 0 0 0 0 0 0
+83_evaluate_basis_derivatives_all_0 = 1.88283 -7.82165 7.68578 12.9488 15.7968 3.66173 -23.5095 -9.22561 -1.87496 2.93282 13.7362 4.59612
+84_evaluate_basis_derivatives_all_1 = -10.917 -10.917 0 0 5.45852 5.45852 0 0 10.917 10.917 0 0 -5.45852 -5.45852 0 0 5.45852 5.45852 -0.327511 6.87773 -10.917 -10.917 0.327511 -6.87773
+85_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+86_evaluate_dof_0 = -0.890867
+87_evaluate_dof_1 = -1.07834
+88_evaluate_dof_2 = 0.0541173
+89_evaluate_dof_3 = 0.0724533
+90_evaluate_dof_4 = 0.672128
+91_evaluate_dof_5 = 0.743091
+92_evaluate_dofs = -0.890867 -1.07834 0.0541173 0.0724533 0.672128 0.743091
+93_interpolate_vertex_values = 0.328924 1.36182 0.560848 1.70146 0.760895 3.05006
+94_num_sub_elements = 0
 
 Testing finite_element
 ----------------------
-95_signature: FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
-96_cell_shape: 1
-97_space_dimension: 1
-98_value_rank: 0
-99_evaluate_basis:_0: 1
-100_evaluate_basis_all: 1
-101_evaluate_basis_derivatives_0_0: 1
-102_evaluate_basis_derivatives_0_1: 0 0
-103_evaluate_basis_derivatives_0_2: 0 0 0 0
-104_evaluate_basis_derivatives_all_0: 1
-105_evaluate_basis_derivatives_all_1: 0 0
-106_evaluate_basis_derivatives_all_2: 0 0 0 0
-107_evaluate_dof_0: 0.509689
-108_evaluate_dofs: 0.509689
-109_interpolate_vertex_values: 0.509689 0.509689 0.509689
-110_num_sub_elements: 0
+95_signature = FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
+96_cell_shape = 1
+97_space_dimension = 1
+98_value_rank = 0
+99_evaluate_basis:_0 = 1
+100_evaluate_basis_all = 1
+101_evaluate_basis_derivatives_0_0 = 1
+102_evaluate_basis_derivatives_0_1 = 0 0
+103_evaluate_basis_derivatives_0_2 = 0 0 0 0
+104_evaluate_basis_derivatives_all_0 = 1
+105_evaluate_basis_derivatives_all_1 = 0 0
+106_evaluate_basis_derivatives_all_2 = 0 0 0 0
+107_evaluate_dof_0 = 0.509689
+108_evaluate_dofs = 0.509689
+109_interpolate_vertex_values = 0.509689 0.509689 0.509689
+110_num_sub_elements = 0
 
 Testing finite_element
 ----------------------
-111_signature: MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) })
-112_cell_shape: 1
-113_space_dimension: 7
-114_value_rank: 1
-115_value_dimension_0: 3
-116_evaluate_basis:_0: 1.88283 -7.82165 0
-117_evaluate_basis:_1: 7.68578 12.9488 0
-118_evaluate_basis:_2: 15.7968 3.66173 0
-119_evaluate_basis:_3: -23.5095 -9.22561 0
-120_evaluate_basis:_4: -1.87496 2.93282 0
-121_evaluate_basis:_5: 13.7362 4.59612 0
-122_evaluate_basis:_6: 0 0 1
-123_evaluate_basis_all: 1.88283 -7.82165 0 7.68578 12.9488 0 15.7968 3.66173 0 -23.5095 -9.22561 0 -1.87496 2.93282 0 13.7362 4.59612 0 0 0 1
-124_evaluate_basis_derivatives_0_0: 1.88283 -7.82165 0
-125_evaluate_basis_derivatives_0_1: -10.917 -10.917 0 0 0 0
-126_evaluate_basis_derivatives_0_2: 0 0 0 0 0 0 0 0 0 0 0 0
-127_evaluate_basis_derivatives_1_0: 7.68578 12.9488 0
-128_evaluate_basis_derivatives_1_1: 5.45852 5.45852 0 0 0 0
-129_evaluate_basis_derivatives_1_2: 0 0 0 0 0 0 0 0 0 0 0 0
-130_evaluate_basis_derivatives_2_0: 15.7968 3.66173 0
-131_evaluate_basis_derivatives_2_1: 10.917 10.917 0 0 0 0
-132_evaluate_basis_derivatives_2_2: 0 0 0 0 0 0 0 0 0 0 0 0
-133_evaluate_basis_derivatives_3_0: -23.5095 -9.22561 0
-134_evaluate_basis_derivatives_3_1: -5.45852 -5.45852 0 0 0 0
-135_evaluate_basis_derivatives_3_2: 0 0 0 0 0 0 0 0 0 0 0 0
-136_evaluate_basis_derivatives_4_0: -1.87496 2.93282 0
-137_evaluate_basis_derivatives_4_1: 5.45852 5.45852 -0.327511 6.87773 0 0
-138_evaluate_basis_derivatives_4_2: 0 0 0 0 0 0 0 0 0 0 0 0
-139_evaluate_basis_derivatives_5_0: 13.7362 4.59612 0
-140_evaluate_basis_derivatives_5_1: -10.917 -10.917 0.327511 -6.87773 0 0
-141_evaluate_basis_derivatives_5_2: 0 0 0 0 0 0 0 0 0 0 0 0
-142_evaluate_basis_derivatives_6_0: 0 0 1
-143_evaluate_basis_derivatives_6_1: 0 0 0 0 0 0
-144_evaluate_basis_derivatives_6_2: 0 0 0 0 0 0 0 0 0 0 0 0
-145_evaluate_basis_derivatives_all_0: 1.88283 -7.82165 0 7.68578 12.9488 0 15.7968 3.66173 0 -23.5095 -9.22561 0 -1.87496 2.93282 0 13.7362 4.59612 0 0 0 1
-146_evaluate_basis_derivatives_all_1: -10.917 -10.917 0 0 0 0 5.45852 5.45852 0 0 0 0 10.917 10.917 0 0 0 0 -5.45852 -5.45852 0 0 0 0 5.45852 5.45852 -0.327511 6.87773 0 0 -10.917 -10.917 0.327511 -6.87773 0 0 0 0 0 0 0 0
-147_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-148_evaluate_dof_0: -0.890867
-149_evaluate_dof_1: -1.07834
-150_evaluate_dof_2: 0.0541173
-151_evaluate_dof_3: 0.0724533
-152_evaluate_dof_4: 0.672128
-153_evaluate_dof_5: 0.743091
-154_evaluate_dof_6: 4.5872
-155_evaluate_dofs: -0.890867 -1.07834 0.0541173 0.0724533 0.672128 0.743091 4.5872
-156_interpolate_vertex_values: 0.328924 1.36182 4.5872 0.560848 1.70146 4.5872 0.760895 3.05006 4.5872
-157_num_sub_elements: 2
+111_signature = MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) })
+112_cell_shape = 1
+113_space_dimension = 7
+114_value_rank = 1
+115_value_dimension_0 = 3
+116_evaluate_basis:_0 = 1.88283 -7.82165 0
+117_evaluate_basis:_1 = 7.68578 12.9488 0
+118_evaluate_basis:_2 = 15.7968 3.66173 0
+119_evaluate_basis:_3 = -23.5095 -9.22561 0
+120_evaluate_basis:_4 = -1.87496 2.93282 0
+121_evaluate_basis:_5 = 13.7362 4.59612 0
+122_evaluate_basis:_6 = 0 0 1
+123_evaluate_basis_all = 1.88283 -7.82165 0 7.68578 12.9488 0 15.7968 3.66173 0 -23.5095 -9.22561 0 -1.87496 2.93282 0 13.7362 4.59612 0 0 0 1
+124_evaluate_basis_derivatives_0_0 = 1.88283 -7.82165 0
+125_evaluate_basis_derivatives_0_1 = -10.917 -10.917 0 0 0 0
+126_evaluate_basis_derivatives_0_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+127_evaluate_basis_derivatives_1_0 = 7.68578 12.9488 0
+128_evaluate_basis_derivatives_1_1 = 5.45852 5.45852 0 0 0 0
+129_evaluate_basis_derivatives_1_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+130_evaluate_basis_derivatives_2_0 = 15.7968 3.66173 0
+131_evaluate_basis_derivatives_2_1 = 10.917 10.917 0 0 0 0
+132_evaluate_basis_derivatives_2_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+133_evaluate_basis_derivatives_3_0 = -23.5095 -9.22561 0
+134_evaluate_basis_derivatives_3_1 = -5.45852 -5.45852 0 0 0 0
+135_evaluate_basis_derivatives_3_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+136_evaluate_basis_derivatives_4_0 = -1.87496 2.93282 0
+137_evaluate_basis_derivatives_4_1 = 5.45852 5.45852 -0.327511 6.87773 0 0
+138_evaluate_basis_derivatives_4_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+139_evaluate_basis_derivatives_5_0 = 13.7362 4.59612 0
+140_evaluate_basis_derivatives_5_1 = -10.917 -10.917 0.327511 -6.87773 0 0
+141_evaluate_basis_derivatives_5_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+142_evaluate_basis_derivatives_6_0 = 0 0 1
+143_evaluate_basis_derivatives_6_1 = 0 0 0 0 0 0
+144_evaluate_basis_derivatives_6_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+145_evaluate_basis_derivatives_all_0 = 1.88283 -7.82165 0 7.68578 12.9488 0 15.7968 3.66173 0 -23.5095 -9.22561 0 -1.87496 2.93282 0 13.7362 4.59612 0 0 0 1
+146_evaluate_basis_derivatives_all_1 = -10.917 -10.917 0 0 0 0 5.45852 5.45852 0 0 0 0 10.917 10.917 0 0 0 0 -5.45852 -5.45852 0 0 0 0 5.45852 5.45852 -0.327511 6.87773 0 0 -10.917 -10.917 0.327511 -6.87773 0 0 0 0 0 0 0 0
+147_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+148_evaluate_dof_0 = -0.890867
+149_evaluate_dof_1 = -1.07834
+150_evaluate_dof_2 = 0.0541173
+151_evaluate_dof_3 = 0.0724533
+152_evaluate_dof_4 = 0.672128
+153_evaluate_dof_5 = 0.743091
+154_evaluate_dof_6 = 4.5872
+155_evaluate_dofs = -0.890867 -1.07834 0.0541173 0.0724533 0.672128 0.743091 4.5872
+156_interpolate_vertex_values = 0.328924 1.36182 4.5872 0.560848 1.70146 4.5872 0.760895 3.05006 4.5872
+157_num_sub_elements = 2
 
 Testing finite_element
 ----------------------
-158_signature: FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1)
-159_cell_shape: 1
-160_space_dimension: 6
-161_value_rank: 1
-162_value_dimension_0: 2
-163_evaluate_basis:_0: 1.88283 -7.82165
-164_evaluate_basis:_1: 7.68578 12.9488
-165_evaluate_basis:_2: 15.7968 3.66173
-166_evaluate_basis:_3: -23.5095 -9.22561
-167_evaluate_basis:_4: -1.87496 2.93282
-168_evaluate_basis:_5: 13.7362 4.59612
-169_evaluate_basis_all: 1.88283 -7.82165 7.68578 12.9488 15.7968 3.66173 -23.5095 -9.22561 -1.87496 2.93282 13.7362 4.59612
-170_evaluate_basis_derivatives_0_0: 1.88283 -7.82165
-171_evaluate_basis_derivatives_0_1: -10.917 -10.917 0 0
-172_evaluate_basis_derivatives_0_2: 0 0 0 0 0 0 0 0
-173_evaluate_basis_derivatives_1_0: 7.68578 12.9488
-174_evaluate_basis_derivatives_1_1: 5.45852 5.45852 0 0
-175_evaluate_basis_derivatives_1_2: 0 0 0 0 0 0 0 0
-176_evaluate_basis_derivatives_2_0: 15.7968 3.66173
-177_evaluate_basis_derivatives_2_1: 10.917 10.917 0 0
-178_evaluate_basis_derivatives_2_2: 0 0 0 0 0 0 0 0
-179_evaluate_basis_derivatives_3_0: -23.5095 -9.22561
-180_evaluate_basis_derivatives_3_1: -5.45852 -5.45852 0 0
-181_evaluate_basis_derivatives_3_2: 0 0 0 0 0 0 0 0
-182_evaluate_basis_derivatives_4_0: -1.87496 2.93282
-183_evaluate_basis_derivatives_4_1: 5.45852 5.45852 -0.327511 6.87773
-184_evaluate_basis_derivatives_4_2: 0 0 0 0 0 0 0 0
-185_evaluate_basis_derivatives_5_0: 13.7362 4.59612
-186_evaluate_basis_derivatives_5_1: -10.917 -10.917 0.327511 -6.87773
-187_evaluate_basis_derivatives_5_2: 0 0 0 0 0 0 0 0
-188_evaluate_basis_derivatives_all_0: 1.88283 -7.82165 7.68578 12.9488 15.7968 3.66173 -23.5095 -9.22561 -1.87496 2.93282 13.7362 4.59612
-189_evaluate_basis_derivatives_all_1: -10.917 -10.917 0 0 5.45852 5.45852 0 0 10.917 10.917 0 0 -5.45852 -5.45852 0 0 5.45852 5.45852 -0.327511 6.87773 -10.917 -10.917 0.327511 -6.87773
-190_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-191_evaluate_dof_0: -0.890867
-192_evaluate_dof_1: -1.07834
-193_evaluate_dof_2: 0.0541173
-194_evaluate_dof_3: 0.0724533
-195_evaluate_dof_4: 0.672128
-196_evaluate_dof_5: 0.743091
-197_evaluate_dofs: -0.890867 -1.07834 0.0541173 0.0724533 0.672128 0.743091
-198_interpolate_vertex_values: 0.328924 1.36182 0.560848 1.70146 0.760895 3.05006
-199_num_sub_elements: 0
+158_signature = FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1)
+159_cell_shape = 1
+160_space_dimension = 6
+161_value_rank = 1
+162_value_dimension_0 = 2
+163_evaluate_basis:_0 = 1.88283 -7.82165
+164_evaluate_basis:_1 = 7.68578 12.9488
+165_evaluate_basis:_2 = 15.7968 3.66173
+166_evaluate_basis:_3 = -23.5095 -9.22561
+167_evaluate_basis:_4 = -1.87496 2.93282
+168_evaluate_basis:_5 = 13.7362 4.59612
+169_evaluate_basis_all = 1.88283 -7.82165 7.68578 12.9488 15.7968 3.66173 -23.5095 -9.22561 -1.87496 2.93282 13.7362 4.59612
+170_evaluate_basis_derivatives_0_0 = 1.88283 -7.82165
+171_evaluate_basis_derivatives_0_1 = -10.917 -10.917 0 0
+172_evaluate_basis_derivatives_0_2 = 0 0 0 0 0 0 0 0
+173_evaluate_basis_derivatives_1_0 = 7.68578 12.9488
+174_evaluate_basis_derivatives_1_1 = 5.45852 5.45852 0 0
+175_evaluate_basis_derivatives_1_2 = 0 0 0 0 0 0 0 0
+176_evaluate_basis_derivatives_2_0 = 15.7968 3.66173
+177_evaluate_basis_derivatives_2_1 = 10.917 10.917 0 0
+178_evaluate_basis_derivatives_2_2 = 0 0 0 0 0 0 0 0
+179_evaluate_basis_derivatives_3_0 = -23.5095 -9.22561
+180_evaluate_basis_derivatives_3_1 = -5.45852 -5.45852 0 0
+181_evaluate_basis_derivatives_3_2 = 0 0 0 0 0 0 0 0
+182_evaluate_basis_derivatives_4_0 = -1.87496 2.93282
+183_evaluate_basis_derivatives_4_1 = 5.45852 5.45852 -0.327511 6.87773
+184_evaluate_basis_derivatives_4_2 = 0 0 0 0 0 0 0 0
+185_evaluate_basis_derivatives_5_0 = 13.7362 4.59612
+186_evaluate_basis_derivatives_5_1 = -10.917 -10.917 0.327511 -6.87773
+187_evaluate_basis_derivatives_5_2 = 0 0 0 0 0 0 0 0
+188_evaluate_basis_derivatives_all_0 = 1.88283 -7.82165 7.68578 12.9488 15.7968 3.66173 -23.5095 -9.22561 -1.87496 2.93282 13.7362 4.59612
+189_evaluate_basis_derivatives_all_1 = -10.917 -10.917 0 0 5.45852 5.45852 0 0 10.917 10.917 0 0 -5.45852 -5.45852 0 0 5.45852 5.45852 -0.327511 6.87773 -10.917 -10.917 0.327511 -6.87773
+190_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+191_evaluate_dof_0 = -0.890867
+192_evaluate_dof_1 = -1.07834
+193_evaluate_dof_2 = 0.0541173
+194_evaluate_dof_3 = 0.0724533
+195_evaluate_dof_4 = 0.672128
+196_evaluate_dof_5 = 0.743091
+197_evaluate_dofs = -0.890867 -1.07834 0.0541173 0.0724533 0.672128 0.743091
+198_interpolate_vertex_values = 0.328924 1.36182 0.560848 1.70146 0.760895 3.05006
+199_num_sub_elements = 0
 
 Testing finite_element
 ----------------------
-200_signature: FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
-201_cell_shape: 1
-202_space_dimension: 1
-203_value_rank: 0
-204_evaluate_basis:_0: 1
-205_evaluate_basis_all: 1
-206_evaluate_basis_derivatives_0_0: 1
-207_evaluate_basis_derivatives_0_1: 0 0
-208_evaluate_basis_derivatives_0_2: 0 0 0 0
-209_evaluate_basis_derivatives_all_0: 1
-210_evaluate_basis_derivatives_all_1: 0 0
-211_evaluate_basis_derivatives_all_2: 0 0 0 0
-212_evaluate_dof_0: 0.509689
-213_evaluate_dofs: 0.509689
-214_interpolate_vertex_values: 0.509689 0.509689 0.509689
-215_num_sub_elements: 0
+200_signature = FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
+201_cell_shape = 1
+202_space_dimension = 1
+203_value_rank = 0
+204_evaluate_basis:_0 = 1
+205_evaluate_basis_all = 1
+206_evaluate_basis_derivatives_0_0 = 1
+207_evaluate_basis_derivatives_0_1 = 0 0
+208_evaluate_basis_derivatives_0_2 = 0 0 0 0
+209_evaluate_basis_derivatives_all_0 = 1
+210_evaluate_basis_derivatives_all_1 = 0 0
+211_evaluate_basis_derivatives_all_2 = 0 0 0 0
+212_evaluate_dof_0 = 0.509689
+213_evaluate_dofs = 0.509689
+214_interpolate_vertex_values = 0.509689 0.509689 0.509689
+215_num_sub_elements = 0
 
 Testing dof_map
 ---------------
-216_signature: FFC dofmap for MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) })
-217_needs_mesh_entities_0: 0
-218_needs_mesh_entities_1: 1
-219_needs_mesh_entities_2: 1
-220_init_mesh: 0
-221_init_cell: not used by FFC
-222_init_cell_finalize: not used by FFC
-223_global_dimension: 30005
-224_local_dimension: 7
-225_max_local_dimension: 7
-226_geometric_dimension: 2
-227_num_facet_dofs: 2
-228_num_entity_dofs_0: 0
-229_num_entity_dofs_1: 2
-230_num_entity_dofs_2: 1
-231_tabulate_dofs: 0 1 2 3 4 5 20004
-232_tabulate_dofs_0: 0 1
-233_tabulate_dofs_1: 2 3
-234_tabulate_dofs_2: 4 5
-235_tabulate_entity_dofs_0_0:
-236_tabulate_entity_dofs_0_1:
-237_tabulate_entity_dofs_0_2:
-238_tabulate_entity_dofs_1_0: 0 1
-239_tabulate_entity_dofs_1_1: 2 3
-240_tabulate_entity_dofs_1_2: 4 5
-241_tabulate_entity_dofs_2_0: 6
-242_tabulate_coordinates_0: 0.7 0.766667
-243_tabulate_coordinates_1: 0.84 0.773333
-244_tabulate_coordinates_2: 0.926667 0.486667
-245_tabulate_coordinates_3: 0.953333 0.633333
-246_tabulate_coordinates_4: 0.786667 0.48
-247_tabulate_coordinates_5: 0.673333 0.62
-248_tabulate_coordinates_6: 0.813333 0.626666
-249_num_sub_dof_maps: 2
+216_signature = FFC dofmap for MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) })
+217_needs_mesh_entities_0 = 0
+218_needs_mesh_entities_1 = 1
+219_needs_mesh_entities_2 = 1
+220_init_mesh = 0
+221_init_cell = not used by FFC
+222_init_cell_finalize = not used by FFC
+223_global_dimension = 30005
+224_local_dimension = 7
+225_max_local_dimension = 7
+226_geometric_dimension = 2
+227_num_facet_dofs = 2
+228_num_entity_dofs_0 = 0
+229_num_entity_dofs_1 = 2
+230_num_entity_dofs_2 = 1
+231_tabulate_dofs = 0 1 2 3 4 5 20004
+232_tabulate_dofs_0 = 0 1
+233_tabulate_dofs_1 = 2 3
+234_tabulate_dofs_2 = 4 5
+235_tabulate_entity_dofs_0_0 =
+236_tabulate_entity_dofs_0_1 =
+237_tabulate_entity_dofs_0_2 =
+238_tabulate_entity_dofs_1_0 = 0 1
+239_tabulate_entity_dofs_1_1 = 2 3
+240_tabulate_entity_dofs_1_2 = 4 5
+241_tabulate_entity_dofs_2_0 = 6
+242_tabulate_coordinates_0 = 0.7 0.766667
+243_tabulate_coordinates_1 = 0.84 0.773333
+244_tabulate_coordinates_2 = 0.926667 0.486667
+245_tabulate_coordinates_3 = 0.953333 0.633333
+246_tabulate_coordinates_4 = 0.786667 0.48
+247_tabulate_coordinates_5 = 0.673333 0.62
+248_tabulate_coordinates_6 = 0.813333 0.626666
+249_num_sub_dof_maps = 2
 
 Testing dof_map
 ---------------
-250_signature: FFC dofmap for FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1)
-251_needs_mesh_entities_0: 0
-252_needs_mesh_entities_1: 1
-253_needs_mesh_entities_2: 0
-254_init_mesh: 0
-255_init_cell: not used by FFC
-256_init_cell_finalize: not used by FFC
-257_global_dimension: 20004
-258_local_dimension: 6
-259_max_local_dimension: 6
-260_geometric_dimension: 2
-261_num_facet_dofs: 2
-262_num_entity_dofs_0: 0
-263_num_entity_dofs_1: 2
-264_num_entity_dofs_2: 0
-265_tabulate_dofs: 0 1 2 3 4 5
-266_tabulate_dofs_0: 0 1
-267_tabulate_dofs_1: 2 3
-268_tabulate_dofs_2: 4 5
-269_tabulate_entity_dofs_0_0:
-270_tabulate_entity_dofs_0_1:
-271_tabulate_entity_dofs_0_2:
-272_tabulate_entity_dofs_1_0: 0 1
-273_tabulate_entity_dofs_1_1: 2 3
-274_tabulate_entity_dofs_1_2: 4 5
-275_tabulate_entity_dofs_2_0:
-276_tabulate_coordinates_0: 0.7 0.766667
-277_tabulate_coordinates_1: 0.84 0.773333
-278_tabulate_coordinates_2: 0.926667 0.486667
-279_tabulate_coordinates_3: 0.953333 0.633333
-280_tabulate_coordinates_4: 0.786667 0.48
-281_tabulate_coordinates_5: 0.673333 0.62
-282_num_sub_dof_maps: 0
+250_signature = FFC dofmap for FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1)
+251_needs_mesh_entities_0 = 0
+252_needs_mesh_entities_1 = 1
+253_needs_mesh_entities_2 = 0
+254_init_mesh = 0
+255_init_cell = not used by FFC
+256_init_cell_finalize = not used by FFC
+257_global_dimension = 20004
+258_local_dimension = 6
+259_max_local_dimension = 6
+260_geometric_dimension = 2
+261_num_facet_dofs = 2
+262_num_entity_dofs_0 = 0
+263_num_entity_dofs_1 = 2
+264_num_entity_dofs_2 = 0
+265_tabulate_dofs = 0 1 2 3 4 5
+266_tabulate_dofs_0 = 0 1
+267_tabulate_dofs_1 = 2 3
+268_tabulate_dofs_2 = 4 5
+269_tabulate_entity_dofs_0_0 =
+270_tabulate_entity_dofs_0_1 =
+271_tabulate_entity_dofs_0_2 =
+272_tabulate_entity_dofs_1_0 = 0 1
+273_tabulate_entity_dofs_1_1 = 2 3
+274_tabulate_entity_dofs_1_2 = 4 5
+275_tabulate_entity_dofs_2_0 =
+276_tabulate_coordinates_0 = 0.7 0.766667
+277_tabulate_coordinates_1 = 0.84 0.773333
+278_tabulate_coordinates_2 = 0.926667 0.486667
+279_tabulate_coordinates_3 = 0.953333 0.633333
+280_tabulate_coordinates_4 = 0.786667 0.48
+281_tabulate_coordinates_5 = 0.673333 0.62
+282_num_sub_dof_maps = 0
 
 Testing dof_map
 ---------------
-283_signature: FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
-284_needs_mesh_entities_0: 0
-285_needs_mesh_entities_1: 0
-286_needs_mesh_entities_2: 1
-287_init_mesh: 0
-288_init_cell: not used by FFC
-289_init_cell_finalize: not used by FFC
-290_global_dimension: 10001
-291_local_dimension: 1
-292_max_local_dimension: 1
-293_geometric_dimension: 2
-294_num_facet_dofs: 0
-295_num_entity_dofs_0: 0
-296_num_entity_dofs_1: 0
-297_num_entity_dofs_2: 1
-298_tabulate_dofs: 0
-299_tabulate_dofs_0:
-300_tabulate_dofs_1:
-301_tabulate_dofs_2:
-302_tabulate_entity_dofs_0_0:
-303_tabulate_entity_dofs_0_1:
-304_tabulate_entity_dofs_0_2:
-305_tabulate_entity_dofs_1_0:
-306_tabulate_entity_dofs_1_1:
-307_tabulate_entity_dofs_1_2:
-308_tabulate_entity_dofs_2_0: 0
-309_tabulate_coordinates_0: 0.813333 0.626666
-310_num_sub_dof_maps: 0
+283_signature = FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
+284_needs_mesh_entities_0 = 0
+285_needs_mesh_entities_1 = 0
+286_needs_mesh_entities_2 = 1
+287_init_mesh = 0
+288_init_cell = not used by FFC
+289_init_cell_finalize = not used by FFC
+290_global_dimension = 10001
+291_local_dimension = 1
+292_max_local_dimension = 1
+293_geometric_dimension = 2
+294_num_facet_dofs = 0
+295_num_entity_dofs_0 = 0
+296_num_entity_dofs_1 = 0
+297_num_entity_dofs_2 = 1
+298_tabulate_dofs = 0
+299_tabulate_dofs_0 =
+300_tabulate_dofs_1 =
+301_tabulate_dofs_2 =
+302_tabulate_entity_dofs_0_0 =
+303_tabulate_entity_dofs_0_1 =
+304_tabulate_entity_dofs_0_2 =
+305_tabulate_entity_dofs_1_0 =
+306_tabulate_entity_dofs_1_1 =
+307_tabulate_entity_dofs_1_2 =
+308_tabulate_entity_dofs_2_0 = 0
+309_tabulate_coordinates_0 = 0.813333 0.626666
+310_num_sub_dof_maps = 0
 
 Testing dof_map
 ---------------
-311_signature: FFC dofmap for MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) })
-312_needs_mesh_entities_0: 0
-313_needs_mesh_entities_1: 1
-314_needs_mesh_entities_2: 1
-315_init_mesh: 0
-316_init_cell: not used by FFC
-317_init_cell_finalize: not used by FFC
-318_global_dimension: 30005
-319_local_dimension: 7
-320_max_local_dimension: 7
-321_geometric_dimension: 2
-322_num_facet_dofs: 2
-323_num_entity_dofs_0: 0
-324_num_entity_dofs_1: 2
-325_num_entity_dofs_2: 1
-326_tabulate_dofs: 0 1 2 3 4 5 20004
-327_tabulate_dofs_0: 0 1
-328_tabulate_dofs_1: 2 3
-329_tabulate_dofs_2: 4 5
-330_tabulate_entity_dofs_0_0:
-331_tabulate_entity_dofs_0_1:
-332_tabulate_entity_dofs_0_2:
-333_tabulate_entity_dofs_1_0: 0 1
-334_tabulate_entity_dofs_1_1: 2 3
-335_tabulate_entity_dofs_1_2: 4 5
-336_tabulate_entity_dofs_2_0: 6
-337_tabulate_coordinates_0: 0.7 0.766667
-338_tabulate_coordinates_1: 0.84 0.773333
-339_tabulate_coordinates_2: 0.926667 0.486667
-340_tabulate_coordinates_3: 0.953333 0.633333
-341_tabulate_coordinates_4: 0.786667 0.48
-342_tabulate_coordinates_5: 0.673333 0.62
-343_tabulate_coordinates_6: 0.813333 0.626666
-344_num_sub_dof_maps: 2
+311_signature = FFC dofmap for MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) })
+312_needs_mesh_entities_0 = 0
+313_needs_mesh_entities_1 = 1
+314_needs_mesh_entities_2 = 1
+315_init_mesh = 0
+316_init_cell = not used by FFC
+317_init_cell_finalize = not used by FFC
+318_global_dimension = 30005
+319_local_dimension = 7
+320_max_local_dimension = 7
+321_geometric_dimension = 2
+322_num_facet_dofs = 2
+323_num_entity_dofs_0 = 0
+324_num_entity_dofs_1 = 2
+325_num_entity_dofs_2 = 1
+326_tabulate_dofs = 0 1 2 3 4 5 20004
+327_tabulate_dofs_0 = 0 1
+328_tabulate_dofs_1 = 2 3
+329_tabulate_dofs_2 = 4 5
+330_tabulate_entity_dofs_0_0 =
+331_tabulate_entity_dofs_0_1 =
+332_tabulate_entity_dofs_0_2 =
+333_tabulate_entity_dofs_1_0 = 0 1
+334_tabulate_entity_dofs_1_1 = 2 3
+335_tabulate_entity_dofs_1_2 = 4 5
+336_tabulate_entity_dofs_2_0 = 6
+337_tabulate_coordinates_0 = 0.7 0.766667
+338_tabulate_coordinates_1 = 0.84 0.773333
+339_tabulate_coordinates_2 = 0.926667 0.486667
+340_tabulate_coordinates_3 = 0.953333 0.633333
+341_tabulate_coordinates_4 = 0.786667 0.48
+342_tabulate_coordinates_5 = 0.673333 0.62
+343_tabulate_coordinates_6 = 0.813333 0.626666
+344_num_sub_dof_maps = 2
 
 Testing dof_map
 ---------------
-345_signature: FFC dofmap for FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1)
-346_needs_mesh_entities_0: 0
-347_needs_mesh_entities_1: 1
-348_needs_mesh_entities_2: 0
-349_init_mesh: 0
-350_init_cell: not used by FFC
-351_init_cell_finalize: not used by FFC
-352_global_dimension: 20004
-353_local_dimension: 6
-354_max_local_dimension: 6
-355_geometric_dimension: 2
-356_num_facet_dofs: 2
-357_num_entity_dofs_0: 0
-358_num_entity_dofs_1: 2
-359_num_entity_dofs_2: 0
-360_tabulate_dofs: 0 1 2 3 4 5
-361_tabulate_dofs_0: 0 1
-362_tabulate_dofs_1: 2 3
-363_tabulate_dofs_2: 4 5
-364_tabulate_entity_dofs_0_0:
-365_tabulate_entity_dofs_0_1:
-366_tabulate_entity_dofs_0_2:
-367_tabulate_entity_dofs_1_0: 0 1
-368_tabulate_entity_dofs_1_1: 2 3
-369_tabulate_entity_dofs_1_2: 4 5
-370_tabulate_entity_dofs_2_0:
-371_tabulate_coordinates_0: 0.7 0.766667
-372_tabulate_coordinates_1: 0.84 0.773333
-373_tabulate_coordinates_2: 0.926667 0.486667
-374_tabulate_coordinates_3: 0.953333 0.633333
-375_tabulate_coordinates_4: 0.786667 0.48
-376_tabulate_coordinates_5: 0.673333 0.62
-377_num_sub_dof_maps: 0
+345_signature = FFC dofmap for FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1)
+346_needs_mesh_entities_0 = 0
+347_needs_mesh_entities_1 = 1
+348_needs_mesh_entities_2 = 0
+349_init_mesh = 0
+350_init_cell = not used by FFC
+351_init_cell_finalize = not used by FFC
+352_global_dimension = 20004
+353_local_dimension = 6
+354_max_local_dimension = 6
+355_geometric_dimension = 2
+356_num_facet_dofs = 2
+357_num_entity_dofs_0 = 0
+358_num_entity_dofs_1 = 2
+359_num_entity_dofs_2 = 0
+360_tabulate_dofs = 0 1 2 3 4 5
+361_tabulate_dofs_0 = 0 1
+362_tabulate_dofs_1 = 2 3
+363_tabulate_dofs_2 = 4 5
+364_tabulate_entity_dofs_0_0 =
+365_tabulate_entity_dofs_0_1 =
+366_tabulate_entity_dofs_0_2 =
+367_tabulate_entity_dofs_1_0 = 0 1
+368_tabulate_entity_dofs_1_1 = 2 3
+369_tabulate_entity_dofs_1_2 = 4 5
+370_tabulate_entity_dofs_2_0 =
+371_tabulate_coordinates_0 = 0.7 0.766667
+372_tabulate_coordinates_1 = 0.84 0.773333
+373_tabulate_coordinates_2 = 0.926667 0.486667
+374_tabulate_coordinates_3 = 0.953333 0.633333
+375_tabulate_coordinates_4 = 0.786667 0.48
+376_tabulate_coordinates_5 = 0.673333 0.62
+377_num_sub_dof_maps = 0
 
 Testing dof_map
 ---------------
-378_signature: FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
-379_needs_mesh_entities_0: 0
-380_needs_mesh_entities_1: 0
-381_needs_mesh_entities_2: 1
-382_init_mesh: 0
-383_init_cell: not used by FFC
-384_init_cell_finalize: not used by FFC
-385_global_dimension: 10001
-386_local_dimension: 1
-387_max_local_dimension: 1
-388_geometric_dimension: 2
-389_num_facet_dofs: 0
-390_num_entity_dofs_0: 0
-391_num_entity_dofs_1: 0
-392_num_entity_dofs_2: 1
-393_tabulate_dofs: 0
-394_tabulate_dofs_0:
-395_tabulate_dofs_1:
-396_tabulate_dofs_2:
-397_tabulate_entity_dofs_0_0:
-398_tabulate_entity_dofs_0_1:
-399_tabulate_entity_dofs_0_2:
-400_tabulate_entity_dofs_1_0:
-401_tabulate_entity_dofs_1_1:
-402_tabulate_entity_dofs_1_2:
-403_tabulate_entity_dofs_2_0: 0
-404_tabulate_coordinates_0: 0.813333 0.626666
-405_num_sub_dof_maps: 0
+378_signature = FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
+379_needs_mesh_entities_0 = 0
+380_needs_mesh_entities_1 = 0
+381_needs_mesh_entities_2 = 1
+382_init_mesh = 0
+383_init_cell = not used by FFC
+384_init_cell_finalize = not used by FFC
+385_global_dimension = 10001
+386_local_dimension = 1
+387_max_local_dimension = 1
+388_geometric_dimension = 2
+389_num_facet_dofs = 0
+390_num_entity_dofs_0 = 0
+391_num_entity_dofs_1 = 0
+392_num_entity_dofs_2 = 1
+393_tabulate_dofs = 0
+394_tabulate_dofs_0 =
+395_tabulate_dofs_1 =
+396_tabulate_dofs_2 =
+397_tabulate_entity_dofs_0_0 =
+398_tabulate_entity_dofs_0_1 =
+399_tabulate_entity_dofs_0_2 =
+400_tabulate_entity_dofs_1_0 =
+401_tabulate_entity_dofs_1_1 =
+402_tabulate_entity_dofs_1_2 =
+403_tabulate_entity_dofs_2_0 = 0
+404_tabulate_coordinates_0 = 0.813333 0.626666
+405_num_sub_dof_maps = 0
 
 Testing cell_integral
 ---------------------
-tensor_size = 49
-406_tabulate_tensor: 0.478893 -0.268378 0.113537 0.0638647 -0.184316 0.290029 0.166666 -0.268378 0.353348 0.0796946 -0.143559 -0.0298399 -0.105713 0.166666 0.113537 0.0796946 0.489447 -0.273654 -0.326965 0.194869 0.333334 0.0638647 -0.143559 -0.273654 0.332241 0.132096 0.00873328 -0.166666 -0.184316 -0.0298399 -0.326965 0.132096 0.40575 -0.294578 -0.333334 0.290029 -0.105713 0.194869 0.00873328 -0.294578 0.37409 0.166666 -0.166666 -0.166666 -0.333334 0.166666 0.333334 -0.166666 0
+406_tabulate_tensor = 0.478893 -0.268378 0.113537 0.0638647 -0.184316 0.290029 0.166666 -0.268378 0.353348 0.0796946 -0.143559 -0.0298399 -0.105713 0.166666 0.113537 0.0796946 0.489447 -0.273654 -0.326965 0.194869 0.333334 0.0638647 -0.143559 -0.273654 0.332241 0.132096 0.00873328 -0.166666 -0.184316 -0.0298399 -0.326965 0.132096 0.40575 -0.294578 -0.333334 0.290029 -0.105713 0.194869 0.00873328 -0.294578 0.37409 0.166666 -0.166666 -0.166666 -0.333334 0.166666 0.333334 -0.166666 0
 
 Testing form
 ------------
-check tensor_size = 7
-407_signature: Form([Integral(Product(Coefficient(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0), 0), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3}))), Measure('cell', 0, None))])
-408_rank: Form([Integral(Product(Coefficient(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0), 0), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3}))), Measure('cell', 0, None))])
-409_num_coefficients: 1
-410_num_cell_integrals: 1
-411_num_exterior_facet_integrals: 0
-412_num_interior_facet_integrals: 0
+407_signature = Form([Integral(Product(Coefficient(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0), 0), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3}))), Measure('cell', 0, None))])
+408_rank = Form([Integral(Product(Coefficient(FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0), 0), Indexed(Argument(MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3}))), Measure('cell', 0, None))])
+409_num_coefficients = 1
+410_num_cell_integrals = 1
+411_num_exterior_facet_integrals = 0
+412_num_interior_facet_integrals = 0
 
 Testing finite_element
 ----------------------
-413_signature: MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) })
-414_cell_shape: 1
-415_space_dimension: 7
-416_value_rank: 1
-417_value_dimension_0: 3
-418_evaluate_basis:_0: 1.88283 -7.82165 0
-419_evaluate_basis:_1: 7.68578 12.9488 0
-420_evaluate_basis:_2: 15.7968 3.66173 0
-421_evaluate_basis:_3: -23.5095 -9.22561 0
-422_evaluate_basis:_4: -1.87496 2.93282 0
-423_evaluate_basis:_5: 13.7362 4.59612 0
-424_evaluate_basis:_6: 0 0 1
-425_evaluate_basis_all: 1.88283 -7.82165 0 7.68578 12.9488 0 15.7968 3.66173 0 -23.5095 -9.22561 0 -1.87496 2.93282 0 13.7362 4.59612 0 0 0 1
-426_evaluate_basis_derivatives_0_0: 1.88283 -7.82165 0
-427_evaluate_basis_derivatives_0_1: -10.917 -10.917 0 0 0 0
-428_evaluate_basis_derivatives_0_2: 0 0 0 0 0 0 0 0 0 0 0 0
-429_evaluate_basis_derivatives_1_0: 7.68578 12.9488 0
-430_evaluate_basis_derivatives_1_1: 5.45852 5.45852 0 0 0 0
-431_evaluate_basis_derivatives_1_2: 0 0 0 0 0 0 0 0 0 0 0 0
-432_evaluate_basis_derivatives_2_0: 15.7968 3.66173 0
-433_evaluate_basis_derivatives_2_1: 10.917 10.917 0 0 0 0
-434_evaluate_basis_derivatives_2_2: 0 0 0 0 0 0 0 0 0 0 0 0
-435_evaluate_basis_derivatives_3_0: -23.5095 -9.22561 0
-436_evaluate_basis_derivatives_3_1: -5.45852 -5.45852 0 0 0 0
-437_evaluate_basis_derivatives_3_2: 0 0 0 0 0 0 0 0 0 0 0 0
-438_evaluate_basis_derivatives_4_0: -1.87496 2.93282 0
-439_evaluate_basis_derivatives_4_1: 5.45852 5.45852 -0.327511 6.87773 0 0
-440_evaluate_basis_derivatives_4_2: 0 0 0 0 0 0 0 0 0 0 0 0
-441_evaluate_basis_derivatives_5_0: 13.7362 4.59612 0
-442_evaluate_basis_derivatives_5_1: -10.917 -10.917 0.327511 -6.87773 0 0
-443_evaluate_basis_derivatives_5_2: 0 0 0 0 0 0 0 0 0 0 0 0
-444_evaluate_basis_derivatives_6_0: 0 0 1
-445_evaluate_basis_derivatives_6_1: 0 0 0 0 0 0
-446_evaluate_basis_derivatives_6_2: 0 0 0 0 0 0 0 0 0 0 0 0
-447_evaluate_basis_derivatives_all_0: 1.88283 -7.82165 0 7.68578 12.9488 0 15.7968 3.66173 0 -23.5095 -9.22561 0 -1.87496 2.93282 0 13.7362 4.59612 0 0 0 1
-448_evaluate_basis_derivatives_all_1: -10.917 -10.917 0 0 0 0 5.45852 5.45852 0 0 0 0 10.917 10.917 0 0 0 0 -5.45852 -5.45852 0 0 0 0 5.45852 5.45852 -0.327511 6.87773 0 0 -10.917 -10.917 0.327511 -6.87773 0 0 0 0 0 0 0 0
-449_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-450_evaluate_dof_0: -0.890867
-451_evaluate_dof_1: -1.07834
-452_evaluate_dof_2: 0.0541173
-453_evaluate_dof_3: 0.0724533
-454_evaluate_dof_4: 0.672128
-455_evaluate_dof_5: 0.743091
-456_evaluate_dof_6: 4.5872
-457_evaluate_dofs: -0.890867 -1.07834 0.0541173 0.0724533 0.672128 0.743091 4.5872
-458_interpolate_vertex_values: 0.328924 1.36182 4.5872 0.560848 1.70146 4.5872 0.760895 3.05006 4.5872
-459_num_sub_elements: 2
+413_signature = MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) })
+414_cell_shape = 1
+415_space_dimension = 7
+416_value_rank = 1
+417_value_dimension_0 = 3
+418_evaluate_basis:_0 = 1.88283 -7.82165 0
+419_evaluate_basis:_1 = 7.68578 12.9488 0
+420_evaluate_basis:_2 = 15.7968 3.66173 0
+421_evaluate_basis:_3 = -23.5095 -9.22561 0
+422_evaluate_basis:_4 = -1.87496 2.93282 0
+423_evaluate_basis:_5 = 13.7362 4.59612 0
+424_evaluate_basis:_6 = 0 0 1
+425_evaluate_basis_all = 1.88283 -7.82165 0 7.68578 12.9488 0 15.7968 3.66173 0 -23.5095 -9.22561 0 -1.87496 2.93282 0 13.7362 4.59612 0 0 0 1
+426_evaluate_basis_derivatives_0_0 = 1.88283 -7.82165 0
+427_evaluate_basis_derivatives_0_1 = -10.917 -10.917 0 0 0 0
+428_evaluate_basis_derivatives_0_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+429_evaluate_basis_derivatives_1_0 = 7.68578 12.9488 0
+430_evaluate_basis_derivatives_1_1 = 5.45852 5.45852 0 0 0 0
+431_evaluate_basis_derivatives_1_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+432_evaluate_basis_derivatives_2_0 = 15.7968 3.66173 0
+433_evaluate_basis_derivatives_2_1 = 10.917 10.917 0 0 0 0
+434_evaluate_basis_derivatives_2_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+435_evaluate_basis_derivatives_3_0 = -23.5095 -9.22561 0
+436_evaluate_basis_derivatives_3_1 = -5.45852 -5.45852 0 0 0 0
+437_evaluate_basis_derivatives_3_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+438_evaluate_basis_derivatives_4_0 = -1.87496 2.93282 0
+439_evaluate_basis_derivatives_4_1 = 5.45852 5.45852 -0.327511 6.87773 0 0
+440_evaluate_basis_derivatives_4_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+441_evaluate_basis_derivatives_5_0 = 13.7362 4.59612 0
+442_evaluate_basis_derivatives_5_1 = -10.917 -10.917 0.327511 -6.87773 0 0
+443_evaluate_basis_derivatives_5_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+444_evaluate_basis_derivatives_6_0 = 0 0 1
+445_evaluate_basis_derivatives_6_1 = 0 0 0 0 0 0
+446_evaluate_basis_derivatives_6_2 = 0 0 0 0 0 0 0 0 0 0 0 0
+447_evaluate_basis_derivatives_all_0 = 1.88283 -7.82165 0 7.68578 12.9488 0 15.7968 3.66173 0 -23.5095 -9.22561 0 -1.87496 2.93282 0 13.7362 4.59612 0 0 0 1
+448_evaluate_basis_derivatives_all_1 = -10.917 -10.917 0 0 0 0 5.45852 5.45852 0 0 0 0 10.917 10.917 0 0 0 0 -5.45852 -5.45852 0 0 0 0 5.45852 5.45852 -0.327511 6.87773 0 0 -10.917 -10.917 0.327511 -6.87773 0 0 0 0 0 0 0 0
+449_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+450_evaluate_dof_0 = -0.890867
+451_evaluate_dof_1 = -1.07834
+452_evaluate_dof_2 = 0.0541173
+453_evaluate_dof_3 = 0.0724533
+454_evaluate_dof_4 = 0.672128
+455_evaluate_dof_5 = 0.743091
+456_evaluate_dof_6 = 4.5872
+457_evaluate_dofs = -0.890867 -1.07834 0.0541173 0.0724533 0.672128 0.743091 4.5872
+458_interpolate_vertex_values = 0.328924 1.36182 4.5872 0.560848 1.70146 4.5872 0.760895 3.05006 4.5872
+459_num_sub_elements = 2
 
 Testing finite_element
 ----------------------
-460_signature: FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1)
-461_cell_shape: 1
-462_space_dimension: 6
-463_value_rank: 1
-464_value_dimension_0: 2
-465_evaluate_basis:_0: 1.88283 -7.82165
-466_evaluate_basis:_1: 7.68578 12.9488
-467_evaluate_basis:_2: 15.7968 3.66173
-468_evaluate_basis:_3: -23.5095 -9.22561
-469_evaluate_basis:_4: -1.87496 2.93282
-470_evaluate_basis:_5: 13.7362 4.59612
-471_evaluate_basis_all: 1.88283 -7.82165 7.68578 12.9488 15.7968 3.66173 -23.5095 -9.22561 -1.87496 2.93282 13.7362 4.59612
-472_evaluate_basis_derivatives_0_0: 1.88283 -7.82165
-473_evaluate_basis_derivatives_0_1: -10.917 -10.917 0 0
-474_evaluate_basis_derivatives_0_2: 0 0 0 0 0 0 0 0
-475_evaluate_basis_derivatives_1_0: 7.68578 12.9488
-476_evaluate_basis_derivatives_1_1: 5.45852 5.45852 0 0
-477_evaluate_basis_derivatives_1_2: 0 0 0 0 0 0 0 0
-478_evaluate_basis_derivatives_2_0: 15.7968 3.66173
-479_evaluate_basis_derivatives_2_1: 10.917 10.917 0 0
-480_evaluate_basis_derivatives_2_2: 0 0 0 0 0 0 0 0
-481_evaluate_basis_derivatives_3_0: -23.5095 -9.22561
-482_evaluate_basis_derivatives_3_1: -5.45852 -5.45852 0 0
-483_evaluate_basis_derivatives_3_2: 0 0 0 0 0 0 0 0
-484_evaluate_basis_derivatives_4_0: -1.87496 2.93282
-485_evaluate_basis_derivatives_4_1: 5.45852 5.45852 -0.327511 6.87773
-486_evaluate_basis_derivatives_4_2: 0 0 0 0 0 0 0 0
-487_evaluate_basis_derivatives_5_0: 13.7362 4.59612
-488_evaluate_basis_derivatives_5_1: -10.917 -10.917 0.327511 -6.87773
-489_evaluate_basis_derivatives_5_2: 0 0 0 0 0 0 0 0
-490_evaluate_basis_derivatives_all_0: 1.88283 -7.82165 7.68578 12.9488 15.7968 3.66173 -23.5095 -9.22561 -1.87496 2.93282 13.7362 4.59612
-491_evaluate_basis_derivatives_all_1: -10.917 -10.917 0 0 5.45852 5.45852 0 0 10.917 10.917 0 0 -5.45852 -5.45852 0 0 5.45852 5.45852 -0.327511 6.87773 -10.917 -10.917 0.327511 -6.87773
-492_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-493_evaluate_dof_0: -0.890867
-494_evaluate_dof_1: -1.07834
-495_evaluate_dof_2: 0.0541173
-496_evaluate_dof_3: 0.0724533
-497_evaluate_dof_4: 0.672128
-498_evaluate_dof_5: 0.743091
-499_evaluate_dofs: -0.890867 -1.07834 0.0541173 0.0724533 0.672128 0.743091
-500_interpolate_vertex_values: 0.328924 1.36182 0.560848 1.70146 0.760895 3.05006
-501_num_sub_elements: 0
+460_signature = FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1)
+461_cell_shape = 1
+462_space_dimension = 6
+463_value_rank = 1
+464_value_dimension_0 = 2
+465_evaluate_basis:_0 = 1.88283 -7.82165
+466_evaluate_basis:_1 = 7.68578 12.9488
+467_evaluate_basis:_2 = 15.7968 3.66173
+468_evaluate_basis:_3 = -23.5095 -9.22561
+469_evaluate_basis:_4 = -1.87496 2.93282
+470_evaluate_basis:_5 = 13.7362 4.59612
+471_evaluate_basis_all = 1.88283 -7.82165 7.68578 12.9488 15.7968 3.66173 -23.5095 -9.22561 -1.87496 2.93282 13.7362 4.59612
+472_evaluate_basis_derivatives_0_0 = 1.88283 -7.82165
+473_evaluate_basis_derivatives_0_1 = -10.917 -10.917 0 0
+474_evaluate_basis_derivatives_0_2 = 0 0 0 0 0 0 0 0
+475_evaluate_basis_derivatives_1_0 = 7.68578 12.9488
+476_evaluate_basis_derivatives_1_1 = 5.45852 5.45852 0 0
+477_evaluate_basis_derivatives_1_2 = 0 0 0 0 0 0 0 0
+478_evaluate_basis_derivatives_2_0 = 15.7968 3.66173
+479_evaluate_basis_derivatives_2_1 = 10.917 10.917 0 0
+480_evaluate_basis_derivatives_2_2 = 0 0 0 0 0 0 0 0
+481_evaluate_basis_derivatives_3_0 = -23.5095 -9.22561
+482_evaluate_basis_derivatives_3_1 = -5.45852 -5.45852 0 0
+483_evaluate_basis_derivatives_3_2 = 0 0 0 0 0 0 0 0
+484_evaluate_basis_derivatives_4_0 = -1.87496 2.93282
+485_evaluate_basis_derivatives_4_1 = 5.45852 5.45852 -0.327511 6.87773
+486_evaluate_basis_derivatives_4_2 = 0 0 0 0 0 0 0 0
+487_evaluate_basis_derivatives_5_0 = 13.7362 4.59612
+488_evaluate_basis_derivatives_5_1 = -10.917 -10.917 0.327511 -6.87773
+489_evaluate_basis_derivatives_5_2 = 0 0 0 0 0 0 0 0
+490_evaluate_basis_derivatives_all_0 = 1.88283 -7.82165 7.68578 12.9488 15.7968 3.66173 -23.5095 -9.22561 -1.87496 2.93282 13.7362 4.59612
+491_evaluate_basis_derivatives_all_1 = -10.917 -10.917 0 0 5.45852 5.45852 0 0 10.917 10.917 0 0 -5.45852 -5.45852 0 0 5.45852 5.45852 -0.327511 6.87773 -10.917 -10.917 0.327511 -6.87773
+492_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+493_evaluate_dof_0 = -0.890867
+494_evaluate_dof_1 = -1.07834
+495_evaluate_dof_2 = 0.0541173
+496_evaluate_dof_3 = 0.0724533
+497_evaluate_dof_4 = 0.672128
+498_evaluate_dof_5 = 0.743091
+499_evaluate_dofs = -0.890867 -1.07834 0.0541173 0.0724533 0.672128 0.743091
+500_interpolate_vertex_values = 0.328924 1.36182 0.560848 1.70146 0.760895 3.05006
+501_num_sub_elements = 0
 
 Testing finite_element
 ----------------------
-502_signature: FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
-503_cell_shape: 1
-504_space_dimension: 1
-505_value_rank: 0
-506_evaluate_basis:_0: 1
-507_evaluate_basis_all: 1
-508_evaluate_basis_derivatives_0_0: 1
-509_evaluate_basis_derivatives_0_1: 0 0
-510_evaluate_basis_derivatives_0_2: 0 0 0 0
-511_evaluate_basis_derivatives_all_0: 1
-512_evaluate_basis_derivatives_all_1: 0 0
-513_evaluate_basis_derivatives_all_2: 0 0 0 0
-514_evaluate_dof_0: 0.509689
-515_evaluate_dofs: 0.509689
-516_interpolate_vertex_values: 0.509689 0.509689 0.509689
-517_num_sub_elements: 0
+502_signature = FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
+503_cell_shape = 1
+504_space_dimension = 1
+505_value_rank = 0
+506_evaluate_basis:_0 = 1
+507_evaluate_basis_all = 1
+508_evaluate_basis_derivatives_0_0 = 1
+509_evaluate_basis_derivatives_0_1 = 0 0
+510_evaluate_basis_derivatives_0_2 = 0 0 0 0
+511_evaluate_basis_derivatives_all_0 = 1
+512_evaluate_basis_derivatives_all_1 = 0 0
+513_evaluate_basis_derivatives_all_2 = 0 0 0 0
+514_evaluate_dof_0 = 0.509689
+515_evaluate_dofs = 0.509689
+516_interpolate_vertex_values = 0.509689 0.509689 0.509689
+517_num_sub_elements = 0
 
 Testing finite_element
 ----------------------
-518_signature: FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
-519_cell_shape: 1
-520_space_dimension: 1
-521_value_rank: 0
-522_evaluate_basis:_0: 1
-523_evaluate_basis_all: 1
-524_evaluate_basis_derivatives_0_0: 1
-525_evaluate_basis_derivatives_0_1: 0 0
-526_evaluate_basis_derivatives_0_2: 0 0 0 0
-527_evaluate_basis_derivatives_all_0: 1
-528_evaluate_basis_derivatives_all_1: 0 0
-529_evaluate_basis_derivatives_all_2: 0 0 0 0
-530_evaluate_dof_0: 0.509689
-531_evaluate_dofs: 0.509689
-532_interpolate_vertex_values: 0.509689 0.509689 0.509689
-533_num_sub_elements: 0
+518_signature = FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
+519_cell_shape = 1
+520_space_dimension = 1
+521_value_rank = 0
+522_evaluate_basis:_0 = 1
+523_evaluate_basis_all = 1
+524_evaluate_basis_derivatives_0_0 = 1
+525_evaluate_basis_derivatives_0_1 = 0 0
+526_evaluate_basis_derivatives_0_2 = 0 0 0 0
+527_evaluate_basis_derivatives_all_0 = 1
+528_evaluate_basis_derivatives_all_1 = 0 0
+529_evaluate_basis_derivatives_all_2 = 0 0 0 0
+530_evaluate_dof_0 = 0.509689
+531_evaluate_dofs = 0.509689
+532_interpolate_vertex_values = 0.509689 0.509689 0.509689
+533_num_sub_elements = 0
 
 Testing dof_map
 ---------------
-534_signature: FFC dofmap for MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) })
-535_needs_mesh_entities_0: 0
-536_needs_mesh_entities_1: 1
-537_needs_mesh_entities_2: 1
-538_init_mesh: 0
-539_init_cell: not used by FFC
-540_init_cell_finalize: not used by FFC
-541_global_dimension: 30005
-542_local_dimension: 7
-543_max_local_dimension: 7
-544_geometric_dimension: 2
-545_num_facet_dofs: 2
-546_num_entity_dofs_0: 0
-547_num_entity_dofs_1: 2
-548_num_entity_dofs_2: 1
-549_tabulate_dofs: 0 1 2 3 4 5 20004
-550_tabulate_dofs_0: 0 1
-551_tabulate_dofs_1: 2 3
-552_tabulate_dofs_2: 4 5
-553_tabulate_entity_dofs_0_0:
-554_tabulate_entity_dofs_0_1:
-555_tabulate_entity_dofs_0_2:
-556_tabulate_entity_dofs_1_0: 0 1
-557_tabulate_entity_dofs_1_1: 2 3
-558_tabulate_entity_dofs_1_2: 4 5
-559_tabulate_entity_dofs_2_0: 6
-560_tabulate_coordinates_0: 0.7 0.766667
-561_tabulate_coordinates_1: 0.84 0.773333
-562_tabulate_coordinates_2: 0.926667 0.486667
-563_tabulate_coordinates_3: 0.953333 0.633333
-564_tabulate_coordinates_4: 0.786667 0.48
-565_tabulate_coordinates_5: 0.673333 0.62
-566_tabulate_coordinates_6: 0.813333 0.626666
-567_num_sub_dof_maps: 2
+534_signature = FFC dofmap for MixedElement(*[FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1), FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)], **{'value_shape': (3,) })
+535_needs_mesh_entities_0 = 0
+536_needs_mesh_entities_1 = 1
+537_needs_mesh_entities_2 = 1
+538_init_mesh = 0
+539_init_cell = not used by FFC
+540_init_cell_finalize = not used by FFC
+541_global_dimension = 30005
+542_local_dimension = 7
+543_max_local_dimension = 7
+544_geometric_dimension = 2
+545_num_facet_dofs = 2
+546_num_entity_dofs_0 = 0
+547_num_entity_dofs_1 = 2
+548_num_entity_dofs_2 = 1
+549_tabulate_dofs = 0 1 2 3 4 5 20004
+550_tabulate_dofs_0 = 0 1
+551_tabulate_dofs_1 = 2 3
+552_tabulate_dofs_2 = 4 5
+553_tabulate_entity_dofs_0_0 =
+554_tabulate_entity_dofs_0_1 =
+555_tabulate_entity_dofs_0_2 =
+556_tabulate_entity_dofs_1_0 = 0 1
+557_tabulate_entity_dofs_1_1 = 2 3
+558_tabulate_entity_dofs_1_2 = 4 5
+559_tabulate_entity_dofs_2_0 = 6
+560_tabulate_coordinates_0 = 0.7 0.766667
+561_tabulate_coordinates_1 = 0.84 0.773333
+562_tabulate_coordinates_2 = 0.926667 0.486667
+563_tabulate_coordinates_3 = 0.953333 0.633333
+564_tabulate_coordinates_4 = 0.786667 0.48
+565_tabulate_coordinates_5 = 0.673333 0.62
+566_tabulate_coordinates_6 = 0.813333 0.626666
+567_num_sub_dof_maps = 2
 
 Testing dof_map
 ---------------
-568_signature: FFC dofmap for FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1)
-569_needs_mesh_entities_0: 0
-570_needs_mesh_entities_1: 1
-571_needs_mesh_entities_2: 0
-572_init_mesh: 0
-573_init_cell: not used by FFC
-574_init_cell_finalize: not used by FFC
-575_global_dimension: 20004
-576_local_dimension: 6
-577_max_local_dimension: 6
-578_geometric_dimension: 2
-579_num_facet_dofs: 2
-580_num_entity_dofs_0: 0
-581_num_entity_dofs_1: 2
-582_num_entity_dofs_2: 0
-583_tabulate_dofs: 0 1 2 3 4 5
-584_tabulate_dofs_0: 0 1
-585_tabulate_dofs_1: 2 3
-586_tabulate_dofs_2: 4 5
-587_tabulate_entity_dofs_0_0:
-588_tabulate_entity_dofs_0_1:
-589_tabulate_entity_dofs_0_2:
-590_tabulate_entity_dofs_1_0: 0 1
-591_tabulate_entity_dofs_1_1: 2 3
-592_tabulate_entity_dofs_1_2: 4 5
-593_tabulate_entity_dofs_2_0:
-594_tabulate_coordinates_0: 0.7 0.766667
-595_tabulate_coordinates_1: 0.84 0.773333
-596_tabulate_coordinates_2: 0.926667 0.486667
-597_tabulate_coordinates_3: 0.953333 0.633333
-598_tabulate_coordinates_4: 0.786667 0.48
-599_tabulate_coordinates_5: 0.673333 0.62
-600_num_sub_dof_maps: 0
+568_signature = FFC dofmap for FiniteElement('Brezzi-Douglas-Marini', Cell('triangle', 1, Space(2)), 1)
+569_needs_mesh_entities_0 = 0
+570_needs_mesh_entities_1 = 1
+571_needs_mesh_entities_2 = 0
+572_init_mesh = 0
+573_init_cell = not used by FFC
+574_init_cell_finalize = not used by FFC
+575_global_dimension = 20004
+576_local_dimension = 6
+577_max_local_dimension = 6
+578_geometric_dimension = 2
+579_num_facet_dofs = 2
+580_num_entity_dofs_0 = 0
+581_num_entity_dofs_1 = 2
+582_num_entity_dofs_2 = 0
+583_tabulate_dofs = 0 1 2 3 4 5
+584_tabulate_dofs_0 = 0 1
+585_tabulate_dofs_1 = 2 3
+586_tabulate_dofs_2 = 4 5
+587_tabulate_entity_dofs_0_0 =
+588_tabulate_entity_dofs_0_1 =
+589_tabulate_entity_dofs_0_2 =
+590_tabulate_entity_dofs_1_0 = 0 1
+591_tabulate_entity_dofs_1_1 = 2 3
+592_tabulate_entity_dofs_1_2 = 4 5
+593_tabulate_entity_dofs_2_0 =
+594_tabulate_coordinates_0 = 0.7 0.766667
+595_tabulate_coordinates_1 = 0.84 0.773333
+596_tabulate_coordinates_2 = 0.926667 0.486667
+597_tabulate_coordinates_3 = 0.953333 0.633333
+598_tabulate_coordinates_4 = 0.786667 0.48
+599_tabulate_coordinates_5 = 0.673333 0.62
+600_num_sub_dof_maps = 0
 
 Testing dof_map
 ---------------
-601_signature: FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
-602_needs_mesh_entities_0: 0
-603_needs_mesh_entities_1: 0
-604_needs_mesh_entities_2: 1
-605_init_mesh: 0
-606_init_cell: not used by FFC
-607_init_cell_finalize: not used by FFC
-608_global_dimension: 10001
-609_local_dimension: 1
-610_max_local_dimension: 1
-611_geometric_dimension: 2
-612_num_facet_dofs: 0
-613_num_entity_dofs_0: 0
-614_num_entity_dofs_1: 0
-615_num_entity_dofs_2: 1
-616_tabulate_dofs: 0
-617_tabulate_dofs_0:
-618_tabulate_dofs_1:
-619_tabulate_dofs_2:
-620_tabulate_entity_dofs_0_0:
-621_tabulate_entity_dofs_0_1:
-622_tabulate_entity_dofs_0_2:
-623_tabulate_entity_dofs_1_0:
-624_tabulate_entity_dofs_1_1:
-625_tabulate_entity_dofs_1_2:
-626_tabulate_entity_dofs_2_0: 0
-627_tabulate_coordinates_0: 0.813333 0.626666
-628_num_sub_dof_maps: 0
+601_signature = FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
+602_needs_mesh_entities_0 = 0
+603_needs_mesh_entities_1 = 0
+604_needs_mesh_entities_2 = 1
+605_init_mesh = 0
+606_init_cell = not used by FFC
+607_init_cell_finalize = not used by FFC
+608_global_dimension = 10001
+609_local_dimension = 1
+610_max_local_dimension = 1
+611_geometric_dimension = 2
+612_num_facet_dofs = 0
+613_num_entity_dofs_0 = 0
+614_num_entity_dofs_1 = 0
+615_num_entity_dofs_2 = 1
+616_tabulate_dofs = 0
+617_tabulate_dofs_0 =
+618_tabulate_dofs_1 =
+619_tabulate_dofs_2 =
+620_tabulate_entity_dofs_0_0 =
+621_tabulate_entity_dofs_0_1 =
+622_tabulate_entity_dofs_0_2 =
+623_tabulate_entity_dofs_1_0 =
+624_tabulate_entity_dofs_1_1 =
+625_tabulate_entity_dofs_1_2 =
+626_tabulate_entity_dofs_2_0 = 0
+627_tabulate_coordinates_0 = 0.813333 0.626666
+628_num_sub_dof_maps = 0
 
 Testing dof_map
 ---------------
-629_signature: FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
-630_needs_mesh_entities_0: 0
-631_needs_mesh_entities_1: 0
-632_needs_mesh_entities_2: 1
-633_init_mesh: 0
-634_init_cell: not used by FFC
-635_init_cell_finalize: not used by FFC
-636_global_dimension: 10001
-637_local_dimension: 1
-638_max_local_dimension: 1
-639_geometric_dimension: 2
-640_num_facet_dofs: 0
-641_num_entity_dofs_0: 0
-642_num_entity_dofs_1: 0
-643_num_entity_dofs_2: 1
-644_tabulate_dofs: 0
-645_tabulate_dofs_0:
-646_tabulate_dofs_1:
-647_tabulate_dofs_2:
-648_tabulate_entity_dofs_0_0:
-649_tabulate_entity_dofs_0_1:
-650_tabulate_entity_dofs_0_2:
-651_tabulate_entity_dofs_1_0:
-652_tabulate_entity_dofs_1_1:
-653_tabulate_entity_dofs_1_2:
-654_tabulate_entity_dofs_2_0: 0
-655_tabulate_coordinates_0: 0.813333 0.626666
-656_num_sub_dof_maps: 0
+629_signature = FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0)
+630_needs_mesh_entities_0 = 0
+631_needs_mesh_entities_1 = 0
+632_needs_mesh_entities_2 = 1
+633_init_mesh = 0
+634_init_cell = not used by FFC
+635_init_cell_finalize = not used by FFC
+636_global_dimension = 10001
+637_local_dimension = 1
+638_max_local_dimension = 1
+639_geometric_dimension = 2
+640_num_facet_dofs = 0
+641_num_entity_dofs_0 = 0
+642_num_entity_dofs_1 = 0
+643_num_entity_dofs_2 = 1
+644_tabulate_dofs = 0
+645_tabulate_dofs_0 =
+646_tabulate_dofs_1 =
+647_tabulate_dofs_2 =
+648_tabulate_entity_dofs_0_0 =
+649_tabulate_entity_dofs_0_1 =
+650_tabulate_entity_dofs_0_2 =
+651_tabulate_entity_dofs_1_0 =
+652_tabulate_entity_dofs_1_1 =
+653_tabulate_entity_dofs_1_2 =
+654_tabulate_entity_dofs_2_0 = 0
+655_tabulate_coordinates_0 = 0.813333 0.626666
+656_num_sub_dof_maps = 0
 
 Testing cell_integral
 ---------------------
-tensor_size = 7
-657_tabulate_tensor: 0 0 0 0 0 0 0.00916
+657_tabulate_tensor = 0 0 0 0 0 0 0.00916
