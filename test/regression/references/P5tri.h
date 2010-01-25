@@ -98,8 +98,8 @@ public:
     double n0 = 0;
     double n1 = 0;
     double n2 = 0;
-    double f1 = (1 + y + 2*x )/2;
-    double f2 = (1  - y)/2;
+    double f1 = (1 + y + 2*x)/2;
+    double f2 = (1 - y)/2;
     double f3 = f2*f2;
     
     // Compute basisvalues
@@ -107,37 +107,37 @@ public:
     basisvalues[1] = f1;
     for (unsigned int r = 1; r < 5; r++)
     {
-      idx1 = (1 + r )*(2 + r )/2 ;
-      idx2 = r*(1 + r )/2 ;
-      idx3 = (r -1)*r /2 ;
-      n0 = (1 + 2*r )/(1 + r );
-      basisvalues[idx1] = (basisvalues[idx2]*f1*n0  - basisvalues[idx3]*f3*r/(1 + r ));
+      idx1 = (1 + r)*(2 + r)/2;
+      idx2 = r*(1 + r)/2;
+      idx3 = (r-1)*r/2;
+      n0 = (1 + 2*r)/(1 + r);
+      basisvalues[idx1] = (basisvalues[idx2]*f1*n0 - basisvalues[idx3]*f3*r/(1 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 4; r++)
     {
-      for (unsigned int s = 1; s < (5  - r); s++)
+      for (unsigned int s = 1; s < (5 - r); s++)
       {
-        idx1 = (1 + s + (1 + r + s )*(2 + r + s )/2 );
-        idx2 = (s + (1 + r + s )*(r + s )/2 );
-        idx3 = (s + (r + s -1)*(r + s )/2 -1);
-        n0 = (2 + 2*r + 2*s )*(3 + 2*r + 2*s )/(2*(1 + s )*(2 + s + 2*r ));
-        n1 = (1 + 4*r*r + 4*r )*(2 + 2*r + 2*s )/(2*(1 + 2*r + 2*s )*(1 + s )*(2 + s + 2*r ));
-        n2 = (1 + s + 2*r )*(3 + 2*r + 2*s )*s /((1 + 2*r + 2*s )*(1 + s )*(2 + s + 2*r ));
-        basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*y )  - basisvalues[idx3]*n2);
+        idx1 = (1 + s + (1 + r + s)*(2 + r + s)/2);
+        idx2 = (s + (1 + r + s)*(r + s)/2);
+        idx3 = (s + (r + s-1)*(r + s)/2-1);
+        n0 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
+        n1 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        n2 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*y) - basisvalues[idx3]*n2);
       }// end loop over 's'
     }// end loop over 'r'
     for (unsigned int r = 0; r < 5; r++)
     {
-      idx1 = (1 + (1 + r )*(2 + r )/2 );
-      idx2 = r*(1 + r )/2 ;
-      basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r ) );
+      idx1 = (1 + (1 + r)*(2 + r)/2);
+      idx2 = r*(1 + r)/2;
+      basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 6; r++)
     {
-      for (unsigned int s = 0; s < (6  - r); s++)
+      for (unsigned int s = 0; s < (6 - r); s++)
       {
-        idx1 = (s + (1 + r + s )*(r + s )/2 );
-        basisvalues[idx1] *= std::sqrt((0.5 + r )*(1 + r + s ));
+        idx1 = (s + (1 + r + s)*(r + s)/2);
+        basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
     
@@ -294,8 +294,8 @@ public:
     double n0 = 0;
     double n1 = 0;
     double n2 = 0;
-    double f1 = (1 + y + 2*x )/2;
-    double f2 = (1  - y)/2;
+    double f1 = (1 + y + 2*x)/2;
+    double f2 = (1 - y)/2;
     double f3 = f2*f2;
     
     // Compute basisvalues
@@ -303,37 +303,37 @@ public:
     basisvalues[1] = f1;
     for (unsigned int r = 1; r < 5; r++)
     {
-      idx1 = (1 + r )*(2 + r )/2 ;
-      idx2 = r*(1 + r )/2 ;
-      idx3 = (r -1)*r /2 ;
-      n0 = (1 + 2*r )/(1 + r );
-      basisvalues[idx1] = (basisvalues[idx2]*f1*n0  - basisvalues[idx3]*f3*r/(1 + r ));
+      idx1 = (1 + r)*(2 + r)/2;
+      idx2 = r*(1 + r)/2;
+      idx3 = (r-1)*r/2;
+      n0 = (1 + 2*r)/(1 + r);
+      basisvalues[idx1] = (basisvalues[idx2]*f1*n0 - basisvalues[idx3]*f3*r/(1 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 4; r++)
     {
-      for (unsigned int s = 1; s < (5  - r); s++)
+      for (unsigned int s = 1; s < (5 - r); s++)
       {
-        idx1 = (1 + s + (1 + r + s )*(2 + r + s )/2 );
-        idx2 = (s + (1 + r + s )*(r + s )/2 );
-        idx3 = (s + (r + s -1)*(r + s )/2 -1);
-        n0 = (2 + 2*r + 2*s )*(3 + 2*r + 2*s )/(2*(1 + s )*(2 + s + 2*r ));
-        n1 = (1 + 4*r*r + 4*r )*(2 + 2*r + 2*s )/(2*(1 + 2*r + 2*s )*(1 + s )*(2 + s + 2*r ));
-        n2 = (1 + s + 2*r )*(3 + 2*r + 2*s )*s /((1 + 2*r + 2*s )*(1 + s )*(2 + s + 2*r ));
-        basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*y )  - basisvalues[idx3]*n2);
+        idx1 = (1 + s + (1 + r + s)*(2 + r + s)/2);
+        idx2 = (s + (1 + r + s)*(r + s)/2);
+        idx3 = (s + (r + s-1)*(r + s)/2-1);
+        n0 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
+        n1 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        n2 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*y) - basisvalues[idx3]*n2);
       }// end loop over 's'
     }// end loop over 'r'
     for (unsigned int r = 0; r < 5; r++)
     {
-      idx1 = (1 + (1 + r )*(2 + r )/2 );
-      idx2 = r*(1 + r )/2 ;
-      basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r ) );
+      idx1 = (1 + (1 + r)*(2 + r)/2);
+      idx2 = r*(1 + r)/2;
+      basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 6; r++)
     {
-      for (unsigned int s = 0; s < (6  - r); s++)
+      for (unsigned int s = 0; s < (6 - r); s++)
       {
-        idx1 = (s + (1 + r + s )*(r + s )/2 );
-        basisvalues[idx1] *= std::sqrt((0.5 + r )*(1 + r + s ));
+        idx1 = (s + (1 + r + s)*(r + s)/2);
+        basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
     
@@ -596,152 +596,129 @@ public:
     double y[2];
     
     const double * const * x = c.coordinates;
-    
-    // Evaluate degree of freedom of function
     switch (i)
     {
     case 0:
-      
       y[0] = x[0][0];
       y[1] = x[0][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 1:
-      
       y[0] = x[1][0];
       y[1] = x[1][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 2:
-      
       y[0] = x[2][0];
       y[1] = x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 3:
-      
       y[0] = 0.8*x[1][0] + 0.2*x[2][0];
       y[1] = 0.8*x[1][1] + 0.2*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 4:
-      
       y[0] = 0.6*x[1][0] + 0.4*x[2][0];
       y[1] = 0.6*x[1][1] + 0.4*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 5:
-      
       y[0] = 0.4*x[1][0] + 0.6*x[2][0];
       y[1] = 0.4*x[1][1] + 0.6*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 6:
-      
       y[0] = 0.2*x[1][0] + 0.8*x[2][0];
       y[1] = 0.2*x[1][1] + 0.8*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 7:
-      
       y[0] = 0.8*x[0][0] + 0.2*x[2][0];
       y[1] = 0.8*x[0][1] + 0.2*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 8:
-      
       y[0] = 0.6*x[0][0] + 0.4*x[2][0];
       y[1] = 0.6*x[0][1] + 0.4*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 9:
-      
       y[0] = 0.4*x[0][0] + 0.6*x[2][0];
       y[1] = 0.4*x[0][1] + 0.6*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 10:
-      
       y[0] = 0.2*x[0][0] + 0.8*x[2][0];
       y[1] = 0.2*x[0][1] + 0.8*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 11:
-      
       y[0] = 0.8*x[0][0] + 0.2*x[1][0];
       y[1] = 0.8*x[0][1] + 0.2*x[1][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 12:
-      
       y[0] = 0.6*x[0][0] + 0.4*x[1][0];
       y[1] = 0.6*x[0][1] + 0.4*x[1][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 13:
-      
       y[0] = 0.4*x[0][0] + 0.6*x[1][0];
       y[1] = 0.4*x[0][1] + 0.6*x[1][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 14:
-      
       y[0] = 0.2*x[0][0] + 0.8*x[1][0];
       y[1] = 0.2*x[0][1] + 0.8*x[1][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 15:
-      
       y[0] = 0.6*x[0][0] + 0.2*x[1][0] + 0.2*x[2][0];
       y[1] = 0.6*x[0][1] + 0.2*x[1][1] + 0.2*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 16:
-      
       y[0] = 0.4*x[0][0] + 0.4*x[1][0] + 0.2*x[2][0];
       y[1] = 0.4*x[0][1] + 0.4*x[1][1] + 0.2*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 17:
-      
       y[0] = 0.2*x[0][0] + 0.6*x[1][0] + 0.2*x[2][0];
       y[1] = 0.2*x[0][1] + 0.6*x[1][1] + 0.2*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 18:
-      
       y[0] = 0.4*x[0][0] + 0.2*x[1][0] + 0.4*x[2][0];
       y[1] = 0.4*x[0][1] + 0.2*x[1][1] + 0.4*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 19:
-      
       y[0] = 0.2*x[0][0] + 0.4*x[1][0] + 0.4*x[2][0];
       y[1] = 0.2*x[0][1] + 0.4*x[1][1] + 0.4*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 20:
-      
       y[0] = 0.2*x[0][0] + 0.2*x[1][0] + 0.6*x[2][0];
       y[1] = 0.2*x[0][1] + 0.2*x[1][1] + 0.6*x[2][1];
       f.evaluate(vals, y, c);
@@ -764,109 +741,86 @@ public:
     double y[2];
     
     const double * const * x = c.coordinates;
-    
-    // Evaluate all degrees of freedom
-    
     y[0] = x[0][0];
     y[1] = x[0][1];
     f.evaluate(vals, y, c);
     values[0] = vals[0];
-    
     y[0] = x[1][0];
     y[1] = x[1][1];
     f.evaluate(vals, y, c);
     values[1] = vals[0];
-    
     y[0] = x[2][0];
     y[1] = x[2][1];
     f.evaluate(vals, y, c);
     values[2] = vals[0];
-    
     y[0] = 0.8*x[1][0] + 0.2*x[2][0];
     y[1] = 0.8*x[1][1] + 0.2*x[2][1];
     f.evaluate(vals, y, c);
     values[3] = vals[0];
-    
     y[0] = 0.6*x[1][0] + 0.4*x[2][0];
     y[1] = 0.6*x[1][1] + 0.4*x[2][1];
     f.evaluate(vals, y, c);
     values[4] = vals[0];
-    
     y[0] = 0.4*x[1][0] + 0.6*x[2][0];
     y[1] = 0.4*x[1][1] + 0.6*x[2][1];
     f.evaluate(vals, y, c);
     values[5] = vals[0];
-    
     y[0] = 0.2*x[1][0] + 0.8*x[2][0];
     y[1] = 0.2*x[1][1] + 0.8*x[2][1];
     f.evaluate(vals, y, c);
     values[6] = vals[0];
-    
     y[0] = 0.8*x[0][0] + 0.2*x[2][0];
     y[1] = 0.8*x[0][1] + 0.2*x[2][1];
     f.evaluate(vals, y, c);
     values[7] = vals[0];
-    
     y[0] = 0.6*x[0][0] + 0.4*x[2][0];
     y[1] = 0.6*x[0][1] + 0.4*x[2][1];
     f.evaluate(vals, y, c);
     values[8] = vals[0];
-    
     y[0] = 0.4*x[0][0] + 0.6*x[2][0];
     y[1] = 0.4*x[0][1] + 0.6*x[2][1];
     f.evaluate(vals, y, c);
     values[9] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.8*x[2][0];
     y[1] = 0.2*x[0][1] + 0.8*x[2][1];
     f.evaluate(vals, y, c);
     values[10] = vals[0];
-    
     y[0] = 0.8*x[0][0] + 0.2*x[1][0];
     y[1] = 0.8*x[0][1] + 0.2*x[1][1];
     f.evaluate(vals, y, c);
     values[11] = vals[0];
-    
     y[0] = 0.6*x[0][0] + 0.4*x[1][0];
     y[1] = 0.6*x[0][1] + 0.4*x[1][1];
     f.evaluate(vals, y, c);
     values[12] = vals[0];
-    
     y[0] = 0.4*x[0][0] + 0.6*x[1][0];
     y[1] = 0.4*x[0][1] + 0.6*x[1][1];
     f.evaluate(vals, y, c);
     values[13] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.8*x[1][0];
     y[1] = 0.2*x[0][1] + 0.8*x[1][1];
     f.evaluate(vals, y, c);
     values[14] = vals[0];
-    
     y[0] = 0.6*x[0][0] + 0.2*x[1][0] + 0.2*x[2][0];
     y[1] = 0.6*x[0][1] + 0.2*x[1][1] + 0.2*x[2][1];
     f.evaluate(vals, y, c);
     values[15] = vals[0];
-    
     y[0] = 0.4*x[0][0] + 0.4*x[1][0] + 0.2*x[2][0];
     y[1] = 0.4*x[0][1] + 0.4*x[1][1] + 0.2*x[2][1];
     f.evaluate(vals, y, c);
     values[16] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.6*x[1][0] + 0.2*x[2][0];
     y[1] = 0.2*x[0][1] + 0.6*x[1][1] + 0.2*x[2][1];
     f.evaluate(vals, y, c);
     values[17] = vals[0];
-    
     y[0] = 0.4*x[0][0] + 0.2*x[1][0] + 0.4*x[2][0];
     y[1] = 0.4*x[0][1] + 0.2*x[1][1] + 0.4*x[2][1];
     f.evaluate(vals, y, c);
     values[18] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.4*x[1][0] + 0.4*x[2][0];
     y[1] = 0.2*x[0][1] + 0.4*x[1][1] + 0.4*x[2][1];
     f.evaluate(vals, y, c);
     values[19] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.2*x[1][0] + 0.6*x[2][0];
     y[1] = 0.2*x[0][1] + 0.2*x[1][1] + 0.6*x[2][1];
     f.evaluate(vals, y, c);
@@ -1020,27 +974,32 @@ public:
                              const ufc::mesh& m,
                              const ufc::cell& c) const
   {
-    dofs[0] = c.entity_indices[0][0];
-    dofs[1] = c.entity_indices[0][1];
-    dofs[2] = c.entity_indices[0][2];
-    dofs[3] = 4*c.entity_indices[1][0];
-    dofs[4] = 4*c.entity_indices[1][0] + 1;
-    dofs[5] = 4*c.entity_indices[1][0] + 2;
-    dofs[6] = 4*c.entity_indices[1][0] + 3;
-    dofs[7] = 4*c.entity_indices[1][1];
-    dofs[8] = 4*c.entity_indices[1][1] + 1;
-    dofs[9] = 4*c.entity_indices[1][1] + 2;
-    dofs[10] = 4*c.entity_indices[1][1] + 3;
-    dofs[11] = 4*c.entity_indices[1][2];
-    dofs[12] = 4*c.entity_indices[1][2] + 1;
-    dofs[13] = 4*c.entity_indices[1][2] + 2;
-    dofs[14] = 4*c.entity_indices[1][2] + 3;
-    dofs[15] = 6*c.entity_indices[2][0];
-    dofs[16] = 6*c.entity_indices[2][0] + 1;
-    dofs[17] = 6*c.entity_indices[2][0] + 2;
-    dofs[18] = 6*c.entity_indices[2][0] + 3;
-    dofs[19] = 6*c.entity_indices[2][0] + 4;
-    dofs[20] = 6*c.entity_indices[2][0] + 5;
+    unsigned int offset = 0;
+    
+    dofs[0] = offset + c.entity_indices[0][0];
+    dofs[1] = offset + c.entity_indices[0][1];
+    dofs[2] = offset + c.entity_indices[0][2];
+    offset += m.num_entities[0];
+    dofs[3] = offset + 4*c.entity_indices[1][0];
+    dofs[4] = offset + 4*c.entity_indices[1][0] + 1;
+    dofs[5] = offset + 4*c.entity_indices[1][0] + 2;
+    dofs[6] = offset + 4*c.entity_indices[1][0] + 3;
+    dofs[7] = offset + 4*c.entity_indices[1][1];
+    dofs[8] = offset + 4*c.entity_indices[1][1] + 1;
+    dofs[9] = offset + 4*c.entity_indices[1][1] + 2;
+    dofs[10] = offset + 4*c.entity_indices[1][1] + 3;
+    dofs[11] = offset + 4*c.entity_indices[1][2];
+    dofs[12] = offset + 4*c.entity_indices[1][2] + 1;
+    dofs[13] = offset + 4*c.entity_indices[1][2] + 2;
+    dofs[14] = offset + 4*c.entity_indices[1][2] + 3;
+    offset += 4*m.num_entities[1];
+    dofs[15] = offset + 6*c.entity_indices[2][0];
+    dofs[16] = offset + 6*c.entity_indices[2][0] + 1;
+    dofs[17] = offset + 6*c.entity_indices[2][0] + 2;
+    dofs[18] = offset + 6*c.entity_indices[2][0] + 3;
+    dofs[19] = offset + 6*c.entity_indices[2][0] + 4;
+    dofs[20] = offset + 6*c.entity_indices[2][0] + 5;
+    offset += 6*m.num_entities[2];
   }
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs

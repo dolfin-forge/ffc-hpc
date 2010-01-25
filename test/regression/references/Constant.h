@@ -94,23 +94,23 @@ public:
     // Declare helper variables
     unsigned int idx1 = 0;
     unsigned int idx2 = 0;
-    double f1 = (1 + y + 2*x )/2;
+    double f1 = (1 + y + 2*x)/2;
     
     // Compute basisvalues
     basisvalues[0] = 1;
     basisvalues[1] = f1;
     for (unsigned int r = 0; r < 1; r++)
     {
-      idx1 = (1 + (1 + r )*(2 + r )/2 );
-      idx2 = r*(1 + r )/2 ;
-      basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r ) );
+      idx1 = (1 + (1 + r)*(2 + r)/2);
+      idx2 = r*(1 + r)/2;
+      basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 2; r++)
     {
-      for (unsigned int s = 0; s < (2  - r); s++)
+      for (unsigned int s = 0; s < (2 - r); s++)
       {
-        idx1 = (s + (1 + r + s )*(r + s )/2 );
-        basisvalues[idx1] *= std::sqrt((0.5 + r )*(1 + r + s ));
+        idx1 = (s + (1 + r + s)*(r + s)/2);
+        basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
     
@@ -245,23 +245,23 @@ public:
     // Declare helper variables
     unsigned int idx1 = 0;
     unsigned int idx2 = 0;
-    double f1 = (1 + y + 2*x )/2;
+    double f1 = (1 + y + 2*x)/2;
     
     // Compute basisvalues
     basisvalues[0] = 1;
     basisvalues[1] = f1;
     for (unsigned int r = 0; r < 1; r++)
     {
-      idx1 = (1 + (1 + r )*(2 + r )/2 );
-      idx2 = r*(1 + r )/2 ;
-      basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r ) );
+      idx1 = (1 + (1 + r)*(2 + r)/2);
+      idx2 = r*(1 + r)/2;
+      basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 2; r++)
     {
-      for (unsigned int s = 0; s < (2  - r); s++)
+      for (unsigned int s = 0; s < (2 - r); s++)
       {
-        idx1 = (s + (1 + r + s )*(r + s )/2 );
-        basisvalues[idx1] *= std::sqrt((0.5 + r )*(1 + r + s ));
+        idx1 = (s + (1 + r + s)*(r + s)/2);
+        basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
     
@@ -434,26 +434,21 @@ public:
     double y[2];
     
     const double * const * x = c.coordinates;
-    
-    // Evaluate degree of freedom of function
     switch (i)
     {
     case 0:
-      
       y[0] = x[0][0];
       y[1] = x[0][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 1:
-      
       y[0] = x[1][0];
       y[1] = x[1][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 2:
-      
       y[0] = x[2][0];
       y[1] = x[2][1];
       f.evaluate(vals, y, c);
@@ -476,19 +471,14 @@ public:
     double y[2];
     
     const double * const * x = c.coordinates;
-    
-    // Evaluate all degrees of freedom
-    
     y[0] = x[0][0];
     y[1] = x[0][1];
     f.evaluate(vals, y, c);
     values[0] = vals[0];
-    
     y[0] = x[1][0];
     y[1] = x[1][1];
     f.evaluate(vals, y, c);
     values[1] = vals[0];
-    
     y[0] = x[2][0];
     y[1] = x[2][1];
     f.evaluate(vals, y, c);
@@ -838,7 +828,7 @@ public:
                                               const ufc::cell& c) const
   {
     // Element is constant, calling evaluate_basis_derivatives.
-    evaluate_basis_derivatives(0, values, coordinates, c);
+    evaluate_basis_derivatives(0, n, values, coordinates, c);
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -853,9 +843,6 @@ public:
     double y[2];
     
     const double * const * x = c.coordinates;
-    
-    // Evaluate degree of freedom of function
-    
     y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
     y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
     f.evaluate(vals, y, c);
@@ -874,9 +861,6 @@ public:
     double y[2];
     
     const double * const * x = c.coordinates;
-    
-    // Evaluate all degrees of freedom
-    
     y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
     y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
     f.evaluate(vals, y, c);
@@ -1001,8 +985,8 @@ public:
     double n0 = 0;
     double n1 = 0;
     double n2 = 0;
-    double f1 = (1 + y + 2*x )/2;
-    double f2 = (1  - y)/2;
+    double f1 = (1 + y + 2*x)/2;
+    double f2 = (1 - y)/2;
     double f3 = f2*f2;
     
       // Compute basisvalues
@@ -1172,8 +1156,8 @@ public:
     double n0 = 0;
     double n1 = 0;
     double n2 = 0;
-    double f1 = (1 + y + 2*x )/2;
-    double f2 = (1  - y)/2;
+    double f1 = (1 + y + 2*x)/2;
+    double f2 = (1 - y)/2;
     double f3 = f2*f2;
     
       // Compute basisvalues
@@ -1466,23 +1450,19 @@ public:
     double y[2];
     
     const double * const * x = c.coordinates;
-    
-    // Evaluate degree of freedom of function
     switch (i)
     {
     case 0:
-      
       y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
       y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
     case 1:
-      
       y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
       y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
       f.evaluate(vals, y, c);
-      return vals[0];
+      return vals[1];
       break;
     }
     
@@ -1501,18 +1481,14 @@ public:
     double y[2];
     
     const double * const * x = c.coordinates;
-    
-    // Evaluate all degrees of freedom
-    
     y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
     y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
     f.evaluate(vals, y, c);
     values[0] = vals[0];
-    
     y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
     y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
     f.evaluate(vals, y, c);
-    values[1] = vals[0];
+    values[1] = vals[1];
   }
 
   /// Interpolate vertex values from dof values

@@ -125,10 +125,10 @@ public:
     double n0 = 0;
     double n1 = 0;
     double n2 = 0;
-    double f1 = 0.5*(2 + y + z + 2*x );
-    double f2 = 0.25*(y + z )*(y + z );
-    double f3 = 0.5*(1 + z + 2*y );
-    double f4 = 0.5*(1  - z);
+    double f1 = 0.5*(2 + y + z + 2*x);
+    double f2 = 0.25*(y + z)*(y + z);
+    double f3 = 0.5*(1 + z + 2*y);
+    double f4 = 0.5*(1 - z);
     double f5 = f4*f4;
     
     // Compute basisvalues
@@ -136,63 +136,63 @@ public:
     basisvalues[1] = f1;
     for (unsigned int r = 1; r < 5; r++)
     {
-      idx1 = (1 + r )*(2 + r )*(3 + r )/6 ;
-      idx2 = r*(1 + r )*(2 + r )/6 ;
-      idx3 = (r -1)*r *(1 + r )/6 ;
-      basisvalues[idx1] = (basisvalues[idx2]*f1*(1 + 2*r )/(1 + r )  - basisvalues[idx3]*f2*r/(1 + r ));
+      idx1 = (1 + r)*(2 + r)*(3 + r)/6;
+      idx2 = r*(1 + r)*(2 + r)/6;
+      idx3 = (r-1)*r*(1 + r)/6;
+      basisvalues[idx1] = (basisvalues[idx2]*f1*(1 + 2*r)/(1 + r) - basisvalues[idx3]*f2*r/(1 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 4; r++)
     {
-      for (unsigned int s = 1; s < (5  - r); s++)
+      for (unsigned int s = 1; s < (5 - r); s++)
       {
-        idx1 = ((1 + r + s )*(2 + r + s )*(3 + r + s )/6 + (1 + s )*(2 + s )*(2 + s )/2 );
-        idx2 = ((1 + r + s )*(r + s )*(2 + r + s )/6 + s*(1 + s )*(1 + s )/2 );
-        idx3 = ((r + s -1)*(r + s )*(1 + r + s )/6 + (s -1)*s *s /2 );
-        n0 = (2 + 2*r + 2*s )*(3 + 2*r + 2*s )/(2*(1 + s )*(2 + s + 2*r ));
-        n1 = (1 + 4*r*r + 4*r )*(2 + 2*r + 2*s )/(2*(1 + 2*r + 2*s )*(1 + s )*(2 + s + 2*r ));
-        n2 = (1 + s + 2*r )*(3 + 2*r + 2*s )*s /((1 + 2*r + 2*s )*(1 + s )*(2 + s + 2*r ));
-        basisvalues[idx1] = (basisvalues[idx2]*(f3*n0 + f4*n1 )  - basisvalues[idx3]*f5*n2);
+        idx1 = ((1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
+        idx2 = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
+        idx3 = ((r + s-1)*(r + s)*(1 + r + s)/6 + (s-1)*s*s/2);
+        n0 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
+        n1 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        n2 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        basisvalues[idx1] = (basisvalues[idx2]*(f3*n0 + f4*n1) - basisvalues[idx3]*f5*n2);
       }// end loop over 's'
     }// end loop over 'r'
     for (unsigned int r = 0; r < 4; r++)
     {
-      for (unsigned int s = 0; s < (4  - r); s++)
+      for (unsigned int s = 0; s < (4 - r); s++)
       {
-        for (unsigned int t = 1; t < (5  - r - s); t++)
+        for (unsigned int t = 1; t < (5 - r - s); t++)
         {
-          idx1 = (1 + t + (1 + r + s + t )*(2 + r + s + t )*(3 + r + s + t )/6 + (1 + s + t )*(2 + s + t )*(2 + s + t )/2 );
-          idx2 = (t + (1 + r + s + t )*(r + s + t )*(2 + r + s + t )/6 + (1 + s + t )*(s + t )*(1 + s + t )/2 );
-          idx3 = (t + (r + s + t -1)*(r + s + t )*(1 + r + s + t )/6 + (s + t -1)*(s + t )*(s + t )/2 -1);
-          n0 = (1 + 2*r + 2*s + 2*t )*(2 + 2*r + 2*s + 2*t )/(2*(1 + t + 2*r + 2*s )*(1 + t ));
-          n1 = (1 + 2*r + 2*s + 2*t )*(4*r*r + 4*s*s + 8*r*s )/(2*(1 + t + 2*r + 2*s )*(1 + t )*(2*r + 2*s + 2*t ));
-          n2 = (2 + 2*r + 2*s + 2*t )*(t + 2*r + 2*s )*t /((1 + t + 2*r + 2*s )*(1 + t )*(2*r + 2*s + 2*t ));
-          basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*z )  - basisvalues[idx3]*n2);
+          idx1 = (1 + t + (1 + r + s + t)*(2 + r + s + t)*(3 + r + s + t)/6 + (1 + s + t)*(2 + s + t)*(2 + s + t)/2);
+          idx2 = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
+          idx3 = (t + (r + s + t-1)*(r + s + t)*(1 + r + s + t)/6 + (s + t-1)*(s + t)*(s + t)/2-1);
+          n0 = (1 + 2*r + 2*s + 2*t)*(2 + 2*r + 2*s + 2*t)/(2*(1 + t + 2*r + 2*s)*(1 + t));
+          n1 = (1 + 2*r + 2*s + 2*t)*(4*r*r + 4*s*s + 8*r*s)/(2*(1 + t + 2*r + 2*s)*(1 + t)*(2*r + 2*s + 2*t));
+          n2 = (2 + 2*r + 2*s + 2*t)*(t + 2*r + 2*s)*t/((1 + t + 2*r + 2*s)*(1 + t)*(2*r + 2*s + 2*t));
+          basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*z) - basisvalues[idx3]*n2);
         }// end loop over 't'
       }// end loop over 's'
     }// end loop over 'r'
     for (unsigned int r = 0; r < 5; r++)
     {
-      idx1 = (2*1 + (1 + r )*(2 + r )*(3 + r )/6 );
-      idx2 = r*(1 + r )*(2 + r )/6 ;
-      basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y ) + (2 + z + 3*y )/2 );
+      idx1 = (2*1 + (1 + r)*(2 + r)*(3 + r)/6);
+      idx2 = r*(1 + r)*(2 + r)/6;
+      basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y) + (2 + z + 3*y)/2);
     }// end loop over 'r'
     for (unsigned int r = 0; r < 5; r++)
     {
-      for (unsigned int s = 0; s < (5  - r); s++)
+      for (unsigned int s = 0; s < (5 - r); s++)
       {
-        idx1 = (1 + (1 + r + s )*(2 + r + s )*(3 + r + s )/6 + (1 + s )*(2 + s )*(2 + s )/2 );
-        idx2 = ((1 + r + s )*(r + s )*(2 + r + s )/6 + s*(1 + s )*(1 + s )/2 );
-        basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s ) );
+        idx1 = (1 + (1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
+        idx2 = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
+        basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
     for (unsigned int r = 0; r < 6; r++)
     {
-      for (unsigned int s = 0; s < (6  - r); s++)
+      for (unsigned int s = 0; s < (6 - r); s++)
       {
-        for (unsigned int t = 0; t < (6  - r - s); t++)
+        for (unsigned int t = 0; t < (6 - r - s); t++)
         {
-          idx1 = (t + (1 + r + s + t )*(r + s + t )*(2 + r + s + t )/6 + (1 + s + t )*(s + t )*(1 + s + t )/2 );
-          basisvalues[idx1] *= std::sqrt((0.5 + r )*(1 + r + s )*(1.5 + r + s + t ));
+          idx1 = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
+          basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s)*(1.5 + r + s + t));
         }// end loop over 't'
       }// end loop over 's'
     }// end loop over 'r'
@@ -412,10 +412,10 @@ public:
     double n0 = 0;
     double n1 = 0;
     double n2 = 0;
-    double f1 = 0.5*(2 + y + z + 2*x );
-    double f2 = 0.25*(y + z )*(y + z );
-    double f3 = 0.5*(1 + z + 2*y );
-    double f4 = 0.5*(1  - z);
+    double f1 = 0.5*(2 + y + z + 2*x);
+    double f2 = 0.25*(y + z)*(y + z);
+    double f3 = 0.5*(1 + z + 2*y);
+    double f4 = 0.5*(1 - z);
     double f5 = f4*f4;
     
     // Compute basisvalues
@@ -423,63 +423,63 @@ public:
     basisvalues[1] = f1;
     for (unsigned int r = 1; r < 5; r++)
     {
-      idx1 = (1 + r )*(2 + r )*(3 + r )/6 ;
-      idx2 = r*(1 + r )*(2 + r )/6 ;
-      idx3 = (r -1)*r *(1 + r )/6 ;
-      basisvalues[idx1] = (basisvalues[idx2]*f1*(1 + 2*r )/(1 + r )  - basisvalues[idx3]*f2*r/(1 + r ));
+      idx1 = (1 + r)*(2 + r)*(3 + r)/6;
+      idx2 = r*(1 + r)*(2 + r)/6;
+      idx3 = (r-1)*r*(1 + r)/6;
+      basisvalues[idx1] = (basisvalues[idx2]*f1*(1 + 2*r)/(1 + r) - basisvalues[idx3]*f2*r/(1 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 4; r++)
     {
-      for (unsigned int s = 1; s < (5  - r); s++)
+      for (unsigned int s = 1; s < (5 - r); s++)
       {
-        idx1 = ((1 + r + s )*(2 + r + s )*(3 + r + s )/6 + (1 + s )*(2 + s )*(2 + s )/2 );
-        idx2 = ((1 + r + s )*(r + s )*(2 + r + s )/6 + s*(1 + s )*(1 + s )/2 );
-        idx3 = ((r + s -1)*(r + s )*(1 + r + s )/6 + (s -1)*s *s /2 );
-        n0 = (2 + 2*r + 2*s )*(3 + 2*r + 2*s )/(2*(1 + s )*(2 + s + 2*r ));
-        n1 = (1 + 4*r*r + 4*r )*(2 + 2*r + 2*s )/(2*(1 + 2*r + 2*s )*(1 + s )*(2 + s + 2*r ));
-        n2 = (1 + s + 2*r )*(3 + 2*r + 2*s )*s /((1 + 2*r + 2*s )*(1 + s )*(2 + s + 2*r ));
-        basisvalues[idx1] = (basisvalues[idx2]*(f3*n0 + f4*n1 )  - basisvalues[idx3]*f5*n2);
+        idx1 = ((1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
+        idx2 = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
+        idx3 = ((r + s-1)*(r + s)*(1 + r + s)/6 + (s-1)*s*s/2);
+        n0 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
+        n1 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        n2 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        basisvalues[idx1] = (basisvalues[idx2]*(f3*n0 + f4*n1) - basisvalues[idx3]*f5*n2);
       }// end loop over 's'
     }// end loop over 'r'
     for (unsigned int r = 0; r < 4; r++)
     {
-      for (unsigned int s = 0; s < (4  - r); s++)
+      for (unsigned int s = 0; s < (4 - r); s++)
       {
-        for (unsigned int t = 1; t < (5  - r - s); t++)
+        for (unsigned int t = 1; t < (5 - r - s); t++)
         {
-          idx1 = (1 + t + (1 + r + s + t )*(2 + r + s + t )*(3 + r + s + t )/6 + (1 + s + t )*(2 + s + t )*(2 + s + t )/2 );
-          idx2 = (t + (1 + r + s + t )*(r + s + t )*(2 + r + s + t )/6 + (1 + s + t )*(s + t )*(1 + s + t )/2 );
-          idx3 = (t + (r + s + t -1)*(r + s + t )*(1 + r + s + t )/6 + (s + t -1)*(s + t )*(s + t )/2 -1);
-          n0 = (1 + 2*r + 2*s + 2*t )*(2 + 2*r + 2*s + 2*t )/(2*(1 + t + 2*r + 2*s )*(1 + t ));
-          n1 = (1 + 2*r + 2*s + 2*t )*(4*r*r + 4*s*s + 8*r*s )/(2*(1 + t + 2*r + 2*s )*(1 + t )*(2*r + 2*s + 2*t ));
-          n2 = (2 + 2*r + 2*s + 2*t )*(t + 2*r + 2*s )*t /((1 + t + 2*r + 2*s )*(1 + t )*(2*r + 2*s + 2*t ));
-          basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*z )  - basisvalues[idx3]*n2);
+          idx1 = (1 + t + (1 + r + s + t)*(2 + r + s + t)*(3 + r + s + t)/6 + (1 + s + t)*(2 + s + t)*(2 + s + t)/2);
+          idx2 = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
+          idx3 = (t + (r + s + t-1)*(r + s + t)*(1 + r + s + t)/6 + (s + t-1)*(s + t)*(s + t)/2-1);
+          n0 = (1 + 2*r + 2*s + 2*t)*(2 + 2*r + 2*s + 2*t)/(2*(1 + t + 2*r + 2*s)*(1 + t));
+          n1 = (1 + 2*r + 2*s + 2*t)*(4*r*r + 4*s*s + 8*r*s)/(2*(1 + t + 2*r + 2*s)*(1 + t)*(2*r + 2*s + 2*t));
+          n2 = (2 + 2*r + 2*s + 2*t)*(t + 2*r + 2*s)*t/((1 + t + 2*r + 2*s)*(1 + t)*(2*r + 2*s + 2*t));
+          basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*z) - basisvalues[idx3]*n2);
         }// end loop over 't'
       }// end loop over 's'
     }// end loop over 'r'
     for (unsigned int r = 0; r < 5; r++)
     {
-      idx1 = (2*1 + (1 + r )*(2 + r )*(3 + r )/6 );
-      idx2 = r*(1 + r )*(2 + r )/6 ;
-      basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y ) + (2 + z + 3*y )/2 );
+      idx1 = (2*1 + (1 + r)*(2 + r)*(3 + r)/6);
+      idx2 = r*(1 + r)*(2 + r)/6;
+      basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y) + (2 + z + 3*y)/2);
     }// end loop over 'r'
     for (unsigned int r = 0; r < 5; r++)
     {
-      for (unsigned int s = 0; s < (5  - r); s++)
+      for (unsigned int s = 0; s < (5 - r); s++)
       {
-        idx1 = (1 + (1 + r + s )*(2 + r + s )*(3 + r + s )/6 + (1 + s )*(2 + s )*(2 + s )/2 );
-        idx2 = ((1 + r + s )*(r + s )*(2 + r + s )/6 + s*(1 + s )*(1 + s )/2 );
-        basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s ) );
+        idx1 = (1 + (1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
+        idx2 = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
+        basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
     for (unsigned int r = 0; r < 6; r++)
     {
-      for (unsigned int s = 0; s < (6  - r); s++)
+      for (unsigned int s = 0; s < (6 - r); s++)
       {
-        for (unsigned int t = 0; t < (6  - r - s); t++)
+        for (unsigned int t = 0; t < (6 - r - s); t++)
         {
-          idx1 = (t + (1 + r + s + t )*(r + s + t )*(2 + r + s + t )/6 + (1 + s + t )*(s + t )*(1 + s + t )/2 );
-          basisvalues[idx1] *= std::sqrt((0.5 + r )*(1 + r + s )*(1.5 + r + s + t ));
+          idx1 = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
+          basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s)*(1.5 + r + s + t));
         }// end loop over 't'
       }// end loop over 's'
     }// end loop over 'r'
@@ -989,12 +989,9 @@ public:
     double y[3];
     
     const double * const * x = c.coordinates;
-    
-    // Evaluate degree of freedom of function
     switch (i)
     {
     case 0:
-      
       y[0] = x[0][0];
       y[1] = x[0][1];
       y[2] = x[0][2];
@@ -1002,7 +999,6 @@ public:
       return vals[0];
       break;
     case 1:
-      
       y[0] = x[1][0];
       y[1] = x[1][1];
       y[2] = x[1][2];
@@ -1010,7 +1006,6 @@ public:
       return vals[0];
       break;
     case 2:
-      
       y[0] = x[2][0];
       y[1] = x[2][1];
       y[2] = x[2][2];
@@ -1018,7 +1013,6 @@ public:
       return vals[0];
       break;
     case 3:
-      
       y[0] = x[3][0];
       y[1] = x[3][1];
       y[2] = x[3][2];
@@ -1026,7 +1020,6 @@ public:
       return vals[0];
       break;
     case 4:
-      
       y[0] = 0.8*x[2][0] + 0.2*x[3][0];
       y[1] = 0.8*x[2][1] + 0.2*x[3][1];
       y[2] = 0.8*x[2][2] + 0.2*x[3][2];
@@ -1034,7 +1027,6 @@ public:
       return vals[0];
       break;
     case 5:
-      
       y[0] = 0.6*x[2][0] + 0.4*x[3][0];
       y[1] = 0.6*x[2][1] + 0.4*x[3][1];
       y[2] = 0.6*x[2][2] + 0.4*x[3][2];
@@ -1042,7 +1034,6 @@ public:
       return vals[0];
       break;
     case 6:
-      
       y[0] = 0.4*x[2][0] + 0.6*x[3][0];
       y[1] = 0.4*x[2][1] + 0.6*x[3][1];
       y[2] = 0.4*x[2][2] + 0.6*x[3][2];
@@ -1050,7 +1041,6 @@ public:
       return vals[0];
       break;
     case 7:
-      
       y[0] = 0.2*x[2][0] + 0.8*x[3][0];
       y[1] = 0.2*x[2][1] + 0.8*x[3][1];
       y[2] = 0.2*x[2][2] + 0.8*x[3][2];
@@ -1058,7 +1048,6 @@ public:
       return vals[0];
       break;
     case 8:
-      
       y[0] = 0.8*x[1][0] + 0.2*x[3][0];
       y[1] = 0.8*x[1][1] + 0.2*x[3][1];
       y[2] = 0.8*x[1][2] + 0.2*x[3][2];
@@ -1066,7 +1055,6 @@ public:
       return vals[0];
       break;
     case 9:
-      
       y[0] = 0.6*x[1][0] + 0.4*x[3][0];
       y[1] = 0.6*x[1][1] + 0.4*x[3][1];
       y[2] = 0.6*x[1][2] + 0.4*x[3][2];
@@ -1074,7 +1062,6 @@ public:
       return vals[0];
       break;
     case 10:
-      
       y[0] = 0.4*x[1][0] + 0.6*x[3][0];
       y[1] = 0.4*x[1][1] + 0.6*x[3][1];
       y[2] = 0.4*x[1][2] + 0.6*x[3][2];
@@ -1082,7 +1069,6 @@ public:
       return vals[0];
       break;
     case 11:
-      
       y[0] = 0.2*x[1][0] + 0.8*x[3][0];
       y[1] = 0.2*x[1][1] + 0.8*x[3][1];
       y[2] = 0.2*x[1][2] + 0.8*x[3][2];
@@ -1090,7 +1076,6 @@ public:
       return vals[0];
       break;
     case 12:
-      
       y[0] = 0.8*x[1][0] + 0.2*x[2][0];
       y[1] = 0.8*x[1][1] + 0.2*x[2][1];
       y[2] = 0.8*x[1][2] + 0.2*x[2][2];
@@ -1098,7 +1083,6 @@ public:
       return vals[0];
       break;
     case 13:
-      
       y[0] = 0.6*x[1][0] + 0.4*x[2][0];
       y[1] = 0.6*x[1][1] + 0.4*x[2][1];
       y[2] = 0.6*x[1][2] + 0.4*x[2][2];
@@ -1106,7 +1090,6 @@ public:
       return vals[0];
       break;
     case 14:
-      
       y[0] = 0.4*x[1][0] + 0.6*x[2][0];
       y[1] = 0.4*x[1][1] + 0.6*x[2][1];
       y[2] = 0.4*x[1][2] + 0.6*x[2][2];
@@ -1114,7 +1097,6 @@ public:
       return vals[0];
       break;
     case 15:
-      
       y[0] = 0.2*x[1][0] + 0.8*x[2][0];
       y[1] = 0.2*x[1][1] + 0.8*x[2][1];
       y[2] = 0.2*x[1][2] + 0.8*x[2][2];
@@ -1122,7 +1104,6 @@ public:
       return vals[0];
       break;
     case 16:
-      
       y[0] = 0.8*x[0][0] + 0.2*x[3][0];
       y[1] = 0.8*x[0][1] + 0.2*x[3][1];
       y[2] = 0.8*x[0][2] + 0.2*x[3][2];
@@ -1130,7 +1111,6 @@ public:
       return vals[0];
       break;
     case 17:
-      
       y[0] = 0.6*x[0][0] + 0.4*x[3][0];
       y[1] = 0.6*x[0][1] + 0.4*x[3][1];
       y[2] = 0.6*x[0][2] + 0.4*x[3][2];
@@ -1138,7 +1118,6 @@ public:
       return vals[0];
       break;
     case 18:
-      
       y[0] = 0.4*x[0][0] + 0.6*x[3][0];
       y[1] = 0.4*x[0][1] + 0.6*x[3][1];
       y[2] = 0.4*x[0][2] + 0.6*x[3][2];
@@ -1146,7 +1125,6 @@ public:
       return vals[0];
       break;
     case 19:
-      
       y[0] = 0.2*x[0][0] + 0.8*x[3][0];
       y[1] = 0.2*x[0][1] + 0.8*x[3][1];
       y[2] = 0.2*x[0][2] + 0.8*x[3][2];
@@ -1154,7 +1132,6 @@ public:
       return vals[0];
       break;
     case 20:
-      
       y[0] = 0.8*x[0][0] + 0.2*x[2][0];
       y[1] = 0.8*x[0][1] + 0.2*x[2][1];
       y[2] = 0.8*x[0][2] + 0.2*x[2][2];
@@ -1162,7 +1139,6 @@ public:
       return vals[0];
       break;
     case 21:
-      
       y[0] = 0.6*x[0][0] + 0.4*x[2][0];
       y[1] = 0.6*x[0][1] + 0.4*x[2][1];
       y[2] = 0.6*x[0][2] + 0.4*x[2][2];
@@ -1170,7 +1146,6 @@ public:
       return vals[0];
       break;
     case 22:
-      
       y[0] = 0.4*x[0][0] + 0.6*x[2][0];
       y[1] = 0.4*x[0][1] + 0.6*x[2][1];
       y[2] = 0.4*x[0][2] + 0.6*x[2][2];
@@ -1178,7 +1153,6 @@ public:
       return vals[0];
       break;
     case 23:
-      
       y[0] = 0.2*x[0][0] + 0.8*x[2][0];
       y[1] = 0.2*x[0][1] + 0.8*x[2][1];
       y[2] = 0.2*x[0][2] + 0.8*x[2][2];
@@ -1186,7 +1160,6 @@ public:
       return vals[0];
       break;
     case 24:
-      
       y[0] = 0.8*x[0][0] + 0.2*x[1][0];
       y[1] = 0.8*x[0][1] + 0.2*x[1][1];
       y[2] = 0.8*x[0][2] + 0.2*x[1][2];
@@ -1194,7 +1167,6 @@ public:
       return vals[0];
       break;
     case 25:
-      
       y[0] = 0.6*x[0][0] + 0.4*x[1][0];
       y[1] = 0.6*x[0][1] + 0.4*x[1][1];
       y[2] = 0.6*x[0][2] + 0.4*x[1][2];
@@ -1202,7 +1174,6 @@ public:
       return vals[0];
       break;
     case 26:
-      
       y[0] = 0.4*x[0][0] + 0.6*x[1][0];
       y[1] = 0.4*x[0][1] + 0.6*x[1][1];
       y[2] = 0.4*x[0][2] + 0.6*x[1][2];
@@ -1210,7 +1181,6 @@ public:
       return vals[0];
       break;
     case 27:
-      
       y[0] = 0.2*x[0][0] + 0.8*x[1][0];
       y[1] = 0.2*x[0][1] + 0.8*x[1][1];
       y[2] = 0.2*x[0][2] + 0.8*x[1][2];
@@ -1218,7 +1188,6 @@ public:
       return vals[0];
       break;
     case 28:
-      
       y[0] = 0.6*x[1][0] + 0.2*x[2][0] + 0.2*x[3][0];
       y[1] = 0.6*x[1][1] + 0.2*x[2][1] + 0.2*x[3][1];
       y[2] = 0.6*x[1][2] + 0.2*x[2][2] + 0.2*x[3][2];
@@ -1226,7 +1195,6 @@ public:
       return vals[0];
       break;
     case 29:
-      
       y[0] = 0.4*x[1][0] + 0.4*x[2][0] + 0.2*x[3][0];
       y[1] = 0.4*x[1][1] + 0.4*x[2][1] + 0.2*x[3][1];
       y[2] = 0.4*x[1][2] + 0.4*x[2][2] + 0.2*x[3][2];
@@ -1234,7 +1202,6 @@ public:
       return vals[0];
       break;
     case 30:
-      
       y[0] = 0.2*x[1][0] + 0.6*x[2][0] + 0.2*x[3][0];
       y[1] = 0.2*x[1][1] + 0.6*x[2][1] + 0.2*x[3][1];
       y[2] = 0.2*x[1][2] + 0.6*x[2][2] + 0.2*x[3][2];
@@ -1242,7 +1209,6 @@ public:
       return vals[0];
       break;
     case 31:
-      
       y[0] = 0.4*x[1][0] + 0.2*x[2][0] + 0.4*x[3][0];
       y[1] = 0.4*x[1][1] + 0.2*x[2][1] + 0.4*x[3][1];
       y[2] = 0.4*x[1][2] + 0.2*x[2][2] + 0.4*x[3][2];
@@ -1250,7 +1216,6 @@ public:
       return vals[0];
       break;
     case 32:
-      
       y[0] = 0.2*x[1][0] + 0.4*x[2][0] + 0.4*x[3][0];
       y[1] = 0.2*x[1][1] + 0.4*x[2][1] + 0.4*x[3][1];
       y[2] = 0.2*x[1][2] + 0.4*x[2][2] + 0.4*x[3][2];
@@ -1258,7 +1223,6 @@ public:
       return vals[0];
       break;
     case 33:
-      
       y[0] = 0.2*x[1][0] + 0.2*x[2][0] + 0.6*x[3][0];
       y[1] = 0.2*x[1][1] + 0.2*x[2][1] + 0.6*x[3][1];
       y[2] = 0.2*x[1][2] + 0.2*x[2][2] + 0.6*x[3][2];
@@ -1266,7 +1230,6 @@ public:
       return vals[0];
       break;
     case 34:
-      
       y[0] = 0.6*x[0][0] + 0.2*x[2][0] + 0.2*x[3][0];
       y[1] = 0.6*x[0][1] + 0.2*x[2][1] + 0.2*x[3][1];
       y[2] = 0.6*x[0][2] + 0.2*x[2][2] + 0.2*x[3][2];
@@ -1274,7 +1237,6 @@ public:
       return vals[0];
       break;
     case 35:
-      
       y[0] = 0.4*x[0][0] + 0.4*x[2][0] + 0.2*x[3][0];
       y[1] = 0.4*x[0][1] + 0.4*x[2][1] + 0.2*x[3][1];
       y[2] = 0.4*x[0][2] + 0.4*x[2][2] + 0.2*x[3][2];
@@ -1282,7 +1244,6 @@ public:
       return vals[0];
       break;
     case 36:
-      
       y[0] = 0.2*x[0][0] + 0.6*x[2][0] + 0.2*x[3][0];
       y[1] = 0.2*x[0][1] + 0.6*x[2][1] + 0.2*x[3][1];
       y[2] = 0.2*x[0][2] + 0.6*x[2][2] + 0.2*x[3][2];
@@ -1290,7 +1251,6 @@ public:
       return vals[0];
       break;
     case 37:
-      
       y[0] = 0.4*x[0][0] + 0.2*x[2][0] + 0.4*x[3][0];
       y[1] = 0.4*x[0][1] + 0.2*x[2][1] + 0.4*x[3][1];
       y[2] = 0.4*x[0][2] + 0.2*x[2][2] + 0.4*x[3][2];
@@ -1298,7 +1258,6 @@ public:
       return vals[0];
       break;
     case 38:
-      
       y[0] = 0.2*x[0][0] + 0.4*x[2][0] + 0.4*x[3][0];
       y[1] = 0.2*x[0][1] + 0.4*x[2][1] + 0.4*x[3][1];
       y[2] = 0.2*x[0][2] + 0.4*x[2][2] + 0.4*x[3][2];
@@ -1306,7 +1265,6 @@ public:
       return vals[0];
       break;
     case 39:
-      
       y[0] = 0.2*x[0][0] + 0.2*x[2][0] + 0.6*x[3][0];
       y[1] = 0.2*x[0][1] + 0.2*x[2][1] + 0.6*x[3][1];
       y[2] = 0.2*x[0][2] + 0.2*x[2][2] + 0.6*x[3][2];
@@ -1314,7 +1272,6 @@ public:
       return vals[0];
       break;
     case 40:
-      
       y[0] = 0.6*x[0][0] + 0.2*x[1][0] + 0.2*x[3][0];
       y[1] = 0.6*x[0][1] + 0.2*x[1][1] + 0.2*x[3][1];
       y[2] = 0.6*x[0][2] + 0.2*x[1][2] + 0.2*x[3][2];
@@ -1322,7 +1279,6 @@ public:
       return vals[0];
       break;
     case 41:
-      
       y[0] = 0.4*x[0][0] + 0.4*x[1][0] + 0.2*x[3][0];
       y[1] = 0.4*x[0][1] + 0.4*x[1][1] + 0.2*x[3][1];
       y[2] = 0.4*x[0][2] + 0.4*x[1][2] + 0.2*x[3][2];
@@ -1330,7 +1286,6 @@ public:
       return vals[0];
       break;
     case 42:
-      
       y[0] = 0.2*x[0][0] + 0.6*x[1][0] + 0.2*x[3][0];
       y[1] = 0.2*x[0][1] + 0.6*x[1][1] + 0.2*x[3][1];
       y[2] = 0.2*x[0][2] + 0.6*x[1][2] + 0.2*x[3][2];
@@ -1338,7 +1293,6 @@ public:
       return vals[0];
       break;
     case 43:
-      
       y[0] = 0.4*x[0][0] + 0.2*x[1][0] + 0.4*x[3][0];
       y[1] = 0.4*x[0][1] + 0.2*x[1][1] + 0.4*x[3][1];
       y[2] = 0.4*x[0][2] + 0.2*x[1][2] + 0.4*x[3][2];
@@ -1346,7 +1300,6 @@ public:
       return vals[0];
       break;
     case 44:
-      
       y[0] = 0.2*x[0][0] + 0.4*x[1][0] + 0.4*x[3][0];
       y[1] = 0.2*x[0][1] + 0.4*x[1][1] + 0.4*x[3][1];
       y[2] = 0.2*x[0][2] + 0.4*x[1][2] + 0.4*x[3][2];
@@ -1354,7 +1307,6 @@ public:
       return vals[0];
       break;
     case 45:
-      
       y[0] = 0.2*x[0][0] + 0.2*x[1][0] + 0.6*x[3][0];
       y[1] = 0.2*x[0][1] + 0.2*x[1][1] + 0.6*x[3][1];
       y[2] = 0.2*x[0][2] + 0.2*x[1][2] + 0.6*x[3][2];
@@ -1362,7 +1314,6 @@ public:
       return vals[0];
       break;
     case 46:
-      
       y[0] = 0.6*x[0][0] + 0.2*x[1][0] + 0.2*x[2][0];
       y[1] = 0.6*x[0][1] + 0.2*x[1][1] + 0.2*x[2][1];
       y[2] = 0.6*x[0][2] + 0.2*x[1][2] + 0.2*x[2][2];
@@ -1370,7 +1321,6 @@ public:
       return vals[0];
       break;
     case 47:
-      
       y[0] = 0.4*x[0][0] + 0.4*x[1][0] + 0.2*x[2][0];
       y[1] = 0.4*x[0][1] + 0.4*x[1][1] + 0.2*x[2][1];
       y[2] = 0.4*x[0][2] + 0.4*x[1][2] + 0.2*x[2][2];
@@ -1378,7 +1328,6 @@ public:
       return vals[0];
       break;
     case 48:
-      
       y[0] = 0.2*x[0][0] + 0.6*x[1][0] + 0.2*x[2][0];
       y[1] = 0.2*x[0][1] + 0.6*x[1][1] + 0.2*x[2][1];
       y[2] = 0.2*x[0][2] + 0.6*x[1][2] + 0.2*x[2][2];
@@ -1386,7 +1335,6 @@ public:
       return vals[0];
       break;
     case 49:
-      
       y[0] = 0.4*x[0][0] + 0.2*x[1][0] + 0.4*x[2][0];
       y[1] = 0.4*x[0][1] + 0.2*x[1][1] + 0.4*x[2][1];
       y[2] = 0.4*x[0][2] + 0.2*x[1][2] + 0.4*x[2][2];
@@ -1394,7 +1342,6 @@ public:
       return vals[0];
       break;
     case 50:
-      
       y[0] = 0.2*x[0][0] + 0.4*x[1][0] + 0.4*x[2][0];
       y[1] = 0.2*x[0][1] + 0.4*x[1][1] + 0.4*x[2][1];
       y[2] = 0.2*x[0][2] + 0.4*x[1][2] + 0.4*x[2][2];
@@ -1402,7 +1349,6 @@ public:
       return vals[0];
       break;
     case 51:
-      
       y[0] = 0.2*x[0][0] + 0.2*x[1][0] + 0.6*x[2][0];
       y[1] = 0.2*x[0][1] + 0.2*x[1][1] + 0.6*x[2][1];
       y[2] = 0.2*x[0][2] + 0.2*x[1][2] + 0.6*x[2][2];
@@ -1410,7 +1356,6 @@ public:
       return vals[0];
       break;
     case 52:
-      
       y[0] = 0.4*x[0][0] + 0.2*x[1][0] + 0.2*x[2][0] + 0.2*x[3][0];
       y[1] = 0.4*x[0][1] + 0.2*x[1][1] + 0.2*x[2][1] + 0.2*x[3][1];
       y[2] = 0.4*x[0][2] + 0.2*x[1][2] + 0.2*x[2][2] + 0.2*x[3][2];
@@ -1418,7 +1363,6 @@ public:
       return vals[0];
       break;
     case 53:
-      
       y[0] = 0.2*x[0][0] + 0.4*x[1][0] + 0.2*x[2][0] + 0.2*x[3][0];
       y[1] = 0.2*x[0][1] + 0.4*x[1][1] + 0.2*x[2][1] + 0.2*x[3][1];
       y[2] = 0.2*x[0][2] + 0.4*x[1][2] + 0.2*x[2][2] + 0.2*x[3][2];
@@ -1426,7 +1370,6 @@ public:
       return vals[0];
       break;
     case 54:
-      
       y[0] = 0.2*x[0][0] + 0.2*x[1][0] + 0.4*x[2][0] + 0.2*x[3][0];
       y[1] = 0.2*x[0][1] + 0.2*x[1][1] + 0.4*x[2][1] + 0.2*x[3][1];
       y[2] = 0.2*x[0][2] + 0.2*x[1][2] + 0.4*x[2][2] + 0.2*x[3][2];
@@ -1434,7 +1377,6 @@ public:
       return vals[0];
       break;
     case 55:
-      
       y[0] = 0.2*x[0][0] + 0.2*x[1][0] + 0.2*x[2][0] + 0.4*x[3][0];
       y[1] = 0.2*x[0][1] + 0.2*x[1][1] + 0.2*x[2][1] + 0.4*x[3][1];
       y[2] = 0.2*x[0][2] + 0.2*x[1][2] + 0.2*x[2][2] + 0.4*x[3][2];
@@ -1458,339 +1400,281 @@ public:
     double y[3];
     
     const double * const * x = c.coordinates;
-    
-    // Evaluate all degrees of freedom
-    
     y[0] = x[0][0];
     y[1] = x[0][1];
     y[2] = x[0][2];
     f.evaluate(vals, y, c);
     values[0] = vals[0];
-    
     y[0] = x[1][0];
     y[1] = x[1][1];
     y[2] = x[1][2];
     f.evaluate(vals, y, c);
     values[1] = vals[0];
-    
     y[0] = x[2][0];
     y[1] = x[2][1];
     y[2] = x[2][2];
     f.evaluate(vals, y, c);
     values[2] = vals[0];
-    
     y[0] = x[3][0];
     y[1] = x[3][1];
     y[2] = x[3][2];
     f.evaluate(vals, y, c);
     values[3] = vals[0];
-    
     y[0] = 0.8*x[2][0] + 0.2*x[3][0];
     y[1] = 0.8*x[2][1] + 0.2*x[3][1];
     y[2] = 0.8*x[2][2] + 0.2*x[3][2];
     f.evaluate(vals, y, c);
     values[4] = vals[0];
-    
     y[0] = 0.6*x[2][0] + 0.4*x[3][0];
     y[1] = 0.6*x[2][1] + 0.4*x[3][1];
     y[2] = 0.6*x[2][2] + 0.4*x[3][2];
     f.evaluate(vals, y, c);
     values[5] = vals[0];
-    
     y[0] = 0.4*x[2][0] + 0.6*x[3][0];
     y[1] = 0.4*x[2][1] + 0.6*x[3][1];
     y[2] = 0.4*x[2][2] + 0.6*x[3][2];
     f.evaluate(vals, y, c);
     values[6] = vals[0];
-    
     y[0] = 0.2*x[2][0] + 0.8*x[3][0];
     y[1] = 0.2*x[2][1] + 0.8*x[3][1];
     y[2] = 0.2*x[2][2] + 0.8*x[3][2];
     f.evaluate(vals, y, c);
     values[7] = vals[0];
-    
     y[0] = 0.8*x[1][0] + 0.2*x[3][0];
     y[1] = 0.8*x[1][1] + 0.2*x[3][1];
     y[2] = 0.8*x[1][2] + 0.2*x[3][2];
     f.evaluate(vals, y, c);
     values[8] = vals[0];
-    
     y[0] = 0.6*x[1][0] + 0.4*x[3][0];
     y[1] = 0.6*x[1][1] + 0.4*x[3][1];
     y[2] = 0.6*x[1][2] + 0.4*x[3][2];
     f.evaluate(vals, y, c);
     values[9] = vals[0];
-    
     y[0] = 0.4*x[1][0] + 0.6*x[3][0];
     y[1] = 0.4*x[1][1] + 0.6*x[3][1];
     y[2] = 0.4*x[1][2] + 0.6*x[3][2];
     f.evaluate(vals, y, c);
     values[10] = vals[0];
-    
     y[0] = 0.2*x[1][0] + 0.8*x[3][0];
     y[1] = 0.2*x[1][1] + 0.8*x[3][1];
     y[2] = 0.2*x[1][2] + 0.8*x[3][2];
     f.evaluate(vals, y, c);
     values[11] = vals[0];
-    
     y[0] = 0.8*x[1][0] + 0.2*x[2][0];
     y[1] = 0.8*x[1][1] + 0.2*x[2][1];
     y[2] = 0.8*x[1][2] + 0.2*x[2][2];
     f.evaluate(vals, y, c);
     values[12] = vals[0];
-    
     y[0] = 0.6*x[1][0] + 0.4*x[2][0];
     y[1] = 0.6*x[1][1] + 0.4*x[2][1];
     y[2] = 0.6*x[1][2] + 0.4*x[2][2];
     f.evaluate(vals, y, c);
     values[13] = vals[0];
-    
     y[0] = 0.4*x[1][0] + 0.6*x[2][0];
     y[1] = 0.4*x[1][1] + 0.6*x[2][1];
     y[2] = 0.4*x[1][2] + 0.6*x[2][2];
     f.evaluate(vals, y, c);
     values[14] = vals[0];
-    
     y[0] = 0.2*x[1][0] + 0.8*x[2][0];
     y[1] = 0.2*x[1][1] + 0.8*x[2][1];
     y[2] = 0.2*x[1][2] + 0.8*x[2][2];
     f.evaluate(vals, y, c);
     values[15] = vals[0];
-    
     y[0] = 0.8*x[0][0] + 0.2*x[3][0];
     y[1] = 0.8*x[0][1] + 0.2*x[3][1];
     y[2] = 0.8*x[0][2] + 0.2*x[3][2];
     f.evaluate(vals, y, c);
     values[16] = vals[0];
-    
     y[0] = 0.6*x[0][0] + 0.4*x[3][0];
     y[1] = 0.6*x[0][1] + 0.4*x[3][1];
     y[2] = 0.6*x[0][2] + 0.4*x[3][2];
     f.evaluate(vals, y, c);
     values[17] = vals[0];
-    
     y[0] = 0.4*x[0][0] + 0.6*x[3][0];
     y[1] = 0.4*x[0][1] + 0.6*x[3][1];
     y[2] = 0.4*x[0][2] + 0.6*x[3][2];
     f.evaluate(vals, y, c);
     values[18] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.8*x[3][0];
     y[1] = 0.2*x[0][1] + 0.8*x[3][1];
     y[2] = 0.2*x[0][2] + 0.8*x[3][2];
     f.evaluate(vals, y, c);
     values[19] = vals[0];
-    
     y[0] = 0.8*x[0][0] + 0.2*x[2][0];
     y[1] = 0.8*x[0][1] + 0.2*x[2][1];
     y[2] = 0.8*x[0][2] + 0.2*x[2][2];
     f.evaluate(vals, y, c);
     values[20] = vals[0];
-    
     y[0] = 0.6*x[0][0] + 0.4*x[2][0];
     y[1] = 0.6*x[0][1] + 0.4*x[2][1];
     y[2] = 0.6*x[0][2] + 0.4*x[2][2];
     f.evaluate(vals, y, c);
     values[21] = vals[0];
-    
     y[0] = 0.4*x[0][0] + 0.6*x[2][0];
     y[1] = 0.4*x[0][1] + 0.6*x[2][1];
     y[2] = 0.4*x[0][2] + 0.6*x[2][2];
     f.evaluate(vals, y, c);
     values[22] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.8*x[2][0];
     y[1] = 0.2*x[0][1] + 0.8*x[2][1];
     y[2] = 0.2*x[0][2] + 0.8*x[2][2];
     f.evaluate(vals, y, c);
     values[23] = vals[0];
-    
     y[0] = 0.8*x[0][0] + 0.2*x[1][0];
     y[1] = 0.8*x[0][1] + 0.2*x[1][1];
     y[2] = 0.8*x[0][2] + 0.2*x[1][2];
     f.evaluate(vals, y, c);
     values[24] = vals[0];
-    
     y[0] = 0.6*x[0][0] + 0.4*x[1][0];
     y[1] = 0.6*x[0][1] + 0.4*x[1][1];
     y[2] = 0.6*x[0][2] + 0.4*x[1][2];
     f.evaluate(vals, y, c);
     values[25] = vals[0];
-    
     y[0] = 0.4*x[0][0] + 0.6*x[1][0];
     y[1] = 0.4*x[0][1] + 0.6*x[1][1];
     y[2] = 0.4*x[0][2] + 0.6*x[1][2];
     f.evaluate(vals, y, c);
     values[26] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.8*x[1][0];
     y[1] = 0.2*x[0][1] + 0.8*x[1][1];
     y[2] = 0.2*x[0][2] + 0.8*x[1][2];
     f.evaluate(vals, y, c);
     values[27] = vals[0];
-    
     y[0] = 0.6*x[1][0] + 0.2*x[2][0] + 0.2*x[3][0];
     y[1] = 0.6*x[1][1] + 0.2*x[2][1] + 0.2*x[3][1];
     y[2] = 0.6*x[1][2] + 0.2*x[2][2] + 0.2*x[3][2];
     f.evaluate(vals, y, c);
     values[28] = vals[0];
-    
     y[0] = 0.4*x[1][0] + 0.4*x[2][0] + 0.2*x[3][0];
     y[1] = 0.4*x[1][1] + 0.4*x[2][1] + 0.2*x[3][1];
     y[2] = 0.4*x[1][2] + 0.4*x[2][2] + 0.2*x[3][2];
     f.evaluate(vals, y, c);
     values[29] = vals[0];
-    
     y[0] = 0.2*x[1][0] + 0.6*x[2][0] + 0.2*x[3][0];
     y[1] = 0.2*x[1][1] + 0.6*x[2][1] + 0.2*x[3][1];
     y[2] = 0.2*x[1][2] + 0.6*x[2][2] + 0.2*x[3][2];
     f.evaluate(vals, y, c);
     values[30] = vals[0];
-    
     y[0] = 0.4*x[1][0] + 0.2*x[2][0] + 0.4*x[3][0];
     y[1] = 0.4*x[1][1] + 0.2*x[2][1] + 0.4*x[3][1];
     y[2] = 0.4*x[1][2] + 0.2*x[2][2] + 0.4*x[3][2];
     f.evaluate(vals, y, c);
     values[31] = vals[0];
-    
     y[0] = 0.2*x[1][0] + 0.4*x[2][0] + 0.4*x[3][0];
     y[1] = 0.2*x[1][1] + 0.4*x[2][1] + 0.4*x[3][1];
     y[2] = 0.2*x[1][2] + 0.4*x[2][2] + 0.4*x[3][2];
     f.evaluate(vals, y, c);
     values[32] = vals[0];
-    
     y[0] = 0.2*x[1][0] + 0.2*x[2][0] + 0.6*x[3][0];
     y[1] = 0.2*x[1][1] + 0.2*x[2][1] + 0.6*x[3][1];
     y[2] = 0.2*x[1][2] + 0.2*x[2][2] + 0.6*x[3][2];
     f.evaluate(vals, y, c);
     values[33] = vals[0];
-    
     y[0] = 0.6*x[0][0] + 0.2*x[2][0] + 0.2*x[3][0];
     y[1] = 0.6*x[0][1] + 0.2*x[2][1] + 0.2*x[3][1];
     y[2] = 0.6*x[0][2] + 0.2*x[2][2] + 0.2*x[3][2];
     f.evaluate(vals, y, c);
     values[34] = vals[0];
-    
     y[0] = 0.4*x[0][0] + 0.4*x[2][0] + 0.2*x[3][0];
     y[1] = 0.4*x[0][1] + 0.4*x[2][1] + 0.2*x[3][1];
     y[2] = 0.4*x[0][2] + 0.4*x[2][2] + 0.2*x[3][2];
     f.evaluate(vals, y, c);
     values[35] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.6*x[2][0] + 0.2*x[3][0];
     y[1] = 0.2*x[0][1] + 0.6*x[2][1] + 0.2*x[3][1];
     y[2] = 0.2*x[0][2] + 0.6*x[2][2] + 0.2*x[3][2];
     f.evaluate(vals, y, c);
     values[36] = vals[0];
-    
     y[0] = 0.4*x[0][0] + 0.2*x[2][0] + 0.4*x[3][0];
     y[1] = 0.4*x[0][1] + 0.2*x[2][1] + 0.4*x[3][1];
     y[2] = 0.4*x[0][2] + 0.2*x[2][2] + 0.4*x[3][2];
     f.evaluate(vals, y, c);
     values[37] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.4*x[2][0] + 0.4*x[3][0];
     y[1] = 0.2*x[0][1] + 0.4*x[2][1] + 0.4*x[3][1];
     y[2] = 0.2*x[0][2] + 0.4*x[2][2] + 0.4*x[3][2];
     f.evaluate(vals, y, c);
     values[38] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.2*x[2][0] + 0.6*x[3][0];
     y[1] = 0.2*x[0][1] + 0.2*x[2][1] + 0.6*x[3][1];
     y[2] = 0.2*x[0][2] + 0.2*x[2][2] + 0.6*x[3][2];
     f.evaluate(vals, y, c);
     values[39] = vals[0];
-    
     y[0] = 0.6*x[0][0] + 0.2*x[1][0] + 0.2*x[3][0];
     y[1] = 0.6*x[0][1] + 0.2*x[1][1] + 0.2*x[3][1];
     y[2] = 0.6*x[0][2] + 0.2*x[1][2] + 0.2*x[3][2];
     f.evaluate(vals, y, c);
     values[40] = vals[0];
-    
     y[0] = 0.4*x[0][0] + 0.4*x[1][0] + 0.2*x[3][0];
     y[1] = 0.4*x[0][1] + 0.4*x[1][1] + 0.2*x[3][1];
     y[2] = 0.4*x[0][2] + 0.4*x[1][2] + 0.2*x[3][2];
     f.evaluate(vals, y, c);
     values[41] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.6*x[1][0] + 0.2*x[3][0];
     y[1] = 0.2*x[0][1] + 0.6*x[1][1] + 0.2*x[3][1];
     y[2] = 0.2*x[0][2] + 0.6*x[1][2] + 0.2*x[3][2];
     f.evaluate(vals, y, c);
     values[42] = vals[0];
-    
     y[0] = 0.4*x[0][0] + 0.2*x[1][0] + 0.4*x[3][0];
     y[1] = 0.4*x[0][1] + 0.2*x[1][1] + 0.4*x[3][1];
     y[2] = 0.4*x[0][2] + 0.2*x[1][2] + 0.4*x[3][2];
     f.evaluate(vals, y, c);
     values[43] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.4*x[1][0] + 0.4*x[3][0];
     y[1] = 0.2*x[0][1] + 0.4*x[1][1] + 0.4*x[3][1];
     y[2] = 0.2*x[0][2] + 0.4*x[1][2] + 0.4*x[3][2];
     f.evaluate(vals, y, c);
     values[44] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.2*x[1][0] + 0.6*x[3][0];
     y[1] = 0.2*x[0][1] + 0.2*x[1][1] + 0.6*x[3][1];
     y[2] = 0.2*x[0][2] + 0.2*x[1][2] + 0.6*x[3][2];
     f.evaluate(vals, y, c);
     values[45] = vals[0];
-    
     y[0] = 0.6*x[0][0] + 0.2*x[1][0] + 0.2*x[2][0];
     y[1] = 0.6*x[0][1] + 0.2*x[1][1] + 0.2*x[2][1];
     y[2] = 0.6*x[0][2] + 0.2*x[1][2] + 0.2*x[2][2];
     f.evaluate(vals, y, c);
     values[46] = vals[0];
-    
     y[0] = 0.4*x[0][0] + 0.4*x[1][0] + 0.2*x[2][0];
     y[1] = 0.4*x[0][1] + 0.4*x[1][1] + 0.2*x[2][1];
     y[2] = 0.4*x[0][2] + 0.4*x[1][2] + 0.2*x[2][2];
     f.evaluate(vals, y, c);
     values[47] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.6*x[1][0] + 0.2*x[2][0];
     y[1] = 0.2*x[0][1] + 0.6*x[1][1] + 0.2*x[2][1];
     y[2] = 0.2*x[0][2] + 0.6*x[1][2] + 0.2*x[2][2];
     f.evaluate(vals, y, c);
     values[48] = vals[0];
-    
     y[0] = 0.4*x[0][0] + 0.2*x[1][0] + 0.4*x[2][0];
     y[1] = 0.4*x[0][1] + 0.2*x[1][1] + 0.4*x[2][1];
     y[2] = 0.4*x[0][2] + 0.2*x[1][2] + 0.4*x[2][2];
     f.evaluate(vals, y, c);
     values[49] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.4*x[1][0] + 0.4*x[2][0];
     y[1] = 0.2*x[0][1] + 0.4*x[1][1] + 0.4*x[2][1];
     y[2] = 0.2*x[0][2] + 0.4*x[1][2] + 0.4*x[2][2];
     f.evaluate(vals, y, c);
     values[50] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.2*x[1][0] + 0.6*x[2][0];
     y[1] = 0.2*x[0][1] + 0.2*x[1][1] + 0.6*x[2][1];
     y[2] = 0.2*x[0][2] + 0.2*x[1][2] + 0.6*x[2][2];
     f.evaluate(vals, y, c);
     values[51] = vals[0];
-    
     y[0] = 0.4*x[0][0] + 0.2*x[1][0] + 0.2*x[2][0] + 0.2*x[3][0];
     y[1] = 0.4*x[0][1] + 0.2*x[1][1] + 0.2*x[2][1] + 0.2*x[3][1];
     y[2] = 0.4*x[0][2] + 0.2*x[1][2] + 0.2*x[2][2] + 0.2*x[3][2];
     f.evaluate(vals, y, c);
     values[52] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.4*x[1][0] + 0.2*x[2][0] + 0.2*x[3][0];
     y[1] = 0.2*x[0][1] + 0.4*x[1][1] + 0.2*x[2][1] + 0.2*x[3][1];
     y[2] = 0.2*x[0][2] + 0.4*x[1][2] + 0.2*x[2][2] + 0.2*x[3][2];
     f.evaluate(vals, y, c);
     values[53] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.2*x[1][0] + 0.4*x[2][0] + 0.2*x[3][0];
     y[1] = 0.2*x[0][1] + 0.2*x[1][1] + 0.4*x[2][1] + 0.2*x[3][1];
     y[2] = 0.2*x[0][2] + 0.2*x[1][2] + 0.4*x[2][2] + 0.2*x[3][2];
     f.evaluate(vals, y, c);
     values[54] = vals[0];
-    
     y[0] = 0.2*x[0][0] + 0.2*x[1][0] + 0.2*x[2][0] + 0.4*x[3][0];
     y[1] = 0.2*x[0][1] + 0.2*x[1][1] + 0.2*x[2][1] + 0.4*x[3][1];
     y[2] = 0.2*x[0][2] + 0.2*x[1][2] + 0.2*x[2][2] + 0.4*x[3][2];
@@ -1952,62 +1836,68 @@ public:
                              const ufc::mesh& m,
                              const ufc::cell& c) const
   {
-    dofs[0] = c.entity_indices[0][0];
-    dofs[1] = c.entity_indices[0][1];
-    dofs[2] = c.entity_indices[0][2];
-    dofs[3] = c.entity_indices[0][3];
-    dofs[4] = 4*c.entity_indices[1][0];
-    dofs[5] = 4*c.entity_indices[1][0] + 1;
-    dofs[6] = 4*c.entity_indices[1][0] + 2;
-    dofs[7] = 4*c.entity_indices[1][0] + 3;
-    dofs[8] = 4*c.entity_indices[1][1];
-    dofs[9] = 4*c.entity_indices[1][1] + 1;
-    dofs[10] = 4*c.entity_indices[1][1] + 2;
-    dofs[11] = 4*c.entity_indices[1][1] + 3;
-    dofs[12] = 4*c.entity_indices[1][2];
-    dofs[13] = 4*c.entity_indices[1][2] + 1;
-    dofs[14] = 4*c.entity_indices[1][2] + 2;
-    dofs[15] = 4*c.entity_indices[1][2] + 3;
-    dofs[16] = 4*c.entity_indices[1][3];
-    dofs[17] = 4*c.entity_indices[1][3] + 1;
-    dofs[18] = 4*c.entity_indices[1][3] + 2;
-    dofs[19] = 4*c.entity_indices[1][3] + 3;
-    dofs[20] = 4*c.entity_indices[1][4];
-    dofs[21] = 4*c.entity_indices[1][4] + 1;
-    dofs[22] = 4*c.entity_indices[1][4] + 2;
-    dofs[23] = 4*c.entity_indices[1][4] + 3;
-    dofs[24] = 4*c.entity_indices[1][5];
-    dofs[25] = 4*c.entity_indices[1][5] + 1;
-    dofs[26] = 4*c.entity_indices[1][5] + 2;
-    dofs[27] = 4*c.entity_indices[1][5] + 3;
-    dofs[28] = 6*c.entity_indices[2][0];
-    dofs[29] = 6*c.entity_indices[2][0] + 1;
-    dofs[30] = 6*c.entity_indices[2][0] + 2;
-    dofs[31] = 6*c.entity_indices[2][0] + 3;
-    dofs[32] = 6*c.entity_indices[2][0] + 4;
-    dofs[33] = 6*c.entity_indices[2][0] + 5;
-    dofs[34] = 6*c.entity_indices[2][1];
-    dofs[35] = 6*c.entity_indices[2][1] + 1;
-    dofs[36] = 6*c.entity_indices[2][1] + 2;
-    dofs[37] = 6*c.entity_indices[2][1] + 3;
-    dofs[38] = 6*c.entity_indices[2][1] + 4;
-    dofs[39] = 6*c.entity_indices[2][1] + 5;
-    dofs[40] = 6*c.entity_indices[2][2];
-    dofs[41] = 6*c.entity_indices[2][2] + 1;
-    dofs[42] = 6*c.entity_indices[2][2] + 2;
-    dofs[43] = 6*c.entity_indices[2][2] + 3;
-    dofs[44] = 6*c.entity_indices[2][2] + 4;
-    dofs[45] = 6*c.entity_indices[2][2] + 5;
-    dofs[46] = 6*c.entity_indices[2][3];
-    dofs[47] = 6*c.entity_indices[2][3] + 1;
-    dofs[48] = 6*c.entity_indices[2][3] + 2;
-    dofs[49] = 6*c.entity_indices[2][3] + 3;
-    dofs[50] = 6*c.entity_indices[2][3] + 4;
-    dofs[51] = 6*c.entity_indices[2][3] + 5;
-    dofs[52] = 4*c.entity_indices[3][0];
-    dofs[53] = 4*c.entity_indices[3][0] + 1;
-    dofs[54] = 4*c.entity_indices[3][0] + 2;
-    dofs[55] = 4*c.entity_indices[3][0] + 3;
+    unsigned int offset = 0;
+    
+    dofs[0] = offset + c.entity_indices[0][0];
+    dofs[1] = offset + c.entity_indices[0][1];
+    dofs[2] = offset + c.entity_indices[0][2];
+    dofs[3] = offset + c.entity_indices[0][3];
+    offset += m.num_entities[0];
+    dofs[4] = offset + 4*c.entity_indices[1][0];
+    dofs[5] = offset + 4*c.entity_indices[1][0] + 1;
+    dofs[6] = offset + 4*c.entity_indices[1][0] + 2;
+    dofs[7] = offset + 4*c.entity_indices[1][0] + 3;
+    dofs[8] = offset + 4*c.entity_indices[1][1];
+    dofs[9] = offset + 4*c.entity_indices[1][1] + 1;
+    dofs[10] = offset + 4*c.entity_indices[1][1] + 2;
+    dofs[11] = offset + 4*c.entity_indices[1][1] + 3;
+    dofs[12] = offset + 4*c.entity_indices[1][2];
+    dofs[13] = offset + 4*c.entity_indices[1][2] + 1;
+    dofs[14] = offset + 4*c.entity_indices[1][2] + 2;
+    dofs[15] = offset + 4*c.entity_indices[1][2] + 3;
+    dofs[16] = offset + 4*c.entity_indices[1][3];
+    dofs[17] = offset + 4*c.entity_indices[1][3] + 1;
+    dofs[18] = offset + 4*c.entity_indices[1][3] + 2;
+    dofs[19] = offset + 4*c.entity_indices[1][3] + 3;
+    dofs[20] = offset + 4*c.entity_indices[1][4];
+    dofs[21] = offset + 4*c.entity_indices[1][4] + 1;
+    dofs[22] = offset + 4*c.entity_indices[1][4] + 2;
+    dofs[23] = offset + 4*c.entity_indices[1][4] + 3;
+    dofs[24] = offset + 4*c.entity_indices[1][5];
+    dofs[25] = offset + 4*c.entity_indices[1][5] + 1;
+    dofs[26] = offset + 4*c.entity_indices[1][5] + 2;
+    dofs[27] = offset + 4*c.entity_indices[1][5] + 3;
+    offset += 4*m.num_entities[1];
+    dofs[28] = offset + 6*c.entity_indices[2][0];
+    dofs[29] = offset + 6*c.entity_indices[2][0] + 1;
+    dofs[30] = offset + 6*c.entity_indices[2][0] + 2;
+    dofs[31] = offset + 6*c.entity_indices[2][0] + 3;
+    dofs[32] = offset + 6*c.entity_indices[2][0] + 4;
+    dofs[33] = offset + 6*c.entity_indices[2][0] + 5;
+    dofs[34] = offset + 6*c.entity_indices[2][1];
+    dofs[35] = offset + 6*c.entity_indices[2][1] + 1;
+    dofs[36] = offset + 6*c.entity_indices[2][1] + 2;
+    dofs[37] = offset + 6*c.entity_indices[2][1] + 3;
+    dofs[38] = offset + 6*c.entity_indices[2][1] + 4;
+    dofs[39] = offset + 6*c.entity_indices[2][1] + 5;
+    dofs[40] = offset + 6*c.entity_indices[2][2];
+    dofs[41] = offset + 6*c.entity_indices[2][2] + 1;
+    dofs[42] = offset + 6*c.entity_indices[2][2] + 2;
+    dofs[43] = offset + 6*c.entity_indices[2][2] + 3;
+    dofs[44] = offset + 6*c.entity_indices[2][2] + 4;
+    dofs[45] = offset + 6*c.entity_indices[2][2] + 5;
+    dofs[46] = offset + 6*c.entity_indices[2][3];
+    dofs[47] = offset + 6*c.entity_indices[2][3] + 1;
+    dofs[48] = offset + 6*c.entity_indices[2][3] + 2;
+    dofs[49] = offset + 6*c.entity_indices[2][3] + 3;
+    dofs[50] = offset + 6*c.entity_indices[2][3] + 4;
+    dofs[51] = offset + 6*c.entity_indices[2][3] + 5;
+    offset += 6*m.num_entities[2];
+    dofs[52] = offset + 4*c.entity_indices[3][0];
+    dofs[53] = offset + 4*c.entity_indices[3][0] + 1;
+    dofs[54] = offset + 4*c.entity_indices[3][0] + 2;
+    dofs[55] = offset + 4*c.entity_indices[3][0] + 3;
+    offset += 4*m.num_entities[3];
   }
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
