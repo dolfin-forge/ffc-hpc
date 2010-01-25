@@ -75,6 +75,10 @@ public:
     const double detJ = J_00*J_11 - J_01*J_10;
     
     // Compute inverse of Jacobian
+    // const double Jinv_00 =  J_11 / detJ;
+    // const double Jinv_01 = -J_01 / detJ;
+    // const double Jinv_10 = -J_10 / detJ;
+    // const double Jinv_11 =  J_00 / detJ;
     
     // Compute constants
     const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
@@ -87,57 +91,56 @@ public:
     *values = 0;
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
-    
     // Array of basisvalues
     double basisvalues[6] = {0, 0, 0, 0, 0, 0};
     
     // Declare helper variables
-    unsigned int idx1 = 0;
-    unsigned int idx2 = 0;
-    unsigned int idx3 = 0;
-    double n0 = 0;
-    double n1 = 0;
-    double n2 = 0;
-    double f1 = (1 + y + 2*x )/2;
-    double f2 = (1  - y)/2;
-    double f3 = f2*f2;
+    unsigned int rr = 0;
+    unsigned int ss = 0;
+    unsigned int tt = 0;
+    double tmp5 = 0;
+    double tmp6 = 0;
+    double tmp7 = 0;
+    double tmp0 = (1 + y + 2*x)/2;
+    double tmp1 = (1 - y)/2;
+    double tmp2 = tmp1*tmp1;
     
     // Compute basisvalues
     basisvalues[0] = 1;
-    basisvalues[1] = f1;
+    basisvalues[1] = tmp0;
     for (unsigned int r = 1; r < 2; r++)
     {
-      idx1 = (1 + r )*(2 + r )/2 ;
-      idx2 = r*(1 + r )/2 ;
-      idx3 = (r -1)*r /2 ;
-      n0 = (1 + 2*r )/(1 + r );
-      basisvalues[idx1] = (basisvalues[idx2]*f1*n0  - basisvalues[idx3]*f3*r/(1 + r ));
+      rr = (1 + r)*(2 + r)/2;
+      ss = r*(1 + r)/2;
+      tt = (r-1)*r/2;
+      tmp5 = (1 + 2*r)/(1 + r);
+      basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 1; r++)
     {
-      for (unsigned int s = 1; s < (2  - r); s++)
+      for (unsigned int s = 1; s < (2 - r); s++)
       {
-        idx1 = (1 + s + (1 + r + s )*(2 + r + s )/2 );
-        idx2 = (s + (1 + r + s )*(r + s )/2 );
-        idx3 = (s + (r + s -1)*(r + s )/2 -1);
-        n0 = (2 + 2*r + 2*s )*(3 + 2*r + 2*s )/(2*(1 + s )*(2 + s + 2*r ));
-        n1 = (1 + 4*r*r + 4*r )*(2 + 2*r + 2*s )/(2*(1 + 2*r + 2*s )*(1 + s )*(2 + s + 2*r ));
-        n2 = (1 + s + 2*r )*(3 + 2*r + 2*s )*s /((1 + 2*r + 2*s )*(1 + s )*(2 + s + 2*r ));
-        basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*y )  - basisvalues[idx3]*n2);
+        rr = (1 + s + (1 + r + s)*(2 + r + s)/2);
+        ss = (s + (1 + r + s)*(r + s)/2);
+        tt = (s + (r + s-1)*(r + s)/2-1);
+        tmp5 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
+        tmp6 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        tmp7 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        basisvalues[rr] = (basisvalues[ss]*(tmp6 + tmp5*y) - basisvalues[tt]*tmp7);
       }// end loop over 's'
     }// end loop over 'r'
     for (unsigned int r = 0; r < 2; r++)
     {
-      idx1 = (1 + (1 + r )*(2 + r )/2 );
-      idx2 = r*(1 + r )/2 ;
-      basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r ) );
+      rr = (1 + (1 + r)*(2 + r)/2);
+      ss = r*(1 + r)/2;
+      basisvalues[rr] = basisvalues[ss]*(0.5 + r + y*(1.5 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 3; r++)
     {
-      for (unsigned int s = 0; s < (3  - r); s++)
+      for (unsigned int s = 0; s < (3 - r); s++)
       {
-        idx1 = (s + (1 + r + s )*(r + s )/2 );
-        basisvalues[idx1] *= std::sqrt((0.5 + r )*(1 + r + s ));
+        rr = (s + (1 + r + s)*(r + s)/2);
+        basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
     
@@ -151,10 +154,10 @@ public:
     {0.471404520791032, 0, -0.266666666666667, -0.243432247780074, 0, 0.0544331053951817}};
     
     // Compute value(s).
-    for (unsigned int j = 0; j < 6; j++)
+    for (unsigned int r = 0; r < 6; r++)
     {
-      *values += coefficients0[dof][j]*basisvalues[j];
-    }// end loop over 'j'
+      *values += coefficients0[dof][r]*basisvalues[r];
+    }// end loop over 'r'
   }
 
   /// Evaluate all basis functions at given point in cell
@@ -193,6 +196,10 @@ public:
     const double detJ = J_00*J_11 - J_01*J_10;
     
     // Compute inverse of Jacobian
+    // const double Jinv_00 =  J_11 / detJ;
+    // const double Jinv_01 = -J_01 / detJ;
+    // const double Jinv_10 = -J_10 / detJ;
+    // const double Jinv_11 =  J_00 / detJ;
     
     // Compute constants
     const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
@@ -203,7 +210,8 @@ public:
     double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
     
     // Compute number of derivatives.
-    unsigned int num_derivatives = 1;
+    unsigned int  num_derivatives = 1;
+    
     for (unsigned int r = 0; r < n; r++)
     {
       num_derivatives *= 2;
@@ -268,57 +276,56 @@ public:
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
-    
     // Array of basisvalues
     double basisvalues[6] = {0, 0, 0, 0, 0, 0};
     
     // Declare helper variables
-    unsigned int idx1 = 0;
-    unsigned int idx2 = 0;
-    unsigned int idx3 = 0;
-    double n0 = 0;
-    double n1 = 0;
-    double n2 = 0;
-    double f1 = (1 + y + 2*x )/2;
-    double f2 = (1  - y)/2;
-    double f3 = f2*f2;
+    unsigned int rr = 0;
+    unsigned int ss = 0;
+    unsigned int tt = 0;
+    double tmp5 = 0;
+    double tmp6 = 0;
+    double tmp7 = 0;
+    double tmp0 = (1 + y + 2*x)/2;
+    double tmp1 = (1 - y)/2;
+    double tmp2 = tmp1*tmp1;
     
     // Compute basisvalues
     basisvalues[0] = 1;
-    basisvalues[1] = f1;
+    basisvalues[1] = tmp0;
     for (unsigned int r = 1; r < 2; r++)
     {
-      idx1 = (1 + r )*(2 + r )/2 ;
-      idx2 = r*(1 + r )/2 ;
-      idx3 = (r -1)*r /2 ;
-      n0 = (1 + 2*r )/(1 + r );
-      basisvalues[idx1] = (basisvalues[idx2]*f1*n0  - basisvalues[idx3]*f3*r/(1 + r ));
+      rr = (1 + r)*(2 + r)/2;
+      ss = r*(1 + r)/2;
+      tt = (r-1)*r/2;
+      tmp5 = (1 + 2*r)/(1 + r);
+      basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 1; r++)
     {
-      for (unsigned int s = 1; s < (2  - r); s++)
+      for (unsigned int s = 1; s < (2 - r); s++)
       {
-        idx1 = (1 + s + (1 + r + s )*(2 + r + s )/2 );
-        idx2 = (s + (1 + r + s )*(r + s )/2 );
-        idx3 = (s + (r + s -1)*(r + s )/2 -1);
-        n0 = (2 + 2*r + 2*s )*(3 + 2*r + 2*s )/(2*(1 + s )*(2 + s + 2*r ));
-        n1 = (1 + 4*r*r + 4*r )*(2 + 2*r + 2*s )/(2*(1 + 2*r + 2*s )*(1 + s )*(2 + s + 2*r ));
-        n2 = (1 + s + 2*r )*(3 + 2*r + 2*s )*s /((1 + 2*r + 2*s )*(1 + s )*(2 + s + 2*r ));
-        basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*y )  - basisvalues[idx3]*n2);
+        rr = (1 + s + (1 + r + s)*(2 + r + s)/2);
+        ss = (s + (1 + r + s)*(r + s)/2);
+        tt = (s + (r + s-1)*(r + s)/2-1);
+        tmp5 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
+        tmp6 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        tmp7 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        basisvalues[rr] = (basisvalues[ss]*(tmp6 + tmp5*y) - basisvalues[tt]*tmp7);
       }// end loop over 's'
     }// end loop over 'r'
     for (unsigned int r = 0; r < 2; r++)
     {
-      idx1 = (1 + (1 + r )*(2 + r )/2 );
-      idx2 = r*(1 + r )/2 ;
-      basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r ) );
+      rr = (1 + (1 + r)*(2 + r)/2);
+      ss = r*(1 + r)/2;
+      basisvalues[rr] = basisvalues[ss]*(0.5 + r + y*(1.5 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 3; r++)
     {
-      for (unsigned int s = 0; s < (3  - r); s++)
+      for (unsigned int s = 0; s < (3 - r); s++)
       {
-        idx1 = (s + (1 + r + s )*(r + s )/2 );
-        basisvalues[idx1] *= std::sqrt((0.5 + r )*(1 + r + s ));
+        rr = (s + (1 + r + s)*(r + s)/2);
+        basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
     
@@ -383,8 +390,11 @@ public:
         for (unsigned int u = 0; u < 6; u++)
         {
           dmats[t][u] = 0;
-          if(t == u)
-            dmats[t][u] = 1;
+          if (t == u)
+          {
+          dmats[t][u] = 1;
+          }
+          
         }// end loop over 'u'
       }// end loop over 't'
       
@@ -402,32 +412,34 @@ public:
         }// end loop over 't'
         
         // Update dmats using an inner product.
-        if(s == 0)
+        if (s == 0)
         {
-          for (unsigned int t = 0; t < 6; t++)
-          {
-            for (unsigned int u = 0; u < 6; u++)
-            {
-                for (unsigned int tu = 0; tu < 6; tu++)
-                {
-                    dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
-                }// end loop over 'tu'
-            }// end loop over 'u'
-          }// end loop over 't'
-        }
-        if(s == 1)
+        for (unsigned int t = 0; t < 6; t++)
         {
-          for (unsigned int t = 0; t < 6; t++)
+          for (unsigned int u = 0; u < 6; u++)
           {
-            for (unsigned int u = 0; u < 6; u++)
+            for (unsigned int tu = 0; tu < 6; tu++)
             {
-                for (unsigned int tu = 0; tu < 6; tu++)
-                {
-                    dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
-                }// end loop over 'tu'
-            }// end loop over 'u'
-          }// end loop over 't'
+              dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
+            }// end loop over 'tu'
+          }// end loop over 'u'
+        }// end loop over 't'
         }
+        
+        if (s == 1)
+        {
+        for (unsigned int t = 0; t < 6; t++)
+        {
+          for (unsigned int u = 0; u < 6; u++)
+          {
+            for (unsigned int tu = 0; tu < 6; tu++)
+            {
+              dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
+            }// end loop over 'tu'
+          }// end loop over 'u'
+        }// end loop over 't'
+        }
+        
       }// end loop over 's'
       for (unsigned int s = 0; s < 6; s++)
       {
@@ -446,16 +458,16 @@ public:
         values[row] += transform[row][col]*derivatives[col];
       }
     }
+    
     // Delete pointer to array of derivatives on FIAT element
     delete [] derivatives;
     
     // Delete pointer to array of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      delete [] combinations[row];
-      delete [] transform[row];
-    }
-    
+      delete [] combinations[r];
+      delete [] transform[r];
+    }// end loop over 'r'
     delete [] combinations;
     delete [] transform;
   }
@@ -467,7 +479,8 @@ public:
                                               const ufc::cell& c) const
   {
     // Compute number of derivatives.
-    unsigned int num_derivatives = 1;
+    unsigned int  num_derivatives = 1;
+    
     for (unsigned int r = 0; r < n; r++)
     {
       num_derivatives *= 2;
@@ -506,52 +519,50 @@ public:
     double y[2];
     
     const double * const * x = c.coordinates;
-    
-    // Evaluate degree of freedom of function
     switch (i)
     {
-    case 0:
-      
+    case 0: {
       y[0] = x[0][0];
       y[1] = x[0][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 1:
-      
+    }
+    case 1: {
       y[0] = x[1][0];
       y[1] = x[1][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 2:
-      
+    }
+    case 2: {
       y[0] = x[2][0];
       y[1] = x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 3:
-      
+    }
+    case 3: {
       y[0] = 0.5*x[1][0] + 0.5*x[2][0];
       y[1] = 0.5*x[1][1] + 0.5*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 4:
-      
+    }
+    case 4: {
       y[0] = 0.5*x[0][0] + 0.5*x[2][0];
       y[1] = 0.5*x[0][1] + 0.5*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 5:
-      
+    }
+    case 5: {
       y[0] = 0.5*x[0][0] + 0.5*x[1][0];
       y[1] = 0.5*x[0][1] + 0.5*x[1][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
+    }
     }
     
     return 0.0;
@@ -569,34 +580,26 @@ public:
     double y[2];
     
     const double * const * x = c.coordinates;
-    
-    // Evaluate all degrees of freedom
-    
     y[0] = x[0][0];
     y[1] = x[0][1];
     f.evaluate(vals, y, c);
     values[0] = vals[0];
-    
     y[0] = x[1][0];
     y[1] = x[1][1];
     f.evaluate(vals, y, c);
     values[1] = vals[0];
-    
     y[0] = x[2][0];
     y[1] = x[2][1];
     f.evaluate(vals, y, c);
     values[2] = vals[0];
-    
     y[0] = 0.5*x[1][0] + 0.5*x[2][0];
     y[1] = 0.5*x[1][1] + 0.5*x[2][1];
     f.evaluate(vals, y, c);
     values[3] = vals[0];
-    
     y[0] = 0.5*x[0][0] + 0.5*x[2][0];
     y[1] = 0.5*x[0][1] + 0.5*x[2][1];
     f.evaluate(vals, y, c);
     values[4] = vals[0];
-    
     y[0] = 0.5*x[0][0] + 0.5*x[1][0];
     y[1] = 0.5*x[0][1] + 0.5*x[1][1];
     f.evaluate(vals, y, c);
@@ -683,25 +686,47 @@ public:
                               const ufc::cell& c) const
   {
     // Extract vertex coordinates
+    // const double * const * element_coordinates = c.coordinates;
     
     // Compute Jacobian of affine map from reference cell
+    // const double J_00 = element_coordinates[1][0] - element_coordinates[0][0];
+    // const double J_01 = element_coordinates[2][0] - element_coordinates[0][0];
+    // const double J_10 = element_coordinates[1][1] - element_coordinates[0][1];
+    // const double J_11 = element_coordinates[2][1] - element_coordinates[0][1];
     
     // Compute determinant of Jacobian
+    // const double detJ = J_00*J_11 - J_01*J_10;
     
     // Compute inverse of Jacobian
+    // const double Jinv_00 =  J_11 / detJ;
+    // const double Jinv_01 = -J_01 / detJ;
+    // const double Jinv_10 = -J_10 / detJ;
+    // const double Jinv_11 =  J_00 / detJ;
     
     // Compute constants
+    // const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
+    // const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
     
     // Get coordinates and map to the reference (FIAT) element
+    // double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
+    // double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
     // Reset values
     *values = 0;
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
-    
     // Array of basisvalues
     double basisvalues[1] = {0};
     
     // Declare helper variables
+    // unsigned int rr = 0;
+    // unsigned int ss = 0;
+    // unsigned int tt = 0;
+    // double tmp5 = 0;
+    // double tmp6 = 0;
+    // double tmp7 = 0;
+    // double tmp0 = (1 + y + 2*x)/2;
+    // double tmp1 = (1 - y)/2;
+    // double tmp2 = tmp1*tmp1;
     
     // Compute basisvalues
     basisvalues[0] = 1;
@@ -711,10 +736,10 @@ public:
     {{1}};
     
     // Compute value(s).
-    for (unsigned int j = 0; j < 1; j++)
+    for (unsigned int r = 0; r < 1; r++)
     {
-      *values += coefficients0[dof][j]*basisvalues[j];
-    }// end loop over 'j'
+      *values += coefficients0[dof][r]*basisvalues[r];
+    }// end loop over 'r'
   }
 
   /// Evaluate all basis functions at given point in cell
@@ -746,13 +771,22 @@ public:
     const double detJ = J_00*J_11 - J_01*J_10;
     
     // Compute inverse of Jacobian
+    // const double Jinv_00 =  J_11 / detJ;
+    // const double Jinv_01 = -J_01 / detJ;
+    // const double Jinv_10 = -J_10 / detJ;
+    // const double Jinv_11 =  J_00 / detJ;
     
     // Compute constants
+    // const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
+    // const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
     
     // Get coordinates and map to the reference (FIAT) element
+    // double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
+    // double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
     
     // Compute number of derivatives.
-    unsigned int num_derivatives = 1;
+    unsigned int  num_derivatives = 1;
+    
     for (unsigned int r = 0; r < n; r++)
     {
       num_derivatives *= 2;
@@ -817,11 +851,19 @@ public:
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
-    
     // Array of basisvalues
     double basisvalues[1] = {0};
     
     // Declare helper variables
+    // unsigned int rr = 0;
+    // unsigned int ss = 0;
+    // unsigned int tt = 0;
+    // double tmp5 = 0;
+    // double tmp6 = 0;
+    // double tmp7 = 0;
+    // double tmp0 = (1 + y + 2*x)/2;
+    // double tmp1 = (1 - y)/2;
+    // double tmp2 = tmp1*tmp1;
     
     // Compute basisvalues
     basisvalues[0] = 1;
@@ -862,8 +904,11 @@ public:
         for (unsigned int u = 0; u < 1; u++)
         {
           dmats[t][u] = 0;
-          if(t == u)
-            dmats[t][u] = 1;
+          if (t == u)
+          {
+          dmats[t][u] = 1;
+          }
+          
         }// end loop over 'u'
       }// end loop over 't'
       
@@ -881,32 +926,34 @@ public:
         }// end loop over 't'
         
         // Update dmats using an inner product.
-        if(s == 0)
+        if (s == 0)
         {
-          for (unsigned int t = 0; t < 1; t++)
-          {
-            for (unsigned int u = 0; u < 1; u++)
-            {
-                for (unsigned int tu = 0; tu < 1; tu++)
-                {
-                    dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
-                }// end loop over 'tu'
-            }// end loop over 'u'
-          }// end loop over 't'
-        }
-        if(s == 1)
+        for (unsigned int t = 0; t < 1; t++)
         {
-          for (unsigned int t = 0; t < 1; t++)
+          for (unsigned int u = 0; u < 1; u++)
           {
-            for (unsigned int u = 0; u < 1; u++)
+            for (unsigned int tu = 0; tu < 1; tu++)
             {
-                for (unsigned int tu = 0; tu < 1; tu++)
-                {
-                    dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
-                }// end loop over 'tu'
-            }// end loop over 'u'
-          }// end loop over 't'
+              dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
+            }// end loop over 'tu'
+          }// end loop over 'u'
+        }// end loop over 't'
         }
+        
+        if (s == 1)
+        {
+        for (unsigned int t = 0; t < 1; t++)
+        {
+          for (unsigned int u = 0; u < 1; u++)
+          {
+            for (unsigned int tu = 0; tu < 1; tu++)
+            {
+              dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
+            }// end loop over 'tu'
+          }// end loop over 'u'
+        }// end loop over 't'
+        }
+        
       }// end loop over 's'
       for (unsigned int s = 0; s < 1; s++)
       {
@@ -925,16 +972,16 @@ public:
         values[row] += transform[row][col]*derivatives[col];
       }
     }
+    
     // Delete pointer to array of derivatives on FIAT element
     delete [] derivatives;
     
     // Delete pointer to array of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      delete [] combinations[row];
-      delete [] transform[row];
-    }
-    
+      delete [] combinations[r];
+      delete [] transform[r];
+    }// end loop over 'r'
     delete [] combinations;
     delete [] transform;
   }
@@ -946,7 +993,7 @@ public:
                                               const ufc::cell& c) const
   {
     // Element is constant, calling evaluate_basis_derivatives.
-    evaluate_basis_derivatives(0, values, coordinates, c);
+    evaluate_basis_derivatives(0, n, values, coordinates, c);
   }
 
   /// Evaluate linear functional for dof i on the function f
@@ -961,9 +1008,6 @@ public:
     double y[2];
     
     const double * const * x = c.coordinates;
-    
-    // Evaluate degree of freedom of function
-    
     y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
     y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
     f.evaluate(vals, y, c);
@@ -982,9 +1026,6 @@ public:
     double y[2];
     
     const double * const * x = c.coordinates;
-    
-    // Evaluate all degrees of freedom
-    
     y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
     y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
     f.evaluate(vals, y, c);
@@ -1050,15 +1091,18 @@ public:
   {
     switch (d)
     {
-    case 0:
+    case 0: {
       return true;
       break;
-    case 1:
+    }
+    case 1: {
       return true;
       break;
-    case 2:
+    }
+    case 2: {
       return false;
       break;
+    }
     }
     
     return false;
@@ -1119,15 +1163,18 @@ public:
   {
     switch (d)
     {
-    case 0:
+    case 0: {
       return 1;
       break;
-    case 1:
+    }
+    case 1: {
       return 1;
       break;
-    case 2:
+    }
+    case 2: {
       return 0;
       break;
+    }
     }
     
     return 0;
@@ -1138,12 +1185,16 @@ public:
                              const ufc::mesh& m,
                              const ufc::cell& c) const
   {
-    dofs[0] = c.entity_indices[0][0];
-    dofs[1] = c.entity_indices[0][1];
-    dofs[2] = c.entity_indices[0][2];
-    dofs[3] = c.entity_indices[1][0];
-    dofs[4] = c.entity_indices[1][1];
-    dofs[5] = c.entity_indices[1][2];
+    unsigned int offset = 0;
+    
+    dofs[0] = offset + c.entity_indices[0][0];
+    dofs[1] = offset + c.entity_indices[0][1];
+    dofs[2] = offset + c.entity_indices[0][2];
+    offset += m.num_entities[0];
+    dofs[3] = offset + c.entity_indices[1][0];
+    dofs[4] = offset + c.entity_indices[1][1];
+    dofs[5] = offset + c.entity_indices[1][2];
+    offset += m.num_entities[1];
   }
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -1152,21 +1203,24 @@ public:
   {
     switch (facet)
     {
-    case 0:
+    case 0: {
       dofs[0] = 1;
       dofs[1] = 2;
       dofs[2] = 3;
       break;
-    case 1:
+    }
+    case 1: {
       dofs[0] = 0;
       dofs[1] = 2;
       dofs[2] = 4;
       break;
-    case 2:
+    }
+    case 2: {
       dofs[0] = 0;
       dofs[1] = 1;
       dofs[2] = 5;
       break;
+    }
     }
     
   }
@@ -1175,53 +1229,65 @@ public:
   virtual void tabulate_entity_dofs(unsigned int* dofs,
                                     unsigned int d, unsigned int i) const
   {
-    if (d > 2) {
+    if (d > 2)
+    {
     throw std::runtime_error("d is larger than dimension (2)");
     }
     
     switch (d)
     {
-    case 0:
-      if (i > 2) {
+    case 0: {
+      if (i > 2)
+      {
       throw std::runtime_error("i is larger than number of entities (2)");
       }
       
       switch (i)
       {
-      case 0:
+      case 0: {
         dofs[0] = 0;
         break;
-      case 1:
+      }
+      case 1: {
         dofs[0] = 1;
         break;
-      case 2:
+      }
+      case 2: {
         dofs[0] = 2;
         break;
       }
+      }
       
       break;
-    case 1:
-      if (i > 2) {
+    }
+    case 1: {
+      if (i > 2)
+      {
       throw std::runtime_error("i is larger than number of entities (2)");
       }
       
       switch (i)
       {
-      case 0:
+      case 0: {
         dofs[0] = 3;
         break;
-      case 1:
+      }
+      case 1: {
         dofs[0] = 4;
         break;
-      case 2:
+      }
+      case 2: {
         dofs[0] = 5;
         break;
       }
+      }
       
       break;
-    case 2:
+    }
+    case 2: {
       
       break;
+    }
     }
     
   }
@@ -1294,15 +1360,18 @@ public:
   {
     switch (d)
     {
-    case 0:
+    case 0: {
       return false;
       break;
-    case 1:
+    }
+    case 1: {
       return false;
       break;
-    case 2:
+    }
+    case 2: {
       return true;
       break;
+    }
     }
     
     return false;
@@ -1363,15 +1432,18 @@ public:
   {
     switch (d)
     {
-    case 0:
+    case 0: {
       return 0;
       break;
-    case 1:
+    }
+    case 1: {
       return 0;
       break;
-    case 2:
+    }
+    case 2: {
       return 1;
       break;
+    }
     }
     
     return 0;
@@ -1391,15 +1463,18 @@ public:
   {
     switch (facet)
     {
-    case 0:
+    case 0: {
       
       break;
-    case 1:
+    }
+    case 1: {
       
       break;
-    case 2:
+    }
+    case 2: {
       
       break;
+    }
     }
     
   }
@@ -1408,25 +1483,30 @@ public:
   virtual void tabulate_entity_dofs(unsigned int* dofs,
                                     unsigned int d, unsigned int i) const
   {
-    if (d > 2) {
+    if (d > 2)
+    {
     throw std::runtime_error("d is larger than dimension (2)");
     }
     
     switch (d)
     {
-    case 0:
+    case 0: {
       
       break;
-    case 1:
+    }
+    case 1: {
       
       break;
-    case 2:
-      if (i > 0) {
+    }
+    case 2: {
+      if (i > 0)
+      {
       throw std::runtime_error("i is larger than number of entities (0)");
       }
       
       dofs[0] = 0;
       break;
+    }
     }
     
   }
@@ -1490,12 +1570,16 @@ public:
     const double J_11 = x[2][1] - x[0][1];
     
     // Compute determinant of Jacobian
-    double detJ_ = J_00*J_11 - J_01*J_10;
+    double detJ = J_00*J_11 - J_01*J_10;
     
     // Compute inverse of Jacobian
+    const double K_00 =  J_11 / detJ;
+    const double K_01 = -J_01 / detJ;
+    const double K_10 = -J_10 / detJ;
+    const double K_11 =  J_00 / detJ;
     
     // Set scale factor
-    const double det = std::abs(detJ_);
+    const double det = std::abs(detJ);
     
     // Array of quadrature weights
     static const double W1 = 0.5;
@@ -1514,7 +1598,6 @@ public:
     
     // Compute element tensor using UFL quadrature representation
     // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
-    // Total number of operations to compute element tensor: 1800
     
     // Loop quadrature points for integral
     // Number of operations to compute element tensor for following IP loop = 1800
@@ -1526,7 +1609,7 @@ public:
       for (unsigned int k = 0; k < 6; k++)
       {
         // Number of operations to compute entry: 50
-        A[j*6 + k] += ((Jinv_01*Jinv_01*FE0_D20[0][j] + Jinv_01*Jinv_11*FE0_D11[0][j] + Jinv_11*Jinv_01*FE0_D11[0][j] + Jinv_11*Jinv_11*FE0_D02[0][j]) + (Jinv_00*Jinv_00*FE0_D20[0][j] + Jinv_00*Jinv_10*FE0_D11[0][j] + Jinv_10*Jinv_00*FE0_D11[0][j] + Jinv_10*Jinv_10*FE0_D02[0][j]))*((Jinv_01*Jinv_01*FE0_D20[0][k] + Jinv_01*Jinv_11*FE0_D11[0][k] + Jinv_11*Jinv_01*FE0_D11[0][k] + Jinv_11*Jinv_11*FE0_D02[0][k]) + (Jinv_00*Jinv_00*FE0_D20[0][k] + Jinv_00*Jinv_10*FE0_D11[0][k] + Jinv_10*Jinv_00*FE0_D11[0][k] + Jinv_10*Jinv_10*FE0_D02[0][k]))*W1*det;
+        A[j*6 + k] += ((((K_01*K_01*FE0_D20[0][j] + K_01*K_11*FE0_D11[0][j] + K_11*K_01*FE0_D11[0][j] + K_11*K_11*FE0_D02[0][j]) + (K_00*K_00*FE0_D20[0][j] + K_00*K_10*FE0_D11[0][j] + K_10*K_00*FE0_D11[0][j] + K_10*K_10*FE0_D02[0][j])))*(((K_00*K_00*FE0_D20[0][k] + K_00*K_10*FE0_D11[0][k] + K_10*K_00*FE0_D11[0][k] + K_10*K_10*FE0_D02[0][k]) + (K_01*K_01*FE0_D20[0][k] + K_01*K_11*FE0_D11[0][k] + K_11*K_01*FE0_D11[0][k] + K_11*K_11*FE0_D02[0][k]))))*W1*det;
       }// end loop over 'k'
     }// end loop over 'j'
   }
@@ -1565,28 +1648,48 @@ public:
     const double * const * x0 = c0.coordinates;
     
     // Compute Jacobian of affine map from reference cell
+    const double J0_00 = x0[1][0] - x0[0][0];
+    const double J0_01 = x0[2][0] - x0[0][0];
+    const double J0_10 = x0[1][1] - x0[0][1];
+    const double J0_11 = x0[2][1] - x0[0][1];
     
     // Compute determinant of Jacobian
+    double detJ0 = J0_00*J0_11 - J0_01*J0_10;
     
     // Compute inverse of Jacobian
+    const double K0_00 =  J0_11 / detJ0;
+    const double K0_01 = -J0_01 / detJ0;
+    const double K0_10 = -J0_10 / detJ0;
+    const double K0_11 =  J0_00 / detJ0;
     
     // Extract vertex coordinates
+    const double * const * x1 = c1.coordinates;
     
     // Compute Jacobian of affine map from reference cell
+    const double J1_00 = x1[1][0] - x1[0][0];
+    const double J1_01 = x1[2][0] - x1[0][0];
+    const double J1_10 = x1[1][1] - x1[0][1];
+    const double J1_11 = x1[2][1] - x1[0][1];
     
     // Compute determinant of Jacobian
+    double detJ1 = J1_00*J1_11 - J1_01*J1_10;
     
     // Compute inverse of Jacobian
+    const double K1_00 =  J1_11 / detJ1;
+    const double K1_01 = -J1_01 / detJ1;
+    const double K1_10 = -J1_10 / detJ1;
+    const double K1_11 =  J1_00 / detJ1;
     
     // Get vertices on edge
     static unsigned int edge_vertices[3][2] = {{1, 2}, {0, 2}, {0, 1}};
-    const unsigned int v0 = edge_vertices[facet][0];
-    const unsigned int v1 = edge_vertices[facet][1];
+    const unsigned int v0 = edge_vertices[facet0][0];
+    const unsigned int v1 = edge_vertices[facet0][1];
     
     // Compute scale factor (length of edge scaled by length of reference interval)
     const double dx0 = x0[v1][0] - x0[v0][0];
     const double dx1 = x0[v1][1] - x0[v0][1];
     const double det = std::sqrt(dx0*dx0 + dx1*dx1);
+    
     const bool direction = dx1*(x0[facet0][0] - x0[v0][0]) - dx0*(x0[facet0][1] - x0[v0][1]) < 0;// Compute facet normals from the facet scale factor constants
     const double n00 = direction ? dx1 / det : -dx1 / det;
     const double n01 = direction ? -dx0 / det : dx0 / det;// Compute facet normals from the facet scale factor constants
@@ -1639,10 +1742,10 @@ public:
     // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
     switch (facet0)
     {
-    case 0:
+    case 0: {
       switch (facet1)
       {
-      case 0:
+      case 0: {
         // Total number of operations to compute element tensor (from this point): 27360
         
         // Loop quadrature points for integral
@@ -1656,74 +1759,19 @@ public:
             for (unsigned int k = 0; k < 6; k++)
             {
               // Number of operations to compute entry: 95
-              A[(j + 6)*12 + k] += (((Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f0_D01[ip][j])*n11 + (Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f0_D01[ip][j])*n10)*((Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f0_D01[ip][k])*n01 + (Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f0_D01[ip][k])*n00)*w[1][0]/(w[0][0]) + (((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][j] + Jinv1_00*Jinv1_10*FE0_f0_D11[ip][j] + Jinv1_10*Jinv1_00*FE0_f0_D11[ip][j] + Jinv1_10*Jinv1_10*FE0_f0_D02[ip][j]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][j] + Jinv1_01*Jinv1_11*FE0_f0_D11[ip][j] + Jinv1_11*Jinv1_01*FE0_f0_D11[ip][j] + Jinv1_11*Jinv1_11*FE0_f0_D02[ip][j]))*0.5*((Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f0_D01[ip][k])*n01 + (Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f0_D01[ip][k])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][k] + Jinv0_01*Jinv0_11*FE0_f0_D11[ip][k] + Jinv0_11*Jinv0_01*FE0_f0_D11[ip][k] + Jinv0_11*Jinv0_11*FE0_f0_D02[ip][k]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][k] + Jinv0_00*Jinv0_10*FE0_f0_D11[ip][k] + Jinv0_10*Jinv0_00*FE0_f0_D11[ip][k] + Jinv0_10*Jinv0_10*FE0_f0_D02[ip][k]))*0.5*((Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f0_D01[ip][j])*n11 + (Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f0_D01[ip][j])*n10)*-1))*W2[ip]*det;
+              A[((j + 6))*12 + k] += (((((((K1_00*FE0_f0_D10[ip][j] + K1_10*FE0_f0_D01[ip][j]))*n10 + ((K1_01*FE0_f0_D10[ip][j] + K1_11*FE0_f0_D01[ip][j]))*n11))*((((K0_01*FE0_f0_D10[ip][k] + K0_11*FE0_f0_D01[ip][k]))*n01 + ((K0_00*FE0_f0_D10[ip][k] + K0_10*FE0_f0_D01[ip][k]))*n00)))*w[1][0]/(w[0][0]) + ((((((K0_01*K0_01*FE0_f0_D20[ip][k] + K0_01*K0_11*FE0_f0_D11[ip][k] + K0_11*K0_01*FE0_f0_D11[ip][k] + K0_11*K0_11*FE0_f0_D02[ip][k]) + (K0_00*K0_00*FE0_f0_D20[ip][k] + K0_00*K0_10*FE0_f0_D11[ip][k] + K0_10*K0_00*FE0_f0_D11[ip][k] + K0_10*K0_10*FE0_f0_D02[ip][k])))*0.5)*((((K1_00*FE0_f0_D10[ip][j] + K1_10*FE0_f0_D01[ip][j]))*n10 + ((K1_01*FE0_f0_D10[ip][j] + K1_11*FE0_f0_D01[ip][j]))*n11)))*(-1) + (((((K1_01*K1_01*FE0_f0_D20[ip][j] + K1_01*K1_11*FE0_f0_D11[ip][j] + K1_11*K1_01*FE0_f0_D11[ip][j] + K1_11*K1_11*FE0_f0_D02[ip][j]) + (K1_00*K1_00*FE0_f0_D20[ip][j] + K1_00*K1_10*FE0_f0_D11[ip][j] + K1_10*K1_00*FE0_f0_D11[ip][j] + K1_10*K1_10*FE0_f0_D02[ip][j])))*0.5)*((((K0_01*FE0_f0_D10[ip][k] + K0_11*FE0_f0_D01[ip][k]))*n01 + ((K0_00*FE0_f0_D10[ip][k] + K0_10*FE0_f0_D01[ip][k]))*n00)))*(-1))))*W2[ip]*det;
               // Number of operations to compute entry: 95
-              A[(j + 6)*12 + (k + 6)] += ((((Jinv1_01*Jinv1_01*FE0_f0_D20[ip][k] + Jinv1_01*Jinv1_11*FE0_f0_D11[ip][k] + Jinv1_11*Jinv1_01*FE0_f0_D11[ip][k] + Jinv1_11*Jinv1_11*FE0_f0_D02[ip][k]) + (Jinv1_00*Jinv1_00*FE0_f0_D20[ip][k] + Jinv1_00*Jinv1_10*FE0_f0_D11[ip][k] + Jinv1_10*Jinv1_00*FE0_f0_D11[ip][k] + Jinv1_10*Jinv1_10*FE0_f0_D02[ip][k]))*0.5*((Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f0_D01[ip][j])*n11 + (Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f0_D01[ip][j])*n10)*-1 + ((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][j] + Jinv1_00*Jinv1_10*FE0_f0_D11[ip][j] + Jinv1_10*Jinv1_00*FE0_f0_D11[ip][j] + Jinv1_10*Jinv1_10*FE0_f0_D02[ip][j]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][j] + Jinv1_01*Jinv1_11*FE0_f0_D11[ip][j] + Jinv1_11*Jinv1_01*FE0_f0_D11[ip][j] + Jinv1_11*Jinv1_11*FE0_f0_D02[ip][j]))*0.5*((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f0_D01[ip][k])*n10 + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f0_D01[ip][k])*n11)*-1) + ((Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f0_D01[ip][j])*n11 + (Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f0_D01[ip][j])*n10)*((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f0_D01[ip][k])*n10 + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f0_D01[ip][k])*n11)*w[1][0]/(w[0][0]))*W2[ip]*det;
+              A[((j + 6))*12 + (k + 6)] += (((((((K1_00*FE0_f0_D10[ip][j] + K1_10*FE0_f0_D01[ip][j]))*n10 + ((K1_01*FE0_f0_D10[ip][j] + K1_11*FE0_f0_D01[ip][j]))*n11))*((((K1_00*FE0_f0_D10[ip][k] + K1_10*FE0_f0_D01[ip][k]))*n10 + ((K1_01*FE0_f0_D10[ip][k] + K1_11*FE0_f0_D01[ip][k]))*n11)))*w[1][0]/(w[0][0]) + ((((((K1_01*K1_01*FE0_f0_D20[ip][k] + K1_01*K1_11*FE0_f0_D11[ip][k] + K1_11*K1_01*FE0_f0_D11[ip][k] + K1_11*K1_11*FE0_f0_D02[ip][k]) + (K1_00*K1_00*FE0_f0_D20[ip][k] + K1_00*K1_10*FE0_f0_D11[ip][k] + K1_10*K1_00*FE0_f0_D11[ip][k] + K1_10*K1_10*FE0_f0_D02[ip][k])))*0.5)*((((K1_00*FE0_f0_D10[ip][j] + K1_10*FE0_f0_D01[ip][j]))*n10 + ((K1_01*FE0_f0_D10[ip][j] + K1_11*FE0_f0_D01[ip][j]))*n11)))*(-1) + (((((K1_01*K1_01*FE0_f0_D20[ip][j] + K1_01*K1_11*FE0_f0_D11[ip][j] + K1_11*K1_01*FE0_f0_D11[ip][j] + K1_11*K1_11*FE0_f0_D02[ip][j]) + (K1_00*K1_00*FE0_f0_D20[ip][j] + K1_00*K1_10*FE0_f0_D11[ip][j] + K1_10*K1_00*FE0_f0_D11[ip][j] + K1_10*K1_10*FE0_f0_D02[ip][j])))*0.5)*((((K1_00*FE0_f0_D10[ip][k] + K1_10*FE0_f0_D01[ip][k]))*n10 + ((K1_01*FE0_f0_D10[ip][k] + K1_11*FE0_f0_D01[ip][k]))*n11)))*(-1))))*W2[ip]*det;
               // Number of operations to compute entry: 95
-              A[j*12 + (k + 6)] += (((Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f0_D01[ip][j])*n01 + (Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f0_D01[ip][j])*n00)*((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f0_D01[ip][k])*n10 + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f0_D01[ip][k])*n11)*w[1][0]/(w[0][0]) + (((Jinv1_01*Jinv1_01*FE0_f0_D20[ip][k] + Jinv1_01*Jinv1_11*FE0_f0_D11[ip][k] + Jinv1_11*Jinv1_01*FE0_f0_D11[ip][k] + Jinv1_11*Jinv1_11*FE0_f0_D02[ip][k]) + (Jinv1_00*Jinv1_00*FE0_f0_D20[ip][k] + Jinv1_00*Jinv1_10*FE0_f0_D11[ip][k] + Jinv1_10*Jinv1_00*FE0_f0_D11[ip][k] + Jinv1_10*Jinv1_10*FE0_f0_D02[ip][k]))*0.5*((Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f0_D01[ip][j])*n01 + (Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f0_D01[ip][j])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][j] + Jinv0_01*Jinv0_11*FE0_f0_D11[ip][j] + Jinv0_11*Jinv0_01*FE0_f0_D11[ip][j] + Jinv0_11*Jinv0_11*FE0_f0_D02[ip][j]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][j] + Jinv0_00*Jinv0_10*FE0_f0_D11[ip][j] + Jinv0_10*Jinv0_00*FE0_f0_D11[ip][j] + Jinv0_10*Jinv0_10*FE0_f0_D02[ip][j]))*0.5*((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f0_D01[ip][k])*n10 + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f0_D01[ip][k])*n11)*-1))*W2[ip]*det;
+              A[j*12 + (k + 6)] += (((((((K0_01*FE0_f0_D10[ip][j] + K0_11*FE0_f0_D01[ip][j]))*n01 + ((K0_00*FE0_f0_D10[ip][j] + K0_10*FE0_f0_D01[ip][j]))*n00))*((((K1_00*FE0_f0_D10[ip][k] + K1_10*FE0_f0_D01[ip][k]))*n10 + ((K1_01*FE0_f0_D10[ip][k] + K1_11*FE0_f0_D01[ip][k]))*n11)))*w[1][0]/(w[0][0]) + ((((((K1_01*K1_01*FE0_f0_D20[ip][k] + K1_01*K1_11*FE0_f0_D11[ip][k] + K1_11*K1_01*FE0_f0_D11[ip][k] + K1_11*K1_11*FE0_f0_D02[ip][k]) + (K1_00*K1_00*FE0_f0_D20[ip][k] + K1_00*K1_10*FE0_f0_D11[ip][k] + K1_10*K1_00*FE0_f0_D11[ip][k] + K1_10*K1_10*FE0_f0_D02[ip][k])))*0.5)*((((K0_01*FE0_f0_D10[ip][j] + K0_11*FE0_f0_D01[ip][j]))*n01 + ((K0_00*FE0_f0_D10[ip][j] + K0_10*FE0_f0_D01[ip][j]))*n00)))*(-1) + (((((K0_01*K0_01*FE0_f0_D20[ip][j] + K0_01*K0_11*FE0_f0_D11[ip][j] + K0_11*K0_01*FE0_f0_D11[ip][j] + K0_11*K0_11*FE0_f0_D02[ip][j]) + (K0_00*K0_00*FE0_f0_D20[ip][j] + K0_00*K0_10*FE0_f0_D11[ip][j] + K0_10*K0_00*FE0_f0_D11[ip][j] + K0_10*K0_10*FE0_f0_D02[ip][j])))*0.5)*((((K1_00*FE0_f0_D10[ip][k] + K1_10*FE0_f0_D01[ip][k]))*n10 + ((K1_01*FE0_f0_D10[ip][k] + K1_11*FE0_f0_D01[ip][k]))*n11)))*(-1))))*W2[ip]*det;
               // Number of operations to compute entry: 95
-              A[j*12 + k] += ((((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][j] + Jinv0_01*Jinv0_11*FE0_f0_D11[ip][j] + Jinv0_11*Jinv0_01*FE0_f0_D11[ip][j] + Jinv0_11*Jinv0_11*FE0_f0_D02[ip][j]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][j] + Jinv0_00*Jinv0_10*FE0_f0_D11[ip][j] + Jinv0_10*Jinv0_00*FE0_f0_D11[ip][j] + Jinv0_10*Jinv0_10*FE0_f0_D02[ip][j]))*0.5*((Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f0_D01[ip][k])*n01 + (Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f0_D01[ip][k])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][k] + Jinv0_01*Jinv0_11*FE0_f0_D11[ip][k] + Jinv0_11*Jinv0_01*FE0_f0_D11[ip][k] + Jinv0_11*Jinv0_11*FE0_f0_D02[ip][k]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][k] + Jinv0_00*Jinv0_10*FE0_f0_D11[ip][k] + Jinv0_10*Jinv0_00*FE0_f0_D11[ip][k] + Jinv0_10*Jinv0_10*FE0_f0_D02[ip][k]))*0.5*((Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f0_D01[ip][j])*n01 + (Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f0_D01[ip][j])*n00)*-1) + ((Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f0_D01[ip][j])*n01 + (Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f0_D01[ip][j])*n00)*((Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f0_D01[ip][k])*n01 + (Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f0_D01[ip][k])*n00)*w[1][0]/(w[0][0]))*W2[ip]*det;
-            }// end loop over 'k'
-          }// end loop over 'j'
-        }// end loop over 'ip'
-        break;
-      case 1:
-        // Total number of operations to compute element tensor (from this point): 27360
-        
-        // Loop quadrature points for integral
-        // Number of operations to compute element tensor for following IP loop = 27360
-        for (unsigned int ip = 0; ip < 2; ip++)
-        {
-          
-          // Number of operations for primary indices: 13680
-          for (unsigned int j = 0; j < 6; j++)
-          {
-            for (unsigned int k = 0; k < 6; k++)
-            {
-              // Number of operations to compute entry: 95
-              A[(j + 6)*12 + k] += ((((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][j] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][j]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][j] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][j]))*0.5*((Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f0_D01[ip][k])*n01 + (Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f0_D01[ip][k])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][k] + Jinv0_01*Jinv0_11*FE0_f0_D11[ip][k] + Jinv0_11*Jinv0_01*FE0_f0_D11[ip][k] + Jinv0_11*Jinv0_11*FE0_f0_D02[ip][k]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][k] + Jinv0_00*Jinv0_10*FE0_f0_D11[ip][k] + Jinv0_10*Jinv0_00*FE0_f0_D11[ip][k] + Jinv0_10*Jinv0_10*FE0_f0_D02[ip][k]))*0.5*((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*-1) + ((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*((Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f0_D01[ip][k])*n01 + (Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f0_D01[ip][k])*n00)*w[1][0]/(w[0][0]))*W2[ip]*det;
-              // Number of operations to compute entry: 95
-              A[(j + 6)*12 + (k + 6)] += (((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*w[1][0]/(w[0][0]) + (((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][k] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][k]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][k] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][k]))*0.5*((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*-1 + ((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][j] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][j]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][j] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][j]))*0.5*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*-1))*W2[ip]*det;
-              // Number of operations to compute entry: 95
-              A[j*12 + (k + 6)] += (((Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f0_D01[ip][j])*n01 + (Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f0_D01[ip][j])*n00)*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*w[1][0]/(w[0][0]) + (((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][k] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][k]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][k] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][k]))*0.5*((Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f0_D01[ip][j])*n01 + (Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f0_D01[ip][j])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][j] + Jinv0_01*Jinv0_11*FE0_f0_D11[ip][j] + Jinv0_11*Jinv0_01*FE0_f0_D11[ip][j] + Jinv0_11*Jinv0_11*FE0_f0_D02[ip][j]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][j] + Jinv0_00*Jinv0_10*FE0_f0_D11[ip][j] + Jinv0_10*Jinv0_00*FE0_f0_D11[ip][j] + Jinv0_10*Jinv0_10*FE0_f0_D02[ip][j]))*0.5*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*-1))*W2[ip]*det;
-              // Number of operations to compute entry: 95
-              A[j*12 + k] += ((((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][j] + Jinv0_01*Jinv0_11*FE0_f0_D11[ip][j] + Jinv0_11*Jinv0_01*FE0_f0_D11[ip][j] + Jinv0_11*Jinv0_11*FE0_f0_D02[ip][j]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][j] + Jinv0_00*Jinv0_10*FE0_f0_D11[ip][j] + Jinv0_10*Jinv0_00*FE0_f0_D11[ip][j] + Jinv0_10*Jinv0_10*FE0_f0_D02[ip][j]))*0.5*((Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f0_D01[ip][k])*n01 + (Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f0_D01[ip][k])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][k] + Jinv0_01*Jinv0_11*FE0_f0_D11[ip][k] + Jinv0_11*Jinv0_01*FE0_f0_D11[ip][k] + Jinv0_11*Jinv0_11*FE0_f0_D02[ip][k]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][k] + Jinv0_00*Jinv0_10*FE0_f0_D11[ip][k] + Jinv0_10*Jinv0_00*FE0_f0_D11[ip][k] + Jinv0_10*Jinv0_10*FE0_f0_D02[ip][k]))*0.5*((Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f0_D01[ip][j])*n01 + (Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f0_D01[ip][j])*n00)*-1) + ((Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f0_D01[ip][j])*n01 + (Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f0_D01[ip][j])*n00)*((Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f0_D01[ip][k])*n01 + (Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f0_D01[ip][k])*n00)*w[1][0]/(w[0][0]))*W2[ip]*det;
-            }// end loop over 'k'
-          }// end loop over 'j'
-        }// end loop over 'ip'
-        break;
-      case 2:
-        // Total number of operations to compute element tensor (from this point): 27360
-        
-        // Loop quadrature points for integral
-        // Number of operations to compute element tensor for following IP loop = 27360
-        for (unsigned int ip = 0; ip < 2; ip++)
-        {
-          
-          // Number of operations for primary indices: 13680
-          for (unsigned int j = 0; j < 6; j++)
-          {
-            for (unsigned int k = 0; k < 6; k++)
-            {
-              // Number of operations to compute entry: 95
-              A[(j + 6)*12 + k] += ((((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][j] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][j]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][j] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][j]))*0.5*((Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f0_D01[ip][k])*n01 + (Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f0_D01[ip][k])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][k] + Jinv0_01*Jinv0_11*FE0_f0_D11[ip][k] + Jinv0_11*Jinv0_01*FE0_f0_D11[ip][k] + Jinv0_11*Jinv0_11*FE0_f0_D02[ip][k]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][k] + Jinv0_00*Jinv0_10*FE0_f0_D11[ip][k] + Jinv0_10*Jinv0_00*FE0_f0_D11[ip][k] + Jinv0_10*Jinv0_10*FE0_f0_D02[ip][k]))*0.5*((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*-1) + ((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*((Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f0_D01[ip][k])*n01 + (Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f0_D01[ip][k])*n00)*w[1][0]/(w[0][0]))*W2[ip]*det;
-              // Number of operations to compute entry: 95
-              A[(j + 6)*12 + (k + 6)] += (((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*w[1][0]/(w[0][0]) + (((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][k] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][k]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][k] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][k]))*0.5*((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*-1 + ((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][j] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][j]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][j] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][j]))*0.5*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*-1))*W2[ip]*det;
-              // Number of operations to compute entry: 95
-              A[j*12 + (k + 6)] += (((Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f0_D01[ip][j])*n01 + (Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f0_D01[ip][j])*n00)*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*w[1][0]/(w[0][0]) + (((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][k] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][k]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][k] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][k]))*0.5*((Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f0_D01[ip][j])*n01 + (Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f0_D01[ip][j])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][j] + Jinv0_01*Jinv0_11*FE0_f0_D11[ip][j] + Jinv0_11*Jinv0_01*FE0_f0_D11[ip][j] + Jinv0_11*Jinv0_11*FE0_f0_D02[ip][j]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][j] + Jinv0_00*Jinv0_10*FE0_f0_D11[ip][j] + Jinv0_10*Jinv0_00*FE0_f0_D11[ip][j] + Jinv0_10*Jinv0_10*FE0_f0_D02[ip][j]))*0.5*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*-1))*W2[ip]*det;
-              // Number of operations to compute entry: 95
-              A[j*12 + k] += ((((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][j] + Jinv0_01*Jinv0_11*FE0_f0_D11[ip][j] + Jinv0_11*Jinv0_01*FE0_f0_D11[ip][j] + Jinv0_11*Jinv0_11*FE0_f0_D02[ip][j]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][j] + Jinv0_00*Jinv0_10*FE0_f0_D11[ip][j] + Jinv0_10*Jinv0_00*FE0_f0_D11[ip][j] + Jinv0_10*Jinv0_10*FE0_f0_D02[ip][j]))*0.5*((Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f0_D01[ip][k])*n01 + (Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f0_D01[ip][k])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][k] + Jinv0_01*Jinv0_11*FE0_f0_D11[ip][k] + Jinv0_11*Jinv0_01*FE0_f0_D11[ip][k] + Jinv0_11*Jinv0_11*FE0_f0_D02[ip][k]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][k] + Jinv0_00*Jinv0_10*FE0_f0_D11[ip][k] + Jinv0_10*Jinv0_00*FE0_f0_D11[ip][k] + Jinv0_10*Jinv0_10*FE0_f0_D02[ip][k]))*0.5*((Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f0_D01[ip][j])*n01 + (Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f0_D01[ip][j])*n00)*-1) + ((Jinv0_01*FE0_f0_D10[ip][j] + Jinv0_11*FE0_f0_D01[ip][j])*n01 + (Jinv0_00*FE0_f0_D10[ip][j] + Jinv0_10*FE0_f0_D01[ip][j])*n00)*((Jinv0_01*FE0_f0_D10[ip][k] + Jinv0_11*FE0_f0_D01[ip][k])*n01 + (Jinv0_00*FE0_f0_D10[ip][k] + Jinv0_10*FE0_f0_D01[ip][k])*n00)*w[1][0]/(w[0][0]))*W2[ip]*det;
+              A[j*12 + k] += (((((((K0_01*FE0_f0_D10[ip][j] + K0_11*FE0_f0_D01[ip][j]))*n01 + ((K0_00*FE0_f0_D10[ip][j] + K0_10*FE0_f0_D01[ip][j]))*n00))*((((K0_01*FE0_f0_D10[ip][k] + K0_11*FE0_f0_D01[ip][k]))*n01 + ((K0_00*FE0_f0_D10[ip][k] + K0_10*FE0_f0_D01[ip][k]))*n00)))*w[1][0]/(w[0][0]) + ((((((K0_01*K0_01*FE0_f0_D20[ip][k] + K0_01*K0_11*FE0_f0_D11[ip][k] + K0_11*K0_01*FE0_f0_D11[ip][k] + K0_11*K0_11*FE0_f0_D02[ip][k]) + (K0_00*K0_00*FE0_f0_D20[ip][k] + K0_00*K0_10*FE0_f0_D11[ip][k] + K0_10*K0_00*FE0_f0_D11[ip][k] + K0_10*K0_10*FE0_f0_D02[ip][k])))*0.5)*((((K0_01*FE0_f0_D10[ip][j] + K0_11*FE0_f0_D01[ip][j]))*n01 + ((K0_00*FE0_f0_D10[ip][j] + K0_10*FE0_f0_D01[ip][j]))*n00)))*(-1) + (((((K0_01*K0_01*FE0_f0_D20[ip][j] + K0_01*K0_11*FE0_f0_D11[ip][j] + K0_11*K0_01*FE0_f0_D11[ip][j] + K0_11*K0_11*FE0_f0_D02[ip][j]) + (K0_00*K0_00*FE0_f0_D20[ip][j] + K0_00*K0_10*FE0_f0_D11[ip][j] + K0_10*K0_00*FE0_f0_D11[ip][j] + K0_10*K0_10*FE0_f0_D02[ip][j])))*0.5)*((((K0_01*FE0_f0_D10[ip][k] + K0_11*FE0_f0_D01[ip][k]))*n01 + ((K0_00*FE0_f0_D10[ip][k] + K0_10*FE0_f0_D01[ip][k]))*n00)))*(-1))))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
         break;
       }
-      
-      break;
-    case 1:
-      switch (facet1)
-      {
-      case 0:
+      case 1: {
         // Total number of operations to compute element tensor (from this point): 27360
         
         // Loop quadrature points for integral
@@ -1737,74 +1785,19 @@ public:
             for (unsigned int k = 0; k < 6; k++)
             {
               // Number of operations to compute entry: 95
-              A[(j + 6)*12 + k] += (((Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f0_D01[ip][j])*n11 + (Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f0_D01[ip][j])*n10)*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*w[1][0]/(w[0][0]) + (((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][j] + Jinv1_00*Jinv1_10*FE0_f0_D11[ip][j] + Jinv1_10*Jinv1_00*FE0_f0_D11[ip][j] + Jinv1_10*Jinv1_10*FE0_f0_D02[ip][j]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][j] + Jinv1_01*Jinv1_11*FE0_f0_D11[ip][j] + Jinv1_11*Jinv1_01*FE0_f0_D11[ip][j] + Jinv1_11*Jinv1_11*FE0_f0_D02[ip][j]))*0.5*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][k] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][k]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][k] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][k]))*0.5*((Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f0_D01[ip][j])*n11 + (Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f0_D01[ip][j])*n10)*-1))*W2[ip]*det;
+              A[((j + 6))*12 + k] += (((((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11))*((((K0_01*FE0_f0_D10[ip][k] + K0_11*FE0_f0_D01[ip][k]))*n01 + ((K0_00*FE0_f0_D10[ip][k] + K0_10*FE0_f0_D01[ip][k]))*n00)))*w[1][0]/(w[0][0]) + ((((((K1_01*K1_01*FE0_f0_D20[ip][j] + K1_01*K1_11*FE0_f1_D11[ip][j] + K1_11*K1_01*FE0_f1_D11[ip][j] + K1_11*K1_11*FE0_f1_D02[ip][j]) + (K1_00*K1_00*FE0_f0_D20[ip][j] + K1_00*K1_10*FE0_f1_D11[ip][j] + K1_10*K1_00*FE0_f1_D11[ip][j] + K1_10*K1_10*FE0_f1_D02[ip][j])))*0.5)*((((K0_01*FE0_f0_D10[ip][k] + K0_11*FE0_f0_D01[ip][k]))*n01 + ((K0_00*FE0_f0_D10[ip][k] + K0_10*FE0_f0_D01[ip][k]))*n00)))*(-1) + (((((K0_01*K0_01*FE0_f0_D20[ip][k] + K0_01*K0_11*FE0_f0_D11[ip][k] + K0_11*K0_01*FE0_f0_D11[ip][k] + K0_11*K0_11*FE0_f0_D02[ip][k]) + (K0_00*K0_00*FE0_f0_D20[ip][k] + K0_00*K0_10*FE0_f0_D11[ip][k] + K0_10*K0_00*FE0_f0_D11[ip][k] + K0_10*K0_10*FE0_f0_D02[ip][k])))*0.5)*((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11)))*(-1))))*W2[ip]*det;
               // Number of operations to compute entry: 95
-              A[(j + 6)*12 + (k + 6)] += ((((Jinv1_01*Jinv1_01*FE0_f0_D20[ip][k] + Jinv1_01*Jinv1_11*FE0_f0_D11[ip][k] + Jinv1_11*Jinv1_01*FE0_f0_D11[ip][k] + Jinv1_11*Jinv1_11*FE0_f0_D02[ip][k]) + (Jinv1_00*Jinv1_00*FE0_f0_D20[ip][k] + Jinv1_00*Jinv1_10*FE0_f0_D11[ip][k] + Jinv1_10*Jinv1_00*FE0_f0_D11[ip][k] + Jinv1_10*Jinv1_10*FE0_f0_D02[ip][k]))*0.5*((Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f0_D01[ip][j])*n11 + (Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f0_D01[ip][j])*n10)*-1 + ((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][j] + Jinv1_00*Jinv1_10*FE0_f0_D11[ip][j] + Jinv1_10*Jinv1_00*FE0_f0_D11[ip][j] + Jinv1_10*Jinv1_10*FE0_f0_D02[ip][j]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][j] + Jinv1_01*Jinv1_11*FE0_f0_D11[ip][j] + Jinv1_11*Jinv1_01*FE0_f0_D11[ip][j] + Jinv1_11*Jinv1_11*FE0_f0_D02[ip][j]))*0.5*((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f0_D01[ip][k])*n10 + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f0_D01[ip][k])*n11)*-1) + ((Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f0_D01[ip][j])*n11 + (Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f0_D01[ip][j])*n10)*((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f0_D01[ip][k])*n10 + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f0_D01[ip][k])*n11)*w[1][0]/(w[0][0]))*W2[ip]*det;
+              A[((j + 6))*12 + (k + 6)] += ((((((((K1_01*K1_01*FE0_f0_D20[ip][j] + K1_01*K1_11*FE0_f1_D11[ip][j] + K1_11*K1_01*FE0_f1_D11[ip][j] + K1_11*K1_11*FE0_f1_D02[ip][j]) + (K1_00*K1_00*FE0_f0_D20[ip][j] + K1_00*K1_10*FE0_f1_D11[ip][j] + K1_10*K1_00*FE0_f1_D11[ip][j] + K1_10*K1_10*FE0_f1_D02[ip][j])))*0.5)*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*(-1) + (((((K1_00*K1_00*FE0_f0_D20[ip][k] + K1_00*K1_10*FE0_f1_D11[ip][k] + K1_10*K1_00*FE0_f1_D11[ip][k] + K1_10*K1_10*FE0_f1_D02[ip][k]) + (K1_01*K1_01*FE0_f0_D20[ip][k] + K1_01*K1_11*FE0_f1_D11[ip][k] + K1_11*K1_01*FE0_f1_D11[ip][k] + K1_11*K1_11*FE0_f1_D02[ip][k])))*0.5)*((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11)))*(-1)) + (((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11))*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*w[1][0]/(w[0][0])))*W2[ip]*det;
               // Number of operations to compute entry: 95
-              A[j*12 + (k + 6)] += (((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f0_D01[ip][k])*n10 + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f0_D01[ip][k])*n11)*w[1][0]/(w[0][0]) + (((Jinv1_01*Jinv1_01*FE0_f0_D20[ip][k] + Jinv1_01*Jinv1_11*FE0_f0_D11[ip][k] + Jinv1_11*Jinv1_01*FE0_f0_D11[ip][k] + Jinv1_11*Jinv1_11*FE0_f0_D02[ip][k]) + (Jinv1_00*Jinv1_00*FE0_f0_D20[ip][k] + Jinv1_00*Jinv1_10*FE0_f0_D11[ip][k] + Jinv1_10*Jinv1_00*FE0_f0_D11[ip][k] + Jinv1_10*Jinv1_10*FE0_f0_D02[ip][k]))*0.5*((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][j] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][j]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][j] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][j]))*0.5*((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f0_D01[ip][k])*n10 + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f0_D01[ip][k])*n11)*-1))*W2[ip]*det;
+              A[j*12 + (k + 6)] += (((((((K0_01*FE0_f0_D10[ip][j] + K0_11*FE0_f0_D01[ip][j]))*n01 + ((K0_00*FE0_f0_D10[ip][j] + K0_10*FE0_f0_D01[ip][j]))*n00))*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*w[1][0]/(w[0][0]) + ((((((K0_01*K0_01*FE0_f0_D20[ip][j] + K0_01*K0_11*FE0_f0_D11[ip][j] + K0_11*K0_01*FE0_f0_D11[ip][j] + K0_11*K0_11*FE0_f0_D02[ip][j]) + (K0_00*K0_00*FE0_f0_D20[ip][j] + K0_00*K0_10*FE0_f0_D11[ip][j] + K0_10*K0_00*FE0_f0_D11[ip][j] + K0_10*K0_10*FE0_f0_D02[ip][j])))*0.5)*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*(-1) + (((((K1_00*K1_00*FE0_f0_D20[ip][k] + K1_00*K1_10*FE0_f1_D11[ip][k] + K1_10*K1_00*FE0_f1_D11[ip][k] + K1_10*K1_10*FE0_f1_D02[ip][k]) + (K1_01*K1_01*FE0_f0_D20[ip][k] + K1_01*K1_11*FE0_f1_D11[ip][k] + K1_11*K1_01*FE0_f1_D11[ip][k] + K1_11*K1_11*FE0_f1_D02[ip][k])))*0.5)*((((K0_01*FE0_f0_D10[ip][j] + K0_11*FE0_f0_D01[ip][j]))*n01 + ((K0_00*FE0_f0_D10[ip][j] + K0_10*FE0_f0_D01[ip][j]))*n00)))*(-1))))*W2[ip]*det;
               // Number of operations to compute entry: 95
-              A[j*12 + k] += ((((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][j] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][j]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][j] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][j]))*0.5*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][k] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][k]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][k] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][k]))*0.5*((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*-1) + ((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*w[1][0]/(w[0][0]))*W2[ip]*det;
-            }// end loop over 'k'
-          }// end loop over 'j'
-        }// end loop over 'ip'
-        break;
-      case 1:
-        // Total number of operations to compute element tensor (from this point): 27360
-        
-        // Loop quadrature points for integral
-        // Number of operations to compute element tensor for following IP loop = 27360
-        for (unsigned int ip = 0; ip < 2; ip++)
-        {
-          
-          // Number of operations for primary indices: 13680
-          for (unsigned int j = 0; j < 6; j++)
-          {
-            for (unsigned int k = 0; k < 6; k++)
-            {
-              // Number of operations to compute entry: 95
-              A[(j + 6)*12 + k] += ((((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][j] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][j]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][j] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][j]))*0.5*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][k] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][k]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][k] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][k]))*0.5*((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*-1) + ((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*w[1][0]/(w[0][0]))*W2[ip]*det;
-              // Number of operations to compute entry: 95
-              A[(j + 6)*12 + (k + 6)] += (((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*w[1][0]/(w[0][0]) + (((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][k] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][k]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][k] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][k]))*0.5*((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*-1 + ((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][j] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][j]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][j] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][j]))*0.5*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*-1))*W2[ip]*det;
-              // Number of operations to compute entry: 95
-              A[j*12 + (k + 6)] += (((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*w[1][0]/(w[0][0]) + (((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][k] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][k]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][k] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][k]))*0.5*((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][j] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][j]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][j] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][j]))*0.5*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*-1))*W2[ip]*det;
-              // Number of operations to compute entry: 95
-              A[j*12 + k] += ((((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][j] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][j]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][j] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][j]))*0.5*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][k] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][k]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][k] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][k]))*0.5*((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*-1) + ((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*w[1][0]/(w[0][0]))*W2[ip]*det;
-            }// end loop over 'k'
-          }// end loop over 'j'
-        }// end loop over 'ip'
-        break;
-      case 2:
-        // Total number of operations to compute element tensor (from this point): 27360
-        
-        // Loop quadrature points for integral
-        // Number of operations to compute element tensor for following IP loop = 27360
-        for (unsigned int ip = 0; ip < 2; ip++)
-        {
-          
-          // Number of operations for primary indices: 13680
-          for (unsigned int j = 0; j < 6; j++)
-          {
-            for (unsigned int k = 0; k < 6; k++)
-            {
-              // Number of operations to compute entry: 95
-              A[(j + 6)*12 + k] += ((((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][j] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][j]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][j] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][j]))*0.5*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][k] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][k]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][k] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][k]))*0.5*((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*-1) + ((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*w[1][0]/(w[0][0]))*W2[ip]*det;
-              // Number of operations to compute entry: 95
-              A[(j + 6)*12 + (k + 6)] += (((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*w[1][0]/(w[0][0]) + (((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][k] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][k]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][k] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][k]))*0.5*((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*-1 + ((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][j] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][j]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][j] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][j]))*0.5*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*-1))*W2[ip]*det;
-              // Number of operations to compute entry: 95
-              A[j*12 + (k + 6)] += (((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*w[1][0]/(w[0][0]) + (((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][k] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][k]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][k] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][k]))*0.5*((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][j] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][j]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][j] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][j]))*0.5*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*-1))*W2[ip]*det;
-              // Number of operations to compute entry: 95
-              A[j*12 + k] += ((((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][j] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][j]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][j] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][j]))*0.5*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][k] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][k]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][k] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][k]))*0.5*((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*-1) + ((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*w[1][0]/(w[0][0]))*W2[ip]*det;
+              A[j*12 + k] += (((((((K0_01*FE0_f0_D10[ip][j] + K0_11*FE0_f0_D01[ip][j]))*n01 + ((K0_00*FE0_f0_D10[ip][j] + K0_10*FE0_f0_D01[ip][j]))*n00))*((((K0_01*FE0_f0_D10[ip][k] + K0_11*FE0_f0_D01[ip][k]))*n01 + ((K0_00*FE0_f0_D10[ip][k] + K0_10*FE0_f0_D01[ip][k]))*n00)))*w[1][0]/(w[0][0]) + ((((((K0_01*K0_01*FE0_f0_D20[ip][k] + K0_01*K0_11*FE0_f0_D11[ip][k] + K0_11*K0_01*FE0_f0_D11[ip][k] + K0_11*K0_11*FE0_f0_D02[ip][k]) + (K0_00*K0_00*FE0_f0_D20[ip][k] + K0_00*K0_10*FE0_f0_D11[ip][k] + K0_10*K0_00*FE0_f0_D11[ip][k] + K0_10*K0_10*FE0_f0_D02[ip][k])))*0.5)*((((K0_01*FE0_f0_D10[ip][j] + K0_11*FE0_f0_D01[ip][j]))*n01 + ((K0_00*FE0_f0_D10[ip][j] + K0_10*FE0_f0_D01[ip][j]))*n00)))*(-1) + (((((K0_01*K0_01*FE0_f0_D20[ip][j] + K0_01*K0_11*FE0_f0_D11[ip][j] + K0_11*K0_01*FE0_f0_D11[ip][j] + K0_11*K0_11*FE0_f0_D02[ip][j]) + (K0_00*K0_00*FE0_f0_D20[ip][j] + K0_00*K0_10*FE0_f0_D11[ip][j] + K0_10*K0_00*FE0_f0_D11[ip][j] + K0_10*K0_10*FE0_f0_D02[ip][j])))*0.5)*((((K0_01*FE0_f0_D10[ip][k] + K0_11*FE0_f0_D01[ip][k]))*n01 + ((K0_00*FE0_f0_D10[ip][k] + K0_10*FE0_f0_D01[ip][k]))*n00)))*(-1))))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
         break;
       }
-      
-      break;
-    case 2:
-      switch (facet1)
-      {
-      case 0:
+      case 2: {
         // Total number of operations to compute element tensor (from this point): 27360
         
         // Loop quadrature points for integral
@@ -1818,70 +1811,192 @@ public:
             for (unsigned int k = 0; k < 6; k++)
             {
               // Number of operations to compute entry: 95
-              A[(j + 6)*12 + k] += (((Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f0_D01[ip][j])*n11 + (Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f0_D01[ip][j])*n10)*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*w[1][0]/(w[0][0]) + (((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][j] + Jinv1_00*Jinv1_10*FE0_f0_D11[ip][j] + Jinv1_10*Jinv1_00*FE0_f0_D11[ip][j] + Jinv1_10*Jinv1_10*FE0_f0_D02[ip][j]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][j] + Jinv1_01*Jinv1_11*FE0_f0_D11[ip][j] + Jinv1_11*Jinv1_01*FE0_f0_D11[ip][j] + Jinv1_11*Jinv1_11*FE0_f0_D02[ip][j]))*0.5*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][k] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][k]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][k] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][k]))*0.5*((Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f0_D01[ip][j])*n11 + (Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f0_D01[ip][j])*n10)*-1))*W2[ip]*det;
+              A[((j + 6))*12 + k] += (((((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11))*((((K0_01*FE0_f0_D10[ip][k] + K0_11*FE0_f0_D01[ip][k]))*n01 + ((K0_00*FE0_f0_D10[ip][k] + K0_10*FE0_f0_D01[ip][k]))*n00)))*w[1][0]/(w[0][0]) + ((((((K1_01*K1_01*FE0_f0_D20[ip][j] + K1_01*K1_11*FE0_f1_D11[ip][j] + K1_11*K1_01*FE0_f1_D11[ip][j] + K1_11*K1_11*FE0_f1_D02[ip][j]) + (K1_00*K1_00*FE0_f0_D20[ip][j] + K1_00*K1_10*FE0_f1_D11[ip][j] + K1_10*K1_00*FE0_f1_D11[ip][j] + K1_10*K1_10*FE0_f1_D02[ip][j])))*0.5)*((((K0_01*FE0_f0_D10[ip][k] + K0_11*FE0_f0_D01[ip][k]))*n01 + ((K0_00*FE0_f0_D10[ip][k] + K0_10*FE0_f0_D01[ip][k]))*n00)))*(-1) + (((((K0_01*K0_01*FE0_f0_D20[ip][k] + K0_01*K0_11*FE0_f0_D11[ip][k] + K0_11*K0_01*FE0_f0_D11[ip][k] + K0_11*K0_11*FE0_f0_D02[ip][k]) + (K0_00*K0_00*FE0_f0_D20[ip][k] + K0_00*K0_10*FE0_f0_D11[ip][k] + K0_10*K0_00*FE0_f0_D11[ip][k] + K0_10*K0_10*FE0_f0_D02[ip][k])))*0.5)*((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11)))*(-1))))*W2[ip]*det;
               // Number of operations to compute entry: 95
-              A[(j + 6)*12 + (k + 6)] += ((((Jinv1_01*Jinv1_01*FE0_f0_D20[ip][k] + Jinv1_01*Jinv1_11*FE0_f0_D11[ip][k] + Jinv1_11*Jinv1_01*FE0_f0_D11[ip][k] + Jinv1_11*Jinv1_11*FE0_f0_D02[ip][k]) + (Jinv1_00*Jinv1_00*FE0_f0_D20[ip][k] + Jinv1_00*Jinv1_10*FE0_f0_D11[ip][k] + Jinv1_10*Jinv1_00*FE0_f0_D11[ip][k] + Jinv1_10*Jinv1_10*FE0_f0_D02[ip][k]))*0.5*((Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f0_D01[ip][j])*n11 + (Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f0_D01[ip][j])*n10)*-1 + ((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][j] + Jinv1_00*Jinv1_10*FE0_f0_D11[ip][j] + Jinv1_10*Jinv1_00*FE0_f0_D11[ip][j] + Jinv1_10*Jinv1_10*FE0_f0_D02[ip][j]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][j] + Jinv1_01*Jinv1_11*FE0_f0_D11[ip][j] + Jinv1_11*Jinv1_01*FE0_f0_D11[ip][j] + Jinv1_11*Jinv1_11*FE0_f0_D02[ip][j]))*0.5*((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f0_D01[ip][k])*n10 + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f0_D01[ip][k])*n11)*-1) + ((Jinv1_01*FE0_f0_D10[ip][j] + Jinv1_11*FE0_f0_D01[ip][j])*n11 + (Jinv1_00*FE0_f0_D10[ip][j] + Jinv1_10*FE0_f0_D01[ip][j])*n10)*((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f0_D01[ip][k])*n10 + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f0_D01[ip][k])*n11)*w[1][0]/(w[0][0]))*W2[ip]*det;
+              A[((j + 6))*12 + (k + 6)] += ((((((((K1_01*K1_01*FE0_f0_D20[ip][j] + K1_01*K1_11*FE0_f1_D11[ip][j] + K1_11*K1_01*FE0_f1_D11[ip][j] + K1_11*K1_11*FE0_f1_D02[ip][j]) + (K1_00*K1_00*FE0_f0_D20[ip][j] + K1_00*K1_10*FE0_f1_D11[ip][j] + K1_10*K1_00*FE0_f1_D11[ip][j] + K1_10*K1_10*FE0_f1_D02[ip][j])))*0.5)*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*(-1) + (((((K1_00*K1_00*FE0_f0_D20[ip][k] + K1_00*K1_10*FE0_f1_D11[ip][k] + K1_10*K1_00*FE0_f1_D11[ip][k] + K1_10*K1_10*FE0_f1_D02[ip][k]) + (K1_01*K1_01*FE0_f0_D20[ip][k] + K1_01*K1_11*FE0_f1_D11[ip][k] + K1_11*K1_01*FE0_f1_D11[ip][k] + K1_11*K1_11*FE0_f1_D02[ip][k])))*0.5)*((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11)))*(-1)) + (((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11))*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*w[1][0]/(w[0][0])))*W2[ip]*det;
               // Number of operations to compute entry: 95
-              A[j*12 + (k + 6)] += (((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f0_D01[ip][k])*n10 + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f0_D01[ip][k])*n11)*w[1][0]/(w[0][0]) + (((Jinv1_01*Jinv1_01*FE0_f0_D20[ip][k] + Jinv1_01*Jinv1_11*FE0_f0_D11[ip][k] + Jinv1_11*Jinv1_01*FE0_f0_D11[ip][k] + Jinv1_11*Jinv1_11*FE0_f0_D02[ip][k]) + (Jinv1_00*Jinv1_00*FE0_f0_D20[ip][k] + Jinv1_00*Jinv1_10*FE0_f0_D11[ip][k] + Jinv1_10*Jinv1_00*FE0_f0_D11[ip][k] + Jinv1_10*Jinv1_10*FE0_f0_D02[ip][k]))*0.5*((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][j] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][j]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][j] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][j]))*0.5*((Jinv1_00*FE0_f0_D10[ip][k] + Jinv1_10*FE0_f0_D01[ip][k])*n10 + (Jinv1_01*FE0_f0_D10[ip][k] + Jinv1_11*FE0_f0_D01[ip][k])*n11)*-1))*W2[ip]*det;
+              A[j*12 + (k + 6)] += (((((((K0_01*FE0_f0_D10[ip][j] + K0_11*FE0_f0_D01[ip][j]))*n01 + ((K0_00*FE0_f0_D10[ip][j] + K0_10*FE0_f0_D01[ip][j]))*n00))*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*w[1][0]/(w[0][0]) + ((((((K0_01*K0_01*FE0_f0_D20[ip][j] + K0_01*K0_11*FE0_f0_D11[ip][j] + K0_11*K0_01*FE0_f0_D11[ip][j] + K0_11*K0_11*FE0_f0_D02[ip][j]) + (K0_00*K0_00*FE0_f0_D20[ip][j] + K0_00*K0_10*FE0_f0_D11[ip][j] + K0_10*K0_00*FE0_f0_D11[ip][j] + K0_10*K0_10*FE0_f0_D02[ip][j])))*0.5)*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*(-1) + (((((K1_00*K1_00*FE0_f0_D20[ip][k] + K1_00*K1_10*FE0_f1_D11[ip][k] + K1_10*K1_00*FE0_f1_D11[ip][k] + K1_10*K1_10*FE0_f1_D02[ip][k]) + (K1_01*K1_01*FE0_f0_D20[ip][k] + K1_01*K1_11*FE0_f1_D11[ip][k] + K1_11*K1_01*FE0_f1_D11[ip][k] + K1_11*K1_11*FE0_f1_D02[ip][k])))*0.5)*((((K0_01*FE0_f0_D10[ip][j] + K0_11*FE0_f0_D01[ip][j]))*n01 + ((K0_00*FE0_f0_D10[ip][j] + K0_10*FE0_f0_D01[ip][j]))*n00)))*(-1))))*W2[ip]*det;
               // Number of operations to compute entry: 95
-              A[j*12 + k] += ((((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][j] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][j]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][j] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][j]))*0.5*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][k] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][k]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][k] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][k]))*0.5*((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*-1) + ((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*w[1][0]/(w[0][0]))*W2[ip]*det;
-            }// end loop over 'k'
-          }// end loop over 'j'
-        }// end loop over 'ip'
-        break;
-      case 1:
-        // Total number of operations to compute element tensor (from this point): 27360
-        
-        // Loop quadrature points for integral
-        // Number of operations to compute element tensor for following IP loop = 27360
-        for (unsigned int ip = 0; ip < 2; ip++)
-        {
-          
-          // Number of operations for primary indices: 13680
-          for (unsigned int j = 0; j < 6; j++)
-          {
-            for (unsigned int k = 0; k < 6; k++)
-            {
-              // Number of operations to compute entry: 95
-              A[(j + 6)*12 + k] += ((((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][j] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][j]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][j] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][j]))*0.5*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][k] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][k]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][k] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][k]))*0.5*((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*-1) + ((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*w[1][0]/(w[0][0]))*W2[ip]*det;
-              // Number of operations to compute entry: 95
-              A[(j + 6)*12 + (k + 6)] += (((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*w[1][0]/(w[0][0]) + (((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][k] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][k]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][k] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][k]))*0.5*((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*-1 + ((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][j] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][j]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][j] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][j]))*0.5*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*-1))*W2[ip]*det;
-              // Number of operations to compute entry: 95
-              A[j*12 + (k + 6)] += (((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*w[1][0]/(w[0][0]) + (((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][k] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][k]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][k] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][k]))*0.5*((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][j] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][j]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][j] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][j]))*0.5*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*-1))*W2[ip]*det;
-              // Number of operations to compute entry: 95
-              A[j*12 + k] += ((((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][j] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][j]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][j] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][j]))*0.5*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][k] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][k]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][k] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][k]))*0.5*((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*-1) + ((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*w[1][0]/(w[0][0]))*W2[ip]*det;
-            }// end loop over 'k'
-          }// end loop over 'j'
-        }// end loop over 'ip'
-        break;
-      case 2:
-        // Total number of operations to compute element tensor (from this point): 27360
-        
-        // Loop quadrature points for integral
-        // Number of operations to compute element tensor for following IP loop = 27360
-        for (unsigned int ip = 0; ip < 2; ip++)
-        {
-          
-          // Number of operations for primary indices: 13680
-          for (unsigned int j = 0; j < 6; j++)
-          {
-            for (unsigned int k = 0; k < 6; k++)
-            {
-              // Number of operations to compute entry: 95
-              A[(j + 6)*12 + k] += ((((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][j] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][j]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][j] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][j]))*0.5*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][k] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][k]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][k] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][k]))*0.5*((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*-1) + ((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*w[1][0]/(w[0][0]))*W2[ip]*det;
-              // Number of operations to compute entry: 95
-              A[(j + 6)*12 + (k + 6)] += (((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*w[1][0]/(w[0][0]) + (((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][k] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][k]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][k] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][k]))*0.5*((Jinv1_01*FE0_f1_D10[ip][j] + Jinv1_11*FE0_f1_D01[ip][j])*n11 + (Jinv1_00*FE0_f1_D10[ip][j] + Jinv1_10*FE0_f1_D01[ip][j])*n10)*-1 + ((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][j] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][j] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][j]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][j] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][j] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][j]))*0.5*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*-1))*W2[ip]*det;
-              // Number of operations to compute entry: 95
-              A[j*12 + (k + 6)] += (((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*w[1][0]/(w[0][0]) + (((Jinv1_00*Jinv1_00*FE0_f0_D20[ip][k] + Jinv1_00*Jinv1_10*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_00*FE0_f1_D11[ip][k] + Jinv1_10*Jinv1_10*FE0_f1_D02[ip][k]) + (Jinv1_01*Jinv1_01*FE0_f0_D20[ip][k] + Jinv1_01*Jinv1_11*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_01*FE0_f1_D11[ip][k] + Jinv1_11*Jinv1_11*FE0_f1_D02[ip][k]))*0.5*((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][j] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][j]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][j] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][j]))*0.5*((Jinv1_01*FE0_f1_D10[ip][k] + Jinv1_11*FE0_f1_D01[ip][k])*n11 + (Jinv1_00*FE0_f1_D10[ip][k] + Jinv1_10*FE0_f1_D01[ip][k])*n10)*-1))*W2[ip]*det;
-              // Number of operations to compute entry: 95
-              A[j*12 + k] += ((((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][j] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][j] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][j]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][j] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][j] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][j]))*0.5*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*-1 + ((Jinv0_01*Jinv0_01*FE0_f0_D20[ip][k] + Jinv0_01*Jinv0_11*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_01*FE0_f1_D11[ip][k] + Jinv0_11*Jinv0_11*FE0_f1_D02[ip][k]) + (Jinv0_00*Jinv0_00*FE0_f0_D20[ip][k] + Jinv0_00*Jinv0_10*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_00*FE0_f1_D11[ip][k] + Jinv0_10*Jinv0_10*FE0_f1_D02[ip][k]))*0.5*((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*-1) + ((Jinv0_00*FE0_f1_D10[ip][j] + Jinv0_10*FE0_f1_D01[ip][j])*n00 + (Jinv0_01*FE0_f1_D10[ip][j] + Jinv0_11*FE0_f1_D01[ip][j])*n01)*((Jinv0_01*FE0_f1_D10[ip][k] + Jinv0_11*FE0_f1_D01[ip][k])*n01 + (Jinv0_00*FE0_f1_D10[ip][k] + Jinv0_10*FE0_f1_D01[ip][k])*n00)*w[1][0]/(w[0][0]))*W2[ip]*det;
+              A[j*12 + k] += (((((((K0_01*FE0_f0_D10[ip][j] + K0_11*FE0_f0_D01[ip][j]))*n01 + ((K0_00*FE0_f0_D10[ip][j] + K0_10*FE0_f0_D01[ip][j]))*n00))*((((K0_01*FE0_f0_D10[ip][k] + K0_11*FE0_f0_D01[ip][k]))*n01 + ((K0_00*FE0_f0_D10[ip][k] + K0_10*FE0_f0_D01[ip][k]))*n00)))*w[1][0]/(w[0][0]) + ((((((K0_01*K0_01*FE0_f0_D20[ip][k] + K0_01*K0_11*FE0_f0_D11[ip][k] + K0_11*K0_01*FE0_f0_D11[ip][k] + K0_11*K0_11*FE0_f0_D02[ip][k]) + (K0_00*K0_00*FE0_f0_D20[ip][k] + K0_00*K0_10*FE0_f0_D11[ip][k] + K0_10*K0_00*FE0_f0_D11[ip][k] + K0_10*K0_10*FE0_f0_D02[ip][k])))*0.5)*((((K0_01*FE0_f0_D10[ip][j] + K0_11*FE0_f0_D01[ip][j]))*n01 + ((K0_00*FE0_f0_D10[ip][j] + K0_10*FE0_f0_D01[ip][j]))*n00)))*(-1) + (((((K0_01*K0_01*FE0_f0_D20[ip][j] + K0_01*K0_11*FE0_f0_D11[ip][j] + K0_11*K0_01*FE0_f0_D11[ip][j] + K0_11*K0_11*FE0_f0_D02[ip][j]) + (K0_00*K0_00*FE0_f0_D20[ip][j] + K0_00*K0_10*FE0_f0_D11[ip][j] + K0_10*K0_00*FE0_f0_D11[ip][j] + K0_10*K0_10*FE0_f0_D02[ip][j])))*0.5)*((((K0_01*FE0_f0_D10[ip][k] + K0_11*FE0_f0_D01[ip][k]))*n01 + ((K0_00*FE0_f0_D10[ip][k] + K0_10*FE0_f0_D01[ip][k]))*n00)))*(-1))))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
         break;
       }
+      }
       
       break;
+    }
+    case 1: {
+      switch (facet1)
+      {
+      case 0: {
+        // Total number of operations to compute element tensor (from this point): 27360
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 27360
+        for (unsigned int ip = 0; ip < 2; ip++)
+        {
+          
+          // Number of operations for primary indices: 13680
+          for (unsigned int j = 0; j < 6; j++)
+          {
+            for (unsigned int k = 0; k < 6; k++)
+            {
+              // Number of operations to compute entry: 95
+              A[((j + 6))*12 + k] += (((((((K1_00*FE0_f0_D10[ip][j] + K1_10*FE0_f0_D01[ip][j]))*n10 + ((K1_01*FE0_f0_D10[ip][j] + K1_11*FE0_f0_D01[ip][j]))*n11))*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*w[1][0]/(w[0][0]) + ((((((K1_01*K1_01*FE0_f0_D20[ip][j] + K1_01*K1_11*FE0_f0_D11[ip][j] + K1_11*K1_01*FE0_f0_D11[ip][j] + K1_11*K1_11*FE0_f0_D02[ip][j]) + (K1_00*K1_00*FE0_f0_D20[ip][j] + K1_00*K1_10*FE0_f0_D11[ip][j] + K1_10*K1_00*FE0_f0_D11[ip][j] + K1_10*K1_10*FE0_f0_D02[ip][j])))*0.5)*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*(-1) + (((((K0_00*K0_00*FE0_f0_D20[ip][k] + K0_00*K0_10*FE0_f1_D11[ip][k] + K0_10*K0_00*FE0_f1_D11[ip][k] + K0_10*K0_10*FE0_f1_D02[ip][k]) + (K0_01*K0_01*FE0_f0_D20[ip][k] + K0_01*K0_11*FE0_f1_D11[ip][k] + K0_11*K0_01*FE0_f1_D11[ip][k] + K0_11*K0_11*FE0_f1_D02[ip][k])))*0.5)*((((K1_00*FE0_f0_D10[ip][j] + K1_10*FE0_f0_D01[ip][j]))*n10 + ((K1_01*FE0_f0_D10[ip][j] + K1_11*FE0_f0_D01[ip][j]))*n11)))*(-1))))*W2[ip]*det;
+              // Number of operations to compute entry: 95
+              A[((j + 6))*12 + (k + 6)] += (((((((K1_00*FE0_f0_D10[ip][j] + K1_10*FE0_f0_D01[ip][j]))*n10 + ((K1_01*FE0_f0_D10[ip][j] + K1_11*FE0_f0_D01[ip][j]))*n11))*((((K1_00*FE0_f0_D10[ip][k] + K1_10*FE0_f0_D01[ip][k]))*n10 + ((K1_01*FE0_f0_D10[ip][k] + K1_11*FE0_f0_D01[ip][k]))*n11)))*w[1][0]/(w[0][0]) + ((((((K1_01*K1_01*FE0_f0_D20[ip][k] + K1_01*K1_11*FE0_f0_D11[ip][k] + K1_11*K1_01*FE0_f0_D11[ip][k] + K1_11*K1_11*FE0_f0_D02[ip][k]) + (K1_00*K1_00*FE0_f0_D20[ip][k] + K1_00*K1_10*FE0_f0_D11[ip][k] + K1_10*K1_00*FE0_f0_D11[ip][k] + K1_10*K1_10*FE0_f0_D02[ip][k])))*0.5)*((((K1_00*FE0_f0_D10[ip][j] + K1_10*FE0_f0_D01[ip][j]))*n10 + ((K1_01*FE0_f0_D10[ip][j] + K1_11*FE0_f0_D01[ip][j]))*n11)))*(-1) + (((((K1_01*K1_01*FE0_f0_D20[ip][j] + K1_01*K1_11*FE0_f0_D11[ip][j] + K1_11*K1_01*FE0_f0_D11[ip][j] + K1_11*K1_11*FE0_f0_D02[ip][j]) + (K1_00*K1_00*FE0_f0_D20[ip][j] + K1_00*K1_10*FE0_f0_D11[ip][j] + K1_10*K1_00*FE0_f0_D11[ip][j] + K1_10*K1_10*FE0_f0_D02[ip][j])))*0.5)*((((K1_00*FE0_f0_D10[ip][k] + K1_10*FE0_f0_D01[ip][k]))*n10 + ((K1_01*FE0_f0_D10[ip][k] + K1_11*FE0_f0_D01[ip][k]))*n11)))*(-1))))*W2[ip]*det;
+              // Number of operations to compute entry: 95
+              A[j*12 + (k + 6)] += (((((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01))*((((K1_00*FE0_f0_D10[ip][k] + K1_10*FE0_f0_D01[ip][k]))*n10 + ((K1_01*FE0_f0_D10[ip][k] + K1_11*FE0_f0_D01[ip][k]))*n11)))*w[1][0]/(w[0][0]) + ((((((K0_01*K0_01*FE0_f0_D20[ip][j] + K0_01*K0_11*FE0_f1_D11[ip][j] + K0_11*K0_01*FE0_f1_D11[ip][j] + K0_11*K0_11*FE0_f1_D02[ip][j]) + (K0_00*K0_00*FE0_f0_D20[ip][j] + K0_00*K0_10*FE0_f1_D11[ip][j] + K0_10*K0_00*FE0_f1_D11[ip][j] + K0_10*K0_10*FE0_f1_D02[ip][j])))*0.5)*((((K1_00*FE0_f0_D10[ip][k] + K1_10*FE0_f0_D01[ip][k]))*n10 + ((K1_01*FE0_f0_D10[ip][k] + K1_11*FE0_f0_D01[ip][k]))*n11)))*(-1) + (((((K1_01*K1_01*FE0_f0_D20[ip][k] + K1_01*K1_11*FE0_f0_D11[ip][k] + K1_11*K1_01*FE0_f0_D11[ip][k] + K1_11*K1_11*FE0_f0_D02[ip][k]) + (K1_00*K1_00*FE0_f0_D20[ip][k] + K1_00*K1_10*FE0_f0_D11[ip][k] + K1_10*K1_00*FE0_f0_D11[ip][k] + K1_10*K1_10*FE0_f0_D02[ip][k])))*0.5)*((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01)))*(-1))))*W2[ip]*det;
+              // Number of operations to compute entry: 95
+              A[j*12 + k] += (((((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01))*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*w[1][0]/(w[0][0]) + ((((((K0_00*K0_00*FE0_f0_D20[ip][k] + K0_00*K0_10*FE0_f1_D11[ip][k] + K0_10*K0_00*FE0_f1_D11[ip][k] + K0_10*K0_10*FE0_f1_D02[ip][k]) + (K0_01*K0_01*FE0_f0_D20[ip][k] + K0_01*K0_11*FE0_f1_D11[ip][k] + K0_11*K0_01*FE0_f1_D11[ip][k] + K0_11*K0_11*FE0_f1_D02[ip][k])))*0.5)*((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01)))*(-1) + (((((K0_01*K0_01*FE0_f0_D20[ip][j] + K0_01*K0_11*FE0_f1_D11[ip][j] + K0_11*K0_01*FE0_f1_D11[ip][j] + K0_11*K0_11*FE0_f1_D02[ip][j]) + (K0_00*K0_00*FE0_f0_D20[ip][j] + K0_00*K0_10*FE0_f1_D11[ip][j] + K0_10*K0_00*FE0_f1_D11[ip][j] + K0_10*K0_10*FE0_f1_D02[ip][j])))*0.5)*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*(-1))))*W2[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        break;
+      }
+      case 1: {
+        // Total number of operations to compute element tensor (from this point): 27360
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 27360
+        for (unsigned int ip = 0; ip < 2; ip++)
+        {
+          
+          // Number of operations for primary indices: 13680
+          for (unsigned int j = 0; j < 6; j++)
+          {
+            for (unsigned int k = 0; k < 6; k++)
+            {
+              // Number of operations to compute entry: 95
+              A[((j + 6))*12 + k] += (((((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11))*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*w[1][0]/(w[0][0]) + ((((((K0_00*K0_00*FE0_f0_D20[ip][k] + K0_00*K0_10*FE0_f1_D11[ip][k] + K0_10*K0_00*FE0_f1_D11[ip][k] + K0_10*K0_10*FE0_f1_D02[ip][k]) + (K0_01*K0_01*FE0_f0_D20[ip][k] + K0_01*K0_11*FE0_f1_D11[ip][k] + K0_11*K0_01*FE0_f1_D11[ip][k] + K0_11*K0_11*FE0_f1_D02[ip][k])))*0.5)*((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11)))*(-1) + (((((K1_01*K1_01*FE0_f0_D20[ip][j] + K1_01*K1_11*FE0_f1_D11[ip][j] + K1_11*K1_01*FE0_f1_D11[ip][j] + K1_11*K1_11*FE0_f1_D02[ip][j]) + (K1_00*K1_00*FE0_f0_D20[ip][j] + K1_00*K1_10*FE0_f1_D11[ip][j] + K1_10*K1_00*FE0_f1_D11[ip][j] + K1_10*K1_10*FE0_f1_D02[ip][j])))*0.5)*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*(-1))))*W2[ip]*det;
+              // Number of operations to compute entry: 95
+              A[((j + 6))*12 + (k + 6)] += ((((((((K1_01*K1_01*FE0_f0_D20[ip][j] + K1_01*K1_11*FE0_f1_D11[ip][j] + K1_11*K1_01*FE0_f1_D11[ip][j] + K1_11*K1_11*FE0_f1_D02[ip][j]) + (K1_00*K1_00*FE0_f0_D20[ip][j] + K1_00*K1_10*FE0_f1_D11[ip][j] + K1_10*K1_00*FE0_f1_D11[ip][j] + K1_10*K1_10*FE0_f1_D02[ip][j])))*0.5)*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*(-1) + (((((K1_00*K1_00*FE0_f0_D20[ip][k] + K1_00*K1_10*FE0_f1_D11[ip][k] + K1_10*K1_00*FE0_f1_D11[ip][k] + K1_10*K1_10*FE0_f1_D02[ip][k]) + (K1_01*K1_01*FE0_f0_D20[ip][k] + K1_01*K1_11*FE0_f1_D11[ip][k] + K1_11*K1_01*FE0_f1_D11[ip][k] + K1_11*K1_11*FE0_f1_D02[ip][k])))*0.5)*((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11)))*(-1)) + (((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11))*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*w[1][0]/(w[0][0])))*W2[ip]*det;
+              // Number of operations to compute entry: 95
+              A[j*12 + (k + 6)] += ((((((((K0_01*K0_01*FE0_f0_D20[ip][j] + K0_01*K0_11*FE0_f1_D11[ip][j] + K0_11*K0_01*FE0_f1_D11[ip][j] + K0_11*K0_11*FE0_f1_D02[ip][j]) + (K0_00*K0_00*FE0_f0_D20[ip][j] + K0_00*K0_10*FE0_f1_D11[ip][j] + K0_10*K0_00*FE0_f1_D11[ip][j] + K0_10*K0_10*FE0_f1_D02[ip][j])))*0.5)*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*(-1) + (((((K1_00*K1_00*FE0_f0_D20[ip][k] + K1_00*K1_10*FE0_f1_D11[ip][k] + K1_10*K1_00*FE0_f1_D11[ip][k] + K1_10*K1_10*FE0_f1_D02[ip][k]) + (K1_01*K1_01*FE0_f0_D20[ip][k] + K1_01*K1_11*FE0_f1_D11[ip][k] + K1_11*K1_01*FE0_f1_D11[ip][k] + K1_11*K1_11*FE0_f1_D02[ip][k])))*0.5)*((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01)))*(-1)) + (((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01))*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*w[1][0]/(w[0][0])))*W2[ip]*det;
+              // Number of operations to compute entry: 95
+              A[j*12 + k] += (((((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01))*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*w[1][0]/(w[0][0]) + ((((((K0_00*K0_00*FE0_f0_D20[ip][k] + K0_00*K0_10*FE0_f1_D11[ip][k] + K0_10*K0_00*FE0_f1_D11[ip][k] + K0_10*K0_10*FE0_f1_D02[ip][k]) + (K0_01*K0_01*FE0_f0_D20[ip][k] + K0_01*K0_11*FE0_f1_D11[ip][k] + K0_11*K0_01*FE0_f1_D11[ip][k] + K0_11*K0_11*FE0_f1_D02[ip][k])))*0.5)*((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01)))*(-1) + (((((K0_01*K0_01*FE0_f0_D20[ip][j] + K0_01*K0_11*FE0_f1_D11[ip][j] + K0_11*K0_01*FE0_f1_D11[ip][j] + K0_11*K0_11*FE0_f1_D02[ip][j]) + (K0_00*K0_00*FE0_f0_D20[ip][j] + K0_00*K0_10*FE0_f1_D11[ip][j] + K0_10*K0_00*FE0_f1_D11[ip][j] + K0_10*K0_10*FE0_f1_D02[ip][j])))*0.5)*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*(-1))))*W2[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        break;
+      }
+      case 2: {
+        // Total number of operations to compute element tensor (from this point): 27360
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 27360
+        for (unsigned int ip = 0; ip < 2; ip++)
+        {
+          
+          // Number of operations for primary indices: 13680
+          for (unsigned int j = 0; j < 6; j++)
+          {
+            for (unsigned int k = 0; k < 6; k++)
+            {
+              // Number of operations to compute entry: 95
+              A[((j + 6))*12 + k] += (((((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11))*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*w[1][0]/(w[0][0]) + ((((((K0_00*K0_00*FE0_f0_D20[ip][k] + K0_00*K0_10*FE0_f1_D11[ip][k] + K0_10*K0_00*FE0_f1_D11[ip][k] + K0_10*K0_10*FE0_f1_D02[ip][k]) + (K0_01*K0_01*FE0_f0_D20[ip][k] + K0_01*K0_11*FE0_f1_D11[ip][k] + K0_11*K0_01*FE0_f1_D11[ip][k] + K0_11*K0_11*FE0_f1_D02[ip][k])))*0.5)*((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11)))*(-1) + (((((K1_01*K1_01*FE0_f0_D20[ip][j] + K1_01*K1_11*FE0_f1_D11[ip][j] + K1_11*K1_01*FE0_f1_D11[ip][j] + K1_11*K1_11*FE0_f1_D02[ip][j]) + (K1_00*K1_00*FE0_f0_D20[ip][j] + K1_00*K1_10*FE0_f1_D11[ip][j] + K1_10*K1_00*FE0_f1_D11[ip][j] + K1_10*K1_10*FE0_f1_D02[ip][j])))*0.5)*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*(-1))))*W2[ip]*det;
+              // Number of operations to compute entry: 95
+              A[((j + 6))*12 + (k + 6)] += ((((((((K1_01*K1_01*FE0_f0_D20[ip][j] + K1_01*K1_11*FE0_f1_D11[ip][j] + K1_11*K1_01*FE0_f1_D11[ip][j] + K1_11*K1_11*FE0_f1_D02[ip][j]) + (K1_00*K1_00*FE0_f0_D20[ip][j] + K1_00*K1_10*FE0_f1_D11[ip][j] + K1_10*K1_00*FE0_f1_D11[ip][j] + K1_10*K1_10*FE0_f1_D02[ip][j])))*0.5)*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*(-1) + (((((K1_00*K1_00*FE0_f0_D20[ip][k] + K1_00*K1_10*FE0_f1_D11[ip][k] + K1_10*K1_00*FE0_f1_D11[ip][k] + K1_10*K1_10*FE0_f1_D02[ip][k]) + (K1_01*K1_01*FE0_f0_D20[ip][k] + K1_01*K1_11*FE0_f1_D11[ip][k] + K1_11*K1_01*FE0_f1_D11[ip][k] + K1_11*K1_11*FE0_f1_D02[ip][k])))*0.5)*((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11)))*(-1)) + (((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11))*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*w[1][0]/(w[0][0])))*W2[ip]*det;
+              // Number of operations to compute entry: 95
+              A[j*12 + (k + 6)] += ((((((((K0_01*K0_01*FE0_f0_D20[ip][j] + K0_01*K0_11*FE0_f1_D11[ip][j] + K0_11*K0_01*FE0_f1_D11[ip][j] + K0_11*K0_11*FE0_f1_D02[ip][j]) + (K0_00*K0_00*FE0_f0_D20[ip][j] + K0_00*K0_10*FE0_f1_D11[ip][j] + K0_10*K0_00*FE0_f1_D11[ip][j] + K0_10*K0_10*FE0_f1_D02[ip][j])))*0.5)*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*(-1) + (((((K1_00*K1_00*FE0_f0_D20[ip][k] + K1_00*K1_10*FE0_f1_D11[ip][k] + K1_10*K1_00*FE0_f1_D11[ip][k] + K1_10*K1_10*FE0_f1_D02[ip][k]) + (K1_01*K1_01*FE0_f0_D20[ip][k] + K1_01*K1_11*FE0_f1_D11[ip][k] + K1_11*K1_01*FE0_f1_D11[ip][k] + K1_11*K1_11*FE0_f1_D02[ip][k])))*0.5)*((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01)))*(-1)) + (((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01))*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*w[1][0]/(w[0][0])))*W2[ip]*det;
+              // Number of operations to compute entry: 95
+              A[j*12 + k] += (((((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01))*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*w[1][0]/(w[0][0]) + ((((((K0_00*K0_00*FE0_f0_D20[ip][k] + K0_00*K0_10*FE0_f1_D11[ip][k] + K0_10*K0_00*FE0_f1_D11[ip][k] + K0_10*K0_10*FE0_f1_D02[ip][k]) + (K0_01*K0_01*FE0_f0_D20[ip][k] + K0_01*K0_11*FE0_f1_D11[ip][k] + K0_11*K0_01*FE0_f1_D11[ip][k] + K0_11*K0_11*FE0_f1_D02[ip][k])))*0.5)*((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01)))*(-1) + (((((K0_01*K0_01*FE0_f0_D20[ip][j] + K0_01*K0_11*FE0_f1_D11[ip][j] + K0_11*K0_01*FE0_f1_D11[ip][j] + K0_11*K0_11*FE0_f1_D02[ip][j]) + (K0_00*K0_00*FE0_f0_D20[ip][j] + K0_00*K0_10*FE0_f1_D11[ip][j] + K0_10*K0_00*FE0_f1_D11[ip][j] + K0_10*K0_10*FE0_f1_D02[ip][j])))*0.5)*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*(-1))))*W2[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        break;
+      }
+      }
+      
+      break;
+    }
+    case 2: {
+      switch (facet1)
+      {
+      case 0: {
+        // Total number of operations to compute element tensor (from this point): 27360
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 27360
+        for (unsigned int ip = 0; ip < 2; ip++)
+        {
+          
+          // Number of operations for primary indices: 13680
+          for (unsigned int j = 0; j < 6; j++)
+          {
+            for (unsigned int k = 0; k < 6; k++)
+            {
+              // Number of operations to compute entry: 95
+              A[((j + 6))*12 + k] += (((((((K1_00*FE0_f0_D10[ip][j] + K1_10*FE0_f0_D01[ip][j]))*n10 + ((K1_01*FE0_f0_D10[ip][j] + K1_11*FE0_f0_D01[ip][j]))*n11))*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*w[1][0]/(w[0][0]) + ((((((K1_01*K1_01*FE0_f0_D20[ip][j] + K1_01*K1_11*FE0_f0_D11[ip][j] + K1_11*K1_01*FE0_f0_D11[ip][j] + K1_11*K1_11*FE0_f0_D02[ip][j]) + (K1_00*K1_00*FE0_f0_D20[ip][j] + K1_00*K1_10*FE0_f0_D11[ip][j] + K1_10*K1_00*FE0_f0_D11[ip][j] + K1_10*K1_10*FE0_f0_D02[ip][j])))*0.5)*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*(-1) + (((((K0_00*K0_00*FE0_f0_D20[ip][k] + K0_00*K0_10*FE0_f1_D11[ip][k] + K0_10*K0_00*FE0_f1_D11[ip][k] + K0_10*K0_10*FE0_f1_D02[ip][k]) + (K0_01*K0_01*FE0_f0_D20[ip][k] + K0_01*K0_11*FE0_f1_D11[ip][k] + K0_11*K0_01*FE0_f1_D11[ip][k] + K0_11*K0_11*FE0_f1_D02[ip][k])))*0.5)*((((K1_00*FE0_f0_D10[ip][j] + K1_10*FE0_f0_D01[ip][j]))*n10 + ((K1_01*FE0_f0_D10[ip][j] + K1_11*FE0_f0_D01[ip][j]))*n11)))*(-1))))*W2[ip]*det;
+              // Number of operations to compute entry: 95
+              A[((j + 6))*12 + (k + 6)] += (((((((K1_00*FE0_f0_D10[ip][j] + K1_10*FE0_f0_D01[ip][j]))*n10 + ((K1_01*FE0_f0_D10[ip][j] + K1_11*FE0_f0_D01[ip][j]))*n11))*((((K1_00*FE0_f0_D10[ip][k] + K1_10*FE0_f0_D01[ip][k]))*n10 + ((K1_01*FE0_f0_D10[ip][k] + K1_11*FE0_f0_D01[ip][k]))*n11)))*w[1][0]/(w[0][0]) + ((((((K1_01*K1_01*FE0_f0_D20[ip][k] + K1_01*K1_11*FE0_f0_D11[ip][k] + K1_11*K1_01*FE0_f0_D11[ip][k] + K1_11*K1_11*FE0_f0_D02[ip][k]) + (K1_00*K1_00*FE0_f0_D20[ip][k] + K1_00*K1_10*FE0_f0_D11[ip][k] + K1_10*K1_00*FE0_f0_D11[ip][k] + K1_10*K1_10*FE0_f0_D02[ip][k])))*0.5)*((((K1_00*FE0_f0_D10[ip][j] + K1_10*FE0_f0_D01[ip][j]))*n10 + ((K1_01*FE0_f0_D10[ip][j] + K1_11*FE0_f0_D01[ip][j]))*n11)))*(-1) + (((((K1_01*K1_01*FE0_f0_D20[ip][j] + K1_01*K1_11*FE0_f0_D11[ip][j] + K1_11*K1_01*FE0_f0_D11[ip][j] + K1_11*K1_11*FE0_f0_D02[ip][j]) + (K1_00*K1_00*FE0_f0_D20[ip][j] + K1_00*K1_10*FE0_f0_D11[ip][j] + K1_10*K1_00*FE0_f0_D11[ip][j] + K1_10*K1_10*FE0_f0_D02[ip][j])))*0.5)*((((K1_00*FE0_f0_D10[ip][k] + K1_10*FE0_f0_D01[ip][k]))*n10 + ((K1_01*FE0_f0_D10[ip][k] + K1_11*FE0_f0_D01[ip][k]))*n11)))*(-1))))*W2[ip]*det;
+              // Number of operations to compute entry: 95
+              A[j*12 + (k + 6)] += (((((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01))*((((K1_00*FE0_f0_D10[ip][k] + K1_10*FE0_f0_D01[ip][k]))*n10 + ((K1_01*FE0_f0_D10[ip][k] + K1_11*FE0_f0_D01[ip][k]))*n11)))*w[1][0]/(w[0][0]) + ((((((K0_01*K0_01*FE0_f0_D20[ip][j] + K0_01*K0_11*FE0_f1_D11[ip][j] + K0_11*K0_01*FE0_f1_D11[ip][j] + K0_11*K0_11*FE0_f1_D02[ip][j]) + (K0_00*K0_00*FE0_f0_D20[ip][j] + K0_00*K0_10*FE0_f1_D11[ip][j] + K0_10*K0_00*FE0_f1_D11[ip][j] + K0_10*K0_10*FE0_f1_D02[ip][j])))*0.5)*((((K1_00*FE0_f0_D10[ip][k] + K1_10*FE0_f0_D01[ip][k]))*n10 + ((K1_01*FE0_f0_D10[ip][k] + K1_11*FE0_f0_D01[ip][k]))*n11)))*(-1) + (((((K1_01*K1_01*FE0_f0_D20[ip][k] + K1_01*K1_11*FE0_f0_D11[ip][k] + K1_11*K1_01*FE0_f0_D11[ip][k] + K1_11*K1_11*FE0_f0_D02[ip][k]) + (K1_00*K1_00*FE0_f0_D20[ip][k] + K1_00*K1_10*FE0_f0_D11[ip][k] + K1_10*K1_00*FE0_f0_D11[ip][k] + K1_10*K1_10*FE0_f0_D02[ip][k])))*0.5)*((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01)))*(-1))))*W2[ip]*det;
+              // Number of operations to compute entry: 95
+              A[j*12 + k] += (((((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01))*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*w[1][0]/(w[0][0]) + ((((((K0_00*K0_00*FE0_f0_D20[ip][k] + K0_00*K0_10*FE0_f1_D11[ip][k] + K0_10*K0_00*FE0_f1_D11[ip][k] + K0_10*K0_10*FE0_f1_D02[ip][k]) + (K0_01*K0_01*FE0_f0_D20[ip][k] + K0_01*K0_11*FE0_f1_D11[ip][k] + K0_11*K0_01*FE0_f1_D11[ip][k] + K0_11*K0_11*FE0_f1_D02[ip][k])))*0.5)*((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01)))*(-1) + (((((K0_01*K0_01*FE0_f0_D20[ip][j] + K0_01*K0_11*FE0_f1_D11[ip][j] + K0_11*K0_01*FE0_f1_D11[ip][j] + K0_11*K0_11*FE0_f1_D02[ip][j]) + (K0_00*K0_00*FE0_f0_D20[ip][j] + K0_00*K0_10*FE0_f1_D11[ip][j] + K0_10*K0_00*FE0_f1_D11[ip][j] + K0_10*K0_10*FE0_f1_D02[ip][j])))*0.5)*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*(-1))))*W2[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        break;
+      }
+      case 1: {
+        // Total number of operations to compute element tensor (from this point): 27360
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 27360
+        for (unsigned int ip = 0; ip < 2; ip++)
+        {
+          
+          // Number of operations for primary indices: 13680
+          for (unsigned int j = 0; j < 6; j++)
+          {
+            for (unsigned int k = 0; k < 6; k++)
+            {
+              // Number of operations to compute entry: 95
+              A[((j + 6))*12 + k] += (((((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11))*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*w[1][0]/(w[0][0]) + ((((((K0_00*K0_00*FE0_f0_D20[ip][k] + K0_00*K0_10*FE0_f1_D11[ip][k] + K0_10*K0_00*FE0_f1_D11[ip][k] + K0_10*K0_10*FE0_f1_D02[ip][k]) + (K0_01*K0_01*FE0_f0_D20[ip][k] + K0_01*K0_11*FE0_f1_D11[ip][k] + K0_11*K0_01*FE0_f1_D11[ip][k] + K0_11*K0_11*FE0_f1_D02[ip][k])))*0.5)*((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11)))*(-1) + (((((K1_01*K1_01*FE0_f0_D20[ip][j] + K1_01*K1_11*FE0_f1_D11[ip][j] + K1_11*K1_01*FE0_f1_D11[ip][j] + K1_11*K1_11*FE0_f1_D02[ip][j]) + (K1_00*K1_00*FE0_f0_D20[ip][j] + K1_00*K1_10*FE0_f1_D11[ip][j] + K1_10*K1_00*FE0_f1_D11[ip][j] + K1_10*K1_10*FE0_f1_D02[ip][j])))*0.5)*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*(-1))))*W2[ip]*det;
+              // Number of operations to compute entry: 95
+              A[((j + 6))*12 + (k + 6)] += ((((((((K1_01*K1_01*FE0_f0_D20[ip][j] + K1_01*K1_11*FE0_f1_D11[ip][j] + K1_11*K1_01*FE0_f1_D11[ip][j] + K1_11*K1_11*FE0_f1_D02[ip][j]) + (K1_00*K1_00*FE0_f0_D20[ip][j] + K1_00*K1_10*FE0_f1_D11[ip][j] + K1_10*K1_00*FE0_f1_D11[ip][j] + K1_10*K1_10*FE0_f1_D02[ip][j])))*0.5)*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*(-1) + (((((K1_00*K1_00*FE0_f0_D20[ip][k] + K1_00*K1_10*FE0_f1_D11[ip][k] + K1_10*K1_00*FE0_f1_D11[ip][k] + K1_10*K1_10*FE0_f1_D02[ip][k]) + (K1_01*K1_01*FE0_f0_D20[ip][k] + K1_01*K1_11*FE0_f1_D11[ip][k] + K1_11*K1_01*FE0_f1_D11[ip][k] + K1_11*K1_11*FE0_f1_D02[ip][k])))*0.5)*((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11)))*(-1)) + (((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11))*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*w[1][0]/(w[0][0])))*W2[ip]*det;
+              // Number of operations to compute entry: 95
+              A[j*12 + (k + 6)] += ((((((((K0_01*K0_01*FE0_f0_D20[ip][j] + K0_01*K0_11*FE0_f1_D11[ip][j] + K0_11*K0_01*FE0_f1_D11[ip][j] + K0_11*K0_11*FE0_f1_D02[ip][j]) + (K0_00*K0_00*FE0_f0_D20[ip][j] + K0_00*K0_10*FE0_f1_D11[ip][j] + K0_10*K0_00*FE0_f1_D11[ip][j] + K0_10*K0_10*FE0_f1_D02[ip][j])))*0.5)*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*(-1) + (((((K1_00*K1_00*FE0_f0_D20[ip][k] + K1_00*K1_10*FE0_f1_D11[ip][k] + K1_10*K1_00*FE0_f1_D11[ip][k] + K1_10*K1_10*FE0_f1_D02[ip][k]) + (K1_01*K1_01*FE0_f0_D20[ip][k] + K1_01*K1_11*FE0_f1_D11[ip][k] + K1_11*K1_01*FE0_f1_D11[ip][k] + K1_11*K1_11*FE0_f1_D02[ip][k])))*0.5)*((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01)))*(-1)) + (((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01))*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*w[1][0]/(w[0][0])))*W2[ip]*det;
+              // Number of operations to compute entry: 95
+              A[j*12 + k] += (((((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01))*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*w[1][0]/(w[0][0]) + ((((((K0_00*K0_00*FE0_f0_D20[ip][k] + K0_00*K0_10*FE0_f1_D11[ip][k] + K0_10*K0_00*FE0_f1_D11[ip][k] + K0_10*K0_10*FE0_f1_D02[ip][k]) + (K0_01*K0_01*FE0_f0_D20[ip][k] + K0_01*K0_11*FE0_f1_D11[ip][k] + K0_11*K0_01*FE0_f1_D11[ip][k] + K0_11*K0_11*FE0_f1_D02[ip][k])))*0.5)*((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01)))*(-1) + (((((K0_01*K0_01*FE0_f0_D20[ip][j] + K0_01*K0_11*FE0_f1_D11[ip][j] + K0_11*K0_01*FE0_f1_D11[ip][j] + K0_11*K0_11*FE0_f1_D02[ip][j]) + (K0_00*K0_00*FE0_f0_D20[ip][j] + K0_00*K0_10*FE0_f1_D11[ip][j] + K0_10*K0_00*FE0_f1_D11[ip][j] + K0_10*K0_10*FE0_f1_D02[ip][j])))*0.5)*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*(-1))))*W2[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        break;
+      }
+      case 2: {
+        // Total number of operations to compute element tensor (from this point): 27360
+        
+        // Loop quadrature points for integral
+        // Number of operations to compute element tensor for following IP loop = 27360
+        for (unsigned int ip = 0; ip < 2; ip++)
+        {
+          
+          // Number of operations for primary indices: 13680
+          for (unsigned int j = 0; j < 6; j++)
+          {
+            for (unsigned int k = 0; k < 6; k++)
+            {
+              // Number of operations to compute entry: 95
+              A[((j + 6))*12 + k] += (((((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11))*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*w[1][0]/(w[0][0]) + ((((((K0_00*K0_00*FE0_f0_D20[ip][k] + K0_00*K0_10*FE0_f1_D11[ip][k] + K0_10*K0_00*FE0_f1_D11[ip][k] + K0_10*K0_10*FE0_f1_D02[ip][k]) + (K0_01*K0_01*FE0_f0_D20[ip][k] + K0_01*K0_11*FE0_f1_D11[ip][k] + K0_11*K0_01*FE0_f1_D11[ip][k] + K0_11*K0_11*FE0_f1_D02[ip][k])))*0.5)*((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11)))*(-1) + (((((K1_01*K1_01*FE0_f0_D20[ip][j] + K1_01*K1_11*FE0_f1_D11[ip][j] + K1_11*K1_01*FE0_f1_D11[ip][j] + K1_11*K1_11*FE0_f1_D02[ip][j]) + (K1_00*K1_00*FE0_f0_D20[ip][j] + K1_00*K1_10*FE0_f1_D11[ip][j] + K1_10*K1_00*FE0_f1_D11[ip][j] + K1_10*K1_10*FE0_f1_D02[ip][j])))*0.5)*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*(-1))))*W2[ip]*det;
+              // Number of operations to compute entry: 95
+              A[((j + 6))*12 + (k + 6)] += ((((((((K1_01*K1_01*FE0_f0_D20[ip][j] + K1_01*K1_11*FE0_f1_D11[ip][j] + K1_11*K1_01*FE0_f1_D11[ip][j] + K1_11*K1_11*FE0_f1_D02[ip][j]) + (K1_00*K1_00*FE0_f0_D20[ip][j] + K1_00*K1_10*FE0_f1_D11[ip][j] + K1_10*K1_00*FE0_f1_D11[ip][j] + K1_10*K1_10*FE0_f1_D02[ip][j])))*0.5)*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*(-1) + (((((K1_00*K1_00*FE0_f0_D20[ip][k] + K1_00*K1_10*FE0_f1_D11[ip][k] + K1_10*K1_00*FE0_f1_D11[ip][k] + K1_10*K1_10*FE0_f1_D02[ip][k]) + (K1_01*K1_01*FE0_f0_D20[ip][k] + K1_01*K1_11*FE0_f1_D11[ip][k] + K1_11*K1_01*FE0_f1_D11[ip][k] + K1_11*K1_11*FE0_f1_D02[ip][k])))*0.5)*((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11)))*(-1)) + (((((K1_00*FE0_f1_D10[ip][j] + K1_10*FE0_f1_D01[ip][j]))*n10 + ((K1_01*FE0_f1_D10[ip][j] + K1_11*FE0_f1_D01[ip][j]))*n11))*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*w[1][0]/(w[0][0])))*W2[ip]*det;
+              // Number of operations to compute entry: 95
+              A[j*12 + (k + 6)] += ((((((((K0_01*K0_01*FE0_f0_D20[ip][j] + K0_01*K0_11*FE0_f1_D11[ip][j] + K0_11*K0_01*FE0_f1_D11[ip][j] + K0_11*K0_11*FE0_f1_D02[ip][j]) + (K0_00*K0_00*FE0_f0_D20[ip][j] + K0_00*K0_10*FE0_f1_D11[ip][j] + K0_10*K0_00*FE0_f1_D11[ip][j] + K0_10*K0_10*FE0_f1_D02[ip][j])))*0.5)*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*(-1) + (((((K1_00*K1_00*FE0_f0_D20[ip][k] + K1_00*K1_10*FE0_f1_D11[ip][k] + K1_10*K1_00*FE0_f1_D11[ip][k] + K1_10*K1_10*FE0_f1_D02[ip][k]) + (K1_01*K1_01*FE0_f0_D20[ip][k] + K1_01*K1_11*FE0_f1_D11[ip][k] + K1_11*K1_01*FE0_f1_D11[ip][k] + K1_11*K1_11*FE0_f1_D02[ip][k])))*0.5)*((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01)))*(-1)) + (((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01))*((((K1_01*FE0_f1_D10[ip][k] + K1_11*FE0_f1_D01[ip][k]))*n11 + ((K1_00*FE0_f1_D10[ip][k] + K1_10*FE0_f1_D01[ip][k]))*n10)))*w[1][0]/(w[0][0])))*W2[ip]*det;
+              // Number of operations to compute entry: 95
+              A[j*12 + k] += (((((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01))*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*w[1][0]/(w[0][0]) + ((((((K0_00*K0_00*FE0_f0_D20[ip][k] + K0_00*K0_10*FE0_f1_D11[ip][k] + K0_10*K0_00*FE0_f1_D11[ip][k] + K0_10*K0_10*FE0_f1_D02[ip][k]) + (K0_01*K0_01*FE0_f0_D20[ip][k] + K0_01*K0_11*FE0_f1_D11[ip][k] + K0_11*K0_01*FE0_f1_D11[ip][k] + K0_11*K0_11*FE0_f1_D02[ip][k])))*0.5)*((((K0_00*FE0_f1_D10[ip][j] + K0_10*FE0_f1_D01[ip][j]))*n00 + ((K0_01*FE0_f1_D10[ip][j] + K0_11*FE0_f1_D01[ip][j]))*n01)))*(-1) + (((((K0_01*K0_01*FE0_f0_D20[ip][j] + K0_01*K0_11*FE0_f1_D11[ip][j] + K0_11*K0_01*FE0_f1_D11[ip][j] + K0_11*K0_11*FE0_f1_D02[ip][j]) + (K0_00*K0_00*FE0_f0_D20[ip][j] + K0_00*K0_10*FE0_f1_D11[ip][j] + K0_10*K0_00*FE0_f1_D11[ip][j] + K0_10*K0_10*FE0_f1_D02[ip][j])))*0.5)*((((K0_01*FE0_f1_D10[ip][k] + K0_11*FE0_f1_D01[ip][k]))*n01 + ((K0_00*FE0_f1_D10[ip][k] + K0_10*FE0_f1_D01[ip][k]))*n00)))*(-1))))*W2[ip]*det;
+            }// end loop over 'k'
+          }// end loop over 'j'
+        }// end loop over 'ip'
+        break;
+      }
+      }
+      
+      break;
+    }
     }
     
   }
@@ -1928,12 +2043,16 @@ public:
     const double J_11 = x[2][1] - x[0][1];
     
     // Compute determinant of Jacobian
-    double detJ_ = J_00*J_11 - J_01*J_10;
+    double detJ = J_00*J_11 - J_01*J_10;
     
     // Compute inverse of Jacobian
+    // const double K_00 =  J_11 / detJ;
+    // const double K_01 = -J_01 / detJ;
+    // const double K_10 = -J_10 / detJ;
+    // const double K_11 =  J_00 / detJ;
     
     // Set scale factor
-    const double det = std::abs(detJ_);
+    const double det = std::abs(detJ);
     
     // Compute geometry tensor
     const double G0_0 = det*w[0][0]*(1.0);
@@ -2026,21 +2145,26 @@ public:
   {
     switch (i)
     {
-    case 0:
+    case 0: {
+      return new biharmonic_finite_element_0();
+      break;
+    }
+    case 1: {
+      return new biharmonic_finite_element_0();
+      break;
+    }
+    case 2: {
       return new biharmonic_finite_element_1();
       break;
-    case 1:
+    }
+    case 3: {
       return new biharmonic_finite_element_1();
       break;
-    case 2:
-      return new biharmonic_finite_element_1();
-      break;
-    case 3:
-      return new biharmonic_finite_element_1();
-      break;
-    case 4:
+    }
+    case 4: {
       return 0;
       break;
+    }
     }
     
     return 0;
@@ -2051,21 +2175,26 @@ public:
   {
     switch (i)
     {
-    case 0:
+    case 0: {
+      return new biharmonic_dof_map_0();
+      break;
+    }
+    case 1: {
+      return new biharmonic_dof_map_0();
+      break;
+    }
+    case 2: {
       return new biharmonic_dof_map_1();
       break;
-    case 1:
+    }
+    case 3: {
       return new biharmonic_dof_map_1();
       break;
-    case 2:
-      return new biharmonic_dof_map_1();
-      break;
-    case 3:
-      return new biharmonic_dof_map_1();
-      break;
-    case 4:
+    }
+    case 4: {
       return 0;
       break;
+    }
     }
     
     return 0;
@@ -2076,12 +2205,14 @@ public:
   {
     switch (i)
     {
-    case 0:
+    case 0: {
       return new biharmonic_cell_integral_0_0();
       break;
-    case 1:
+    }
+    case 1: {
       return 0;
       break;
+    }
     }
     
     return 0;
@@ -2098,12 +2229,14 @@ public:
   {
     switch (i)
     {
-    case 0:
+    case 0: {
       return new biharmonic_interior_facet_integral_0_0();
       break;
-    case 1:
+    }
+    case 1: {
       return 0;
       break;
+    }
     }
     
     return 0;
@@ -2182,15 +2315,18 @@ public:
   {
     switch (i)
     {
-    case 0:
+    case 0: {
       return new biharmonic_finite_element_0();
       break;
-    case 1:
+    }
+    case 1: {
       return new biharmonic_finite_element_0();
       break;
-    case 2:
+    }
+    case 2: {
       return 0;
       break;
+    }
     }
     
     return 0;
@@ -2201,15 +2337,18 @@ public:
   {
     switch (i)
     {
-    case 0:
+    case 0: {
       return new biharmonic_dof_map_0();
       break;
-    case 1:
+    }
+    case 1: {
       return new biharmonic_dof_map_0();
       break;
-    case 2:
+    }
+    case 2: {
       return 0;
       break;
+    }
     }
     
     return 0;
@@ -2220,12 +2359,14 @@ public:
   {
     switch (i)
     {
-    case 0:
+    case 0: {
       return new biharmonic_cell_integral_1_0();
       break;
-    case 1:
+    }
+    case 1: {
       return 0;
       break;
+    }
     }
     
     return 0;
