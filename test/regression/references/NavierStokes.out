@@ -1,0 +1,1110 @@
+
+Testing form
+------------
+check tensor_size = 144
+0_signature: Form([Integral(IndexSum(IndexSum(Product(Indexed(SpatialDerivative(Argument(VectorElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, 3), 1), MultiIndex((Index(0),), {Index(0): 3})), MultiIndex((Index(1),), {Index(1): 3})), Product(Indexed(Argument(VectorElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, 3), 0), MultiIndex((Index(1),), {Index(1): 3})), Indexed(Coefficient(VectorElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, 3), 0), MultiIndex((Index(0),), {Index(0): 3})))), MultiIndex((Index(1),), {Index(1): 3})), MultiIndex((Index(0),), {Index(0): 3})), Measure('cell', 0, None))])
+1_rank: Form([Integral(IndexSum(IndexSum(Product(Indexed(SpatialDerivative(Argument(VectorElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, 3), 1), MultiIndex((Index(0),), {Index(0): 3})), MultiIndex((Index(1),), {Index(1): 3})), Product(Indexed(Argument(VectorElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, 3), 0), MultiIndex((Index(1),), {Index(1): 3})), Indexed(Coefficient(VectorElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, 3), 0), MultiIndex((Index(0),), {Index(0): 3})))), MultiIndex((Index(1),), {Index(1): 3})), MultiIndex((Index(0),), {Index(0): 3})), Measure('cell', 0, None))])
+2_num_coefficients: 1
+3_num_cell_integrals: 1
+4_num_exterior_facet_integrals: 0
+5_num_interior_facet_integrals: 0
+
+Testing finite_element
+----------------------
+6_signature: VectorElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, 3)
+7_cell_shape: 3
+8_space_dimension: 12
+9_value_rank: 1
+10_value_dimension_0: 3
+11_evaluate_basis:_0: -3.42205 0 0
+12_evaluate_basis:_1: 1.81908 0 0
+13_evaluate_basis:_2: -0.801482 0 0
+14_evaluate_basis:_3: 3.40445 0 0
+15_evaluate_basis:_4: 0 -3.42205 0
+16_evaluate_basis:_5: 0 1.81908 0
+17_evaluate_basis:_6: 0 -0.801482 0
+18_evaluate_basis:_7: 0 3.40445 0
+19_evaluate_basis:_8: 0 0 -3.42205
+20_evaluate_basis:_9: 0 0 1.81908
+21_evaluate_basis:_10: 0 0 -0.801482
+22_evaluate_basis:_11: 0 0 3.40445
+23_evaluate_basis_all: -3.42205 0 0 1.81908 0 0 -0.801482 0 0 3.40445 0 0 0 -3.42205 0 0 1.81908 0 0 -0.801482 0 0 3.40445 0 0 0 -3.42205 0 0 1.81908 0 0 -0.801482 0 0 3.40445
+24_evaluate_basis_derivatives_0_0: -3.42205 0 0
+25_evaluate_basis_derivatives_0_1: 0.799465 -2.14772 0.457532 0 0 0 0 0 0
+26_evaluate_basis_derivatives_0_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+27_evaluate_basis_derivatives_1_0: 1.81908 0 0
+28_evaluate_basis_derivatives_1_1: -0.799465 2.14772 -0.457532 0 0 0 0 0 0
+29_evaluate_basis_derivatives_1_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+30_evaluate_basis_derivatives_2_0: -0.801482 0 0
+31_evaluate_basis_derivatives_2_1: 0 0 0 0 0 0 0 0 0
+32_evaluate_basis_derivatives_2_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+33_evaluate_basis_derivatives_3_0: 3.40445 0 0
+34_evaluate_basis_derivatives_3_1: 0 0 0 0 0 0 0 0 0
+35_evaluate_basis_derivatives_3_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+36_evaluate_basis_derivatives_4_0: 0 -3.42205 0
+37_evaluate_basis_derivatives_4_1: 0 0 0 0.799465 -2.14772 0.457532 0 0 0
+38_evaluate_basis_derivatives_4_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+39_evaluate_basis_derivatives_5_0: 0 1.81908 0
+40_evaluate_basis_derivatives_5_1: 0 0 0 -0.799465 2.14772 -0.457532 0 0 0
+41_evaluate_basis_derivatives_5_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+42_evaluate_basis_derivatives_6_0: 0 -0.801482 0
+43_evaluate_basis_derivatives_6_1: 0 0 0 0 0 0 0 0 0
+44_evaluate_basis_derivatives_6_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+45_evaluate_basis_derivatives_7_0: 0 3.40445 0
+46_evaluate_basis_derivatives_7_1: 0 0 0 0 0 0 0 0 0
+47_evaluate_basis_derivatives_7_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+48_evaluate_basis_derivatives_8_0: 0 0 -3.42205
+49_evaluate_basis_derivatives_8_1: 0 0 0 0 0 0 0.799465 -2.14772 0.457532
+50_evaluate_basis_derivatives_8_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+51_evaluate_basis_derivatives_9_0: 0 0 1.81908
+52_evaluate_basis_derivatives_9_1: 0 0 0 0 0 0 -0.799465 2.14772 -0.457532
+53_evaluate_basis_derivatives_9_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+54_evaluate_basis_derivatives_10_0: 0 0 -0.801482
+55_evaluate_basis_derivatives_10_1: 0 0 0 0 0 0 0 0 0
+56_evaluate_basis_derivatives_10_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+57_evaluate_basis_derivatives_11_0: 0 0 3.40445
+58_evaluate_basis_derivatives_11_1: 0 0 0 0 0 0 0 0 0
+59_evaluate_basis_derivatives_11_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+60_evaluate_basis_derivatives_all_0: -3.42205 0 0 1.81908 0 0 -0.801482 0 0 3.40445 0 0 0 -3.42205 0 0 1.81908 0 0 -0.801482 0 0 3.40445 0 0 0 -3.42205 0 0 1.81908 0 0 -0.801482 0 0 3.40445
+61_evaluate_basis_derivatives_all_1: 0.799465 -2.14772 0.457532 0 0 0 0 0 0 -0.799465 2.14772 -0.457532 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.799465 -2.14772 0.457532 0 0 0 0 0 0 -0.799465 2.14772 -0.457532 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.799465 -2.14772 0.457532 0 0 0 0 0 0 -0.799465 2.14772 -0.457532 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+62_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+63_evaluate_dof_0: 0.1377
+64_evaluate_dof_1: 0.353248
+65_evaluate_dof_2: 0.145236
+66_evaluate_dof_3: 0.044352
+67_evaluate_dof_4: 1.1016
+68_evaluate_dof_5: 2.82598
+69_evaluate_dof_6: 1.16189
+70_evaluate_dof_7: 0.354816
+71_evaluate_dof_8: 3.7179
+72_evaluate_dof_9: 9.5377
+73_evaluate_dof_10: 3.92137
+74_evaluate_dof_11: 1.1975
+75_evaluate_dofs: 0.1377 0.353248 0.145236 0.044352 1.1016 2.82598 1.16189 0.354816 3.7179 9.5377 3.92137 1.1975
+76_interpolate_vertex_values: 0.1377 1.1016 3.7179 0.353248 2.82598 9.5377 0.145236 1.16189 3.92137 0.044352 0.354816 1.1975
+77_num_sub_elements: 3
+
+Testing finite_element
+----------------------
+78_signature: FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+79_cell_shape: 3
+80_space_dimension: 4
+81_value_rank: 0
+82_evaluate_basis:_0: -3.42205
+83_evaluate_basis:_1: 1.81908
+84_evaluate_basis:_2: -0.801482
+85_evaluate_basis:_3: 3.40445
+86_evaluate_basis_all: -3.42205 1.81908 -0.801482 3.40445
+87_evaluate_basis_derivatives_0_0: -3.42205
+88_evaluate_basis_derivatives_0_1: 0.799465 -2.14772 0.457532
+89_evaluate_basis_derivatives_0_2: 0 0 0 0 0 0 0 0 0
+90_evaluate_basis_derivatives_1_0: 1.81908
+91_evaluate_basis_derivatives_1_1: -0.799465 2.14772 -0.457532
+92_evaluate_basis_derivatives_1_2: 0 0 0 0 0 0 0 0 0
+93_evaluate_basis_derivatives_2_0: -0.801482
+94_evaluate_basis_derivatives_2_1: 0 0 0
+95_evaluate_basis_derivatives_2_2: 0 0 0 0 0 0 0 0 0
+96_evaluate_basis_derivatives_3_0: 3.40445
+97_evaluate_basis_derivatives_3_1: 0 0 0
+98_evaluate_basis_derivatives_3_2: 0 0 0 0 0 0 0 0 0
+99_evaluate_basis_derivatives_all_0: -3.42205 1.81908 -0.801482 3.40445
+100_evaluate_basis_derivatives_all_1: 0.799465 -2.14772 0.457532 -0.799465 2.14772 -0.457532 0 0 0 0 0 0
+101_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+102_evaluate_dof_0: 0.1377
+103_evaluate_dof_1: 0.353248
+104_evaluate_dof_2: 0.145236
+105_evaluate_dof_3: 0.044352
+106_evaluate_dofs: 0.1377 0.353248 0.145236 0.044352
+107_interpolate_vertex_values: 0.1377 0.353248 0.145236 0.044352
+108_num_sub_elements: 0
+
+Testing finite_element
+----------------------
+109_signature: FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+110_cell_shape: 3
+111_space_dimension: 4
+112_value_rank: 0
+113_evaluate_basis:_0: -3.42205
+114_evaluate_basis:_1: 1.81908
+115_evaluate_basis:_2: -0.801482
+116_evaluate_basis:_3: 3.40445
+117_evaluate_basis_all: -3.42205 1.81908 -0.801482 3.40445
+118_evaluate_basis_derivatives_0_0: -3.42205
+119_evaluate_basis_derivatives_0_1: 0.799465 -2.14772 0.457532
+120_evaluate_basis_derivatives_0_2: 0 0 0 0 0 0 0 0 0
+121_evaluate_basis_derivatives_1_0: 1.81908
+122_evaluate_basis_derivatives_1_1: -0.799465 2.14772 -0.457532
+123_evaluate_basis_derivatives_1_2: 0 0 0 0 0 0 0 0 0
+124_evaluate_basis_derivatives_2_0: -0.801482
+125_evaluate_basis_derivatives_2_1: 0 0 0
+126_evaluate_basis_derivatives_2_2: 0 0 0 0 0 0 0 0 0
+127_evaluate_basis_derivatives_3_0: 3.40445
+128_evaluate_basis_derivatives_3_1: 0 0 0
+129_evaluate_basis_derivatives_3_2: 0 0 0 0 0 0 0 0 0
+130_evaluate_basis_derivatives_all_0: -3.42205 1.81908 -0.801482 3.40445
+131_evaluate_basis_derivatives_all_1: 0.799465 -2.14772 0.457532 -0.799465 2.14772 -0.457532 0 0 0 0 0 0
+132_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+133_evaluate_dof_0: 0.1377
+134_evaluate_dof_1: 0.353248
+135_evaluate_dof_2: 0.145236
+136_evaluate_dof_3: 0.044352
+137_evaluate_dofs: 0.1377 0.353248 0.145236 0.044352
+138_interpolate_vertex_values: 0.1377 0.353248 0.145236 0.044352
+139_num_sub_elements: 0
+
+Testing finite_element
+----------------------
+140_signature: FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+141_cell_shape: 3
+142_space_dimension: 4
+143_value_rank: 0
+144_evaluate_basis:_0: -3.42205
+145_evaluate_basis:_1: 1.81908
+146_evaluate_basis:_2: -0.801482
+147_evaluate_basis:_3: 3.40445
+148_evaluate_basis_all: -3.42205 1.81908 -0.801482 3.40445
+149_evaluate_basis_derivatives_0_0: -3.42205
+150_evaluate_basis_derivatives_0_1: 0.799465 -2.14772 0.457532
+151_evaluate_basis_derivatives_0_2: 0 0 0 0 0 0 0 0 0
+152_evaluate_basis_derivatives_1_0: 1.81908
+153_evaluate_basis_derivatives_1_1: -0.799465 2.14772 -0.457532
+154_evaluate_basis_derivatives_1_2: 0 0 0 0 0 0 0 0 0
+155_evaluate_basis_derivatives_2_0: -0.801482
+156_evaluate_basis_derivatives_2_1: 0 0 0
+157_evaluate_basis_derivatives_2_2: 0 0 0 0 0 0 0 0 0
+158_evaluate_basis_derivatives_3_0: 3.40445
+159_evaluate_basis_derivatives_3_1: 0 0 0
+160_evaluate_basis_derivatives_3_2: 0 0 0 0 0 0 0 0 0
+161_evaluate_basis_derivatives_all_0: -3.42205 1.81908 -0.801482 3.40445
+162_evaluate_basis_derivatives_all_1: 0.799465 -2.14772 0.457532 -0.799465 2.14772 -0.457532 0 0 0 0 0 0
+163_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+164_evaluate_dof_0: 0.1377
+165_evaluate_dof_1: 0.353248
+166_evaluate_dof_2: 0.145236
+167_evaluate_dof_3: 0.044352
+168_evaluate_dofs: 0.1377 0.353248 0.145236 0.044352
+169_interpolate_vertex_values: 0.1377 0.353248 0.145236 0.044352
+170_num_sub_elements: 0
+
+Testing finite_element
+----------------------
+171_signature: VectorElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, 3)
+172_cell_shape: 3
+173_space_dimension: 12
+174_value_rank: 1
+175_value_dimension_0: 3
+176_evaluate_basis:_0: -3.42205 0 0
+177_evaluate_basis:_1: 1.81908 0 0
+178_evaluate_basis:_2: -0.801482 0 0
+179_evaluate_basis:_3: 3.40445 0 0
+180_evaluate_basis:_4: 0 -3.42205 0
+181_evaluate_basis:_5: 0 1.81908 0
+182_evaluate_basis:_6: 0 -0.801482 0
+183_evaluate_basis:_7: 0 3.40445 0
+184_evaluate_basis:_8: 0 0 -3.42205
+185_evaluate_basis:_9: 0 0 1.81908
+186_evaluate_basis:_10: 0 0 -0.801482
+187_evaluate_basis:_11: 0 0 3.40445
+188_evaluate_basis_all: -3.42205 0 0 1.81908 0 0 -0.801482 0 0 3.40445 0 0 0 -3.42205 0 0 1.81908 0 0 -0.801482 0 0 3.40445 0 0 0 -3.42205 0 0 1.81908 0 0 -0.801482 0 0 3.40445
+189_evaluate_basis_derivatives_0_0: -3.42205 0 0
+190_evaluate_basis_derivatives_0_1: 0.799465 -2.14772 0.457532 0 0 0 0 0 0
+191_evaluate_basis_derivatives_0_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+192_evaluate_basis_derivatives_1_0: 1.81908 0 0
+193_evaluate_basis_derivatives_1_1: -0.799465 2.14772 -0.457532 0 0 0 0 0 0
+194_evaluate_basis_derivatives_1_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+195_evaluate_basis_derivatives_2_0: -0.801482 0 0
+196_evaluate_basis_derivatives_2_1: 0 0 0 0 0 0 0 0 0
+197_evaluate_basis_derivatives_2_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+198_evaluate_basis_derivatives_3_0: 3.40445 0 0
+199_evaluate_basis_derivatives_3_1: 0 0 0 0 0 0 0 0 0
+200_evaluate_basis_derivatives_3_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+201_evaluate_basis_derivatives_4_0: 0 -3.42205 0
+202_evaluate_basis_derivatives_4_1: 0 0 0 0.799465 -2.14772 0.457532 0 0 0
+203_evaluate_basis_derivatives_4_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+204_evaluate_basis_derivatives_5_0: 0 1.81908 0
+205_evaluate_basis_derivatives_5_1: 0 0 0 -0.799465 2.14772 -0.457532 0 0 0
+206_evaluate_basis_derivatives_5_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+207_evaluate_basis_derivatives_6_0: 0 -0.801482 0
+208_evaluate_basis_derivatives_6_1: 0 0 0 0 0 0 0 0 0
+209_evaluate_basis_derivatives_6_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+210_evaluate_basis_derivatives_7_0: 0 3.40445 0
+211_evaluate_basis_derivatives_7_1: 0 0 0 0 0 0 0 0 0
+212_evaluate_basis_derivatives_7_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+213_evaluate_basis_derivatives_8_0: 0 0 -3.42205
+214_evaluate_basis_derivatives_8_1: 0 0 0 0 0 0 0.799465 -2.14772 0.457532
+215_evaluate_basis_derivatives_8_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+216_evaluate_basis_derivatives_9_0: 0 0 1.81908
+217_evaluate_basis_derivatives_9_1: 0 0 0 0 0 0 -0.799465 2.14772 -0.457532
+218_evaluate_basis_derivatives_9_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+219_evaluate_basis_derivatives_10_0: 0 0 -0.801482
+220_evaluate_basis_derivatives_10_1: 0 0 0 0 0 0 0 0 0
+221_evaluate_basis_derivatives_10_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+222_evaluate_basis_derivatives_11_0: 0 0 3.40445
+223_evaluate_basis_derivatives_11_1: 0 0 0 0 0 0 0 0 0
+224_evaluate_basis_derivatives_11_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+225_evaluate_basis_derivatives_all_0: -3.42205 0 0 1.81908 0 0 -0.801482 0 0 3.40445 0 0 0 -3.42205 0 0 1.81908 0 0 -0.801482 0 0 3.40445 0 0 0 -3.42205 0 0 1.81908 0 0 -0.801482 0 0 3.40445
+226_evaluate_basis_derivatives_all_1: 0.799465 -2.14772 0.457532 0 0 0 0 0 0 -0.799465 2.14772 -0.457532 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.799465 -2.14772 0.457532 0 0 0 0 0 0 -0.799465 2.14772 -0.457532 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.799465 -2.14772 0.457532 0 0 0 0 0 0 -0.799465 2.14772 -0.457532 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+227_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+228_evaluate_dof_0: 0.1377
+229_evaluate_dof_1: 0.353248
+230_evaluate_dof_2: 0.145236
+231_evaluate_dof_3: 0.044352
+232_evaluate_dof_4: 1.1016
+233_evaluate_dof_5: 2.82598
+234_evaluate_dof_6: 1.16189
+235_evaluate_dof_7: 0.354816
+236_evaluate_dof_8: 3.7179
+237_evaluate_dof_9: 9.5377
+238_evaluate_dof_10: 3.92137
+239_evaluate_dof_11: 1.1975
+240_evaluate_dofs: 0.1377 0.353248 0.145236 0.044352 1.1016 2.82598 1.16189 0.354816 3.7179 9.5377 3.92137 1.1975
+241_interpolate_vertex_values: 0.1377 1.1016 3.7179 0.353248 2.82598 9.5377 0.145236 1.16189 3.92137 0.044352 0.354816 1.1975
+242_num_sub_elements: 3
+
+Testing finite_element
+----------------------
+243_signature: FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+244_cell_shape: 3
+245_space_dimension: 4
+246_value_rank: 0
+247_evaluate_basis:_0: -3.42205
+248_evaluate_basis:_1: 1.81908
+249_evaluate_basis:_2: -0.801482
+250_evaluate_basis:_3: 3.40445
+251_evaluate_basis_all: -3.42205 1.81908 -0.801482 3.40445
+252_evaluate_basis_derivatives_0_0: -3.42205
+253_evaluate_basis_derivatives_0_1: 0.799465 -2.14772 0.457532
+254_evaluate_basis_derivatives_0_2: 0 0 0 0 0 0 0 0 0
+255_evaluate_basis_derivatives_1_0: 1.81908
+256_evaluate_basis_derivatives_1_1: -0.799465 2.14772 -0.457532
+257_evaluate_basis_derivatives_1_2: 0 0 0 0 0 0 0 0 0
+258_evaluate_basis_derivatives_2_0: -0.801482
+259_evaluate_basis_derivatives_2_1: 0 0 0
+260_evaluate_basis_derivatives_2_2: 0 0 0 0 0 0 0 0 0
+261_evaluate_basis_derivatives_3_0: 3.40445
+262_evaluate_basis_derivatives_3_1: 0 0 0
+263_evaluate_basis_derivatives_3_2: 0 0 0 0 0 0 0 0 0
+264_evaluate_basis_derivatives_all_0: -3.42205 1.81908 -0.801482 3.40445
+265_evaluate_basis_derivatives_all_1: 0.799465 -2.14772 0.457532 -0.799465 2.14772 -0.457532 0 0 0 0 0 0
+266_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+267_evaluate_dof_0: 0.1377
+268_evaluate_dof_1: 0.353248
+269_evaluate_dof_2: 0.145236
+270_evaluate_dof_3: 0.044352
+271_evaluate_dofs: 0.1377 0.353248 0.145236 0.044352
+272_interpolate_vertex_values: 0.1377 0.353248 0.145236 0.044352
+273_num_sub_elements: 0
+
+Testing finite_element
+----------------------
+274_signature: FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+275_cell_shape: 3
+276_space_dimension: 4
+277_value_rank: 0
+278_evaluate_basis:_0: -3.42205
+279_evaluate_basis:_1: 1.81908
+280_evaluate_basis:_2: -0.801482
+281_evaluate_basis:_3: 3.40445
+282_evaluate_basis_all: -3.42205 1.81908 -0.801482 3.40445
+283_evaluate_basis_derivatives_0_0: -3.42205
+284_evaluate_basis_derivatives_0_1: 0.799465 -2.14772 0.457532
+285_evaluate_basis_derivatives_0_2: 0 0 0 0 0 0 0 0 0
+286_evaluate_basis_derivatives_1_0: 1.81908
+287_evaluate_basis_derivatives_1_1: -0.799465 2.14772 -0.457532
+288_evaluate_basis_derivatives_1_2: 0 0 0 0 0 0 0 0 0
+289_evaluate_basis_derivatives_2_0: -0.801482
+290_evaluate_basis_derivatives_2_1: 0 0 0
+291_evaluate_basis_derivatives_2_2: 0 0 0 0 0 0 0 0 0
+292_evaluate_basis_derivatives_3_0: 3.40445
+293_evaluate_basis_derivatives_3_1: 0 0 0
+294_evaluate_basis_derivatives_3_2: 0 0 0 0 0 0 0 0 0
+295_evaluate_basis_derivatives_all_0: -3.42205 1.81908 -0.801482 3.40445
+296_evaluate_basis_derivatives_all_1: 0.799465 -2.14772 0.457532 -0.799465 2.14772 -0.457532 0 0 0 0 0 0
+297_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+298_evaluate_dof_0: 0.1377
+299_evaluate_dof_1: 0.353248
+300_evaluate_dof_2: 0.145236
+301_evaluate_dof_3: 0.044352
+302_evaluate_dofs: 0.1377 0.353248 0.145236 0.044352
+303_interpolate_vertex_values: 0.1377 0.353248 0.145236 0.044352
+304_num_sub_elements: 0
+
+Testing finite_element
+----------------------
+305_signature: FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+306_cell_shape: 3
+307_space_dimension: 4
+308_value_rank: 0
+309_evaluate_basis:_0: -3.42205
+310_evaluate_basis:_1: 1.81908
+311_evaluate_basis:_2: -0.801482
+312_evaluate_basis:_3: 3.40445
+313_evaluate_basis_all: -3.42205 1.81908 -0.801482 3.40445
+314_evaluate_basis_derivatives_0_0: -3.42205
+315_evaluate_basis_derivatives_0_1: 0.799465 -2.14772 0.457532
+316_evaluate_basis_derivatives_0_2: 0 0 0 0 0 0 0 0 0
+317_evaluate_basis_derivatives_1_0: 1.81908
+318_evaluate_basis_derivatives_1_1: -0.799465 2.14772 -0.457532
+319_evaluate_basis_derivatives_1_2: 0 0 0 0 0 0 0 0 0
+320_evaluate_basis_derivatives_2_0: -0.801482
+321_evaluate_basis_derivatives_2_1: 0 0 0
+322_evaluate_basis_derivatives_2_2: 0 0 0 0 0 0 0 0 0
+323_evaluate_basis_derivatives_3_0: 3.40445
+324_evaluate_basis_derivatives_3_1: 0 0 0
+325_evaluate_basis_derivatives_3_2: 0 0 0 0 0 0 0 0 0
+326_evaluate_basis_derivatives_all_0: -3.42205 1.81908 -0.801482 3.40445
+327_evaluate_basis_derivatives_all_1: 0.799465 -2.14772 0.457532 -0.799465 2.14772 -0.457532 0 0 0 0 0 0
+328_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+329_evaluate_dof_0: 0.1377
+330_evaluate_dof_1: 0.353248
+331_evaluate_dof_2: 0.145236
+332_evaluate_dof_3: 0.044352
+333_evaluate_dofs: 0.1377 0.353248 0.145236 0.044352
+334_interpolate_vertex_values: 0.1377 0.353248 0.145236 0.044352
+335_num_sub_elements: 0
+
+Testing finite_element
+----------------------
+336_signature: VectorElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, 3)
+337_cell_shape: 3
+338_space_dimension: 12
+339_value_rank: 1
+340_value_dimension_0: 3
+341_evaluate_basis:_0: -3.42205 0 0
+342_evaluate_basis:_1: 1.81908 0 0
+343_evaluate_basis:_2: -0.801482 0 0
+344_evaluate_basis:_3: 3.40445 0 0
+345_evaluate_basis:_4: 0 -3.42205 0
+346_evaluate_basis:_5: 0 1.81908 0
+347_evaluate_basis:_6: 0 -0.801482 0
+348_evaluate_basis:_7: 0 3.40445 0
+349_evaluate_basis:_8: 0 0 -3.42205
+350_evaluate_basis:_9: 0 0 1.81908
+351_evaluate_basis:_10: 0 0 -0.801482
+352_evaluate_basis:_11: 0 0 3.40445
+353_evaluate_basis_all: -3.42205 0 0 1.81908 0 0 -0.801482 0 0 3.40445 0 0 0 -3.42205 0 0 1.81908 0 0 -0.801482 0 0 3.40445 0 0 0 -3.42205 0 0 1.81908 0 0 -0.801482 0 0 3.40445
+354_evaluate_basis_derivatives_0_0: -3.42205 0 0
+355_evaluate_basis_derivatives_0_1: 0.799465 -2.14772 0.457532 0 0 0 0 0 0
+356_evaluate_basis_derivatives_0_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+357_evaluate_basis_derivatives_1_0: 1.81908 0 0
+358_evaluate_basis_derivatives_1_1: -0.799465 2.14772 -0.457532 0 0 0 0 0 0
+359_evaluate_basis_derivatives_1_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+360_evaluate_basis_derivatives_2_0: -0.801482 0 0
+361_evaluate_basis_derivatives_2_1: 0 0 0 0 0 0 0 0 0
+362_evaluate_basis_derivatives_2_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+363_evaluate_basis_derivatives_3_0: 3.40445 0 0
+364_evaluate_basis_derivatives_3_1: 0 0 0 0 0 0 0 0 0
+365_evaluate_basis_derivatives_3_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+366_evaluate_basis_derivatives_4_0: 0 -3.42205 0
+367_evaluate_basis_derivatives_4_1: 0 0 0 0.799465 -2.14772 0.457532 0 0 0
+368_evaluate_basis_derivatives_4_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+369_evaluate_basis_derivatives_5_0: 0 1.81908 0
+370_evaluate_basis_derivatives_5_1: 0 0 0 -0.799465 2.14772 -0.457532 0 0 0
+371_evaluate_basis_derivatives_5_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+372_evaluate_basis_derivatives_6_0: 0 -0.801482 0
+373_evaluate_basis_derivatives_6_1: 0 0 0 0 0 0 0 0 0
+374_evaluate_basis_derivatives_6_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+375_evaluate_basis_derivatives_7_0: 0 3.40445 0
+376_evaluate_basis_derivatives_7_1: 0 0 0 0 0 0 0 0 0
+377_evaluate_basis_derivatives_7_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+378_evaluate_basis_derivatives_8_0: 0 0 -3.42205
+379_evaluate_basis_derivatives_8_1: 0 0 0 0 0 0 0.799465 -2.14772 0.457532
+380_evaluate_basis_derivatives_8_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+381_evaluate_basis_derivatives_9_0: 0 0 1.81908
+382_evaluate_basis_derivatives_9_1: 0 0 0 0 0 0 -0.799465 2.14772 -0.457532
+383_evaluate_basis_derivatives_9_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+384_evaluate_basis_derivatives_10_0: 0 0 -0.801482
+385_evaluate_basis_derivatives_10_1: 0 0 0 0 0 0 0 0 0
+386_evaluate_basis_derivatives_10_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+387_evaluate_basis_derivatives_11_0: 0 0 3.40445
+388_evaluate_basis_derivatives_11_1: 0 0 0 0 0 0 0 0 0
+389_evaluate_basis_derivatives_11_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+390_evaluate_basis_derivatives_all_0: -3.42205 0 0 1.81908 0 0 -0.801482 0 0 3.40445 0 0 0 -3.42205 0 0 1.81908 0 0 -0.801482 0 0 3.40445 0 0 0 -3.42205 0 0 1.81908 0 0 -0.801482 0 0 3.40445
+391_evaluate_basis_derivatives_all_1: 0.799465 -2.14772 0.457532 0 0 0 0 0 0 -0.799465 2.14772 -0.457532 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.799465 -2.14772 0.457532 0 0 0 0 0 0 -0.799465 2.14772 -0.457532 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.799465 -2.14772 0.457532 0 0 0 0 0 0 -0.799465 2.14772 -0.457532 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+392_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+393_evaluate_dof_0: 0.1377
+394_evaluate_dof_1: 0.353248
+395_evaluate_dof_2: 0.145236
+396_evaluate_dof_3: 0.044352
+397_evaluate_dof_4: 1.1016
+398_evaluate_dof_5: 2.82598
+399_evaluate_dof_6: 1.16189
+400_evaluate_dof_7: 0.354816
+401_evaluate_dof_8: 3.7179
+402_evaluate_dof_9: 9.5377
+403_evaluate_dof_10: 3.92137
+404_evaluate_dof_11: 1.1975
+405_evaluate_dofs: 0.1377 0.353248 0.145236 0.044352 1.1016 2.82598 1.16189 0.354816 3.7179 9.5377 3.92137 1.1975
+406_interpolate_vertex_values: 0.1377 1.1016 3.7179 0.353248 2.82598 9.5377 0.145236 1.16189 3.92137 0.044352 0.354816 1.1975
+407_num_sub_elements: 3
+
+Testing finite_element
+----------------------
+408_signature: FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+409_cell_shape: 3
+410_space_dimension: 4
+411_value_rank: 0
+412_evaluate_basis:_0: -3.42205
+413_evaluate_basis:_1: 1.81908
+414_evaluate_basis:_2: -0.801482
+415_evaluate_basis:_3: 3.40445
+416_evaluate_basis_all: -3.42205 1.81908 -0.801482 3.40445
+417_evaluate_basis_derivatives_0_0: -3.42205
+418_evaluate_basis_derivatives_0_1: 0.799465 -2.14772 0.457532
+419_evaluate_basis_derivatives_0_2: 0 0 0 0 0 0 0 0 0
+420_evaluate_basis_derivatives_1_0: 1.81908
+421_evaluate_basis_derivatives_1_1: -0.799465 2.14772 -0.457532
+422_evaluate_basis_derivatives_1_2: 0 0 0 0 0 0 0 0 0
+423_evaluate_basis_derivatives_2_0: -0.801482
+424_evaluate_basis_derivatives_2_1: 0 0 0
+425_evaluate_basis_derivatives_2_2: 0 0 0 0 0 0 0 0 0
+426_evaluate_basis_derivatives_3_0: 3.40445
+427_evaluate_basis_derivatives_3_1: 0 0 0
+428_evaluate_basis_derivatives_3_2: 0 0 0 0 0 0 0 0 0
+429_evaluate_basis_derivatives_all_0: -3.42205 1.81908 -0.801482 3.40445
+430_evaluate_basis_derivatives_all_1: 0.799465 -2.14772 0.457532 -0.799465 2.14772 -0.457532 0 0 0 0 0 0
+431_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+432_evaluate_dof_0: 0.1377
+433_evaluate_dof_1: 0.353248
+434_evaluate_dof_2: 0.145236
+435_evaluate_dof_3: 0.044352
+436_evaluate_dofs: 0.1377 0.353248 0.145236 0.044352
+437_interpolate_vertex_values: 0.1377 0.353248 0.145236 0.044352
+438_num_sub_elements: 0
+
+Testing finite_element
+----------------------
+439_signature: FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+440_cell_shape: 3
+441_space_dimension: 4
+442_value_rank: 0
+443_evaluate_basis:_0: -3.42205
+444_evaluate_basis:_1: 1.81908
+445_evaluate_basis:_2: -0.801482
+446_evaluate_basis:_3: 3.40445
+447_evaluate_basis_all: -3.42205 1.81908 -0.801482 3.40445
+448_evaluate_basis_derivatives_0_0: -3.42205
+449_evaluate_basis_derivatives_0_1: 0.799465 -2.14772 0.457532
+450_evaluate_basis_derivatives_0_2: 0 0 0 0 0 0 0 0 0
+451_evaluate_basis_derivatives_1_0: 1.81908
+452_evaluate_basis_derivatives_1_1: -0.799465 2.14772 -0.457532
+453_evaluate_basis_derivatives_1_2: 0 0 0 0 0 0 0 0 0
+454_evaluate_basis_derivatives_2_0: -0.801482
+455_evaluate_basis_derivatives_2_1: 0 0 0
+456_evaluate_basis_derivatives_2_2: 0 0 0 0 0 0 0 0 0
+457_evaluate_basis_derivatives_3_0: 3.40445
+458_evaluate_basis_derivatives_3_1: 0 0 0
+459_evaluate_basis_derivatives_3_2: 0 0 0 0 0 0 0 0 0
+460_evaluate_basis_derivatives_all_0: -3.42205 1.81908 -0.801482 3.40445
+461_evaluate_basis_derivatives_all_1: 0.799465 -2.14772 0.457532 -0.799465 2.14772 -0.457532 0 0 0 0 0 0
+462_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+463_evaluate_dof_0: 0.1377
+464_evaluate_dof_1: 0.353248
+465_evaluate_dof_2: 0.145236
+466_evaluate_dof_3: 0.044352
+467_evaluate_dofs: 0.1377 0.353248 0.145236 0.044352
+468_interpolate_vertex_values: 0.1377 0.353248 0.145236 0.044352
+469_num_sub_elements: 0
+
+Testing finite_element
+----------------------
+470_signature: FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+471_cell_shape: 3
+472_space_dimension: 4
+473_value_rank: 0
+474_evaluate_basis:_0: -3.42205
+475_evaluate_basis:_1: 1.81908
+476_evaluate_basis:_2: -0.801482
+477_evaluate_basis:_3: 3.40445
+478_evaluate_basis_all: -3.42205 1.81908 -0.801482 3.40445
+479_evaluate_basis_derivatives_0_0: -3.42205
+480_evaluate_basis_derivatives_0_1: 0.799465 -2.14772 0.457532
+481_evaluate_basis_derivatives_0_2: 0 0 0 0 0 0 0 0 0
+482_evaluate_basis_derivatives_1_0: 1.81908
+483_evaluate_basis_derivatives_1_1: -0.799465 2.14772 -0.457532
+484_evaluate_basis_derivatives_1_2: 0 0 0 0 0 0 0 0 0
+485_evaluate_basis_derivatives_2_0: -0.801482
+486_evaluate_basis_derivatives_2_1: 0 0 0
+487_evaluate_basis_derivatives_2_2: 0 0 0 0 0 0 0 0 0
+488_evaluate_basis_derivatives_3_0: 3.40445
+489_evaluate_basis_derivatives_3_1: 0 0 0
+490_evaluate_basis_derivatives_3_2: 0 0 0 0 0 0 0 0 0
+491_evaluate_basis_derivatives_all_0: -3.42205 1.81908 -0.801482 3.40445
+492_evaluate_basis_derivatives_all_1: 0.799465 -2.14772 0.457532 -0.799465 2.14772 -0.457532 0 0 0 0 0 0
+493_evaluate_basis_derivatives_all_2: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+494_evaluate_dof_0: 0.1377
+495_evaluate_dof_1: 0.353248
+496_evaluate_dof_2: 0.145236
+497_evaluate_dof_3: 0.044352
+498_evaluate_dofs: 0.1377 0.353248 0.145236 0.044352
+499_interpolate_vertex_values: 0.1377 0.353248 0.145236 0.044352
+500_num_sub_elements: 0
+
+Testing dof_map
+---------------
+501_signature: FFC dofmap for VectorElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, 3)
+502_needs_mesh_entities_0: 1
+503_needs_mesh_entities_1: 0
+504_needs_mesh_entities_2: 0
+505_needs_mesh_entities_3: 0
+506_init_mesh: 0
+507_init_cell: not used by FFC
+508_init_cell_finalize: not used by FFC
+509_global_dimension: 30009
+510_local_dimension: 12
+511_max_local_dimension: 12
+512_geometric_dimension: 3
+513_num_facet_dofs: 9
+514_num_entity_dofs_0: 3
+515_num_entity_dofs_1: 0
+516_num_entity_dofs_2: 0
+517_num_entity_dofs_3: 0
+518_tabulate_dofs: 0 0 0 0 10001 10001 10001 10001 20002 20002 20002 20002
+519_tabulate_dofs_0: 1 2 3 5 6 7 9 10 11
+520_tabulate_dofs_1: 0 2 3 4 6 7 8 10 11
+521_tabulate_dofs_2: 0 1 3 4 5 7 8 9 11
+522_tabulate_dofs_3: 0 1 2 4 5 6 8 9 10
+523_tabulate_entity_dofs_0_0: 0 4 8
+524_tabulate_entity_dofs_0_1: 1 5 9
+525_tabulate_entity_dofs_0_2: 2 6 10
+526_tabulate_entity_dofs_0_3: 3 7 11
+527_tabulate_entity_dofs_1_0:
+528_tabulate_entity_dofs_1_1:
+529_tabulate_entity_dofs_1_2:
+530_tabulate_entity_dofs_1_3:
+531_tabulate_entity_dofs_1_4:
+532_tabulate_entity_dofs_1_5:
+533_tabulate_entity_dofs_2_0:
+534_tabulate_entity_dofs_2_1:
+535_tabulate_entity_dofs_2_2:
+536_tabulate_entity_dofs_2_3:
+537_tabulate_entity_dofs_3_0:
+538_tabulate_coordinates_0: 0.9 0.34 0.45
+539_tabulate_coordinates_1: 0.56 0.76 0.83
+540_tabulate_coordinates_2: 0.98 0.78 0.19
+541_tabulate_coordinates_3: 0.12 0.56 0.66
+542_tabulate_coordinates_4: 0.9 0.34 0.45
+543_tabulate_coordinates_5: 0.56 0.76 0.83
+544_tabulate_coordinates_6: 0.98 0.78 0.19
+545_tabulate_coordinates_7: 0.12 0.56 0.66
+546_tabulate_coordinates_8: 0.9 0.34 0.45
+547_tabulate_coordinates_9: 0.56 0.76 0.83
+548_tabulate_coordinates_10: 0.98 0.78 0.19
+549_tabulate_coordinates_11: 0.12 0.56 0.66
+550_num_sub_dof_maps: 3
+
+Testing dof_map
+---------------
+551_signature: FFC dofmap for FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+552_needs_mesh_entities_0: 1
+553_needs_mesh_entities_1: 0
+554_needs_mesh_entities_2: 0
+555_needs_mesh_entities_3: 0
+556_init_mesh: 0
+557_init_cell: not used by FFC
+558_init_cell_finalize: not used by FFC
+559_global_dimension: 10001
+560_local_dimension: 4
+561_max_local_dimension: 4
+562_geometric_dimension: 3
+563_num_facet_dofs: 3
+564_num_entity_dofs_0: 1
+565_num_entity_dofs_1: 0
+566_num_entity_dofs_2: 0
+567_num_entity_dofs_3: 0
+568_tabulate_dofs: 0 0 0 0
+569_tabulate_dofs_0: 1 2 3
+570_tabulate_dofs_1: 0 2 3
+571_tabulate_dofs_2: 0 1 3
+572_tabulate_dofs_3: 0 1 2
+573_tabulate_entity_dofs_0_0: 0
+574_tabulate_entity_dofs_0_1: 1
+575_tabulate_entity_dofs_0_2: 2
+576_tabulate_entity_dofs_0_3: 3
+577_tabulate_entity_dofs_1_0:
+578_tabulate_entity_dofs_1_1:
+579_tabulate_entity_dofs_1_2:
+580_tabulate_entity_dofs_1_3:
+581_tabulate_entity_dofs_1_4:
+582_tabulate_entity_dofs_1_5:
+583_tabulate_entity_dofs_2_0:
+584_tabulate_entity_dofs_2_1:
+585_tabulate_entity_dofs_2_2:
+586_tabulate_entity_dofs_2_3:
+587_tabulate_entity_dofs_3_0:
+588_tabulate_coordinates_0: 0.9 0.34 0.45
+589_tabulate_coordinates_1: 0.56 0.76 0.83
+590_tabulate_coordinates_2: 0.98 0.78 0.19
+591_tabulate_coordinates_3: 0.12 0.56 0.66
+592_num_sub_dof_maps: 0
+
+Testing dof_map
+---------------
+593_signature: FFC dofmap for FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+594_needs_mesh_entities_0: 1
+595_needs_mesh_entities_1: 0
+596_needs_mesh_entities_2: 0
+597_needs_mesh_entities_3: 0
+598_init_mesh: 0
+599_init_cell: not used by FFC
+600_init_cell_finalize: not used by FFC
+601_global_dimension: 10001
+602_local_dimension: 4
+603_max_local_dimension: 4
+604_geometric_dimension: 3
+605_num_facet_dofs: 3
+606_num_entity_dofs_0: 1
+607_num_entity_dofs_1: 0
+608_num_entity_dofs_2: 0
+609_num_entity_dofs_3: 0
+610_tabulate_dofs: 0 0 0 0
+611_tabulate_dofs_0: 1 2 3
+612_tabulate_dofs_1: 0 2 3
+613_tabulate_dofs_2: 0 1 3
+614_tabulate_dofs_3: 0 1 2
+615_tabulate_entity_dofs_0_0: 0
+616_tabulate_entity_dofs_0_1: 1
+617_tabulate_entity_dofs_0_2: 2
+618_tabulate_entity_dofs_0_3: 3
+619_tabulate_entity_dofs_1_0:
+620_tabulate_entity_dofs_1_1:
+621_tabulate_entity_dofs_1_2:
+622_tabulate_entity_dofs_1_3:
+623_tabulate_entity_dofs_1_4:
+624_tabulate_entity_dofs_1_5:
+625_tabulate_entity_dofs_2_0:
+626_tabulate_entity_dofs_2_1:
+627_tabulate_entity_dofs_2_2:
+628_tabulate_entity_dofs_2_3:
+629_tabulate_entity_dofs_3_0:
+630_tabulate_coordinates_0: 0.9 0.34 0.45
+631_tabulate_coordinates_1: 0.56 0.76 0.83
+632_tabulate_coordinates_2: 0.98 0.78 0.19
+633_tabulate_coordinates_3: 0.12 0.56 0.66
+634_num_sub_dof_maps: 0
+
+Testing dof_map
+---------------
+635_signature: FFC dofmap for FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+636_needs_mesh_entities_0: 1
+637_needs_mesh_entities_1: 0
+638_needs_mesh_entities_2: 0
+639_needs_mesh_entities_3: 0
+640_init_mesh: 0
+641_init_cell: not used by FFC
+642_init_cell_finalize: not used by FFC
+643_global_dimension: 10001
+644_local_dimension: 4
+645_max_local_dimension: 4
+646_geometric_dimension: 3
+647_num_facet_dofs: 3
+648_num_entity_dofs_0: 1
+649_num_entity_dofs_1: 0
+650_num_entity_dofs_2: 0
+651_num_entity_dofs_3: 0
+652_tabulate_dofs: 0 0 0 0
+653_tabulate_dofs_0: 1 2 3
+654_tabulate_dofs_1: 0 2 3
+655_tabulate_dofs_2: 0 1 3
+656_tabulate_dofs_3: 0 1 2
+657_tabulate_entity_dofs_0_0: 0
+658_tabulate_entity_dofs_0_1: 1
+659_tabulate_entity_dofs_0_2: 2
+660_tabulate_entity_dofs_0_3: 3
+661_tabulate_entity_dofs_1_0:
+662_tabulate_entity_dofs_1_1:
+663_tabulate_entity_dofs_1_2:
+664_tabulate_entity_dofs_1_3:
+665_tabulate_entity_dofs_1_4:
+666_tabulate_entity_dofs_1_5:
+667_tabulate_entity_dofs_2_0:
+668_tabulate_entity_dofs_2_1:
+669_tabulate_entity_dofs_2_2:
+670_tabulate_entity_dofs_2_3:
+671_tabulate_entity_dofs_3_0:
+672_tabulate_coordinates_0: 0.9 0.34 0.45
+673_tabulate_coordinates_1: 0.56 0.76 0.83
+674_tabulate_coordinates_2: 0.98 0.78 0.19
+675_tabulate_coordinates_3: 0.12 0.56 0.66
+676_num_sub_dof_maps: 0
+
+Testing dof_map
+---------------
+677_signature: FFC dofmap for VectorElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, 3)
+678_needs_mesh_entities_0: 1
+679_needs_mesh_entities_1: 0
+680_needs_mesh_entities_2: 0
+681_needs_mesh_entities_3: 0
+682_init_mesh: 0
+683_init_cell: not used by FFC
+684_init_cell_finalize: not used by FFC
+685_global_dimension: 30009
+686_local_dimension: 12
+687_max_local_dimension: 12
+688_geometric_dimension: 3
+689_num_facet_dofs: 9
+690_num_entity_dofs_0: 3
+691_num_entity_dofs_1: 0
+692_num_entity_dofs_2: 0
+693_num_entity_dofs_3: 0
+694_tabulate_dofs: 0 0 0 0 10001 10001 10001 10001 20002 20002 20002 20002
+695_tabulate_dofs_0: 1 2 3 5 6 7 9 10 11
+696_tabulate_dofs_1: 0 2 3 4 6 7 8 10 11
+697_tabulate_dofs_2: 0 1 3 4 5 7 8 9 11
+698_tabulate_dofs_3: 0 1 2 4 5 6 8 9 10
+699_tabulate_entity_dofs_0_0: 0 4 8
+700_tabulate_entity_dofs_0_1: 1 5 9
+701_tabulate_entity_dofs_0_2: 2 6 10
+702_tabulate_entity_dofs_0_3: 3 7 11
+703_tabulate_entity_dofs_1_0:
+704_tabulate_entity_dofs_1_1:
+705_tabulate_entity_dofs_1_2:
+706_tabulate_entity_dofs_1_3:
+707_tabulate_entity_dofs_1_4:
+708_tabulate_entity_dofs_1_5:
+709_tabulate_entity_dofs_2_0:
+710_tabulate_entity_dofs_2_1:
+711_tabulate_entity_dofs_2_2:
+712_tabulate_entity_dofs_2_3:
+713_tabulate_entity_dofs_3_0:
+714_tabulate_coordinates_0: 0.9 0.34 0.45
+715_tabulate_coordinates_1: 0.56 0.76 0.83
+716_tabulate_coordinates_2: 0.98 0.78 0.19
+717_tabulate_coordinates_3: 0.12 0.56 0.66
+718_tabulate_coordinates_4: 0.9 0.34 0.45
+719_tabulate_coordinates_5: 0.56 0.76 0.83
+720_tabulate_coordinates_6: 0.98 0.78 0.19
+721_tabulate_coordinates_7: 0.12 0.56 0.66
+722_tabulate_coordinates_8: 0.9 0.34 0.45
+723_tabulate_coordinates_9: 0.56 0.76 0.83
+724_tabulate_coordinates_10: 0.98 0.78 0.19
+725_tabulate_coordinates_11: 0.12 0.56 0.66
+726_num_sub_dof_maps: 3
+
+Testing dof_map
+---------------
+727_signature: FFC dofmap for FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+728_needs_mesh_entities_0: 1
+729_needs_mesh_entities_1: 0
+730_needs_mesh_entities_2: 0
+731_needs_mesh_entities_3: 0
+732_init_mesh: 0
+733_init_cell: not used by FFC
+734_init_cell_finalize: not used by FFC
+735_global_dimension: 10001
+736_local_dimension: 4
+737_max_local_dimension: 4
+738_geometric_dimension: 3
+739_num_facet_dofs: 3
+740_num_entity_dofs_0: 1
+741_num_entity_dofs_1: 0
+742_num_entity_dofs_2: 0
+743_num_entity_dofs_3: 0
+744_tabulate_dofs: 0 0 0 0
+745_tabulate_dofs_0: 1 2 3
+746_tabulate_dofs_1: 0 2 3
+747_tabulate_dofs_2: 0 1 3
+748_tabulate_dofs_3: 0 1 2
+749_tabulate_entity_dofs_0_0: 0
+750_tabulate_entity_dofs_0_1: 1
+751_tabulate_entity_dofs_0_2: 2
+752_tabulate_entity_dofs_0_3: 3
+753_tabulate_entity_dofs_1_0:
+754_tabulate_entity_dofs_1_1:
+755_tabulate_entity_dofs_1_2:
+756_tabulate_entity_dofs_1_3:
+757_tabulate_entity_dofs_1_4:
+758_tabulate_entity_dofs_1_5:
+759_tabulate_entity_dofs_2_0:
+760_tabulate_entity_dofs_2_1:
+761_tabulate_entity_dofs_2_2:
+762_tabulate_entity_dofs_2_3:
+763_tabulate_entity_dofs_3_0:
+764_tabulate_coordinates_0: 0.9 0.34 0.45
+765_tabulate_coordinates_1: 0.56 0.76 0.83
+766_tabulate_coordinates_2: 0.98 0.78 0.19
+767_tabulate_coordinates_3: 0.12 0.56 0.66
+768_num_sub_dof_maps: 0
+
+Testing dof_map
+---------------
+769_signature: FFC dofmap for FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+770_needs_mesh_entities_0: 1
+771_needs_mesh_entities_1: 0
+772_needs_mesh_entities_2: 0
+773_needs_mesh_entities_3: 0
+774_init_mesh: 0
+775_init_cell: not used by FFC
+776_init_cell_finalize: not used by FFC
+777_global_dimension: 10001
+778_local_dimension: 4
+779_max_local_dimension: 4
+780_geometric_dimension: 3
+781_num_facet_dofs: 3
+782_num_entity_dofs_0: 1
+783_num_entity_dofs_1: 0
+784_num_entity_dofs_2: 0
+785_num_entity_dofs_3: 0
+786_tabulate_dofs: 0 0 0 0
+787_tabulate_dofs_0: 1 2 3
+788_tabulate_dofs_1: 0 2 3
+789_tabulate_dofs_2: 0 1 3
+790_tabulate_dofs_3: 0 1 2
+791_tabulate_entity_dofs_0_0: 0
+792_tabulate_entity_dofs_0_1: 1
+793_tabulate_entity_dofs_0_2: 2
+794_tabulate_entity_dofs_0_3: 3
+795_tabulate_entity_dofs_1_0:
+796_tabulate_entity_dofs_1_1:
+797_tabulate_entity_dofs_1_2:
+798_tabulate_entity_dofs_1_3:
+799_tabulate_entity_dofs_1_4:
+800_tabulate_entity_dofs_1_5:
+801_tabulate_entity_dofs_2_0:
+802_tabulate_entity_dofs_2_1:
+803_tabulate_entity_dofs_2_2:
+804_tabulate_entity_dofs_2_3:
+805_tabulate_entity_dofs_3_0:
+806_tabulate_coordinates_0: 0.9 0.34 0.45
+807_tabulate_coordinates_1: 0.56 0.76 0.83
+808_tabulate_coordinates_2: 0.98 0.78 0.19
+809_tabulate_coordinates_3: 0.12 0.56 0.66
+810_num_sub_dof_maps: 0
+
+Testing dof_map
+---------------
+811_signature: FFC dofmap for FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+812_needs_mesh_entities_0: 1
+813_needs_mesh_entities_1: 0
+814_needs_mesh_entities_2: 0
+815_needs_mesh_entities_3: 0
+816_init_mesh: 0
+817_init_cell: not used by FFC
+818_init_cell_finalize: not used by FFC
+819_global_dimension: 10001
+820_local_dimension: 4
+821_max_local_dimension: 4
+822_geometric_dimension: 3
+823_num_facet_dofs: 3
+824_num_entity_dofs_0: 1
+825_num_entity_dofs_1: 0
+826_num_entity_dofs_2: 0
+827_num_entity_dofs_3: 0
+828_tabulate_dofs: 0 0 0 0
+829_tabulate_dofs_0: 1 2 3
+830_tabulate_dofs_1: 0 2 3
+831_tabulate_dofs_2: 0 1 3
+832_tabulate_dofs_3: 0 1 2
+833_tabulate_entity_dofs_0_0: 0
+834_tabulate_entity_dofs_0_1: 1
+835_tabulate_entity_dofs_0_2: 2
+836_tabulate_entity_dofs_0_3: 3
+837_tabulate_entity_dofs_1_0:
+838_tabulate_entity_dofs_1_1:
+839_tabulate_entity_dofs_1_2:
+840_tabulate_entity_dofs_1_3:
+841_tabulate_entity_dofs_1_4:
+842_tabulate_entity_dofs_1_5:
+843_tabulate_entity_dofs_2_0:
+844_tabulate_entity_dofs_2_1:
+845_tabulate_entity_dofs_2_2:
+846_tabulate_entity_dofs_2_3:
+847_tabulate_entity_dofs_3_0:
+848_tabulate_coordinates_0: 0.9 0.34 0.45
+849_tabulate_coordinates_1: 0.56 0.76 0.83
+850_tabulate_coordinates_2: 0.98 0.78 0.19
+851_tabulate_coordinates_3: 0.12 0.56 0.66
+852_num_sub_dof_maps: 0
+
+Testing dof_map
+---------------
+853_signature: FFC dofmap for VectorElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, 3)
+854_needs_mesh_entities_0: 1
+855_needs_mesh_entities_1: 0
+856_needs_mesh_entities_2: 0
+857_needs_mesh_entities_3: 0
+858_init_mesh: 0
+859_init_cell: not used by FFC
+860_init_cell_finalize: not used by FFC
+861_global_dimension: 30009
+862_local_dimension: 12
+863_max_local_dimension: 12
+864_geometric_dimension: 3
+865_num_facet_dofs: 9
+866_num_entity_dofs_0: 3
+867_num_entity_dofs_1: 0
+868_num_entity_dofs_2: 0
+869_num_entity_dofs_3: 0
+870_tabulate_dofs: 0 0 0 0 10001 10001 10001 10001 20002 20002 20002 20002
+871_tabulate_dofs_0: 1 2 3 5 6 7 9 10 11
+872_tabulate_dofs_1: 0 2 3 4 6 7 8 10 11
+873_tabulate_dofs_2: 0 1 3 4 5 7 8 9 11
+874_tabulate_dofs_3: 0 1 2 4 5 6 8 9 10
+875_tabulate_entity_dofs_0_0: 0 4 8
+876_tabulate_entity_dofs_0_1: 1 5 9
+877_tabulate_entity_dofs_0_2: 2 6 10
+878_tabulate_entity_dofs_0_3: 3 7 11
+879_tabulate_entity_dofs_1_0:
+880_tabulate_entity_dofs_1_1:
+881_tabulate_entity_dofs_1_2:
+882_tabulate_entity_dofs_1_3:
+883_tabulate_entity_dofs_1_4:
+884_tabulate_entity_dofs_1_5:
+885_tabulate_entity_dofs_2_0:
+886_tabulate_entity_dofs_2_1:
+887_tabulate_entity_dofs_2_2:
+888_tabulate_entity_dofs_2_3:
+889_tabulate_entity_dofs_3_0:
+890_tabulate_coordinates_0: 0.9 0.34 0.45
+891_tabulate_coordinates_1: 0.56 0.76 0.83
+892_tabulate_coordinates_2: 0.98 0.78 0.19
+893_tabulate_coordinates_3: 0.12 0.56 0.66
+894_tabulate_coordinates_4: 0.9 0.34 0.45
+895_tabulate_coordinates_5: 0.56 0.76 0.83
+896_tabulate_coordinates_6: 0.98 0.78 0.19
+897_tabulate_coordinates_7: 0.12 0.56 0.66
+898_tabulate_coordinates_8: 0.9 0.34 0.45
+899_tabulate_coordinates_9: 0.56 0.76 0.83
+900_tabulate_coordinates_10: 0.98 0.78 0.19
+901_tabulate_coordinates_11: 0.12 0.56 0.66
+902_num_sub_dof_maps: 3
+
+Testing dof_map
+---------------
+903_signature: FFC dofmap for FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+904_needs_mesh_entities_0: 1
+905_needs_mesh_entities_1: 0
+906_needs_mesh_entities_2: 0
+907_needs_mesh_entities_3: 0
+908_init_mesh: 0
+909_init_cell: not used by FFC
+910_init_cell_finalize: not used by FFC
+911_global_dimension: 10001
+912_local_dimension: 4
+913_max_local_dimension: 4
+914_geometric_dimension: 3
+915_num_facet_dofs: 3
+916_num_entity_dofs_0: 1
+917_num_entity_dofs_1: 0
+918_num_entity_dofs_2: 0
+919_num_entity_dofs_3: 0
+920_tabulate_dofs: 0 0 0 0
+921_tabulate_dofs_0: 1 2 3
+922_tabulate_dofs_1: 0 2 3
+923_tabulate_dofs_2: 0 1 3
+924_tabulate_dofs_3: 0 1 2
+925_tabulate_entity_dofs_0_0: 0
+926_tabulate_entity_dofs_0_1: 1
+927_tabulate_entity_dofs_0_2: 2
+928_tabulate_entity_dofs_0_3: 3
+929_tabulate_entity_dofs_1_0:
+930_tabulate_entity_dofs_1_1:
+931_tabulate_entity_dofs_1_2:
+932_tabulate_entity_dofs_1_3:
+933_tabulate_entity_dofs_1_4:
+934_tabulate_entity_dofs_1_5:
+935_tabulate_entity_dofs_2_0:
+936_tabulate_entity_dofs_2_1:
+937_tabulate_entity_dofs_2_2:
+938_tabulate_entity_dofs_2_3:
+939_tabulate_entity_dofs_3_0:
+940_tabulate_coordinates_0: 0.9 0.34 0.45
+941_tabulate_coordinates_1: 0.56 0.76 0.83
+942_tabulate_coordinates_2: 0.98 0.78 0.19
+943_tabulate_coordinates_3: 0.12 0.56 0.66
+944_num_sub_dof_maps: 0
+
+Testing dof_map
+---------------
+945_signature: FFC dofmap for FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+946_needs_mesh_entities_0: 1
+947_needs_mesh_entities_1: 0
+948_needs_mesh_entities_2: 0
+949_needs_mesh_entities_3: 0
+950_init_mesh: 0
+951_init_cell: not used by FFC
+952_init_cell_finalize: not used by FFC
+953_global_dimension: 10001
+954_local_dimension: 4
+955_max_local_dimension: 4
+956_geometric_dimension: 3
+957_num_facet_dofs: 3
+958_num_entity_dofs_0: 1
+959_num_entity_dofs_1: 0
+960_num_entity_dofs_2: 0
+961_num_entity_dofs_3: 0
+962_tabulate_dofs: 0 0 0 0
+963_tabulate_dofs_0: 1 2 3
+964_tabulate_dofs_1: 0 2 3
+965_tabulate_dofs_2: 0 1 3
+966_tabulate_dofs_3: 0 1 2
+967_tabulate_entity_dofs_0_0: 0
+968_tabulate_entity_dofs_0_1: 1
+969_tabulate_entity_dofs_0_2: 2
+970_tabulate_entity_dofs_0_3: 3
+971_tabulate_entity_dofs_1_0:
+972_tabulate_entity_dofs_1_1:
+973_tabulate_entity_dofs_1_2:
+974_tabulate_entity_dofs_1_3:
+975_tabulate_entity_dofs_1_4:
+976_tabulate_entity_dofs_1_5:
+977_tabulate_entity_dofs_2_0:
+978_tabulate_entity_dofs_2_1:
+979_tabulate_entity_dofs_2_2:
+980_tabulate_entity_dofs_2_3:
+981_tabulate_entity_dofs_3_0:
+982_tabulate_coordinates_0: 0.9 0.34 0.45
+983_tabulate_coordinates_1: 0.56 0.76 0.83
+984_tabulate_coordinates_2: 0.98 0.78 0.19
+985_tabulate_coordinates_3: 0.12 0.56 0.66
+986_num_sub_dof_maps: 0
+
+Testing dof_map
+---------------
+987_signature: FFC dofmap for FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)
+988_needs_mesh_entities_0: 1
+989_needs_mesh_entities_1: 0
+990_needs_mesh_entities_2: 0
+991_needs_mesh_entities_3: 0
+992_init_mesh: 0
+993_init_cell: not used by FFC
+994_init_cell_finalize: not used by FFC
+995_global_dimension: 10001
+996_local_dimension: 4
+997_max_local_dimension: 4
+998_geometric_dimension: 3
+999_num_facet_dofs: 3
+1000_num_entity_dofs_0: 1
+1001_num_entity_dofs_1: 0
+1002_num_entity_dofs_2: 0
+1003_num_entity_dofs_3: 0
+1004_tabulate_dofs: 0 0 0 0
+1005_tabulate_dofs_0: 1 2 3
+1006_tabulate_dofs_1: 0 2 3
+1007_tabulate_dofs_2: 0 1 3
+1008_tabulate_dofs_3: 0 1 2
+1009_tabulate_entity_dofs_0_0: 0
+1010_tabulate_entity_dofs_0_1: 1
+1011_tabulate_entity_dofs_0_2: 2
+1012_tabulate_entity_dofs_0_3: 3
+1013_tabulate_entity_dofs_1_0:
+1014_tabulate_entity_dofs_1_1:
+1015_tabulate_entity_dofs_1_2:
+1016_tabulate_entity_dofs_1_3:
+1017_tabulate_entity_dofs_1_4:
+1018_tabulate_entity_dofs_1_5:
+1019_tabulate_entity_dofs_2_0:
+1020_tabulate_entity_dofs_2_1:
+1021_tabulate_entity_dofs_2_2:
+1022_tabulate_entity_dofs_2_3:
+1023_tabulate_entity_dofs_3_0:
+1024_tabulate_coordinates_0: 0.9 0.34 0.45
+1025_tabulate_coordinates_1: 0.56 0.76 0.83
+1026_tabulate_coordinates_2: 0.98 0.78 0.19
+1027_tabulate_coordinates_3: 0.12 0.56 0.66
+1028_num_sub_dof_maps: 0
+
+Testing cell_integral
+---------------------
+tensor_size = 144
+1029_tabulate_tensor: 0.00732001 0 0 -0.00732001 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.00732001 0 0 0.00732001 0 0 0 0 0 0 0 0 0 0 0 0 0.00732001 0 0 -0.00732001 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.00732001 0 0 0.00732001 0 0 0 0 0 0 0 0 0 0 0 0 0.00732001 0 0 -0.00732001 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.00732001 0 0 0.00732001

@@ -29,6 +29,2153 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
+    return "FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)";
+  }
+
+  /// Return the cell shape
+  virtual ufc::shape cell_shape() const
+  {
+    return ufc::triangle;
+  }
+
+  /// Return the dimension of the finite element function space
+  virtual unsigned int space_dimension() const
+  {
+    return 6;
+  }
+
+  /// Return the rank of the value space
+  virtual unsigned int value_rank() const
+  {
+    return 0;
+  }
+
+  /// Return the dimension of the value space for axis i
+  virtual unsigned int value_dimension(unsigned int i) const
+  {
+    return 1;
+  }
+
+  /// Evaluate basis function i at given point in cell
+  virtual void evaluate_basis(unsigned int i,
+                              double* values,
+                              const double* coordinates,
+                              const ufc::cell& c) const
+  {
+    // Extract vertex coordinates
+    const double * const * element_coordinates = c.coordinates;
+    
+    // Compute Jacobian of affine map from reference cell
+    const double J_00 = element_coordinates[1][0] - element_coordinates[0][0];
+    const double J_01 = element_coordinates[2][0] - element_coordinates[0][0];
+    const double J_10 = element_coordinates[1][1] - element_coordinates[0][1];
+    const double J_11 = element_coordinates[2][1] - element_coordinates[0][1];
+    
+    // Compute determinant of Jacobian
+    const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
+    // const double Jinv_00 =  J_11 / detJ;
+    // const double Jinv_01 = -J_01 / detJ;
+    // const double Jinv_10 = -J_10 / detJ;
+    // const double Jinv_11 =  J_00 / detJ;
+    
+    // Compute constants
+    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
+    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
+    
+    // Get coordinates and map to the reference (FIAT) element
+    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
+    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Reset values
+    *values = 0;
+    // Map degree of freedom to element degree of freedom
+    const unsigned int dof = i;
+    // Array of basisvalues
+    double basisvalues[6] = {0, 0, 0, 0, 0, 0};
+    
+    // Declare helper variables
+    unsigned int rr = 0;
+    unsigned int ss = 0;
+    unsigned int tt = 0;
+    double tmp5 = 0;
+    double tmp6 = 0;
+    double tmp7 = 0;
+    double tmp0 = (1 + y + 2*x)/2;
+    double tmp1 = (1 - y)/2;
+    double tmp2 = tmp1*tmp1;
+    
+    // Compute basisvalues
+    basisvalues[0] = 1;
+    basisvalues[1] = tmp0;
+    for (unsigned int r = 1; r < 2; r++)
+    {
+      rr = (1 + r)*(2 + r)/2;
+      ss = r*(1 + r)/2;
+      tt = (r-1)*r/2;
+      tmp5 = (1 + 2*r)/(1 + r);
+      basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1 + r));
+    }// end loop over 'r'
+    for (unsigned int r = 0; r < 1; r++)
+    {
+      for (unsigned int s = 1; s < (2 - r); s++)
+      {
+        rr = (1 + s + (1 + r + s)*(2 + r + s)/2);
+        ss = (s + (1 + r + s)*(r + s)/2);
+        tt = (s + (r + s-1)*(r + s)/2-1);
+        tmp5 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
+        tmp6 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        tmp7 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        basisvalues[rr] = (basisvalues[ss]*(tmp6 + tmp5*y) - basisvalues[tt]*tmp7);
+      }// end loop over 's'
+    }// end loop over 'r'
+    for (unsigned int r = 0; r < 2; r++)
+    {
+      rr = (1 + (1 + r)*(2 + r)/2);
+      ss = r*(1 + r)/2;
+      basisvalues[rr] = basisvalues[ss]*(0.5 + r + y*(1.5 + r));
+    }// end loop over 'r'
+    for (unsigned int r = 0; r < 3; r++)
+    {
+      for (unsigned int s = 0; s < (3 - r); s++)
+      {
+        rr = (s + (1 + r + s)*(r + s)/2);
+        basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s));
+      }// end loop over 's'
+    }// end loop over 'r'
+    
+    // Table(s) of coefficients
+    static const double coefficients0[6][6] = \
+    {{0, -0.173205080756888, -0.1, 0.121716123890037, 0.0942809041582064, 0.0544331053951817},
+    {0, 0.173205080756888, -0.1, 0.121716123890037, -0.0942809041582063, 0.0544331053951818},
+    {0, 0, 0.2, 0, 0, 0.163299316185545},
+    {0.471404520791032, 0.23094010767585, 0.133333333333333, 0, 0.188561808316413, -0.163299316185545},
+    {0.471404520791032, -0.23094010767585, 0.133333333333333, 0, -0.188561808316413, -0.163299316185545},
+    {0.471404520791032, 0, -0.266666666666667, -0.243432247780074, 0, 0.0544331053951817}};
+    
+    // Compute value(s).
+    for (unsigned int r = 0; r < 6; r++)
+    {
+      *values += coefficients0[dof][r]*basisvalues[r];
+    }// end loop over 'r'
+  }
+
+  /// Evaluate all basis functions at given point in cell
+  virtual void evaluate_basis_all(double* values,
+                                  const double* coordinates,
+                                  const ufc::cell& c) const
+  {
+    // Helper variable to hold values of a single dof.
+    double dof_values = 0;
+    
+    // Loop dofs and call evaluate_basis.
+    for (unsigned int r = 0; r < 6; r++)
+    {
+      evaluate_basis(r, &dof_values, coordinates, c);
+      values[r] = dof_values;
+    }// end loop over 'r'
+  }
+
+  /// Evaluate order n derivatives of basis function i at given point in cell
+  virtual void evaluate_basis_derivatives(unsigned int i,
+                                          unsigned int n,
+                                          double* values,
+                                          const double* coordinates,
+                                          const ufc::cell& c) const
+  {
+    // Extract vertex coordinates
+    const double * const * element_coordinates = c.coordinates;
+    
+    // Compute Jacobian of affine map from reference cell
+    const double J_00 = element_coordinates[1][0] - element_coordinates[0][0];
+    const double J_01 = element_coordinates[2][0] - element_coordinates[0][0];
+    const double J_10 = element_coordinates[1][1] - element_coordinates[0][1];
+    const double J_11 = element_coordinates[2][1] - element_coordinates[0][1];
+    
+    // Compute determinant of Jacobian
+    const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
+    // const double Jinv_00 =  J_11 / detJ;
+    // const double Jinv_01 = -J_01 / detJ;
+    // const double Jinv_10 = -J_10 / detJ;
+    // const double Jinv_11 =  J_00 / detJ;
+    
+    // Compute constants
+    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
+    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
+    
+    // Get coordinates and map to the reference (FIAT) element
+    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
+    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    
+    // Compute number of derivatives.
+    unsigned int  num_derivatives = 1;
+    
+    for (unsigned int r = 0; r < n; r++)
+    {
+      num_derivatives *= 2;
+    }// end loop over 'r'
+    
+    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    unsigned int **combinations = new unsigned int *[num_derivatives];
+    for (unsigned int row = 0; row < num_derivatives; row++)
+    {
+      combinations[row] = new unsigned int [n];
+      for (unsigned int col = 0; col < n; col++)
+        combinations[row][col] = 0;
+    }
+    
+    // Generate combinations of derivatives
+    for (unsigned int row = 1; row < num_derivatives; row++)
+    {
+      for (unsigned int num = 0; num < row; num++)
+      {
+        for (unsigned int col = n-1; col+1 > 0; col--)
+        {
+          if (combinations[row][col] + 1 > 1)
+            combinations[row][col] = 0;
+          else
+          {
+            combinations[row][col] += 1;
+            break;
+          }
+        }
+      }
+    }
+    
+    // Compute inverse of Jacobian
+    const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
+    
+    // Declare transformation matrix
+    // Declare pointer to two dimensional array and initialise
+    double **transform = new double *[num_derivatives];
+    
+    for (unsigned int j = 0; j < num_derivatives; j++)
+    {
+      transform[j] = new double [num_derivatives];
+      for (unsigned int k = 0; k < num_derivatives; k++)
+        transform[j][k] = 1;
+    }
+    
+    // Construct transformation matrix
+    for (unsigned int row = 0; row < num_derivatives; row++)
+    {
+      for (unsigned int col = 0; col < num_derivatives; col++)
+      {
+        for (unsigned int k = 0; k < n; k++)
+          transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
+      }
+    }
+    
+    // Reset values. Assuming that values is always an array.
+    for (unsigned int r = 0; r < num_derivatives; r++)
+    {
+      values[r] = 0;
+    }// end loop over 'r'
+    
+    // Map degree of freedom to element degree of freedom
+    const unsigned int dof = i;
+    // Array of basisvalues
+    double basisvalues[6] = {0, 0, 0, 0, 0, 0};
+    
+    // Declare helper variables
+    unsigned int rr = 0;
+    unsigned int ss = 0;
+    unsigned int tt = 0;
+    double tmp5 = 0;
+    double tmp6 = 0;
+    double tmp7 = 0;
+    double tmp0 = (1 + y + 2*x)/2;
+    double tmp1 = (1 - y)/2;
+    double tmp2 = tmp1*tmp1;
+    
+    // Compute basisvalues
+    basisvalues[0] = 1;
+    basisvalues[1] = tmp0;
+    for (unsigned int r = 1; r < 2; r++)
+    {
+      rr = (1 + r)*(2 + r)/2;
+      ss = r*(1 + r)/2;
+      tt = (r-1)*r/2;
+      tmp5 = (1 + 2*r)/(1 + r);
+      basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1 + r));
+    }// end loop over 'r'
+    for (unsigned int r = 0; r < 1; r++)
+    {
+      for (unsigned int s = 1; s < (2 - r); s++)
+      {
+        rr = (1 + s + (1 + r + s)*(2 + r + s)/2);
+        ss = (s + (1 + r + s)*(r + s)/2);
+        tt = (s + (r + s-1)*(r + s)/2-1);
+        tmp5 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
+        tmp6 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        tmp7 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        basisvalues[rr] = (basisvalues[ss]*(tmp6 + tmp5*y) - basisvalues[tt]*tmp7);
+      }// end loop over 's'
+    }// end loop over 'r'
+    for (unsigned int r = 0; r < 2; r++)
+    {
+      rr = (1 + (1 + r)*(2 + r)/2);
+      ss = r*(1 + r)/2;
+      basisvalues[rr] = basisvalues[ss]*(0.5 + r + y*(1.5 + r));
+    }// end loop over 'r'
+    for (unsigned int r = 0; r < 3; r++)
+    {
+      for (unsigned int s = 0; s < (3 - r); s++)
+      {
+        rr = (s + (1 + r + s)*(r + s)/2);
+        basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s));
+      }// end loop over 's'
+    }// end loop over 'r'
+    
+    // Table(s) of coefficients
+    static const double coefficients0[6][6] = \
+    {{0, -0.173205080756888, -0.1, 0.121716123890037, 0.0942809041582064, 0.0544331053951817},
+    {0, 0.173205080756888, -0.1, 0.121716123890037, -0.0942809041582063, 0.0544331053951818},
+    {0, 0, 0.2, 0, 0, 0.163299316185545},
+    {0.471404520791032, 0.23094010767585, 0.133333333333333, 0, 0.188561808316413, -0.163299316185545},
+    {0.471404520791032, -0.23094010767585, 0.133333333333333, 0, -0.188561808316413, -0.163299316185545},
+    {0.471404520791032, 0, -0.266666666666667, -0.243432247780074, 0, 0.0544331053951817}};
+    
+    // Tables of derivatives of the polynomial base (transpose).
+    static const double dmats0[6][6] = \
+    {{0, 0, 0, 0, 0, 0},
+    {4.89897948556635, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0},
+    {0, 9.48683298050514, 0, 0, 0, 0},
+    {4, 0, 7.07106781186548, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0}};
+    
+    static const double dmats1[6][6] = \
+    {{0, 0, 0, 0, 0, 0},
+    {2.44948974278318, 0, 0, 0, 0, 0},
+    {4.24264068711928, 0, 0, 0, 0, 0},
+    {2.58198889747161, 4.74341649025257, -0.912870929175278, 0, 0, 0},
+    {2, 6.12372435695794, 3.53553390593274, 0, 0, 0},
+    {-2.3094010767585, 0, 8.16496580927726, 0, 0, 0}};
+    
+    // Compute reference derivatives
+    // Declare pointer to array of derivatives on FIAT element
+    double *derivatives = new double [num_derivatives];
+    for (unsigned int r = 0; r < num_derivatives; r++)
+    {
+      derivatives[r] = 0;
+    }// end loop over 'r'
+    
+    // Declare derivative matrix (of polynomial basis).
+    double dmats[6][6] = \
+    {{1, 0, 0, 0, 0, 0},
+    {0, 1, 0, 0, 0, 0},
+    {0, 0, 1, 0, 0, 0},
+    {0, 0, 0, 1, 0, 0},
+    {0, 0, 0, 0, 1, 0},
+    {0, 0, 0, 0, 0, 1}};
+    
+    // Declare (auxiliary) derivative matrix (of polynomial basis).
+    double dmats_old[6][6] = \
+    {{1, 0, 0, 0, 0, 0},
+    {0, 1, 0, 0, 0, 0},
+    {0, 0, 1, 0, 0, 0},
+    {0, 0, 0, 1, 0, 0},
+    {0, 0, 0, 0, 1, 0},
+    {0, 0, 0, 0, 0, 1}};
+    
+    // Loop possible derivatives.
+    for (unsigned int r = 0; r < num_derivatives; r++)
+    {
+      // Resetting dmats values to compute next derivative.
+      for (unsigned int t = 0; t < 6; t++)
+      {
+        for (unsigned int u = 0; u < 6; u++)
+        {
+          dmats[t][u] = 0;
+          if (t == u)
+          {
+          dmats[t][u] = 1;
+          }
+          
+        }// end loop over 'u'
+      }// end loop over 't'
+      
+      // Looping derivative order to generate dmats.
+      for (unsigned int s = 0; s < n; s++)
+      {
+        // Updating dmats_old with new values and resetting dmats.
+        for (unsigned int t = 0; t < 6; t++)
+        {
+          for (unsigned int u = 0; u < 6; u++)
+          {
+            dmats_old[t][u] = dmats[t][u];
+            dmats[t][u] = 0;
+          }// end loop over 'u'
+        }// end loop over 't'
+        
+        // Update dmats using an inner product.
+        if (s == 0)
+        {
+        for (unsigned int t = 0; t < 6; t++)
+        {
+          for (unsigned int u = 0; u < 6; u++)
+          {
+            for (unsigned int tu = 0; tu < 6; tu++)
+            {
+              dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
+            }// end loop over 'tu'
+          }// end loop over 'u'
+        }// end loop over 't'
+        }
+        
+        if (s == 1)
+        {
+        for (unsigned int t = 0; t < 6; t++)
+        {
+          for (unsigned int u = 0; u < 6; u++)
+          {
+            for (unsigned int tu = 0; tu < 6; tu++)
+            {
+              dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
+            }// end loop over 'tu'
+          }// end loop over 'u'
+        }// end loop over 't'
+        }
+        
+      }// end loop over 's'
+      for (unsigned int s = 0; s < 6; s++)
+      {
+        for (unsigned int t = 0; t < 6; t++)
+        {
+          derivatives[r] += coefficients0[dof][s]*dmats[s][t]*basisvalues[t];
+        }// end loop over 't'
+      }// end loop over 's'
+    }// end loop over 'r'
+    
+    // Transform derivatives back to physical element
+    for (unsigned int row = 0; row < num_derivatives; row++)
+    {
+      for (unsigned int col = 0; col < num_derivatives; col++)
+      {
+        values[row] += transform[row][col]*derivatives[col];
+      }
+    }
+    
+    // Delete pointer to array of derivatives on FIAT element
+    delete [] derivatives;
+    
+    // Delete pointer to array of combinations of derivatives and transform
+    for (unsigned int r = 0; r < num_derivatives; r++)
+    {
+      delete [] combinations[r];
+      delete [] transform[r];
+    }// end loop over 'r'
+    delete [] combinations;
+    delete [] transform;
+  }
+
+  /// Evaluate order n derivatives of all basis functions at given point in cell
+  virtual void evaluate_basis_derivatives_all(unsigned int n,
+                                              double* values,
+                                              const double* coordinates,
+                                              const ufc::cell& c) const
+  {
+    // Compute number of derivatives.
+    unsigned int  num_derivatives = 1;
+    
+    for (unsigned int r = 0; r < n; r++)
+    {
+      num_derivatives *= 2;
+    }// end loop over 'r'
+    
+    // Helper variable to hold values of a single dof.
+    double *dof_values = new double [num_derivatives];
+    for (unsigned int r = 0; r < num_derivatives; r++)
+    {
+      dof_values[r] = 0;
+    }// end loop over 'r'
+    
+    // Loop dofs and call evaluate_basis_derivatives.
+    for (unsigned int r = 0; r < 6; r++)
+    {
+      evaluate_basis_derivatives(r, n, dof_values, coordinates, c);
+      for (unsigned int s = 0; s < num_derivatives; s++)
+      {
+        values[r*num_derivatives + s] = dof_values[s];
+      }// end loop over 's'
+    }// end loop over 'r'
+    
+    // Delete pointer.
+    delete [] dof_values;
+  }
+
+  /// Evaluate linear functional for dof i on the function f
+  virtual double evaluate_dof(unsigned int i,
+                              const ufc::function& f,
+                              const ufc::cell& c) const
+  {
+    // Declare variables for result of evaluation
+    double vals[1];
+    
+    // Declare variable for physical coordinates
+    double y[2];
+    
+    const double * const * x = c.coordinates;
+    switch (i)
+    {
+    case 0: {
+      y[0] = x[0][0];
+      y[1] = x[0][1];
+      f.evaluate(vals, y, c);
+      return vals[0];
+      break;
+    }
+    case 1: {
+      y[0] = x[1][0];
+      y[1] = x[1][1];
+      f.evaluate(vals, y, c);
+      return vals[0];
+      break;
+    }
+    case 2: {
+      y[0] = x[2][0];
+      y[1] = x[2][1];
+      f.evaluate(vals, y, c);
+      return vals[0];
+      break;
+    }
+    case 3: {
+      y[0] = 0.5*x[1][0] + 0.5*x[2][0];
+      y[1] = 0.5*x[1][1] + 0.5*x[2][1];
+      f.evaluate(vals, y, c);
+      return vals[0];
+      break;
+    }
+    case 4: {
+      y[0] = 0.5*x[0][0] + 0.5*x[2][0];
+      y[1] = 0.5*x[0][1] + 0.5*x[2][1];
+      f.evaluate(vals, y, c);
+      return vals[0];
+      break;
+    }
+    case 5: {
+      y[0] = 0.5*x[0][0] + 0.5*x[1][0];
+      y[1] = 0.5*x[0][1] + 0.5*x[1][1];
+      f.evaluate(vals, y, c);
+      return vals[0];
+      break;
+    }
+    }
+    
+    return 0.0;
+  }
+
+  /// Evaluate linear functionals for all dofs on the function f
+  virtual void evaluate_dofs(double* values,
+                             const ufc::function& f,
+                             const ufc::cell& c) const
+  {
+    // Declare variables for result of evaluation
+    double vals[1];
+    
+    // Declare variable for physical coordinates
+    double y[2];
+    
+    const double * const * x = c.coordinates;
+    y[0] = x[0][0];
+    y[1] = x[0][1];
+    f.evaluate(vals, y, c);
+    values[0] = vals[0];
+    y[0] = x[1][0];
+    y[1] = x[1][1];
+    f.evaluate(vals, y, c);
+    values[1] = vals[0];
+    y[0] = x[2][0];
+    y[1] = x[2][1];
+    f.evaluate(vals, y, c);
+    values[2] = vals[0];
+    y[0] = 0.5*x[1][0] + 0.5*x[2][0];
+    y[1] = 0.5*x[1][1] + 0.5*x[2][1];
+    f.evaluate(vals, y, c);
+    values[3] = vals[0];
+    y[0] = 0.5*x[0][0] + 0.5*x[2][0];
+    y[1] = 0.5*x[0][1] + 0.5*x[2][1];
+    f.evaluate(vals, y, c);
+    values[4] = vals[0];
+    y[0] = 0.5*x[0][0] + 0.5*x[1][0];
+    y[1] = 0.5*x[0][1] + 0.5*x[1][1];
+    f.evaluate(vals, y, c);
+    values[5] = vals[0];
+  }
+
+  /// Interpolate vertex values from dof values
+  virtual void interpolate_vertex_values(double* vertex_values,
+                                         const double* dof_values,
+                                         const ufc::cell& c) const
+  {
+    // Evaluate function and change variables
+    vertex_values[0] = dof_values[0];
+    vertex_values[1] = dof_values[1];
+    vertex_values[2] = dof_values[2];
+  }
+
+  /// Return the number of sub elements (for a mixed element)
+  virtual unsigned int num_sub_elements() const
+  {
+    return 0;
+  }
+
+  /// Create a new finite element for sub element i (for a mixed element)
+  virtual ufc::finite_element* create_sub_element(unsigned int i) const
+  {
+    return 0;
+  }
+
+};
+
+/// This class defines the interface for a finite element.
+
+class stokes_finite_element_1: public ufc::finite_element
+{
+public:
+
+  /// Constructor
+  stokes_finite_element_1() : ufc::finite_element()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~stokes_finite_element_1()
+  {
+    // Do nothing
+  }
+
+  /// Return a string identifying the finite element
+  virtual const char* signature() const
+  {
+    return "VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 2, 2)";
+  }
+
+  /// Return the cell shape
+  virtual ufc::shape cell_shape() const
+  {
+    return ufc::triangle;
+  }
+
+  /// Return the dimension of the finite element function space
+  virtual unsigned int space_dimension() const
+  {
+    return 12;
+  }
+
+  /// Return the rank of the value space
+  virtual unsigned int value_rank() const
+  {
+    return 1;
+  }
+
+  /// Return the dimension of the value space for axis i
+  virtual unsigned int value_dimension(unsigned int i) const
+  {
+    return 2;
+  }
+
+  /// Evaluate basis function i at given point in cell
+  virtual void evaluate_basis(unsigned int i,
+                              double* values,
+                              const double* coordinates,
+                              const ufc::cell& c) const
+  {
+    // Extract vertex coordinates
+    const double * const * element_coordinates = c.coordinates;
+    
+    // Compute Jacobian of affine map from reference cell
+    const double J_00 = element_coordinates[1][0] - element_coordinates[0][0];
+    const double J_01 = element_coordinates[2][0] - element_coordinates[0][0];
+    const double J_10 = element_coordinates[1][1] - element_coordinates[0][1];
+    const double J_11 = element_coordinates[2][1] - element_coordinates[0][1];
+    
+    // Compute determinant of Jacobian
+    const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
+    // const double Jinv_00 =  J_11 / detJ;
+    // const double Jinv_01 = -J_01 / detJ;
+    // const double Jinv_10 = -J_10 / detJ;
+    // const double Jinv_11 =  J_00 / detJ;
+    
+    // Compute constants
+    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
+    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
+    
+    // Get coordinates and map to the reference (FIAT) element
+    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
+    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Reset values
+    values[0] = 0;
+    values[1] = 0;
+    if (0 <= i && i <= 5)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i;
+      // Array of basisvalues
+      double basisvalues[6] = {0, 0, 0, 0, 0, 0};
+      
+      // Declare helper variables
+      unsigned int rr = 0;
+      unsigned int ss = 0;
+      unsigned int tt = 0;
+      double tmp5 = 0;
+      double tmp6 = 0;
+      double tmp7 = 0;
+      double tmp0 = (1 + y + 2*x)/2;
+      double tmp1 = (1 - y)/2;
+      double tmp2 = tmp1*tmp1;
+      
+      // Compute basisvalues
+      basisvalues[0] = 1;
+      basisvalues[1] = tmp0;
+      for (unsigned int r = 1; r < 2; r++)
+      {
+        rr = (1 + r)*(2 + r)/2;
+        ss = r*(1 + r)/2;
+        tt = (r-1)*r/2;
+        tmp5 = (1 + 2*r)/(1 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1 + r));
+      }// end loop over 'r'
+      for (unsigned int r = 0; r < 1; r++)
+      {
+        for (unsigned int s = 1; s < (2 - r); s++)
+        {
+          rr = (1 + s + (1 + r + s)*(2 + r + s)/2);
+          ss = (s + (1 + r + s)*(r + s)/2);
+          tt = (s + (r + s-1)*(r + s)/2-1);
+          tmp5 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
+          tmp6 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+          tmp7 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+          basisvalues[rr] = (basisvalues[ss]*(tmp6 + tmp5*y) - basisvalues[tt]*tmp7);
+        }// end loop over 's'
+      }// end loop over 'r'
+      for (unsigned int r = 0; r < 2; r++)
+      {
+        rr = (1 + (1 + r)*(2 + r)/2);
+        ss = r*(1 + r)/2;
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + y*(1.5 + r));
+      }// end loop over 'r'
+      for (unsigned int r = 0; r < 3; r++)
+      {
+        for (unsigned int s = 0; s < (3 - r); s++)
+        {
+          rr = (s + (1 + r + s)*(r + s)/2);
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s));
+        }// end loop over 's'
+      }// end loop over 'r'
+      
+      // Table(s) of coefficients
+      static const double coefficients0[6][6] = \
+      {{0, -0.173205080756888, -0.1, 0.121716123890037, 0.0942809041582064, 0.0544331053951817},
+      {0, 0.173205080756888, -0.1, 0.121716123890037, -0.0942809041582063, 0.0544331053951818},
+      {0, 0, 0.2, 0, 0, 0.163299316185545},
+      {0.471404520791032, 0.23094010767585, 0.133333333333333, 0, 0.188561808316413, -0.163299316185545},
+      {0.471404520791032, -0.23094010767585, 0.133333333333333, 0, -0.188561808316413, -0.163299316185545},
+      {0.471404520791032, 0, -0.266666666666667, -0.243432247780074, 0, 0.0544331053951817}};
+      
+      // Compute value(s).
+      for (unsigned int r = 0; r < 6; r++)
+      {
+        values[0] += coefficients0[dof][r]*basisvalues[r];
+      }// end loop over 'r'
+    }
+    
+    if (6 <= i && i <= 11)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 6;
+      // Array of basisvalues
+      double basisvalues[6] = {0, 0, 0, 0, 0, 0};
+      
+      // Declare helper variables
+      unsigned int rr = 0;
+      unsigned int ss = 0;
+      unsigned int tt = 0;
+      double tmp5 = 0;
+      double tmp6 = 0;
+      double tmp7 = 0;
+      double tmp0 = (1 + y + 2*x)/2;
+      double tmp1 = (1 - y)/2;
+      double tmp2 = tmp1*tmp1;
+      
+      // Compute basisvalues
+      basisvalues[0] = 1;
+      basisvalues[1] = tmp0;
+      for (unsigned int r = 1; r < 2; r++)
+      {
+        rr = (1 + r)*(2 + r)/2;
+        ss = r*(1 + r)/2;
+        tt = (r-1)*r/2;
+        tmp5 = (1 + 2*r)/(1 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1 + r));
+      }// end loop over 'r'
+      for (unsigned int r = 0; r < 1; r++)
+      {
+        for (unsigned int s = 1; s < (2 - r); s++)
+        {
+          rr = (1 + s + (1 + r + s)*(2 + r + s)/2);
+          ss = (s + (1 + r + s)*(r + s)/2);
+          tt = (s + (r + s-1)*(r + s)/2-1);
+          tmp5 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
+          tmp6 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+          tmp7 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+          basisvalues[rr] = (basisvalues[ss]*(tmp6 + tmp5*y) - basisvalues[tt]*tmp7);
+        }// end loop over 's'
+      }// end loop over 'r'
+      for (unsigned int r = 0; r < 2; r++)
+      {
+        rr = (1 + (1 + r)*(2 + r)/2);
+        ss = r*(1 + r)/2;
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + y*(1.5 + r));
+      }// end loop over 'r'
+      for (unsigned int r = 0; r < 3; r++)
+      {
+        for (unsigned int s = 0; s < (3 - r); s++)
+        {
+          rr = (s + (1 + r + s)*(r + s)/2);
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s));
+        }// end loop over 's'
+      }// end loop over 'r'
+      
+      // Table(s) of coefficients
+      static const double coefficients0[6][6] = \
+      {{0, -0.173205080756888, -0.1, 0.121716123890037, 0.0942809041582064, 0.0544331053951817},
+      {0, 0.173205080756888, -0.1, 0.121716123890037, -0.0942809041582063, 0.0544331053951818},
+      {0, 0, 0.2, 0, 0, 0.163299316185545},
+      {0.471404520791032, 0.23094010767585, 0.133333333333333, 0, 0.188561808316413, -0.163299316185545},
+      {0.471404520791032, -0.23094010767585, 0.133333333333333, 0, -0.188561808316413, -0.163299316185545},
+      {0.471404520791032, 0, -0.266666666666667, -0.243432247780074, 0, 0.0544331053951817}};
+      
+      // Compute value(s).
+      for (unsigned int r = 0; r < 6; r++)
+      {
+        values[1] += coefficients0[dof][r]*basisvalues[r];
+      }// end loop over 'r'
+    }
+    
+  }
+
+  /// Evaluate all basis functions at given point in cell
+  virtual void evaluate_basis_all(double* values,
+                                  const double* coordinates,
+                                  const ufc::cell& c) const
+  {
+    // Helper variable to hold values of a single dof.
+    double dof_values[2] = {0, 0};
+    
+    // Loop dofs and call evaluate_basis.
+    for (unsigned int r = 0; r < 12; r++)
+    {
+      evaluate_basis(r, dof_values, coordinates, c);
+      for (unsigned int s = 0; s < 2; s++)
+      {
+        values[r*2 + s] = dof_values[s];
+      }// end loop over 's'
+    }// end loop over 'r'
+  }
+
+  /// Evaluate order n derivatives of basis function i at given point in cell
+  virtual void evaluate_basis_derivatives(unsigned int i,
+                                          unsigned int n,
+                                          double* values,
+                                          const double* coordinates,
+                                          const ufc::cell& c) const
+  {
+    // Extract vertex coordinates
+    const double * const * element_coordinates = c.coordinates;
+    
+    // Compute Jacobian of affine map from reference cell
+    const double J_00 = element_coordinates[1][0] - element_coordinates[0][0];
+    const double J_01 = element_coordinates[2][0] - element_coordinates[0][0];
+    const double J_10 = element_coordinates[1][1] - element_coordinates[0][1];
+    const double J_11 = element_coordinates[2][1] - element_coordinates[0][1];
+    
+    // Compute determinant of Jacobian
+    const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
+    // const double Jinv_00 =  J_11 / detJ;
+    // const double Jinv_01 = -J_01 / detJ;
+    // const double Jinv_10 = -J_10 / detJ;
+    // const double Jinv_11 =  J_00 / detJ;
+    
+    // Compute constants
+    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
+    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
+    
+    // Get coordinates and map to the reference (FIAT) element
+    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
+    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    
+    // Compute number of derivatives.
+    unsigned int  num_derivatives = 1;
+    
+    for (unsigned int r = 0; r < n; r++)
+    {
+      num_derivatives *= 2;
+    }// end loop over 'r'
+    
+    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    unsigned int **combinations = new unsigned int *[num_derivatives];
+    for (unsigned int row = 0; row < num_derivatives; row++)
+    {
+      combinations[row] = new unsigned int [n];
+      for (unsigned int col = 0; col < n; col++)
+        combinations[row][col] = 0;
+    }
+    
+    // Generate combinations of derivatives
+    for (unsigned int row = 1; row < num_derivatives; row++)
+    {
+      for (unsigned int num = 0; num < row; num++)
+      {
+        for (unsigned int col = n-1; col+1 > 0; col--)
+        {
+          if (combinations[row][col] + 1 > 1)
+            combinations[row][col] = 0;
+          else
+          {
+            combinations[row][col] += 1;
+            break;
+          }
+        }
+      }
+    }
+    
+    // Compute inverse of Jacobian
+    const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
+    
+    // Declare transformation matrix
+    // Declare pointer to two dimensional array and initialise
+    double **transform = new double *[num_derivatives];
+    
+    for (unsigned int j = 0; j < num_derivatives; j++)
+    {
+      transform[j] = new double [num_derivatives];
+      for (unsigned int k = 0; k < num_derivatives; k++)
+        transform[j][k] = 1;
+    }
+    
+    // Construct transformation matrix
+    for (unsigned int row = 0; row < num_derivatives; row++)
+    {
+      for (unsigned int col = 0; col < num_derivatives; col++)
+      {
+        for (unsigned int k = 0; k < n; k++)
+          transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
+      }
+    }
+    
+    // Reset values. Assuming that values is always an array.
+    for (unsigned int r = 0; r < 2*num_derivatives; r++)
+    {
+      values[r] = 0;
+    }// end loop over 'r'
+    
+    if (0 <= i && i <= 5)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i;
+      // Array of basisvalues
+      double basisvalues[6] = {0, 0, 0, 0, 0, 0};
+      
+      // Declare helper variables
+      unsigned int rr = 0;
+      unsigned int ss = 0;
+      unsigned int tt = 0;
+      double tmp5 = 0;
+      double tmp6 = 0;
+      double tmp7 = 0;
+      double tmp0 = (1 + y + 2*x)/2;
+      double tmp1 = (1 - y)/2;
+      double tmp2 = tmp1*tmp1;
+      
+      // Compute basisvalues
+      basisvalues[0] = 1;
+      basisvalues[1] = tmp0;
+      for (unsigned int r = 1; r < 2; r++)
+      {
+        rr = (1 + r)*(2 + r)/2;
+        ss = r*(1 + r)/2;
+        tt = (r-1)*r/2;
+        tmp5 = (1 + 2*r)/(1 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1 + r));
+      }// end loop over 'r'
+      for (unsigned int r = 0; r < 1; r++)
+      {
+        for (unsigned int s = 1; s < (2 - r); s++)
+        {
+          rr = (1 + s + (1 + r + s)*(2 + r + s)/2);
+          ss = (s + (1 + r + s)*(r + s)/2);
+          tt = (s + (r + s-1)*(r + s)/2-1);
+          tmp5 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
+          tmp6 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+          tmp7 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+          basisvalues[rr] = (basisvalues[ss]*(tmp6 + tmp5*y) - basisvalues[tt]*tmp7);
+        }// end loop over 's'
+      }// end loop over 'r'
+      for (unsigned int r = 0; r < 2; r++)
+      {
+        rr = (1 + (1 + r)*(2 + r)/2);
+        ss = r*(1 + r)/2;
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + y*(1.5 + r));
+      }// end loop over 'r'
+      for (unsigned int r = 0; r < 3; r++)
+      {
+        for (unsigned int s = 0; s < (3 - r); s++)
+        {
+          rr = (s + (1 + r + s)*(r + s)/2);
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s));
+        }// end loop over 's'
+      }// end loop over 'r'
+      
+      // Table(s) of coefficients
+      static const double coefficients0[6][6] = \
+      {{0, -0.173205080756888, -0.1, 0.121716123890037, 0.0942809041582064, 0.0544331053951817},
+      {0, 0.173205080756888, -0.1, 0.121716123890037, -0.0942809041582063, 0.0544331053951818},
+      {0, 0, 0.2, 0, 0, 0.163299316185545},
+      {0.471404520791032, 0.23094010767585, 0.133333333333333, 0, 0.188561808316413, -0.163299316185545},
+      {0.471404520791032, -0.23094010767585, 0.133333333333333, 0, -0.188561808316413, -0.163299316185545},
+      {0.471404520791032, 0, -0.266666666666667, -0.243432247780074, 0, 0.0544331053951817}};
+      
+      // Tables of derivatives of the polynomial base (transpose).
+      static const double dmats0[6][6] = \
+      {{0, 0, 0, 0, 0, 0},
+      {4.89897948556635, 0, 0, 0, 0, 0},
+      {0, 0, 0, 0, 0, 0},
+      {0, 9.48683298050514, 0, 0, 0, 0},
+      {4, 0, 7.07106781186548, 0, 0, 0},
+      {0, 0, 0, 0, 0, 0}};
+      
+      static const double dmats1[6][6] = \
+      {{0, 0, 0, 0, 0, 0},
+      {2.44948974278318, 0, 0, 0, 0, 0},
+      {4.24264068711928, 0, 0, 0, 0, 0},
+      {2.58198889747161, 4.74341649025257, -0.912870929175278, 0, 0, 0},
+      {2, 6.12372435695794, 3.53553390593274, 0, 0, 0},
+      {-2.3094010767585, 0, 8.16496580927726, 0, 0, 0}};
+      
+      // Compute reference derivatives
+      // Declare pointer to array of derivatives on FIAT element
+      double *derivatives = new double [num_derivatives];
+      for (unsigned int r = 0; r < num_derivatives; r++)
+      {
+        derivatives[r] = 0;
+      }// end loop over 'r'
+      
+      // Declare derivative matrix (of polynomial basis).
+      double dmats[6][6] = \
+      {{1, 0, 0, 0, 0, 0},
+      {0, 1, 0, 0, 0, 0},
+      {0, 0, 1, 0, 0, 0},
+      {0, 0, 0, 1, 0, 0},
+      {0, 0, 0, 0, 1, 0},
+      {0, 0, 0, 0, 0, 1}};
+      
+      // Declare (auxiliary) derivative matrix (of polynomial basis).
+      double dmats_old[6][6] = \
+      {{1, 0, 0, 0, 0, 0},
+      {0, 1, 0, 0, 0, 0},
+      {0, 0, 1, 0, 0, 0},
+      {0, 0, 0, 1, 0, 0},
+      {0, 0, 0, 0, 1, 0},
+      {0, 0, 0, 0, 0, 1}};
+      
+      // Loop possible derivatives.
+      for (unsigned int r = 0; r < num_derivatives; r++)
+      {
+        // Resetting dmats values to compute next derivative.
+        for (unsigned int t = 0; t < 6; t++)
+        {
+          for (unsigned int u = 0; u < 6; u++)
+          {
+            dmats[t][u] = 0;
+            if (t == u)
+            {
+            dmats[t][u] = 1;
+            }
+            
+          }// end loop over 'u'
+        }// end loop over 't'
+        
+        // Looping derivative order to generate dmats.
+        for (unsigned int s = 0; s < n; s++)
+        {
+          // Updating dmats_old with new values and resetting dmats.
+          for (unsigned int t = 0; t < 6; t++)
+          {
+            for (unsigned int u = 0; u < 6; u++)
+            {
+              dmats_old[t][u] = dmats[t][u];
+              dmats[t][u] = 0;
+            }// end loop over 'u'
+          }// end loop over 't'
+          
+          // Update dmats using an inner product.
+          if (s == 0)
+          {
+          for (unsigned int t = 0; t < 6; t++)
+          {
+            for (unsigned int u = 0; u < 6; u++)
+            {
+              for (unsigned int tu = 0; tu < 6; tu++)
+              {
+                dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
+              }// end loop over 'tu'
+            }// end loop over 'u'
+          }// end loop over 't'
+          }
+          
+          if (s == 1)
+          {
+          for (unsigned int t = 0; t < 6; t++)
+          {
+            for (unsigned int u = 0; u < 6; u++)
+            {
+              for (unsigned int tu = 0; tu < 6; tu++)
+              {
+                dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
+              }// end loop over 'tu'
+            }// end loop over 'u'
+          }// end loop over 't'
+          }
+          
+        }// end loop over 's'
+        for (unsigned int s = 0; s < 6; s++)
+        {
+          for (unsigned int t = 0; t < 6; t++)
+          {
+            derivatives[r] += coefficients0[dof][s]*dmats[s][t]*basisvalues[t];
+          }// end loop over 't'
+        }// end loop over 's'
+      }// end loop over 'r'
+      
+      // Transform derivatives back to physical element
+      for (unsigned int row = 0; row < num_derivatives; row++)
+      {
+        for (unsigned int col = 0; col < num_derivatives; col++)
+        {
+          values[row] += transform[row][col]*derivatives[col];
+        }
+      }
+      
+      // Delete pointer to array of derivatives on FIAT element
+      delete [] derivatives;
+      
+      // Delete pointer to array of combinations of derivatives and transform
+      for (unsigned int r = 0; r < num_derivatives; r++)
+      {
+        delete [] combinations[r];
+        delete [] transform[r];
+      }// end loop over 'r'
+      delete [] combinations;
+      delete [] transform;
+    }
+    
+    if (6 <= i && i <= 11)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 6;
+      // Array of basisvalues
+      double basisvalues[6] = {0, 0, 0, 0, 0, 0};
+      
+      // Declare helper variables
+      unsigned int rr = 0;
+      unsigned int ss = 0;
+      unsigned int tt = 0;
+      double tmp5 = 0;
+      double tmp6 = 0;
+      double tmp7 = 0;
+      double tmp0 = (1 + y + 2*x)/2;
+      double tmp1 = (1 - y)/2;
+      double tmp2 = tmp1*tmp1;
+      
+      // Compute basisvalues
+      basisvalues[0] = 1;
+      basisvalues[1] = tmp0;
+      for (unsigned int r = 1; r < 2; r++)
+      {
+        rr = (1 + r)*(2 + r)/2;
+        ss = r*(1 + r)/2;
+        tt = (r-1)*r/2;
+        tmp5 = (1 + 2*r)/(1 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1 + r));
+      }// end loop over 'r'
+      for (unsigned int r = 0; r < 1; r++)
+      {
+        for (unsigned int s = 1; s < (2 - r); s++)
+        {
+          rr = (1 + s + (1 + r + s)*(2 + r + s)/2);
+          ss = (s + (1 + r + s)*(r + s)/2);
+          tt = (s + (r + s-1)*(r + s)/2-1);
+          tmp5 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
+          tmp6 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+          tmp7 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+          basisvalues[rr] = (basisvalues[ss]*(tmp6 + tmp5*y) - basisvalues[tt]*tmp7);
+        }// end loop over 's'
+      }// end loop over 'r'
+      for (unsigned int r = 0; r < 2; r++)
+      {
+        rr = (1 + (1 + r)*(2 + r)/2);
+        ss = r*(1 + r)/2;
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + y*(1.5 + r));
+      }// end loop over 'r'
+      for (unsigned int r = 0; r < 3; r++)
+      {
+        for (unsigned int s = 0; s < (3 - r); s++)
+        {
+          rr = (s + (1 + r + s)*(r + s)/2);
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s));
+        }// end loop over 's'
+      }// end loop over 'r'
+      
+      // Table(s) of coefficients
+      static const double coefficients0[6][6] = \
+      {{0, -0.173205080756888, -0.1, 0.121716123890037, 0.0942809041582064, 0.0544331053951817},
+      {0, 0.173205080756888, -0.1, 0.121716123890037, -0.0942809041582063, 0.0544331053951818},
+      {0, 0, 0.2, 0, 0, 0.163299316185545},
+      {0.471404520791032, 0.23094010767585, 0.133333333333333, 0, 0.188561808316413, -0.163299316185545},
+      {0.471404520791032, -0.23094010767585, 0.133333333333333, 0, -0.188561808316413, -0.163299316185545},
+      {0.471404520791032, 0, -0.266666666666667, -0.243432247780074, 0, 0.0544331053951817}};
+      
+      // Tables of derivatives of the polynomial base (transpose).
+      static const double dmats0[6][6] = \
+      {{0, 0, 0, 0, 0, 0},
+      {4.89897948556635, 0, 0, 0, 0, 0},
+      {0, 0, 0, 0, 0, 0},
+      {0, 9.48683298050514, 0, 0, 0, 0},
+      {4, 0, 7.07106781186548, 0, 0, 0},
+      {0, 0, 0, 0, 0, 0}};
+      
+      static const double dmats1[6][6] = \
+      {{0, 0, 0, 0, 0, 0},
+      {2.44948974278318, 0, 0, 0, 0, 0},
+      {4.24264068711928, 0, 0, 0, 0, 0},
+      {2.58198889747161, 4.74341649025257, -0.912870929175278, 0, 0, 0},
+      {2, 6.12372435695794, 3.53553390593274, 0, 0, 0},
+      {-2.3094010767585, 0, 8.16496580927726, 0, 0, 0}};
+      
+      // Compute reference derivatives
+      // Declare pointer to array of derivatives on FIAT element
+      double *derivatives = new double [num_derivatives];
+      for (unsigned int r = 0; r < num_derivatives; r++)
+      {
+        derivatives[r] = 0;
+      }// end loop over 'r'
+      
+      // Declare derivative matrix (of polynomial basis).
+      double dmats[6][6] = \
+      {{1, 0, 0, 0, 0, 0},
+      {0, 1, 0, 0, 0, 0},
+      {0, 0, 1, 0, 0, 0},
+      {0, 0, 0, 1, 0, 0},
+      {0, 0, 0, 0, 1, 0},
+      {0, 0, 0, 0, 0, 1}};
+      
+      // Declare (auxiliary) derivative matrix (of polynomial basis).
+      double dmats_old[6][6] = \
+      {{1, 0, 0, 0, 0, 0},
+      {0, 1, 0, 0, 0, 0},
+      {0, 0, 1, 0, 0, 0},
+      {0, 0, 0, 1, 0, 0},
+      {0, 0, 0, 0, 1, 0},
+      {0, 0, 0, 0, 0, 1}};
+      
+      // Loop possible derivatives.
+      for (unsigned int r = 0; r < num_derivatives; r++)
+      {
+        // Resetting dmats values to compute next derivative.
+        for (unsigned int t = 0; t < 6; t++)
+        {
+          for (unsigned int u = 0; u < 6; u++)
+          {
+            dmats[t][u] = 0;
+            if (t == u)
+            {
+            dmats[t][u] = 1;
+            }
+            
+          }// end loop over 'u'
+        }// end loop over 't'
+        
+        // Looping derivative order to generate dmats.
+        for (unsigned int s = 0; s < n; s++)
+        {
+          // Updating dmats_old with new values and resetting dmats.
+          for (unsigned int t = 0; t < 6; t++)
+          {
+            for (unsigned int u = 0; u < 6; u++)
+            {
+              dmats_old[t][u] = dmats[t][u];
+              dmats[t][u] = 0;
+            }// end loop over 'u'
+          }// end loop over 't'
+          
+          // Update dmats using an inner product.
+          if (s == 0)
+          {
+          for (unsigned int t = 0; t < 6; t++)
+          {
+            for (unsigned int u = 0; u < 6; u++)
+            {
+              for (unsigned int tu = 0; tu < 6; tu++)
+              {
+                dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
+              }// end loop over 'tu'
+            }// end loop over 'u'
+          }// end loop over 't'
+          }
+          
+          if (s == 1)
+          {
+          for (unsigned int t = 0; t < 6; t++)
+          {
+            for (unsigned int u = 0; u < 6; u++)
+            {
+              for (unsigned int tu = 0; tu < 6; tu++)
+              {
+                dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
+              }// end loop over 'tu'
+            }// end loop over 'u'
+          }// end loop over 't'
+          }
+          
+        }// end loop over 's'
+        for (unsigned int s = 0; s < 6; s++)
+        {
+          for (unsigned int t = 0; t < 6; t++)
+          {
+            derivatives[r] += coefficients0[dof][s]*dmats[s][t]*basisvalues[t];
+          }// end loop over 't'
+        }// end loop over 's'
+      }// end loop over 'r'
+      
+      // Transform derivatives back to physical element
+      for (unsigned int row = 0; row < num_derivatives; row++)
+      {
+        for (unsigned int col = 0; col < num_derivatives; col++)
+        {
+          values[num_derivatives + row] += transform[row][col]*derivatives[col];
+        }
+      }
+      
+      // Delete pointer to array of derivatives on FIAT element
+      delete [] derivatives;
+      
+      // Delete pointer to array of combinations of derivatives and transform
+      for (unsigned int r = 0; r < num_derivatives; r++)
+      {
+        delete [] combinations[r];
+        delete [] transform[r];
+      }// end loop over 'r'
+      delete [] combinations;
+      delete [] transform;
+    }
+    
+  }
+
+  /// Evaluate order n derivatives of all basis functions at given point in cell
+  virtual void evaluate_basis_derivatives_all(unsigned int n,
+                                              double* values,
+                                              const double* coordinates,
+                                              const ufc::cell& c) const
+  {
+    // Compute number of derivatives.
+    unsigned int  num_derivatives = 1;
+    
+    for (unsigned int r = 0; r < n; r++)
+    {
+      num_derivatives *= 2;
+    }// end loop over 'r'
+    
+    // Helper variable to hold values of a single dof.
+    double *dof_values = new double [2*num_derivatives];
+    for (unsigned int r = 0; r < 2*num_derivatives; r++)
+    {
+      dof_values[r] = 0;
+    }// end loop over 'r'
+    
+    // Loop dofs and call evaluate_basis_derivatives.
+    for (unsigned int r = 0; r < 12; r++)
+    {
+      evaluate_basis_derivatives(r, n, dof_values, coordinates, c);
+      for (unsigned int s = 0; s < 2*num_derivatives; s++)
+      {
+        values[r*2*num_derivatives + s] = dof_values[s];
+      }// end loop over 's'
+    }// end loop over 'r'
+    
+    // Delete pointer.
+    delete [] dof_values;
+  }
+
+  /// Evaluate linear functional for dof i on the function f
+  virtual double evaluate_dof(unsigned int i,
+                              const ufc::function& f,
+                              const ufc::cell& c) const
+  {
+    // Declare variables for result of evaluation
+    double vals[2];
+    
+    // Declare variable for physical coordinates
+    double y[2];
+    
+    const double * const * x = c.coordinates;
+    switch (i)
+    {
+    case 0: {
+      y[0] = x[0][0];
+      y[1] = x[0][1];
+      f.evaluate(vals, y, c);
+      return vals[0];
+      break;
+    }
+    case 1: {
+      y[0] = x[1][0];
+      y[1] = x[1][1];
+      f.evaluate(vals, y, c);
+      return vals[0];
+      break;
+    }
+    case 2: {
+      y[0] = x[2][0];
+      y[1] = x[2][1];
+      f.evaluate(vals, y, c);
+      return vals[0];
+      break;
+    }
+    case 3: {
+      y[0] = 0.5*x[1][0] + 0.5*x[2][0];
+      y[1] = 0.5*x[1][1] + 0.5*x[2][1];
+      f.evaluate(vals, y, c);
+      return vals[0];
+      break;
+    }
+    case 4: {
+      y[0] = 0.5*x[0][0] + 0.5*x[2][0];
+      y[1] = 0.5*x[0][1] + 0.5*x[2][1];
+      f.evaluate(vals, y, c);
+      return vals[0];
+      break;
+    }
+    case 5: {
+      y[0] = 0.5*x[0][0] + 0.5*x[1][0];
+      y[1] = 0.5*x[0][1] + 0.5*x[1][1];
+      f.evaluate(vals, y, c);
+      return vals[0];
+      break;
+    }
+    case 6: {
+      y[0] = x[0][0];
+      y[1] = x[0][1];
+      f.evaluate(vals, y, c);
+      return vals[1];
+      break;
+    }
+    case 7: {
+      y[0] = x[1][0];
+      y[1] = x[1][1];
+      f.evaluate(vals, y, c);
+      return vals[1];
+      break;
+    }
+    case 8: {
+      y[0] = x[2][0];
+      y[1] = x[2][1];
+      f.evaluate(vals, y, c);
+      return vals[1];
+      break;
+    }
+    case 9: {
+      y[0] = 0.5*x[1][0] + 0.5*x[2][0];
+      y[1] = 0.5*x[1][1] + 0.5*x[2][1];
+      f.evaluate(vals, y, c);
+      return vals[1];
+      break;
+    }
+    case 10: {
+      y[0] = 0.5*x[0][0] + 0.5*x[2][0];
+      y[1] = 0.5*x[0][1] + 0.5*x[2][1];
+      f.evaluate(vals, y, c);
+      return vals[1];
+      break;
+    }
+    case 11: {
+      y[0] = 0.5*x[0][0] + 0.5*x[1][0];
+      y[1] = 0.5*x[0][1] + 0.5*x[1][1];
+      f.evaluate(vals, y, c);
+      return vals[1];
+      break;
+    }
+    }
+    
+    return 0.0;
+  }
+
+  /// Evaluate linear functionals for all dofs on the function f
+  virtual void evaluate_dofs(double* values,
+                             const ufc::function& f,
+                             const ufc::cell& c) const
+  {
+    // Declare variables for result of evaluation
+    double vals[2];
+    
+    // Declare variable for physical coordinates
+    double y[2];
+    
+    const double * const * x = c.coordinates;
+    y[0] = x[0][0];
+    y[1] = x[0][1];
+    f.evaluate(vals, y, c);
+    values[0] = vals[0];
+    y[0] = x[1][0];
+    y[1] = x[1][1];
+    f.evaluate(vals, y, c);
+    values[1] = vals[0];
+    y[0] = x[2][0];
+    y[1] = x[2][1];
+    f.evaluate(vals, y, c);
+    values[2] = vals[0];
+    y[0] = 0.5*x[1][0] + 0.5*x[2][0];
+    y[1] = 0.5*x[1][1] + 0.5*x[2][1];
+    f.evaluate(vals, y, c);
+    values[3] = vals[0];
+    y[0] = 0.5*x[0][0] + 0.5*x[2][0];
+    y[1] = 0.5*x[0][1] + 0.5*x[2][1];
+    f.evaluate(vals, y, c);
+    values[4] = vals[0];
+    y[0] = 0.5*x[0][0] + 0.5*x[1][0];
+    y[1] = 0.5*x[0][1] + 0.5*x[1][1];
+    f.evaluate(vals, y, c);
+    values[5] = vals[0];
+    y[0] = x[0][0];
+    y[1] = x[0][1];
+    f.evaluate(vals, y, c);
+    values[6] = vals[1];
+    y[0] = x[1][0];
+    y[1] = x[1][1];
+    f.evaluate(vals, y, c);
+    values[7] = vals[1];
+    y[0] = x[2][0];
+    y[1] = x[2][1];
+    f.evaluate(vals, y, c);
+    values[8] = vals[1];
+    y[0] = 0.5*x[1][0] + 0.5*x[2][0];
+    y[1] = 0.5*x[1][1] + 0.5*x[2][1];
+    f.evaluate(vals, y, c);
+    values[9] = vals[1];
+    y[0] = 0.5*x[0][0] + 0.5*x[2][0];
+    y[1] = 0.5*x[0][1] + 0.5*x[2][1];
+    f.evaluate(vals, y, c);
+    values[10] = vals[1];
+    y[0] = 0.5*x[0][0] + 0.5*x[1][0];
+    y[1] = 0.5*x[0][1] + 0.5*x[1][1];
+    f.evaluate(vals, y, c);
+    values[11] = vals[1];
+  }
+
+  /// Interpolate vertex values from dof values
+  virtual void interpolate_vertex_values(double* vertex_values,
+                                         const double* dof_values,
+                                         const ufc::cell& c) const
+  {
+    // Evaluate function and change variables
+    vertex_values[0] = dof_values[0];
+    vertex_values[2] = dof_values[1];
+    vertex_values[4] = dof_values[2];
+    // Evaluate function and change variables
+    vertex_values[1] = dof_values[6];
+    vertex_values[3] = dof_values[7];
+    vertex_values[5] = dof_values[8];
+  }
+
+  /// Return the number of sub elements (for a mixed element)
+  virtual unsigned int num_sub_elements() const
+  {
+    return 2;
+  }
+
+  /// Create a new finite element for sub element i (for a mixed element)
+  virtual ufc::finite_element* create_sub_element(unsigned int i) const
+  {
+    switch (i)
+    {
+    case 0: {
+      return new stokes_finite_element_0();
+      break;
+    }
+    case 1: {
+      return new stokes_finite_element_0();
+      break;
+    }
+    case 2: {
+      return 0;
+      break;
+    }
+    }
+    
+    return 0;
+  }
+
+};
+
+/// This class defines the interface for a finite element.
+
+class stokes_finite_element_2: public ufc::finite_element
+{
+public:
+
+  /// Constructor
+  stokes_finite_element_2() : ufc::finite_element()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~stokes_finite_element_2()
+  {
+    // Do nothing
+  }
+
+  /// Return a string identifying the finite element
+  virtual const char* signature() const
+  {
+    return "FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)";
+  }
+
+  /// Return the cell shape
+  virtual ufc::shape cell_shape() const
+  {
+    return ufc::triangle;
+  }
+
+  /// Return the dimension of the finite element function space
+  virtual unsigned int space_dimension() const
+  {
+    return 3;
+  }
+
+  /// Return the rank of the value space
+  virtual unsigned int value_rank() const
+  {
+    return 0;
+  }
+
+  /// Return the dimension of the value space for axis i
+  virtual unsigned int value_dimension(unsigned int i) const
+  {
+    return 1;
+  }
+
+  /// Evaluate basis function i at given point in cell
+  virtual void evaluate_basis(unsigned int i,
+                              double* values,
+                              const double* coordinates,
+                              const ufc::cell& c) const
+  {
+    // Extract vertex coordinates
+    const double * const * element_coordinates = c.coordinates;
+    
+    // Compute Jacobian of affine map from reference cell
+    const double J_00 = element_coordinates[1][0] - element_coordinates[0][0];
+    const double J_01 = element_coordinates[2][0] - element_coordinates[0][0];
+    const double J_10 = element_coordinates[1][1] - element_coordinates[0][1];
+    const double J_11 = element_coordinates[2][1] - element_coordinates[0][1];
+    
+    // Compute determinant of Jacobian
+    const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
+    // const double Jinv_00 =  J_11 / detJ;
+    // const double Jinv_01 = -J_01 / detJ;
+    // const double Jinv_10 = -J_10 / detJ;
+    // const double Jinv_11 =  J_00 / detJ;
+    
+    // Compute constants
+    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
+    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
+    
+    // Get coordinates and map to the reference (FIAT) element
+    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
+    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    // Reset values
+    *values = 0;
+    // Map degree of freedom to element degree of freedom
+    const unsigned int dof = i;
+    // Array of basisvalues
+    double basisvalues[3] = {0, 0, 0};
+    
+    // Declare helper variables
+    unsigned int rr = 0;
+    unsigned int ss = 0;
+    // unsigned int tt = 0;
+    // double tmp5 = 0;
+    // double tmp6 = 0;
+    // double tmp7 = 0;
+    double tmp0 = (1 + y + 2*x)/2;
+    // double tmp1 = (1 - y)/2;
+    // double tmp2 = tmp1*tmp1;
+    
+    // Compute basisvalues
+    basisvalues[0] = 1;
+    basisvalues[1] = tmp0;
+    for (unsigned int r = 0; r < 1; r++)
+    {
+      rr = (1 + (1 + r)*(2 + r)/2);
+      ss = r*(1 + r)/2;
+      basisvalues[rr] = basisvalues[ss]*(0.5 + r + y*(1.5 + r));
+    }// end loop over 'r'
+    for (unsigned int r = 0; r < 2; r++)
+    {
+      for (unsigned int s = 0; s < (2 - r); s++)
+      {
+        rr = (s + (1 + r + s)*(r + s)/2);
+        basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s));
+      }// end loop over 's'
+    }// end loop over 'r'
+    
+    // Table(s) of coefficients
+    static const double coefficients0[3][3] = \
+    {{0.471404520791032, -0.288675134594813, -0.166666666666667},
+    {0.471404520791032, 0.288675134594813, -0.166666666666667},
+    {0.471404520791032, 0, 0.333333333333333}};
+    
+    // Compute value(s).
+    for (unsigned int r = 0; r < 3; r++)
+    {
+      *values += coefficients0[dof][r]*basisvalues[r];
+    }// end loop over 'r'
+  }
+
+  /// Evaluate all basis functions at given point in cell
+  virtual void evaluate_basis_all(double* values,
+                                  const double* coordinates,
+                                  const ufc::cell& c) const
+  {
+    // Helper variable to hold values of a single dof.
+    double dof_values = 0;
+    
+    // Loop dofs and call evaluate_basis.
+    for (unsigned int r = 0; r < 3; r++)
+    {
+      evaluate_basis(r, &dof_values, coordinates, c);
+      values[r] = dof_values;
+    }// end loop over 'r'
+  }
+
+  /// Evaluate order n derivatives of basis function i at given point in cell
+  virtual void evaluate_basis_derivatives(unsigned int i,
+                                          unsigned int n,
+                                          double* values,
+                                          const double* coordinates,
+                                          const ufc::cell& c) const
+  {
+    // Extract vertex coordinates
+    const double * const * element_coordinates = c.coordinates;
+    
+    // Compute Jacobian of affine map from reference cell
+    const double J_00 = element_coordinates[1][0] - element_coordinates[0][0];
+    const double J_01 = element_coordinates[2][0] - element_coordinates[0][0];
+    const double J_10 = element_coordinates[1][1] - element_coordinates[0][1];
+    const double J_11 = element_coordinates[2][1] - element_coordinates[0][1];
+    
+    // Compute determinant of Jacobian
+    const double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
+    // const double Jinv_00 =  J_11 / detJ;
+    // const double Jinv_01 = -J_01 / detJ;
+    // const double Jinv_10 = -J_10 / detJ;
+    // const double Jinv_11 =  J_00 / detJ;
+    
+    // Compute constants
+    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
+    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
+    
+    // Get coordinates and map to the reference (FIAT) element
+    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
+    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
+    
+    // Compute number of derivatives.
+    unsigned int  num_derivatives = 1;
+    
+    for (unsigned int r = 0; r < n; r++)
+    {
+      num_derivatives *= 2;
+    }// end loop over 'r'
+    
+    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    unsigned int **combinations = new unsigned int *[num_derivatives];
+    for (unsigned int row = 0; row < num_derivatives; row++)
+    {
+      combinations[row] = new unsigned int [n];
+      for (unsigned int col = 0; col < n; col++)
+        combinations[row][col] = 0;
+    }
+    
+    // Generate combinations of derivatives
+    for (unsigned int row = 1; row < num_derivatives; row++)
+    {
+      for (unsigned int num = 0; num < row; num++)
+      {
+        for (unsigned int col = n-1; col+1 > 0; col--)
+        {
+          if (combinations[row][col] + 1 > 1)
+            combinations[row][col] = 0;
+          else
+          {
+            combinations[row][col] += 1;
+            break;
+          }
+        }
+      }
+    }
+    
+    // Compute inverse of Jacobian
+    const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
+    
+    // Declare transformation matrix
+    // Declare pointer to two dimensional array and initialise
+    double **transform = new double *[num_derivatives];
+    
+    for (unsigned int j = 0; j < num_derivatives; j++)
+    {
+      transform[j] = new double [num_derivatives];
+      for (unsigned int k = 0; k < num_derivatives; k++)
+        transform[j][k] = 1;
+    }
+    
+    // Construct transformation matrix
+    for (unsigned int row = 0; row < num_derivatives; row++)
+    {
+      for (unsigned int col = 0; col < num_derivatives; col++)
+      {
+        for (unsigned int k = 0; k < n; k++)
+          transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
+      }
+    }
+    
+    // Reset values. Assuming that values is always an array.
+    for (unsigned int r = 0; r < num_derivatives; r++)
+    {
+      values[r] = 0;
+    }// end loop over 'r'
+    
+    // Map degree of freedom to element degree of freedom
+    const unsigned int dof = i;
+    // Array of basisvalues
+    double basisvalues[3] = {0, 0, 0};
+    
+    // Declare helper variables
+    unsigned int rr = 0;
+    unsigned int ss = 0;
+    // unsigned int tt = 0;
+    // double tmp5 = 0;
+    // double tmp6 = 0;
+    // double tmp7 = 0;
+    double tmp0 = (1 + y + 2*x)/2;
+    // double tmp1 = (1 - y)/2;
+    // double tmp2 = tmp1*tmp1;
+    
+    // Compute basisvalues
+    basisvalues[0] = 1;
+    basisvalues[1] = tmp0;
+    for (unsigned int r = 0; r < 1; r++)
+    {
+      rr = (1 + (1 + r)*(2 + r)/2);
+      ss = r*(1 + r)/2;
+      basisvalues[rr] = basisvalues[ss]*(0.5 + r + y*(1.5 + r));
+    }// end loop over 'r'
+    for (unsigned int r = 0; r < 2; r++)
+    {
+      for (unsigned int s = 0; s < (2 - r); s++)
+      {
+        rr = (s + (1 + r + s)*(r + s)/2);
+        basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s));
+      }// end loop over 's'
+    }// end loop over 'r'
+    
+    // Table(s) of coefficients
+    static const double coefficients0[3][3] = \
+    {{0.471404520791032, -0.288675134594813, -0.166666666666667},
+    {0.471404520791032, 0.288675134594813, -0.166666666666667},
+    {0.471404520791032, 0, 0.333333333333333}};
+    
+    // Tables of derivatives of the polynomial base (transpose).
+    static const double dmats0[3][3] = \
+    {{0, 0, 0},
+    {4.89897948556636, 0, 0},
+    {0, 0, 0}};
+    
+    static const double dmats1[3][3] = \
+    {{0, 0, 0},
+    {2.44948974278318, 0, 0},
+    {4.24264068711928, 0, 0}};
+    
+    // Compute reference derivatives
+    // Declare pointer to array of derivatives on FIAT element
+    double *derivatives = new double [num_derivatives];
+    for (unsigned int r = 0; r < num_derivatives; r++)
+    {
+      derivatives[r] = 0;
+    }// end loop over 'r'
+    
+    // Declare derivative matrix (of polynomial basis).
+    double dmats[3][3] = \
+    {{1, 0, 0},
+    {0, 1, 0},
+    {0, 0, 1}};
+    
+    // Declare (auxiliary) derivative matrix (of polynomial basis).
+    double dmats_old[3][3] = \
+    {{1, 0, 0},
+    {0, 1, 0},
+    {0, 0, 1}};
+    
+    // Loop possible derivatives.
+    for (unsigned int r = 0; r < num_derivatives; r++)
+    {
+      // Resetting dmats values to compute next derivative.
+      for (unsigned int t = 0; t < 3; t++)
+      {
+        for (unsigned int u = 0; u < 3; u++)
+        {
+          dmats[t][u] = 0;
+          if (t == u)
+          {
+          dmats[t][u] = 1;
+          }
+          
+        }// end loop over 'u'
+      }// end loop over 't'
+      
+      // Looping derivative order to generate dmats.
+      for (unsigned int s = 0; s < n; s++)
+      {
+        // Updating dmats_old with new values and resetting dmats.
+        for (unsigned int t = 0; t < 3; t++)
+        {
+          for (unsigned int u = 0; u < 3; u++)
+          {
+            dmats_old[t][u] = dmats[t][u];
+            dmats[t][u] = 0;
+          }// end loop over 'u'
+        }// end loop over 't'
+        
+        // Update dmats using an inner product.
+        if (s == 0)
+        {
+        for (unsigned int t = 0; t < 3; t++)
+        {
+          for (unsigned int u = 0; u < 3; u++)
+          {
+            for (unsigned int tu = 0; tu < 3; tu++)
+            {
+              dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
+            }// end loop over 'tu'
+          }// end loop over 'u'
+        }// end loop over 't'
+        }
+        
+        if (s == 1)
+        {
+        for (unsigned int t = 0; t < 3; t++)
+        {
+          for (unsigned int u = 0; u < 3; u++)
+          {
+            for (unsigned int tu = 0; tu < 3; tu++)
+            {
+              dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
+            }// end loop over 'tu'
+          }// end loop over 'u'
+        }// end loop over 't'
+        }
+        
+      }// end loop over 's'
+      for (unsigned int s = 0; s < 3; s++)
+      {
+        for (unsigned int t = 0; t < 3; t++)
+        {
+          derivatives[r] += coefficients0[dof][s]*dmats[s][t]*basisvalues[t];
+        }// end loop over 't'
+      }// end loop over 's'
+    }// end loop over 'r'
+    
+    // Transform derivatives back to physical element
+    for (unsigned int row = 0; row < num_derivatives; row++)
+    {
+      for (unsigned int col = 0; col < num_derivatives; col++)
+      {
+        values[row] += transform[row][col]*derivatives[col];
+      }
+    }
+    
+    // Delete pointer to array of derivatives on FIAT element
+    delete [] derivatives;
+    
+    // Delete pointer to array of combinations of derivatives and transform
+    for (unsigned int r = 0; r < num_derivatives; r++)
+    {
+      delete [] combinations[r];
+      delete [] transform[r];
+    }// end loop over 'r'
+    delete [] combinations;
+    delete [] transform;
+  }
+
+  /// Evaluate order n derivatives of all basis functions at given point in cell
+  virtual void evaluate_basis_derivatives_all(unsigned int n,
+                                              double* values,
+                                              const double* coordinates,
+                                              const ufc::cell& c) const
+  {
+    // Compute number of derivatives.
+    unsigned int  num_derivatives = 1;
+    
+    for (unsigned int r = 0; r < n; r++)
+    {
+      num_derivatives *= 2;
+    }// end loop over 'r'
+    
+    // Helper variable to hold values of a single dof.
+    double *dof_values = new double [num_derivatives];
+    for (unsigned int r = 0; r < num_derivatives; r++)
+    {
+      dof_values[r] = 0;
+    }// end loop over 'r'
+    
+    // Loop dofs and call evaluate_basis_derivatives.
+    for (unsigned int r = 0; r < 3; r++)
+    {
+      evaluate_basis_derivatives(r, n, dof_values, coordinates, c);
+      for (unsigned int s = 0; s < num_derivatives; s++)
+      {
+        values[r*num_derivatives + s] = dof_values[s];
+      }// end loop over 's'
+    }// end loop over 'r'
+    
+    // Delete pointer.
+    delete [] dof_values;
+  }
+
+  /// Evaluate linear functional for dof i on the function f
+  virtual double evaluate_dof(unsigned int i,
+                              const ufc::function& f,
+                              const ufc::cell& c) const
+  {
+    // Declare variables for result of evaluation
+    double vals[1];
+    
+    // Declare variable for physical coordinates
+    double y[2];
+    
+    const double * const * x = c.coordinates;
+    switch (i)
+    {
+    case 0: {
+      y[0] = x[0][0];
+      y[1] = x[0][1];
+      f.evaluate(vals, y, c);
+      return vals[0];
+      break;
+    }
+    case 1: {
+      y[0] = x[1][0];
+      y[1] = x[1][1];
+      f.evaluate(vals, y, c);
+      return vals[0];
+      break;
+    }
+    case 2: {
+      y[0] = x[2][0];
+      y[1] = x[2][1];
+      f.evaluate(vals, y, c);
+      return vals[0];
+      break;
+    }
+    }
+    
+    return 0.0;
+  }
+
+  /// Evaluate linear functionals for all dofs on the function f
+  virtual void evaluate_dofs(double* values,
+                             const ufc::function& f,
+                             const ufc::cell& c) const
+  {
+    // Declare variables for result of evaluation
+    double vals[1];
+    
+    // Declare variable for physical coordinates
+    double y[2];
+    
+    const double * const * x = c.coordinates;
+    y[0] = x[0][0];
+    y[1] = x[0][1];
+    f.evaluate(vals, y, c);
+    values[0] = vals[0];
+    y[0] = x[1][0];
+    y[1] = x[1][1];
+    f.evaluate(vals, y, c);
+    values[1] = vals[0];
+    y[0] = x[2][0];
+    y[1] = x[2][1];
+    f.evaluate(vals, y, c);
+    values[2] = vals[0];
+  }
+
+  /// Interpolate vertex values from dof values
+  virtual void interpolate_vertex_values(double* vertex_values,
+                                         const double* dof_values,
+                                         const ufc::cell& c) const
+  {
+    // Evaluate function and change variables
+    vertex_values[0] = dof_values[0];
+    vertex_values[1] = dof_values[1];
+    vertex_values[2] = dof_values[2];
+  }
+
+  /// Return the number of sub elements (for a mixed element)
+  virtual unsigned int num_sub_elements() const
+  {
+    return 0;
+  }
+
+  /// Create a new finite element for sub element i (for a mixed element)
+  virtual ufc::finite_element* create_sub_element(unsigned int i) const
+  {
+    return 0;
+  }
+
+};
+
+/// This class defines the interface for a finite element.
+
+class stokes_finite_element_3: public ufc::finite_element
+{
+public:
+
+  /// Constructor
+  stokes_finite_element_3() : ufc::finite_element()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~stokes_finite_element_3()
+  {
+    // Do nothing
+  }
+
+  /// Return a string identifying the finite element
+  virtual const char* signature() const
+  {
     return "MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 2, 2), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)], **{'value_shape': (3,) })";
   }
 
@@ -75,6 +2222,10 @@ public:
     const double detJ = J_00*J_11 - J_01*J_10;
     
     // Compute inverse of Jacobian
+    // const double Jinv_00 =  J_11 / detJ;
+    // const double Jinv_01 = -J_01 / detJ;
+    // const double Jinv_10 = -J_10 / detJ;
+    // const double Jinv_11 =  J_00 / detJ;
     
     // Compute constants
     const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
@@ -91,192 +2242,195 @@ public:
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i;
-    
       // Array of basisvalues
-    double basisvalues[6] = {0, 0, 0, 0, 0, 0};
-    
+      double basisvalues[6] = {0, 0, 0, 0, 0, 0};
+      
       // Declare helper variables
-    unsigned int idx1 = 0;
-    unsigned int idx2 = 0;
-    unsigned int idx3 = 0;
-    double n0 = 0;
-    double n1 = 0;
-    double n2 = 0;
-    double f1 = (1 + y + 2*x)/2;
-    double f2 = (1 - y)/2;
-    double f3 = f2*f2;
-    
+      unsigned int rr = 0;
+      unsigned int ss = 0;
+      unsigned int tt = 0;
+      double tmp5 = 0;
+      double tmp6 = 0;
+      double tmp7 = 0;
+      double tmp0 = (1 + y + 2*x)/2;
+      double tmp1 = (1 - y)/2;
+      double tmp2 = tmp1*tmp1;
+      
       // Compute basisvalues
-    basisvalues[0] = 1;
-    basisvalues[1] = f1;
+      basisvalues[0] = 1;
+      basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 2; r++)
       {
-        idx1 = (1 + r)*(2 + r)/2;
-        idx2 = r*(1 + r)/2;
-        idx3 = (r-1)*r/2;
-        n0 = (1 + 2*r)/(1 + r);
-        basisvalues[idx1] = (basisvalues[idx2]*f1*n0 - basisvalues[idx3]*f3*r/(1 + r));
+        rr = (1 + r)*(2 + r)/2;
+        ss = r*(1 + r)/2;
+        tt = (r-1)*r/2;
+        tmp5 = (1 + 2*r)/(1 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 1; r++)
       {
         for (unsigned int s = 1; s < (2 - r); s++)
         {
-          idx1 = (1 + s + (1 + r + s)*(2 + r + s)/2);
-          idx2 = (s + (1 + r + s)*(r + s)/2);
-          idx3 = (s + (r + s-1)*(r + s)/2-1);
-          n0 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
-          n1 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-          n2 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-          basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*y) - basisvalues[idx3]*n2);
+          rr = (1 + s + (1 + r + s)*(2 + r + s)/2);
+          ss = (s + (1 + r + s)*(r + s)/2);
+          tt = (s + (r + s-1)*(r + s)/2-1);
+          tmp5 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
+          tmp6 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+          tmp7 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+          basisvalues[rr] = (basisvalues[ss]*(tmp6 + tmp5*y) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
-        idx1 = (1 + (1 + r)*(2 + r)/2);
-        idx2 = r*(1 + r)/2;
-        basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r));
+        rr = (1 + (1 + r)*(2 + r)/2);
+        ss = r*(1 + r)/2;
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
         for (unsigned int s = 0; s < (3 - r); s++)
         {
-          idx1 = (s + (1 + r + s)*(r + s)/2);
-          basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s));
+          rr = (s + (1 + r + s)*(r + s)/2);
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
-    
+      
       // Table(s) of coefficients
-      static const double coefficients0[6][6] =   \
+      static const double coefficients0[6][6] = \
       {{0, -0.173205080756888, -0.1, 0.121716123890037, 0.0942809041582064, 0.0544331053951817},
       {0, 0.173205080756888, -0.1, 0.121716123890037, -0.0942809041582063, 0.0544331053951818},
       {0, 0, 0.2, 0, 0, 0.163299316185545},
       {0.471404520791032, 0.23094010767585, 0.133333333333333, 0, 0.188561808316413, -0.163299316185545},
       {0.471404520791032, -0.23094010767585, 0.133333333333333, 0, -0.188561808316413, -0.163299316185545},
       {0.471404520791032, 0, -0.266666666666667, -0.243432247780074, 0, 0.0544331053951817}};
-    
+      
       // Compute value(s).
-      for (unsigned int j = 0; j < 6; j++)
+      for (unsigned int r = 0; r < 6; r++)
       {
-        values[0] += coefficients0[dof][j]*basisvalues[j];
-      }// end loop over 'j'
+        values[0] += coefficients0[dof][r]*basisvalues[r];
+      }// end loop over 'r'
     }
     
     if (6 <= i && i <= 11)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 6;
-    
       // Array of basisvalues
-    double basisvalues[6] = {0, 0, 0, 0, 0, 0};
-    
+      double basisvalues[6] = {0, 0, 0, 0, 0, 0};
+      
       // Declare helper variables
-    unsigned int idx1 = 0;
-    unsigned int idx2 = 0;
-    unsigned int idx3 = 0;
-    double n0 = 0;
-    double n1 = 0;
-    double n2 = 0;
-    double f1 = (1 + y + 2*x)/2;
-    double f2 = (1 - y)/2;
-    double f3 = f2*f2;
-    
+      unsigned int rr = 0;
+      unsigned int ss = 0;
+      unsigned int tt = 0;
+      double tmp5 = 0;
+      double tmp6 = 0;
+      double tmp7 = 0;
+      double tmp0 = (1 + y + 2*x)/2;
+      double tmp1 = (1 - y)/2;
+      double tmp2 = tmp1*tmp1;
+      
       // Compute basisvalues
-    basisvalues[0] = 1;
-    basisvalues[1] = f1;
+      basisvalues[0] = 1;
+      basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 2; r++)
       {
-        idx1 = (1 + r)*(2 + r)/2;
-        idx2 = r*(1 + r)/2;
-        idx3 = (r-1)*r/2;
-        n0 = (1 + 2*r)/(1 + r);
-        basisvalues[idx1] = (basisvalues[idx2]*f1*n0 - basisvalues[idx3]*f3*r/(1 + r));
+        rr = (1 + r)*(2 + r)/2;
+        ss = r*(1 + r)/2;
+        tt = (r-1)*r/2;
+        tmp5 = (1 + 2*r)/(1 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 1; r++)
       {
         for (unsigned int s = 1; s < (2 - r); s++)
         {
-          idx1 = (1 + s + (1 + r + s)*(2 + r + s)/2);
-          idx2 = (s + (1 + r + s)*(r + s)/2);
-          idx3 = (s + (r + s-1)*(r + s)/2-1);
-          n0 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
-          n1 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-          n2 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-          basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*y) - basisvalues[idx3]*n2);
+          rr = (1 + s + (1 + r + s)*(2 + r + s)/2);
+          ss = (s + (1 + r + s)*(r + s)/2);
+          tt = (s + (r + s-1)*(r + s)/2-1);
+          tmp5 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
+          tmp6 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+          tmp7 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+          basisvalues[rr] = (basisvalues[ss]*(tmp6 + tmp5*y) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
-        idx1 = (1 + (1 + r)*(2 + r)/2);
-        idx2 = r*(1 + r)/2;
-        basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r));
+        rr = (1 + (1 + r)*(2 + r)/2);
+        ss = r*(1 + r)/2;
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
         for (unsigned int s = 0; s < (3 - r); s++)
         {
-          idx1 = (s + (1 + r + s)*(r + s)/2);
-          basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s));
+          rr = (s + (1 + r + s)*(r + s)/2);
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
-    
+      
       // Table(s) of coefficients
-      static const double coefficients0[6][6] =   \
+      static const double coefficients0[6][6] = \
       {{0, -0.173205080756888, -0.1, 0.121716123890037, 0.0942809041582064, 0.0544331053951817},
       {0, 0.173205080756888, -0.1, 0.121716123890037, -0.0942809041582063, 0.0544331053951818},
       {0, 0, 0.2, 0, 0, 0.163299316185545},
       {0.471404520791032, 0.23094010767585, 0.133333333333333, 0, 0.188561808316413, -0.163299316185545},
       {0.471404520791032, -0.23094010767585, 0.133333333333333, 0, -0.188561808316413, -0.163299316185545},
       {0.471404520791032, 0, -0.266666666666667, -0.243432247780074, 0, 0.0544331053951817}};
-    
+      
       // Compute value(s).
-      for (unsigned int j = 0; j < 6; j++)
+      for (unsigned int r = 0; r < 6; r++)
       {
-        values[1] += coefficients0[dof][j]*basisvalues[j];
-      }// end loop over 'j'
+        values[1] += coefficients0[dof][r]*basisvalues[r];
+      }// end loop over 'r'
     }
     
     if (12 <= i && i <= 14)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 12;
-    
       // Array of basisvalues
-    double basisvalues[3] = {0, 0, 0};
-    
+      double basisvalues[3] = {0, 0, 0};
+      
       // Declare helper variables
-    unsigned int idx1 = 0;
-    unsigned int idx2 = 0;
-    double f1 = (1 + y + 2*x)/2;
-    
+      unsigned int rr = 0;
+      unsigned int ss = 0;
+    //   unsigned int tt = 0;
+    //   double tmp5 = 0;
+    //   double tmp6 = 0;
+    //   double tmp7 = 0;
+      double tmp0 = (1 + y + 2*x)/2;
+    //   double tmp1 = (1 - y)/2;
+    //   double tmp2 = tmp1*tmp1;
+      
       // Compute basisvalues
-    basisvalues[0] = 1;
-    basisvalues[1] = f1;
+      basisvalues[0] = 1;
+      basisvalues[1] = tmp0;
       for (unsigned int r = 0; r < 1; r++)
       {
-        idx1 = (1 + (1 + r)*(2 + r)/2);
-        idx2 = r*(1 + r)/2;
-        basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r));
+        rr = (1 + (1 + r)*(2 + r)/2);
+        ss = r*(1 + r)/2;
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
         for (unsigned int s = 0; s < (2 - r); s++)
         {
-          idx1 = (s + (1 + r + s)*(r + s)/2);
-          basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s));
+          rr = (s + (1 + r + s)*(r + s)/2);
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
-    
+      
       // Table(s) of coefficients
-      static const double coefficients0[3][3] =   \
+      static const double coefficients0[3][3] = \
       {{0.471404520791032, -0.288675134594813, -0.166666666666667},
       {0.471404520791032, 0.288675134594813, -0.166666666666667},
       {0.471404520791032, 0, 0.333333333333333}};
-    
+      
       // Compute value(s).
-      for (unsigned int j = 0; j < 3; j++)
+      for (unsigned int r = 0; r < 3; r++)
       {
-        values[2] += coefficients0[dof][j]*basisvalues[j];
-      }// end loop over 'j'
+        values[2] += coefficients0[dof][r]*basisvalues[r];
+      }// end loop over 'r'
     }
     
   }
@@ -320,6 +2474,10 @@ public:
     const double detJ = J_00*J_11 - J_01*J_10;
     
     // Compute inverse of Jacobian
+    // const double Jinv_00 =  J_11 / detJ;
+    // const double Jinv_01 = -J_01 / detJ;
+    // const double Jinv_10 = -J_10 / detJ;
+    // const double Jinv_11 =  J_00 / detJ;
     
     // Compute constants
     const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
@@ -330,7 +2488,8 @@ public:
     double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
     
     // Compute number of derivatives.
-    unsigned int num_derivatives = 1;
+    unsigned int  num_derivatives = 1;
+    
     for (unsigned int r = 0; r < n; r++)
     {
       num_derivatives *= 2;
@@ -397,86 +2556,85 @@ public:
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i;
-    
       // Array of basisvalues
-    double basisvalues[6] = {0, 0, 0, 0, 0, 0};
-    
+      double basisvalues[6] = {0, 0, 0, 0, 0, 0};
+      
       // Declare helper variables
-    unsigned int idx1 = 0;
-    unsigned int idx2 = 0;
-    unsigned int idx3 = 0;
-    double n0 = 0;
-    double n1 = 0;
-    double n2 = 0;
-    double f1 = (1 + y + 2*x)/2;
-    double f2 = (1 - y)/2;
-    double f3 = f2*f2;
-    
+      unsigned int rr = 0;
+      unsigned int ss = 0;
+      unsigned int tt = 0;
+      double tmp5 = 0;
+      double tmp6 = 0;
+      double tmp7 = 0;
+      double tmp0 = (1 + y + 2*x)/2;
+      double tmp1 = (1 - y)/2;
+      double tmp2 = tmp1*tmp1;
+      
       // Compute basisvalues
-    basisvalues[0] = 1;
-    basisvalues[1] = f1;
+      basisvalues[0] = 1;
+      basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 2; r++)
       {
-        idx1 = (1 + r)*(2 + r)/2;
-        idx2 = r*(1 + r)/2;
-        idx3 = (r-1)*r/2;
-        n0 = (1 + 2*r)/(1 + r);
-        basisvalues[idx1] = (basisvalues[idx2]*f1*n0 - basisvalues[idx3]*f3*r/(1 + r));
+        rr = (1 + r)*(2 + r)/2;
+        ss = r*(1 + r)/2;
+        tt = (r-1)*r/2;
+        tmp5 = (1 + 2*r)/(1 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 1; r++)
       {
         for (unsigned int s = 1; s < (2 - r); s++)
         {
-          idx1 = (1 + s + (1 + r + s)*(2 + r + s)/2);
-          idx2 = (s + (1 + r + s)*(r + s)/2);
-          idx3 = (s + (r + s-1)*(r + s)/2-1);
-          n0 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
-          n1 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-          n2 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-          basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*y) - basisvalues[idx3]*n2);
+          rr = (1 + s + (1 + r + s)*(2 + r + s)/2);
+          ss = (s + (1 + r + s)*(r + s)/2);
+          tt = (s + (r + s-1)*(r + s)/2-1);
+          tmp5 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
+          tmp6 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+          tmp7 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+          basisvalues[rr] = (basisvalues[ss]*(tmp6 + tmp5*y) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
-        idx1 = (1 + (1 + r)*(2 + r)/2);
-        idx2 = r*(1 + r)/2;
-        basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r));
+        rr = (1 + (1 + r)*(2 + r)/2);
+        ss = r*(1 + r)/2;
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
         for (unsigned int s = 0; s < (3 - r); s++)
         {
-          idx1 = (s + (1 + r + s)*(r + s)/2);
-          basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s));
+          rr = (s + (1 + r + s)*(r + s)/2);
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
-    
+      
       // Table(s) of coefficients
-      static const double coefficients0[6][6] =   \
+      static const double coefficients0[6][6] = \
       {{0, -0.173205080756888, -0.1, 0.121716123890037, 0.0942809041582064, 0.0544331053951817},
       {0, 0.173205080756888, -0.1, 0.121716123890037, -0.0942809041582063, 0.0544331053951818},
       {0, 0, 0.2, 0, 0, 0.163299316185545},
       {0.471404520791032, 0.23094010767585, 0.133333333333333, 0, 0.188561808316413, -0.163299316185545},
       {0.471404520791032, -0.23094010767585, 0.133333333333333, 0, -0.188561808316413, -0.163299316185545},
       {0.471404520791032, 0, -0.266666666666667, -0.243432247780074, 0, 0.0544331053951817}};
-    
+      
       // Tables of derivatives of the polynomial base (transpose).
-      static const double dmats0[6][6] =   \
+      static const double dmats0[6][6] = \
       {{0, 0, 0, 0, 0, 0},
       {4.89897948556635, 0, 0, 0, 0, 0},
       {0, 0, 0, 0, 0, 0},
       {0, 9.48683298050514, 0, 0, 0, 0},
       {4, 0, 7.07106781186548, 0, 0, 0},
       {0, 0, 0, 0, 0, 0}};
-    
-      static const double dmats1[6][6] =   \
+      
+      static const double dmats1[6][6] = \
       {{0, 0, 0, 0, 0, 0},
       {2.44948974278318, 0, 0, 0, 0, 0},
       {4.24264068711928, 0, 0, 0, 0, 0},
       {2.58198889747161, 4.74341649025257, -0.912870929175278, 0, 0, 0},
       {2, 6.12372435695794, 3.53553390593274, 0, 0, 0},
       {-2.3094010767585, 0, 8.16496580927726, 0, 0, 0}};
-    
+      
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
@@ -484,89 +2642,94 @@ public:
       {
         derivatives[r] = 0;
       }// end loop over 'r'
-    
+      
       // Declare derivative matrix (of polynomial basis).
-      double dmats[6][6] =   \
+      double dmats[6][6] = \
       {{1, 0, 0, 0, 0, 0},
       {0, 1, 0, 0, 0, 0},
       {0, 0, 1, 0, 0, 0},
       {0, 0, 0, 1, 0, 0},
       {0, 0, 0, 0, 1, 0},
       {0, 0, 0, 0, 0, 1}};
-    
+      
       // Declare (auxiliary) derivative matrix (of polynomial basis).
-      double dmats_old[6][6] =   \
+      double dmats_old[6][6] = \
       {{1, 0, 0, 0, 0, 0},
       {0, 1, 0, 0, 0, 0},
       {0, 0, 1, 0, 0, 0},
       {0, 0, 0, 1, 0, 0},
       {0, 0, 0, 0, 1, 0},
       {0, 0, 0, 0, 0, 1}};
-    
+      
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         // Resetting dmats values to compute next derivative.
+        for (unsigned int t = 0; t < 6; t++)
+        {
+          for (unsigned int u = 0; u < 6; u++)
+          {
+            dmats[t][u] = 0;
+            if (t == u)
+            {
+            dmats[t][u] = 1;
+            }
+            
+          }// end loop over 'u'
+        }// end loop over 't'
+        
+        // Looping derivative order to generate dmats.
+        for (unsigned int s = 0; s < n; s++)
+        {
+          // Updating dmats_old with new values and resetting dmats.
           for (unsigned int t = 0; t < 6; t++)
           {
             for (unsigned int u = 0; u < 6; u++)
             {
+              dmats_old[t][u] = dmats[t][u];
               dmats[t][u] = 0;
-              if(t == u)
-                  dmats[t][u] = 1;
             }// end loop over 'u'
           }// end loop over 't'
-        
-        // Looping derivative order to generate dmats.
-          for (unsigned int s = 0; s < n; s++)
+          
+          // Update dmats using an inner product.
+          if (s == 0)
           {
-            // Updating dmats_old with new values and resetting dmats.
-              for (unsigned int t = 0; t < 6; t++)
+          for (unsigned int t = 0; t < 6; t++)
+          {
+            for (unsigned int u = 0; u < 6; u++)
+            {
+              for (unsigned int tu = 0; tu < 6; tu++)
               {
-                for (unsigned int u = 0; u < 6; u++)
-                {
-                  dmats_old[t][u] = dmats[t][u];
-                  dmats[t][u] = 0;
-                }// end loop over 'u'
-              }// end loop over 't'
-            
-            // Update dmats using an inner product.
-            if(s == 0)
-            {
-                for (unsigned int t = 0; t < 6; t++)
-                {
-                  for (unsigned int u = 0; u < 6; u++)
-                  {
-                        for (unsigned int tu = 0; tu < 6; tu++)
-                        {
-                              dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
-                        }// end loop over 'tu'
-                  }// end loop over 'u'
-                }// end loop over 't'
-            }
-            if(s == 1)
-            {
-                for (unsigned int t = 0; t < 6; t++)
-                {
-                  for (unsigned int u = 0; u < 6; u++)
-                  {
-                        for (unsigned int tu = 0; tu < 6; tu++)
-                        {
-                              dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
-                        }// end loop over 'tu'
-                  }// end loop over 'u'
-                }// end loop over 't'
-            }
-          }// end loop over 's'
-          for (unsigned int s = 0; s < 6; s++)
+                dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
+              }// end loop over 'tu'
+            }// end loop over 'u'
+          }// end loop over 't'
+          }
+          
+          if (s == 1)
           {
-            for (unsigned int t = 0; t < 6; t++)
+          for (unsigned int t = 0; t < 6; t++)
+          {
+            for (unsigned int u = 0; u < 6; u++)
             {
-              derivatives[r] += coefficients0[dof][s]*dmats[s][t]*basisvalues[t];
-            }// end loop over 't'
-          }// end loop over 's'
+              for (unsigned int tu = 0; tu < 6; tu++)
+              {
+                dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
+              }// end loop over 'tu'
+            }// end loop over 'u'
+          }// end loop over 't'
+          }
+          
+        }// end loop over 's'
+        for (unsigned int s = 0; s < 6; s++)
+        {
+          for (unsigned int t = 0; t < 6; t++)
+          {
+            derivatives[r] += coefficients0[dof][s]*dmats[s][t]*basisvalues[t];
+          }// end loop over 't'
+        }// end loop over 's'
       }// end loop over 'r'
-    
+      
       // Transform derivatives back to physical element
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
@@ -575,16 +2738,16 @@ public:
           values[row] += transform[row][col]*derivatives[col];
         }
       }
+      
       // Delete pointer to array of derivatives on FIAT element
       delete [] derivatives;
-    
+      
       // Delete pointer to array of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        delete [] combinations[row];
-        delete [] transform[row];
-      }
-    
+        delete [] combinations[r];
+        delete [] transform[r];
+      }// end loop over 'r'
       delete [] combinations;
       delete [] transform;
     }
@@ -593,86 +2756,85 @@ public:
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 6;
-    
       // Array of basisvalues
-    double basisvalues[6] = {0, 0, 0, 0, 0, 0};
-    
+      double basisvalues[6] = {0, 0, 0, 0, 0, 0};
+      
       // Declare helper variables
-    unsigned int idx1 = 0;
-    unsigned int idx2 = 0;
-    unsigned int idx3 = 0;
-    double n0 = 0;
-    double n1 = 0;
-    double n2 = 0;
-    double f1 = (1 + y + 2*x)/2;
-    double f2 = (1 - y)/2;
-    double f3 = f2*f2;
-    
+      unsigned int rr = 0;
+      unsigned int ss = 0;
+      unsigned int tt = 0;
+      double tmp5 = 0;
+      double tmp6 = 0;
+      double tmp7 = 0;
+      double tmp0 = (1 + y + 2*x)/2;
+      double tmp1 = (1 - y)/2;
+      double tmp2 = tmp1*tmp1;
+      
       // Compute basisvalues
-    basisvalues[0] = 1;
-    basisvalues[1] = f1;
+      basisvalues[0] = 1;
+      basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 2; r++)
       {
-        idx1 = (1 + r)*(2 + r)/2;
-        idx2 = r*(1 + r)/2;
-        idx3 = (r-1)*r/2;
-        n0 = (1 + 2*r)/(1 + r);
-        basisvalues[idx1] = (basisvalues[idx2]*f1*n0 - basisvalues[idx3]*f3*r/(1 + r));
+        rr = (1 + r)*(2 + r)/2;
+        ss = r*(1 + r)/2;
+        tt = (r-1)*r/2;
+        tmp5 = (1 + 2*r)/(1 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 1; r++)
       {
         for (unsigned int s = 1; s < (2 - r); s++)
         {
-          idx1 = (1 + s + (1 + r + s)*(2 + r + s)/2);
-          idx2 = (s + (1 + r + s)*(r + s)/2);
-          idx3 = (s + (r + s-1)*(r + s)/2-1);
-          n0 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
-          n1 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-          n2 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-          basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*y) - basisvalues[idx3]*n2);
+          rr = (1 + s + (1 + r + s)*(2 + r + s)/2);
+          ss = (s + (1 + r + s)*(r + s)/2);
+          tt = (s + (r + s-1)*(r + s)/2-1);
+          tmp5 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
+          tmp6 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+          tmp7 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+          basisvalues[rr] = (basisvalues[ss]*(tmp6 + tmp5*y) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
-        idx1 = (1 + (1 + r)*(2 + r)/2);
-        idx2 = r*(1 + r)/2;
-        basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r));
+        rr = (1 + (1 + r)*(2 + r)/2);
+        ss = r*(1 + r)/2;
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
         for (unsigned int s = 0; s < (3 - r); s++)
         {
-          idx1 = (s + (1 + r + s)*(r + s)/2);
-          basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s));
+          rr = (s + (1 + r + s)*(r + s)/2);
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
-    
+      
       // Table(s) of coefficients
-      static const double coefficients0[6][6] =   \
+      static const double coefficients0[6][6] = \
       {{0, -0.173205080756888, -0.1, 0.121716123890037, 0.0942809041582064, 0.0544331053951817},
       {0, 0.173205080756888, -0.1, 0.121716123890037, -0.0942809041582063, 0.0544331053951818},
       {0, 0, 0.2, 0, 0, 0.163299316185545},
       {0.471404520791032, 0.23094010767585, 0.133333333333333, 0, 0.188561808316413, -0.163299316185545},
       {0.471404520791032, -0.23094010767585, 0.133333333333333, 0, -0.188561808316413, -0.163299316185545},
       {0.471404520791032, 0, -0.266666666666667, -0.243432247780074, 0, 0.0544331053951817}};
-    
+      
       // Tables of derivatives of the polynomial base (transpose).
-      static const double dmats0[6][6] =   \
+      static const double dmats0[6][6] = \
       {{0, 0, 0, 0, 0, 0},
       {4.89897948556635, 0, 0, 0, 0, 0},
       {0, 0, 0, 0, 0, 0},
       {0, 9.48683298050514, 0, 0, 0, 0},
       {4, 0, 7.07106781186548, 0, 0, 0},
       {0, 0, 0, 0, 0, 0}};
-    
-      static const double dmats1[6][6] =   \
+      
+      static const double dmats1[6][6] = \
       {{0, 0, 0, 0, 0, 0},
       {2.44948974278318, 0, 0, 0, 0, 0},
       {4.24264068711928, 0, 0, 0, 0, 0},
       {2.58198889747161, 4.74341649025257, -0.912870929175278, 0, 0, 0},
       {2, 6.12372435695794, 3.53553390593274, 0, 0, 0},
       {-2.3094010767585, 0, 8.16496580927726, 0, 0, 0}};
-    
+      
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
@@ -680,89 +2842,94 @@ public:
       {
         derivatives[r] = 0;
       }// end loop over 'r'
-    
+      
       // Declare derivative matrix (of polynomial basis).
-      double dmats[6][6] =   \
+      double dmats[6][6] = \
       {{1, 0, 0, 0, 0, 0},
       {0, 1, 0, 0, 0, 0},
       {0, 0, 1, 0, 0, 0},
       {0, 0, 0, 1, 0, 0},
       {0, 0, 0, 0, 1, 0},
       {0, 0, 0, 0, 0, 1}};
-    
+      
       // Declare (auxiliary) derivative matrix (of polynomial basis).
-      double dmats_old[6][6] =   \
+      double dmats_old[6][6] = \
       {{1, 0, 0, 0, 0, 0},
       {0, 1, 0, 0, 0, 0},
       {0, 0, 1, 0, 0, 0},
       {0, 0, 0, 1, 0, 0},
       {0, 0, 0, 0, 1, 0},
       {0, 0, 0, 0, 0, 1}};
-    
+      
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         // Resetting dmats values to compute next derivative.
+        for (unsigned int t = 0; t < 6; t++)
+        {
+          for (unsigned int u = 0; u < 6; u++)
+          {
+            dmats[t][u] = 0;
+            if (t == u)
+            {
+            dmats[t][u] = 1;
+            }
+            
+          }// end loop over 'u'
+        }// end loop over 't'
+        
+        // Looping derivative order to generate dmats.
+        for (unsigned int s = 0; s < n; s++)
+        {
+          // Updating dmats_old with new values and resetting dmats.
           for (unsigned int t = 0; t < 6; t++)
           {
             for (unsigned int u = 0; u < 6; u++)
             {
+              dmats_old[t][u] = dmats[t][u];
               dmats[t][u] = 0;
-              if(t == u)
-                  dmats[t][u] = 1;
             }// end loop over 'u'
           }// end loop over 't'
-        
-        // Looping derivative order to generate dmats.
-          for (unsigned int s = 0; s < n; s++)
+          
+          // Update dmats using an inner product.
+          if (s == 0)
           {
-            // Updating dmats_old with new values and resetting dmats.
-              for (unsigned int t = 0; t < 6; t++)
+          for (unsigned int t = 0; t < 6; t++)
+          {
+            for (unsigned int u = 0; u < 6; u++)
+            {
+              for (unsigned int tu = 0; tu < 6; tu++)
               {
-                for (unsigned int u = 0; u < 6; u++)
-                {
-                  dmats_old[t][u] = dmats[t][u];
-                  dmats[t][u] = 0;
-                }// end loop over 'u'
-              }// end loop over 't'
-            
-            // Update dmats using an inner product.
-            if(s == 0)
-            {
-                for (unsigned int t = 0; t < 6; t++)
-                {
-                  for (unsigned int u = 0; u < 6; u++)
-                  {
-                        for (unsigned int tu = 0; tu < 6; tu++)
-                        {
-                              dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
-                        }// end loop over 'tu'
-                  }// end loop over 'u'
-                }// end loop over 't'
-            }
-            if(s == 1)
-            {
-                for (unsigned int t = 0; t < 6; t++)
-                {
-                  for (unsigned int u = 0; u < 6; u++)
-                  {
-                        for (unsigned int tu = 0; tu < 6; tu++)
-                        {
-                              dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
-                        }// end loop over 'tu'
-                  }// end loop over 'u'
-                }// end loop over 't'
-            }
-          }// end loop over 's'
-          for (unsigned int s = 0; s < 6; s++)
+                dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
+              }// end loop over 'tu'
+            }// end loop over 'u'
+          }// end loop over 't'
+          }
+          
+          if (s == 1)
           {
-            for (unsigned int t = 0; t < 6; t++)
+          for (unsigned int t = 0; t < 6; t++)
+          {
+            for (unsigned int u = 0; u < 6; u++)
             {
-              derivatives[r] += coefficients0[dof][s]*dmats[s][t]*basisvalues[t];
-            }// end loop over 't'
-          }// end loop over 's'
+              for (unsigned int tu = 0; tu < 6; tu++)
+              {
+                dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
+              }// end loop over 'tu'
+            }// end loop over 'u'
+          }// end loop over 't'
+          }
+          
+        }// end loop over 's'
+        for (unsigned int s = 0; s < 6; s++)
+        {
+          for (unsigned int t = 0; t < 6; t++)
+          {
+            derivatives[r] += coefficients0[dof][s]*dmats[s][t]*basisvalues[t];
+          }// end loop over 't'
+        }// end loop over 's'
       }// end loop over 'r'
-    
+      
       // Transform derivatives back to physical element
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
@@ -771,16 +2938,16 @@ public:
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
+      
       // Delete pointer to array of derivatives on FIAT element
       delete [] derivatives;
-    
+      
       // Delete pointer to array of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        delete [] combinations[row];
-        delete [] transform[row];
-      }
-    
+        delete [] combinations[r];
+        delete [] transform[r];
+      }// end loop over 'r'
       delete [] combinations;
       delete [] transform;
     }
@@ -789,50 +2956,55 @@ public:
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 12;
-    
       // Array of basisvalues
-    double basisvalues[3] = {0, 0, 0};
-    
+      double basisvalues[3] = {0, 0, 0};
+      
       // Declare helper variables
-    unsigned int idx1 = 0;
-    unsigned int idx2 = 0;
-    double f1 = (1 + y + 2*x)/2;
-    
+      unsigned int rr = 0;
+      unsigned int ss = 0;
+    //   unsigned int tt = 0;
+    //   double tmp5 = 0;
+    //   double tmp6 = 0;
+    //   double tmp7 = 0;
+      double tmp0 = (1 + y + 2*x)/2;
+    //   double tmp1 = (1 - y)/2;
+    //   double tmp2 = tmp1*tmp1;
+      
       // Compute basisvalues
-    basisvalues[0] = 1;
-    basisvalues[1] = f1;
+      basisvalues[0] = 1;
+      basisvalues[1] = tmp0;
       for (unsigned int r = 0; r < 1; r++)
       {
-        idx1 = (1 + (1 + r)*(2 + r)/2);
-        idx2 = r*(1 + r)/2;
-        basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r));
+        rr = (1 + (1 + r)*(2 + r)/2);
+        ss = r*(1 + r)/2;
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
         for (unsigned int s = 0; s < (2 - r); s++)
         {
-          idx1 = (s + (1 + r + s)*(r + s)/2);
-          basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s));
+          rr = (s + (1 + r + s)*(r + s)/2);
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
-    
+      
       // Table(s) of coefficients
-      static const double coefficients0[3][3] =   \
+      static const double coefficients0[3][3] = \
       {{0.471404520791032, -0.288675134594813, -0.166666666666667},
       {0.471404520791032, 0.288675134594813, -0.166666666666667},
       {0.471404520791032, 0, 0.333333333333333}};
-    
+      
       // Tables of derivatives of the polynomial base (transpose).
-      static const double dmats0[3][3] =   \
+      static const double dmats0[3][3] = \
       {{0, 0, 0},
       {4.89897948556636, 0, 0},
       {0, 0, 0}};
-    
-      static const double dmats1[3][3] =   \
+      
+      static const double dmats1[3][3] = \
       {{0, 0, 0},
       {2.44948974278318, 0, 0},
       {4.24264068711928, 0, 0}};
-    
+      
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
@@ -840,83 +3012,88 @@ public:
       {
         derivatives[r] = 0;
       }// end loop over 'r'
-    
+      
       // Declare derivative matrix (of polynomial basis).
-      double dmats[3][3] =   \
+      double dmats[3][3] = \
       {{1, 0, 0},
       {0, 1, 0},
       {0, 0, 1}};
-    
+      
       // Declare (auxiliary) derivative matrix (of polynomial basis).
-      double dmats_old[3][3] =   \
+      double dmats_old[3][3] = \
       {{1, 0, 0},
       {0, 1, 0},
       {0, 0, 1}};
-    
+      
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         // Resetting dmats values to compute next derivative.
+        for (unsigned int t = 0; t < 3; t++)
+        {
+          for (unsigned int u = 0; u < 3; u++)
+          {
+            dmats[t][u] = 0;
+            if (t == u)
+            {
+            dmats[t][u] = 1;
+            }
+            
+          }// end loop over 'u'
+        }// end loop over 't'
+        
+        // Looping derivative order to generate dmats.
+        for (unsigned int s = 0; s < n; s++)
+        {
+          // Updating dmats_old with new values and resetting dmats.
           for (unsigned int t = 0; t < 3; t++)
           {
             for (unsigned int u = 0; u < 3; u++)
             {
+              dmats_old[t][u] = dmats[t][u];
               dmats[t][u] = 0;
-              if(t == u)
-                  dmats[t][u] = 1;
             }// end loop over 'u'
           }// end loop over 't'
-        
-        // Looping derivative order to generate dmats.
-          for (unsigned int s = 0; s < n; s++)
+          
+          // Update dmats using an inner product.
+          if (s == 0)
           {
-            // Updating dmats_old with new values and resetting dmats.
-              for (unsigned int t = 0; t < 3; t++)
+          for (unsigned int t = 0; t < 3; t++)
+          {
+            for (unsigned int u = 0; u < 3; u++)
+            {
+              for (unsigned int tu = 0; tu < 3; tu++)
               {
-                for (unsigned int u = 0; u < 3; u++)
-                {
-                  dmats_old[t][u] = dmats[t][u];
-                  dmats[t][u] = 0;
-                }// end loop over 'u'
-              }// end loop over 't'
-            
-            // Update dmats using an inner product.
-            if(s == 0)
-            {
-                for (unsigned int t = 0; t < 3; t++)
-                {
-                  for (unsigned int u = 0; u < 3; u++)
-                  {
-                        for (unsigned int tu = 0; tu < 3; tu++)
-                        {
-                              dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
-                        }// end loop over 'tu'
-                  }// end loop over 'u'
-                }// end loop over 't'
-            }
-            if(s == 1)
-            {
-                for (unsigned int t = 0; t < 3; t++)
-                {
-                  for (unsigned int u = 0; u < 3; u++)
-                  {
-                        for (unsigned int tu = 0; tu < 3; tu++)
-                        {
-                              dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
-                        }// end loop over 'tu'
-                  }// end loop over 'u'
-                }// end loop over 't'
-            }
-          }// end loop over 's'
-          for (unsigned int s = 0; s < 3; s++)
+                dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
+              }// end loop over 'tu'
+            }// end loop over 'u'
+          }// end loop over 't'
+          }
+          
+          if (s == 1)
           {
-            for (unsigned int t = 0; t < 3; t++)
+          for (unsigned int t = 0; t < 3; t++)
+          {
+            for (unsigned int u = 0; u < 3; u++)
             {
-              derivatives[r] += coefficients0[dof][s]*dmats[s][t]*basisvalues[t];
-            }// end loop over 't'
-          }// end loop over 's'
+              for (unsigned int tu = 0; tu < 3; tu++)
+              {
+                dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
+              }// end loop over 'tu'
+            }// end loop over 'u'
+          }// end loop over 't'
+          }
+          
+        }// end loop over 's'
+        for (unsigned int s = 0; s < 3; s++)
+        {
+          for (unsigned int t = 0; t < 3; t++)
+          {
+            derivatives[r] += coefficients0[dof][s]*dmats[s][t]*basisvalues[t];
+          }// end loop over 't'
+        }// end loop over 's'
       }// end loop over 'r'
-    
+      
       // Transform derivatives back to physical element
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
@@ -925,16 +3102,16 @@ public:
           values[2*num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
+      
       // Delete pointer to array of derivatives on FIAT element
       delete [] derivatives;
-    
+      
       // Delete pointer to array of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        delete [] combinations[row];
-        delete [] transform[row];
-      }
-    
+        delete [] combinations[r];
+        delete [] transform[r];
+      }// end loop over 'r'
       delete [] combinations;
       delete [] transform;
     }
@@ -948,7 +3125,8 @@ public:
                                               const ufc::cell& c) const
   {
     // Compute number of derivatives.
-    unsigned int num_derivatives = 1;
+    unsigned int  num_derivatives = 1;
+    
     for (unsigned int r = 0; r < n; r++)
     {
       num_derivatives *= 2;
@@ -989,96 +3167,111 @@ public:
     const double * const * x = c.coordinates;
     switch (i)
     {
-    case 0:
+    case 0: {
       y[0] = x[0][0];
       y[1] = x[0][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 1:
+    }
+    case 1: {
       y[0] = x[1][0];
       y[1] = x[1][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 2:
+    }
+    case 2: {
       y[0] = x[2][0];
       y[1] = x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 3:
+    }
+    case 3: {
       y[0] = 0.5*x[1][0] + 0.5*x[2][0];
       y[1] = 0.5*x[1][1] + 0.5*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 4:
+    }
+    case 4: {
       y[0] = 0.5*x[0][0] + 0.5*x[2][0];
       y[1] = 0.5*x[0][1] + 0.5*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 5:
+    }
+    case 5: {
       y[0] = 0.5*x[0][0] + 0.5*x[1][0];
       y[1] = 0.5*x[0][1] + 0.5*x[1][1];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 6:
+    }
+    case 6: {
       y[0] = x[0][0];
       y[1] = x[0][1];
       f.evaluate(vals, y, c);
       return vals[1];
       break;
-    case 7:
+    }
+    case 7: {
       y[0] = x[1][0];
       y[1] = x[1][1];
       f.evaluate(vals, y, c);
       return vals[1];
       break;
-    case 8:
+    }
+    case 8: {
       y[0] = x[2][0];
       y[1] = x[2][1];
       f.evaluate(vals, y, c);
       return vals[1];
       break;
-    case 9:
+    }
+    case 9: {
       y[0] = 0.5*x[1][0] + 0.5*x[2][0];
       y[1] = 0.5*x[1][1] + 0.5*x[2][1];
       f.evaluate(vals, y, c);
       return vals[1];
       break;
-    case 10:
+    }
+    case 10: {
       y[0] = 0.5*x[0][0] + 0.5*x[2][0];
       y[1] = 0.5*x[0][1] + 0.5*x[2][1];
       f.evaluate(vals, y, c);
       return vals[1];
       break;
-    case 11:
+    }
+    case 11: {
       y[0] = 0.5*x[0][0] + 0.5*x[1][0];
       y[1] = 0.5*x[0][1] + 0.5*x[1][1];
       f.evaluate(vals, y, c);
       return vals[1];
       break;
-    case 12:
+    }
+    case 12: {
       y[0] = x[0][0];
       y[1] = x[0][1];
       f.evaluate(vals, y, c);
       return vals[2];
       break;
-    case 13:
+    }
+    case 13: {
       y[0] = x[1][0];
       y[1] = x[1][1];
       f.evaluate(vals, y, c);
       return vals[2];
       break;
-    case 14:
+    }
+    case 14: {
       y[0] = x[2][0];
       y[1] = x[2][1];
       f.evaluate(vals, y, c);
       return vals[2];
       break;
+    }
     }
     
     return 0.0;
@@ -1188,2086 +3381,20 @@ public:
   {
     switch (i)
     {
-    case 0:
+    case 0: {
       return new stokes_finite_element_1();
       break;
-    case 1:
+    }
+    case 1: {
       return new stokes_finite_element_2();
       break;
-    case 2:
+    }
+    case 2: {
       return 0;
       break;
     }
-    
-    return 0;
-  }
-
-};
-
-/// This class defines the interface for a finite element.
-
-class stokes_finite_element_1: public ufc::finite_element
-{
-public:
-
-  /// Constructor
-  stokes_finite_element_1() : ufc::finite_element()
-  {
-    // Do nothing
-  }
-
-  /// Destructor
-  virtual ~stokes_finite_element_1()
-  {
-    // Do nothing
-  }
-
-  /// Return a string identifying the finite element
-  virtual const char* signature() const
-  {
-    return "VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 2, 2)";
-  }
-
-  /// Return the cell shape
-  virtual ufc::shape cell_shape() const
-  {
-    return ufc::triangle;
-  }
-
-  /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const
-  {
-    return 12;
-  }
-
-  /// Return the rank of the value space
-  virtual unsigned int value_rank() const
-  {
-    return 1;
-  }
-
-  /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const
-  {
-    return 2;
-  }
-
-  /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
-                              double* values,
-                              const double* coordinates,
-                              const ufc::cell& c) const
-  {
-    // Extract vertex coordinates
-    const double * const * element_coordinates = c.coordinates;
-    
-    // Compute Jacobian of affine map from reference cell
-    const double J_00 = element_coordinates[1][0] - element_coordinates[0][0];
-    const double J_01 = element_coordinates[2][0] - element_coordinates[0][0];
-    const double J_10 = element_coordinates[1][1] - element_coordinates[0][1];
-    const double J_11 = element_coordinates[2][1] - element_coordinates[0][1];
-    
-    // Compute determinant of Jacobian
-    const double detJ = J_00*J_11 - J_01*J_10;
-    
-    // Compute inverse of Jacobian
-    
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
-    // Reset values
-    values[0] = 0;
-    values[1] = 0;
-    if (0 <= i && i <= 5)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
-    
-      // Array of basisvalues
-    double basisvalues[6] = {0, 0, 0, 0, 0, 0};
-    
-      // Declare helper variables
-    unsigned int idx1 = 0;
-    unsigned int idx2 = 0;
-    unsigned int idx3 = 0;
-    double n0 = 0;
-    double n1 = 0;
-    double n2 = 0;
-    double f1 = (1 + y + 2*x)/2;
-    double f2 = (1 - y)/2;
-    double f3 = f2*f2;
-    
-      // Compute basisvalues
-    basisvalues[0] = 1;
-    basisvalues[1] = f1;
-      for (unsigned int r = 1; r < 2; r++)
-      {
-        idx1 = (1 + r)*(2 + r)/2;
-        idx2 = r*(1 + r)/2;
-        idx3 = (r-1)*r/2;
-        n0 = (1 + 2*r)/(1 + r);
-        basisvalues[idx1] = (basisvalues[idx2]*f1*n0 - basisvalues[idx3]*f3*r/(1 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 1; s < (2 - r); s++)
-        {
-          idx1 = (1 + s + (1 + r + s)*(2 + r + s)/2);
-          idx2 = (s + (1 + r + s)*(r + s)/2);
-          idx3 = (s + (r + s-1)*(r + s)/2-1);
-          n0 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
-          n1 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-          n2 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-          basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*y) - basisvalues[idx3]*n2);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        idx1 = (1 + (1 + r)*(2 + r)/2);
-        idx2 = r*(1 + r)/2;
-        basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < (3 - r); s++)
-        {
-          idx1 = (s + (1 + r + s)*(r + s)/2);
-          basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-    
-      // Table(s) of coefficients
-      static const double coefficients0[6][6] =   \
-      {{0, -0.173205080756888, -0.1, 0.121716123890037, 0.0942809041582064, 0.0544331053951817},
-      {0, 0.173205080756888, -0.1, 0.121716123890037, -0.0942809041582063, 0.0544331053951818},
-      {0, 0, 0.2, 0, 0, 0.163299316185545},
-      {0.471404520791032, 0.23094010767585, 0.133333333333333, 0, 0.188561808316413, -0.163299316185545},
-      {0.471404520791032, -0.23094010767585, 0.133333333333333, 0, -0.188561808316413, -0.163299316185545},
-      {0.471404520791032, 0, -0.266666666666667, -0.243432247780074, 0, 0.0544331053951817}};
-    
-      // Compute value(s).
-      for (unsigned int j = 0; j < 6; j++)
-      {
-        values[0] += coefficients0[dof][j]*basisvalues[j];
-      }// end loop over 'j'
     }
     
-    if (6 <= i && i <= 11)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 6;
-    
-      // Array of basisvalues
-    double basisvalues[6] = {0, 0, 0, 0, 0, 0};
-    
-      // Declare helper variables
-    unsigned int idx1 = 0;
-    unsigned int idx2 = 0;
-    unsigned int idx3 = 0;
-    double n0 = 0;
-    double n1 = 0;
-    double n2 = 0;
-    double f1 = (1 + y + 2*x)/2;
-    double f2 = (1 - y)/2;
-    double f3 = f2*f2;
-    
-      // Compute basisvalues
-    basisvalues[0] = 1;
-    basisvalues[1] = f1;
-      for (unsigned int r = 1; r < 2; r++)
-      {
-        idx1 = (1 + r)*(2 + r)/2;
-        idx2 = r*(1 + r)/2;
-        idx3 = (r-1)*r/2;
-        n0 = (1 + 2*r)/(1 + r);
-        basisvalues[idx1] = (basisvalues[idx2]*f1*n0 - basisvalues[idx3]*f3*r/(1 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 1; s < (2 - r); s++)
-        {
-          idx1 = (1 + s + (1 + r + s)*(2 + r + s)/2);
-          idx2 = (s + (1 + r + s)*(r + s)/2);
-          idx3 = (s + (r + s-1)*(r + s)/2-1);
-          n0 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
-          n1 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-          n2 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-          basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*y) - basisvalues[idx3]*n2);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        idx1 = (1 + (1 + r)*(2 + r)/2);
-        idx2 = r*(1 + r)/2;
-        basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < (3 - r); s++)
-        {
-          idx1 = (s + (1 + r + s)*(r + s)/2);
-          basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-    
-      // Table(s) of coefficients
-      static const double coefficients0[6][6] =   \
-      {{0, -0.173205080756888, -0.1, 0.121716123890037, 0.0942809041582064, 0.0544331053951817},
-      {0, 0.173205080756888, -0.1, 0.121716123890037, -0.0942809041582063, 0.0544331053951818},
-      {0, 0, 0.2, 0, 0, 0.163299316185545},
-      {0.471404520791032, 0.23094010767585, 0.133333333333333, 0, 0.188561808316413, -0.163299316185545},
-      {0.471404520791032, -0.23094010767585, 0.133333333333333, 0, -0.188561808316413, -0.163299316185545},
-      {0.471404520791032, 0, -0.266666666666667, -0.243432247780074, 0, 0.0544331053951817}};
-    
-      // Compute value(s).
-      for (unsigned int j = 0; j < 6; j++)
-      {
-        values[1] += coefficients0[dof][j]*basisvalues[j];
-      }// end loop over 'j'
-    }
-    
-  }
-
-  /// Evaluate all basis functions at given point in cell
-  virtual void evaluate_basis_all(double* values,
-                                  const double* coordinates,
-                                  const ufc::cell& c) const
-  {
-    // Helper variable to hold values of a single dof.
-    double dof_values[2] = {0, 0};
-    
-    // Loop dofs and call evaluate_basis.
-    for (unsigned int r = 0; r < 12; r++)
-    {
-      evaluate_basis(r, dof_values, coordinates, c);
-      for (unsigned int s = 0; s < 2; s++)
-      {
-        values[r*2 + s] = dof_values[s];
-      }// end loop over 's'
-    }// end loop over 'r'
-  }
-
-  /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
-                                          double* values,
-                                          const double* coordinates,
-                                          const ufc::cell& c) const
-  {
-    // Extract vertex coordinates
-    const double * const * element_coordinates = c.coordinates;
-    
-    // Compute Jacobian of affine map from reference cell
-    const double J_00 = element_coordinates[1][0] - element_coordinates[0][0];
-    const double J_01 = element_coordinates[2][0] - element_coordinates[0][0];
-    const double J_10 = element_coordinates[1][1] - element_coordinates[0][1];
-    const double J_11 = element_coordinates[2][1] - element_coordinates[0][1];
-    
-    // Compute determinant of Jacobian
-    const double detJ = J_00*J_11 - J_01*J_10;
-    
-    // Compute inverse of Jacobian
-    
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
-    
-    // Compute number of derivatives.
-    unsigned int num_derivatives = 1;
-    for (unsigned int r = 0; r < n; r++)
-    {
-      num_derivatives *= 2;
-    }// end loop over 'r'
-    
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
-    for (unsigned int row = 0; row < num_derivatives; row++)
-    {
-      combinations[row] = new unsigned int [n];
-      for (unsigned int col = 0; col < n; col++)
-        combinations[row][col] = 0;
-    }
-    
-    // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
-    {
-      for (unsigned int num = 0; num < row; num++)
-      {
-        for (unsigned int col = n-1; col+1 > 0; col--)
-        {
-          if (combinations[row][col] + 1 > 1)
-            combinations[row][col] = 0;
-          else
-          {
-            combinations[row][col] += 1;
-            break;
-          }
-        }
-      }
-    }
-    
-    // Compute inverse of Jacobian
-    const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
-    
-    // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
-    double **transform = new double *[num_derivatives];
-    
-    for (unsigned int j = 0; j < num_derivatives; j++)
-    {
-      transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
-        transform[j][k] = 1;
-    }
-    
-    // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
-    {
-      for (unsigned int col = 0; col < num_derivatives; col++)
-      {
-        for (unsigned int k = 0; k < n; k++)
-          transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
-      }
-    }
-    
-    // Reset values. Assuming that values is always an array.
-    for (unsigned int r = 0; r < 2*num_derivatives; r++)
-    {
-      values[r] = 0;
-    }// end loop over 'r'
-    
-    if (0 <= i && i <= 5)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
-    
-      // Array of basisvalues
-    double basisvalues[6] = {0, 0, 0, 0, 0, 0};
-    
-      // Declare helper variables
-    unsigned int idx1 = 0;
-    unsigned int idx2 = 0;
-    unsigned int idx3 = 0;
-    double n0 = 0;
-    double n1 = 0;
-    double n2 = 0;
-    double f1 = (1 + y + 2*x)/2;
-    double f2 = (1 - y)/2;
-    double f3 = f2*f2;
-    
-      // Compute basisvalues
-    basisvalues[0] = 1;
-    basisvalues[1] = f1;
-      for (unsigned int r = 1; r < 2; r++)
-      {
-        idx1 = (1 + r)*(2 + r)/2;
-        idx2 = r*(1 + r)/2;
-        idx3 = (r-1)*r/2;
-        n0 = (1 + 2*r)/(1 + r);
-        basisvalues[idx1] = (basisvalues[idx2]*f1*n0 - basisvalues[idx3]*f3*r/(1 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 1; s < (2 - r); s++)
-        {
-          idx1 = (1 + s + (1 + r + s)*(2 + r + s)/2);
-          idx2 = (s + (1 + r + s)*(r + s)/2);
-          idx3 = (s + (r + s-1)*(r + s)/2-1);
-          n0 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
-          n1 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-          n2 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-          basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*y) - basisvalues[idx3]*n2);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        idx1 = (1 + (1 + r)*(2 + r)/2);
-        idx2 = r*(1 + r)/2;
-        basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < (3 - r); s++)
-        {
-          idx1 = (s + (1 + r + s)*(r + s)/2);
-          basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-    
-      // Table(s) of coefficients
-      static const double coefficients0[6][6] =   \
-      {{0, -0.173205080756888, -0.1, 0.121716123890037, 0.0942809041582064, 0.0544331053951817},
-      {0, 0.173205080756888, -0.1, 0.121716123890037, -0.0942809041582063, 0.0544331053951818},
-      {0, 0, 0.2, 0, 0, 0.163299316185545},
-      {0.471404520791032, 0.23094010767585, 0.133333333333333, 0, 0.188561808316413, -0.163299316185545},
-      {0.471404520791032, -0.23094010767585, 0.133333333333333, 0, -0.188561808316413, -0.163299316185545},
-      {0.471404520791032, 0, -0.266666666666667, -0.243432247780074, 0, 0.0544331053951817}};
-    
-      // Tables of derivatives of the polynomial base (transpose).
-      static const double dmats0[6][6] =   \
-      {{0, 0, 0, 0, 0, 0},
-      {4.89897948556635, 0, 0, 0, 0, 0},
-      {0, 0, 0, 0, 0, 0},
-      {0, 9.48683298050514, 0, 0, 0, 0},
-      {4, 0, 7.07106781186548, 0, 0, 0},
-      {0, 0, 0, 0, 0, 0}};
-    
-      static const double dmats1[6][6] =   \
-      {{0, 0, 0, 0, 0, 0},
-      {2.44948974278318, 0, 0, 0, 0, 0},
-      {4.24264068711928, 0, 0, 0, 0, 0},
-      {2.58198889747161, 4.74341649025257, -0.912870929175278, 0, 0, 0},
-      {2, 6.12372435695794, 3.53553390593274, 0, 0, 0},
-      {-2.3094010767585, 0, 8.16496580927726, 0, 0, 0}};
-    
-      // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
-      double *derivatives = new double [num_derivatives];
-      for (unsigned int r = 0; r < num_derivatives; r++)
-      {
-        derivatives[r] = 0;
-      }// end loop over 'r'
-    
-      // Declare derivative matrix (of polynomial basis).
-      double dmats[6][6] =   \
-      {{1, 0, 0, 0, 0, 0},
-      {0, 1, 0, 0, 0, 0},
-      {0, 0, 1, 0, 0, 0},
-      {0, 0, 0, 1, 0, 0},
-      {0, 0, 0, 0, 1, 0},
-      {0, 0, 0, 0, 0, 1}};
-    
-      // Declare (auxiliary) derivative matrix (of polynomial basis).
-      double dmats_old[6][6] =   \
-      {{1, 0, 0, 0, 0, 0},
-      {0, 1, 0, 0, 0, 0},
-      {0, 0, 1, 0, 0, 0},
-      {0, 0, 0, 1, 0, 0},
-      {0, 0, 0, 0, 1, 0},
-      {0, 0, 0, 0, 0, 1}};
-    
-      // Loop possible derivatives.
-      for (unsigned int r = 0; r < num_derivatives; r++)
-      {
-        // Resetting dmats values to compute next derivative.
-          for (unsigned int t = 0; t < 6; t++)
-          {
-            for (unsigned int u = 0; u < 6; u++)
-            {
-              dmats[t][u] = 0;
-              if(t == u)
-                  dmats[t][u] = 1;
-            }// end loop over 'u'
-          }// end loop over 't'
-        
-        // Looping derivative order to generate dmats.
-          for (unsigned int s = 0; s < n; s++)
-          {
-            // Updating dmats_old with new values and resetting dmats.
-              for (unsigned int t = 0; t < 6; t++)
-              {
-                for (unsigned int u = 0; u < 6; u++)
-                {
-                  dmats_old[t][u] = dmats[t][u];
-                  dmats[t][u] = 0;
-                }// end loop over 'u'
-              }// end loop over 't'
-            
-            // Update dmats using an inner product.
-            if(s == 0)
-            {
-                for (unsigned int t = 0; t < 6; t++)
-                {
-                  for (unsigned int u = 0; u < 6; u++)
-                  {
-                        for (unsigned int tu = 0; tu < 6; tu++)
-                        {
-                              dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
-                        }// end loop over 'tu'
-                  }// end loop over 'u'
-                }// end loop over 't'
-            }
-            if(s == 1)
-            {
-                for (unsigned int t = 0; t < 6; t++)
-                {
-                  for (unsigned int u = 0; u < 6; u++)
-                  {
-                        for (unsigned int tu = 0; tu < 6; tu++)
-                        {
-                              dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
-                        }// end loop over 'tu'
-                  }// end loop over 'u'
-                }// end loop over 't'
-            }
-          }// end loop over 's'
-          for (unsigned int s = 0; s < 6; s++)
-          {
-            for (unsigned int t = 0; t < 6; t++)
-            {
-              derivatives[r] += coefficients0[dof][s]*dmats[s][t]*basisvalues[t];
-            }// end loop over 't'
-          }// end loop over 's'
-      }// end loop over 'r'
-    
-      // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
-      {
-        for (unsigned int col = 0; col < num_derivatives; col++)
-        {
-          values[row] += transform[row][col]*derivatives[col];
-        }
-      }
-      // Delete pointer to array of derivatives on FIAT element
-      delete [] derivatives;
-    
-      // Delete pointer to array of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
-      {
-        delete [] combinations[row];
-        delete [] transform[row];
-      }
-    
-      delete [] combinations;
-      delete [] transform;
-    }
-    
-    if (6 <= i && i <= 11)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 6;
-    
-      // Array of basisvalues
-    double basisvalues[6] = {0, 0, 0, 0, 0, 0};
-    
-      // Declare helper variables
-    unsigned int idx1 = 0;
-    unsigned int idx2 = 0;
-    unsigned int idx3 = 0;
-    double n0 = 0;
-    double n1 = 0;
-    double n2 = 0;
-    double f1 = (1 + y + 2*x)/2;
-    double f2 = (1 - y)/2;
-    double f3 = f2*f2;
-    
-      // Compute basisvalues
-    basisvalues[0] = 1;
-    basisvalues[1] = f1;
-      for (unsigned int r = 1; r < 2; r++)
-      {
-        idx1 = (1 + r)*(2 + r)/2;
-        idx2 = r*(1 + r)/2;
-        idx3 = (r-1)*r/2;
-        n0 = (1 + 2*r)/(1 + r);
-        basisvalues[idx1] = (basisvalues[idx2]*f1*n0 - basisvalues[idx3]*f3*r/(1 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 1; s < (2 - r); s++)
-        {
-          idx1 = (1 + s + (1 + r + s)*(2 + r + s)/2);
-          idx2 = (s + (1 + r + s)*(r + s)/2);
-          idx3 = (s + (r + s-1)*(r + s)/2-1);
-          n0 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
-          n1 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-          n2 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-          basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*y) - basisvalues[idx3]*n2);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        idx1 = (1 + (1 + r)*(2 + r)/2);
-        idx2 = r*(1 + r)/2;
-        basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < (3 - r); s++)
-        {
-          idx1 = (s + (1 + r + s)*(r + s)/2);
-          basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-    
-      // Table(s) of coefficients
-      static const double coefficients0[6][6] =   \
-      {{0, -0.173205080756888, -0.1, 0.121716123890037, 0.0942809041582064, 0.0544331053951817},
-      {0, 0.173205080756888, -0.1, 0.121716123890037, -0.0942809041582063, 0.0544331053951818},
-      {0, 0, 0.2, 0, 0, 0.163299316185545},
-      {0.471404520791032, 0.23094010767585, 0.133333333333333, 0, 0.188561808316413, -0.163299316185545},
-      {0.471404520791032, -0.23094010767585, 0.133333333333333, 0, -0.188561808316413, -0.163299316185545},
-      {0.471404520791032, 0, -0.266666666666667, -0.243432247780074, 0, 0.0544331053951817}};
-    
-      // Tables of derivatives of the polynomial base (transpose).
-      static const double dmats0[6][6] =   \
-      {{0, 0, 0, 0, 0, 0},
-      {4.89897948556635, 0, 0, 0, 0, 0},
-      {0, 0, 0, 0, 0, 0},
-      {0, 9.48683298050514, 0, 0, 0, 0},
-      {4, 0, 7.07106781186548, 0, 0, 0},
-      {0, 0, 0, 0, 0, 0}};
-    
-      static const double dmats1[6][6] =   \
-      {{0, 0, 0, 0, 0, 0},
-      {2.44948974278318, 0, 0, 0, 0, 0},
-      {4.24264068711928, 0, 0, 0, 0, 0},
-      {2.58198889747161, 4.74341649025257, -0.912870929175278, 0, 0, 0},
-      {2, 6.12372435695794, 3.53553390593274, 0, 0, 0},
-      {-2.3094010767585, 0, 8.16496580927726, 0, 0, 0}};
-    
-      // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
-      double *derivatives = new double [num_derivatives];
-      for (unsigned int r = 0; r < num_derivatives; r++)
-      {
-        derivatives[r] = 0;
-      }// end loop over 'r'
-    
-      // Declare derivative matrix (of polynomial basis).
-      double dmats[6][6] =   \
-      {{1, 0, 0, 0, 0, 0},
-      {0, 1, 0, 0, 0, 0},
-      {0, 0, 1, 0, 0, 0},
-      {0, 0, 0, 1, 0, 0},
-      {0, 0, 0, 0, 1, 0},
-      {0, 0, 0, 0, 0, 1}};
-    
-      // Declare (auxiliary) derivative matrix (of polynomial basis).
-      double dmats_old[6][6] =   \
-      {{1, 0, 0, 0, 0, 0},
-      {0, 1, 0, 0, 0, 0},
-      {0, 0, 1, 0, 0, 0},
-      {0, 0, 0, 1, 0, 0},
-      {0, 0, 0, 0, 1, 0},
-      {0, 0, 0, 0, 0, 1}};
-    
-      // Loop possible derivatives.
-      for (unsigned int r = 0; r < num_derivatives; r++)
-      {
-        // Resetting dmats values to compute next derivative.
-          for (unsigned int t = 0; t < 6; t++)
-          {
-            for (unsigned int u = 0; u < 6; u++)
-            {
-              dmats[t][u] = 0;
-              if(t == u)
-                  dmats[t][u] = 1;
-            }// end loop over 'u'
-          }// end loop over 't'
-        
-        // Looping derivative order to generate dmats.
-          for (unsigned int s = 0; s < n; s++)
-          {
-            // Updating dmats_old with new values and resetting dmats.
-              for (unsigned int t = 0; t < 6; t++)
-              {
-                for (unsigned int u = 0; u < 6; u++)
-                {
-                  dmats_old[t][u] = dmats[t][u];
-                  dmats[t][u] = 0;
-                }// end loop over 'u'
-              }// end loop over 't'
-            
-            // Update dmats using an inner product.
-            if(s == 0)
-            {
-                for (unsigned int t = 0; t < 6; t++)
-                {
-                  for (unsigned int u = 0; u < 6; u++)
-                  {
-                        for (unsigned int tu = 0; tu < 6; tu++)
-                        {
-                              dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
-                        }// end loop over 'tu'
-                  }// end loop over 'u'
-                }// end loop over 't'
-            }
-            if(s == 1)
-            {
-                for (unsigned int t = 0; t < 6; t++)
-                {
-                  for (unsigned int u = 0; u < 6; u++)
-                  {
-                        for (unsigned int tu = 0; tu < 6; tu++)
-                        {
-                              dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
-                        }// end loop over 'tu'
-                  }// end loop over 'u'
-                }// end loop over 't'
-            }
-          }// end loop over 's'
-          for (unsigned int s = 0; s < 6; s++)
-          {
-            for (unsigned int t = 0; t < 6; t++)
-            {
-              derivatives[r] += coefficients0[dof][s]*dmats[s][t]*basisvalues[t];
-            }// end loop over 't'
-          }// end loop over 's'
-      }// end loop over 'r'
-    
-      // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
-      {
-        for (unsigned int col = 0; col < num_derivatives; col++)
-        {
-          values[num_derivatives + row] += transform[row][col]*derivatives[col];
-        }
-      }
-      // Delete pointer to array of derivatives on FIAT element
-      delete [] derivatives;
-    
-      // Delete pointer to array of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
-      {
-        delete [] combinations[row];
-        delete [] transform[row];
-      }
-    
-      delete [] combinations;
-      delete [] transform;
-    }
-    
-  }
-
-  /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
-                                              double* values,
-                                              const double* coordinates,
-                                              const ufc::cell& c) const
-  {
-    // Compute number of derivatives.
-    unsigned int num_derivatives = 1;
-    for (unsigned int r = 0; r < n; r++)
-    {
-      num_derivatives *= 2;
-    }// end loop over 'r'
-    
-    // Helper variable to hold values of a single dof.
-    double *dof_values = new double [2*num_derivatives];
-    for (unsigned int r = 0; r < 2*num_derivatives; r++)
-    {
-      dof_values[r] = 0;
-    }// end loop over 'r'
-    
-    // Loop dofs and call evaluate_basis_derivatives.
-    for (unsigned int r = 0; r < 12; r++)
-    {
-      evaluate_basis_derivatives(r, n, dof_values, coordinates, c);
-      for (unsigned int s = 0; s < 2*num_derivatives; s++)
-      {
-        values[r*2*num_derivatives + s] = dof_values[s];
-      }// end loop over 's'
-    }// end loop over 'r'
-    
-    // Delete pointer.
-    delete [] dof_values;
-  }
-
-  /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
-                              const ufc::function& f,
-                              const ufc::cell& c) const
-  {
-    // Declare variables for result of evaluation
-    double vals[2];
-    
-    // Declare variable for physical coordinates
-    double y[2];
-    
-    const double * const * x = c.coordinates;
-    switch (i)
-    {
-    case 0:
-      y[0] = x[0][0];
-      y[1] = x[0][1];
-      f.evaluate(vals, y, c);
-      return vals[0];
-      break;
-    case 1:
-      y[0] = x[1][0];
-      y[1] = x[1][1];
-      f.evaluate(vals, y, c);
-      return vals[0];
-      break;
-    case 2:
-      y[0] = x[2][0];
-      y[1] = x[2][1];
-      f.evaluate(vals, y, c);
-      return vals[0];
-      break;
-    case 3:
-      y[0] = 0.5*x[1][0] + 0.5*x[2][0];
-      y[1] = 0.5*x[1][1] + 0.5*x[2][1];
-      f.evaluate(vals, y, c);
-      return vals[0];
-      break;
-    case 4:
-      y[0] = 0.5*x[0][0] + 0.5*x[2][0];
-      y[1] = 0.5*x[0][1] + 0.5*x[2][1];
-      f.evaluate(vals, y, c);
-      return vals[0];
-      break;
-    case 5:
-      y[0] = 0.5*x[0][0] + 0.5*x[1][0];
-      y[1] = 0.5*x[0][1] + 0.5*x[1][1];
-      f.evaluate(vals, y, c);
-      return vals[0];
-      break;
-    case 6:
-      y[0] = x[0][0];
-      y[1] = x[0][1];
-      f.evaluate(vals, y, c);
-      return vals[1];
-      break;
-    case 7:
-      y[0] = x[1][0];
-      y[1] = x[1][1];
-      f.evaluate(vals, y, c);
-      return vals[1];
-      break;
-    case 8:
-      y[0] = x[2][0];
-      y[1] = x[2][1];
-      f.evaluate(vals, y, c);
-      return vals[1];
-      break;
-    case 9:
-      y[0] = 0.5*x[1][0] + 0.5*x[2][0];
-      y[1] = 0.5*x[1][1] + 0.5*x[2][1];
-      f.evaluate(vals, y, c);
-      return vals[1];
-      break;
-    case 10:
-      y[0] = 0.5*x[0][0] + 0.5*x[2][0];
-      y[1] = 0.5*x[0][1] + 0.5*x[2][1];
-      f.evaluate(vals, y, c);
-      return vals[1];
-      break;
-    case 11:
-      y[0] = 0.5*x[0][0] + 0.5*x[1][0];
-      y[1] = 0.5*x[0][1] + 0.5*x[1][1];
-      f.evaluate(vals, y, c);
-      return vals[1];
-      break;
-    }
-    
-    return 0.0;
-  }
-
-  /// Evaluate linear functionals for all dofs on the function f
-  virtual void evaluate_dofs(double* values,
-                             const ufc::function& f,
-                             const ufc::cell& c) const
-  {
-    // Declare variables for result of evaluation
-    double vals[2];
-    
-    // Declare variable for physical coordinates
-    double y[2];
-    
-    const double * const * x = c.coordinates;
-    y[0] = x[0][0];
-    y[1] = x[0][1];
-    f.evaluate(vals, y, c);
-    values[0] = vals[0];
-    y[0] = x[1][0];
-    y[1] = x[1][1];
-    f.evaluate(vals, y, c);
-    values[1] = vals[0];
-    y[0] = x[2][0];
-    y[1] = x[2][1];
-    f.evaluate(vals, y, c);
-    values[2] = vals[0];
-    y[0] = 0.5*x[1][0] + 0.5*x[2][0];
-    y[1] = 0.5*x[1][1] + 0.5*x[2][1];
-    f.evaluate(vals, y, c);
-    values[3] = vals[0];
-    y[0] = 0.5*x[0][0] + 0.5*x[2][0];
-    y[1] = 0.5*x[0][1] + 0.5*x[2][1];
-    f.evaluate(vals, y, c);
-    values[4] = vals[0];
-    y[0] = 0.5*x[0][0] + 0.5*x[1][0];
-    y[1] = 0.5*x[0][1] + 0.5*x[1][1];
-    f.evaluate(vals, y, c);
-    values[5] = vals[0];
-    y[0] = x[0][0];
-    y[1] = x[0][1];
-    f.evaluate(vals, y, c);
-    values[6] = vals[1];
-    y[0] = x[1][0];
-    y[1] = x[1][1];
-    f.evaluate(vals, y, c);
-    values[7] = vals[1];
-    y[0] = x[2][0];
-    y[1] = x[2][1];
-    f.evaluate(vals, y, c);
-    values[8] = vals[1];
-    y[0] = 0.5*x[1][0] + 0.5*x[2][0];
-    y[1] = 0.5*x[1][1] + 0.5*x[2][1];
-    f.evaluate(vals, y, c);
-    values[9] = vals[1];
-    y[0] = 0.5*x[0][0] + 0.5*x[2][0];
-    y[1] = 0.5*x[0][1] + 0.5*x[2][1];
-    f.evaluate(vals, y, c);
-    values[10] = vals[1];
-    y[0] = 0.5*x[0][0] + 0.5*x[1][0];
-    y[1] = 0.5*x[0][1] + 0.5*x[1][1];
-    f.evaluate(vals, y, c);
-    values[11] = vals[1];
-  }
-
-  /// Interpolate vertex values from dof values
-  virtual void interpolate_vertex_values(double* vertex_values,
-                                         const double* dof_values,
-                                         const ufc::cell& c) const
-  {
-    // Evaluate function and change variables
-    vertex_values[0] = dof_values[0];
-    vertex_values[2] = dof_values[1];
-    vertex_values[4] = dof_values[2];
-    // Evaluate function and change variables
-    vertex_values[1] = dof_values[6];
-    vertex_values[3] = dof_values[7];
-    vertex_values[5] = dof_values[8];
-  }
-
-  /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const
-  {
-    return 2;
-  }
-
-  /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const
-  {
-    switch (i)
-    {
-    case 0:
-      return new stokes_finite_element_3();
-      break;
-    case 1:
-      return new stokes_finite_element_3();
-      break;
-    case 2:
-      return 0;
-      break;
-    }
-    
-    return 0;
-  }
-
-};
-
-/// This class defines the interface for a finite element.
-
-class stokes_finite_element_2: public ufc::finite_element
-{
-public:
-
-  /// Constructor
-  stokes_finite_element_2() : ufc::finite_element()
-  {
-    // Do nothing
-  }
-
-  /// Destructor
-  virtual ~stokes_finite_element_2()
-  {
-    // Do nothing
-  }
-
-  /// Return a string identifying the finite element
-  virtual const char* signature() const
-  {
-    return "FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)";
-  }
-
-  /// Return the cell shape
-  virtual ufc::shape cell_shape() const
-  {
-    return ufc::triangle;
-  }
-
-  /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const
-  {
-    return 3;
-  }
-
-  /// Return the rank of the value space
-  virtual unsigned int value_rank() const
-  {
-    return 0;
-  }
-
-  /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const
-  {
-    return 1;
-  }
-
-  /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
-                              double* values,
-                              const double* coordinates,
-                              const ufc::cell& c) const
-  {
-    // Extract vertex coordinates
-    const double * const * element_coordinates = c.coordinates;
-    
-    // Compute Jacobian of affine map from reference cell
-    const double J_00 = element_coordinates[1][0] - element_coordinates[0][0];
-    const double J_01 = element_coordinates[2][0] - element_coordinates[0][0];
-    const double J_10 = element_coordinates[1][1] - element_coordinates[0][1];
-    const double J_11 = element_coordinates[2][1] - element_coordinates[0][1];
-    
-    // Compute determinant of Jacobian
-    const double detJ = J_00*J_11 - J_01*J_10;
-    
-    // Compute inverse of Jacobian
-    
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
-    // Reset values
-    *values = 0;
-    // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
-    
-    // Array of basisvalues
-    double basisvalues[3] = {0, 0, 0};
-    
-    // Declare helper variables
-    unsigned int idx1 = 0;
-    unsigned int idx2 = 0;
-    double f1 = (1 + y + 2*x)/2;
-    
-    // Compute basisvalues
-    basisvalues[0] = 1;
-    basisvalues[1] = f1;
-    for (unsigned int r = 0; r < 1; r++)
-    {
-      idx1 = (1 + (1 + r)*(2 + r)/2);
-      idx2 = r*(1 + r)/2;
-      basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r));
-    }// end loop over 'r'
-    for (unsigned int r = 0; r < 2; r++)
-    {
-      for (unsigned int s = 0; s < (2 - r); s++)
-      {
-        idx1 = (s + (1 + r + s)*(r + s)/2);
-        basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s));
-      }// end loop over 's'
-    }// end loop over 'r'
-    
-    // Table(s) of coefficients
-    static const double coefficients0[3][3] = \
-    {{0.471404520791032, -0.288675134594813, -0.166666666666667},
-    {0.471404520791032, 0.288675134594813, -0.166666666666667},
-    {0.471404520791032, 0, 0.333333333333333}};
-    
-    // Compute value(s).
-    for (unsigned int j = 0; j < 3; j++)
-    {
-      *values += coefficients0[dof][j]*basisvalues[j];
-    }// end loop over 'j'
-  }
-
-  /// Evaluate all basis functions at given point in cell
-  virtual void evaluate_basis_all(double* values,
-                                  const double* coordinates,
-                                  const ufc::cell& c) const
-  {
-    // Helper variable to hold values of a single dof.
-    double dof_values = 0;
-    
-    // Loop dofs and call evaluate_basis.
-    for (unsigned int r = 0; r < 3; r++)
-    {
-      evaluate_basis(r, &dof_values, coordinates, c);
-      values[r] = dof_values;
-    }// end loop over 'r'
-  }
-
-  /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
-                                          double* values,
-                                          const double* coordinates,
-                                          const ufc::cell& c) const
-  {
-    // Extract vertex coordinates
-    const double * const * element_coordinates = c.coordinates;
-    
-    // Compute Jacobian of affine map from reference cell
-    const double J_00 = element_coordinates[1][0] - element_coordinates[0][0];
-    const double J_01 = element_coordinates[2][0] - element_coordinates[0][0];
-    const double J_10 = element_coordinates[1][1] - element_coordinates[0][1];
-    const double J_11 = element_coordinates[2][1] - element_coordinates[0][1];
-    
-    // Compute determinant of Jacobian
-    const double detJ = J_00*J_11 - J_01*J_10;
-    
-    // Compute inverse of Jacobian
-    
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
-    
-    // Compute number of derivatives.
-    unsigned int num_derivatives = 1;
-    for (unsigned int r = 0; r < n; r++)
-    {
-      num_derivatives *= 2;
-    }// end loop over 'r'
-    
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
-    for (unsigned int row = 0; row < num_derivatives; row++)
-    {
-      combinations[row] = new unsigned int [n];
-      for (unsigned int col = 0; col < n; col++)
-        combinations[row][col] = 0;
-    }
-    
-    // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
-    {
-      for (unsigned int num = 0; num < row; num++)
-      {
-        for (unsigned int col = n-1; col+1 > 0; col--)
-        {
-          if (combinations[row][col] + 1 > 1)
-            combinations[row][col] = 0;
-          else
-          {
-            combinations[row][col] += 1;
-            break;
-          }
-        }
-      }
-    }
-    
-    // Compute inverse of Jacobian
-    const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
-    
-    // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
-    double **transform = new double *[num_derivatives];
-    
-    for (unsigned int j = 0; j < num_derivatives; j++)
-    {
-      transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
-        transform[j][k] = 1;
-    }
-    
-    // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
-    {
-      for (unsigned int col = 0; col < num_derivatives; col++)
-      {
-        for (unsigned int k = 0; k < n; k++)
-          transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
-      }
-    }
-    
-    // Reset values. Assuming that values is always an array.
-    for (unsigned int r = 0; r < num_derivatives; r++)
-    {
-      values[r] = 0;
-    }// end loop over 'r'
-    
-    // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
-    
-    // Array of basisvalues
-    double basisvalues[3] = {0, 0, 0};
-    
-    // Declare helper variables
-    unsigned int idx1 = 0;
-    unsigned int idx2 = 0;
-    double f1 = (1 + y + 2*x)/2;
-    
-    // Compute basisvalues
-    basisvalues[0] = 1;
-    basisvalues[1] = f1;
-    for (unsigned int r = 0; r < 1; r++)
-    {
-      idx1 = (1 + (1 + r)*(2 + r)/2);
-      idx2 = r*(1 + r)/2;
-      basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r));
-    }// end loop over 'r'
-    for (unsigned int r = 0; r < 2; r++)
-    {
-      for (unsigned int s = 0; s < (2 - r); s++)
-      {
-        idx1 = (s + (1 + r + s)*(r + s)/2);
-        basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s));
-      }// end loop over 's'
-    }// end loop over 'r'
-    
-    // Table(s) of coefficients
-    static const double coefficients0[3][3] = \
-    {{0.471404520791032, -0.288675134594813, -0.166666666666667},
-    {0.471404520791032, 0.288675134594813, -0.166666666666667},
-    {0.471404520791032, 0, 0.333333333333333}};
-    
-    // Tables of derivatives of the polynomial base (transpose).
-    static const double dmats0[3][3] = \
-    {{0, 0, 0},
-    {4.89897948556636, 0, 0},
-    {0, 0, 0}};
-    
-    static const double dmats1[3][3] = \
-    {{0, 0, 0},
-    {2.44948974278318, 0, 0},
-    {4.24264068711928, 0, 0}};
-    
-    // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
-    double *derivatives = new double [num_derivatives];
-    for (unsigned int r = 0; r < num_derivatives; r++)
-    {
-      derivatives[r] = 0;
-    }// end loop over 'r'
-    
-    // Declare derivative matrix (of polynomial basis).
-    double dmats[3][3] = \
-    {{1, 0, 0},
-    {0, 1, 0},
-    {0, 0, 1}};
-    
-    // Declare (auxiliary) derivative matrix (of polynomial basis).
-    double dmats_old[3][3] = \
-    {{1, 0, 0},
-    {0, 1, 0},
-    {0, 0, 1}};
-    
-    // Loop possible derivatives.
-    for (unsigned int r = 0; r < num_derivatives; r++)
-    {
-      // Resetting dmats values to compute next derivative.
-      for (unsigned int t = 0; t < 3; t++)
-      {
-        for (unsigned int u = 0; u < 3; u++)
-        {
-          dmats[t][u] = 0;
-          if(t == u)
-            dmats[t][u] = 1;
-        }// end loop over 'u'
-      }// end loop over 't'
-      
-      // Looping derivative order to generate dmats.
-      for (unsigned int s = 0; s < n; s++)
-      {
-        // Updating dmats_old with new values and resetting dmats.
-        for (unsigned int t = 0; t < 3; t++)
-        {
-          for (unsigned int u = 0; u < 3; u++)
-          {
-            dmats_old[t][u] = dmats[t][u];
-            dmats[t][u] = 0;
-          }// end loop over 'u'
-        }// end loop over 't'
-        
-        // Update dmats using an inner product.
-        if(s == 0)
-        {
-          for (unsigned int t = 0; t < 3; t++)
-          {
-            for (unsigned int u = 0; u < 3; u++)
-            {
-                for (unsigned int tu = 0; tu < 3; tu++)
-                {
-                    dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
-                }// end loop over 'tu'
-            }// end loop over 'u'
-          }// end loop over 't'
-        }
-        if(s == 1)
-        {
-          for (unsigned int t = 0; t < 3; t++)
-          {
-            for (unsigned int u = 0; u < 3; u++)
-            {
-                for (unsigned int tu = 0; tu < 3; tu++)
-                {
-                    dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
-                }// end loop over 'tu'
-            }// end loop over 'u'
-          }// end loop over 't'
-        }
-      }// end loop over 's'
-      for (unsigned int s = 0; s < 3; s++)
-      {
-        for (unsigned int t = 0; t < 3; t++)
-        {
-          derivatives[r] += coefficients0[dof][s]*dmats[s][t]*basisvalues[t];
-        }// end loop over 't'
-      }// end loop over 's'
-    }// end loop over 'r'
-    
-    // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
-    {
-      for (unsigned int col = 0; col < num_derivatives; col++)
-      {
-        values[row] += transform[row][col]*derivatives[col];
-      }
-    }
-    // Delete pointer to array of derivatives on FIAT element
-    delete [] derivatives;
-    
-    // Delete pointer to array of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
-    {
-      delete [] combinations[row];
-      delete [] transform[row];
-    }
-    
-    delete [] combinations;
-    delete [] transform;
-  }
-
-  /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
-                                              double* values,
-                                              const double* coordinates,
-                                              const ufc::cell& c) const
-  {
-    // Compute number of derivatives.
-    unsigned int num_derivatives = 1;
-    for (unsigned int r = 0; r < n; r++)
-    {
-      num_derivatives *= 2;
-    }// end loop over 'r'
-    
-    // Helper variable to hold values of a single dof.
-    double *dof_values = new double [num_derivatives];
-    for (unsigned int r = 0; r < num_derivatives; r++)
-    {
-      dof_values[r] = 0;
-    }// end loop over 'r'
-    
-    // Loop dofs and call evaluate_basis_derivatives.
-    for (unsigned int r = 0; r < 3; r++)
-    {
-      evaluate_basis_derivatives(r, n, dof_values, coordinates, c);
-      for (unsigned int s = 0; s < num_derivatives; s++)
-      {
-        values[r*num_derivatives + s] = dof_values[s];
-      }// end loop over 's'
-    }// end loop over 'r'
-    
-    // Delete pointer.
-    delete [] dof_values;
-  }
-
-  /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
-                              const ufc::function& f,
-                              const ufc::cell& c) const
-  {
-    // Declare variables for result of evaluation
-    double vals[1];
-    
-    // Declare variable for physical coordinates
-    double y[2];
-    
-    const double * const * x = c.coordinates;
-    switch (i)
-    {
-    case 0:
-      y[0] = x[0][0];
-      y[1] = x[0][1];
-      f.evaluate(vals, y, c);
-      return vals[0];
-      break;
-    case 1:
-      y[0] = x[1][0];
-      y[1] = x[1][1];
-      f.evaluate(vals, y, c);
-      return vals[0];
-      break;
-    case 2:
-      y[0] = x[2][0];
-      y[1] = x[2][1];
-      f.evaluate(vals, y, c);
-      return vals[0];
-      break;
-    }
-    
-    return 0.0;
-  }
-
-  /// Evaluate linear functionals for all dofs on the function f
-  virtual void evaluate_dofs(double* values,
-                             const ufc::function& f,
-                             const ufc::cell& c) const
-  {
-    // Declare variables for result of evaluation
-    double vals[1];
-    
-    // Declare variable for physical coordinates
-    double y[2];
-    
-    const double * const * x = c.coordinates;
-    y[0] = x[0][0];
-    y[1] = x[0][1];
-    f.evaluate(vals, y, c);
-    values[0] = vals[0];
-    y[0] = x[1][0];
-    y[1] = x[1][1];
-    f.evaluate(vals, y, c);
-    values[1] = vals[0];
-    y[0] = x[2][0];
-    y[1] = x[2][1];
-    f.evaluate(vals, y, c);
-    values[2] = vals[0];
-  }
-
-  /// Interpolate vertex values from dof values
-  virtual void interpolate_vertex_values(double* vertex_values,
-                                         const double* dof_values,
-                                         const ufc::cell& c) const
-  {
-    // Evaluate function and change variables
-    vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-  }
-
-  /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const
-  {
-    return 0;
-  }
-
-  /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const
-  {
-    return 0;
-  }
-
-};
-
-/// This class defines the interface for a finite element.
-
-class stokes_finite_element_3: public ufc::finite_element
-{
-public:
-
-  /// Constructor
-  stokes_finite_element_3() : ufc::finite_element()
-  {
-    // Do nothing
-  }
-
-  /// Destructor
-  virtual ~stokes_finite_element_3()
-  {
-    // Do nothing
-  }
-
-  /// Return a string identifying the finite element
-  virtual const char* signature() const
-  {
-    return "FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)";
-  }
-
-  /// Return the cell shape
-  virtual ufc::shape cell_shape() const
-  {
-    return ufc::triangle;
-  }
-
-  /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const
-  {
-    return 6;
-  }
-
-  /// Return the rank of the value space
-  virtual unsigned int value_rank() const
-  {
-    return 0;
-  }
-
-  /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const
-  {
-    return 1;
-  }
-
-  /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
-                              double* values,
-                              const double* coordinates,
-                              const ufc::cell& c) const
-  {
-    // Extract vertex coordinates
-    const double * const * element_coordinates = c.coordinates;
-    
-    // Compute Jacobian of affine map from reference cell
-    const double J_00 = element_coordinates[1][0] - element_coordinates[0][0];
-    const double J_01 = element_coordinates[2][0] - element_coordinates[0][0];
-    const double J_10 = element_coordinates[1][1] - element_coordinates[0][1];
-    const double J_11 = element_coordinates[2][1] - element_coordinates[0][1];
-    
-    // Compute determinant of Jacobian
-    const double detJ = J_00*J_11 - J_01*J_10;
-    
-    // Compute inverse of Jacobian
-    
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
-    // Reset values
-    *values = 0;
-    // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
-    
-    // Array of basisvalues
-    double basisvalues[6] = {0, 0, 0, 0, 0, 0};
-    
-    // Declare helper variables
-    unsigned int idx1 = 0;
-    unsigned int idx2 = 0;
-    unsigned int idx3 = 0;
-    double n0 = 0;
-    double n1 = 0;
-    double n2 = 0;
-    double f1 = (1 + y + 2*x)/2;
-    double f2 = (1 - y)/2;
-    double f3 = f2*f2;
-    
-    // Compute basisvalues
-    basisvalues[0] = 1;
-    basisvalues[1] = f1;
-    for (unsigned int r = 1; r < 2; r++)
-    {
-      idx1 = (1 + r)*(2 + r)/2;
-      idx2 = r*(1 + r)/2;
-      idx3 = (r-1)*r/2;
-      n0 = (1 + 2*r)/(1 + r);
-      basisvalues[idx1] = (basisvalues[idx2]*f1*n0 - basisvalues[idx3]*f3*r/(1 + r));
-    }// end loop over 'r'
-    for (unsigned int r = 0; r < 1; r++)
-    {
-      for (unsigned int s = 1; s < (2 - r); s++)
-      {
-        idx1 = (1 + s + (1 + r + s)*(2 + r + s)/2);
-        idx2 = (s + (1 + r + s)*(r + s)/2);
-        idx3 = (s + (r + s-1)*(r + s)/2-1);
-        n0 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
-        n1 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-        n2 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-        basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*y) - basisvalues[idx3]*n2);
-      }// end loop over 's'
-    }// end loop over 'r'
-    for (unsigned int r = 0; r < 2; r++)
-    {
-      idx1 = (1 + (1 + r)*(2 + r)/2);
-      idx2 = r*(1 + r)/2;
-      basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r));
-    }// end loop over 'r'
-    for (unsigned int r = 0; r < 3; r++)
-    {
-      for (unsigned int s = 0; s < (3 - r); s++)
-      {
-        idx1 = (s + (1 + r + s)*(r + s)/2);
-        basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s));
-      }// end loop over 's'
-    }// end loop over 'r'
-    
-    // Table(s) of coefficients
-    static const double coefficients0[6][6] = \
-    {{0, -0.173205080756888, -0.1, 0.121716123890037, 0.0942809041582064, 0.0544331053951817},
-    {0, 0.173205080756888, -0.1, 0.121716123890037, -0.0942809041582063, 0.0544331053951818},
-    {0, 0, 0.2, 0, 0, 0.163299316185545},
-    {0.471404520791032, 0.23094010767585, 0.133333333333333, 0, 0.188561808316413, -0.163299316185545},
-    {0.471404520791032, -0.23094010767585, 0.133333333333333, 0, -0.188561808316413, -0.163299316185545},
-    {0.471404520791032, 0, -0.266666666666667, -0.243432247780074, 0, 0.0544331053951817}};
-    
-    // Compute value(s).
-    for (unsigned int j = 0; j < 6; j++)
-    {
-      *values += coefficients0[dof][j]*basisvalues[j];
-    }// end loop over 'j'
-  }
-
-  /// Evaluate all basis functions at given point in cell
-  virtual void evaluate_basis_all(double* values,
-                                  const double* coordinates,
-                                  const ufc::cell& c) const
-  {
-    // Helper variable to hold values of a single dof.
-    double dof_values = 0;
-    
-    // Loop dofs and call evaluate_basis.
-    for (unsigned int r = 0; r < 6; r++)
-    {
-      evaluate_basis(r, &dof_values, coordinates, c);
-      values[r] = dof_values;
-    }// end loop over 'r'
-  }
-
-  /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
-                                          double* values,
-                                          const double* coordinates,
-                                          const ufc::cell& c) const
-  {
-    // Extract vertex coordinates
-    const double * const * element_coordinates = c.coordinates;
-    
-    // Compute Jacobian of affine map from reference cell
-    const double J_00 = element_coordinates[1][0] - element_coordinates[0][0];
-    const double J_01 = element_coordinates[2][0] - element_coordinates[0][0];
-    const double J_10 = element_coordinates[1][1] - element_coordinates[0][1];
-    const double J_11 = element_coordinates[2][1] - element_coordinates[0][1];
-    
-    // Compute determinant of Jacobian
-    const double detJ = J_00*J_11 - J_01*J_10;
-    
-    // Compute inverse of Jacobian
-    
-    // Compute constants
-    const double C0 = element_coordinates[1][0] + element_coordinates[2][0];
-    const double C1 = element_coordinates[1][1] + element_coordinates[2][1];
-    
-    // Get coordinates and map to the reference (FIAT) element
-    double x = (J_01*C1 - J_11*C0 + 2.0*J_11*coordinates[0] - 2.0*J_01*coordinates[1]) / detJ;
-    double y = (J_10*C0 - J_00*C1 - 2.0*J_10*coordinates[0] + 2.0*J_00*coordinates[1]) / detJ;
-    
-    // Compute number of derivatives.
-    unsigned int num_derivatives = 1;
-    for (unsigned int r = 0; r < n; r++)
-    {
-      num_derivatives *= 2;
-    }// end loop over 'r'
-    
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
-    for (unsigned int row = 0; row < num_derivatives; row++)
-    {
-      combinations[row] = new unsigned int [n];
-      for (unsigned int col = 0; col < n; col++)
-        combinations[row][col] = 0;
-    }
-    
-    // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
-    {
-      for (unsigned int num = 0; num < row; num++)
-      {
-        for (unsigned int col = n-1; col+1 > 0; col--)
-        {
-          if (combinations[row][col] + 1 > 1)
-            combinations[row][col] = 0;
-          else
-          {
-            combinations[row][col] += 1;
-            break;
-          }
-        }
-      }
-    }
-    
-    // Compute inverse of Jacobian
-    const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
-    
-    // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
-    double **transform = new double *[num_derivatives];
-    
-    for (unsigned int j = 0; j < num_derivatives; j++)
-    {
-      transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
-        transform[j][k] = 1;
-    }
-    
-    // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
-    {
-      for (unsigned int col = 0; col < num_derivatives; col++)
-      {
-        for (unsigned int k = 0; k < n; k++)
-          transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
-      }
-    }
-    
-    // Reset values. Assuming that values is always an array.
-    for (unsigned int r = 0; r < num_derivatives; r++)
-    {
-      values[r] = 0;
-    }// end loop over 'r'
-    
-    // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
-    
-    // Array of basisvalues
-    double basisvalues[6] = {0, 0, 0, 0, 0, 0};
-    
-    // Declare helper variables
-    unsigned int idx1 = 0;
-    unsigned int idx2 = 0;
-    unsigned int idx3 = 0;
-    double n0 = 0;
-    double n1 = 0;
-    double n2 = 0;
-    double f1 = (1 + y + 2*x)/2;
-    double f2 = (1 - y)/2;
-    double f3 = f2*f2;
-    
-    // Compute basisvalues
-    basisvalues[0] = 1;
-    basisvalues[1] = f1;
-    for (unsigned int r = 1; r < 2; r++)
-    {
-      idx1 = (1 + r)*(2 + r)/2;
-      idx2 = r*(1 + r)/2;
-      idx3 = (r-1)*r/2;
-      n0 = (1 + 2*r)/(1 + r);
-      basisvalues[idx1] = (basisvalues[idx2]*f1*n0 - basisvalues[idx3]*f3*r/(1 + r));
-    }// end loop over 'r'
-    for (unsigned int r = 0; r < 1; r++)
-    {
-      for (unsigned int s = 1; s < (2 - r); s++)
-      {
-        idx1 = (1 + s + (1 + r + s)*(2 + r + s)/2);
-        idx2 = (s + (1 + r + s)*(r + s)/2);
-        idx3 = (s + (r + s-1)*(r + s)/2-1);
-        n0 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
-        n1 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-        n2 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-        basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*y) - basisvalues[idx3]*n2);
-      }// end loop over 's'
-    }// end loop over 'r'
-    for (unsigned int r = 0; r < 2; r++)
-    {
-      idx1 = (1 + (1 + r)*(2 + r)/2);
-      idx2 = r*(1 + r)/2;
-      basisvalues[idx1] = basisvalues[idx2]*(0.5 + r + y*(1.5 + r));
-    }// end loop over 'r'
-    for (unsigned int r = 0; r < 3; r++)
-    {
-      for (unsigned int s = 0; s < (3 - r); s++)
-      {
-        idx1 = (s + (1 + r + s)*(r + s)/2);
-        basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s));
-      }// end loop over 's'
-    }// end loop over 'r'
-    
-    // Table(s) of coefficients
-    static const double coefficients0[6][6] = \
-    {{0, -0.173205080756888, -0.1, 0.121716123890037, 0.0942809041582064, 0.0544331053951817},
-    {0, 0.173205080756888, -0.1, 0.121716123890037, -0.0942809041582063, 0.0544331053951818},
-    {0, 0, 0.2, 0, 0, 0.163299316185545},
-    {0.471404520791032, 0.23094010767585, 0.133333333333333, 0, 0.188561808316413, -0.163299316185545},
-    {0.471404520791032, -0.23094010767585, 0.133333333333333, 0, -0.188561808316413, -0.163299316185545},
-    {0.471404520791032, 0, -0.266666666666667, -0.243432247780074, 0, 0.0544331053951817}};
-    
-    // Tables of derivatives of the polynomial base (transpose).
-    static const double dmats0[6][6] = \
-    {{0, 0, 0, 0, 0, 0},
-    {4.89897948556635, 0, 0, 0, 0, 0},
-    {0, 0, 0, 0, 0, 0},
-    {0, 9.48683298050514, 0, 0, 0, 0},
-    {4, 0, 7.07106781186548, 0, 0, 0},
-    {0, 0, 0, 0, 0, 0}};
-    
-    static const double dmats1[6][6] = \
-    {{0, 0, 0, 0, 0, 0},
-    {2.44948974278318, 0, 0, 0, 0, 0},
-    {4.24264068711928, 0, 0, 0, 0, 0},
-    {2.58198889747161, 4.74341649025257, -0.912870929175278, 0, 0, 0},
-    {2, 6.12372435695794, 3.53553390593274, 0, 0, 0},
-    {-2.3094010767585, 0, 8.16496580927726, 0, 0, 0}};
-    
-    // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
-    double *derivatives = new double [num_derivatives];
-    for (unsigned int r = 0; r < num_derivatives; r++)
-    {
-      derivatives[r] = 0;
-    }// end loop over 'r'
-    
-    // Declare derivative matrix (of polynomial basis).
-    double dmats[6][6] = \
-    {{1, 0, 0, 0, 0, 0},
-    {0, 1, 0, 0, 0, 0},
-    {0, 0, 1, 0, 0, 0},
-    {0, 0, 0, 1, 0, 0},
-    {0, 0, 0, 0, 1, 0},
-    {0, 0, 0, 0, 0, 1}};
-    
-    // Declare (auxiliary) derivative matrix (of polynomial basis).
-    double dmats_old[6][6] = \
-    {{1, 0, 0, 0, 0, 0},
-    {0, 1, 0, 0, 0, 0},
-    {0, 0, 1, 0, 0, 0},
-    {0, 0, 0, 1, 0, 0},
-    {0, 0, 0, 0, 1, 0},
-    {0, 0, 0, 0, 0, 1}};
-    
-    // Loop possible derivatives.
-    for (unsigned int r = 0; r < num_derivatives; r++)
-    {
-      // Resetting dmats values to compute next derivative.
-      for (unsigned int t = 0; t < 6; t++)
-      {
-        for (unsigned int u = 0; u < 6; u++)
-        {
-          dmats[t][u] = 0;
-          if(t == u)
-            dmats[t][u] = 1;
-        }// end loop over 'u'
-      }// end loop over 't'
-      
-      // Looping derivative order to generate dmats.
-      for (unsigned int s = 0; s < n; s++)
-      {
-        // Updating dmats_old with new values and resetting dmats.
-        for (unsigned int t = 0; t < 6; t++)
-        {
-          for (unsigned int u = 0; u < 6; u++)
-          {
-            dmats_old[t][u] = dmats[t][u];
-            dmats[t][u] = 0;
-          }// end loop over 'u'
-        }// end loop over 't'
-        
-        // Update dmats using an inner product.
-        if(s == 0)
-        {
-          for (unsigned int t = 0; t < 6; t++)
-          {
-            for (unsigned int u = 0; u < 6; u++)
-            {
-                for (unsigned int tu = 0; tu < 6; tu++)
-                {
-                    dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
-                }// end loop over 'tu'
-            }// end loop over 'u'
-          }// end loop over 't'
-        }
-        if(s == 1)
-        {
-          for (unsigned int t = 0; t < 6; t++)
-          {
-            for (unsigned int u = 0; u < 6; u++)
-            {
-                for (unsigned int tu = 0; tu < 6; tu++)
-                {
-                    dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
-                }// end loop over 'tu'
-            }// end loop over 'u'
-          }// end loop over 't'
-        }
-      }// end loop over 's'
-      for (unsigned int s = 0; s < 6; s++)
-      {
-        for (unsigned int t = 0; t < 6; t++)
-        {
-          derivatives[r] += coefficients0[dof][s]*dmats[s][t]*basisvalues[t];
-        }// end loop over 't'
-      }// end loop over 's'
-    }// end loop over 'r'
-    
-    // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
-    {
-      for (unsigned int col = 0; col < num_derivatives; col++)
-      {
-        values[row] += transform[row][col]*derivatives[col];
-      }
-    }
-    // Delete pointer to array of derivatives on FIAT element
-    delete [] derivatives;
-    
-    // Delete pointer to array of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
-    {
-      delete [] combinations[row];
-      delete [] transform[row];
-    }
-    
-    delete [] combinations;
-    delete [] transform;
-  }
-
-  /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
-                                              double* values,
-                                              const double* coordinates,
-                                              const ufc::cell& c) const
-  {
-    // Compute number of derivatives.
-    unsigned int num_derivatives = 1;
-    for (unsigned int r = 0; r < n; r++)
-    {
-      num_derivatives *= 2;
-    }// end loop over 'r'
-    
-    // Helper variable to hold values of a single dof.
-    double *dof_values = new double [num_derivatives];
-    for (unsigned int r = 0; r < num_derivatives; r++)
-    {
-      dof_values[r] = 0;
-    }// end loop over 'r'
-    
-    // Loop dofs and call evaluate_basis_derivatives.
-    for (unsigned int r = 0; r < 6; r++)
-    {
-      evaluate_basis_derivatives(r, n, dof_values, coordinates, c);
-      for (unsigned int s = 0; s < num_derivatives; s++)
-      {
-        values[r*num_derivatives + s] = dof_values[s];
-      }// end loop over 's'
-    }// end loop over 'r'
-    
-    // Delete pointer.
-    delete [] dof_values;
-  }
-
-  /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
-                              const ufc::function& f,
-                              const ufc::cell& c) const
-  {
-    // Declare variables for result of evaluation
-    double vals[1];
-    
-    // Declare variable for physical coordinates
-    double y[2];
-    
-    const double * const * x = c.coordinates;
-    switch (i)
-    {
-    case 0:
-      y[0] = x[0][0];
-      y[1] = x[0][1];
-      f.evaluate(vals, y, c);
-      return vals[0];
-      break;
-    case 1:
-      y[0] = x[1][0];
-      y[1] = x[1][1];
-      f.evaluate(vals, y, c);
-      return vals[0];
-      break;
-    case 2:
-      y[0] = x[2][0];
-      y[1] = x[2][1];
-      f.evaluate(vals, y, c);
-      return vals[0];
-      break;
-    case 3:
-      y[0] = 0.5*x[1][0] + 0.5*x[2][0];
-      y[1] = 0.5*x[1][1] + 0.5*x[2][1];
-      f.evaluate(vals, y, c);
-      return vals[0];
-      break;
-    case 4:
-      y[0] = 0.5*x[0][0] + 0.5*x[2][0];
-      y[1] = 0.5*x[0][1] + 0.5*x[2][1];
-      f.evaluate(vals, y, c);
-      return vals[0];
-      break;
-    case 5:
-      y[0] = 0.5*x[0][0] + 0.5*x[1][0];
-      y[1] = 0.5*x[0][1] + 0.5*x[1][1];
-      f.evaluate(vals, y, c);
-      return vals[0];
-      break;
-    }
-    
-    return 0.0;
-  }
-
-  /// Evaluate linear functionals for all dofs on the function f
-  virtual void evaluate_dofs(double* values,
-                             const ufc::function& f,
-                             const ufc::cell& c) const
-  {
-    // Declare variables for result of evaluation
-    double vals[1];
-    
-    // Declare variable for physical coordinates
-    double y[2];
-    
-    const double * const * x = c.coordinates;
-    y[0] = x[0][0];
-    y[1] = x[0][1];
-    f.evaluate(vals, y, c);
-    values[0] = vals[0];
-    y[0] = x[1][0];
-    y[1] = x[1][1];
-    f.evaluate(vals, y, c);
-    values[1] = vals[0];
-    y[0] = x[2][0];
-    y[1] = x[2][1];
-    f.evaluate(vals, y, c);
-    values[2] = vals[0];
-    y[0] = 0.5*x[1][0] + 0.5*x[2][0];
-    y[1] = 0.5*x[1][1] + 0.5*x[2][1];
-    f.evaluate(vals, y, c);
-    values[3] = vals[0];
-    y[0] = 0.5*x[0][0] + 0.5*x[2][0];
-    y[1] = 0.5*x[0][1] + 0.5*x[2][1];
-    f.evaluate(vals, y, c);
-    values[4] = vals[0];
-    y[0] = 0.5*x[0][0] + 0.5*x[1][0];
-    y[1] = 0.5*x[0][1] + 0.5*x[1][1];
-    f.evaluate(vals, y, c);
-    values[5] = vals[0];
-  }
-
-  /// Interpolate vertex values from dof values
-  virtual void interpolate_vertex_values(double* vertex_values,
-                                         const double* dof_values,
-                                         const ufc::cell& c) const
-  {
-    // Evaluate function and change variables
-    vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-  }
-
-  /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const
-  {
-    return 0;
-  }
-
-  /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const
-  {
     return 0;
   }
 
@@ -3299,833 +3426,6 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dofmap for MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 2, 2), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)], **{'value_shape': (3,) })";
-  }
-
-  /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const
-  {
-    switch (d)
-    {
-    case 0:
-      return true;
-      break;
-    case 1:
-      return true;
-      break;
-    case 2:
-      return false;
-      break;
-    }
-    
-    return false;
-  }
-
-  /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m)
-  {
-    _global_dimension = 3*m.num_entities[2] + 2*m.num_entities[1];
-    return false;
-  }
-
-  /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c)
-  {
-    // Do nothing
-  }
-
-  /// Finish initialization of dof map for cells
-  virtual void init_cell_finalize()
-  {
-    // Do nothing
-  }
-
-  /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const
-  {
-    return _global_dimension;
-  }
-
-  /// Return the dimension of the local finite element function space for a cell
-  virtual unsigned int local_dimension(const ufc::cell& c) const
-  {
-    return 15;
-  }
-
-  /// Return the maximum dimension of the local finite element function space
-  virtual unsigned int max_local_dimension() const
-  {
-    return 15;
-  }
-
-  // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const
-  {
-    return 2;
-  }
-
-  /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const
-  {
-    return 8;
-  }
-
-  /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const
-  {
-    switch (d)
-    {
-    case 0:
-      return 3;
-      break;
-    case 1:
-      return 2;
-      break;
-    case 2:
-      return 0;
-      break;
-    }
-    
-    return 0;
-  }
-
-  /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
-                             const ufc::mesh& m,
-                             const ufc::cell& c) const
-  {
-    unsigned int offset = 0;
-    
-    dofs[0] = offset + c.entity_indices[0][0];
-    dofs[1] = offset + c.entity_indices[0][1];
-    dofs[2] = offset + c.entity_indices[0][2];
-    offset += m.num_entities[0];
-    dofs[3] = offset + c.entity_indices[1][0];
-    dofs[4] = offset + c.entity_indices[1][1];
-    dofs[5] = offset + c.entity_indices[1][2];
-    offset += m.num_entities[1];
-    dofs[6] = offset + c.entity_indices[0][0];
-    dofs[7] = offset + c.entity_indices[0][1];
-    dofs[8] = offset + c.entity_indices[0][2];
-    offset += m.num_entities[0];
-    dofs[9] = offset + c.entity_indices[1][0];
-    dofs[10] = offset + c.entity_indices[1][1];
-    dofs[11] = offset + c.entity_indices[1][2];
-    offset += m.num_entities[1];
-    dofs[12] = offset + c.entity_indices[0][0];
-    dofs[13] = offset + c.entity_indices[0][1];
-    dofs[14] = offset + c.entity_indices[0][2];
-    offset += m.num_entities[0];
-  }
-
-  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const
-  {
-    switch (facet)
-    {
-    case 0:
-      dofs[0] = 1;
-      dofs[1] = 2;
-      dofs[2] = 3;
-      dofs[3] = 7;
-      dofs[4] = 8;
-      dofs[5] = 9;
-      dofs[6] = 13;
-      dofs[7] = 14;
-      break;
-    case 1:
-      dofs[0] = 0;
-      dofs[1] = 2;
-      dofs[2] = 4;
-      dofs[3] = 6;
-      dofs[4] = 8;
-      dofs[5] = 10;
-      dofs[6] = 12;
-      dofs[7] = 14;
-      break;
-    case 2:
-      dofs[0] = 0;
-      dofs[1] = 1;
-      dofs[2] = 5;
-      dofs[3] = 6;
-      dofs[4] = 7;
-      dofs[5] = 11;
-      dofs[6] = 12;
-      dofs[7] = 13;
-      break;
-    }
-    
-  }
-
-  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const
-  {
-    if (d > 2) {
-    throw std::runtime_error("d is larger than dimension (2)");
-    }
-    
-    switch (d)
-    {
-    case 0:
-      if (i > 2) {
-      throw std::runtime_error("i is larger than number of entities (2)");
-      }
-      
-      switch (i)
-      {
-      case 0:
-        dofs[0] = 0;
-        dofs[1] = 6;
-        dofs[2] = 12;
-        break;
-      case 1:
-        dofs[0] = 1;
-        dofs[1] = 7;
-        dofs[2] = 13;
-        break;
-      case 2:
-        dofs[0] = 2;
-        dofs[1] = 8;
-        dofs[2] = 14;
-        break;
-      }
-      
-      break;
-    case 1:
-      if (i > 2) {
-      throw std::runtime_error("i is larger than number of entities (2)");
-      }
-      
-      switch (i)
-      {
-      case 0:
-        dofs[0] = 3;
-        dofs[1] = 9;
-        break;
-      case 1:
-        dofs[0] = 4;
-        dofs[1] = 10;
-        break;
-      case 2:
-        dofs[0] = 5;
-        dofs[1] = 11;
-        break;
-      }
-      
-      break;
-    case 2:
-      
-      break;
-    }
-    
-  }
-
-  /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double** coordinates,
-                                    const ufc::cell& c) const
-  {
-    const double * const * x = c.coordinates;
-    
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[3][0] = 0.5*x[1][0] + 0.5*x[2][0];
-    coordinates[3][1] = 0.5*x[1][1] + 0.5*x[2][1];
-    coordinates[4][0] = 0.5*x[0][0] + 0.5*x[2][0];
-    coordinates[4][1] = 0.5*x[0][1] + 0.5*x[2][1];
-    coordinates[5][0] = 0.5*x[0][0] + 0.5*x[1][0];
-    coordinates[5][1] = 0.5*x[0][1] + 0.5*x[1][1];
-    coordinates[6][0] = x[0][0];
-    coordinates[6][1] = x[0][1];
-    coordinates[7][0] = x[1][0];
-    coordinates[7][1] = x[1][1];
-    coordinates[8][0] = x[2][0];
-    coordinates[8][1] = x[2][1];
-    coordinates[9][0] = 0.5*x[1][0] + 0.5*x[2][0];
-    coordinates[9][1] = 0.5*x[1][1] + 0.5*x[2][1];
-    coordinates[10][0] = 0.5*x[0][0] + 0.5*x[2][0];
-    coordinates[10][1] = 0.5*x[0][1] + 0.5*x[2][1];
-    coordinates[11][0] = 0.5*x[0][0] + 0.5*x[1][0];
-    coordinates[11][1] = 0.5*x[0][1] + 0.5*x[1][1];
-    coordinates[12][0] = x[0][0];
-    coordinates[12][1] = x[0][1];
-    coordinates[13][0] = x[1][0];
-    coordinates[13][1] = x[1][1];
-    coordinates[14][0] = x[2][0];
-    coordinates[14][1] = x[2][1];
-  }
-
-  /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const
-  {
-    return 2;
-  }
-
-  /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
-  {
-    switch (i)
-    {
-    case 0:
-      return new stokes_dof_map_1();
-      break;
-    case 1:
-      return new stokes_dof_map_2();
-      break;
-    case 2:
-      return 0;
-      break;
-    }
-    
-    return 0;
-  }
-
-};
-
-/// This class defines the interface for a local-to-global mapping of
-/// degrees of freedom (dofs).
-
-class stokes_dof_map_1: public ufc::dof_map
-{
-private:
-
-  unsigned int _global_dimension;
-
-public:
-
-  /// Constructor
-  stokes_dof_map_1() : ufc::dof_map()
-  {
-    _global_dimension = 0;
-  }
-
-  /// Destructor
-  virtual ~stokes_dof_map_1()
-  {
-    // Do nothing
-  }
-
-  /// Return a string identifying the dof map
-  virtual const char* signature() const
-  {
-    return "FFC dofmap for VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 2, 2)";
-  }
-
-  /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const
-  {
-    switch (d)
-    {
-    case 0:
-      return true;
-      break;
-    case 1:
-      return true;
-      break;
-    case 2:
-      return false;
-      break;
-    }
-    
-    return false;
-  }
-
-  /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m)
-  {
-    _global_dimension = 2*m.num_entities[1] + 2*m.num_entities[1];
-    return false;
-  }
-
-  /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c)
-  {
-    // Do nothing
-  }
-
-  /// Finish initialization of dof map for cells
-  virtual void init_cell_finalize()
-  {
-    // Do nothing
-  }
-
-  /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const
-  {
-    return _global_dimension;
-  }
-
-  /// Return the dimension of the local finite element function space for a cell
-  virtual unsigned int local_dimension(const ufc::cell& c) const
-  {
-    return 12;
-  }
-
-  /// Return the maximum dimension of the local finite element function space
-  virtual unsigned int max_local_dimension() const
-  {
-    return 12;
-  }
-
-  // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const
-  {
-    return 2;
-  }
-
-  /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const
-  {
-    return 6;
-  }
-
-  /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const
-  {
-    switch (d)
-    {
-    case 0:
-      return 2;
-      break;
-    case 1:
-      return 2;
-      break;
-    case 2:
-      return 0;
-      break;
-    }
-    
-    return 0;
-  }
-
-  /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
-                             const ufc::mesh& m,
-                             const ufc::cell& c) const
-  {
-    unsigned int offset = 0;
-    
-    dofs[0] = offset + c.entity_indices[0][0];
-    dofs[1] = offset + c.entity_indices[0][1];
-    dofs[2] = offset + c.entity_indices[0][2];
-    offset += m.num_entities[0];
-    dofs[3] = offset + c.entity_indices[1][0];
-    dofs[4] = offset + c.entity_indices[1][1];
-    dofs[5] = offset + c.entity_indices[1][2];
-    offset += m.num_entities[1];
-    dofs[6] = offset + c.entity_indices[0][0];
-    dofs[7] = offset + c.entity_indices[0][1];
-    dofs[8] = offset + c.entity_indices[0][2];
-    offset += m.num_entities[0];
-    dofs[9] = offset + c.entity_indices[1][0];
-    dofs[10] = offset + c.entity_indices[1][1];
-    dofs[11] = offset + c.entity_indices[1][2];
-    offset += m.num_entities[1];
-  }
-
-  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const
-  {
-    switch (facet)
-    {
-    case 0:
-      dofs[0] = 1;
-      dofs[1] = 2;
-      dofs[2] = 3;
-      dofs[3] = 7;
-      dofs[4] = 8;
-      dofs[5] = 9;
-      break;
-    case 1:
-      dofs[0] = 0;
-      dofs[1] = 2;
-      dofs[2] = 4;
-      dofs[3] = 6;
-      dofs[4] = 8;
-      dofs[5] = 10;
-      break;
-    case 2:
-      dofs[0] = 0;
-      dofs[1] = 1;
-      dofs[2] = 5;
-      dofs[3] = 6;
-      dofs[4] = 7;
-      dofs[5] = 11;
-      break;
-    }
-    
-  }
-
-  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const
-  {
-    if (d > 2) {
-    throw std::runtime_error("d is larger than dimension (2)");
-    }
-    
-    switch (d)
-    {
-    case 0:
-      if (i > 2) {
-      throw std::runtime_error("i is larger than number of entities (2)");
-      }
-      
-      switch (i)
-      {
-      case 0:
-        dofs[0] = 0;
-        dofs[1] = 6;
-        break;
-      case 1:
-        dofs[0] = 1;
-        dofs[1] = 7;
-        break;
-      case 2:
-        dofs[0] = 2;
-        dofs[1] = 8;
-        break;
-      }
-      
-      break;
-    case 1:
-      if (i > 2) {
-      throw std::runtime_error("i is larger than number of entities (2)");
-      }
-      
-      switch (i)
-      {
-      case 0:
-        dofs[0] = 3;
-        dofs[1] = 9;
-        break;
-      case 1:
-        dofs[0] = 4;
-        dofs[1] = 10;
-        break;
-      case 2:
-        dofs[0] = 5;
-        dofs[1] = 11;
-        break;
-      }
-      
-      break;
-    case 2:
-      
-      break;
-    }
-    
-  }
-
-  /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double** coordinates,
-                                    const ufc::cell& c) const
-  {
-    const double * const * x = c.coordinates;
-    
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[3][0] = 0.5*x[1][0] + 0.5*x[2][0];
-    coordinates[3][1] = 0.5*x[1][1] + 0.5*x[2][1];
-    coordinates[4][0] = 0.5*x[0][0] + 0.5*x[2][0];
-    coordinates[4][1] = 0.5*x[0][1] + 0.5*x[2][1];
-    coordinates[5][0] = 0.5*x[0][0] + 0.5*x[1][0];
-    coordinates[5][1] = 0.5*x[0][1] + 0.5*x[1][1];
-    coordinates[6][0] = x[0][0];
-    coordinates[6][1] = x[0][1];
-    coordinates[7][0] = x[1][0];
-    coordinates[7][1] = x[1][1];
-    coordinates[8][0] = x[2][0];
-    coordinates[8][1] = x[2][1];
-    coordinates[9][0] = 0.5*x[1][0] + 0.5*x[2][0];
-    coordinates[9][1] = 0.5*x[1][1] + 0.5*x[2][1];
-    coordinates[10][0] = 0.5*x[0][0] + 0.5*x[2][0];
-    coordinates[10][1] = 0.5*x[0][1] + 0.5*x[2][1];
-    coordinates[11][0] = 0.5*x[0][0] + 0.5*x[1][0];
-    coordinates[11][1] = 0.5*x[0][1] + 0.5*x[1][1];
-  }
-
-  /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const
-  {
-    return 2;
-  }
-
-  /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
-  {
-    switch (i)
-    {
-    case 0:
-      return new stokes_dof_map_3();
-      break;
-    case 1:
-      return new stokes_dof_map_3();
-      break;
-    case 2:
-      return 0;
-      break;
-    }
-    
-    return 0;
-  }
-
-};
-
-/// This class defines the interface for a local-to-global mapping of
-/// degrees of freedom (dofs).
-
-class stokes_dof_map_2: public ufc::dof_map
-{
-private:
-
-  unsigned int _global_dimension;
-
-public:
-
-  /// Constructor
-  stokes_dof_map_2() : ufc::dof_map()
-  {
-    _global_dimension = 0;
-  }
-
-  /// Destructor
-  virtual ~stokes_dof_map_2()
-  {
-    // Do nothing
-  }
-
-  /// Return a string identifying the dof map
-  virtual const char* signature() const
-  {
-    return "FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)";
-  }
-
-  /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const
-  {
-    switch (d)
-    {
-    case 0:
-      return true;
-      break;
-    case 1:
-      return false;
-      break;
-    case 2:
-      return false;
-      break;
-    }
-    
-    return false;
-  }
-
-  /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m)
-  {
-    _global_dimension = m.num_entities[0];
-    return false;
-  }
-
-  /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c)
-  {
-    // Do nothing
-  }
-
-  /// Finish initialization of dof map for cells
-  virtual void init_cell_finalize()
-  {
-    // Do nothing
-  }
-
-  /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const
-  {
-    return _global_dimension;
-  }
-
-  /// Return the dimension of the local finite element function space for a cell
-  virtual unsigned int local_dimension(const ufc::cell& c) const
-  {
-    return 3;
-  }
-
-  /// Return the maximum dimension of the local finite element function space
-  virtual unsigned int max_local_dimension() const
-  {
-    return 3;
-  }
-
-  // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const
-  {
-    return 2;
-  }
-
-  /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const
-  {
-    return 2;
-  }
-
-  /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const
-  {
-    switch (d)
-    {
-    case 0:
-      return 1;
-      break;
-    case 1:
-      return 0;
-      break;
-    case 2:
-      return 0;
-      break;
-    }
-    
-    return 0;
-  }
-
-  /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
-                             const ufc::mesh& m,
-                             const ufc::cell& c) const
-  {
-    dofs[0] = c.entity_indices[0][0];
-    dofs[1] = c.entity_indices[0][1];
-    dofs[2] = c.entity_indices[0][2];
-  }
-
-  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const
-  {
-    switch (facet)
-    {
-    case 0:
-      dofs[0] = 1;
-      dofs[1] = 2;
-      break;
-    case 1:
-      dofs[0] = 0;
-      dofs[1] = 2;
-      break;
-    case 2:
-      dofs[0] = 0;
-      dofs[1] = 1;
-      break;
-    }
-    
-  }
-
-  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const
-  {
-    if (d > 2) {
-    throw std::runtime_error("d is larger than dimension (2)");
-    }
-    
-    switch (d)
-    {
-    case 0:
-      if (i > 2) {
-      throw std::runtime_error("i is larger than number of entities (2)");
-      }
-      
-      switch (i)
-      {
-      case 0:
-        dofs[0] = 0;
-        break;
-      case 1:
-        dofs[0] = 1;
-        break;
-      case 2:
-        dofs[0] = 2;
-        break;
-      }
-      
-      break;
-    case 1:
-      
-      break;
-    case 2:
-      
-      break;
-    }
-    
-  }
-
-  /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double** coordinates,
-                                    const ufc::cell& c) const
-  {
-    const double * const * x = c.coordinates;
-    
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-  }
-
-  /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const
-  {
-    return 0;
-  }
-
-  /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
-  {
-    return 0;
-  }
-
-};
-
-/// This class defines the interface for a local-to-global mapping of
-/// degrees of freedom (dofs).
-
-class stokes_dof_map_3: public ufc::dof_map
-{
-private:
-
-  unsigned int _global_dimension;
-
-public:
-
-  /// Constructor
-  stokes_dof_map_3() : ufc::dof_map()
-  {
-    _global_dimension = 0;
-  }
-
-  /// Destructor
-  virtual ~stokes_dof_map_3()
-  {
-    // Do nothing
-  }
-
-  /// Return a string identifying the dof map
-  virtual const char* signature() const
-  {
     return "FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)";
   }
 
@@ -4134,15 +3434,18 @@ public:
   {
     switch (d)
     {
-    case 0:
+    case 0: {
       return true;
       break;
-    case 1:
+    }
+    case 1: {
       return true;
       break;
-    case 2:
+    }
+    case 2: {
       return false;
       break;
+    }
     }
     
     return false;
@@ -4203,15 +3506,18 @@ public:
   {
     switch (d)
     {
-    case 0:
+    case 0: {
       return 1;
       break;
-    case 1:
+    }
+    case 1: {
       return 1;
       break;
-    case 2:
+    }
+    case 2: {
       return 0;
       break;
+    }
     }
     
     return 0;
@@ -4240,21 +3546,24 @@ public:
   {
     switch (facet)
     {
-    case 0:
+    case 0: {
       dofs[0] = 1;
       dofs[1] = 2;
       dofs[2] = 3;
       break;
-    case 1:
+    }
+    case 1: {
       dofs[0] = 0;
       dofs[1] = 2;
       dofs[2] = 4;
       break;
-    case 2:
+    }
+    case 2: {
       dofs[0] = 0;
       dofs[1] = 1;
       dofs[2] = 5;
       break;
+    }
     }
     
   }
@@ -4263,53 +3572,65 @@ public:
   virtual void tabulate_entity_dofs(unsigned int* dofs,
                                     unsigned int d, unsigned int i) const
   {
-    if (d > 2) {
+    if (d > 2)
+    {
     throw std::runtime_error("d is larger than dimension (2)");
     }
     
     switch (d)
     {
-    case 0:
-      if (i > 2) {
+    case 0: {
+      if (i > 2)
+      {
       throw std::runtime_error("i is larger than number of entities (2)");
       }
       
       switch (i)
       {
-      case 0:
+      case 0: {
         dofs[0] = 0;
         break;
-      case 1:
+      }
+      case 1: {
         dofs[0] = 1;
         break;
-      case 2:
+      }
+      case 2: {
         dofs[0] = 2;
         break;
       }
+      }
       
       break;
-    case 1:
-      if (i > 2) {
+    }
+    case 1: {
+      if (i > 2)
+      {
       throw std::runtime_error("i is larger than number of entities (2)");
       }
       
       switch (i)
       {
-      case 0:
+      case 0: {
         dofs[0] = 3;
         break;
-      case 1:
+      }
+      case 1: {
         dofs[0] = 4;
         break;
-      case 2:
+      }
+      case 2: {
         dofs[0] = 5;
         break;
       }
+      }
       
       break;
-    case 2:
+    }
+    case 2: {
       
       break;
+    }
     }
     
   }
@@ -4343,6 +3664,898 @@ public:
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
   {
+    return 0;
+  }
+
+};
+
+/// This class defines the interface for a local-to-global mapping of
+/// degrees of freedom (dofs).
+
+class stokes_dof_map_1: public ufc::dof_map
+{
+private:
+
+  unsigned int _global_dimension;
+
+public:
+
+  /// Constructor
+  stokes_dof_map_1() : ufc::dof_map()
+  {
+    _global_dimension = 0;
+  }
+
+  /// Destructor
+  virtual ~stokes_dof_map_1()
+  {
+    // Do nothing
+  }
+
+  /// Return a string identifying the dof map
+  virtual const char* signature() const
+  {
+    return "FFC dofmap for VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 2, 2)";
+  }
+
+  /// Return true iff mesh entities of topological dimension d are needed
+  virtual bool needs_mesh_entities(unsigned int d) const
+  {
+    switch (d)
+    {
+    case 0: {
+      return true;
+      break;
+    }
+    case 1: {
+      return true;
+      break;
+    }
+    case 2: {
+      return false;
+      break;
+    }
+    }
+    
+    return false;
+  }
+
+  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  virtual bool init_mesh(const ufc::mesh& m)
+  {
+    _global_dimension = 2*m.num_entities[1] + 2*m.num_entities[1];
+    return false;
+  }
+
+  /// Initialize dof map for given cell
+  virtual void init_cell(const ufc::mesh& m,
+                         const ufc::cell& c)
+  {
+    // Do nothing
+  }
+
+  /// Finish initialization of dof map for cells
+  virtual void init_cell_finalize()
+  {
+    // Do nothing
+  }
+
+  /// Return the dimension of the global finite element function space
+  virtual unsigned int global_dimension() const
+  {
+    return _global_dimension;
+  }
+
+  /// Return the dimension of the local finite element function space for a cell
+  virtual unsigned int local_dimension(const ufc::cell& c) const
+  {
+    return 12;
+  }
+
+  /// Return the maximum dimension of the local finite element function space
+  virtual unsigned int max_local_dimension() const
+  {
+    return 12;
+  }
+
+  // Return the geometric dimension of the coordinates this dof map provides
+  virtual unsigned int geometric_dimension() const
+  {
+    return 2;
+  }
+
+  /// Return the number of dofs on each cell facet
+  virtual unsigned int num_facet_dofs() const
+  {
+    return 6;
+  }
+
+  /// Return the number of dofs associated with each cell entity of dimension d
+  virtual unsigned int num_entity_dofs(unsigned int d) const
+  {
+    switch (d)
+    {
+    case 0: {
+      return 2;
+      break;
+    }
+    case 1: {
+      return 2;
+      break;
+    }
+    case 2: {
+      return 0;
+      break;
+    }
+    }
+    
+    return 0;
+  }
+
+  /// Tabulate the local-to-global mapping of dofs on a cell
+  virtual void tabulate_dofs(unsigned int* dofs,
+                             const ufc::mesh& m,
+                             const ufc::cell& c) const
+  {
+    unsigned int offset = 0;
+    
+    dofs[0] = offset + c.entity_indices[0][0];
+    dofs[1] = offset + c.entity_indices[0][1];
+    dofs[2] = offset + c.entity_indices[0][2];
+    offset += m.num_entities[0];
+    dofs[3] = offset + c.entity_indices[1][0];
+    dofs[4] = offset + c.entity_indices[1][1];
+    dofs[5] = offset + c.entity_indices[1][2];
+    offset += m.num_entities[1];
+    dofs[6] = offset + c.entity_indices[0][0];
+    dofs[7] = offset + c.entity_indices[0][1];
+    dofs[8] = offset + c.entity_indices[0][2];
+    offset += m.num_entities[0];
+    dofs[9] = offset + c.entity_indices[1][0];
+    dofs[10] = offset + c.entity_indices[1][1];
+    dofs[11] = offset + c.entity_indices[1][2];
+    offset += m.num_entities[1];
+  }
+
+  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
+  virtual void tabulate_facet_dofs(unsigned int* dofs,
+                                   unsigned int facet) const
+  {
+    switch (facet)
+    {
+    case 0: {
+      dofs[0] = 1;
+      dofs[1] = 2;
+      dofs[2] = 3;
+      dofs[3] = 7;
+      dofs[4] = 8;
+      dofs[5] = 9;
+      break;
+    }
+    case 1: {
+      dofs[0] = 0;
+      dofs[1] = 2;
+      dofs[2] = 4;
+      dofs[3] = 6;
+      dofs[4] = 8;
+      dofs[5] = 10;
+      break;
+    }
+    case 2: {
+      dofs[0] = 0;
+      dofs[1] = 1;
+      dofs[2] = 5;
+      dofs[3] = 6;
+      dofs[4] = 7;
+      dofs[5] = 11;
+      break;
+    }
+    }
+    
+  }
+
+  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
+  virtual void tabulate_entity_dofs(unsigned int* dofs,
+                                    unsigned int d, unsigned int i) const
+  {
+    if (d > 2)
+    {
+    throw std::runtime_error("d is larger than dimension (2)");
+    }
+    
+    switch (d)
+    {
+    case 0: {
+      if (i > 2)
+      {
+      throw std::runtime_error("i is larger than number of entities (2)");
+      }
+      
+      switch (i)
+      {
+      case 0: {
+        dofs[0] = 0;
+        dofs[1] = 6;
+        break;
+      }
+      case 1: {
+        dofs[0] = 1;
+        dofs[1] = 7;
+        break;
+      }
+      case 2: {
+        dofs[0] = 2;
+        dofs[1] = 8;
+        break;
+      }
+      }
+      
+      break;
+    }
+    case 1: {
+      if (i > 2)
+      {
+      throw std::runtime_error("i is larger than number of entities (2)");
+      }
+      
+      switch (i)
+      {
+      case 0: {
+        dofs[0] = 3;
+        dofs[1] = 9;
+        break;
+      }
+      case 1: {
+        dofs[0] = 4;
+        dofs[1] = 10;
+        break;
+      }
+      case 2: {
+        dofs[0] = 5;
+        dofs[1] = 11;
+        break;
+      }
+      }
+      
+      break;
+    }
+    case 2: {
+      
+      break;
+    }
+    }
+    
+  }
+
+  /// Tabulate the coordinates of all dofs on a cell
+  virtual void tabulate_coordinates(double** coordinates,
+                                    const ufc::cell& c) const
+  {
+    const double * const * x = c.coordinates;
+    
+    coordinates[0][0] = x[0][0];
+    coordinates[0][1] = x[0][1];
+    coordinates[1][0] = x[1][0];
+    coordinates[1][1] = x[1][1];
+    coordinates[2][0] = x[2][0];
+    coordinates[2][1] = x[2][1];
+    coordinates[3][0] = 0.5*x[1][0] + 0.5*x[2][0];
+    coordinates[3][1] = 0.5*x[1][1] + 0.5*x[2][1];
+    coordinates[4][0] = 0.5*x[0][0] + 0.5*x[2][0];
+    coordinates[4][1] = 0.5*x[0][1] + 0.5*x[2][1];
+    coordinates[5][0] = 0.5*x[0][0] + 0.5*x[1][0];
+    coordinates[5][1] = 0.5*x[0][1] + 0.5*x[1][1];
+    coordinates[6][0] = x[0][0];
+    coordinates[6][1] = x[0][1];
+    coordinates[7][0] = x[1][0];
+    coordinates[7][1] = x[1][1];
+    coordinates[8][0] = x[2][0];
+    coordinates[8][1] = x[2][1];
+    coordinates[9][0] = 0.5*x[1][0] + 0.5*x[2][0];
+    coordinates[9][1] = 0.5*x[1][1] + 0.5*x[2][1];
+    coordinates[10][0] = 0.5*x[0][0] + 0.5*x[2][0];
+    coordinates[10][1] = 0.5*x[0][1] + 0.5*x[2][1];
+    coordinates[11][0] = 0.5*x[0][0] + 0.5*x[1][0];
+    coordinates[11][1] = 0.5*x[0][1] + 0.5*x[1][1];
+  }
+
+  /// Return the number of sub dof maps (for a mixed element)
+  virtual unsigned int num_sub_dof_maps() const
+  {
+    return 2;
+  }
+
+  /// Create a new dof_map for sub dof map i (for a mixed element)
+  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
+  {
+    switch (i)
+    {
+    case 0: {
+      return new stokes_dof_map_0();
+      break;
+    }
+    case 1: {
+      return new stokes_dof_map_0();
+      break;
+    }
+    case 2: {
+      return 0;
+      break;
+    }
+    }
+    
+    return 0;
+  }
+
+};
+
+/// This class defines the interface for a local-to-global mapping of
+/// degrees of freedom (dofs).
+
+class stokes_dof_map_2: public ufc::dof_map
+{
+private:
+
+  unsigned int _global_dimension;
+
+public:
+
+  /// Constructor
+  stokes_dof_map_2() : ufc::dof_map()
+  {
+    _global_dimension = 0;
+  }
+
+  /// Destructor
+  virtual ~stokes_dof_map_2()
+  {
+    // Do nothing
+  }
+
+  /// Return a string identifying the dof map
+  virtual const char* signature() const
+  {
+    return "FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)";
+  }
+
+  /// Return true iff mesh entities of topological dimension d are needed
+  virtual bool needs_mesh_entities(unsigned int d) const
+  {
+    switch (d)
+    {
+    case 0: {
+      return true;
+      break;
+    }
+    case 1: {
+      return false;
+      break;
+    }
+    case 2: {
+      return false;
+      break;
+    }
+    }
+    
+    return false;
+  }
+
+  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  virtual bool init_mesh(const ufc::mesh& m)
+  {
+    _global_dimension = m.num_entities[0];
+    return false;
+  }
+
+  /// Initialize dof map for given cell
+  virtual void init_cell(const ufc::mesh& m,
+                         const ufc::cell& c)
+  {
+    // Do nothing
+  }
+
+  /// Finish initialization of dof map for cells
+  virtual void init_cell_finalize()
+  {
+    // Do nothing
+  }
+
+  /// Return the dimension of the global finite element function space
+  virtual unsigned int global_dimension() const
+  {
+    return _global_dimension;
+  }
+
+  /// Return the dimension of the local finite element function space for a cell
+  virtual unsigned int local_dimension(const ufc::cell& c) const
+  {
+    return 3;
+  }
+
+  /// Return the maximum dimension of the local finite element function space
+  virtual unsigned int max_local_dimension() const
+  {
+    return 3;
+  }
+
+  // Return the geometric dimension of the coordinates this dof map provides
+  virtual unsigned int geometric_dimension() const
+  {
+    return 2;
+  }
+
+  /// Return the number of dofs on each cell facet
+  virtual unsigned int num_facet_dofs() const
+  {
+    return 2;
+  }
+
+  /// Return the number of dofs associated with each cell entity of dimension d
+  virtual unsigned int num_entity_dofs(unsigned int d) const
+  {
+    switch (d)
+    {
+    case 0: {
+      return 1;
+      break;
+    }
+    case 1: {
+      return 0;
+      break;
+    }
+    case 2: {
+      return 0;
+      break;
+    }
+    }
+    
+    return 0;
+  }
+
+  /// Tabulate the local-to-global mapping of dofs on a cell
+  virtual void tabulate_dofs(unsigned int* dofs,
+                             const ufc::mesh& m,
+                             const ufc::cell& c) const
+  {
+    dofs[0] = c.entity_indices[0][0];
+    dofs[1] = c.entity_indices[0][1];
+    dofs[2] = c.entity_indices[0][2];
+  }
+
+  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
+  virtual void tabulate_facet_dofs(unsigned int* dofs,
+                                   unsigned int facet) const
+  {
+    switch (facet)
+    {
+    case 0: {
+      dofs[0] = 1;
+      dofs[1] = 2;
+      break;
+    }
+    case 1: {
+      dofs[0] = 0;
+      dofs[1] = 2;
+      break;
+    }
+    case 2: {
+      dofs[0] = 0;
+      dofs[1] = 1;
+      break;
+    }
+    }
+    
+  }
+
+  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
+  virtual void tabulate_entity_dofs(unsigned int* dofs,
+                                    unsigned int d, unsigned int i) const
+  {
+    if (d > 2)
+    {
+    throw std::runtime_error("d is larger than dimension (2)");
+    }
+    
+    switch (d)
+    {
+    case 0: {
+      if (i > 2)
+      {
+      throw std::runtime_error("i is larger than number of entities (2)");
+      }
+      
+      switch (i)
+      {
+      case 0: {
+        dofs[0] = 0;
+        break;
+      }
+      case 1: {
+        dofs[0] = 1;
+        break;
+      }
+      case 2: {
+        dofs[0] = 2;
+        break;
+      }
+      }
+      
+      break;
+    }
+    case 1: {
+      
+      break;
+    }
+    case 2: {
+      
+      break;
+    }
+    }
+    
+  }
+
+  /// Tabulate the coordinates of all dofs on a cell
+  virtual void tabulate_coordinates(double** coordinates,
+                                    const ufc::cell& c) const
+  {
+    const double * const * x = c.coordinates;
+    
+    coordinates[0][0] = x[0][0];
+    coordinates[0][1] = x[0][1];
+    coordinates[1][0] = x[1][0];
+    coordinates[1][1] = x[1][1];
+    coordinates[2][0] = x[2][0];
+    coordinates[2][1] = x[2][1];
+  }
+
+  /// Return the number of sub dof maps (for a mixed element)
+  virtual unsigned int num_sub_dof_maps() const
+  {
+    return 0;
+  }
+
+  /// Create a new dof_map for sub dof map i (for a mixed element)
+  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
+  {
+    return 0;
+  }
+
+};
+
+/// This class defines the interface for a local-to-global mapping of
+/// degrees of freedom (dofs).
+
+class stokes_dof_map_3: public ufc::dof_map
+{
+private:
+
+  unsigned int _global_dimension;
+
+public:
+
+  /// Constructor
+  stokes_dof_map_3() : ufc::dof_map()
+  {
+    _global_dimension = 0;
+  }
+
+  /// Destructor
+  virtual ~stokes_dof_map_3()
+  {
+    // Do nothing
+  }
+
+  /// Return a string identifying the dof map
+  virtual const char* signature() const
+  {
+    return "FFC dofmap for MixedElement(*[VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 2, 2), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1)], **{'value_shape': (3,) })";
+  }
+
+  /// Return true iff mesh entities of topological dimension d are needed
+  virtual bool needs_mesh_entities(unsigned int d) const
+  {
+    switch (d)
+    {
+    case 0: {
+      return true;
+      break;
+    }
+    case 1: {
+      return true;
+      break;
+    }
+    case 2: {
+      return false;
+      break;
+    }
+    }
+    
+    return false;
+  }
+
+  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  virtual bool init_mesh(const ufc::mesh& m)
+  {
+    _global_dimension = 3*m.num_entities[2] + 2*m.num_entities[1];
+    return false;
+  }
+
+  /// Initialize dof map for given cell
+  virtual void init_cell(const ufc::mesh& m,
+                         const ufc::cell& c)
+  {
+    // Do nothing
+  }
+
+  /// Finish initialization of dof map for cells
+  virtual void init_cell_finalize()
+  {
+    // Do nothing
+  }
+
+  /// Return the dimension of the global finite element function space
+  virtual unsigned int global_dimension() const
+  {
+    return _global_dimension;
+  }
+
+  /// Return the dimension of the local finite element function space for a cell
+  virtual unsigned int local_dimension(const ufc::cell& c) const
+  {
+    return 15;
+  }
+
+  /// Return the maximum dimension of the local finite element function space
+  virtual unsigned int max_local_dimension() const
+  {
+    return 15;
+  }
+
+  // Return the geometric dimension of the coordinates this dof map provides
+  virtual unsigned int geometric_dimension() const
+  {
+    return 2;
+  }
+
+  /// Return the number of dofs on each cell facet
+  virtual unsigned int num_facet_dofs() const
+  {
+    return 8;
+  }
+
+  /// Return the number of dofs associated with each cell entity of dimension d
+  virtual unsigned int num_entity_dofs(unsigned int d) const
+  {
+    switch (d)
+    {
+    case 0: {
+      return 3;
+      break;
+    }
+    case 1: {
+      return 2;
+      break;
+    }
+    case 2: {
+      return 0;
+      break;
+    }
+    }
+    
+    return 0;
+  }
+
+  /// Tabulate the local-to-global mapping of dofs on a cell
+  virtual void tabulate_dofs(unsigned int* dofs,
+                             const ufc::mesh& m,
+                             const ufc::cell& c) const
+  {
+    unsigned int offset = 0;
+    
+    dofs[0] = offset + c.entity_indices[0][0];
+    dofs[1] = offset + c.entity_indices[0][1];
+    dofs[2] = offset + c.entity_indices[0][2];
+    offset += m.num_entities[0];
+    dofs[3] = offset + c.entity_indices[1][0];
+    dofs[4] = offset + c.entity_indices[1][1];
+    dofs[5] = offset + c.entity_indices[1][2];
+    offset += m.num_entities[1];
+    dofs[6] = offset + c.entity_indices[0][0];
+    dofs[7] = offset + c.entity_indices[0][1];
+    dofs[8] = offset + c.entity_indices[0][2];
+    offset += m.num_entities[0];
+    dofs[9] = offset + c.entity_indices[1][0];
+    dofs[10] = offset + c.entity_indices[1][1];
+    dofs[11] = offset + c.entity_indices[1][2];
+    offset += m.num_entities[1];
+    dofs[12] = offset + c.entity_indices[0][0];
+    dofs[13] = offset + c.entity_indices[0][1];
+    dofs[14] = offset + c.entity_indices[0][2];
+    offset += m.num_entities[0];
+  }
+
+  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
+  virtual void tabulate_facet_dofs(unsigned int* dofs,
+                                   unsigned int facet) const
+  {
+    switch (facet)
+    {
+    case 0: {
+      dofs[0] = 1;
+      dofs[1] = 2;
+      dofs[2] = 3;
+      dofs[3] = 7;
+      dofs[4] = 8;
+      dofs[5] = 9;
+      dofs[6] = 13;
+      dofs[7] = 14;
+      break;
+    }
+    case 1: {
+      dofs[0] = 0;
+      dofs[1] = 2;
+      dofs[2] = 4;
+      dofs[3] = 6;
+      dofs[4] = 8;
+      dofs[5] = 10;
+      dofs[6] = 12;
+      dofs[7] = 14;
+      break;
+    }
+    case 2: {
+      dofs[0] = 0;
+      dofs[1] = 1;
+      dofs[2] = 5;
+      dofs[3] = 6;
+      dofs[4] = 7;
+      dofs[5] = 11;
+      dofs[6] = 12;
+      dofs[7] = 13;
+      break;
+    }
+    }
+    
+  }
+
+  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
+  virtual void tabulate_entity_dofs(unsigned int* dofs,
+                                    unsigned int d, unsigned int i) const
+  {
+    if (d > 2)
+    {
+    throw std::runtime_error("d is larger than dimension (2)");
+    }
+    
+    switch (d)
+    {
+    case 0: {
+      if (i > 2)
+      {
+      throw std::runtime_error("i is larger than number of entities (2)");
+      }
+      
+      switch (i)
+      {
+      case 0: {
+        dofs[0] = 0;
+        dofs[1] = 6;
+        dofs[2] = 12;
+        break;
+      }
+      case 1: {
+        dofs[0] = 1;
+        dofs[1] = 7;
+        dofs[2] = 13;
+        break;
+      }
+      case 2: {
+        dofs[0] = 2;
+        dofs[1] = 8;
+        dofs[2] = 14;
+        break;
+      }
+      }
+      
+      break;
+    }
+    case 1: {
+      if (i > 2)
+      {
+      throw std::runtime_error("i is larger than number of entities (2)");
+      }
+      
+      switch (i)
+      {
+      case 0: {
+        dofs[0] = 3;
+        dofs[1] = 9;
+        break;
+      }
+      case 1: {
+        dofs[0] = 4;
+        dofs[1] = 10;
+        break;
+      }
+      case 2: {
+        dofs[0] = 5;
+        dofs[1] = 11;
+        break;
+      }
+      }
+      
+      break;
+    }
+    case 2: {
+      
+      break;
+    }
+    }
+    
+  }
+
+  /// Tabulate the coordinates of all dofs on a cell
+  virtual void tabulate_coordinates(double** coordinates,
+                                    const ufc::cell& c) const
+  {
+    const double * const * x = c.coordinates;
+    
+    coordinates[0][0] = x[0][0];
+    coordinates[0][1] = x[0][1];
+    coordinates[1][0] = x[1][0];
+    coordinates[1][1] = x[1][1];
+    coordinates[2][0] = x[2][0];
+    coordinates[2][1] = x[2][1];
+    coordinates[3][0] = 0.5*x[1][0] + 0.5*x[2][0];
+    coordinates[3][1] = 0.5*x[1][1] + 0.5*x[2][1];
+    coordinates[4][0] = 0.5*x[0][0] + 0.5*x[2][0];
+    coordinates[4][1] = 0.5*x[0][1] + 0.5*x[2][1];
+    coordinates[5][0] = 0.5*x[0][0] + 0.5*x[1][0];
+    coordinates[5][1] = 0.5*x[0][1] + 0.5*x[1][1];
+    coordinates[6][0] = x[0][0];
+    coordinates[6][1] = x[0][1];
+    coordinates[7][0] = x[1][0];
+    coordinates[7][1] = x[1][1];
+    coordinates[8][0] = x[2][0];
+    coordinates[8][1] = x[2][1];
+    coordinates[9][0] = 0.5*x[1][0] + 0.5*x[2][0];
+    coordinates[9][1] = 0.5*x[1][1] + 0.5*x[2][1];
+    coordinates[10][0] = 0.5*x[0][0] + 0.5*x[2][0];
+    coordinates[10][1] = 0.5*x[0][1] + 0.5*x[2][1];
+    coordinates[11][0] = 0.5*x[0][0] + 0.5*x[1][0];
+    coordinates[11][1] = 0.5*x[0][1] + 0.5*x[1][1];
+    coordinates[12][0] = x[0][0];
+    coordinates[12][1] = x[0][1];
+    coordinates[13][0] = x[1][0];
+    coordinates[13][1] = x[1][1];
+    coordinates[14][0] = x[2][0];
+    coordinates[14][1] = x[2][1];
+  }
+
+  /// Return the number of sub dof maps (for a mixed element)
+  virtual unsigned int num_sub_dof_maps() const
+  {
+    return 2;
+  }
+
+  /// Create a new dof_map for sub dof map i (for a mixed element)
+  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
+  {
+    switch (i)
+    {
+    case 0: {
+      return new stokes_dof_map_1();
+      break;
+    }
+    case 1: {
+      return new stokes_dof_map_2();
+      break;
+    }
+    case 2: {
+      return 0;
+      break;
+    }
+    }
+    
     return 0;
   }
 
@@ -4388,16 +4601,16 @@ public:
     const double J_11 = x[2][1] - x[0][1];
     
     // Compute determinant of Jacobian
-    double detJ_ = J_00*J_11 - J_01*J_10;
+    double detJ = J_00*J_11 - J_01*J_10;
     
     // Compute inverse of Jacobian
-    const double K_00 =  J_11 / detJ_;
-    const double K_01 = -J_01 / detJ_;
-    const double K_10 = -J_10 / detJ_;
-    const double K_11 =  J_00 / detJ_;
+    const double K_00 =  J_11 / detJ;
+    const double K_01 = -J_01 / detJ;
+    const double K_10 = -J_10 / detJ;
+    const double K_11 =  J_00 / detJ;
     
     // Set scale factor
-    const double det = std::abs(detJ_);
+    const double det = std::abs(detJ);
     
     // Compute geometry tensor
     const double G0_0 = det*K_00*(1.0);
@@ -4695,12 +4908,16 @@ public:
     const double J_11 = x[2][1] - x[0][1];
     
     // Compute determinant of Jacobian
-    double detJ_ = J_00*J_11 - J_01*J_10;
+    double detJ = J_00*J_11 - J_01*J_10;
     
     // Compute inverse of Jacobian
+    // const double K_00 =  J_11 / detJ;
+    // const double K_01 = -J_01 / detJ;
+    // const double K_10 = -J_10 / detJ;
+    // const double K_11 =  J_00 / detJ;
     
     // Set scale factor
-    const double det = std::abs(detJ_);
+    const double det = std::abs(detJ);
     
     // Compute geometry tensor
     const double G0_0 = det*w[0][0]*(1.0);
@@ -4808,15 +5025,18 @@ public:
   {
     switch (i)
     {
-    case 0:
+    case 0: {
       return new stokes_finite_element_3();
       break;
-    case 1:
+    }
+    case 1: {
       return new stokes_finite_element_3();
       break;
-    case 2:
+    }
+    case 2: {
       return 0;
       break;
+    }
     }
     
     return 0;
@@ -4827,15 +5047,18 @@ public:
   {
     switch (i)
     {
-    case 0:
+    case 0: {
       return new stokes_dof_map_3();
       break;
-    case 1:
+    }
+    case 1: {
       return new stokes_dof_map_3();
       break;
-    case 2:
+    }
+    case 2: {
       return 0;
       break;
+    }
     }
     
     return 0;
@@ -4846,12 +5069,14 @@ public:
   {
     switch (i)
     {
-    case 0:
+    case 0: {
       return new stokes_cell_integral_0_0();
       break;
-    case 1:
+    }
+    case 1: {
       return 0;
       break;
+    }
     }
     
     return 0;
@@ -4942,15 +5167,18 @@ public:
   {
     switch (i)
     {
-    case 0:
+    case 0: {
       return new stokes_finite_element_3();
       break;
-    case 1:
-      return new stokes_finite_element_3();
+    }
+    case 1: {
+      return new stokes_finite_element_1();
       break;
-    case 2:
+    }
+    case 2: {
       return 0;
       break;
+    }
     }
     
     return 0;
@@ -4961,15 +5189,18 @@ public:
   {
     switch (i)
     {
-    case 0:
+    case 0: {
       return new stokes_dof_map_3();
       break;
-    case 1:
-      return new stokes_dof_map_3();
+    }
+    case 1: {
+      return new stokes_dof_map_1();
       break;
-    case 2:
+    }
+    case 2: {
       return 0;
       break;
+    }
     }
     
     return 0;
@@ -4980,12 +5211,14 @@ public:
   {
     switch (i)
     {
-    case 0:
+    case 0: {
       return new stokes_cell_integral_1_0();
       break;
-    case 1:
+    }
+    case 1: {
       return 0;
       break;
+    }
     }
     
     return 0;

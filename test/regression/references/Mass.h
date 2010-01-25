@@ -80,11 +80,9 @@ public:
     const double d00 = J_11*J_22 - J_12*J_21;
     const double d01 = J_12*J_20 - J_10*J_22;
     const double d02 = J_10*J_21 - J_11*J_20;
-    
     const double d10 = J_02*J_21 - J_01*J_22;
     const double d11 = J_00*J_22 - J_02*J_20;
     const double d12 = J_01*J_20 - J_00*J_21;
-    
     const double d20 = J_01*J_12 - J_02*J_11;
     const double d21 = J_02*J_10 - J_00*J_12;
     const double d22 = J_00*J_11 - J_01*J_10;
@@ -93,6 +91,15 @@ public:
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
     
     // Compute inverse of Jacobian
+    // const double Jinv_00 = d00 / detJ;
+    // const double Jinv_01 = d10 / detJ;
+    // const double Jinv_02 = d20 / detJ;
+    // const double Jinv_10 = d01 / detJ;
+    // const double Jinv_11 = d11 / detJ;
+    // const double Jinv_12 = d21 / detJ;
+    // const double Jinv_20 = d02 / detJ;
+    // const double Jinv_21 = d12 / detJ;
+    // const double Jinv_22 = d22 / detJ;
     
     // Compute constants
     const double C0 = element_coordinates[3][0] + element_coordinates[2][0] \
@@ -114,44 +121,43 @@ public:
     *values = 0;
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
-    
     // Array of basisvalues
     double basisvalues[20] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
     
     // Declare helper variables
-    unsigned int idx1 = 0;
-    unsigned int idx2 = 0;
-    unsigned int idx3 = 0;
-    double n0 = 0;
-    double n1 = 0;
-    double n2 = 0;
-    double f1 = 0.5*(2 + y + z + 2*x);
-    double f2 = 0.25*(y + z)*(y + z);
-    double f3 = 0.5*(1 + z + 2*y);
-    double f4 = 0.5*(1 - z);
-    double f5 = f4*f4;
+    unsigned int rr = 0;
+    unsigned int ss = 0;
+    unsigned int tt = 0;
+    double tmp5 = 0;
+    double tmp6 = 0;
+    double tmp7 = 0;
+    double tmp0 = 0.5*(2 + y + z + 2*x);
+    double tmp1 = 0.25*(y + z)*(y + z);
+    double tmp2 = 0.5*(1 + z + 2*y);
+    double tmp3 = 0.5*(1 - z);
+    double tmp4 = tmp3*tmp3;
     
     // Compute basisvalues
     basisvalues[0] = 1;
-    basisvalues[1] = f1;
+    basisvalues[1] = tmp0;
     for (unsigned int r = 1; r < 3; r++)
     {
-      idx1 = (1 + r)*(2 + r)*(3 + r)/6;
-      idx2 = r*(1 + r)*(2 + r)/6;
-      idx3 = (r-1)*r*(1 + r)/6;
-      basisvalues[idx1] = (basisvalues[idx2]*f1*(1 + 2*r)/(1 + r) - basisvalues[idx3]*f2*r/(1 + r));
+      rr = (1 + r)*(2 + r)*(3 + r)/6;
+      ss = r*(1 + r)*(2 + r)/6;
+      tt = (r-1)*r*(1 + r)/6;
+      basisvalues[rr] = (basisvalues[ss]*tmp0*(1 + 2*r)/(1 + r) - basisvalues[tt]*tmp1*r/(1 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 2; r++)
     {
       for (unsigned int s = 1; s < (3 - r); s++)
       {
-        idx1 = ((1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
-        idx2 = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
-        idx3 = ((r + s-1)*(r + s)*(1 + r + s)/6 + (s-1)*s*s/2);
-        n0 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
-        n1 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-        n2 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-        basisvalues[idx1] = (basisvalues[idx2]*(f3*n0 + f4*n1) - basisvalues[idx3]*f5*n2);
+        rr = ((1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
+        ss = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
+        tt = ((r + s-1)*(r + s)*(1 + r + s)/6 + (s-1)*s*s/2);
+        tmp5 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
+        tmp6 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        tmp7 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
       }// end loop over 's'
     }// end loop over 'r'
     for (unsigned int r = 0; r < 2; r++)
@@ -160,29 +166,29 @@ public:
       {
         for (unsigned int t = 1; t < (3 - r - s); t++)
         {
-          idx1 = (1 + t + (1 + r + s + t)*(2 + r + s + t)*(3 + r + s + t)/6 + (1 + s + t)*(2 + s + t)*(2 + s + t)/2);
-          idx2 = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
-          idx3 = (t + (r + s + t-1)*(r + s + t)*(1 + r + s + t)/6 + (s + t-1)*(s + t)*(s + t)/2-1);
-          n0 = (1 + 2*r + 2*s + 2*t)*(2 + 2*r + 2*s + 2*t)/(2*(1 + t + 2*r + 2*s)*(1 + t));
-          n1 = (1 + 2*r + 2*s + 2*t)*(4*r*r + 4*s*s + 8*r*s)/(2*(1 + t + 2*r + 2*s)*(1 + t)*(2*r + 2*s + 2*t));
-          n2 = (2 + 2*r + 2*s + 2*t)*(t + 2*r + 2*s)*t/((1 + t + 2*r + 2*s)*(1 + t)*(2*r + 2*s + 2*t));
-          basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*z) - basisvalues[idx3]*n2);
+          rr = (1 + t + (1 + r + s + t)*(2 + r + s + t)*(3 + r + s + t)/6 + (1 + s + t)*(2 + s + t)*(2 + s + t)/2);
+          ss = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
+          tt = (t + (r + s + t-1)*(r + s + t)*(1 + r + s + t)/6 + (s + t-1)*(s + t)*(s + t)/2-1);
+          tmp5 = (1 + 2*r + 2*s + 2*t)*(2 + 2*r + 2*s + 2*t)/(2*(1 + t + 2*r + 2*s)*(1 + t));
+          tmp6 = (1 + 2*r + 2*s + 2*t)*(4*r*r + 4*s*s + 8*r*s)/(2*(1 + t + 2*r + 2*s)*(1 + t)*(2*r + 2*s + 2*t));
+          tmp7 = (2 + 2*r + 2*s + 2*t)*(t + 2*r + 2*s)*t/((1 + t + 2*r + 2*s)*(1 + t)*(2*r + 2*s + 2*t));
+          basisvalues[rr] = (basisvalues[ss]*(tmp6 + tmp5*z) - basisvalues[tt]*tmp7);
         }// end loop over 't'
       }// end loop over 's'
     }// end loop over 'r'
     for (unsigned int r = 0; r < 3; r++)
     {
-      idx1 = (2*1 + (1 + r)*(2 + r)*(3 + r)/6);
-      idx2 = r*(1 + r)*(2 + r)/6;
-      basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y) + (2 + z + 3*y)/2);
+      rr = (2*1 + (1 + r)*(2 + r)*(3 + r)/6);
+      ss = r*(1 + r)*(2 + r)/6;
+      basisvalues[rr] = basisvalues[ss]*(r*(1 + y) + (2 + z + 3*y)/2);
     }// end loop over 'r'
     for (unsigned int r = 0; r < 3; r++)
     {
       for (unsigned int s = 0; s < (3 - r); s++)
       {
-        idx1 = (1 + (1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
-        idx2 = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
-        basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s));
+        rr = (1 + (1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
+        ss = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
+        basisvalues[rr] = basisvalues[ss]*(1 + r + s + z*(2 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
     for (unsigned int r = 0; r < 4; r++)
@@ -191,8 +197,8 @@ public:
       {
         for (unsigned int t = 0; t < (4 - r - s); t++)
         {
-          idx1 = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
-          basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s)*(1.5 + r + s + t));
+          rr = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s)*(1.5 + r + s + t));
         }// end loop over 't'
       }// end loop over 's'
     }// end loop over 'r'
@@ -221,10 +227,10 @@ public:
     {0.259807621135332, 0, 0, -0.143747227124986, -0.10978875820671, 0, 0, -0.122747563257746, 0, 0.0425210032135381, 0, -0.095831484749991, 0.0138320833793122, 0, 0, 0, 0.0428571428571428, 0.0154647393532936, 0, -0.00535714285714285}};
     
     // Compute value(s).
-    for (unsigned int j = 0; j < 20; j++)
+    for (unsigned int r = 0; r < 20; r++)
     {
-      *values += coefficients0[dof][j]*basisvalues[j];
-    }// end loop over 'j'
+      *values += coefficients0[dof][r]*basisvalues[r];
+    }// end loop over 'r'
   }
 
   /// Evaluate all basis functions at given point in cell
@@ -268,11 +274,9 @@ public:
     const double d00 = J_11*J_22 - J_12*J_21;
     const double d01 = J_12*J_20 - J_10*J_22;
     const double d02 = J_10*J_21 - J_11*J_20;
-    
     const double d10 = J_02*J_21 - J_01*J_22;
     const double d11 = J_00*J_22 - J_02*J_20;
     const double d12 = J_01*J_20 - J_00*J_21;
-    
     const double d20 = J_01*J_12 - J_02*J_11;
     const double d21 = J_02*J_10 - J_00*J_12;
     const double d22 = J_00*J_11 - J_01*J_10;
@@ -281,6 +285,15 @@ public:
     double detJ = J_00*d00 + J_10*d10 + J_20*d20;
     
     // Compute inverse of Jacobian
+    // const double Jinv_00 = d00 / detJ;
+    // const double Jinv_01 = d10 / detJ;
+    // const double Jinv_02 = d20 / detJ;
+    // const double Jinv_10 = d01 / detJ;
+    // const double Jinv_11 = d11 / detJ;
+    // const double Jinv_12 = d21 / detJ;
+    // const double Jinv_20 = d02 / detJ;
+    // const double Jinv_21 = d12 / detJ;
+    // const double Jinv_22 = d22 / detJ;
     
     // Compute constants
     const double C0 = element_coordinates[3][0] + element_coordinates[2][0] \
@@ -300,7 +313,8 @@ public:
     z = (2.0*d02*x + 2.0*d12*y + 2.0*d22*z - d02*C0 - d12*C1 - d22*C2) / detJ;
     
     // Compute number of derivatives.
-    unsigned int num_derivatives = 1;
+    unsigned int  num_derivatives = 1;
+    
     for (unsigned int r = 0; r < n; r++)
     {
       num_derivatives *= 3;
@@ -365,44 +379,43 @@ public:
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
-    
     // Array of basisvalues
     double basisvalues[20] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
     
     // Declare helper variables
-    unsigned int idx1 = 0;
-    unsigned int idx2 = 0;
-    unsigned int idx3 = 0;
-    double n0 = 0;
-    double n1 = 0;
-    double n2 = 0;
-    double f1 = 0.5*(2 + y + z + 2*x);
-    double f2 = 0.25*(y + z)*(y + z);
-    double f3 = 0.5*(1 + z + 2*y);
-    double f4 = 0.5*(1 - z);
-    double f5 = f4*f4;
+    unsigned int rr = 0;
+    unsigned int ss = 0;
+    unsigned int tt = 0;
+    double tmp5 = 0;
+    double tmp6 = 0;
+    double tmp7 = 0;
+    double tmp0 = 0.5*(2 + y + z + 2*x);
+    double tmp1 = 0.25*(y + z)*(y + z);
+    double tmp2 = 0.5*(1 + z + 2*y);
+    double tmp3 = 0.5*(1 - z);
+    double tmp4 = tmp3*tmp3;
     
     // Compute basisvalues
     basisvalues[0] = 1;
-    basisvalues[1] = f1;
+    basisvalues[1] = tmp0;
     for (unsigned int r = 1; r < 3; r++)
     {
-      idx1 = (1 + r)*(2 + r)*(3 + r)/6;
-      idx2 = r*(1 + r)*(2 + r)/6;
-      idx3 = (r-1)*r*(1 + r)/6;
-      basisvalues[idx1] = (basisvalues[idx2]*f1*(1 + 2*r)/(1 + r) - basisvalues[idx3]*f2*r/(1 + r));
+      rr = (1 + r)*(2 + r)*(3 + r)/6;
+      ss = r*(1 + r)*(2 + r)/6;
+      tt = (r-1)*r*(1 + r)/6;
+      basisvalues[rr] = (basisvalues[ss]*tmp0*(1 + 2*r)/(1 + r) - basisvalues[tt]*tmp1*r/(1 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 2; r++)
     {
       for (unsigned int s = 1; s < (3 - r); s++)
       {
-        idx1 = ((1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
-        idx2 = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
-        idx3 = ((r + s-1)*(r + s)*(1 + r + s)/6 + (s-1)*s*s/2);
-        n0 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
-        n1 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-        n2 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
-        basisvalues[idx1] = (basisvalues[idx2]*(f3*n0 + f4*n1) - basisvalues[idx3]*f5*n2);
+        rr = ((1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
+        ss = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
+        tt = ((r + s-1)*(r + s)*(1 + r + s)/6 + (s-1)*s*s/2);
+        tmp5 = (2 + 2*r + 2*s)*(3 + 2*r + 2*s)/(2*(1 + s)*(2 + s + 2*r));
+        tmp6 = (1 + 4*r*r + 4*r)*(2 + 2*r + 2*s)/(2*(1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        tmp7 = (1 + s + 2*r)*(3 + 2*r + 2*s)*s/((1 + 2*r + 2*s)*(1 + s)*(2 + s + 2*r));
+        basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
       }// end loop over 's'
     }// end loop over 'r'
     for (unsigned int r = 0; r < 2; r++)
@@ -411,29 +424,29 @@ public:
       {
         for (unsigned int t = 1; t < (3 - r - s); t++)
         {
-          idx1 = (1 + t + (1 + r + s + t)*(2 + r + s + t)*(3 + r + s + t)/6 + (1 + s + t)*(2 + s + t)*(2 + s + t)/2);
-          idx2 = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
-          idx3 = (t + (r + s + t-1)*(r + s + t)*(1 + r + s + t)/6 + (s + t-1)*(s + t)*(s + t)/2-1);
-          n0 = (1 + 2*r + 2*s + 2*t)*(2 + 2*r + 2*s + 2*t)/(2*(1 + t + 2*r + 2*s)*(1 + t));
-          n1 = (1 + 2*r + 2*s + 2*t)*(4*r*r + 4*s*s + 8*r*s)/(2*(1 + t + 2*r + 2*s)*(1 + t)*(2*r + 2*s + 2*t));
-          n2 = (2 + 2*r + 2*s + 2*t)*(t + 2*r + 2*s)*t/((1 + t + 2*r + 2*s)*(1 + t)*(2*r + 2*s + 2*t));
-          basisvalues[idx1] = (basisvalues[idx2]*(n1 + n0*z) - basisvalues[idx3]*n2);
+          rr = (1 + t + (1 + r + s + t)*(2 + r + s + t)*(3 + r + s + t)/6 + (1 + s + t)*(2 + s + t)*(2 + s + t)/2);
+          ss = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
+          tt = (t + (r + s + t-1)*(r + s + t)*(1 + r + s + t)/6 + (s + t-1)*(s + t)*(s + t)/2-1);
+          tmp5 = (1 + 2*r + 2*s + 2*t)*(2 + 2*r + 2*s + 2*t)/(2*(1 + t + 2*r + 2*s)*(1 + t));
+          tmp6 = (1 + 2*r + 2*s + 2*t)*(4*r*r + 4*s*s + 8*r*s)/(2*(1 + t + 2*r + 2*s)*(1 + t)*(2*r + 2*s + 2*t));
+          tmp7 = (2 + 2*r + 2*s + 2*t)*(t + 2*r + 2*s)*t/((1 + t + 2*r + 2*s)*(1 + t)*(2*r + 2*s + 2*t));
+          basisvalues[rr] = (basisvalues[ss]*(tmp6 + tmp5*z) - basisvalues[tt]*tmp7);
         }// end loop over 't'
       }// end loop over 's'
     }// end loop over 'r'
     for (unsigned int r = 0; r < 3; r++)
     {
-      idx1 = (2*1 + (1 + r)*(2 + r)*(3 + r)/6);
-      idx2 = r*(1 + r)*(2 + r)/6;
-      basisvalues[idx1] = basisvalues[idx2]*(r*(1 + y) + (2 + z + 3*y)/2);
+      rr = (2*1 + (1 + r)*(2 + r)*(3 + r)/6);
+      ss = r*(1 + r)*(2 + r)/6;
+      basisvalues[rr] = basisvalues[ss]*(r*(1 + y) + (2 + z + 3*y)/2);
     }// end loop over 'r'
     for (unsigned int r = 0; r < 3; r++)
     {
       for (unsigned int s = 0; s < (3 - r); s++)
       {
-        idx1 = (1 + (1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
-        idx2 = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
-        basisvalues[idx1] = basisvalues[idx2]*(1 + r + s + z*(2 + r + s));
+        rr = (1 + (1 + r + s)*(2 + r + s)*(3 + r + s)/6 + (1 + s)*(2 + s)*(2 + s)/2);
+        ss = ((1 + r + s)*(r + s)*(2 + r + s)/6 + s*(1 + s)*(1 + s)/2);
+        basisvalues[rr] = basisvalues[ss]*(1 + r + s + z*(2 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
     for (unsigned int r = 0; r < 4; r++)
@@ -442,8 +455,8 @@ public:
       {
         for (unsigned int t = 0; t < (4 - r - s); t++)
         {
-          idx1 = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
-          basisvalues[idx1] *= std::sqrt((0.5 + r)*(1 + r + s)*(1.5 + r + s + t));
+          rr = (t + (1 + r + s + t)*(r + s + t)*(2 + r + s + t)/6 + (1 + s + t)*(s + t)*(1 + s + t)/2);
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1 + r + s)*(1.5 + r + s + t));
         }// end loop over 't'
       }// end loop over 's'
     }// end loop over 'r'
@@ -601,8 +614,11 @@ public:
         for (unsigned int u = 0; u < 20; u++)
         {
           dmats[t][u] = 0;
-          if(t == u)
-            dmats[t][u] = 1;
+          if (t == u)
+          {
+          dmats[t][u] = 1;
+          }
+          
         }// end loop over 'u'
       }// end loop over 't'
       
@@ -620,45 +636,48 @@ public:
         }// end loop over 't'
         
         // Update dmats using an inner product.
-        if(s == 0)
+        if (s == 0)
         {
-          for (unsigned int t = 0; t < 20; t++)
-          {
-            for (unsigned int u = 0; u < 20; u++)
-            {
-                for (unsigned int tu = 0; tu < 20; tu++)
-                {
-                    dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
-                }// end loop over 'tu'
-            }// end loop over 'u'
-          }// end loop over 't'
-        }
-        if(s == 1)
+        for (unsigned int t = 0; t < 20; t++)
         {
-          for (unsigned int t = 0; t < 20; t++)
+          for (unsigned int u = 0; u < 20; u++)
           {
-            for (unsigned int u = 0; u < 20; u++)
+            for (unsigned int tu = 0; tu < 20; tu++)
             {
-                for (unsigned int tu = 0; tu < 20; tu++)
-                {
-                    dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
-                }// end loop over 'tu'
-            }// end loop over 'u'
-          }// end loop over 't'
+              dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
+            }// end loop over 'tu'
+          }// end loop over 'u'
+        }// end loop over 't'
         }
-        if(s == 2)
+        
+        if (s == 1)
         {
-          for (unsigned int t = 0; t < 20; t++)
+        for (unsigned int t = 0; t < 20; t++)
+        {
+          for (unsigned int u = 0; u < 20; u++)
           {
-            for (unsigned int u = 0; u < 20; u++)
+            for (unsigned int tu = 0; tu < 20; tu++)
             {
-                for (unsigned int tu = 0; tu < 20; tu++)
-                {
-                    dmats[t][u] += dmats2[t][tu]*dmats_old[tu][u];
-                }// end loop over 'tu'
-            }// end loop over 'u'
-          }// end loop over 't'
+              dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
+            }// end loop over 'tu'
+          }// end loop over 'u'
+        }// end loop over 't'
         }
+        
+        if (s == 2)
+        {
+        for (unsigned int t = 0; t < 20; t++)
+        {
+          for (unsigned int u = 0; u < 20; u++)
+          {
+            for (unsigned int tu = 0; tu < 20; tu++)
+            {
+              dmats[t][u] += dmats2[t][tu]*dmats_old[tu][u];
+            }// end loop over 'tu'
+          }// end loop over 'u'
+        }// end loop over 't'
+        }
+        
       }// end loop over 's'
       for (unsigned int s = 0; s < 20; s++)
       {
@@ -677,16 +696,16 @@ public:
         values[row] += transform[row][col]*derivatives[col];
       }
     }
+    
     // Delete pointer to array of derivatives on FIAT element
     delete [] derivatives;
     
     // Delete pointer to array of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      delete [] combinations[row];
-      delete [] transform[row];
-    }
-    
+      delete [] combinations[r];
+      delete [] transform[r];
+    }// end loop over 'r'
     delete [] combinations;
     delete [] transform;
   }
@@ -698,7 +717,8 @@ public:
                                               const ufc::cell& c) const
   {
     // Compute number of derivatives.
-    unsigned int num_derivatives = 1;
+    unsigned int  num_derivatives = 1;
+    
     for (unsigned int r = 0; r < n; r++)
     {
       num_derivatives *= 3;
@@ -739,146 +759,166 @@ public:
     const double * const * x = c.coordinates;
     switch (i)
     {
-    case 0:
+    case 0: {
       y[0] = x[0][0];
       y[1] = x[0][1];
       y[2] = x[0][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 1:
+    }
+    case 1: {
       y[0] = x[1][0];
       y[1] = x[1][1];
       y[2] = x[1][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 2:
+    }
+    case 2: {
       y[0] = x[2][0];
       y[1] = x[2][1];
       y[2] = x[2][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 3:
+    }
+    case 3: {
       y[0] = x[3][0];
       y[1] = x[3][1];
       y[2] = x[3][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 4:
+    }
+    case 4: {
       y[0] = 0.666666666667*x[2][0] + 0.333333333333*x[3][0];
       y[1] = 0.666666666667*x[2][1] + 0.333333333333*x[3][1];
       y[2] = 0.666666666667*x[2][2] + 0.333333333333*x[3][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 5:
+    }
+    case 5: {
       y[0] = 0.333333333333*x[2][0] + 0.666666666667*x[3][0];
       y[1] = 0.333333333333*x[2][1] + 0.666666666667*x[3][1];
       y[2] = 0.333333333333*x[2][2] + 0.666666666667*x[3][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 6:
+    }
+    case 6: {
       y[0] = 0.666666666667*x[1][0] + 0.333333333333*x[3][0];
       y[1] = 0.666666666667*x[1][1] + 0.333333333333*x[3][1];
       y[2] = 0.666666666667*x[1][2] + 0.333333333333*x[3][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 7:
+    }
+    case 7: {
       y[0] = 0.333333333333*x[1][0] + 0.666666666667*x[3][0];
       y[1] = 0.333333333333*x[1][1] + 0.666666666667*x[3][1];
       y[2] = 0.333333333333*x[1][2] + 0.666666666667*x[3][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 8:
+    }
+    case 8: {
       y[0] = 0.666666666667*x[1][0] + 0.333333333333*x[2][0];
       y[1] = 0.666666666667*x[1][1] + 0.333333333333*x[2][1];
       y[2] = 0.666666666667*x[1][2] + 0.333333333333*x[2][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 9:
+    }
+    case 9: {
       y[0] = 0.333333333333*x[1][0] + 0.666666666667*x[2][0];
       y[1] = 0.333333333333*x[1][1] + 0.666666666667*x[2][1];
       y[2] = 0.333333333333*x[1][2] + 0.666666666667*x[2][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 10:
+    }
+    case 10: {
       y[0] = 0.666666666667*x[0][0] + 0.333333333333*x[3][0];
       y[1] = 0.666666666667*x[0][1] + 0.333333333333*x[3][1];
       y[2] = 0.666666666667*x[0][2] + 0.333333333333*x[3][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 11:
+    }
+    case 11: {
       y[0] = 0.333333333333*x[0][0] + 0.666666666667*x[3][0];
       y[1] = 0.333333333333*x[0][1] + 0.666666666667*x[3][1];
       y[2] = 0.333333333333*x[0][2] + 0.666666666667*x[3][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 12:
+    }
+    case 12: {
       y[0] = 0.666666666667*x[0][0] + 0.333333333333*x[2][0];
       y[1] = 0.666666666667*x[0][1] + 0.333333333333*x[2][1];
       y[2] = 0.666666666667*x[0][2] + 0.333333333333*x[2][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 13:
+    }
+    case 13: {
       y[0] = 0.333333333333*x[0][0] + 0.666666666667*x[2][0];
       y[1] = 0.333333333333*x[0][1] + 0.666666666667*x[2][1];
       y[2] = 0.333333333333*x[0][2] + 0.666666666667*x[2][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 14:
+    }
+    case 14: {
       y[0] = 0.666666666667*x[0][0] + 0.333333333333*x[1][0];
       y[1] = 0.666666666667*x[0][1] + 0.333333333333*x[1][1];
       y[2] = 0.666666666667*x[0][2] + 0.333333333333*x[1][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 15:
+    }
+    case 15: {
       y[0] = 0.333333333333*x[0][0] + 0.666666666667*x[1][0];
       y[1] = 0.333333333333*x[0][1] + 0.666666666667*x[1][1];
       y[2] = 0.333333333333*x[0][2] + 0.666666666667*x[1][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 16:
+    }
+    case 16: {
       y[0] = 0.333333333333*x[1][0] + 0.333333333333*x[2][0] + 0.333333333333*x[3][0];
       y[1] = 0.333333333333*x[1][1] + 0.333333333333*x[2][1] + 0.333333333333*x[3][1];
       y[2] = 0.333333333333*x[1][2] + 0.333333333333*x[2][2] + 0.333333333333*x[3][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 17:
+    }
+    case 17: {
       y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[2][0] + 0.333333333333*x[3][0];
       y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[2][1] + 0.333333333333*x[3][1];
       y[2] = 0.333333333333*x[0][2] + 0.333333333333*x[2][2] + 0.333333333333*x[3][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 18:
+    }
+    case 18: {
       y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[3][0];
       y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[3][1];
       y[2] = 0.333333333333*x[0][2] + 0.333333333333*x[1][2] + 0.333333333333*x[3][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
-    case 19:
+    }
+    case 19: {
       y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
       y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
       y[2] = 0.333333333333*x[0][2] + 0.333333333333*x[1][2] + 0.333333333333*x[2][2];
       f.evaluate(vals, y, c);
       return vals[0];
       break;
+    }
     }
     
     return 0.0;
@@ -1058,18 +1098,22 @@ public:
   {
     switch (d)
     {
-    case 0:
+    case 0: {
       return true;
       break;
-    case 1:
+    }
+    case 1: {
       return true;
       break;
-    case 2:
+    }
+    case 2: {
       return true;
       break;
-    case 3:
+    }
+    case 3: {
       return false;
       break;
+    }
     }
     
     return false;
@@ -1130,18 +1174,22 @@ public:
   {
     switch (d)
     {
-    case 0:
+    case 0: {
       return 1;
       break;
-    case 1:
+    }
+    case 1: {
       return 2;
       break;
-    case 2:
+    }
+    case 2: {
       return 1;
       break;
-    case 3:
+    }
+    case 3: {
       return 0;
       break;
+    }
     }
     
     return 0;
@@ -1185,7 +1233,7 @@ public:
   {
     switch (facet)
     {
-    case 0:
+    case 0: {
       dofs[0] = 1;
       dofs[1] = 2;
       dofs[2] = 3;
@@ -1197,7 +1245,8 @@ public:
       dofs[8] = 9;
       dofs[9] = 16;
       break;
-    case 1:
+    }
+    case 1: {
       dofs[0] = 0;
       dofs[1] = 2;
       dofs[2] = 3;
@@ -1209,7 +1258,8 @@ public:
       dofs[8] = 13;
       dofs[9] = 17;
       break;
-    case 2:
+    }
+    case 2: {
       dofs[0] = 0;
       dofs[1] = 1;
       dofs[2] = 3;
@@ -1221,7 +1271,8 @@ public:
       dofs[8] = 15;
       dofs[9] = 18;
       break;
-    case 3:
+    }
+    case 3: {
       dofs[0] = 0;
       dofs[1] = 1;
       dofs[2] = 2;
@@ -1234,6 +1285,7 @@ public:
       dofs[9] = 19;
       break;
     }
+    }
     
   }
 
@@ -1241,93 +1293,115 @@ public:
   virtual void tabulate_entity_dofs(unsigned int* dofs,
                                     unsigned int d, unsigned int i) const
   {
-    if (d > 3) {
+    if (d > 3)
+    {
     throw std::runtime_error("d is larger than dimension (3)");
     }
     
     switch (d)
     {
-    case 0:
-      if (i > 3) {
+    case 0: {
+      if (i > 3)
+      {
       throw std::runtime_error("i is larger than number of entities (3)");
       }
       
       switch (i)
       {
-      case 0:
+      case 0: {
         dofs[0] = 0;
         break;
-      case 1:
+      }
+      case 1: {
         dofs[0] = 1;
         break;
-      case 2:
+      }
+      case 2: {
         dofs[0] = 2;
         break;
-      case 3:
+      }
+      case 3: {
         dofs[0] = 3;
         break;
       }
+      }
       
       break;
-    case 1:
-      if (i > 5) {
+    }
+    case 1: {
+      if (i > 5)
+      {
       throw std::runtime_error("i is larger than number of entities (5)");
       }
       
       switch (i)
       {
-      case 0:
+      case 0: {
         dofs[0] = 4;
         dofs[1] = 5;
         break;
-      case 1:
+      }
+      case 1: {
         dofs[0] = 6;
         dofs[1] = 7;
         break;
-      case 2:
+      }
+      case 2: {
         dofs[0] = 8;
         dofs[1] = 9;
         break;
-      case 3:
+      }
+      case 3: {
         dofs[0] = 10;
         dofs[1] = 11;
         break;
-      case 4:
+      }
+      case 4: {
         dofs[0] = 12;
         dofs[1] = 13;
         break;
-      case 5:
+      }
+      case 5: {
         dofs[0] = 14;
         dofs[1] = 15;
         break;
       }
+      }
       
       break;
-    case 2:
-      if (i > 3) {
+    }
+    case 2: {
+      if (i > 3)
+      {
       throw std::runtime_error("i is larger than number of entities (3)");
       }
       
       switch (i)
       {
-      case 0:
+      case 0: {
         dofs[0] = 16;
         break;
-      case 1:
+      }
+      case 1: {
         dofs[0] = 17;
         break;
-      case 2:
+      }
+      case 2: {
         dofs[0] = 18;
         break;
-      case 3:
+      }
+      case 3: {
         dofs[0] = 19;
         break;
       }
+      }
       
       break;
-    case 3:
+    }
+    case 3: {
       
       break;
+    }
     }
     
   }
@@ -1460,18 +1534,31 @@ public:
     
     // Compute sub determinants
     const double d_00 = J_11*J_22 - J_12*J_21;
-    
+    // const double d_01 = J_12*J_20 - J_10*J_22;
+    // const double d_02 = J_10*J_21 - J_11*J_20;
     const double d_10 = J_02*J_21 - J_01*J_22;
-    
+    // const double d_11 = J_00*J_22 - J_02*J_20;
+    // const double d_12 = J_01*J_20 - J_00*J_21;
     const double d_20 = J_01*J_12 - J_02*J_11;
+    // const double d_21 = J_02*J_10 - J_00*J_12;
+    // const double d_22 = J_00*J_11 - J_01*J_10;
     
     // Compute determinant of Jacobian
-    double detJ_ = J_00*d_00 + J_10*d_10 + J_20*d_20;
+    double detJ = J_00*d_00 + J_10*d_10 + J_20*d_20;
     
     // Compute inverse of Jacobian
+    // const double K_00 = d_00 / detJ;
+    // const double K_01 = d_10 / detJ;
+    // const double K_02 = d_20 / detJ;
+    // const double K_10 = d_01 / detJ;
+    // const double K_11 = d_11 / detJ;
+    // const double K_12 = d_21 / detJ;
+    // const double K_20 = d_02 / detJ;
+    // const double K_21 = d_12 / detJ;
+    // const double K_22 = d_22 / detJ;
     
     // Set scale factor
-    const double det = std::abs(detJ_);
+    const double det = std::abs(detJ);
     
     // Compute geometry tensor
     const double G0_ = det;
@@ -1953,15 +2040,18 @@ public:
   {
     switch (i)
     {
-    case 0:
+    case 0: {
       return new mass_finite_element_0();
       break;
-    case 1:
+    }
+    case 1: {
       return new mass_finite_element_0();
       break;
-    case 2:
+    }
+    case 2: {
       return 0;
       break;
+    }
     }
     
     return 0;
@@ -1972,15 +2062,18 @@ public:
   {
     switch (i)
     {
-    case 0:
+    case 0: {
       return new mass_dof_map_0();
       break;
-    case 1:
+    }
+    case 1: {
       return new mass_dof_map_0();
       break;
-    case 2:
+    }
+    case 2: {
       return 0;
       break;
+    }
     }
     
     return 0;
@@ -1991,12 +2084,14 @@ public:
   {
     switch (i)
     {
-    case 0:
+    case 0: {
       return new mass_cell_integral_0_0();
       break;
-    case 1:
+    }
+    case 1: {
       return 0;
       break;
+    }
     }
     
     return 0;
