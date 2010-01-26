@@ -1,0 +1,623 @@
+
+Testing form
+------------
+0_num_coefficients = 0
+1_num_cell_integrals = 0
+2_num_exterior_facet_integrals = 1
+3_num_interior_facet_integrals = 0
+
+Testing finite_element
+----------------------
+4_cell_shape = 1
+5_space_dimension = 6
+6_value_rank = 1
+7_value_dimension_0 = 2
+8_evaluate_basis:_0 = 1.451965066 0
+9_evaluate_basis:_1 = 2.056768559 0
+10_evaluate_basis:_2 = -2.508733624 0
+11_evaluate_basis:_3 = 0 1.451965066
+12_evaluate_basis:_4 = 0 2.056768559
+13_evaluate_basis:_5 = 0 -2.508733624
+14_evaluate_basis_all = 0 -2.508733624 0 0 0 0 0 0 0 0 0 0
+15_evaluate_basis_derivatives_0_0 = 1.451965066 0
+16_evaluate_basis_derivatives_0_1 = 0.1091703057 -2.292576419 0 0
+17_evaluate_basis_derivatives_0_2 = 0 0 0 0 0 0 0 0
+18_evaluate_basis_derivatives_1_0 = 2.056768559 0
+19_evaluate_basis_derivatives_1_1 = -2.401746725 0.4366812227 0 0
+20_evaluate_basis_derivatives_1_2 = 0 0 0 0 0 0 0 0
+21_evaluate_basis_derivatives_2_0 = -2.508733624 0
+22_evaluate_basis_derivatives_2_1 = 2.292576419 1.855895197 0 0
+23_evaluate_basis_derivatives_2_2 = 0 0 0 0 0 0 0 0
+24_evaluate_basis_derivatives_3_0 = 0 1.451965066
+25_evaluate_basis_derivatives_3_1 = 0 0 0.1091703057 -2.292576419
+26_evaluate_basis_derivatives_3_2 = 0 0 0 0 0 0 0 0
+27_evaluate_basis_derivatives_4_0 = 0 2.056768559
+28_evaluate_basis_derivatives_4_1 = 0 0 -2.401746725 0.4366812227
+29_evaluate_basis_derivatives_4_2 = 0 0 0 0 0 0 0 0
+30_evaluate_basis_derivatives_5_0 = 0 -2.508733624
+31_evaluate_basis_derivatives_5_1 = 0 0 2.292576419 1.855895197
+32_evaluate_basis_derivatives_5_2 = 0 0 0 0 0 0 0 0
+33_evaluate_basis_derivatives_all_0 = 0 0 0 0 0 0 0 0 0 0 0 0
+34_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+35_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+36_evaluate_dof_0 = 0.306
+37_evaluate_dof_1 = 0.4256
+38_evaluate_dof_2 = 0.7644
+39_evaluate_dof_3 = 1.224
+40_evaluate_dof_4 = 1.7024
+41_evaluate_dof_5 = 3.0576
+42_evaluate_dofs = 0 0 0 0 0 0
+43_interpolate_vertex_values = 0.306 1.224 0.4256 1.7024 0.7644 3.0576
+44_num_sub_elements = 2
+
+Testing finite_element
+----------------------
+45_cell_shape = 1
+46_space_dimension = 3
+47_value_rank = 0
+48_evaluate_basis:_0 = 1.451965066
+49_evaluate_basis:_1 = 2.056768559
+50_evaluate_basis:_2 = -2.508733624
+51_evaluate_basis_all = -2.508733624 0 0
+52_evaluate_basis_derivatives_0_0 = 1.451965066
+53_evaluate_basis_derivatives_0_1 = 0.1091703057 -2.292576419
+54_evaluate_basis_derivatives_0_2 = 0 0 0 0
+55_evaluate_basis_derivatives_1_0 = 2.056768559
+56_evaluate_basis_derivatives_1_1 = -2.401746725 0.4366812227
+57_evaluate_basis_derivatives_1_2 = 0 0 0 0
+58_evaluate_basis_derivatives_2_0 = -2.508733624
+59_evaluate_basis_derivatives_2_1 = 2.292576419 1.855895197
+60_evaluate_basis_derivatives_2_2 = 0 0 0 0
+61_evaluate_basis_derivatives_all_0 = 0 0 0
+62_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0
+63_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 4.168019423e+150 0 0 0
+64_evaluate_dof_0 = 0.306
+65_evaluate_dof_1 = 0.4256
+66_evaluate_dof_2 = 0.7644
+67_evaluate_dofs = 0 0 0
+68_interpolate_vertex_values = 0.306 0.4256 0.7644
+69_num_sub_elements = 0
+
+Testing finite_element
+----------------------
+70_cell_shape = 1
+71_space_dimension = 3
+72_value_rank = 0
+73_evaluate_basis:_0 = 1.451965066
+74_evaluate_basis:_1 = 2.056768559
+75_evaluate_basis:_2 = -2.508733624
+76_evaluate_basis_all = -2.508733624 0 0
+77_evaluate_basis_derivatives_0_0 = 1.451965066
+78_evaluate_basis_derivatives_0_1 = 0.1091703057 -2.292576419
+79_evaluate_basis_derivatives_0_2 = 0 0 0 0
+80_evaluate_basis_derivatives_1_0 = 2.056768559
+81_evaluate_basis_derivatives_1_1 = -2.401746725 0.4366812227
+82_evaluate_basis_derivatives_1_2 = 0 0 0 0
+83_evaluate_basis_derivatives_2_0 = -2.508733624
+84_evaluate_basis_derivatives_2_1 = 2.292576419 1.855895197
+85_evaluate_basis_derivatives_2_2 = 0 0 0 0
+86_evaluate_basis_derivatives_all_0 = 0 0 0
+87_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0
+88_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 4.168019423e+150 0 0 0
+89_evaluate_dof_0 = 0.306
+90_evaluate_dof_1 = 0.4256
+91_evaluate_dof_2 = 0.7644
+92_evaluate_dofs = 0 0 0
+93_interpolate_vertex_values = 0.306 0.4256 0.7644
+94_num_sub_elements = 0
+
+Testing finite_element
+----------------------
+95_cell_shape = 1
+96_space_dimension = 6
+97_value_rank = 1
+98_value_dimension_0 = 2
+99_evaluate_basis:_0 = 1.451965066 0
+100_evaluate_basis:_1 = 2.056768559 0
+101_evaluate_basis:_2 = -2.508733624 0
+102_evaluate_basis:_3 = 0 1.451965066
+103_evaluate_basis:_4 = 0 2.056768559
+104_evaluate_basis:_5 = 0 -2.508733624
+105_evaluate_basis_all = 0 -2.508733624 0 0 0 0 0 0 0 0 0 0
+106_evaluate_basis_derivatives_0_0 = 1.451965066 0
+107_evaluate_basis_derivatives_0_1 = 0.1091703057 -2.292576419 0 0
+108_evaluate_basis_derivatives_0_2 = 0 0 0 0 0 0 0 0
+109_evaluate_basis_derivatives_1_0 = 2.056768559 0
+110_evaluate_basis_derivatives_1_1 = -2.401746725 0.4366812227 0 0
+111_evaluate_basis_derivatives_1_2 = 0 0 0 0 0 0 0 0
+112_evaluate_basis_derivatives_2_0 = -2.508733624 0
+113_evaluate_basis_derivatives_2_1 = 2.292576419 1.855895197 0 0
+114_evaluate_basis_derivatives_2_2 = 0 0 0 0 0 0 0 0
+115_evaluate_basis_derivatives_3_0 = 0 1.451965066
+116_evaluate_basis_derivatives_3_1 = 0 0 0.1091703057 -2.292576419
+117_evaluate_basis_derivatives_3_2 = 0 0 0 0 0 0 0 0
+118_evaluate_basis_derivatives_4_0 = 0 2.056768559
+119_evaluate_basis_derivatives_4_1 = 0 0 -2.401746725 0.4366812227
+120_evaluate_basis_derivatives_4_2 = 0 0 0 0 0 0 0 0
+121_evaluate_basis_derivatives_5_0 = 0 -2.508733624
+122_evaluate_basis_derivatives_5_1 = 0 0 2.292576419 1.855895197
+123_evaluate_basis_derivatives_5_2 = 0 0 0 0 0 0 0 0
+124_evaluate_basis_derivatives_all_0 = 0 0 0 0 0 0 0 0 0 0 0 0
+125_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+126_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+127_evaluate_dof_0 = 0.306
+128_evaluate_dof_1 = 0.4256
+129_evaluate_dof_2 = 0.7644
+130_evaluate_dof_3 = 1.224
+131_evaluate_dof_4 = 1.7024
+132_evaluate_dof_5 = 3.0576
+133_evaluate_dofs = 0 0 0 0 0 0
+134_interpolate_vertex_values = 0.306 1.224 0.4256 1.7024 0.7644 3.0576
+135_num_sub_elements = 2
+
+Testing finite_element
+----------------------
+136_cell_shape = 1
+137_space_dimension = 3
+138_value_rank = 0
+139_evaluate_basis:_0 = 1.451965066
+140_evaluate_basis:_1 = 2.056768559
+141_evaluate_basis:_2 = -2.508733624
+142_evaluate_basis_all = -2.508733624 0 -5.506187906
+143_evaluate_basis_derivatives_0_0 = 1.451965066
+144_evaluate_basis_derivatives_0_1 = 0.1091703057 -2.292576419
+145_evaluate_basis_derivatives_0_2 = 0 0 0 0
+146_evaluate_basis_derivatives_1_0 = 2.056768559
+147_evaluate_basis_derivatives_1_1 = -2.401746725 0.4366812227
+148_evaluate_basis_derivatives_1_2 = 0 0 0 0
+149_evaluate_basis_derivatives_2_0 = -2.508733624
+150_evaluate_basis_derivatives_2_1 = 2.292576419 1.855895197
+151_evaluate_basis_derivatives_2_2 = 0 0 0 0
+152_evaluate_basis_derivatives_all_0 = 0 0 0
+153_evaluate_basis_derivatives_all_1 = 0 0 0 0 9.090567303e+199 0
+154_evaluate_basis_derivatives_all_2 = 0 0 0 0 9.090567303e+199 0 0 0 1.001125074 4.254781564 6.077470517e+247 0
+155_evaluate_dof_0 = 0.306
+156_evaluate_dof_1 = 0.4256
+157_evaluate_dof_2 = 0.7644
+158_evaluate_dofs = 0 0 0
+159_interpolate_vertex_values = 0.306 0.4256 0.7644
+160_num_sub_elements = 0
+
+Testing finite_element
+----------------------
+161_cell_shape = 1
+162_space_dimension = 3
+163_value_rank = 0
+164_evaluate_basis:_0 = 1.451965066
+165_evaluate_basis:_1 = 2.056768559
+166_evaluate_basis:_2 = -2.508733624
+167_evaluate_basis_all = -2.508733624 0 0
+168_evaluate_basis_derivatives_0_0 = 1.451965066
+169_evaluate_basis_derivatives_0_1 = 0.1091703057 -2.292576419
+170_evaluate_basis_derivatives_0_2 = 0 0 0 0
+171_evaluate_basis_derivatives_1_0 = 2.056768559
+172_evaluate_basis_derivatives_1_1 = -2.401746725 0.4366812227
+173_evaluate_basis_derivatives_1_2 = 0 0 0 0
+174_evaluate_basis_derivatives_2_0 = -2.508733624
+175_evaluate_basis_derivatives_2_1 = 2.292576419 1.855895197
+176_evaluate_basis_derivatives_2_2 = 0 0 0 0
+177_evaluate_basis_derivatives_all_0 = 0 0 0
+178_evaluate_basis_derivatives_all_1 = 0 0 0 0 9.090567303e+199 0
+179_evaluate_basis_derivatives_all_2 = 0 0 0 0 9.090567303e+199 0 0 0 1.001125074 4.254781564 6.077470517e+247 0
+180_evaluate_dof_0 = 0.306
+181_evaluate_dof_1 = 0.4256
+182_evaluate_dof_2 = 0.7644
+183_evaluate_dofs = 0 0 0
+184_interpolate_vertex_values = 0.306 0.4256 0.7644
+185_num_sub_elements = 0
+
+Testing dof_map
+---------------
+186_needs_mesh_entities_0 = 1
+187_needs_mesh_entities_1 = 0
+188_needs_mesh_entities_2 = 0
+189_init_mesh = 0
+190_init_cell = 0
+191_init_cell_finalize = 0
+192_global_dimension = 20002
+193_local_dimension = 6
+194_max_local_dimension = 6
+195_geometric_dimension = 2
+196_num_facet_dofs = 4
+197_num_entity_dofs_0 = 0
+198_num_entity_dofs_1 = 0
+199_num_entity_dofs_2 = 0
+200_tabulate_dofs = 0 0 0 10001 10001 10001
+201_tabulate_dofs_0 = 1 2 4 5
+202_tabulate_dofs_1 = 0 2 3 5
+203_tabulate_dofs_2 = 0 1 3 4
+204_tabulate_entity_dofs_0_0 =
+205_tabulate_entity_dofs_0_1 =
+206_tabulate_entity_dofs_0_2 =
+207_tabulate_entity_dofs_1_0 =
+208_tabulate_entity_dofs_1_1 =
+209_tabulate_entity_dofs_1_2 =
+210_tabulate_entity_dofs_2_0 =
+211_tabulate_coordinates_0 = 0.9 0.34
+212_tabulate_coordinates_1 = 0.56 0.76
+213_tabulate_coordinates_2 = 0.98 0.78
+214_tabulate_coordinates_3 = 0.9 0.34
+215_tabulate_coordinates_4 = 0.56 0.76
+216_tabulate_coordinates_5 = 0.98 0.78
+217_num_sub_dof_maps = 2
+
+Testing dof_map
+---------------
+218_needs_mesh_entities_0 = 1
+219_needs_mesh_entities_1 = 0
+220_needs_mesh_entities_2 = 0
+221_init_mesh = 0
+222_init_cell = 0
+223_init_cell_finalize = 0
+224_global_dimension = 10001
+225_local_dimension = 3
+226_max_local_dimension = 3
+227_geometric_dimension = 2
+228_num_facet_dofs = 2
+229_num_entity_dofs_0 = 0
+230_num_entity_dofs_1 = 0
+231_num_entity_dofs_2 = 0
+232_tabulate_dofs = 0 0 0
+233_tabulate_dofs_0 = 1 2
+234_tabulate_dofs_1 = 0 2
+235_tabulate_dofs_2 = 0 1
+236_tabulate_entity_dofs_0_0 =
+237_tabulate_entity_dofs_0_1 =
+238_tabulate_entity_dofs_0_2 =
+239_tabulate_entity_dofs_1_0 =
+240_tabulate_entity_dofs_1_1 =
+241_tabulate_entity_dofs_1_2 =
+242_tabulate_entity_dofs_2_0 =
+243_tabulate_coordinates_0 = 0.9 0.34
+244_tabulate_coordinates_1 = 0.56 0.76
+245_tabulate_coordinates_2 = 0.98 0.78
+246_num_sub_dof_maps = 0
+
+Testing dof_map
+---------------
+247_needs_mesh_entities_0 = 1
+248_needs_mesh_entities_1 = 0
+249_needs_mesh_entities_2 = 0
+250_init_mesh = 0
+251_init_cell = 0
+252_init_cell_finalize = 0
+253_global_dimension = 10001
+254_local_dimension = 3
+255_max_local_dimension = 3
+256_geometric_dimension = 2
+257_num_facet_dofs = 2
+258_num_entity_dofs_0 = 0
+259_num_entity_dofs_1 = 0
+260_num_entity_dofs_2 = 0
+261_tabulate_dofs = 0 0 0
+262_tabulate_dofs_0 = 1 2
+263_tabulate_dofs_1 = 0 2
+264_tabulate_dofs_2 = 0 1
+265_tabulate_entity_dofs_0_0 =
+266_tabulate_entity_dofs_0_1 =
+267_tabulate_entity_dofs_0_2 =
+268_tabulate_entity_dofs_1_0 =
+269_tabulate_entity_dofs_1_1 =
+270_tabulate_entity_dofs_1_2 =
+271_tabulate_entity_dofs_2_0 =
+272_tabulate_coordinates_0 = 0.9 0.34
+273_tabulate_coordinates_1 = 0.56 0.76
+274_tabulate_coordinates_2 = 0.98 0.78
+275_num_sub_dof_maps = 0
+
+Testing dof_map
+---------------
+276_needs_mesh_entities_0 = 1
+277_needs_mesh_entities_1 = 0
+278_needs_mesh_entities_2 = 0
+279_init_mesh = 0
+280_init_cell = 0
+281_init_cell_finalize = 0
+282_global_dimension = 20002
+283_local_dimension = 6
+284_max_local_dimension = 6
+285_geometric_dimension = 2
+286_num_facet_dofs = 4
+287_num_entity_dofs_0 = 0
+288_num_entity_dofs_1 = 0
+289_num_entity_dofs_2 = 0
+290_tabulate_dofs = 0 0 0 10001 10001 10001
+291_tabulate_dofs_0 = 1 2 4 5
+292_tabulate_dofs_1 = 0 2 3 5
+293_tabulate_dofs_2 = 0 1 3 4
+294_tabulate_entity_dofs_0_0 =
+295_tabulate_entity_dofs_0_1 =
+296_tabulate_entity_dofs_0_2 =
+297_tabulate_entity_dofs_1_0 =
+298_tabulate_entity_dofs_1_1 =
+299_tabulate_entity_dofs_1_2 =
+300_tabulate_entity_dofs_2_0 =
+301_tabulate_coordinates_0 = 0.9 0.34
+302_tabulate_coordinates_1 = 0.56 0.76
+303_tabulate_coordinates_2 = 0.98 0.78
+304_tabulate_coordinates_3 = 0.9 0.34
+305_tabulate_coordinates_4 = 0.56 0.76
+306_tabulate_coordinates_5 = 0.98 0.78
+307_num_sub_dof_maps = 2
+
+Testing dof_map
+---------------
+308_needs_mesh_entities_0 = 1
+309_needs_mesh_entities_1 = 0
+310_needs_mesh_entities_2 = 0
+311_init_mesh = 0
+312_init_cell = 0
+313_init_cell_finalize = 0
+314_global_dimension = 10001
+315_local_dimension = 3
+316_max_local_dimension = 3
+317_geometric_dimension = 2
+318_num_facet_dofs = 2
+319_num_entity_dofs_0 = 0
+320_num_entity_dofs_1 = 0
+321_num_entity_dofs_2 = 0
+322_tabulate_dofs = 0 0 0
+323_tabulate_dofs_0 = 1 2
+324_tabulate_dofs_1 = 0 2
+325_tabulate_dofs_2 = 0 1
+326_tabulate_entity_dofs_0_0 =
+327_tabulate_entity_dofs_0_1 =
+328_tabulate_entity_dofs_0_2 =
+329_tabulate_entity_dofs_1_0 =
+330_tabulate_entity_dofs_1_1 =
+331_tabulate_entity_dofs_1_2 =
+332_tabulate_entity_dofs_2_0 =
+333_tabulate_coordinates_0 = 0.9 0.34
+334_tabulate_coordinates_1 = 0.56 0.76
+335_tabulate_coordinates_2 = 0.98 0.78
+336_num_sub_dof_maps = 0
+
+Testing dof_map
+---------------
+337_needs_mesh_entities_0 = 1
+338_needs_mesh_entities_1 = 0
+339_needs_mesh_entities_2 = 0
+340_init_mesh = 0
+341_init_cell = 0
+342_init_cell_finalize = 0
+343_global_dimension = 10001
+344_local_dimension = 3
+345_max_local_dimension = 3
+346_geometric_dimension = 2
+347_num_facet_dofs = 2
+348_num_entity_dofs_0 = 0
+349_num_entity_dofs_1 = 0
+350_num_entity_dofs_2 = 0
+351_tabulate_dofs = 0 0 0
+352_tabulate_dofs_0 = 1 2
+353_tabulate_dofs_1 = 0 2
+354_tabulate_dofs_2 = 0 1
+355_tabulate_entity_dofs_0_0 =
+356_tabulate_entity_dofs_0_1 =
+357_tabulate_entity_dofs_0_2 =
+358_tabulate_entity_dofs_1_0 =
+359_tabulate_entity_dofs_1_1 =
+360_tabulate_entity_dofs_1_2 =
+361_tabulate_entity_dofs_2_0 =
+362_tabulate_coordinates_0 = 0.9 0.34
+363_tabulate_coordinates_1 = 0.56 0.76
+364_tabulate_coordinates_2 = 0.98 0.78
+365_num_sub_dof_maps = 0
+
+Testing exterior_facet_integral
+-------------------------------
+366_tabulate_tensor_0 = 0 0 0 0 0 0 0 0.1401586403 0.07007932014 0 0 0 0 0.07007932014 0.1401586403 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1401586403 0.07007932014 0 0 0 0 0.07007932014 0.1401586403
+367_tabulate_tensor_1 = 0.1490711985 0 0.07453559925 0 0 0 0 0 0 0 0 0 0.07453559925 0 0.1490711985 0 0 0 0 0 0 0.1490711985 0 0.07453559925 0 0 0 0 0 0 0 0 0 0.07453559925 0 0.1490711985
+368_tabulate_tensor_2 = 0.1801234145 0.09006170724 0 0 0 0 0.09006170724 0.1801234145 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1801234145 0.09006170724 0 0 0 0 0.09006170724 0.1801234145 0 0 0 0 0 0 0
+
+Testing form
+------------
+369_num_coefficients = 0
+370_num_cell_integrals = 0
+371_num_exterior_facet_integrals = 1
+372_num_interior_facet_integrals = 0
+
+Testing finite_element
+----------------------
+373_cell_shape = 1
+374_space_dimension = 6
+375_value_rank = 1
+376_value_dimension_0 = 2
+377_evaluate_basis:_0 = 1.451965066 0
+378_evaluate_basis:_1 = 2.056768559 0
+379_evaluate_basis:_2 = -2.508733624 0
+380_evaluate_basis:_3 = 0 1.451965066
+381_evaluate_basis:_4 = 0 2.056768559
+382_evaluate_basis:_5 = 0 -2.508733624
+383_evaluate_basis_all = 0 -2.508733624 0 4.821494114e+151 1.675640116e+243 3.762030469e+199 9.921762248e+247 0 0 0 0 0
+384_evaluate_basis_derivatives_0_0 = 1.451965066 0
+385_evaluate_basis_derivatives_0_1 = 0.1091703057 -2.292576419 0 0
+386_evaluate_basis_derivatives_0_2 = 0 0 0 0 0 0 0 0
+387_evaluate_basis_derivatives_1_0 = 2.056768559 0
+388_evaluate_basis_derivatives_1_1 = -2.401746725 0.4366812227 0 0
+389_evaluate_basis_derivatives_1_2 = 0 0 0 0 0 0 0 0
+390_evaluate_basis_derivatives_2_0 = -2.508733624 0
+391_evaluate_basis_derivatives_2_1 = 2.292576419 1.855895197 0 0
+392_evaluate_basis_derivatives_2_2 = 0 0 0 0 0 0 0 0
+393_evaluate_basis_derivatives_3_0 = 0 1.451965066
+394_evaluate_basis_derivatives_3_1 = 0 0 0.1091703057 -2.292576419
+395_evaluate_basis_derivatives_3_2 = 0 0 0 0 0 0 0 0
+396_evaluate_basis_derivatives_4_0 = 0 2.056768559
+397_evaluate_basis_derivatives_4_1 = 0 0 -2.401746725 0.4366812227
+398_evaluate_basis_derivatives_4_2 = 0 0 0 0 0 0 0 0
+399_evaluate_basis_derivatives_5_0 = 0 -2.508733624
+400_evaluate_basis_derivatives_5_1 = 0 0 2.292576419 1.855895197
+401_evaluate_basis_derivatives_5_2 = 0 0 0 0 0 0 0 0
+402_evaluate_basis_derivatives_all_0 = 0 0 0 0 0 0 0 0 0 0 0 0
+403_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0 0 0 0 0 0 0 0 3.021141769e+151 1.145316694e+248 6.219444406e+151 0 0 0 0 0 0 0 0.34
+404_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 3.021141769e+151 1.145316694e+248 6.219444406e+151 0 0 0 0 0 0 0 0.34 0 0 0 0 0 0 0 0 0 0 0 0.76 0 0 0 0 0 0 0 0.34 0 0 0 0
+405_evaluate_dof_0 = 0.306
+406_evaluate_dof_1 = 0.4256
+407_evaluate_dof_2 = 0.7644
+408_evaluate_dof_3 = 1.224
+409_evaluate_dof_4 = 1.7024
+410_evaluate_dof_5 = 3.0576
+411_evaluate_dofs = 0 0 0 0 0 0
+412_interpolate_vertex_values = 0.306 1.224 0.4256 1.7024 0.7644 3.0576
+413_num_sub_elements = 2
+
+Testing finite_element
+----------------------
+414_cell_shape = 1
+415_space_dimension = 3
+416_value_rank = 0
+417_evaluate_basis:_0 = 1.451965066
+418_evaluate_basis:_1 = 2.056768559
+419_evaluate_basis:_2 = -2.508733624
+420_evaluate_basis_all = -2.508733624 0 0
+421_evaluate_basis_derivatives_0_0 = 1.451965066
+422_evaluate_basis_derivatives_0_1 = 0.1091703057 -2.292576419
+423_evaluate_basis_derivatives_0_2 = 0 0 0 0
+424_evaluate_basis_derivatives_1_0 = 2.056768559
+425_evaluate_basis_derivatives_1_1 = -2.401746725 0.4366812227
+426_evaluate_basis_derivatives_1_2 = 0 0 0 0
+427_evaluate_basis_derivatives_2_0 = -2.508733624
+428_evaluate_basis_derivatives_2_1 = 2.292576419 1.855895197
+429_evaluate_basis_derivatives_2_2 = 0 0 0 0
+430_evaluate_basis_derivatives_all_0 = 0 0 0
+431_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 1.17574452e+214
+432_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 1.17574452e+214 6.077470517e+247 2.504035229e+262 0 0 0 0
+433_evaluate_dof_0 = 0.306
+434_evaluate_dof_1 = 0.4256
+435_evaluate_dof_2 = 0.7644
+436_evaluate_dofs = 0 0 0
+437_interpolate_vertex_values = 0.306 0.4256 0.7644
+438_num_sub_elements = 0
+
+Testing finite_element
+----------------------
+439_cell_shape = 1
+440_space_dimension = 3
+441_value_rank = 0
+442_evaluate_basis:_0 = 1.451965066
+443_evaluate_basis:_1 = 2.056768559
+444_evaluate_basis:_2 = -2.508733624
+445_evaluate_basis_all = -2.508733624 0 0
+446_evaluate_basis_derivatives_0_0 = 1.451965066
+447_evaluate_basis_derivatives_0_1 = 0.1091703057 -2.292576419
+448_evaluate_basis_derivatives_0_2 = 0 0 0 0
+449_evaluate_basis_derivatives_1_0 = 2.056768559
+450_evaluate_basis_derivatives_1_1 = -2.401746725 0.4366812227
+451_evaluate_basis_derivatives_1_2 = 0 0 0 0
+452_evaluate_basis_derivatives_2_0 = -2.508733624
+453_evaluate_basis_derivatives_2_1 = 2.292576419 1.855895197
+454_evaluate_basis_derivatives_2_2 = 0 0 0 0
+455_evaluate_basis_derivatives_all_0 = 0 0 0
+456_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 1.17574452e+214
+457_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 1.17574452e+214 6.077470517e+247 2.504035229e+262 0 0 0 0
+458_evaluate_dof_0 = 0.306
+459_evaluate_dof_1 = 0.4256
+460_evaluate_dof_2 = 0.7644
+461_evaluate_dofs = 0 0 0
+462_interpolate_vertex_values = 0.306 0.4256 0.7644
+463_num_sub_elements = 0
+
+Testing dof_map
+---------------
+464_needs_mesh_entities_0 = 1
+465_needs_mesh_entities_1 = 0
+466_needs_mesh_entities_2 = 0
+467_init_mesh = 0
+468_init_cell = 0
+469_init_cell_finalize = 0
+470_global_dimension = 20002
+471_local_dimension = 6
+472_max_local_dimension = 6
+473_geometric_dimension = 2
+474_num_facet_dofs = 4
+475_num_entity_dofs_0 = 0
+476_num_entity_dofs_1 = 0
+477_num_entity_dofs_2 = 0
+478_tabulate_dofs = 0 0 0 10001 10001 10001
+479_tabulate_dofs_0 = 1 2 4 5
+480_tabulate_dofs_1 = 0 2 3 5
+481_tabulate_dofs_2 = 0 1 3 4
+482_tabulate_entity_dofs_0_0 =
+483_tabulate_entity_dofs_0_1 =
+484_tabulate_entity_dofs_0_2 =
+485_tabulate_entity_dofs_1_0 =
+486_tabulate_entity_dofs_1_1 =
+487_tabulate_entity_dofs_1_2 =
+488_tabulate_entity_dofs_2_0 =
+489_tabulate_coordinates_0 = 0.9 0.34
+490_tabulate_coordinates_1 = 0.56 0.76
+491_tabulate_coordinates_2 = 0.98 0.78
+492_tabulate_coordinates_3 = 0.9 0.34
+493_tabulate_coordinates_4 = 0.56 0.76
+494_tabulate_coordinates_5 = 0.98 0.78
+495_num_sub_dof_maps = 2
+
+Testing dof_map
+---------------
+496_needs_mesh_entities_0 = 1
+497_needs_mesh_entities_1 = 0
+498_needs_mesh_entities_2 = 0
+499_init_mesh = 0
+500_init_cell = 0
+501_init_cell_finalize = 0
+502_global_dimension = 10001
+503_local_dimension = 3
+504_max_local_dimension = 3
+505_geometric_dimension = 2
+506_num_facet_dofs = 2
+507_num_entity_dofs_0 = 0
+508_num_entity_dofs_1 = 0
+509_num_entity_dofs_2 = 0
+510_tabulate_dofs = 0 0 0
+511_tabulate_dofs_0 = 1 2
+512_tabulate_dofs_1 = 0 2
+513_tabulate_dofs_2 = 0 1
+514_tabulate_entity_dofs_0_0 =
+515_tabulate_entity_dofs_0_1 =
+516_tabulate_entity_dofs_0_2 =
+517_tabulate_entity_dofs_1_0 =
+518_tabulate_entity_dofs_1_1 =
+519_tabulate_entity_dofs_1_2 =
+520_tabulate_entity_dofs_2_0 =
+521_tabulate_coordinates_0 = 0.9 0.34
+522_tabulate_coordinates_1 = 0.56 0.76
+523_tabulate_coordinates_2 = 0.98 0.78
+524_num_sub_dof_maps = 0
+
+Testing dof_map
+---------------
+525_needs_mesh_entities_0 = 1
+526_needs_mesh_entities_1 = 0
+527_needs_mesh_entities_2 = 0
+528_init_mesh = 0
+529_init_cell = 0
+530_init_cell_finalize = 0
+531_global_dimension = 10001
+532_local_dimension = 3
+533_max_local_dimension = 3
+534_geometric_dimension = 2
+535_num_facet_dofs = 2
+536_num_entity_dofs_0 = 0
+537_num_entity_dofs_1 = 0
+538_num_entity_dofs_2 = 0
+539_tabulate_dofs = 0 0 0
+540_tabulate_dofs_0 = 1 2
+541_tabulate_dofs_1 = 0 2
+542_tabulate_dofs_2 = 0 1
+543_tabulate_entity_dofs_0_0 =
+544_tabulate_entity_dofs_0_1 =
+545_tabulate_entity_dofs_0_2 =
+546_tabulate_entity_dofs_1_0 =
+547_tabulate_entity_dofs_1_1 =
+548_tabulate_entity_dofs_1_2 =
+549_tabulate_entity_dofs_2_0 =
+550_tabulate_coordinates_0 = 0.9 0.34
+551_tabulate_coordinates_1 = 0.56 0.76
+552_tabulate_coordinates_2 = 0.98 0.78
+553_num_sub_dof_maps = 0
+
+Testing exterior_facet_integral
+-------------------------------
+554_tabulate_tensor_0 = 0 -0.01 -0.01 0 0.21 0.21
+555_tabulate_tensor_1 = 0.22 0 0.22 -0.04 0 -0.04
+556_tabulate_tensor_2 = -0.21 -0.21 0 -0.17 -0.17 0
