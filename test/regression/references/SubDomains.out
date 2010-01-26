@@ -36,7 +36,7 @@ Testing finite_element
 29_evaluate_dof_2 = 0.145236
 30_evaluate_dof_3 = 0.044352
 31_evaluate_dofs = 0 0 0 0
-32_interpolate_vertex_values = 0 0 0 0
+32_interpolate_vertex_values = 0.1377 0.353248 0.145236 0.044352
 33_num_sub_elements = 0
 
 Testing finite_element
@@ -63,13 +63,13 @@ Testing finite_element
 53_evaluate_basis_derivatives_3_2 = 0 0 0 0 0 0 0 0 0
 54_evaluate_basis_derivatives_all_0 = 0 0 0 0
 55_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0 0 0 0 0 1.544737939e+262 3.145433976e+161
-56_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 1.544737939e+262 3.145433976e+161 0 0 0 0 0 0 0 0 0 -0.02798734485 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+56_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 1.544737939e+262 3.145433976e+161 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 57_evaluate_dof_0 = 0.1377
 58_evaluate_dof_1 = 0.353248
 59_evaluate_dof_2 = 0.145236
 60_evaluate_dof_3 = 0.044352
 61_evaluate_dofs = 0 0 0 0
-62_interpolate_vertex_values = 0 0 0 0
+62_interpolate_vertex_values = 0.1377 0.353248 0.145236 0.044352
 63_num_sub_elements = 0
 
 Testing dof_map
