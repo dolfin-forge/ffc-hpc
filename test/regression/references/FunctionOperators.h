@@ -401,7 +401,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 3; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -822,7 +824,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 3; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -1243,7 +1247,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 3; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -1664,7 +1670,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 3; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -2422,7 +2430,7 @@ public:
     {0.188409405952072, 0.0239311322870807, 0.787659461760847},
     {0.455706020243648, 0.455706020243648, 0.088587959512704},
     {0.295266567779633, 0.295266567779633, 0.409466864440735},
-    {0.106170269119576, 0.106170269119577, 0.787659461760847},
+    {0.106170269119577, 0.106170269119577, 0.787659461760847},
     {0.102717654809626, 0.80869438567767, 0.088587959512704},
     {0.0665540678391645, 0.523979067720101, 0.409466864440735},
     {0.0239311322870807, 0.188409405952072, 0.787659461760847}};

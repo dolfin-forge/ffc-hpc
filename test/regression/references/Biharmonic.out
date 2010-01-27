@@ -45,7 +45,7 @@ Testing finite_element
 38_evaluate_dof_3 = 0.5929
 39_evaluate_dof_4 = 0.5264
 40_evaluate_dof_5 = 0.4015
-41_evaluate_dofs = -2.097595393 22.21544212 22.21544212 -8.009000591 0 0
+41_evaluate_dofs = 0.306 0.4256 0.7644 0.5929 0.5264 0.4015
 42_interpolate_vertex_values = 0.306 0.4256 0.7644
 43_num_sub_elements = 0
 
@@ -60,7 +60,7 @@ Testing finite_element
 50_evaluate_basis:_3 = -20.63953777
 51_evaluate_basis:_4 = -14.57037433
 52_evaluate_basis:_5 = 11.94542438
-53_evaluate_basis_all = 11.94542438 0 22.21544212 -8.009000591 0 0
+53_evaluate_basis_all = 11.94542438 0 0 0 0 0
 54_evaluate_basis_derivatives_0_0 = 2.764440037
 55_evaluate_basis_derivatives_0_1 = 0.5248755745 -11.02238706
 56_evaluate_basis_derivatives_0_2 = 0.04767262257 -1.001125074 -1.001125074 21.02362655
@@ -88,7 +88,7 @@ Testing finite_element
 78_evaluate_dof_3 = 0.5929
 79_evaluate_dof_4 = 0.5264
 80_evaluate_dof_5 = 0.4015
-81_evaluate_dofs = -2.097595393 22.21544212 22.21544212 -8.009000591 0 0
+81_evaluate_dofs = 0.306 0.4256 0.7644 0.5929 0.5264 0.4015
 82_interpolate_vertex_values = 0.306 0.4256 0.7644
 83_num_sub_elements = 0
 
@@ -106,7 +106,7 @@ Testing finite_element
 93_evaluate_basis_derivatives_all_1 = 0 0
 94_evaluate_basis_derivatives_all_2 = 0 0 0 0
 95_evaluate_dof_0 = 0.5096888889
-96_evaluate_dofs = 0
+96_evaluate_dofs = 0.5096888889
 97_interpolate_vertex_values = 0.5096888889 0.5096888889 0.5096888889
 98_num_sub_elements = 0
 
@@ -124,7 +124,7 @@ Testing finite_element
 108_evaluate_basis_derivatives_all_1 = 0 0
 109_evaluate_basis_derivatives_all_2 = 0 0 0 0
 110_evaluate_dof_0 = 0.5096888889
-111_evaluate_dofs = 0
+111_evaluate_dofs = 0.5096888889
 112_interpolate_vertex_values = 0.5096888889 0.5096888889 0.5096888889
 113_num_sub_elements = 0
 
@@ -292,7 +292,7 @@ Testing finite_element
 252_evaluate_basis:_3 = -20.63953777
 253_evaluate_basis:_4 = -14.57037433
 254_evaluate_basis:_5 = 11.94542438
-255_evaluate_basis_all = 11.94542438 0 6.204217467e+223 4.821494114e+151 1.675640116e+243 3.762030469e+199
+255_evaluate_basis_all = 11.94542438 0 0 0 0 0
 256_evaluate_basis_derivatives_0_0 = 2.764440037
 257_evaluate_basis_derivatives_0_1 = 0.5248755745 -11.02238706
 258_evaluate_basis_derivatives_0_2 = 0.04767262257 -1.001125074 -1.001125074 21.02362655
@@ -311,16 +311,16 @@ Testing finite_element
 271_evaluate_basis_derivatives_5_0 = 11.94542438
 272_evaluate_basis_derivatives_5_1 = -13.05085715 -16.32501287
 273_evaluate_basis_derivatives_5_2 = -2.097595393 22.21544212 22.21544212 -8.009000591
-274_evaluate_basis_derivatives_all_0 = -2.097595393 22.21544212 22.21544212 -8.009000591 1.675640116e+243 3.762030469e+199
-275_evaluate_basis_derivatives_all_1 = -2.097595393 22.21544212 22.21544212 -8.009000591 1.675640116e+243 3.762030469e+199 9.921762248e+247 0 0 0 0 0
-276_evaluate_basis_derivatives_all_2 = -2.097595393 22.21544212 22.21544212 -8.009000591 1.675640116e+243 3.762030469e+199 9.921762248e+247 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+274_evaluate_basis_derivatives_all_0 = -2.097595393 22.21544212 22.21544212 -8.009000591 0 0
+275_evaluate_basis_derivatives_all_1 = -2.097595393 22.21544212 22.21544212 -8.009000591 0 0 0 0 0 0 0 0
+276_evaluate_basis_derivatives_all_2 = -2.097595393 22.21544212 22.21544212 -8.009000591 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 277_evaluate_dof_0 = 0.306
 278_evaluate_dof_1 = 0.4256
 279_evaluate_dof_2 = 0.7644
 280_evaluate_dof_3 = 0.5929
 281_evaluate_dof_4 = 0.5264
 282_evaluate_dof_5 = 0.4015
-283_evaluate_dofs = -2.097595393 22.21544212 22.21544212 -8.009000591 1.675640116e+243 3.762030469e+199
+283_evaluate_dofs = 0.306 0.4256 0.7644 0.5929 0.5264 0.4015
 284_interpolate_vertex_values = 0.306 0.4256 0.7644
 285_num_sub_elements = 0
 
@@ -335,7 +335,7 @@ Testing finite_element
 292_evaluate_basis:_3 = -20.63953777
 293_evaluate_basis:_4 = -14.57037433
 294_evaluate_basis:_5 = 11.94542438
-295_evaluate_basis_all = 11.94542438 0 0 4.821494114e+151 9.453131605e+218 1.548302561e+262
+295_evaluate_basis_all = 11.94542438 0 0 0 0 0
 296_evaluate_basis_derivatives_0_0 = 2.764440037
 297_evaluate_basis_derivatives_0_1 = 0.5248755745 -11.02238706
 298_evaluate_basis_derivatives_0_2 = 0.04767262257 -1.001125074 -1.001125074 21.02362655
@@ -354,16 +354,16 @@ Testing finite_element
 311_evaluate_basis_derivatives_5_0 = 11.94542438
 312_evaluate_basis_derivatives_5_1 = -13.05085715 -16.32501287
 313_evaluate_basis_derivatives_5_2 = -2.097595393 22.21544212 22.21544212 -8.009000591
-314_evaluate_basis_derivatives_all_0 = -2.097595393 22.21544212 22.21544212 -8.009000591 9.453131605e+218 1.548302561e+262
-315_evaluate_basis_derivatives_all_1 = -2.097595393 22.21544212 22.21544212 -8.009000591 9.453131605e+218 1.548302561e+262 0 0 0 0 2.667764272e+185 2.504798096e+262
-316_evaluate_basis_derivatives_all_2 = -2.097595393 22.21544212 22.21544212 -8.009000591 9.453131605e+218 1.548302561e+262 0 0 0 0 2.667764272e+185 2.504798096e+262 0 0 0 0 0 0 0 0 0 0 0 0
+314_evaluate_basis_derivatives_all_0 = -2.097595393 22.21544212 22.21544212 -8.009000591 0 0
+315_evaluate_basis_derivatives_all_1 = -2.097595393 22.21544212 22.21544212 -8.009000591 0 0 0 0 0 0 0 0
+316_evaluate_basis_derivatives_all_2 = -2.097595393 22.21544212 22.21544212 -8.009000591 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 317_evaluate_dof_0 = 0.306
 318_evaluate_dof_1 = 0.4256
 319_evaluate_dof_2 = 0.7644
 320_evaluate_dof_3 = 0.5929
 321_evaluate_dof_4 = 0.5264
 322_evaluate_dof_5 = 0.4015
-323_evaluate_dofs = -2.097595393 22.21544212 22.21544212 -8.009000591 9.453131605e+218 1.548302561e+262
+323_evaluate_dofs = 0.306 0.4256 0.7644 0.5929 0.5264 0.4015
 324_interpolate_vertex_values = 0.306 0.4256 0.7644
 325_num_sub_elements = 0
 
