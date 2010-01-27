@@ -401,9 +401,7 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    for(unsigned int i=0; i< 3; i++)
-          values[i] = evaluate_dof(i, f, c);
-          
+    // Function not implemented
   }
 
   /// Interpolate vertex values from dof values
@@ -824,9 +822,7 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    for(unsigned int i=0; i< 3; i++)
-          values[i] = evaluate_dof(i, f, c);
-          
+    // Function not implemented
   }
 
   /// Interpolate vertex values from dof values
@@ -1405,9 +1401,7 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    for(unsigned int i=0; i< 6; i++)
-          values[i] = evaluate_dof(i, f, c);
-          
+    // Function not implemented
   }
 
   /// Interpolate vertex values from dof values
@@ -1841,9 +1835,7 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    for(unsigned int i=0; i< 3; i++)
-          values[i] = evaluate_dof(i, f, c);
-          
+    // Function not implemented
   }
 
   /// Interpolate vertex values from dof values
@@ -2264,9 +2256,7 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    for(unsigned int i=0; i< 3; i++)
-          values[i] = evaluate_dof(i, f, c);
-          
+    // Function not implemented
   }
 
   /// Interpolate vertex values from dof values
@@ -2845,9 +2835,7 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    for(unsigned int i=0; i< 6; i++)
-          values[i] = evaluate_dof(i, f, c);
-          
+    // Function not implemented
   }
 
   /// Interpolate vertex values from dof values
@@ -4581,9 +4569,7 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    for(unsigned int i=0; i< 3; i++)
-          values[i] = evaluate_dof(i, f, c);
-          
+    // Function not implemented
   }
 
   /// Interpolate vertex values from dof values
@@ -5004,9 +4990,7 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    for(unsigned int i=0; i< 3; i++)
-          values[i] = evaluate_dof(i, f, c);
-          
+    // Function not implemented
   }
 
   /// Interpolate vertex values from dof values
@@ -5585,9 +5569,7 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    for(unsigned int i=0; i< 6; i++)
-          values[i] = evaluate_dof(i, f, c);
-          
+    // Function not implemented
   }
 
   /// Interpolate vertex values from dof values
@@ -6021,9 +6003,7 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    for(unsigned int i=0; i< 3; i++)
-          values[i] = evaluate_dof(i, f, c);
-          
+    // Function not implemented
   }
 
   /// Interpolate vertex values from dof values
@@ -6444,9 +6424,7 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    for(unsigned int i=0; i< 3; i++)
-          values[i] = evaluate_dof(i, f, c);
-          
+    // Function not implemented
   }
 
   /// Interpolate vertex values from dof values
@@ -7025,9 +7003,7 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    for(unsigned int i=0; i< 6; i++)
-          values[i] = evaluate_dof(i, f, c);
-          
+    // Function not implemented
   }
 
   /// Interpolate vertex values from dof values

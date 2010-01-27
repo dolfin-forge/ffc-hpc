@@ -30,7 +30,7 @@ Testing finite_element
 23_evaluate_dof_0 = 0.306
 24_evaluate_dof_1 = 0.4256
 25_evaluate_dof_2 = 0.7644
-26_evaluate_dofs = 0.306 0.4256 0.7644
+26_evaluate_dofs = 0 0 0
 27_interpolate_vertex_values = 0.306 0.4256 0.7644
 28_num_sub_elements = 0
 
@@ -58,7 +58,7 @@ Testing finite_element
 48_evaluate_dof_0 = 0.306
 49_evaluate_dof_1 = 0.4256
 50_evaluate_dof_2 = 0.7644
-51_evaluate_dofs = 0.306 0.4256 0.7644
+51_evaluate_dofs = 0 0 0
 52_interpolate_vertex_values = 0.306 0.4256 0.7644
 53_num_sub_elements = 0
 
@@ -76,7 +76,7 @@ Testing finite_element
 63_evaluate_basis_derivatives_all_1 = 0 0
 64_evaluate_basis_derivatives_all_2 = 0 0 0 0
 65_evaluate_dof_0 = 0.5096888889
-66_evaluate_dofs = 0.5096888889
+66_evaluate_dofs = 0
 67_interpolate_vertex_values = 0.5096888889 0.5096888889 0.5096888889
 68_num_sub_elements = 0
 
@@ -209,7 +209,7 @@ Testing finite_element
 178_evaluate_dof_0 = 0.306
 179_evaluate_dof_1 = 0.4256
 180_evaluate_dof_2 = 0.7644
-181_evaluate_dofs = 0.306 0.4256 0.7644
+181_evaluate_dofs = 0 0 0
 182_interpolate_vertex_values = 0.306 0.4256 0.7644
 183_num_sub_elements = 0
 
@@ -233,7 +233,7 @@ Testing finite_element
 199_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 200_evaluate_dof_0 = 0.5096888889
 201_evaluate_dof_1 = 2.038755556
-202_evaluate_dofs = 0.5096888889 2.038755556
+202_evaluate_dofs = 0 0
 203_interpolate_vertex_values = 0.5096888889 2.038755556 0.5096888889 2.038755556 0.5096888889 2.038755556
 204_num_sub_elements = 2
 
@@ -251,7 +251,7 @@ Testing finite_element
 214_evaluate_basis_derivatives_all_1 = 0 0
 215_evaluate_basis_derivatives_all_2 = 0 0 0 0
 216_evaluate_dof_0 = 0.5096888889
-217_evaluate_dofs = 0.5096888889
+217_evaluate_dofs = 0
 218_interpolate_vertex_values = 0.5096888889 0.5096888889 0.5096888889
 219_num_sub_elements = 0
 
@@ -269,7 +269,7 @@ Testing finite_element
 229_evaluate_basis_derivatives_all_1 = 0 0
 230_evaluate_basis_derivatives_all_2 = 0 0 0 0
 231_evaluate_dof_0 = 0.5096888889
-232_evaluate_dofs = 0.5096888889
+232_evaluate_dofs = 0
 233_interpolate_vertex_values = 0.5096888889 0.5096888889 0.5096888889
 234_num_sub_elements = 0
 
