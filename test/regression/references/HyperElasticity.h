@@ -509,7 +509,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -1039,7 +1041,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -1569,7 +1573,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -2491,7 +2497,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 12; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -3043,7 +3051,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -3573,7 +3583,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -4103,7 +4115,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -5025,7 +5039,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 12; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -5577,7 +5593,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -6107,7 +6125,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -6637,7 +6657,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -7559,7 +7581,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 12; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -8050,7 +8074,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 1; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -8519,7 +8545,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 1; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -12146,7 +12174,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -12676,7 +12706,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -13206,7 +13238,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -14128,7 +14162,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 12; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -14680,7 +14716,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -15210,7 +15248,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -15740,7 +15780,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -16662,7 +16704,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 12; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -17214,7 +17258,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -17744,7 +17790,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -18274,7 +18322,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -19196,7 +19246,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 12; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -19748,7 +19800,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -20278,7 +20332,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -20808,7 +20864,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 4; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -21730,7 +21788,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 12; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -22221,7 +22281,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 1; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -22690,7 +22752,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 1; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -26388,8 +26452,8 @@ public:
     {0.245713325211713, 0.0658386870600444, 0.565933165072801, 0.122514822655441, 0, 0, 0, 0, 0, 0, 0, 0},
     {0.127646562120385, 0.0342027932367665, 0.293998800631623, 0.544151844011225, 0, 0, 0, 0, 0, 0, 0, 0},
     {0.156682637336818, 0.584747563204894, 0.136054976802846, 0.122514822655441, 0, 0, 0, 0, 0, 0, 0, 0},
-    {0.0813956670146703, 0.303772764814708, 0.0706797241593969, 0.544151844011225, 0, 0, 0, 0, 0, 0, 0, 0},
-    {0.0658386870600443, 0.245713325211713, 0.565933165072801, 0.122514822655441, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0.0813956670146704, 0.303772764814707, 0.0706797241593969, 0.544151844011225, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0.0658386870600444, 0.245713325211713, 0.565933165072801, 0.122514822655441, 0, 0, 0, 0, 0, 0, 0, 0},
     {0.0342027932367664, 0.127646562120385, 0.293998800631623, 0.544151844011225, 0, 0, 0, 0, 0, 0, 0, 0}};
     
     static const double FE1_C0_D001[8][12] = \
@@ -26428,8 +26492,8 @@ public:
     {0, 0, 0, 0, 0.245713325211713, 0.0658386870600444, 0.565933165072801, 0.122514822655441, 0, 0, 0, 0},
     {0, 0, 0, 0, 0.127646562120385, 0.0342027932367665, 0.293998800631623, 0.544151844011225, 0, 0, 0, 0},
     {0, 0, 0, 0, 0.156682637336818, 0.584747563204894, 0.136054976802846, 0.122514822655441, 0, 0, 0, 0},
-    {0, 0, 0, 0, 0.0813956670146703, 0.303772764814708, 0.0706797241593969, 0.544151844011225, 0, 0, 0, 0},
-    {0, 0, 0, 0, 0.0658386870600443, 0.245713325211713, 0.565933165072801, 0.122514822655441, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0.0813956670146704, 0.303772764814707, 0.0706797241593969, 0.544151844011225, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0.0658386870600444, 0.245713325211713, 0.565933165072801, 0.122514822655441, 0, 0, 0, 0},
     {0, 0, 0, 0, 0.0342027932367664, 0.127646562120385, 0.293998800631623, 0.544151844011225, 0, 0, 0, 0}};
     
     static const double FE1_C1_D001[8][12] = \
@@ -26468,8 +26532,8 @@ public:
     {0, 0, 0, 0, 0, 0, 0, 0, 0.245713325211713, 0.0658386870600444, 0.565933165072801, 0.122514822655441},
     {0, 0, 0, 0, 0, 0, 0, 0, 0.127646562120385, 0.0342027932367665, 0.293998800631623, 0.544151844011225},
     {0, 0, 0, 0, 0, 0, 0, 0, 0.156682637336818, 0.584747563204894, 0.136054976802846, 0.122514822655441},
-    {0, 0, 0, 0, 0, 0, 0, 0, 0.0813956670146703, 0.303772764814708, 0.0706797241593969, 0.544151844011225},
-    {0, 0, 0, 0, 0, 0, 0, 0, 0.0658386870600443, 0.245713325211713, 0.565933165072801, 0.122514822655441},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0.0813956670146704, 0.303772764814707, 0.0706797241593969, 0.544151844011225},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0.0658386870600444, 0.245713325211713, 0.565933165072801, 0.122514822655441},
     {0, 0, 0, 0, 0, 0, 0, 0, 0.0342027932367664, 0.127646562120385, 0.293998800631623, 0.544151844011225}};
     
     static const double FE1_C2_D001[8][12] = \
@@ -26661,73 +26725,73 @@ public:
     {{0, 0.666390246014701, 0.178558728263616, 0.155051025721682, 0, 0, 0, 0, 0, 0, 0, 0},
     {0, 0.280019915499074, 0.0750311102226081, 0.644948974278318, 0, 0, 0, 0, 0, 0, 0, 0},
     {0, 0.178558728263616, 0.666390246014701, 0.155051025721682, 0, 0, 0, 0, 0, 0, 0, 0},
-    {0, 0.0750311102226082, 0.280019915499074, 0.644948974278318, 0, 0, 0, 0, 0, 0, 0, 0}};
+    {0, 0.0750311102226081, 0.280019915499074, 0.644948974278318, 0, 0, 0, 0, 0, 0, 0, 0}};
     
     static const double FE0_f0_C1[4][12] = \
     {{0, 0, 0, 0, 0, 0.666390246014701, 0.178558728263616, 0.155051025721682, 0, 0, 0, 0},
     {0, 0, 0, 0, 0, 0.280019915499074, 0.0750311102226081, 0.644948974278318, 0, 0, 0, 0},
     {0, 0, 0, 0, 0, 0.178558728263616, 0.666390246014701, 0.155051025721682, 0, 0, 0, 0},
-    {0, 0, 0, 0, 0, 0.0750311102226082, 0.280019915499074, 0.644948974278318, 0, 0, 0, 0}};
+    {0, 0, 0, 0, 0, 0.0750311102226081, 0.280019915499074, 0.644948974278318, 0, 0, 0, 0}};
     
     static const double FE0_f0_C2[4][12] = \
     {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0.666390246014701, 0.178558728263616, 0.155051025721682},
     {0, 0, 0, 0, 0, 0, 0, 0, 0, 0.280019915499074, 0.0750311102226081, 0.644948974278318},
     {0, 0, 0, 0, 0, 0, 0, 0, 0, 0.178558728263616, 0.666390246014701, 0.155051025721682},
-    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0.0750311102226082, 0.280019915499074, 0.644948974278318}};
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0.0750311102226081, 0.280019915499074, 0.644948974278318}};
     
     static const double FE0_f1_C0[4][12] = \
-    {{0.666390246014701, 0, 0.178558728263616, 0.155051025721682, 0, 0, 0, 0, 0, 0, 0, 0},
+    {{0.666390246014702, 0, 0.178558728263616, 0.155051025721682, 0, 0, 0, 0, 0, 0, 0, 0},
     {0.280019915499074, 0, 0.0750311102226081, 0.644948974278318, 0, 0, 0, 0, 0, 0, 0, 0},
     {0.178558728263616, 0, 0.666390246014701, 0.155051025721682, 0, 0, 0, 0, 0, 0, 0, 0},
-    {0.0750311102226081, 0, 0.280019915499074, 0.644948974278318, 0, 0, 0, 0, 0, 0, 0, 0}};
+    {0.0750311102226082, 0, 0.280019915499074, 0.644948974278318, 0, 0, 0, 0, 0, 0, 0, 0}};
     
     static const double FE0_f1_C1[4][12] = \
-    {{0, 0, 0, 0, 0.666390246014701, 0, 0.178558728263616, 0.155051025721682, 0, 0, 0, 0},
+    {{0, 0, 0, 0, 0.666390246014702, 0, 0.178558728263616, 0.155051025721682, 0, 0, 0, 0},
     {0, 0, 0, 0, 0.280019915499074, 0, 0.0750311102226081, 0.644948974278318, 0, 0, 0, 0},
     {0, 0, 0, 0, 0.178558728263616, 0, 0.666390246014701, 0.155051025721682, 0, 0, 0, 0},
-    {0, 0, 0, 0, 0.0750311102226081, 0, 0.280019915499074, 0.644948974278318, 0, 0, 0, 0}};
+    {0, 0, 0, 0, 0.0750311102226082, 0, 0.280019915499074, 0.644948974278318, 0, 0, 0, 0}};
     
     static const double FE0_f1_C2[4][12] = \
-    {{0, 0, 0, 0, 0, 0, 0, 0, 0.666390246014701, 0, 0.178558728263616, 0.155051025721682},
+    {{0, 0, 0, 0, 0, 0, 0, 0, 0.666390246014702, 0, 0.178558728263616, 0.155051025721682},
     {0, 0, 0, 0, 0, 0, 0, 0, 0.280019915499074, 0, 0.0750311102226081, 0.644948974278318},
     {0, 0, 0, 0, 0, 0, 0, 0, 0.178558728263616, 0, 0.666390246014701, 0.155051025721682},
-    {0, 0, 0, 0, 0, 0, 0, 0, 0.0750311102226081, 0, 0.280019915499074, 0.644948974278318}};
+    {0, 0, 0, 0, 0, 0, 0, 0, 0.0750311102226082, 0, 0.280019915499074, 0.644948974278318}};
     
     static const double FE0_f2_C0[4][12] = \
-    {{0.666390246014701, 0.178558728263616, 0, 0.155051025721682, 0, 0, 0, 0, 0, 0, 0, 0},
-    {0.280019915499074, 0.0750311102226082, 0, 0.644948974278318, 0, 0, 0, 0, 0, 0, 0, 0},
-    {0.178558728263616, 0.666390246014701, 0, 0.155051025721682, 0, 0, 0, 0, 0, 0, 0, 0},
-    {0.0750311102226081, 0.280019915499074, 0, 0.644948974278318, 0, 0, 0, 0, 0, 0, 0, 0}};
+    {{0.666390246014702, 0.178558728263616, 0, 0.155051025721682, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0.280019915499074, 0.0750311102226081, 0, 0.644948974278318, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0.178558728263617, 0.666390246014701, 0, 0.155051025721682, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0.0750311102226082, 0.280019915499074, 0, 0.644948974278318, 0, 0, 0, 0, 0, 0, 0, 0}};
     
     static const double FE0_f2_C1[4][12] = \
-    {{0, 0, 0, 0, 0.666390246014701, 0.178558728263616, 0, 0.155051025721682, 0, 0, 0, 0},
-    {0, 0, 0, 0, 0.280019915499074, 0.0750311102226082, 0, 0.644948974278318, 0, 0, 0, 0},
-    {0, 0, 0, 0, 0.178558728263616, 0.666390246014701, 0, 0.155051025721682, 0, 0, 0, 0},
-    {0, 0, 0, 0, 0.0750311102226081, 0.280019915499074, 0, 0.644948974278318, 0, 0, 0, 0}};
+    {{0, 0, 0, 0, 0.666390246014702, 0.178558728263616, 0, 0.155051025721682, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0.280019915499074, 0.0750311102226081, 0, 0.644948974278318, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0.178558728263617, 0.666390246014701, 0, 0.155051025721682, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0.0750311102226082, 0.280019915499074, 0, 0.644948974278318, 0, 0, 0, 0}};
     
     static const double FE0_f2_C2[4][12] = \
-    {{0, 0, 0, 0, 0, 0, 0, 0, 0.666390246014701, 0.178558728263616, 0, 0.155051025721682},
-    {0, 0, 0, 0, 0, 0, 0, 0, 0.280019915499074, 0.0750311102226082, 0, 0.644948974278318},
-    {0, 0, 0, 0, 0, 0, 0, 0, 0.178558728263616, 0.666390246014701, 0, 0.155051025721682},
-    {0, 0, 0, 0, 0, 0, 0, 0, 0.0750311102226081, 0.280019915499074, 0, 0.644948974278318}};
+    {{0, 0, 0, 0, 0, 0, 0, 0, 0.666390246014702, 0.178558728263616, 0, 0.155051025721682},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0.280019915499074, 0.0750311102226081, 0, 0.644948974278318},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0.178558728263617, 0.666390246014701, 0, 0.155051025721682},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0.0750311102226082, 0.280019915499074, 0, 0.644948974278318}};
     
     static const double FE0_f3_C0[4][12] = \
-    {{0.666390246014701, 0.178558728263616, 0.155051025721682, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {{0.666390246014702, 0.178558728263616, 0.155051025721682, 0, 0, 0, 0, 0, 0, 0, 0, 0},
     {0.280019915499074, 0.0750311102226081, 0.644948974278318, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-    {0.178558728263616, 0.666390246014701, 0.155051025721682, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-    {0.0750311102226081, 0.280019915499074, 0.644948974278318, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
+    {0.178558728263617, 0.666390246014701, 0.155051025721682, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0.0750311102226082, 0.280019915499074, 0.644948974278318, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
     
     static const double FE0_f3_C1[4][12] = \
-    {{0, 0, 0, 0, 0.666390246014701, 0.178558728263616, 0.155051025721682, 0, 0, 0, 0, 0},
+    {{0, 0, 0, 0, 0.666390246014702, 0.178558728263616, 0.155051025721682, 0, 0, 0, 0, 0},
     {0, 0, 0, 0, 0.280019915499074, 0.0750311102226081, 0.644948974278318, 0, 0, 0, 0, 0},
-    {0, 0, 0, 0, 0.178558728263616, 0.666390246014701, 0.155051025721682, 0, 0, 0, 0, 0},
-    {0, 0, 0, 0, 0.0750311102226081, 0.280019915499074, 0.644948974278318, 0, 0, 0, 0, 0}};
+    {0, 0, 0, 0, 0.178558728263617, 0.666390246014701, 0.155051025721682, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0.0750311102226082, 0.280019915499074, 0.644948974278318, 0, 0, 0, 0, 0}};
     
     static const double FE0_f3_C2[4][12] = \
-    {{0, 0, 0, 0, 0, 0, 0, 0, 0.666390246014701, 0.178558728263616, 0.155051025721682, 0},
+    {{0, 0, 0, 0, 0, 0, 0, 0, 0.666390246014702, 0.178558728263616, 0.155051025721682, 0},
     {0, 0, 0, 0, 0, 0, 0, 0, 0.280019915499074, 0.0750311102226081, 0.644948974278318, 0},
-    {0, 0, 0, 0, 0, 0, 0, 0, 0.178558728263616, 0.666390246014701, 0.155051025721682, 0},
-    {0, 0, 0, 0, 0, 0, 0, 0, 0.0750311102226081, 0.280019915499074, 0.644948974278318, 0}};
+    {0, 0, 0, 0, 0, 0, 0, 0, 0.178558728263617, 0.666390246014701, 0.155051025721682, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0.0750311102226082, 0.280019915499074, 0.644948974278318, 0}};
     
     
     // Compute element tensor using UFL quadrature representation

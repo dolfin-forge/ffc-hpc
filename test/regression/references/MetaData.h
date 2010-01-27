@@ -401,7 +401,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 3; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -822,7 +824,9 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Function not implemented
+    for(unsigned int i=0; i< 3; i++)
+          values[i] = evaluate_dof(i, f, c);
+          
   }
 
   /// Interpolate vertex values from dof values
@@ -1332,7 +1336,7 @@ public:
     A[5] += 0.0416666666666666*G0_ + 0.499999999999998*G1_0_1;
     A[6] += 0.0416666666666666*G0_ - 0.499999999999998*G1_1_0 - 0.499999999999998*G1_1_1;
     A[7] += 0.0416666666666666*G0_ + 0.499999999999998*G1_1_0;
-    A[8] += 0.0833333333333332*G0_ + 0.499999999999998*G1_1_1;
+    A[8] += 0.0833333333333331*G0_ + 0.499999999999998*G1_1_1;
   }
 
 };
