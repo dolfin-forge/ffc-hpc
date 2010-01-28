@@ -61,7 +61,7 @@ Testing finite_element
 54_evaluate_dof_6 = 2.754
 55_evaluate_dof_7 = 3.8304
 56_evaluate_dof_8 = 6.8796
-57_evaluate_dofs = 0 0 0 0 0 0 0 0 0
+57_evaluate_dofs = 0.306 0.4256 0.7644 1.224 1.7024 3.0576 2.754 3.8304 6.8796
 58_interpolate_vertex_values = 0.306 1.224 2.754 0.4256 1.7024 3.8304 0.7644 3.0576 6.8796
 59_num_sub_elements = 2
 
@@ -105,7 +105,7 @@ Testing finite_element
 95_evaluate_dof_3 = 1.224
 96_evaluate_dof_4 = 1.7024
 97_evaluate_dof_5 = 3.0576
-98_evaluate_dofs = 0 0 0 0 0 0
+98_evaluate_dofs = 0.306 0.4256 0.7644 1.224 1.7024 3.0576
 99_interpolate_vertex_values = 0.306 1.224 0.4256 1.7024 0.7644 3.0576
 100_num_sub_elements = 2
 
@@ -133,7 +133,7 @@ Testing finite_element
 120_evaluate_dof_0 = 0.306
 121_evaluate_dof_1 = 0.4256
 122_evaluate_dof_2 = 0.7644
-123_evaluate_dofs = 0 0 0
+123_evaluate_dofs = 0.306 0.4256 0.7644
 124_interpolate_vertex_values = 0.306 0.4256 0.7644
 125_num_sub_elements = 0
 
@@ -161,7 +161,7 @@ Testing finite_element
 145_evaluate_dof_0 = 0.306
 146_evaluate_dof_1 = 0.4256
 147_evaluate_dof_2 = 0.7644
-148_evaluate_dofs = 0 0 0
+148_evaluate_dofs = 0.306 0.4256 0.7644
 149_interpolate_vertex_values = 0.306 0.4256 0.7644
 150_num_sub_elements = 0
 
@@ -189,7 +189,7 @@ Testing finite_element
 170_evaluate_dof_0 = 0.306
 171_evaluate_dof_1 = 0.4256
 172_evaluate_dof_2 = 0.7644
-173_evaluate_dofs = 0 0 0
+173_evaluate_dofs = 0.306 0.4256 0.7644
 174_interpolate_vertex_values = 0.306 0.4256 0.7644
 175_num_sub_elements = 0
 
@@ -248,7 +248,7 @@ Testing finite_element
 226_evaluate_dof_6 = 2.754
 227_evaluate_dof_7 = 3.8304
 228_evaluate_dof_8 = 6.8796
-229_evaluate_dofs = 0 0 0 0 0 0 0 0 0
+229_evaluate_dofs = 0.306 0.4256 0.7644 1.224 1.7024 3.0576 2.754 3.8304 6.8796
 230_interpolate_vertex_values = 0.306 1.224 2.754 0.4256 1.7024 3.8304 0.7644 3.0576 6.8796
 231_num_sub_elements = 2
 
@@ -292,7 +292,7 @@ Testing finite_element
 267_evaluate_dof_3 = 1.224
 268_evaluate_dof_4 = 1.7024
 269_evaluate_dof_5 = 3.0576
-270_evaluate_dofs = 0 0 0 0 0 0
+270_evaluate_dofs = 0.306 0.4256 0.7644 1.224 1.7024 3.0576
 271_interpolate_vertex_values = 0.306 1.224 0.4256 1.7024 0.7644 3.0576
 272_num_sub_elements = 2
 
@@ -320,7 +320,7 @@ Testing finite_element
 292_evaluate_dof_0 = 0.306
 293_evaluate_dof_1 = 0.4256
 294_evaluate_dof_2 = 0.7644
-295_evaluate_dofs = 0 0 0
+295_evaluate_dofs = 0.306 0.4256 0.7644
 296_interpolate_vertex_values = 0.306 0.4256 0.7644
 297_num_sub_elements = 0
 
@@ -348,7 +348,7 @@ Testing finite_element
 317_evaluate_dof_0 = 0.306
 318_evaluate_dof_1 = 0.4256
 319_evaluate_dof_2 = 0.7644
-320_evaluate_dofs = 0 0 0
+320_evaluate_dofs = 0.306 0.4256 0.7644
 321_interpolate_vertex_values = 0.306 0.4256 0.7644
 322_num_sub_elements = 0
 
@@ -376,7 +376,7 @@ Testing finite_element
 342_evaluate_dof_0 = 0.306
 343_evaluate_dof_1 = 0.4256
 344_evaluate_dof_2 = 0.7644
-345_evaluate_dofs = 0 0 0
+345_evaluate_dofs = 0.306 0.4256 0.7644
 346_interpolate_vertex_values = 0.306 0.4256 0.7644
 347_num_sub_elements = 0
 
@@ -404,7 +404,7 @@ Testing finite_element
 367_evaluate_dof_0 = 0.306
 368_evaluate_dof_1 = 0.4256
 369_evaluate_dof_2 = 0.7644
-370_evaluate_dofs = 0 0 0
+370_evaluate_dofs = 0.306 0.4256 0.7644
 371_interpolate_vertex_values = 0.306 0.4256 0.7644
 372_num_sub_elements = 0
 
@@ -425,9 +425,9 @@ Testing dof_map
 385_num_entity_dofs_1 = 0
 386_num_entity_dofs_2 = 0
 387_tabulate_dofs = 0 0 0 10001 10001 10001 20002 20002 20002
-388_tabulate_dofs_0 = 1 2 4 5 7 8
-389_tabulate_dofs_1 = 0 2 3 5 6 8
-390_tabulate_dofs_2 = 0 1 3 4 6 7
+388_tabulate_facet_dofs_0 = 1 2 4 5 7 8
+389_tabulate_facet_dofs_1 = 0 2 3 5 6 8
+390_tabulate_facet_dofs_2 = 0 1 3 4 6 7
 391_tabulate_entity_dofs_0_0 =
 392_tabulate_entity_dofs_0_1 =
 393_tabulate_entity_dofs_0_2 =
@@ -463,9 +463,9 @@ Testing dof_map
 420_num_entity_dofs_1 = 0
 421_num_entity_dofs_2 = 0
 422_tabulate_dofs = 0 0 0 10001 10001 10001
-423_tabulate_dofs_0 = 1 2 4 5
-424_tabulate_dofs_1 = 0 2 3 5
-425_tabulate_dofs_2 = 0 1 3 4
+423_tabulate_facet_dofs_0 = 1 2 4 5
+424_tabulate_facet_dofs_1 = 0 2 3 5
+425_tabulate_facet_dofs_2 = 0 1 3 4
 426_tabulate_entity_dofs_0_0 =
 427_tabulate_entity_dofs_0_1 =
 428_tabulate_entity_dofs_0_2 =
@@ -498,9 +498,9 @@ Testing dof_map
 452_num_entity_dofs_1 = 0
 453_num_entity_dofs_2 = 0
 454_tabulate_dofs = 0 0 0
-455_tabulate_dofs_0 = 1 2
-456_tabulate_dofs_1 = 0 2
-457_tabulate_dofs_2 = 0 1
+455_tabulate_facet_dofs_0 = 1 2
+456_tabulate_facet_dofs_1 = 0 2
+457_tabulate_facet_dofs_2 = 0 1
 458_tabulate_entity_dofs_0_0 =
 459_tabulate_entity_dofs_0_1 =
 460_tabulate_entity_dofs_0_2 =
@@ -530,9 +530,9 @@ Testing dof_map
 481_num_entity_dofs_1 = 0
 482_num_entity_dofs_2 = 0
 483_tabulate_dofs = 0 0 0
-484_tabulate_dofs_0 = 1 2
-485_tabulate_dofs_1 = 0 2
-486_tabulate_dofs_2 = 0 1
+484_tabulate_facet_dofs_0 = 1 2
+485_tabulate_facet_dofs_1 = 0 2
+486_tabulate_facet_dofs_2 = 0 1
 487_tabulate_entity_dofs_0_0 =
 488_tabulate_entity_dofs_0_1 =
 489_tabulate_entity_dofs_0_2 =
@@ -562,9 +562,9 @@ Testing dof_map
 510_num_entity_dofs_1 = 0
 511_num_entity_dofs_2 = 0
 512_tabulate_dofs = 0 0 0
-513_tabulate_dofs_0 = 1 2
-514_tabulate_dofs_1 = 0 2
-515_tabulate_dofs_2 = 0 1
+513_tabulate_facet_dofs_0 = 1 2
+514_tabulate_facet_dofs_1 = 0 2
+515_tabulate_facet_dofs_2 = 0 1
 516_tabulate_entity_dofs_0_0 =
 517_tabulate_entity_dofs_0_1 =
 518_tabulate_entity_dofs_0_2 =
@@ -594,9 +594,9 @@ Testing dof_map
 539_num_entity_dofs_1 = 0
 540_num_entity_dofs_2 = 0
 541_tabulate_dofs = 0 0 0 10001 10001 10001 20002 20002 20002
-542_tabulate_dofs_0 = 1 2 4 5 7 8
-543_tabulate_dofs_1 = 0 2 3 5 6 8
-544_tabulate_dofs_2 = 0 1 3 4 6 7
+542_tabulate_facet_dofs_0 = 1 2 4 5 7 8
+543_tabulate_facet_dofs_1 = 0 2 3 5 6 8
+544_tabulate_facet_dofs_2 = 0 1 3 4 6 7
 545_tabulate_entity_dofs_0_0 =
 546_tabulate_entity_dofs_0_1 =
 547_tabulate_entity_dofs_0_2 =
@@ -632,9 +632,9 @@ Testing dof_map
 574_num_entity_dofs_1 = 0
 575_num_entity_dofs_2 = 0
 576_tabulate_dofs = 0 0 0 10001 10001 10001
-577_tabulate_dofs_0 = 1 2 4 5
-578_tabulate_dofs_1 = 0 2 3 5
-579_tabulate_dofs_2 = 0 1 3 4
+577_tabulate_facet_dofs_0 = 1 2 4 5
+578_tabulate_facet_dofs_1 = 0 2 3 5
+579_tabulate_facet_dofs_2 = 0 1 3 4
 580_tabulate_entity_dofs_0_0 =
 581_tabulate_entity_dofs_0_1 =
 582_tabulate_entity_dofs_0_2 =
@@ -667,9 +667,9 @@ Testing dof_map
 606_num_entity_dofs_1 = 0
 607_num_entity_dofs_2 = 0
 608_tabulate_dofs = 0 0 0
-609_tabulate_dofs_0 = 1 2
-610_tabulate_dofs_1 = 0 2
-611_tabulate_dofs_2 = 0 1
+609_tabulate_facet_dofs_0 = 1 2
+610_tabulate_facet_dofs_1 = 0 2
+611_tabulate_facet_dofs_2 = 0 1
 612_tabulate_entity_dofs_0_0 =
 613_tabulate_entity_dofs_0_1 =
 614_tabulate_entity_dofs_0_2 =
@@ -699,9 +699,9 @@ Testing dof_map
 635_num_entity_dofs_1 = 0
 636_num_entity_dofs_2 = 0
 637_tabulate_dofs = 0 0 0
-638_tabulate_dofs_0 = 1 2
-639_tabulate_dofs_1 = 0 2
-640_tabulate_dofs_2 = 0 1
+638_tabulate_facet_dofs_0 = 1 2
+639_tabulate_facet_dofs_1 = 0 2
+640_tabulate_facet_dofs_2 = 0 1
 641_tabulate_entity_dofs_0_0 =
 642_tabulate_entity_dofs_0_1 =
 643_tabulate_entity_dofs_0_2 =
@@ -731,9 +731,9 @@ Testing dof_map
 664_num_entity_dofs_1 = 0
 665_num_entity_dofs_2 = 0
 666_tabulate_dofs = 0 0 0
-667_tabulate_dofs_0 = 1 2
-668_tabulate_dofs_1 = 0 2
-669_tabulate_dofs_2 = 0 1
+667_tabulate_facet_dofs_0 = 1 2
+668_tabulate_facet_dofs_1 = 0 2
+669_tabulate_facet_dofs_2 = 0 1
 670_tabulate_entity_dofs_0_0 =
 671_tabulate_entity_dofs_0_1 =
 672_tabulate_entity_dofs_0_2 =
@@ -763,9 +763,9 @@ Testing dof_map
 693_num_entity_dofs_1 = 0
 694_num_entity_dofs_2 = 0
 695_tabulate_dofs = 0 0 0
-696_tabulate_dofs_0 = 1 2
-697_tabulate_dofs_1 = 0 2
-698_tabulate_dofs_2 = 0 1
+696_tabulate_facet_dofs_0 = 1 2
+697_tabulate_facet_dofs_1 = 0 2
+698_tabulate_facet_dofs_2 = 0 1
 699_tabulate_entity_dofs_0_0 =
 700_tabulate_entity_dofs_0_1 =
 701_tabulate_entity_dofs_0_2 =
@@ -844,7 +844,7 @@ Testing finite_element
 765_evaluate_dof_6 = 2.754
 766_evaluate_dof_7 = 3.8304
 767_evaluate_dof_8 = 6.8796
-768_evaluate_dofs = 0 0 0 0 0 0 0 0 0
+768_evaluate_dofs = 0.306 0.4256 0.7644 1.224 1.7024 3.0576 2.754 3.8304 6.8796
 769_interpolate_vertex_values = 0.306 1.224 2.754 0.4256 1.7024 3.8304 0.7644 3.0576 6.8796
 770_num_sub_elements = 2
 
@@ -888,7 +888,7 @@ Testing finite_element
 806_evaluate_dof_3 = 1.224
 807_evaluate_dof_4 = 1.7024
 808_evaluate_dof_5 = 3.0576
-809_evaluate_dofs = 0 0 0 0 0 0
+809_evaluate_dofs = 0.306 0.4256 0.7644 1.224 1.7024 3.0576
 810_interpolate_vertex_values = 0.306 1.224 0.4256 1.7024 0.7644 3.0576
 811_num_sub_elements = 2
 
@@ -916,7 +916,7 @@ Testing finite_element
 831_evaluate_dof_0 = 0.306
 832_evaluate_dof_1 = 0.4256
 833_evaluate_dof_2 = 0.7644
-834_evaluate_dofs = 0 0 0
+834_evaluate_dofs = 0.306 0.4256 0.7644
 835_interpolate_vertex_values = 0.306 0.4256 0.7644
 836_num_sub_elements = 0
 
@@ -944,7 +944,7 @@ Testing finite_element
 856_evaluate_dof_0 = 0.306
 857_evaluate_dof_1 = 0.4256
 858_evaluate_dof_2 = 0.7644
-859_evaluate_dofs = 0 0 0
+859_evaluate_dofs = 0.306 0.4256 0.7644
 860_interpolate_vertex_values = 0.306 0.4256 0.7644
 861_num_sub_elements = 0
 
@@ -972,7 +972,7 @@ Testing finite_element
 881_evaluate_dof_0 = 0.306
 882_evaluate_dof_1 = 0.4256
 883_evaluate_dof_2 = 0.7644
-884_evaluate_dofs = 0 0 0
+884_evaluate_dofs = 0.306 0.4256 0.7644
 885_interpolate_vertex_values = 0.306 0.4256 0.7644
 886_num_sub_elements = 0
 
@@ -1016,7 +1016,7 @@ Testing finite_element
 922_evaluate_dof_3 = 1.224
 923_evaluate_dof_4 = 1.7024
 924_evaluate_dof_5 = 3.0576
-925_evaluate_dofs = 0 0 0 0 0 0
+925_evaluate_dofs = 0.306 0.4256 0.7644 1.224 1.7024 3.0576
 926_interpolate_vertex_values = 0.306 1.224 0.4256 1.7024 0.7644 3.0576
 927_num_sub_elements = 2
 
@@ -1044,7 +1044,7 @@ Testing finite_element
 947_evaluate_dof_0 = 0.306
 948_evaluate_dof_1 = 0.4256
 949_evaluate_dof_2 = 0.7644
-950_evaluate_dofs = 0 0 0
+950_evaluate_dofs = 0.306 0.4256 0.7644
 951_interpolate_vertex_values = 0.306 0.4256 0.7644
 952_num_sub_elements = 0
 
@@ -1072,7 +1072,7 @@ Testing finite_element
 972_evaluate_dof_0 = 0.306
 973_evaluate_dof_1 = 0.4256
 974_evaluate_dof_2 = 0.7644
-975_evaluate_dofs = 0 0 0
+975_evaluate_dofs = 0.306 0.4256 0.7644
 976_interpolate_vertex_values = 0.306 0.4256 0.7644
 977_num_sub_elements = 0
 
@@ -1100,7 +1100,7 @@ Testing finite_element
 997_evaluate_dof_0 = 0.306
 998_evaluate_dof_1 = 0.4256
 999_evaluate_dof_2 = 0.7644
-1000_evaluate_dofs = 0 0 0
+1000_evaluate_dofs = 0.306 0.4256 0.7644
 1001_interpolate_vertex_values = 0.306 0.4256 0.7644
 1002_num_sub_elements = 0
 
@@ -1121,9 +1121,9 @@ Testing dof_map
 1015_num_entity_dofs_1 = 0
 1016_num_entity_dofs_2 = 0
 1017_tabulate_dofs = 0 0 0 10001 10001 10001 20002 20002 20002
-1018_tabulate_dofs_0 = 1 2 4 5 7 8
-1019_tabulate_dofs_1 = 0 2 3 5 6 8
-1020_tabulate_dofs_2 = 0 1 3 4 6 7
+1018_tabulate_facet_dofs_0 = 1 2 4 5 7 8
+1019_tabulate_facet_dofs_1 = 0 2 3 5 6 8
+1020_tabulate_facet_dofs_2 = 0 1 3 4 6 7
 1021_tabulate_entity_dofs_0_0 =
 1022_tabulate_entity_dofs_0_1 =
 1023_tabulate_entity_dofs_0_2 =
@@ -1159,9 +1159,9 @@ Testing dof_map
 1050_num_entity_dofs_1 = 0
 1051_num_entity_dofs_2 = 0
 1052_tabulate_dofs = 0 0 0 10001 10001 10001
-1053_tabulate_dofs_0 = 1 2 4 5
-1054_tabulate_dofs_1 = 0 2 3 5
-1055_tabulate_dofs_2 = 0 1 3 4
+1053_tabulate_facet_dofs_0 = 1 2 4 5
+1054_tabulate_facet_dofs_1 = 0 2 3 5
+1055_tabulate_facet_dofs_2 = 0 1 3 4
 1056_tabulate_entity_dofs_0_0 =
 1057_tabulate_entity_dofs_0_1 =
 1058_tabulate_entity_dofs_0_2 =
@@ -1194,9 +1194,9 @@ Testing dof_map
 1082_num_entity_dofs_1 = 0
 1083_num_entity_dofs_2 = 0
 1084_tabulate_dofs = 0 0 0
-1085_tabulate_dofs_0 = 1 2
-1086_tabulate_dofs_1 = 0 2
-1087_tabulate_dofs_2 = 0 1
+1085_tabulate_facet_dofs_0 = 1 2
+1086_tabulate_facet_dofs_1 = 0 2
+1087_tabulate_facet_dofs_2 = 0 1
 1088_tabulate_entity_dofs_0_0 =
 1089_tabulate_entity_dofs_0_1 =
 1090_tabulate_entity_dofs_0_2 =
@@ -1226,9 +1226,9 @@ Testing dof_map
 1111_num_entity_dofs_1 = 0
 1112_num_entity_dofs_2 = 0
 1113_tabulate_dofs = 0 0 0
-1114_tabulate_dofs_0 = 1 2
-1115_tabulate_dofs_1 = 0 2
-1116_tabulate_dofs_2 = 0 1
+1114_tabulate_facet_dofs_0 = 1 2
+1115_tabulate_facet_dofs_1 = 0 2
+1116_tabulate_facet_dofs_2 = 0 1
 1117_tabulate_entity_dofs_0_0 =
 1118_tabulate_entity_dofs_0_1 =
 1119_tabulate_entity_dofs_0_2 =
@@ -1258,9 +1258,9 @@ Testing dof_map
 1140_num_entity_dofs_1 = 0
 1141_num_entity_dofs_2 = 0
 1142_tabulate_dofs = 0 0 0
-1143_tabulate_dofs_0 = 1 2
-1144_tabulate_dofs_1 = 0 2
-1145_tabulate_dofs_2 = 0 1
+1143_tabulate_facet_dofs_0 = 1 2
+1144_tabulate_facet_dofs_1 = 0 2
+1145_tabulate_facet_dofs_2 = 0 1
 1146_tabulate_entity_dofs_0_0 =
 1147_tabulate_entity_dofs_0_1 =
 1148_tabulate_entity_dofs_0_2 =
@@ -1290,9 +1290,9 @@ Testing dof_map
 1169_num_entity_dofs_1 = 0
 1170_num_entity_dofs_2 = 0
 1171_tabulate_dofs = 0 0 0 10001 10001 10001
-1172_tabulate_dofs_0 = 1 2 4 5
-1173_tabulate_dofs_1 = 0 2 3 5
-1174_tabulate_dofs_2 = 0 1 3 4
+1172_tabulate_facet_dofs_0 = 1 2 4 5
+1173_tabulate_facet_dofs_1 = 0 2 3 5
+1174_tabulate_facet_dofs_2 = 0 1 3 4
 1175_tabulate_entity_dofs_0_0 =
 1176_tabulate_entity_dofs_0_1 =
 1177_tabulate_entity_dofs_0_2 =
@@ -1325,9 +1325,9 @@ Testing dof_map
 1201_num_entity_dofs_1 = 0
 1202_num_entity_dofs_2 = 0
 1203_tabulate_dofs = 0 0 0
-1204_tabulate_dofs_0 = 1 2
-1205_tabulate_dofs_1 = 0 2
-1206_tabulate_dofs_2 = 0 1
+1204_tabulate_facet_dofs_0 = 1 2
+1205_tabulate_facet_dofs_1 = 0 2
+1206_tabulate_facet_dofs_2 = 0 1
 1207_tabulate_entity_dofs_0_0 =
 1208_tabulate_entity_dofs_0_1 =
 1209_tabulate_entity_dofs_0_2 =
@@ -1357,9 +1357,9 @@ Testing dof_map
 1230_num_entity_dofs_1 = 0
 1231_num_entity_dofs_2 = 0
 1232_tabulate_dofs = 0 0 0
-1233_tabulate_dofs_0 = 1 2
-1234_tabulate_dofs_1 = 0 2
-1235_tabulate_dofs_2 = 0 1
+1233_tabulate_facet_dofs_0 = 1 2
+1234_tabulate_facet_dofs_1 = 0 2
+1235_tabulate_facet_dofs_2 = 0 1
 1236_tabulate_entity_dofs_0_0 =
 1237_tabulate_entity_dofs_0_1 =
 1238_tabulate_entity_dofs_0_2 =
@@ -1389,9 +1389,9 @@ Testing dof_map
 1259_num_entity_dofs_1 = 0
 1260_num_entity_dofs_2 = 0
 1261_tabulate_dofs = 0 0 0
-1262_tabulate_dofs_0 = 1 2
-1263_tabulate_dofs_1 = 0 2
-1264_tabulate_dofs_2 = 0 1
+1262_tabulate_facet_dofs_0 = 1 2
+1263_tabulate_facet_dofs_1 = 0 2
+1264_tabulate_facet_dofs_2 = 0 1
 1265_tabulate_entity_dofs_0_0 =
 1266_tabulate_entity_dofs_0_1 =
 1267_tabulate_entity_dofs_0_2 =

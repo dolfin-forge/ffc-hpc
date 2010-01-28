@@ -66,7 +66,7 @@ Testing finite_element
 59_evaluate_dof_7 = 1.67367465
 60_evaluate_dof_8 = -0.69400576
 61_evaluate_dof_9 = 8.4642624
-62_evaluate_dofs = 0 0 0 0 0 0 0 0 0 0
+62_evaluate_dofs = 0.1377 0.353248 0.145236 0.044352 2.70313175 -3.3101244 -11.20616574 1.67367465 -0.69400576 8.4642624
 63_interpolate_vertex_values = 0.1377 4.90899494 8.038016432 17.78250994 0.353248 -0.8866958676 4.006355262 17.05293841 0.145236 -14.19077424 -15.12601912 -27.29501766 0.044352 -4.426562821 3.549091365 -12.18973548
 64_num_sub_elements = 2
 
@@ -99,7 +99,7 @@ Testing finite_element
 89_evaluate_dof_1 = 0.353248
 90_evaluate_dof_2 = 0.145236
 91_evaluate_dof_3 = 0.044352
-92_evaluate_dofs = 0 0 0 0
+92_evaluate_dofs = 0.1377 0.353248 0.145236 0.044352
 93_interpolate_vertex_values = 0.1377 0.353248 0.145236 0.044352
 94_num_sub_elements = 0
 
@@ -143,7 +143,7 @@ Testing finite_element
 130_evaluate_dof_3 = 0.847027125
 131_evaluate_dof_4 = -0.57609216
 132_evaluate_dof_5 = 3.4124288
-133_evaluate_dofs = 0 0 0 0 0 0
+133_evaluate_dofs = 1.577087875 -1.10839014 -5.0497293 0.847027125 -0.57609216 3.4124288
 134_interpolate_vertex_values = 1.697682374 2.774175271 7.432861035 -0.7228361818 0.8072821977 7.441068356 -6.787832089 -7.508403985 -12.57935446 -1.730160218 2.723806163 -5.246358099
 135_num_sub_elements = 0
 
@@ -207,7 +207,7 @@ Testing finite_element
 191_evaluate_dof_7 = 1.67367465
 192_evaluate_dof_8 = -0.69400576
 193_evaluate_dof_9 = 8.4642624
-194_evaluate_dofs = 0 0 0 0 0 0 0 0 0 0
+194_evaluate_dofs = 0.1377 0.353248 0.145236 0.044352 2.70313175 -3.3101244 -11.20616574 1.67367465 -0.69400576 8.4642624
 195_interpolate_vertex_values = 0.1377 4.90899494 8.038016432 17.78250994 0.353248 -0.8866958676 4.006355262 17.05293841 0.145236 -14.19077424 -15.12601912 -27.29501766 0.044352 -4.426562821 3.549091365 -12.18973548
 196_num_sub_elements = 2
 
@@ -240,7 +240,7 @@ Testing finite_element
 221_evaluate_dof_1 = 0.353248
 222_evaluate_dof_2 = 0.145236
 223_evaluate_dof_3 = 0.044352
-224_evaluate_dofs = 0 0 0 0
+224_evaluate_dofs = 0.1377 0.353248 0.145236 0.044352
 225_interpolate_vertex_values = 0.1377 0.353248 0.145236 0.044352
 226_num_sub_elements = 0
 
@@ -284,7 +284,7 @@ Testing finite_element
 262_evaluate_dof_3 = 0.847027125
 263_evaluate_dof_4 = -0.57609216
 264_evaluate_dof_5 = 3.4124288
-265_evaluate_dofs = 0 0 0 0 0 0
+265_evaluate_dofs = 1.577087875 -1.10839014 -5.0497293 0.847027125 -0.57609216 3.4124288
 266_interpolate_vertex_values = 1.697682374 2.774175271 7.432861035 -0.7228361818 0.8072821977 7.441068356 -6.787832089 -7.508403985 -12.57935446 -1.730160218 2.723806163 -5.246358099
 267_num_sub_elements = 0
 
@@ -307,10 +307,10 @@ Testing dof_map
 282_num_entity_dofs_2 = 0
 283_num_entity_dofs_3 = 0
 284_tabulate_dofs = 0 0 0 0 10001 10002 10003 10004 10005 10006
-285_tabulate_dofs_0 = 1 2 3 4 5 6
-286_tabulate_dofs_1 = 0 2 3 4 7 8
-287_tabulate_dofs_2 = 0 1 3 5 7 9
-288_tabulate_dofs_3 = 0 1 2 6 8 9
+285_tabulate_facet_dofs_0 = 1 2 3 4 5 6
+286_tabulate_facet_dofs_1 = 0 2 3 4 7 8
+287_tabulate_facet_dofs_2 = 0 1 3 5 7 9
+288_tabulate_facet_dofs_3 = 0 1 2 6 8 9
 289_tabulate_entity_dofs_0_0 =
 290_tabulate_entity_dofs_0_1 =
 291_tabulate_entity_dofs_0_2 =
@@ -357,10 +357,10 @@ Testing dof_map
 329_num_entity_dofs_2 = 0
 330_num_entity_dofs_3 = 0
 331_tabulate_dofs = 0 0 0 0
-332_tabulate_dofs_0 = 1 2 3
-333_tabulate_dofs_1 = 0 2 3
-334_tabulate_dofs_2 = 0 1 3
-335_tabulate_dofs_3 = 0 1 2
+332_tabulate_facet_dofs_0 = 1 2 3
+333_tabulate_facet_dofs_1 = 0 2 3
+334_tabulate_facet_dofs_2 = 0 1 3
+335_tabulate_facet_dofs_3 = 0 1 2
 336_tabulate_entity_dofs_0_0 =
 337_tabulate_entity_dofs_0_1 =
 338_tabulate_entity_dofs_0_2 =
@@ -401,10 +401,10 @@ Testing dof_map
 370_num_entity_dofs_2 = 0
 371_num_entity_dofs_3 = 0
 372_tabulate_dofs = 0 1 2 3 4 5
-373_tabulate_dofs_0 = 0 1 2
-374_tabulate_dofs_1 = 0 3 4
-375_tabulate_dofs_2 = 1 3 5
-376_tabulate_dofs_3 = 2 4 5
+373_tabulate_facet_dofs_0 = 0 1 2
+374_tabulate_facet_dofs_1 = 0 3 4
+375_tabulate_facet_dofs_2 = 1 3 5
+376_tabulate_facet_dofs_3 = 2 4 5
 377_tabulate_entity_dofs_0_0 =
 378_tabulate_entity_dofs_0_1 =
 379_tabulate_entity_dofs_0_2 =
@@ -447,10 +447,10 @@ Testing dof_map
 413_num_entity_dofs_2 = 0
 414_num_entity_dofs_3 = 0
 415_tabulate_dofs = 0 0 0 0 10001 10002 10003 10004 10005 10006
-416_tabulate_dofs_0 = 1 2 3 4 5 6
-417_tabulate_dofs_1 = 0 2 3 4 7 8
-418_tabulate_dofs_2 = 0 1 3 5 7 9
-419_tabulate_dofs_3 = 0 1 2 6 8 9
+416_tabulate_facet_dofs_0 = 1 2 3 4 5 6
+417_tabulate_facet_dofs_1 = 0 2 3 4 7 8
+418_tabulate_facet_dofs_2 = 0 1 3 5 7 9
+419_tabulate_facet_dofs_3 = 0 1 2 6 8 9
 420_tabulate_entity_dofs_0_0 =
 421_tabulate_entity_dofs_0_1 =
 422_tabulate_entity_dofs_0_2 =
@@ -497,10 +497,10 @@ Testing dof_map
 460_num_entity_dofs_2 = 0
 461_num_entity_dofs_3 = 0
 462_tabulate_dofs = 0 0 0 0
-463_tabulate_dofs_0 = 1 2 3
-464_tabulate_dofs_1 = 0 2 3
-465_tabulate_dofs_2 = 0 1 3
-466_tabulate_dofs_3 = 0 1 2
+463_tabulate_facet_dofs_0 = 1 2 3
+464_tabulate_facet_dofs_1 = 0 2 3
+465_tabulate_facet_dofs_2 = 0 1 3
+466_tabulate_facet_dofs_3 = 0 1 2
 467_tabulate_entity_dofs_0_0 =
 468_tabulate_entity_dofs_0_1 =
 469_tabulate_entity_dofs_0_2 =
@@ -541,10 +541,10 @@ Testing dof_map
 501_num_entity_dofs_2 = 0
 502_num_entity_dofs_3 = 0
 503_tabulate_dofs = 0 1 2 3 4 5
-504_tabulate_dofs_0 = 0 1 2
-505_tabulate_dofs_1 = 0 3 4
-506_tabulate_dofs_2 = 1 3 5
-507_tabulate_dofs_3 = 2 4 5
+504_tabulate_facet_dofs_0 = 0 1 2
+505_tabulate_facet_dofs_1 = 0 3 4
+506_tabulate_facet_dofs_2 = 1 3 5
+507_tabulate_facet_dofs_3 = 2 4 5
 508_tabulate_entity_dofs_0_0 =
 509_tabulate_entity_dofs_0_1 =
 510_tabulate_entity_dofs_0_2 =
@@ -639,7 +639,7 @@ Testing finite_element
 590_evaluate_dof_7 = 1.67367465
 591_evaluate_dof_8 = -0.69400576
 592_evaluate_dof_9 = 8.4642624
-593_evaluate_dofs = 0 0 0 0 0 0 0 0 0 0
+593_evaluate_dofs = 0.1377 0.353248 0.145236 0.044352 2.70313175 -3.3101244 -11.20616574 1.67367465 -0.69400576 8.4642624
 594_interpolate_vertex_values = 0.1377 4.90899494 8.038016432 17.78250994 0.353248 -0.8866958676 4.006355262 17.05293841 0.145236 -14.19077424 -15.12601912 -27.29501766 0.044352 -4.426562821 3.549091365 -12.18973548
 595_num_sub_elements = 2
 
@@ -672,7 +672,7 @@ Testing finite_element
 620_evaluate_dof_1 = 0.353248
 621_evaluate_dof_2 = 0.145236
 622_evaluate_dof_3 = 0.044352
-623_evaluate_dofs = 0 0 0 0
+623_evaluate_dofs = 0.1377 0.353248 0.145236 0.044352
 624_interpolate_vertex_values = 0.1377 0.353248 0.145236 0.044352
 625_num_sub_elements = 0
 
@@ -716,7 +716,7 @@ Testing finite_element
 661_evaluate_dof_3 = 0.847027125
 662_evaluate_dof_4 = -0.57609216
 663_evaluate_dof_5 = 3.4124288
-664_evaluate_dofs = 0 0 0 0 0 0
+664_evaluate_dofs = 1.577087875 -1.10839014 -5.0497293 0.847027125 -0.57609216 3.4124288
 665_interpolate_vertex_values = 1.697682374 2.774175271 7.432861035 -0.7228361818 0.8072821977 7.441068356 -6.787832089 -7.508403985 -12.57935446 -1.730160218 2.723806163 -5.246358099
 666_num_sub_elements = 0
 
@@ -880,7 +880,7 @@ Testing finite_element
 822_evaluate_dof_27 = 3.4390575
 823_evaluate_dof_28 = 4.548096
 824_evaluate_dof_29 = 6.93792
-825_evaluate_dofs = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5.821362991 -4.200515273 8.685657048 -4.200515273 -19.44398921 -16.78749098 8.685657048 -16.78749098 8.034929884 0 0 0
+825_evaluate_dofs = 0.1377 0.353248 0.145236 0.044352 0.1566125 0.167178 0.302379 0.1273725 0.168448 0.25696 1.1016 2.825984 1.161888 0.354816 1.2529 1.337424 2.419032 1.01898 1.347584 2.05568 3.7179 9.537696 3.921372 1.197504 4.2285375 4.513806 8.164233 3.4390575 4.548096 6.93792
 826_interpolate_vertex_values = 0.1377 1.1016 3.7179 0.353248 2.825984 9.537696 0.145236 1.161888 3.921372 0.044352 0.354816 1.197504
 827_num_sub_elements = 3
 
@@ -943,7 +943,7 @@ Testing finite_element
 882_evaluate_dof_7 = 0.1273725
 883_evaluate_dof_8 = 0.168448
 884_evaluate_dof_9 = 0.25696
-885_evaluate_dofs = 5.821362991 -4.200515273 8.685657048 -4.200515273 -19.44398921 -16.78749098 8.685657048 -16.78749098 8.034929884 0
+885_evaluate_dofs = 0.1377 0.353248 0.145236 0.044352 0.1566125 0.167178 0.302379 0.1273725 0.168448 0.25696
 886_interpolate_vertex_values = 0.1377 0.353248 0.145236 0.044352
 887_num_sub_elements = 0
 
@@ -1006,7 +1006,7 @@ Testing finite_element
 942_evaluate_dof_7 = 0.1273725
 943_evaluate_dof_8 = 0.168448
 944_evaluate_dof_9 = 0.25696
-945_evaluate_dofs = 5.821362991 -4.200515273 8.685657048 -4.200515273 -19.44398921 -16.78749098 8.685657048 -16.78749098 8.034929884 0
+945_evaluate_dofs = 0.1377 0.353248 0.145236 0.044352 0.1566125 0.167178 0.302379 0.1273725 0.168448 0.25696
 946_interpolate_vertex_values = 0.1377 0.353248 0.145236 0.044352
 947_num_sub_elements = 0
 
@@ -1069,7 +1069,7 @@ Testing finite_element
 1002_evaluate_dof_7 = 0.1273725
 1003_evaluate_dof_8 = 0.168448
 1004_evaluate_dof_9 = 0.25696
-1005_evaluate_dofs = 5.821362991 -4.200515273 8.685657048 -4.200515273 -19.44398921 -16.78749098 8.685657048 -16.78749098 8.034929884 0
+1005_evaluate_dofs = 0.1377 0.353248 0.145236 0.044352 0.1566125 0.167178 0.302379 0.1273725 0.168448 0.25696
 1006_interpolate_vertex_values = 0.1377 0.353248 0.145236 0.044352
 1007_num_sub_elements = 0
 
@@ -1092,10 +1092,10 @@ Testing dof_map
 1022_num_entity_dofs_2 = 0
 1023_num_entity_dofs_3 = 0
 1024_tabulate_dofs = 0 0 0 0 10001 10002 10003 10004 10005 10006
-1025_tabulate_dofs_0 = 1 2 3 4 5 6
-1026_tabulate_dofs_1 = 0 2 3 4 7 8
-1027_tabulate_dofs_2 = 0 1 3 5 7 9
-1028_tabulate_dofs_3 = 0 1 2 6 8 9
+1025_tabulate_facet_dofs_0 = 1 2 3 4 5 6
+1026_tabulate_facet_dofs_1 = 0 2 3 4 7 8
+1027_tabulate_facet_dofs_2 = 0 1 3 5 7 9
+1028_tabulate_facet_dofs_3 = 0 1 2 6 8 9
 1029_tabulate_entity_dofs_0_0 =
 1030_tabulate_entity_dofs_0_1 =
 1031_tabulate_entity_dofs_0_2 =
@@ -1142,10 +1142,10 @@ Testing dof_map
 1069_num_entity_dofs_2 = 0
 1070_num_entity_dofs_3 = 0
 1071_tabulate_dofs = 0 0 0 0
-1072_tabulate_dofs_0 = 1 2 3
-1073_tabulate_dofs_1 = 0 2 3
-1074_tabulate_dofs_2 = 0 1 3
-1075_tabulate_dofs_3 = 0 1 2
+1072_tabulate_facet_dofs_0 = 1 2 3
+1073_tabulate_facet_dofs_1 = 0 2 3
+1074_tabulate_facet_dofs_2 = 0 1 3
+1075_tabulate_facet_dofs_3 = 0 1 2
 1076_tabulate_entity_dofs_0_0 =
 1077_tabulate_entity_dofs_0_1 =
 1078_tabulate_entity_dofs_0_2 =
@@ -1186,10 +1186,10 @@ Testing dof_map
 1110_num_entity_dofs_2 = 0
 1111_num_entity_dofs_3 = 0
 1112_tabulate_dofs = 0 1 2 3 4 5
-1113_tabulate_dofs_0 = 0 1 2
-1114_tabulate_dofs_1 = 0 3 4
-1115_tabulate_dofs_2 = 1 3 5
-1116_tabulate_dofs_3 = 2 4 5
+1113_tabulate_facet_dofs_0 = 0 1 2
+1114_tabulate_facet_dofs_1 = 0 3 4
+1115_tabulate_facet_dofs_2 = 1 3 5
+1116_tabulate_facet_dofs_3 = 2 4 5
 1117_tabulate_entity_dofs_0_0 =
 1118_tabulate_entity_dofs_0_1 =
 1119_tabulate_entity_dofs_0_2 =
@@ -1232,10 +1232,10 @@ Testing dof_map
 1153_num_entity_dofs_2 = 0
 1154_num_entity_dofs_3 = 0
 1155_tabulate_dofs = 0 0 0 0 10001 10002 10003 10004 10005 10006 20003 20003 20003 20003 30004 30005 30006 30007 30008 30009 40006 40006 40006 40006 50007 50008 50009 50010 50011 50012
-1156_tabulate_dofs_0 = 1 2 3 4 5 6 11 12 13 14 15 16 21 22 23 24 25 26
-1157_tabulate_dofs_1 = 0 2 3 4 7 8 10 12 13 14 17 18 20 22 23 24 27 28
-1158_tabulate_dofs_2 = 0 1 3 5 7 9 10 11 13 15 17 19 20 21 23 25 27 29
-1159_tabulate_dofs_3 = 0 1 2 6 8 9 10 11 12 16 18 19 20 21 22 26 28 29
+1156_tabulate_facet_dofs_0 = 1 2 3 4 5 6 11 12 13 14 15 16 21 22 23 24 25 26
+1157_tabulate_facet_dofs_1 = 0 2 3 4 7 8 10 12 13 14 17 18 20 22 23 24 27 28
+1158_tabulate_facet_dofs_2 = 0 1 3 5 7 9 10 11 13 15 17 19 20 21 23 25 27 29
+1159_tabulate_facet_dofs_3 = 0 1 2 6 8 9 10 11 12 16 18 19 20 21 22 26 28 29
 1160_tabulate_entity_dofs_0_0 =
 1161_tabulate_entity_dofs_0_1 =
 1162_tabulate_entity_dofs_0_2 =
@@ -1302,10 +1302,10 @@ Testing dof_map
 1220_num_entity_dofs_2 = 0
 1221_num_entity_dofs_3 = 0
 1222_tabulate_dofs = 0 0 0 0 10001 10002 10003 10004 10005 10006
-1223_tabulate_dofs_0 = 1 2 3 4 5 6
-1224_tabulate_dofs_1 = 0 2 3 4 7 8
-1225_tabulate_dofs_2 = 0 1 3 5 7 9
-1226_tabulate_dofs_3 = 0 1 2 6 8 9
+1223_tabulate_facet_dofs_0 = 1 2 3 4 5 6
+1224_tabulate_facet_dofs_1 = 0 2 3 4 7 8
+1225_tabulate_facet_dofs_2 = 0 1 3 5 7 9
+1226_tabulate_facet_dofs_3 = 0 1 2 6 8 9
 1227_tabulate_entity_dofs_0_0 =
 1228_tabulate_entity_dofs_0_1 =
 1229_tabulate_entity_dofs_0_2 =
@@ -1352,10 +1352,10 @@ Testing dof_map
 1267_num_entity_dofs_2 = 0
 1268_num_entity_dofs_3 = 0
 1269_tabulate_dofs = 0 0 0 0 10001 10002 10003 10004 10005 10006
-1270_tabulate_dofs_0 = 1 2 3 4 5 6
-1271_tabulate_dofs_1 = 0 2 3 4 7 8
-1272_tabulate_dofs_2 = 0 1 3 5 7 9
-1273_tabulate_dofs_3 = 0 1 2 6 8 9
+1270_tabulate_facet_dofs_0 = 1 2 3 4 5 6
+1271_tabulate_facet_dofs_1 = 0 2 3 4 7 8
+1272_tabulate_facet_dofs_2 = 0 1 3 5 7 9
+1273_tabulate_facet_dofs_3 = 0 1 2 6 8 9
 1274_tabulate_entity_dofs_0_0 =
 1275_tabulate_entity_dofs_0_1 =
 1276_tabulate_entity_dofs_0_2 =
@@ -1402,10 +1402,10 @@ Testing dof_map
 1314_num_entity_dofs_2 = 0
 1315_num_entity_dofs_3 = 0
 1316_tabulate_dofs = 0 0 0 0 10001 10002 10003 10004 10005 10006
-1317_tabulate_dofs_0 = 1 2 3 4 5 6
-1318_tabulate_dofs_1 = 0 2 3 4 7 8
-1319_tabulate_dofs_2 = 0 1 3 5 7 9
-1320_tabulate_dofs_3 = 0 1 2 6 8 9
+1317_tabulate_facet_dofs_0 = 1 2 3 4 5 6
+1318_tabulate_facet_dofs_1 = 0 2 3 4 7 8
+1319_tabulate_facet_dofs_2 = 0 1 3 5 7 9
+1320_tabulate_facet_dofs_3 = 0 1 2 6 8 9
 1321_tabulate_entity_dofs_0_0 =
 1322_tabulate_entity_dofs_0_1 =
 1323_tabulate_entity_dofs_0_2 =
