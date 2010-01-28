@@ -61,7 +61,7 @@ Testing finite_element
 54_evaluate_dof_6 = 2.754
 55_evaluate_dof_7 = 3.8304
 56_evaluate_dof_8 = 6.8796
-57_evaluate_dofs = 0 0 0 0 0 0 0 0 0
+57_evaluate_dofs = 0.306 0.4256 0.7644 1.224 1.7024 3.0576 2.754 3.8304 6.8796
 58_interpolate_vertex_values = 0.306 1.224 2.754 0.4256 1.7024 3.8304 0.7644 3.0576 6.8796
 59_num_sub_elements = 2
 
@@ -105,7 +105,7 @@ Testing finite_element
 95_evaluate_dof_3 = 1.224
 96_evaluate_dof_4 = 1.7024
 97_evaluate_dof_5 = 3.0576
-98_evaluate_dofs = 0 0 0 0 0 0
+98_evaluate_dofs = 0.306 0.4256 0.7644 1.224 1.7024 3.0576
 99_interpolate_vertex_values = 0.306 1.224 0.4256 1.7024 0.7644 3.0576
 100_num_sub_elements = 2
 
@@ -133,7 +133,7 @@ Testing finite_element
 120_evaluate_dof_0 = 0.306
 121_evaluate_dof_1 = 0.4256
 122_evaluate_dof_2 = 0.7644
-123_evaluate_dofs = 0 0 0
+123_evaluate_dofs = 0.306 0.4256 0.7644
 124_interpolate_vertex_values = 0.306 0.4256 0.7644
 125_num_sub_elements = 0
 
@@ -161,7 +161,7 @@ Testing finite_element
 145_evaluate_dof_0 = 0.306
 146_evaluate_dof_1 = 0.4256
 147_evaluate_dof_2 = 0.7644
-148_evaluate_dofs = 0 0 0
+148_evaluate_dofs = 0.306 0.4256 0.7644
 149_interpolate_vertex_values = 0.306 0.4256 0.7644
 150_num_sub_elements = 0
 
@@ -189,7 +189,7 @@ Testing finite_element
 170_evaluate_dof_0 = 0.306
 171_evaluate_dof_1 = 0.4256
 172_evaluate_dof_2 = 0.7644
-173_evaluate_dofs = 0 0 0
+173_evaluate_dofs = 0.306 0.4256 0.7644
 174_interpolate_vertex_values = 0.306 0.4256 0.7644
 175_num_sub_elements = 0
 
@@ -248,7 +248,7 @@ Testing finite_element
 226_evaluate_dof_6 = 2.754
 227_evaluate_dof_7 = 3.8304
 228_evaluate_dof_8 = 6.8796
-229_evaluate_dofs = 0 0 0 0 0 0 0 0 0
+229_evaluate_dofs = 0.306 0.4256 0.7644 1.224 1.7024 3.0576 2.754 3.8304 6.8796
 230_interpolate_vertex_values = 0.306 1.224 2.754 0.4256 1.7024 3.8304 0.7644 3.0576 6.8796
 231_num_sub_elements = 2
 
@@ -292,7 +292,7 @@ Testing finite_element
 267_evaluate_dof_3 = 1.224
 268_evaluate_dof_4 = 1.7024
 269_evaluate_dof_5 = 3.0576
-270_evaluate_dofs = 0 0 0 0 0 0
+270_evaluate_dofs = 0.306 0.4256 0.7644 1.224 1.7024 3.0576
 271_interpolate_vertex_values = 0.306 1.224 0.4256 1.7024 0.7644 3.0576
 272_num_sub_elements = 2
 
@@ -320,7 +320,7 @@ Testing finite_element
 292_evaluate_dof_0 = 0.306
 293_evaluate_dof_1 = 0.4256
 294_evaluate_dof_2 = 0.7644
-295_evaluate_dofs = 0 0 0
+295_evaluate_dofs = 0.306 0.4256 0.7644
 296_interpolate_vertex_values = 0.306 0.4256 0.7644
 297_num_sub_elements = 0
 
@@ -348,7 +348,7 @@ Testing finite_element
 317_evaluate_dof_0 = 0.306
 318_evaluate_dof_1 = 0.4256
 319_evaluate_dof_2 = 0.7644
-320_evaluate_dofs = 0 0 0
+320_evaluate_dofs = 0.306 0.4256 0.7644
 321_interpolate_vertex_values = 0.306 0.4256 0.7644
 322_num_sub_elements = 0
 
@@ -376,7 +376,7 @@ Testing finite_element
 342_evaluate_dof_0 = 0.306
 343_evaluate_dof_1 = 0.4256
 344_evaluate_dof_2 = 0.7644
-345_evaluate_dofs = 0 0 0
+345_evaluate_dofs = 0.306 0.4256 0.7644
 346_interpolate_vertex_values = 0.306 0.4256 0.7644
 347_num_sub_elements = 0
 
@@ -404,7 +404,7 @@ Testing finite_element
 367_evaluate_dof_0 = 0.306
 368_evaluate_dof_1 = 0.4256
 369_evaluate_dof_2 = 0.7644
-370_evaluate_dofs = 0 0 0
+370_evaluate_dofs = 0.306 0.4256 0.7644
 371_interpolate_vertex_values = 0.306 0.4256 0.7644
 372_num_sub_elements = 0
 
@@ -844,7 +844,7 @@ Testing finite_element
 765_evaluate_dof_6 = 2.754
 766_evaluate_dof_7 = 3.8304
 767_evaluate_dof_8 = 6.8796
-768_evaluate_dofs = 0 0 0 0 0 0 0 0 0
+768_evaluate_dofs = 0.306 0.4256 0.7644 1.224 1.7024 3.0576 2.754 3.8304 6.8796
 769_interpolate_vertex_values = 0.306 1.224 2.754 0.4256 1.7024 3.8304 0.7644 3.0576 6.8796
 770_num_sub_elements = 2
 
@@ -888,7 +888,7 @@ Testing finite_element
 806_evaluate_dof_3 = 1.224
 807_evaluate_dof_4 = 1.7024
 808_evaluate_dof_5 = 3.0576
-809_evaluate_dofs = 0 0 0 0 0 0
+809_evaluate_dofs = 0.306 0.4256 0.7644 1.224 1.7024 3.0576
 810_interpolate_vertex_values = 0.306 1.224 0.4256 1.7024 0.7644 3.0576
 811_num_sub_elements = 2
 
@@ -916,7 +916,7 @@ Testing finite_element
 831_evaluate_dof_0 = 0.306
 832_evaluate_dof_1 = 0.4256
 833_evaluate_dof_2 = 0.7644
-834_evaluate_dofs = 0 0 0
+834_evaluate_dofs = 0.306 0.4256 0.7644
 835_interpolate_vertex_values = 0.306 0.4256 0.7644
 836_num_sub_elements = 0
 
@@ -944,7 +944,7 @@ Testing finite_element
 856_evaluate_dof_0 = 0.306
 857_evaluate_dof_1 = 0.4256
 858_evaluate_dof_2 = 0.7644
-859_evaluate_dofs = 0 0 0
+859_evaluate_dofs = 0.306 0.4256 0.7644
 860_interpolate_vertex_values = 0.306 0.4256 0.7644
 861_num_sub_elements = 0
 
@@ -972,7 +972,7 @@ Testing finite_element
 881_evaluate_dof_0 = 0.306
 882_evaluate_dof_1 = 0.4256
 883_evaluate_dof_2 = 0.7644
-884_evaluate_dofs = 0 0 0
+884_evaluate_dofs = 0.306 0.4256 0.7644
 885_interpolate_vertex_values = 0.306 0.4256 0.7644
 886_num_sub_elements = 0
 
@@ -1016,7 +1016,7 @@ Testing finite_element
 922_evaluate_dof_3 = 1.224
 923_evaluate_dof_4 = 1.7024
 924_evaluate_dof_5 = 3.0576
-925_evaluate_dofs = 0 0 0 0 0 0
+925_evaluate_dofs = 0.306 0.4256 0.7644 1.224 1.7024 3.0576
 926_interpolate_vertex_values = 0.306 1.224 0.4256 1.7024 0.7644 3.0576
 927_num_sub_elements = 2
 
@@ -1044,7 +1044,7 @@ Testing finite_element
 947_evaluate_dof_0 = 0.306
 948_evaluate_dof_1 = 0.4256
 949_evaluate_dof_2 = 0.7644
-950_evaluate_dofs = 0 0 0
+950_evaluate_dofs = 0.306 0.4256 0.7644
 951_interpolate_vertex_values = 0.306 0.4256 0.7644
 952_num_sub_elements = 0
 
@@ -1072,7 +1072,7 @@ Testing finite_element
 972_evaluate_dof_0 = 0.306
 973_evaluate_dof_1 = 0.4256
 974_evaluate_dof_2 = 0.7644
-975_evaluate_dofs = 0 0 0
+975_evaluate_dofs = 0.306 0.4256 0.7644
 976_interpolate_vertex_values = 0.306 0.4256 0.7644
 977_num_sub_elements = 0
 
@@ -1100,7 +1100,7 @@ Testing finite_element
 997_evaluate_dof_0 = 0.306
 998_evaluate_dof_1 = 0.4256
 999_evaluate_dof_2 = 0.7644
-1000_evaluate_dofs = 0 0 0
+1000_evaluate_dofs = 0.306 0.4256 0.7644
 1001_interpolate_vertex_values = 0.306 0.4256 0.7644
 1002_num_sub_elements = 0
 

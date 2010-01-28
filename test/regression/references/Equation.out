@@ -30,7 +30,7 @@ Testing finite_element
 23_evaluate_dof_0 = 0.306
 24_evaluate_dof_1 = 0.4256
 25_evaluate_dof_2 = 0.7644
-26_evaluate_dofs = 0 0 0
+26_evaluate_dofs = 0.306 0.4256 0.7644
 27_interpolate_vertex_values = 0.306 0.4256 0.7644
 28_num_sub_elements = 0
 
@@ -58,7 +58,7 @@ Testing finite_element
 48_evaluate_dof_0 = 0.306
 49_evaluate_dof_1 = 0.4256
 50_evaluate_dof_2 = 0.7644
-51_evaluate_dofs = 0 0 0
+51_evaluate_dofs = 0.306 0.4256 0.7644
 52_interpolate_vertex_values = 0.306 0.4256 0.7644
 53_num_sub_elements = 0
 
@@ -161,7 +161,7 @@ Testing finite_element
 136_evaluate_dof_0 = 0.306
 137_evaluate_dof_1 = 0.4256
 138_evaluate_dof_2 = 0.7644
-139_evaluate_dofs = 0 0 0
+139_evaluate_dofs = 0.306 0.4256 0.7644
 140_interpolate_vertex_values = 0.306 0.4256 0.7644
 141_num_sub_elements = 0
 
@@ -189,7 +189,7 @@ Testing finite_element
 161_evaluate_dof_0 = 0.306
 162_evaluate_dof_1 = 0.4256
 163_evaluate_dof_2 = 0.7644
-164_evaluate_dofs = 0 0 0
+164_evaluate_dofs = 0.306 0.4256 0.7644
 165_interpolate_vertex_values = 0.306 0.4256 0.7644
 166_num_sub_elements = 0
 

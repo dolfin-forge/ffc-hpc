@@ -30,7 +30,7 @@ Testing finite_element
 23_evaluate_dof_0 = 0.306
 24_evaluate_dof_1 = 0.4256
 25_evaluate_dof_2 = 0.7644
-26_evaluate_dofs = 0 0 0
+26_evaluate_dofs = 0.306 0.4256 0.7644
 27_interpolate_vertex_values = 0.306 0.4256 0.7644
 28_num_sub_elements = 0
 
@@ -58,7 +58,7 @@ Testing finite_element
 48_evaluate_dof_0 = 0.306
 49_evaluate_dof_1 = 0.4256
 50_evaluate_dof_2 = 0.7644
-51_evaluate_dofs = 0 0 0
+51_evaluate_dofs = 0.306 0.4256 0.7644
 52_interpolate_vertex_values = 0.306 0.4256 0.7644
 53_num_sub_elements = 0
 
@@ -86,7 +86,7 @@ Testing finite_element
 73_evaluate_dof_0 = 0.306
 74_evaluate_dof_1 = 0.4256
 75_evaluate_dof_2 = 0.7644
-76_evaluate_dofs = 0 0 0
+76_evaluate_dofs = 0.306 0.4256 0.7644
 77_interpolate_vertex_values = 0.306 0.4256 0.7644
 78_num_sub_elements = 0
 
@@ -104,7 +104,7 @@ Testing finite_element
 88_evaluate_basis_derivatives_all_1 = 0 0
 89_evaluate_basis_derivatives_all_2 = 0 0 0 0
 90_evaluate_dof_0 = 0.5096888889
-91_evaluate_dofs = 0
+91_evaluate_dofs = 0.5096888889
 92_interpolate_vertex_values = 0.5096888889 0.5096888889 0.5096888889
 93_num_sub_elements = 0
 
@@ -269,7 +269,7 @@ Testing finite_element
 232_evaluate_dof_0 = 0.306
 233_evaluate_dof_1 = 0.4256
 234_evaluate_dof_2 = 0.7644
-235_evaluate_dofs = 0 0 0
+235_evaluate_dofs = 0.306 0.4256 0.7644
 236_interpolate_vertex_values = 0.306 0.4256 0.7644
 237_num_sub_elements = 0
 
@@ -297,7 +297,7 @@ Testing finite_element
 257_evaluate_dof_0 = 0.306
 258_evaluate_dof_1 = 0.4256
 259_evaluate_dof_2 = 0.7644
-260_evaluate_dofs = 0 0 0
+260_evaluate_dofs = 0.306 0.4256 0.7644
 261_interpolate_vertex_values = 0.306 0.4256 0.7644
 262_num_sub_elements = 0
 
@@ -325,7 +325,7 @@ Testing finite_element
 282_evaluate_dof_0 = 0.306
 283_evaluate_dof_1 = 0.4256
 284_evaluate_dof_2 = 0.7644
-285_evaluate_dofs = 0 0 0
+285_evaluate_dofs = 0.306 0.4256 0.7644
 286_interpolate_vertex_values = 0.306 0.4256 0.7644
 287_num_sub_elements = 0
 
@@ -343,7 +343,7 @@ Testing finite_element
 297_evaluate_basis_derivatives_all_1 = 0 0
 298_evaluate_basis_derivatives_all_2 = 0 0 0 0
 299_evaluate_dof_0 = 0.5096888889
-300_evaluate_dofs = 0
+300_evaluate_dofs = 0.5096888889
 301_interpolate_vertex_values = 0.5096888889 0.5096888889 0.5096888889
 302_num_sub_elements = 0
 
