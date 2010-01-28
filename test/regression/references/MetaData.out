@@ -79,9 +79,9 @@ Testing dof_map
 66_num_entity_dofs_1 = 0
 67_num_entity_dofs_2 = 0
 68_tabulate_dofs = 0 0 0
-69_tabulate_dofs_0 = 1 2
-70_tabulate_dofs_1 = 0 2
-71_tabulate_dofs_2 = 0 1
+69_tabulate_facet_dofs_0 = 1 2
+70_tabulate_facet_dofs_1 = 0 2
+71_tabulate_facet_dofs_2 = 0 1
 72_tabulate_entity_dofs_0_0 =
 73_tabulate_entity_dofs_0_1 =
 74_tabulate_entity_dofs_0_2 =
@@ -111,9 +111,9 @@ Testing dof_map
 95_num_entity_dofs_1 = 0
 96_num_entity_dofs_2 = 0
 97_tabulate_dofs = 0 0 0
-98_tabulate_dofs_0 = 1 2
-99_tabulate_dofs_1 = 0 2
-100_tabulate_dofs_2 = 0 1
+98_tabulate_facet_dofs_0 = 1 2
+99_tabulate_facet_dofs_1 = 0 2
+100_tabulate_facet_dofs_2 = 0 1
 101_tabulate_entity_dofs_0_0 =
 102_tabulate_entity_dofs_0_1 =
 103_tabulate_entity_dofs_0_2 =
