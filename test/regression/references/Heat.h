@@ -76,22 +76,22 @@ public:
     // Get coordinates and map to the reference (FIAT) element
     
     // Reset values
-    *values = 0.000000000000000;
+    *values = 0.00000000;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Array of basisvalues
-    double basisvalues[1] = {0.000000000000000};
+    double basisvalues[1] = {0.00000000};
     
     // Declare helper variables
     
     // Compute basisvalues
-    basisvalues[0] = 1.000000000000000;
+    basisvalues[0] = 1.00000000;
     
     // Table(s) of coefficients
     static const double coefficients0[1][1] = \
-    {{1.000000000000000}};
+    {{1.00000000}};
     
     // Compute value(s).
     for (unsigned int r = 0; r < 1; r++)
@@ -200,46 +200,46 @@ public:
     // Reset values. Assuming that values is always an array.
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      values[r] = 0.000000000000000;
+      values[r] = 0.00000000;
     }// end loop over 'r'
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Array of basisvalues
-    double basisvalues[1] = {0.000000000000000};
+    double basisvalues[1] = {0.00000000};
     
     // Declare helper variables
     
     // Compute basisvalues
-    basisvalues[0] = 1.000000000000000;
+    basisvalues[0] = 1.00000000;
     
     // Table(s) of coefficients
     static const double coefficients0[1][1] = \
-    {{1.000000000000000}};
+    {{1.00000000}};
     
     // Tables of derivatives of the polynomial base (transpose).
     static const double dmats0[1][1] = \
-    {{0.000000000000000}};
+    {{0.00000000}};
     
     static const double dmats1[1][1] = \
-    {{0.000000000000000}};
+    {{0.00000000}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      derivatives[r] = 0.000000000000000;
+      derivatives[r] = 0.00000000;
     }// end loop over 'r'
     
     // Declare derivative matrix (of polynomial basis).
     double dmats[1][1] = \
-    {{1.000000000000000}};
+    {{1.00000000}};
     
     // Declare (auxiliary) derivative matrix (of polynomial basis).
     double dmats_old[1][1] = \
-    {{1.000000000000000}};
+    {{1.00000000}};
     
     // Loop possible derivatives.
     for (unsigned int r = 0; r < num_derivatives; r++)
@@ -249,10 +249,10 @@ public:
       {
         for (unsigned int u = 0; u < 1; u++)
         {
-          dmats[t][u] = 0.000000000000000;
+          dmats[t][u] = 0.00000000;
           if (t == u)
           {
-          dmats[t][u] = 1.000000000000000;
+          dmats[t][u] = 1.00000000;
           }
           
         }// end loop over 'u'
@@ -267,7 +267,7 @@ public:
           for (unsigned int u = 0; u < 1; u++)
           {
             dmats_old[t][u] = dmats[t][u];
-            dmats[t][u] = 0.000000000000000;
+            dmats[t][u] = 0.00000000;
           }// end loop over 'u'
         }// end loop over 't'
         
@@ -489,42 +489,42 @@ public:
     double Y = (J_00*(2.0*coordinates[1] - C1) + J_10*(C0 - 2.0*coordinates[0])) / detJ;
     
     // Reset values
-    *values = 0.000000000000000;
+    *values = 0.00000000;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Array of basisvalues
-    double basisvalues[3] = {0.000000000000000, 0.000000000000000, 0.000000000000000};
+    double basisvalues[3] = {0.00000000, 0.00000000, 0.00000000};
     
     // Declare helper variables
     unsigned int rr = 0;
     unsigned int ss = 0;
-    double tmp0 = (1.000000000000000 + Y + 2.000000000000000*X)/2.000000000000000;
+    double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
     
     // Compute basisvalues
-    basisvalues[0] = 1.000000000000000;
+    basisvalues[0] = 1.00000000;
     basisvalues[1] = tmp0;
     for (unsigned int r = 0; r < 1; r++)
     {
       rr = (r + 1)*(r + 1 + 1)/2 + 1;
       ss = r*(r + 1)/2;
-      basisvalues[rr] = basisvalues[ss]*(0.500000000000000 + r + Y*(1.500000000000000 + r));
+      basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 2; r++)
     {
       for (unsigned int s = 0; s < 2 - r; s++)
       {
         rr = (r + s)*(r + s + 1)/2 + s;
-        basisvalues[rr] *= std::sqrt((0.500000000000000 + r)*(1.000000000000000 + r + s));
+        basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
     
     // Table(s) of coefficients
     static const double coefficients0[3][3] = \
-    {{0.471404520791032, -0.288675134594813, -0.166666666666667},
-    {0.471404520791032, 0.288675134594813, -0.166666666666667},
-    {0.471404520791032, 0.000000000000000, 0.333333333333333}};
+    {{0.47140452, -0.28867513, -0.16666667},
+    {0.47140452, 0.28867513, -0.16666667},
+    {0.47140452, 0.00000000, 0.33333333}};
     
     // Compute value(s).
     for (unsigned int r = 0; r < 3; r++)
@@ -539,7 +539,7 @@ public:
                                   const ufc::cell& c) const
   {
     // Helper variable to hold values of a single dof.
-    double dof_values = 0.000000000000000;
+    double dof_values = 0.00000000;
     
     // Loop dofs and call evaluate_basis.
     for (unsigned int r = 0; r < 3; r++)
@@ -644,74 +644,74 @@ public:
     // Reset values. Assuming that values is always an array.
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      values[r] = 0.000000000000000;
+      values[r] = 0.00000000;
     }// end loop over 'r'
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Array of basisvalues
-    double basisvalues[3] = {0.000000000000000, 0.000000000000000, 0.000000000000000};
+    double basisvalues[3] = {0.00000000, 0.00000000, 0.00000000};
     
     // Declare helper variables
     unsigned int rr = 0;
     unsigned int ss = 0;
-    double tmp0 = (1.000000000000000 + Y + 2.000000000000000*X)/2.000000000000000;
+    double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
     
     // Compute basisvalues
-    basisvalues[0] = 1.000000000000000;
+    basisvalues[0] = 1.00000000;
     basisvalues[1] = tmp0;
     for (unsigned int r = 0; r < 1; r++)
     {
       rr = (r + 1)*(r + 1 + 1)/2 + 1;
       ss = r*(r + 1)/2;
-      basisvalues[rr] = basisvalues[ss]*(0.500000000000000 + r + Y*(1.500000000000000 + r));
+      basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 2; r++)
     {
       for (unsigned int s = 0; s < 2 - r; s++)
       {
         rr = (r + s)*(r + s + 1)/2 + s;
-        basisvalues[rr] *= std::sqrt((0.500000000000000 + r)*(1.000000000000000 + r + s));
+        basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
     
     // Table(s) of coefficients
     static const double coefficients0[3][3] = \
-    {{0.471404520791032, -0.288675134594813, -0.166666666666667},
-    {0.471404520791032, 0.288675134594813, -0.166666666666667},
-    {0.471404520791032, 0.000000000000000, 0.333333333333333}};
+    {{0.47140452, -0.28867513, -0.16666667},
+    {0.47140452, 0.28867513, -0.16666667},
+    {0.47140452, 0.00000000, 0.33333333}};
     
     // Tables of derivatives of the polynomial base (transpose).
     static const double dmats0[3][3] = \
-    {{0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {4.898979485566356, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000}};
+    {{0.00000000, 0.00000000, 0.00000000},
+    {4.89897949, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000}};
     
     static const double dmats1[3][3] = \
-    {{0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {2.449489742783178, 0.000000000000000, 0.000000000000000},
-    {4.242640687119285, 0.000000000000000, 0.000000000000000}};
+    {{0.00000000, 0.00000000, 0.00000000},
+    {2.44948974, 0.00000000, 0.00000000},
+    {4.24264069, 0.00000000, 0.00000000}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      derivatives[r] = 0.000000000000000;
+      derivatives[r] = 0.00000000;
     }// end loop over 'r'
     
     // Declare derivative matrix (of polynomial basis).
     double dmats[3][3] = \
-    {{1.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 1.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 1.000000000000000}};
+    {{1.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 1.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 1.00000000}};
     
     // Declare (auxiliary) derivative matrix (of polynomial basis).
     double dmats_old[3][3] = \
-    {{1.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 1.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 1.000000000000000}};
+    {{1.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 1.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 1.00000000}};
     
     // Loop possible derivatives.
     for (unsigned int r = 0; r < num_derivatives; r++)
@@ -721,10 +721,10 @@ public:
       {
         for (unsigned int u = 0; u < 3; u++)
         {
-          dmats[t][u] = 0.000000000000000;
+          dmats[t][u] = 0.00000000;
           if (t == u)
           {
-          dmats[t][u] = 1.000000000000000;
+          dmats[t][u] = 1.00000000;
           }
           
         }// end loop over 'u'
@@ -739,7 +739,7 @@ public:
           for (unsigned int u = 0; u < 3; u++)
           {
             dmats_old[t][u] = dmats[t][u];
-            dmats[t][u] = 0.000000000000000;
+            dmats[t][u] = 0.00000000;
           }// end loop over 'u'
         }// end loop over 't'
         
@@ -822,7 +822,7 @@ public:
     double *dof_values = new double [num_derivatives];
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      dof_values[r] = 0.000000000000000;
+      dof_values[r] = 0.00000000;
     }// end loop over 'r'
     
     // Loop dofs and call evaluate_basis_derivatives.
@@ -1449,31 +1449,31 @@ public:
     const double det = std::abs(detJ);
     
     // Array of quadrature weights
-    static const double W4[4] = {0.159020690871988, 0.090979309128011, 0.159020690871988, 0.090979309128011};
-    // Quadrature points on the UFC reference element: (0.178558728263616, 0.155051025721682), (0.075031110222608, 0.644948974278318), (0.666390246014701, 0.155051025721682), (0.280019915499074, 0.644948974278318)
+    static const double W4[4] = {0.15902069, 0.09097931, 0.15902069, 0.09097931};
+    // Quadrature points on the UFC reference element: (0.17855873, 0.15505103), (0.07503111, 0.64494897), (0.66639025, 0.15505103), (0.28001992, 0.64494897)
     
     // Value of basis functions at quadrature points.
     static const double FE0[4][3] = \
-    {{0.666390246014701, 0.178558728263616, 0.155051025721682},
-    {0.280019915499074, 0.075031110222608, 0.644948974278318},
-    {0.178558728263616, 0.666390246014701, 0.155051025721682},
-    {0.075031110222608, 0.280019915499074, 0.644948974278318}};
+    {{0.66639025, 0.17855873, 0.15505103},
+    {0.28001992, 0.07503111, 0.64494897},
+    {0.17855873, 0.66639025, 0.15505103},
+    {0.07503111, 0.28001992, 0.64494897}};
     
     static const double FE0_D01[4][3] = \
-    {{-1.000000000000000, 0.000000000000000, 1.000000000000000},
-    {-1.000000000000000, 0.000000000000000, 1.000000000000000},
-    {-1.000000000000000, 0.000000000000000, 1.000000000000000},
-    {-1.000000000000000, 0.000000000000000, 1.000000000000000}};
+    {{-1.00000000, 0.00000000, 1.00000000},
+    {-1.00000000, 0.00000000, 1.00000000},
+    {-1.00000000, 0.00000000, 1.00000000},
+    {-1.00000000, 0.00000000, 1.00000000}};
     
     static const double FE0_D10[4][3] = \
-    {{-1.000000000000000, 1.000000000000000, 0.000000000000000},
-    {-1.000000000000000, 1.000000000000000, 0.000000000000000},
-    {-1.000000000000000, 1.000000000000000, 0.000000000000000},
-    {-1.000000000000000, 1.000000000000000, 0.000000000000000}};
+    {{-1.00000000, 1.00000000, 0.00000000},
+    {-1.00000000, 1.00000000, 0.00000000},
+    {-1.00000000, 1.00000000, 0.00000000},
+    {-1.00000000, 1.00000000, 0.00000000}};
     
     for (unsigned int r = 0; r < 9; r++)
     {
-      A[r] = 0.000000000000000;
+      A[r] = 0.00000000;
     }// end loop over 'r'
     
     // Compute element tensor using UFL quadrature representation
@@ -1485,7 +1485,7 @@ public:
     {
       
       // Coefficient declarations
-      double F0 = 0.000000000000000;
+      double F0 = 0.00000000;
       
       // Total number of operations to compute function values = 6
       for (unsigned int r = 0; r < 3; r++)
@@ -1563,9 +1563,9 @@ public:
     const double G1_2_0 = det*w[1][2]*w[2][0]*(1.0);
     
     // Compute element tensor
-    A[0] = 0.083333333333333*G0_0 + 0.041666666666667*G0_1 + 0.041666666666667*G0_2 + 0.083333333333333*G1_0_0 + 0.041666666666667*G1_1_0 + 0.041666666666667*G1_2_0;
-    A[1] = 0.041666666666667*G0_0 + 0.083333333333333*G0_1 + 0.041666666666667*G0_2 + 0.041666666666667*G1_0_0 + 0.083333333333333*G1_1_0 + 0.041666666666667*G1_2_0;
-    A[2] = 0.041666666666667*G0_0 + 0.041666666666667*G0_1 + 0.083333333333333*G0_2 + 0.041666666666667*G1_0_0 + 0.041666666666667*G1_1_0 + 0.083333333333333*G1_2_0;
+    A[0] = 0.08333333*G0_0 + 0.04166667*G0_1 + 0.04166667*G0_2 + 0.08333333*G1_0_0 + 0.04166667*G1_1_0 + 0.04166667*G1_2_0;
+    A[1] = 0.04166667*G0_0 + 0.08333333*G0_1 + 0.04166667*G0_2 + 0.04166667*G1_0_0 + 0.08333333*G1_1_0 + 0.04166667*G1_2_0;
+    A[2] = 0.04166667*G0_0 + 0.04166667*G0_1 + 0.08333333*G0_2 + 0.04166667*G1_0_0 + 0.04166667*G1_1_0 + 0.08333333*G1_2_0;
   }
 
 };

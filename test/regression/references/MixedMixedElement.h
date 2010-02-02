@@ -76,22 +76,22 @@ public:
     // Get coordinates and map to the reference (FIAT) element
     
     // Reset values
-    *values = 0.000000000000000;
+    *values = 0.00000000;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Array of basisvalues
-    double basisvalues[1] = {0.000000000000000};
+    double basisvalues[1] = {0.00000000};
     
     // Declare helper variables
     
     // Compute basisvalues
-    basisvalues[0] = 1.000000000000000;
+    basisvalues[0] = 1.00000000;
     
     // Table(s) of coefficients
     static const double coefficients0[1][1] = \
-    {{1.000000000000000}};
+    {{1.00000000}};
     
     // Compute value(s).
     for (unsigned int r = 0; r < 1; r++)
@@ -200,46 +200,46 @@ public:
     // Reset values. Assuming that values is always an array.
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      values[r] = 0.000000000000000;
+      values[r] = 0.00000000;
     }// end loop over 'r'
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Array of basisvalues
-    double basisvalues[1] = {0.000000000000000};
+    double basisvalues[1] = {0.00000000};
     
     // Declare helper variables
     
     // Compute basisvalues
-    basisvalues[0] = 1.000000000000000;
+    basisvalues[0] = 1.00000000;
     
     // Table(s) of coefficients
     static const double coefficients0[1][1] = \
-    {{1.000000000000000}};
+    {{1.00000000}};
     
     // Tables of derivatives of the polynomial base (transpose).
     static const double dmats0[1][1] = \
-    {{0.000000000000000}};
+    {{0.00000000}};
     
     static const double dmats1[1][1] = \
-    {{0.000000000000000}};
+    {{0.00000000}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      derivatives[r] = 0.000000000000000;
+      derivatives[r] = 0.00000000;
     }// end loop over 'r'
     
     // Declare derivative matrix (of polynomial basis).
     double dmats[1][1] = \
-    {{1.000000000000000}};
+    {{1.00000000}};
     
     // Declare (auxiliary) derivative matrix (of polynomial basis).
     double dmats_old[1][1] = \
-    {{1.000000000000000}};
+    {{1.00000000}};
     
     // Loop possible derivatives.
     for (unsigned int r = 0; r < num_derivatives; r++)
@@ -249,10 +249,10 @@ public:
       {
         for (unsigned int u = 0; u < 1; u++)
         {
-          dmats[t][u] = 0.000000000000000;
+          dmats[t][u] = 0.00000000;
           if (t == u)
           {
-          dmats[t][u] = 1.000000000000000;
+          dmats[t][u] = 1.00000000;
           }
           
         }// end loop over 'u'
@@ -267,7 +267,7 @@ public:
           for (unsigned int u = 0; u < 1; u++)
           {
             dmats_old[t][u] = dmats[t][u];
-            dmats[t][u] = 0.000000000000000;
+            dmats[t][u] = 0.00000000;
           }// end loop over 'u'
         }// end loop over 't'
         
@@ -488,24 +488,24 @@ public:
     // Get coordinates and map to the reference (FIAT) element
     
     // Reset values
-    values[0] = 0.000000000000000;
-    values[1] = 0.000000000000000;
+    values[0] = 0.00000000;
+    values[1] = 0.00000000;
     if (0 <= i && i <= 0)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i;
       
       // Array of basisvalues
-      double basisvalues[1] = {0.000000000000000};
+      double basisvalues[1] = {0.00000000};
       
       // Declare helper variables
       
       // Compute basisvalues
-      basisvalues[0] = 1.000000000000000;
+      basisvalues[0] = 1.00000000;
       
       // Table(s) of coefficients
       static const double coefficients0[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 1; r++)
@@ -520,16 +520,16 @@ public:
       const unsigned int dof = i - 1;
       
       // Array of basisvalues
-      double basisvalues[1] = {0.000000000000000};
+      double basisvalues[1] = {0.00000000};
       
       // Declare helper variables
       
       // Compute basisvalues
-      basisvalues[0] = 1.000000000000000;
+      basisvalues[0] = 1.00000000;
       
       // Table(s) of coefficients
       static const double coefficients0[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 1; r++)
@@ -546,7 +546,7 @@ public:
                                   const ufc::cell& c) const
   {
     // Helper variable to hold values of a single dof.
-    double dof_values[2] = {0.000000000000000, 0.000000000000000};
+    double dof_values[2] = {0.00000000, 0.00000000};
     
     // Loop dofs and call evaluate_basis.
     for (unsigned int r = 0; r < 2; r++)
@@ -650,7 +650,7 @@ public:
     // Reset values. Assuming that values is always an array.
     for (unsigned int r = 0; r < 2*num_derivatives; r++)
     {
-      values[r] = 0.000000000000000;
+      values[r] = 0.00000000;
     }// end loop over 'r'
     
     if (0 <= i && i <= 0)
@@ -659,39 +659,39 @@ public:
       const unsigned int dof = i;
       
       // Array of basisvalues
-      double basisvalues[1] = {0.000000000000000};
+      double basisvalues[1] = {0.00000000};
       
       // Declare helper variables
       
       // Compute basisvalues
-      basisvalues[0] = 1.000000000000000;
+      basisvalues[0] = 1.00000000;
       
       // Table(s) of coefficients
       static const double coefficients0[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[1][1] = \
-      {{0.000000000000000}};
+      {{0.00000000}};
       
       static const double dmats1[1][1] = \
-      {{0.000000000000000}};
+      {{0.00000000}};
       
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.000000000000000;
+        derivatives[r] = 0.00000000;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -701,10 +701,10 @@ public:
         {
           for (unsigned int u = 0; u < 1; u++)
           {
-            dmats[t][u] = 0.000000000000000;
+            dmats[t][u] = 0.00000000;
             if (t == u)
             {
-            dmats[t][u] = 1.000000000000000;
+            dmats[t][u] = 1.00000000;
             }
             
           }// end loop over 'u'
@@ -719,7 +719,7 @@ public:
             for (unsigned int u = 0; u < 1; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.000000000000000;
+              dmats[t][u] = 0.00000000;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -790,39 +790,39 @@ public:
       const unsigned int dof = i - 1;
       
       // Array of basisvalues
-      double basisvalues[1] = {0.000000000000000};
+      double basisvalues[1] = {0.00000000};
       
       // Declare helper variables
       
       // Compute basisvalues
-      basisvalues[0] = 1.000000000000000;
+      basisvalues[0] = 1.00000000;
       
       // Table(s) of coefficients
       static const double coefficients0[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[1][1] = \
-      {{0.000000000000000}};
+      {{0.00000000}};
       
       static const double dmats1[1][1] = \
-      {{0.000000000000000}};
+      {{0.00000000}};
       
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.000000000000000;
+        derivatives[r] = 0.00000000;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -832,10 +832,10 @@ public:
         {
           for (unsigned int u = 0; u < 1; u++)
           {
-            dmats[t][u] = 0.000000000000000;
+            dmats[t][u] = 0.00000000;
             if (t == u)
             {
-            dmats[t][u] = 1.000000000000000;
+            dmats[t][u] = 1.00000000;
             }
             
           }// end loop over 'u'
@@ -850,7 +850,7 @@ public:
             for (unsigned int u = 0; u < 1; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.000000000000000;
+              dmats[t][u] = 0.00000000;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -935,7 +935,7 @@ public:
     double *dof_values = new double [2*num_derivatives];
     for (unsigned int r = 0; r < 2*num_derivatives; r++)
     {
-      dof_values[r] = 0.000000000000000;
+      dof_values[r] = 0.00000000;
     }// end loop over 'r'
     
     // Loop dofs and call evaluate_basis_derivatives.
@@ -1129,41 +1129,41 @@ public:
     double Y = (J_00*(2.0*coordinates[1] - C1) + J_10*(C0 - 2.0*coordinates[0])) / detJ;
     
     // Reset values
-    *values = 0.000000000000000;
+    *values = 0.00000000;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Array of basisvalues
-    double basisvalues[6] = {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000};
+    double basisvalues[6] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
     
     // Declare helper variables
     unsigned int rr = 0;
     unsigned int ss = 0;
     unsigned int tt = 0;
-    double tmp5 = 0.000000000000000;
-    double tmp6 = 0.000000000000000;
-    double tmp7 = 0.000000000000000;
-    double tmp0 = (1.000000000000000 + Y + 2.000000000000000*X)/2.000000000000000;
-    double tmp1 = (1.000000000000000 - Y)/2.000000000000000;
+    double tmp5 = 0.00000000;
+    double tmp6 = 0.00000000;
+    double tmp7 = 0.00000000;
+    double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
+    double tmp1 = (1.00000000 - Y)/2.00000000;
     double tmp2 = tmp1*tmp1;
     
     // Compute basisvalues
-    basisvalues[0] = 1.000000000000000;
+    basisvalues[0] = 1.00000000;
     basisvalues[1] = tmp0;
     for (unsigned int r = 1; r < 2; r++)
     {
       rr = (r + 1)*((r + 1) + 1)/2;
       ss = r*(r + 1)/2;
       tt = (r - 1)*((r - 1) + 1)/2;
-      tmp5 = (1.000000000000000 + 2.000000000000000*r)/(1.000000000000000 + r);
-      basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.000000000000000 + r));
+      tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
+      basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 2; r++)
     {
       rr = (r + 1)*(r + 1 + 1)/2 + 1;
       ss = r*(r + 1)/2;
-      basisvalues[rr] = basisvalues[ss]*(0.500000000000000 + r + Y*(1.500000000000000 + r));
+      basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 1; r++)
     {
@@ -1172,9 +1172,9 @@ public:
         rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
         ss = (r + s)*(r + s + 1)/2 + s;
         tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-        tmp5 = (2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-        tmp6 = (1.000000000000000 + 4.000000000000000*r*r + 4.000000000000000*r)*(2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-        tmp7 = (1.000000000000000 + s + 2.000000000000000*r)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*s/((1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
+        tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+        tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+        tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
         basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
       }// end loop over 's'
     }// end loop over 'r'
@@ -1183,18 +1183,18 @@ public:
       for (unsigned int s = 0; s < 3 - r; s++)
       {
         rr = (r + s)*(r + s + 1)/2 + s;
-        basisvalues[rr] *= std::sqrt((0.500000000000000 + r)*(1.000000000000000 + r + s));
+        basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
     
     // Table(s) of coefficients
     static const double coefficients0[6][6] = \
-    {{0.000000000000000, -0.173205080756888, -0.100000000000000, 0.121716123890037, 0.094280904158206, 0.054433105395182},
-    {0.000000000000000, 0.173205080756888, -0.100000000000000, 0.121716123890037, -0.094280904158206, 0.054433105395182},
-    {0.000000000000000, 0.000000000000000, 0.200000000000000, 0.000000000000000, 0.000000000000000, 0.163299316185545},
-    {0.471404520791032, 0.230940107675850, 0.133333333333333, 0.000000000000000, 0.188561808316413, -0.163299316185545},
-    {0.471404520791032, -0.230940107675850, 0.133333333333333, 0.000000000000000, -0.188561808316413, -0.163299316185545},
-    {0.471404520791032, 0.000000000000000, -0.266666666666667, -0.243432247780074, 0.000000000000000, 0.054433105395182}};
+    {{0.00000000, -0.17320508, -0.10000000, 0.12171612, 0.09428090, 0.05443311},
+    {0.00000000, 0.17320508, -0.10000000, 0.12171612, -0.09428090, 0.05443311},
+    {0.00000000, 0.00000000, 0.20000000, 0.00000000, 0.00000000, 0.16329932},
+    {0.47140452, 0.23094011, 0.13333333, 0.00000000, 0.18856181, -0.16329932},
+    {0.47140452, -0.23094011, 0.13333333, 0.00000000, -0.18856181, -0.16329932},
+    {0.47140452, 0.00000000, -0.26666667, -0.24343225, 0.00000000, 0.05443311}};
     
     // Compute value(s).
     for (unsigned int r = 0; r < 6; r++)
@@ -1209,7 +1209,7 @@ public:
                                   const ufc::cell& c) const
   {
     // Helper variable to hold values of a single dof.
-    double dof_values = 0.000000000000000;
+    double dof_values = 0.00000000;
     
     // Loop dofs and call evaluate_basis.
     for (unsigned int r = 0; r < 6; r++)
@@ -1314,42 +1314,42 @@ public:
     // Reset values. Assuming that values is always an array.
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      values[r] = 0.000000000000000;
+      values[r] = 0.00000000;
     }// end loop over 'r'
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Array of basisvalues
-    double basisvalues[6] = {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000};
+    double basisvalues[6] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
     
     // Declare helper variables
     unsigned int rr = 0;
     unsigned int ss = 0;
     unsigned int tt = 0;
-    double tmp5 = 0.000000000000000;
-    double tmp6 = 0.000000000000000;
-    double tmp7 = 0.000000000000000;
-    double tmp0 = (1.000000000000000 + Y + 2.000000000000000*X)/2.000000000000000;
-    double tmp1 = (1.000000000000000 - Y)/2.000000000000000;
+    double tmp5 = 0.00000000;
+    double tmp6 = 0.00000000;
+    double tmp7 = 0.00000000;
+    double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
+    double tmp1 = (1.00000000 - Y)/2.00000000;
     double tmp2 = tmp1*tmp1;
     
     // Compute basisvalues
-    basisvalues[0] = 1.000000000000000;
+    basisvalues[0] = 1.00000000;
     basisvalues[1] = tmp0;
     for (unsigned int r = 1; r < 2; r++)
     {
       rr = (r + 1)*((r + 1) + 1)/2;
       ss = r*(r + 1)/2;
       tt = (r - 1)*((r - 1) + 1)/2;
-      tmp5 = (1.000000000000000 + 2.000000000000000*r)/(1.000000000000000 + r);
-      basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.000000000000000 + r));
+      tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
+      basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 2; r++)
     {
       rr = (r + 1)*(r + 1 + 1)/2 + 1;
       ss = r*(r + 1)/2;
-      basisvalues[rr] = basisvalues[ss]*(0.500000000000000 + r + Y*(1.500000000000000 + r));
+      basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 1; r++)
     {
@@ -1358,9 +1358,9 @@ public:
         rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
         ss = (r + s)*(r + s + 1)/2 + s;
         tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-        tmp5 = (2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-        tmp6 = (1.000000000000000 + 4.000000000000000*r*r + 4.000000000000000*r)*(2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-        tmp7 = (1.000000000000000 + s + 2.000000000000000*r)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*s/((1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
+        tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+        tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+        tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
         basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
       }// end loop over 's'
     }// end loop over 'r'
@@ -1369,61 +1369,61 @@ public:
       for (unsigned int s = 0; s < 3 - r; s++)
       {
         rr = (r + s)*(r + s + 1)/2 + s;
-        basisvalues[rr] *= std::sqrt((0.500000000000000 + r)*(1.000000000000000 + r + s));
+        basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
     
     // Table(s) of coefficients
     static const double coefficients0[6][6] = \
-    {{0.000000000000000, -0.173205080756888, -0.100000000000000, 0.121716123890037, 0.094280904158206, 0.054433105395182},
-    {0.000000000000000, 0.173205080756888, -0.100000000000000, 0.121716123890037, -0.094280904158206, 0.054433105395182},
-    {0.000000000000000, 0.000000000000000, 0.200000000000000, 0.000000000000000, 0.000000000000000, 0.163299316185545},
-    {0.471404520791032, 0.230940107675850, 0.133333333333333, 0.000000000000000, 0.188561808316413, -0.163299316185545},
-    {0.471404520791032, -0.230940107675850, 0.133333333333333, 0.000000000000000, -0.188561808316413, -0.163299316185545},
-    {0.471404520791032, 0.000000000000000, -0.266666666666667, -0.243432247780074, 0.000000000000000, 0.054433105395182}};
+    {{0.00000000, -0.17320508, -0.10000000, 0.12171612, 0.09428090, 0.05443311},
+    {0.00000000, 0.17320508, -0.10000000, 0.12171612, -0.09428090, 0.05443311},
+    {0.00000000, 0.00000000, 0.20000000, 0.00000000, 0.00000000, 0.16329932},
+    {0.47140452, 0.23094011, 0.13333333, 0.00000000, 0.18856181, -0.16329932},
+    {0.47140452, -0.23094011, 0.13333333, 0.00000000, -0.18856181, -0.16329932},
+    {0.47140452, 0.00000000, -0.26666667, -0.24343225, 0.00000000, 0.05443311}};
     
     // Tables of derivatives of the polynomial base (transpose).
     static const double dmats0[6][6] = \
-    {{0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {4.898979485566355, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 9.486832980505138, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {3.999999999999999, 0.000000000000000, 7.071067811865476, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000}};
+    {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {4.89897949, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 9.48683298, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {4.00000000, 0.00000000, 7.07106781, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
     
     static const double dmats1[6][6] = \
-    {{0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {2.449489742783177, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {4.242640687119285, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {2.581988897471611, 4.743416490252570, -0.912870929175278, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {1.999999999999999, 6.123724356957944, 3.535533905932737, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {-2.309401076758502, 0.000000000000000, 8.164965809277259, 0.000000000000000, 0.000000000000000, 0.000000000000000}};
+    {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {2.44948974, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {4.24264069, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {2.58198890, 4.74341649, -0.91287093, 0.00000000, 0.00000000, 0.00000000},
+    {2.00000000, 6.12372436, 3.53553391, 0.00000000, 0.00000000, 0.00000000},
+    {-2.30940108, 0.00000000, 8.16496581, 0.00000000, 0.00000000, 0.00000000}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      derivatives[r] = 0.000000000000000;
+      derivatives[r] = 0.00000000;
     }// end loop over 'r'
     
     // Declare derivative matrix (of polynomial basis).
     double dmats[6][6] = \
-    {{1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000}};
+    {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
     
     // Declare (auxiliary) derivative matrix (of polynomial basis).
     double dmats_old[6][6] = \
-    {{1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000}};
+    {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
     
     // Loop possible derivatives.
     for (unsigned int r = 0; r < num_derivatives; r++)
@@ -1433,10 +1433,10 @@ public:
       {
         for (unsigned int u = 0; u < 6; u++)
         {
-          dmats[t][u] = 0.000000000000000;
+          dmats[t][u] = 0.00000000;
           if (t == u)
           {
-          dmats[t][u] = 1.000000000000000;
+          dmats[t][u] = 1.00000000;
           }
           
         }// end loop over 'u'
@@ -1451,7 +1451,7 @@ public:
           for (unsigned int u = 0; u < 6; u++)
           {
             dmats_old[t][u] = dmats[t][u];
-            dmats[t][u] = 0.000000000000000;
+            dmats[t][u] = 0.00000000;
           }// end loop over 'u'
         }// end loop over 't'
         
@@ -1534,7 +1534,7 @@ public:
     double *dof_values = new double [num_derivatives];
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      dof_values[r] = 0.000000000000000;
+      dof_values[r] = 0.00000000;
     }// end loop over 'r'
     
     // Loop dofs and call evaluate_basis_derivatives.
@@ -1767,25 +1767,25 @@ public:
     double Y = (J_00*(2.0*coordinates[1] - C1) + J_10*(C0 - 2.0*coordinates[0])) / detJ;
     
     // Reset values
-    values[0] = 0.000000000000000;
-    values[1] = 0.000000000000000;
-    values[2] = 0.000000000000000;
+    values[0] = 0.00000000;
+    values[1] = 0.00000000;
+    values[2] = 0.00000000;
     if (0 <= i && i <= 0)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i;
       
       // Array of basisvalues
-      double basisvalues[1] = {0.000000000000000};
+      double basisvalues[1] = {0.00000000};
       
       // Declare helper variables
       
       // Compute basisvalues
-      basisvalues[0] = 1.000000000000000;
+      basisvalues[0] = 1.00000000;
       
       // Table(s) of coefficients
       static const double coefficients0[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 1; r++)
@@ -1800,16 +1800,16 @@ public:
       const unsigned int dof = i - 1;
       
       // Array of basisvalues
-      double basisvalues[1] = {0.000000000000000};
+      double basisvalues[1] = {0.00000000};
       
       // Declare helper variables
       
       // Compute basisvalues
-      basisvalues[0] = 1.000000000000000;
+      basisvalues[0] = 1.00000000;
       
       // Table(s) of coefficients
       static const double coefficients0[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 1; r++)
@@ -1824,35 +1824,35 @@ public:
       const unsigned int dof = i - 2;
       
       // Array of basisvalues
-      double basisvalues[6] = {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000};
+      double basisvalues[6] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
       
       // Declare helper variables
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.000000000000000;
-      double tmp6 = 0.000000000000000;
-      double tmp7 = 0.000000000000000;
-      double tmp0 = (1.000000000000000 + Y + 2.000000000000000*X)/2.000000000000000;
-      double tmp1 = (1.000000000000000 - Y)/2.000000000000000;
+      double tmp5 = 0.00000000;
+      double tmp6 = 0.00000000;
+      double tmp7 = 0.00000000;
+      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
+      double tmp1 = (1.00000000 - Y)/2.00000000;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues
-      basisvalues[0] = 1.000000000000000;
+      basisvalues[0] = 1.00000000;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 2; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.000000000000000 + 2.000000000000000*r)/(1.000000000000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.000000000000000 + r));
+        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.500000000000000 + r + Y*(1.500000000000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 1; r++)
       {
@@ -1861,9 +1861,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-          tmp6 = (1.000000000000000 + 4.000000000000000*r*r + 4.000000000000000*r)*(2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-          tmp7 = (1.000000000000000 + s + 2.000000000000000*r)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*s/((1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
+          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -1872,18 +1872,18 @@ public:
         for (unsigned int s = 0; s < 3 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.500000000000000 + r)*(1.000000000000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients
       static const double coefficients0[6][6] = \
-      {{0.000000000000000, -0.173205080756888, -0.100000000000000, 0.121716123890037, 0.094280904158206, 0.054433105395182},
-      {0.000000000000000, 0.173205080756888, -0.100000000000000, 0.121716123890037, -0.094280904158206, 0.054433105395182},
-      {0.000000000000000, 0.000000000000000, 0.200000000000000, 0.000000000000000, 0.000000000000000, 0.163299316185545},
-      {0.471404520791032, 0.230940107675850, 0.133333333333333, 0.000000000000000, 0.188561808316413, -0.163299316185545},
-      {0.471404520791032, -0.230940107675850, 0.133333333333333, 0.000000000000000, -0.188561808316413, -0.163299316185545},
-      {0.471404520791032, 0.000000000000000, -0.266666666666667, -0.243432247780074, 0.000000000000000, 0.054433105395182}};
+      {{0.00000000, -0.17320508, -0.10000000, 0.12171612, 0.09428090, 0.05443311},
+      {0.00000000, 0.17320508, -0.10000000, 0.12171612, -0.09428090, 0.05443311},
+      {0.00000000, 0.00000000, 0.20000000, 0.00000000, 0.00000000, 0.16329932},
+      {0.47140452, 0.23094011, 0.13333333, 0.00000000, 0.18856181, -0.16329932},
+      {0.47140452, -0.23094011, 0.13333333, 0.00000000, -0.18856181, -0.16329932},
+      {0.47140452, 0.00000000, -0.26666667, -0.24343225, 0.00000000, 0.05443311}};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 6; r++)
@@ -1900,7 +1900,7 @@ public:
                                   const ufc::cell& c) const
   {
     // Helper variable to hold values of a single dof.
-    double dof_values[3] = {0.000000000000000, 0.000000000000000, 0.000000000000000};
+    double dof_values[3] = {0.00000000, 0.00000000, 0.00000000};
     
     // Loop dofs and call evaluate_basis.
     for (unsigned int r = 0; r < 8; r++)
@@ -2008,7 +2008,7 @@ public:
     // Reset values. Assuming that values is always an array.
     for (unsigned int r = 0; r < 3*num_derivatives; r++)
     {
-      values[r] = 0.000000000000000;
+      values[r] = 0.00000000;
     }// end loop over 'r'
     
     if (0 <= i && i <= 0)
@@ -2017,39 +2017,39 @@ public:
       const unsigned int dof = i;
       
       // Array of basisvalues
-      double basisvalues[1] = {0.000000000000000};
+      double basisvalues[1] = {0.00000000};
       
       // Declare helper variables
       
       // Compute basisvalues
-      basisvalues[0] = 1.000000000000000;
+      basisvalues[0] = 1.00000000;
       
       // Table(s) of coefficients
       static const double coefficients0[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[1][1] = \
-      {{0.000000000000000}};
+      {{0.00000000}};
       
       static const double dmats1[1][1] = \
-      {{0.000000000000000}};
+      {{0.00000000}};
       
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.000000000000000;
+        derivatives[r] = 0.00000000;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -2059,10 +2059,10 @@ public:
         {
           for (unsigned int u = 0; u < 1; u++)
           {
-            dmats[t][u] = 0.000000000000000;
+            dmats[t][u] = 0.00000000;
             if (t == u)
             {
-            dmats[t][u] = 1.000000000000000;
+            dmats[t][u] = 1.00000000;
             }
             
           }// end loop over 'u'
@@ -2077,7 +2077,7 @@ public:
             for (unsigned int u = 0; u < 1; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.000000000000000;
+              dmats[t][u] = 0.00000000;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -2148,39 +2148,39 @@ public:
       const unsigned int dof = i - 1;
       
       // Array of basisvalues
-      double basisvalues[1] = {0.000000000000000};
+      double basisvalues[1] = {0.00000000};
       
       // Declare helper variables
       
       // Compute basisvalues
-      basisvalues[0] = 1.000000000000000;
+      basisvalues[0] = 1.00000000;
       
       // Table(s) of coefficients
       static const double coefficients0[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[1][1] = \
-      {{0.000000000000000}};
+      {{0.00000000}};
       
       static const double dmats1[1][1] = \
-      {{0.000000000000000}};
+      {{0.00000000}};
       
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.000000000000000;
+        derivatives[r] = 0.00000000;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -2190,10 +2190,10 @@ public:
         {
           for (unsigned int u = 0; u < 1; u++)
           {
-            dmats[t][u] = 0.000000000000000;
+            dmats[t][u] = 0.00000000;
             if (t == u)
             {
-            dmats[t][u] = 1.000000000000000;
+            dmats[t][u] = 1.00000000;
             }
             
           }// end loop over 'u'
@@ -2208,7 +2208,7 @@ public:
             for (unsigned int u = 0; u < 1; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.000000000000000;
+              dmats[t][u] = 0.00000000;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -2279,35 +2279,35 @@ public:
       const unsigned int dof = i - 2;
       
       // Array of basisvalues
-      double basisvalues[6] = {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000};
+      double basisvalues[6] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
       
       // Declare helper variables
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.000000000000000;
-      double tmp6 = 0.000000000000000;
-      double tmp7 = 0.000000000000000;
-      double tmp0 = (1.000000000000000 + Y + 2.000000000000000*X)/2.000000000000000;
-      double tmp1 = (1.000000000000000 - Y)/2.000000000000000;
+      double tmp5 = 0.00000000;
+      double tmp6 = 0.00000000;
+      double tmp7 = 0.00000000;
+      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
+      double tmp1 = (1.00000000 - Y)/2.00000000;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues
-      basisvalues[0] = 1.000000000000000;
+      basisvalues[0] = 1.00000000;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 2; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.000000000000000 + 2.000000000000000*r)/(1.000000000000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.000000000000000 + r));
+        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.500000000000000 + r + Y*(1.500000000000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 1; r++)
       {
@@ -2316,9 +2316,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-          tmp6 = (1.000000000000000 + 4.000000000000000*r*r + 4.000000000000000*r)*(2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-          tmp7 = (1.000000000000000 + s + 2.000000000000000*r)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*s/((1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
+          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -2327,61 +2327,61 @@ public:
         for (unsigned int s = 0; s < 3 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.500000000000000 + r)*(1.000000000000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients
       static const double coefficients0[6][6] = \
-      {{0.000000000000000, -0.173205080756888, -0.100000000000000, 0.121716123890037, 0.094280904158206, 0.054433105395182},
-      {0.000000000000000, 0.173205080756888, -0.100000000000000, 0.121716123890037, -0.094280904158206, 0.054433105395182},
-      {0.000000000000000, 0.000000000000000, 0.200000000000000, 0.000000000000000, 0.000000000000000, 0.163299316185545},
-      {0.471404520791032, 0.230940107675850, 0.133333333333333, 0.000000000000000, 0.188561808316413, -0.163299316185545},
-      {0.471404520791032, -0.230940107675850, 0.133333333333333, 0.000000000000000, -0.188561808316413, -0.163299316185545},
-      {0.471404520791032, 0.000000000000000, -0.266666666666667, -0.243432247780074, 0.000000000000000, 0.054433105395182}};
+      {{0.00000000, -0.17320508, -0.10000000, 0.12171612, 0.09428090, 0.05443311},
+      {0.00000000, 0.17320508, -0.10000000, 0.12171612, -0.09428090, 0.05443311},
+      {0.00000000, 0.00000000, 0.20000000, 0.00000000, 0.00000000, 0.16329932},
+      {0.47140452, 0.23094011, 0.13333333, 0.00000000, 0.18856181, -0.16329932},
+      {0.47140452, -0.23094011, 0.13333333, 0.00000000, -0.18856181, -0.16329932},
+      {0.47140452, 0.00000000, -0.26666667, -0.24343225, 0.00000000, 0.05443311}};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[6][6] = \
-      {{0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {4.898979485566355, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 9.486832980505138, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {3.999999999999999, 0.000000000000000, 7.071067811865476, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000}};
+      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {4.89897949, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 9.48683298, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {4.00000000, 0.00000000, 7.07106781, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
       
       static const double dmats1[6][6] = \
-      {{0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {2.449489742783177, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {4.242640687119285, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {2.581988897471611, 4.743416490252570, -0.912870929175278, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {1.999999999999999, 6.123724356957944, 3.535533905932737, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {-2.309401076758502, 0.000000000000000, 8.164965809277259, 0.000000000000000, 0.000000000000000, 0.000000000000000}};
+      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {2.44948974, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {4.24264069, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {2.58198890, 4.74341649, -0.91287093, 0.00000000, 0.00000000, 0.00000000},
+      {2.00000000, 6.12372436, 3.53553391, 0.00000000, 0.00000000, 0.00000000},
+      {-2.30940108, 0.00000000, 8.16496581, 0.00000000, 0.00000000, 0.00000000}};
       
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.000000000000000;
+        derivatives[r] = 0.00000000;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[6][6] = \
-      {{1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000}};
+      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[6][6] = \
-      {{1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000}};
+      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -2391,10 +2391,10 @@ public:
         {
           for (unsigned int u = 0; u < 6; u++)
           {
-            dmats[t][u] = 0.000000000000000;
+            dmats[t][u] = 0.00000000;
             if (t == u)
             {
-            dmats[t][u] = 1.000000000000000;
+            dmats[t][u] = 1.00000000;
             }
             
           }// end loop over 'u'
@@ -2409,7 +2409,7 @@ public:
             for (unsigned int u = 0; u < 6; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.000000000000000;
+              dmats[t][u] = 0.00000000;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -2494,7 +2494,7 @@ public:
     double *dof_values = new double [3*num_derivatives];
     for (unsigned int r = 0; r < 3*num_derivatives; r++)
     {
-      dof_values[r] = 0.000000000000000;
+      dof_values[r] = 0.00000000;
     }// end loop over 'r'
     
     // Loop dofs and call evaluate_basis_derivatives.
@@ -2773,42 +2773,42 @@ public:
     double Y = (J_00*(2.0*coordinates[1] - C1) + J_10*(C0 - 2.0*coordinates[0])) / detJ;
     
     // Reset values
-    values[0] = 0.000000000000000;
-    values[1] = 0.000000000000000;
+    values[0] = 0.00000000;
+    values[1] = 0.00000000;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Array of basisvalues
-    double basisvalues[10] = {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000};
+    double basisvalues[10] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
     
     // Declare helper variables
     unsigned int rr = 0;
     unsigned int ss = 0;
     unsigned int tt = 0;
-    double tmp5 = 0.000000000000000;
-    double tmp6 = 0.000000000000000;
-    double tmp7 = 0.000000000000000;
-    double tmp0 = (1.000000000000000 + Y + 2.000000000000000*X)/2.000000000000000;
-    double tmp1 = (1.000000000000000 - Y)/2.000000000000000;
+    double tmp5 = 0.00000000;
+    double tmp6 = 0.00000000;
+    double tmp7 = 0.00000000;
+    double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
+    double tmp1 = (1.00000000 - Y)/2.00000000;
     double tmp2 = tmp1*tmp1;
     
     // Compute basisvalues
-    basisvalues[0] = 1.000000000000000;
+    basisvalues[0] = 1.00000000;
     basisvalues[1] = tmp0;
     for (unsigned int r = 1; r < 3; r++)
     {
       rr = (r + 1)*((r + 1) + 1)/2;
       ss = r*(r + 1)/2;
       tt = (r - 1)*((r - 1) + 1)/2;
-      tmp5 = (1.000000000000000 + 2.000000000000000*r)/(1.000000000000000 + r);
-      basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.000000000000000 + r));
+      tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
+      basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 3; r++)
     {
       rr = (r + 1)*(r + 1 + 1)/2 + 1;
       ss = r*(r + 1)/2;
-      basisvalues[rr] = basisvalues[ss]*(0.500000000000000 + r + Y*(1.500000000000000 + r));
+      basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 2; r++)
     {
@@ -2817,9 +2817,9 @@ public:
         rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
         ss = (r + s)*(r + s + 1)/2 + s;
         tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-        tmp5 = (2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-        tmp6 = (1.000000000000000 + 4.000000000000000*r*r + 4.000000000000000*r)*(2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-        tmp7 = (1.000000000000000 + s + 2.000000000000000*r)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*s/((1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
+        tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+        tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+        tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
         basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
       }// end loop over 's'
     }// end loop over 'r'
@@ -2828,44 +2828,44 @@ public:
       for (unsigned int s = 0; s < 4 - r; s++)
       {
         rr = (r + s)*(r + s + 1)/2 + s;
-        basisvalues[rr] *= std::sqrt((0.500000000000000 + r)*(1.000000000000000 + r + s));
+        basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
     
     // Table(s) of coefficients
     static const double coefficients0[15][10] = \
-    {{0.188561808316413, 0.288675134594813, -0.166666666666667, 0.260820265478651, -0.202030508910442, 0.116642368703961, 0.106904496764970, -0.090350790290525, 0.069985421222376, -0.040406101782088},
-    {-0.188561808316413, -0.250185116648838, 0.233333333333334, -0.104328106191461, 0.323248814256708, -0.256613211148714, 0.000000000000000, 0.120467720387367, -0.155523158271948, 0.107749604752236},
-    {0.141421356237310, 0.096225044864938, -0.100000000000000, 0.000000000000000, -0.067343502970148, 0.151635079315149, 0.000000000000000, 0.000000000000000, 0.077761579135974, -0.080812203564177},
-    {0.329983164553722, -0.250185116648838, -0.033333333333333, 0.330372336272957, 0.323248814256707, 0.206068184710331, -0.106904496764970, -0.030116930096842, 0.007776157913597, 0.013468700594030},
-    {-0.377123616632825, 0.173205080756888, -0.100000000000000, -0.104328106191460, -0.565685424949238, -0.606540317260596, 0.000000000000000, 0.120467720387367, 0.000000000000000, -0.053874802376118},
-    {0.329983164553722, -0.096225044864938, 0.233333333333334, 0.000000000000000, 0.067343502970147, 0.501562185427031, 0.000000000000000, 0.000000000000000, -0.077761579135974, 0.080812203564177},
-    {0.141421356237310, 0.134715062810913, -0.033333333333333, 0.156492159287190, 0.053874802376118, 0.011664236870396, 0.106904496764970, 0.030116930096842, -0.007776157913597, -0.013468700594030},
-    {-0.188561808316412, -0.327165152540788, 0.100000000000000, -0.417312424765841, 0.080812203564177, 0.023328473740792, -0.213808993529940, 0.060233860193683, 0.015552315827195, -0.026937401188059},
-    {0.188561808316413, 0.288675134594813, -0.166666666666667, 0.260820265478651, -0.202030508910442, 0.116642368703961, 0.106904496764970, -0.090350790290525, 0.069985421222376, -0.040406101782088},
-    {0.329983164553722, -0.692820323027551, -0.533333333333333, -0.399924407067264, -0.026937401188059, 0.206068184710331, 0.320713490294909, -0.030116930096842, -0.023328473740792, 0.013468700594030},
-    {0.565685424949238, 0.654330305081576, -0.466666666666667, -0.191268194684344, -0.094280904158206, 0.124418526617559, -0.320713490294909, 0.150584650484209, -0.054433105395182, 0.013468700594029},
-    {0.094280904158206, 0.076980035891950, 0.933333333333333, 0.208656212382921, 0.242436610692530, -0.443241001075052, 0.000000000000000, -0.240935440774734, 0.155523158271948, -0.053874802376118},
-    {0.235702260395517, 0.076980035891950, 0.000000000000000, 0.052164053095730, 0.242436610692531, 0.058321184351981, 0.106904496764970, 0.150584650484209, -0.007776157913597, -0.067343502970148},
-    {0.000000000000000, -0.076980035891950, -0.133333333333334, -0.312984318574380, -0.242436610692531, 0.279941684889506, -0.213808993529939, -0.060233860193684, 0.171075474099143, -0.134687005940295},
-    {-0.235702260395517, -0.038490017945976, 0.066666666666668, 0.104328106191460, -0.121218305346265, -0.198292026796735, 0.000000000000000, -0.120467720387367, -0.077761579135974, 0.134687005940296}};
+    {{0.18856181, 0.28867513, -0.16666667, 0.26082027, -0.20203051, 0.11664237, 0.10690450, -0.09035079, 0.06998542, -0.04040610},
+    {-0.18856181, -0.25018512, 0.23333333, -0.10432811, 0.32324881, -0.25661321, 0.00000000, 0.12046772, -0.15552316, 0.10774960},
+    {0.14142136, 0.09622504, -0.10000000, 0.00000000, -0.06734350, 0.15163508, 0.00000000, 0.00000000, 0.07776158, -0.08081220},
+    {0.32998316, -0.25018512, -0.03333333, 0.33037234, 0.32324881, 0.20606818, -0.10690450, -0.03011693, 0.00777616, 0.01346870},
+    {-0.37712362, 0.17320508, -0.10000000, -0.10432811, -0.56568542, -0.60654032, 0.00000000, 0.12046772, 0.00000000, -0.05387480},
+    {0.32998316, -0.09622504, 0.23333333, 0.00000000, 0.06734350, 0.50156219, 0.00000000, 0.00000000, -0.07776158, 0.08081220},
+    {0.14142136, 0.13471506, -0.03333333, 0.15649216, 0.05387480, 0.01166424, 0.10690450, 0.03011693, -0.00777616, -0.01346870},
+    {-0.18856181, -0.32716515, 0.10000000, -0.41731242, 0.08081220, 0.02332847, -0.21380899, 0.06023386, 0.01555232, -0.02693740},
+    {0.18856181, 0.28867513, -0.16666667, 0.26082027, -0.20203051, 0.11664237, 0.10690450, -0.09035079, 0.06998542, -0.04040610},
+    {0.32998316, -0.69282032, -0.53333333, -0.39992441, -0.02693740, 0.20606818, 0.32071349, -0.03011693, -0.02332847, 0.01346870},
+    {0.56568542, 0.65433031, -0.46666667, -0.19126819, -0.09428090, 0.12441853, -0.32071349, 0.15058465, -0.05443311, 0.01346870},
+    {0.09428090, 0.07698004, 0.93333333, 0.20865621, 0.24243661, -0.44324100, 0.00000000, -0.24093544, 0.15552316, -0.05387480},
+    {0.23570226, 0.07698004, 0.00000000, 0.05216405, 0.24243661, 0.05832118, 0.10690450, 0.15058465, -0.00777616, -0.06734350},
+    {0.00000000, -0.07698004, -0.13333333, -0.31298432, -0.24243661, 0.27994168, -0.21380899, -0.06023386, 0.17107547, -0.13468701},
+    {-0.23570226, -0.03849002, 0.06666667, 0.10432811, -0.12121831, -0.19829203, 0.00000000, -0.12046772, -0.07776158, 0.13468701}};
     
     static const double coefficients1[15][10] = \
-    {{0.141421356237309, -0.038490017945975, 0.133333333333333, 0.069552070794307, -0.121218305346265, 0.089425816006370, 0.000000000000000, 0.060233860193683, -0.077761579135974, 0.053874802376118},
-    {-0.188561808316412, 0.076980035891950, -0.333333333333333, 0.000000000000000, 0.242436610692530, -0.349927106111882, 0.000000000000000, 0.000000000000000, 0.155523158271948, -0.161624407128353},
-    {0.188561808316413, 0.000000000000000, 0.333333333333333, 0.000000000000000, 0.000000000000000, 0.349927106111882, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.161624407128354},
-    {-0.141421356237310, -0.038490017945975, -0.133333333333333, -0.069552070794307, -0.121218305346265, -0.089425816006370, 0.000000000000000, -0.060233860193684, -0.077761579135974, -0.053874802376118},
-    {0.188561808316413, 0.076980035891950, 0.333333333333333, 0.000000000000000, 0.242436610692530, 0.349927106111882, 0.000000000000000, 0.000000000000000, 0.155523158271948, 0.161624407128354},
-    {-0.188561808316413, 0.000000000000000, -0.333333333333333, 0.000000000000000, 0.000000000000000, -0.349927106111882, 0.000000000000000, 0.000000000000000, 0.000000000000000, -0.161624407128354},
-    {-0.329983164553722, 0.153960071783900, 0.200000000000000, -0.417312424765841, -0.255905311286560, -0.128306605574357, 0.000000000000000, 0.060233860193684, 0.077761579135974, 0.053874802376118},
-    {0.377123616632825, 0.000000000000000, -0.200000000000000, 0.834624849531682, 0.000000000000000, -0.046656947481584, 0.000000000000000, -0.120467720387367, 0.000000000000000, 0.053874802376118},
-    {-0.329983164553722, -0.153960071783900, 0.200000000000000, -0.417312424765841, 0.255905311286560, -0.128306605574357, 0.000000000000000, 0.060233860193683, -0.077761579135974, 0.053874802376118},
-    {0.235702260395516, 0.038490017945975, 0.066666666666667, 0.208656212382921, 0.121218305346265, -0.081649658092773, 0.000000000000000, 0.180701580581050, 0.077761579135974, 0.000000000000000},
-    {-0.235702260395516, 0.038490017945975, -0.066666666666666, -0.208656212382920, 0.121218305346265, 0.081649658092773, 0.000000000000000, -0.180701580581050, 0.077761579135974, 0.000000000000000},
-    {0.000000000000000, -0.153960071783900, 0.000000000000000, 0.000000000000000, -0.484873221385060, 0.000000000000000, 0.000000000000000, 0.000000000000000, -0.311046316543895, 0.000000000000000},
-    {0.329983164553722, -0.808290376865476, -0.333333333333334, 0.069552070794307, -0.390592317226856, -0.213844342623929, 0.000000000000000, 0.060233860193684, 0.233284737407921, 0.215499209504472},
-    {0.094280904158206, 0.846780394811451, -0.400000000000000, -0.139104141588614, 0.511810622573121, -0.132194684531156, 0.000000000000000, -0.120467720387367, -0.155523158271948, 0.215499209504471},
-    {0.565685424949238, -0.076980035891950, 0.800000000000000, 0.000000000000000, -0.242436610692530, -0.046656947481584, 0.000000000000000, 0.000000000000000, -0.155523158271948, -0.323248814256707}};
+    {{0.14142136, -0.03849002, 0.13333333, 0.06955207, -0.12121831, 0.08942582, 0.00000000, 0.06023386, -0.07776158, 0.05387480},
+    {-0.18856181, 0.07698004, -0.33333333, 0.00000000, 0.24243661, -0.34992711, 0.00000000, 0.00000000, 0.15552316, -0.16162441},
+    {0.18856181, 0.00000000, 0.33333333, 0.00000000, 0.00000000, 0.34992711, 0.00000000, 0.00000000, 0.00000000, 0.16162441},
+    {-0.14142136, -0.03849002, -0.13333333, -0.06955207, -0.12121831, -0.08942582, 0.00000000, -0.06023386, -0.07776158, -0.05387480},
+    {0.18856181, 0.07698004, 0.33333333, 0.00000000, 0.24243661, 0.34992711, 0.00000000, 0.00000000, 0.15552316, 0.16162441},
+    {-0.18856181, 0.00000000, -0.33333333, 0.00000000, 0.00000000, -0.34992711, 0.00000000, 0.00000000, 0.00000000, -0.16162441},
+    {-0.32998316, 0.15396007, 0.20000000, -0.41731242, -0.25590531, -0.12830661, 0.00000000, 0.06023386, 0.07776158, 0.05387480},
+    {0.37712362, 0.00000000, -0.20000000, 0.83462485, 0.00000000, -0.04665695, 0.00000000, -0.12046772, 0.00000000, 0.05387480},
+    {-0.32998316, -0.15396007, 0.20000000, -0.41731242, 0.25590531, -0.12830661, 0.00000000, 0.06023386, -0.07776158, 0.05387480},
+    {0.23570226, 0.03849002, 0.06666667, 0.20865621, 0.12121831, -0.08164966, 0.00000000, 0.18070158, 0.07776158, 0.00000000},
+    {-0.23570226, 0.03849002, -0.06666667, -0.20865621, 0.12121831, 0.08164966, 0.00000000, -0.18070158, 0.07776158, 0.00000000},
+    {0.00000000, -0.15396007, 0.00000000, 0.00000000, -0.48487322, 0.00000000, 0.00000000, 0.00000000, -0.31104632, 0.00000000},
+    {0.32998316, -0.80829038, -0.33333333, 0.06955207, -0.39059232, -0.21384434, 0.00000000, 0.06023386, 0.23328474, 0.21549921},
+    {0.09428090, 0.84678039, -0.40000000, -0.13910414, 0.51181062, -0.13219468, 0.00000000, -0.12046772, -0.15552316, 0.21549921},
+    {0.56568542, -0.07698004, 0.80000000, 0.00000000, -0.24243661, -0.04665695, 0.00000000, 0.00000000, -0.15552316, -0.32324881}};
     
     // Compute value(s).
     for (unsigned int r = 0; r < 10; r++)
@@ -2887,7 +2887,7 @@ public:
                                   const ufc::cell& c) const
   {
     // Helper variable to hold values of a single dof.
-    double dof_values[2] = {0.000000000000000, 0.000000000000000};
+    double dof_values[2] = {0.00000000, 0.00000000};
     
     // Loop dofs and call evaluate_basis.
     for (unsigned int r = 0; r < 15; r++)
@@ -2995,42 +2995,42 @@ public:
     // Reset values. Assuming that values is always an array.
     for (unsigned int r = 0; r < 2*num_derivatives; r++)
     {
-      values[r] = 0.000000000000000;
+      values[r] = 0.00000000;
     }// end loop over 'r'
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
     // Array of basisvalues
-    double basisvalues[10] = {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000};
+    double basisvalues[10] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
     
     // Declare helper variables
     unsigned int rr = 0;
     unsigned int ss = 0;
     unsigned int tt = 0;
-    double tmp5 = 0.000000000000000;
-    double tmp6 = 0.000000000000000;
-    double tmp7 = 0.000000000000000;
-    double tmp0 = (1.000000000000000 + Y + 2.000000000000000*X)/2.000000000000000;
-    double tmp1 = (1.000000000000000 - Y)/2.000000000000000;
+    double tmp5 = 0.00000000;
+    double tmp6 = 0.00000000;
+    double tmp7 = 0.00000000;
+    double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
+    double tmp1 = (1.00000000 - Y)/2.00000000;
     double tmp2 = tmp1*tmp1;
     
     // Compute basisvalues
-    basisvalues[0] = 1.000000000000000;
+    basisvalues[0] = 1.00000000;
     basisvalues[1] = tmp0;
     for (unsigned int r = 1; r < 3; r++)
     {
       rr = (r + 1)*((r + 1) + 1)/2;
       ss = r*(r + 1)/2;
       tt = (r - 1)*((r - 1) + 1)/2;
-      tmp5 = (1.000000000000000 + 2.000000000000000*r)/(1.000000000000000 + r);
-      basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.000000000000000 + r));
+      tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
+      basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 3; r++)
     {
       rr = (r + 1)*(r + 1 + 1)/2 + 1;
       ss = r*(r + 1)/2;
-      basisvalues[rr] = basisvalues[ss]*(0.500000000000000 + r + Y*(1.500000000000000 + r));
+      basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
     }// end loop over 'r'
     for (unsigned int r = 0; r < 2; r++)
     {
@@ -3039,9 +3039,9 @@ public:
         rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
         ss = (r + s)*(r + s + 1)/2 + s;
         tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-        tmp5 = (2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-        tmp6 = (1.000000000000000 + 4.000000000000000*r*r + 4.000000000000000*r)*(2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-        tmp7 = (1.000000000000000 + s + 2.000000000000000*r)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*s/((1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
+        tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+        tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+        tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
         basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
       }// end loop over 's'
     }// end loop over 'r'
@@ -3050,103 +3050,103 @@ public:
       for (unsigned int s = 0; s < 4 - r; s++)
       {
         rr = (r + s)*(r + s + 1)/2 + s;
-        basisvalues[rr] *= std::sqrt((0.500000000000000 + r)*(1.000000000000000 + r + s));
+        basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
       }// end loop over 's'
     }// end loop over 'r'
     
     // Table(s) of coefficients
     static const double coefficients0[15][10] = \
-    {{0.188561808316413, 0.288675134594813, -0.166666666666667, 0.260820265478651, -0.202030508910442, 0.116642368703961, 0.106904496764970, -0.090350790290525, 0.069985421222376, -0.040406101782088},
-    {-0.188561808316413, -0.250185116648838, 0.233333333333334, -0.104328106191461, 0.323248814256708, -0.256613211148714, 0.000000000000000, 0.120467720387367, -0.155523158271948, 0.107749604752236},
-    {0.141421356237310, 0.096225044864938, -0.100000000000000, 0.000000000000000, -0.067343502970148, 0.151635079315149, 0.000000000000000, 0.000000000000000, 0.077761579135974, -0.080812203564177},
-    {0.329983164553722, -0.250185116648838, -0.033333333333333, 0.330372336272957, 0.323248814256707, 0.206068184710331, -0.106904496764970, -0.030116930096842, 0.007776157913597, 0.013468700594030},
-    {-0.377123616632825, 0.173205080756888, -0.100000000000000, -0.104328106191460, -0.565685424949238, -0.606540317260596, 0.000000000000000, 0.120467720387367, 0.000000000000000, -0.053874802376118},
-    {0.329983164553722, -0.096225044864938, 0.233333333333334, 0.000000000000000, 0.067343502970147, 0.501562185427031, 0.000000000000000, 0.000000000000000, -0.077761579135974, 0.080812203564177},
-    {0.141421356237310, 0.134715062810913, -0.033333333333333, 0.156492159287190, 0.053874802376118, 0.011664236870396, 0.106904496764970, 0.030116930096842, -0.007776157913597, -0.013468700594030},
-    {-0.188561808316412, -0.327165152540788, 0.100000000000000, -0.417312424765841, 0.080812203564177, 0.023328473740792, -0.213808993529940, 0.060233860193683, 0.015552315827195, -0.026937401188059},
-    {0.188561808316413, 0.288675134594813, -0.166666666666667, 0.260820265478651, -0.202030508910442, 0.116642368703961, 0.106904496764970, -0.090350790290525, 0.069985421222376, -0.040406101782088},
-    {0.329983164553722, -0.692820323027551, -0.533333333333333, -0.399924407067264, -0.026937401188059, 0.206068184710331, 0.320713490294909, -0.030116930096842, -0.023328473740792, 0.013468700594030},
-    {0.565685424949238, 0.654330305081576, -0.466666666666667, -0.191268194684344, -0.094280904158206, 0.124418526617559, -0.320713490294909, 0.150584650484209, -0.054433105395182, 0.013468700594029},
-    {0.094280904158206, 0.076980035891950, 0.933333333333333, 0.208656212382921, 0.242436610692530, -0.443241001075052, 0.000000000000000, -0.240935440774734, 0.155523158271948, -0.053874802376118},
-    {0.235702260395517, 0.076980035891950, 0.000000000000000, 0.052164053095730, 0.242436610692531, 0.058321184351981, 0.106904496764970, 0.150584650484209, -0.007776157913597, -0.067343502970148},
-    {0.000000000000000, -0.076980035891950, -0.133333333333334, -0.312984318574380, -0.242436610692531, 0.279941684889506, -0.213808993529939, -0.060233860193684, 0.171075474099143, -0.134687005940295},
-    {-0.235702260395517, -0.038490017945976, 0.066666666666668, 0.104328106191460, -0.121218305346265, -0.198292026796735, 0.000000000000000, -0.120467720387367, -0.077761579135974, 0.134687005940296}};
+    {{0.18856181, 0.28867513, -0.16666667, 0.26082027, -0.20203051, 0.11664237, 0.10690450, -0.09035079, 0.06998542, -0.04040610},
+    {-0.18856181, -0.25018512, 0.23333333, -0.10432811, 0.32324881, -0.25661321, 0.00000000, 0.12046772, -0.15552316, 0.10774960},
+    {0.14142136, 0.09622504, -0.10000000, 0.00000000, -0.06734350, 0.15163508, 0.00000000, 0.00000000, 0.07776158, -0.08081220},
+    {0.32998316, -0.25018512, -0.03333333, 0.33037234, 0.32324881, 0.20606818, -0.10690450, -0.03011693, 0.00777616, 0.01346870},
+    {-0.37712362, 0.17320508, -0.10000000, -0.10432811, -0.56568542, -0.60654032, 0.00000000, 0.12046772, 0.00000000, -0.05387480},
+    {0.32998316, -0.09622504, 0.23333333, 0.00000000, 0.06734350, 0.50156219, 0.00000000, 0.00000000, -0.07776158, 0.08081220},
+    {0.14142136, 0.13471506, -0.03333333, 0.15649216, 0.05387480, 0.01166424, 0.10690450, 0.03011693, -0.00777616, -0.01346870},
+    {-0.18856181, -0.32716515, 0.10000000, -0.41731242, 0.08081220, 0.02332847, -0.21380899, 0.06023386, 0.01555232, -0.02693740},
+    {0.18856181, 0.28867513, -0.16666667, 0.26082027, -0.20203051, 0.11664237, 0.10690450, -0.09035079, 0.06998542, -0.04040610},
+    {0.32998316, -0.69282032, -0.53333333, -0.39992441, -0.02693740, 0.20606818, 0.32071349, -0.03011693, -0.02332847, 0.01346870},
+    {0.56568542, 0.65433031, -0.46666667, -0.19126819, -0.09428090, 0.12441853, -0.32071349, 0.15058465, -0.05443311, 0.01346870},
+    {0.09428090, 0.07698004, 0.93333333, 0.20865621, 0.24243661, -0.44324100, 0.00000000, -0.24093544, 0.15552316, -0.05387480},
+    {0.23570226, 0.07698004, 0.00000000, 0.05216405, 0.24243661, 0.05832118, 0.10690450, 0.15058465, -0.00777616, -0.06734350},
+    {0.00000000, -0.07698004, -0.13333333, -0.31298432, -0.24243661, 0.27994168, -0.21380899, -0.06023386, 0.17107547, -0.13468701},
+    {-0.23570226, -0.03849002, 0.06666667, 0.10432811, -0.12121831, -0.19829203, 0.00000000, -0.12046772, -0.07776158, 0.13468701}};
     
     static const double coefficients1[15][10] = \
-    {{0.141421356237309, -0.038490017945975, 0.133333333333333, 0.069552070794307, -0.121218305346265, 0.089425816006370, 0.000000000000000, 0.060233860193683, -0.077761579135974, 0.053874802376118},
-    {-0.188561808316412, 0.076980035891950, -0.333333333333333, 0.000000000000000, 0.242436610692530, -0.349927106111882, 0.000000000000000, 0.000000000000000, 0.155523158271948, -0.161624407128353},
-    {0.188561808316413, 0.000000000000000, 0.333333333333333, 0.000000000000000, 0.000000000000000, 0.349927106111882, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.161624407128354},
-    {-0.141421356237310, -0.038490017945975, -0.133333333333333, -0.069552070794307, -0.121218305346265, -0.089425816006370, 0.000000000000000, -0.060233860193684, -0.077761579135974, -0.053874802376118},
-    {0.188561808316413, 0.076980035891950, 0.333333333333333, 0.000000000000000, 0.242436610692530, 0.349927106111882, 0.000000000000000, 0.000000000000000, 0.155523158271948, 0.161624407128354},
-    {-0.188561808316413, 0.000000000000000, -0.333333333333333, 0.000000000000000, 0.000000000000000, -0.349927106111882, 0.000000000000000, 0.000000000000000, 0.000000000000000, -0.161624407128354},
-    {-0.329983164553722, 0.153960071783900, 0.200000000000000, -0.417312424765841, -0.255905311286560, -0.128306605574357, 0.000000000000000, 0.060233860193684, 0.077761579135974, 0.053874802376118},
-    {0.377123616632825, 0.000000000000000, -0.200000000000000, 0.834624849531682, 0.000000000000000, -0.046656947481584, 0.000000000000000, -0.120467720387367, 0.000000000000000, 0.053874802376118},
-    {-0.329983164553722, -0.153960071783900, 0.200000000000000, -0.417312424765841, 0.255905311286560, -0.128306605574357, 0.000000000000000, 0.060233860193683, -0.077761579135974, 0.053874802376118},
-    {0.235702260395516, 0.038490017945975, 0.066666666666667, 0.208656212382921, 0.121218305346265, -0.081649658092773, 0.000000000000000, 0.180701580581050, 0.077761579135974, 0.000000000000000},
-    {-0.235702260395516, 0.038490017945975, -0.066666666666666, -0.208656212382920, 0.121218305346265, 0.081649658092773, 0.000000000000000, -0.180701580581050, 0.077761579135974, 0.000000000000000},
-    {0.000000000000000, -0.153960071783900, 0.000000000000000, 0.000000000000000, -0.484873221385060, 0.000000000000000, 0.000000000000000, 0.000000000000000, -0.311046316543895, 0.000000000000000},
-    {0.329983164553722, -0.808290376865476, -0.333333333333334, 0.069552070794307, -0.390592317226856, -0.213844342623929, 0.000000000000000, 0.060233860193684, 0.233284737407921, 0.215499209504472},
-    {0.094280904158206, 0.846780394811451, -0.400000000000000, -0.139104141588614, 0.511810622573121, -0.132194684531156, 0.000000000000000, -0.120467720387367, -0.155523158271948, 0.215499209504471},
-    {0.565685424949238, -0.076980035891950, 0.800000000000000, 0.000000000000000, -0.242436610692530, -0.046656947481584, 0.000000000000000, 0.000000000000000, -0.155523158271948, -0.323248814256707}};
+    {{0.14142136, -0.03849002, 0.13333333, 0.06955207, -0.12121831, 0.08942582, 0.00000000, 0.06023386, -0.07776158, 0.05387480},
+    {-0.18856181, 0.07698004, -0.33333333, 0.00000000, 0.24243661, -0.34992711, 0.00000000, 0.00000000, 0.15552316, -0.16162441},
+    {0.18856181, 0.00000000, 0.33333333, 0.00000000, 0.00000000, 0.34992711, 0.00000000, 0.00000000, 0.00000000, 0.16162441},
+    {-0.14142136, -0.03849002, -0.13333333, -0.06955207, -0.12121831, -0.08942582, 0.00000000, -0.06023386, -0.07776158, -0.05387480},
+    {0.18856181, 0.07698004, 0.33333333, 0.00000000, 0.24243661, 0.34992711, 0.00000000, 0.00000000, 0.15552316, 0.16162441},
+    {-0.18856181, 0.00000000, -0.33333333, 0.00000000, 0.00000000, -0.34992711, 0.00000000, 0.00000000, 0.00000000, -0.16162441},
+    {-0.32998316, 0.15396007, 0.20000000, -0.41731242, -0.25590531, -0.12830661, 0.00000000, 0.06023386, 0.07776158, 0.05387480},
+    {0.37712362, 0.00000000, -0.20000000, 0.83462485, 0.00000000, -0.04665695, 0.00000000, -0.12046772, 0.00000000, 0.05387480},
+    {-0.32998316, -0.15396007, 0.20000000, -0.41731242, 0.25590531, -0.12830661, 0.00000000, 0.06023386, -0.07776158, 0.05387480},
+    {0.23570226, 0.03849002, 0.06666667, 0.20865621, 0.12121831, -0.08164966, 0.00000000, 0.18070158, 0.07776158, 0.00000000},
+    {-0.23570226, 0.03849002, -0.06666667, -0.20865621, 0.12121831, 0.08164966, 0.00000000, -0.18070158, 0.07776158, 0.00000000},
+    {0.00000000, -0.15396007, 0.00000000, 0.00000000, -0.48487322, 0.00000000, 0.00000000, 0.00000000, -0.31104632, 0.00000000},
+    {0.32998316, -0.80829038, -0.33333333, 0.06955207, -0.39059232, -0.21384434, 0.00000000, 0.06023386, 0.23328474, 0.21549921},
+    {0.09428090, 0.84678039, -0.40000000, -0.13910414, 0.51181062, -0.13219468, 0.00000000, -0.12046772, -0.15552316, 0.21549921},
+    {0.56568542, -0.07698004, 0.80000000, 0.00000000, -0.24243661, -0.04665695, 0.00000000, 0.00000000, -0.15552316, -0.32324881}};
     
     // Tables of derivatives of the polynomial base (transpose).
     static const double dmats0[10][10] = \
-    {{0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {4.898979485566355, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 9.486832980505142, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {3.999999999999999, 0.000000000000000, 7.071067811865475, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {5.291502622129176, 0.000000000000000, -2.993325909419151, 13.662601021279464, 0.000000000000000, 0.611010092660779, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 4.381780460041331, 0.000000000000000, 0.000000000000000, 12.521980673998822, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {3.464101615137755, 0.000000000000000, 7.838367176906168, 0.000000000000000, 0.000000000000000, 8.400000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000}};
+    {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {4.89897949, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 9.48683298, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {4.00000000, 0.00000000, 7.07106781, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {5.29150262, 0.00000000, -2.99332591, 13.66260102, 0.00000000, 0.61101009, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 4.38178046, 0.00000000, 0.00000000, 12.52198067, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {3.46410162, 0.00000000, 7.83836718, 0.00000000, 0.00000000, 8.40000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
     
     static const double dmats1[10][10] = \
-    {{0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {2.449489742783177, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {4.242640687119284, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {2.581988897471610, 4.743416490252571, -0.912870929175277, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {1.999999999999999, 6.123724356957947, 3.535533905932737, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {-2.309401076758502, 0.000000000000000, 8.164965809277261, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {2.645751311064589, 5.184592558726288, -1.496662954709576, 6.831300510639734, -1.058300524425837, 0.305505046330389, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {2.236067977499788, 2.190890230020665, 2.529822128134705, 8.082903768654763, 6.260990336999409, -1.807392228230128, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {1.732050807568877, -5.091168824543142, 3.919183588453084, 0.000000000000000, 9.699484522385713, 4.200000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {5.000000000000000, 0.000000000000000, -2.828427124746192, 0.000000000000000, 0.000000000000000, 12.124355652982143, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000}};
+    {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {2.44948974, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {4.24264069, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {2.58198890, 4.74341649, -0.91287093, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {2.00000000, 6.12372436, 3.53553391, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {-2.30940108, 0.00000000, 8.16496581, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {2.64575131, 5.18459256, -1.49666295, 6.83130051, -1.05830052, 0.30550505, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {2.23606798, 2.19089023, 2.52982213, 8.08290377, 6.26099034, -1.80739223, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {1.73205081, -5.09116882, 3.91918359, 0.00000000, 9.69948452, 4.20000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {5.00000000, 0.00000000, -2.82842712, 0.00000000, 0.00000000, 12.12435565, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
     double *derivatives = new double [2*num_derivatives];
     for (unsigned int r = 0; r < 2*num_derivatives; r++)
     {
-      derivatives[r] = 0.000000000000000;
+      derivatives[r] = 0.00000000;
     }// end loop over 'r'
     
     // Declare derivative matrix (of polynomial basis).
     double dmats[10][10] = \
-    {{1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000}};
+    {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
     
     // Declare (auxiliary) derivative matrix (of polynomial basis).
     double dmats_old[10][10] = \
-    {{1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000},
-    {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000}};
+    {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
     
     // Loop possible derivatives.
     for (unsigned int r = 0; r < num_derivatives; r++)
@@ -3156,10 +3156,10 @@ public:
       {
         for (unsigned int u = 0; u < 10; u++)
         {
-          dmats[t][u] = 0.000000000000000;
+          dmats[t][u] = 0.00000000;
           if (t == u)
           {
-          dmats[t][u] = 1.000000000000000;
+          dmats[t][u] = 1.00000000;
           }
           
         }// end loop over 'u'
@@ -3174,7 +3174,7 @@ public:
           for (unsigned int u = 0; u < 10; u++)
           {
             dmats_old[t][u] = dmats[t][u];
-            dmats[t][u] = 0.000000000000000;
+            dmats[t][u] = 0.00000000;
           }// end loop over 'u'
         }// end loop over 't'
         
@@ -3265,7 +3265,7 @@ public:
     double *dof_values = new double [2*num_derivatives];
     for (unsigned int r = 0; r < 2*num_derivatives; r++)
     {
-      dof_values[r] = 0.000000000000000;
+      dof_values[r] = 0.00000000;
     }// end loop over 'r'
     
     // Loop dofs and call evaluate_basis_derivatives.
@@ -3686,27 +3686,27 @@ public:
     double Y = (J_00*(2.0*coordinates[1] - C1) + J_10*(C0 - 2.0*coordinates[0])) / detJ;
     
     // Reset values
-    values[0] = 0.000000000000000;
-    values[1] = 0.000000000000000;
-    values[2] = 0.000000000000000;
-    values[3] = 0.000000000000000;
-    values[4] = 0.000000000000000;
+    values[0] = 0.00000000;
+    values[1] = 0.00000000;
+    values[2] = 0.00000000;
+    values[3] = 0.00000000;
+    values[4] = 0.00000000;
     if (0 <= i && i <= 0)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i;
       
       // Array of basisvalues
-      double basisvalues[1] = {0.000000000000000};
+      double basisvalues[1] = {0.00000000};
       
       // Declare helper variables
       
       // Compute basisvalues
-      basisvalues[0] = 1.000000000000000;
+      basisvalues[0] = 1.00000000;
       
       // Table(s) of coefficients
       static const double coefficients0[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 1; r++)
@@ -3721,16 +3721,16 @@ public:
       const unsigned int dof = i - 1;
       
       // Array of basisvalues
-      double basisvalues[1] = {0.000000000000000};
+      double basisvalues[1] = {0.00000000};
       
       // Declare helper variables
       
       // Compute basisvalues
-      basisvalues[0] = 1.000000000000000;
+      basisvalues[0] = 1.00000000;
       
       // Table(s) of coefficients
       static const double coefficients0[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 1; r++)
@@ -3745,35 +3745,35 @@ public:
       const unsigned int dof = i - 2;
       
       // Array of basisvalues
-      double basisvalues[6] = {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000};
+      double basisvalues[6] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
       
       // Declare helper variables
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.000000000000000;
-      double tmp6 = 0.000000000000000;
-      double tmp7 = 0.000000000000000;
-      double tmp0 = (1.000000000000000 + Y + 2.000000000000000*X)/2.000000000000000;
-      double tmp1 = (1.000000000000000 - Y)/2.000000000000000;
+      double tmp5 = 0.00000000;
+      double tmp6 = 0.00000000;
+      double tmp7 = 0.00000000;
+      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
+      double tmp1 = (1.00000000 - Y)/2.00000000;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues
-      basisvalues[0] = 1.000000000000000;
+      basisvalues[0] = 1.00000000;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 2; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.000000000000000 + 2.000000000000000*r)/(1.000000000000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.000000000000000 + r));
+        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.500000000000000 + r + Y*(1.500000000000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 1; r++)
       {
@@ -3782,9 +3782,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-          tmp6 = (1.000000000000000 + 4.000000000000000*r*r + 4.000000000000000*r)*(2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-          tmp7 = (1.000000000000000 + s + 2.000000000000000*r)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*s/((1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
+          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -3793,18 +3793,18 @@ public:
         for (unsigned int s = 0; s < 3 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.500000000000000 + r)*(1.000000000000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients
       static const double coefficients0[6][6] = \
-      {{0.000000000000000, -0.173205080756888, -0.100000000000000, 0.121716123890037, 0.094280904158206, 0.054433105395182},
-      {0.000000000000000, 0.173205080756888, -0.100000000000000, 0.121716123890037, -0.094280904158206, 0.054433105395182},
-      {0.000000000000000, 0.000000000000000, 0.200000000000000, 0.000000000000000, 0.000000000000000, 0.163299316185545},
-      {0.471404520791032, 0.230940107675850, 0.133333333333333, 0.000000000000000, 0.188561808316413, -0.163299316185545},
-      {0.471404520791032, -0.230940107675850, 0.133333333333333, 0.000000000000000, -0.188561808316413, -0.163299316185545},
-      {0.471404520791032, 0.000000000000000, -0.266666666666667, -0.243432247780074, 0.000000000000000, 0.054433105395182}};
+      {{0.00000000, -0.17320508, -0.10000000, 0.12171612, 0.09428090, 0.05443311},
+      {0.00000000, 0.17320508, -0.10000000, 0.12171612, -0.09428090, 0.05443311},
+      {0.00000000, 0.00000000, 0.20000000, 0.00000000, 0.00000000, 0.16329932},
+      {0.47140452, 0.23094011, 0.13333333, 0.00000000, 0.18856181, -0.16329932},
+      {0.47140452, -0.23094011, 0.13333333, 0.00000000, -0.18856181, -0.16329932},
+      {0.47140452, 0.00000000, -0.26666667, -0.24343225, 0.00000000, 0.05443311}};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 6; r++)
@@ -3819,35 +3819,35 @@ public:
       const unsigned int dof = i - 8;
       
       // Array of basisvalues
-      double basisvalues[10] = {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000};
+      double basisvalues[10] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
       
       // Declare helper variables
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.000000000000000;
-      double tmp6 = 0.000000000000000;
-      double tmp7 = 0.000000000000000;
-      double tmp0 = (1.000000000000000 + Y + 2.000000000000000*X)/2.000000000000000;
-      double tmp1 = (1.000000000000000 - Y)/2.000000000000000;
+      double tmp5 = 0.00000000;
+      double tmp6 = 0.00000000;
+      double tmp7 = 0.00000000;
+      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
+      double tmp1 = (1.00000000 - Y)/2.00000000;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues
-      basisvalues[0] = 1.000000000000000;
+      basisvalues[0] = 1.00000000;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 3; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.000000000000000 + 2.000000000000000*r)/(1.000000000000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.000000000000000 + r));
+        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.500000000000000 + r + Y*(1.500000000000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
@@ -3856,9 +3856,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-          tmp6 = (1.000000000000000 + 4.000000000000000*r*r + 4.000000000000000*r)*(2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-          tmp7 = (1.000000000000000 + s + 2.000000000000000*r)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*s/((1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
+          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -3867,44 +3867,44 @@ public:
         for (unsigned int s = 0; s < 4 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.500000000000000 + r)*(1.000000000000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients
       static const double coefficients0[15][10] = \
-      {{0.188561808316413, 0.288675134594813, -0.166666666666667, 0.260820265478651, -0.202030508910442, 0.116642368703961, 0.106904496764970, -0.090350790290525, 0.069985421222376, -0.040406101782088},
-      {-0.188561808316413, -0.250185116648838, 0.233333333333334, -0.104328106191461, 0.323248814256708, -0.256613211148714, 0.000000000000000, 0.120467720387367, -0.155523158271948, 0.107749604752236},
-      {0.141421356237310, 0.096225044864938, -0.100000000000000, 0.000000000000000, -0.067343502970148, 0.151635079315149, 0.000000000000000, 0.000000000000000, 0.077761579135974, -0.080812203564177},
-      {0.329983164553722, -0.250185116648838, -0.033333333333333, 0.330372336272957, 0.323248814256707, 0.206068184710331, -0.106904496764970, -0.030116930096842, 0.007776157913597, 0.013468700594030},
-      {-0.377123616632825, 0.173205080756888, -0.100000000000000, -0.104328106191460, -0.565685424949238, -0.606540317260596, 0.000000000000000, 0.120467720387367, 0.000000000000000, -0.053874802376118},
-      {0.329983164553722, -0.096225044864938, 0.233333333333334, 0.000000000000000, 0.067343502970147, 0.501562185427031, 0.000000000000000, 0.000000000000000, -0.077761579135974, 0.080812203564177},
-      {0.141421356237310, 0.134715062810913, -0.033333333333333, 0.156492159287190, 0.053874802376118, 0.011664236870396, 0.106904496764970, 0.030116930096842, -0.007776157913597, -0.013468700594030},
-      {-0.188561808316412, -0.327165152540788, 0.100000000000000, -0.417312424765841, 0.080812203564177, 0.023328473740792, -0.213808993529940, 0.060233860193683, 0.015552315827195, -0.026937401188059},
-      {0.188561808316413, 0.288675134594813, -0.166666666666667, 0.260820265478651, -0.202030508910442, 0.116642368703961, 0.106904496764970, -0.090350790290525, 0.069985421222376, -0.040406101782088},
-      {0.329983164553722, -0.692820323027551, -0.533333333333333, -0.399924407067264, -0.026937401188059, 0.206068184710331, 0.320713490294909, -0.030116930096842, -0.023328473740792, 0.013468700594030},
-      {0.565685424949238, 0.654330305081576, -0.466666666666667, -0.191268194684344, -0.094280904158206, 0.124418526617559, -0.320713490294909, 0.150584650484209, -0.054433105395182, 0.013468700594029},
-      {0.094280904158206, 0.076980035891950, 0.933333333333333, 0.208656212382921, 0.242436610692530, -0.443241001075052, 0.000000000000000, -0.240935440774734, 0.155523158271948, -0.053874802376118},
-      {0.235702260395517, 0.076980035891950, 0.000000000000000, 0.052164053095730, 0.242436610692531, 0.058321184351981, 0.106904496764970, 0.150584650484209, -0.007776157913597, -0.067343502970148},
-      {0.000000000000000, -0.076980035891950, -0.133333333333334, -0.312984318574380, -0.242436610692531, 0.279941684889506, -0.213808993529939, -0.060233860193684, 0.171075474099143, -0.134687005940295},
-      {-0.235702260395517, -0.038490017945976, 0.066666666666668, 0.104328106191460, -0.121218305346265, -0.198292026796735, 0.000000000000000, -0.120467720387367, -0.077761579135974, 0.134687005940296}};
+      {{0.18856181, 0.28867513, -0.16666667, 0.26082027, -0.20203051, 0.11664237, 0.10690450, -0.09035079, 0.06998542, -0.04040610},
+      {-0.18856181, -0.25018512, 0.23333333, -0.10432811, 0.32324881, -0.25661321, 0.00000000, 0.12046772, -0.15552316, 0.10774960},
+      {0.14142136, 0.09622504, -0.10000000, 0.00000000, -0.06734350, 0.15163508, 0.00000000, 0.00000000, 0.07776158, -0.08081220},
+      {0.32998316, -0.25018512, -0.03333333, 0.33037234, 0.32324881, 0.20606818, -0.10690450, -0.03011693, 0.00777616, 0.01346870},
+      {-0.37712362, 0.17320508, -0.10000000, -0.10432811, -0.56568542, -0.60654032, 0.00000000, 0.12046772, 0.00000000, -0.05387480},
+      {0.32998316, -0.09622504, 0.23333333, 0.00000000, 0.06734350, 0.50156219, 0.00000000, 0.00000000, -0.07776158, 0.08081220},
+      {0.14142136, 0.13471506, -0.03333333, 0.15649216, 0.05387480, 0.01166424, 0.10690450, 0.03011693, -0.00777616, -0.01346870},
+      {-0.18856181, -0.32716515, 0.10000000, -0.41731242, 0.08081220, 0.02332847, -0.21380899, 0.06023386, 0.01555232, -0.02693740},
+      {0.18856181, 0.28867513, -0.16666667, 0.26082027, -0.20203051, 0.11664237, 0.10690450, -0.09035079, 0.06998542, -0.04040610},
+      {0.32998316, -0.69282032, -0.53333333, -0.39992441, -0.02693740, 0.20606818, 0.32071349, -0.03011693, -0.02332847, 0.01346870},
+      {0.56568542, 0.65433031, -0.46666667, -0.19126819, -0.09428090, 0.12441853, -0.32071349, 0.15058465, -0.05443311, 0.01346870},
+      {0.09428090, 0.07698004, 0.93333333, 0.20865621, 0.24243661, -0.44324100, 0.00000000, -0.24093544, 0.15552316, -0.05387480},
+      {0.23570226, 0.07698004, 0.00000000, 0.05216405, 0.24243661, 0.05832118, 0.10690450, 0.15058465, -0.00777616, -0.06734350},
+      {0.00000000, -0.07698004, -0.13333333, -0.31298432, -0.24243661, 0.27994168, -0.21380899, -0.06023386, 0.17107547, -0.13468701},
+      {-0.23570226, -0.03849002, 0.06666667, 0.10432811, -0.12121831, -0.19829203, 0.00000000, -0.12046772, -0.07776158, 0.13468701}};
       
       static const double coefficients1[15][10] = \
-      {{0.141421356237309, -0.038490017945975, 0.133333333333333, 0.069552070794307, -0.121218305346265, 0.089425816006370, 0.000000000000000, 0.060233860193683, -0.077761579135974, 0.053874802376118},
-      {-0.188561808316412, 0.076980035891950, -0.333333333333333, 0.000000000000000, 0.242436610692530, -0.349927106111882, 0.000000000000000, 0.000000000000000, 0.155523158271948, -0.161624407128353},
-      {0.188561808316413, 0.000000000000000, 0.333333333333333, 0.000000000000000, 0.000000000000000, 0.349927106111882, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.161624407128354},
-      {-0.141421356237310, -0.038490017945975, -0.133333333333333, -0.069552070794307, -0.121218305346265, -0.089425816006370, 0.000000000000000, -0.060233860193684, -0.077761579135974, -0.053874802376118},
-      {0.188561808316413, 0.076980035891950, 0.333333333333333, 0.000000000000000, 0.242436610692530, 0.349927106111882, 0.000000000000000, 0.000000000000000, 0.155523158271948, 0.161624407128354},
-      {-0.188561808316413, 0.000000000000000, -0.333333333333333, 0.000000000000000, 0.000000000000000, -0.349927106111882, 0.000000000000000, 0.000000000000000, 0.000000000000000, -0.161624407128354},
-      {-0.329983164553722, 0.153960071783900, 0.200000000000000, -0.417312424765841, -0.255905311286560, -0.128306605574357, 0.000000000000000, 0.060233860193684, 0.077761579135974, 0.053874802376118},
-      {0.377123616632825, 0.000000000000000, -0.200000000000000, 0.834624849531682, 0.000000000000000, -0.046656947481584, 0.000000000000000, -0.120467720387367, 0.000000000000000, 0.053874802376118},
-      {-0.329983164553722, -0.153960071783900, 0.200000000000000, -0.417312424765841, 0.255905311286560, -0.128306605574357, 0.000000000000000, 0.060233860193683, -0.077761579135974, 0.053874802376118},
-      {0.235702260395516, 0.038490017945975, 0.066666666666667, 0.208656212382921, 0.121218305346265, -0.081649658092773, 0.000000000000000, 0.180701580581050, 0.077761579135974, 0.000000000000000},
-      {-0.235702260395516, 0.038490017945975, -0.066666666666666, -0.208656212382920, 0.121218305346265, 0.081649658092773, 0.000000000000000, -0.180701580581050, 0.077761579135974, 0.000000000000000},
-      {0.000000000000000, -0.153960071783900, 0.000000000000000, 0.000000000000000, -0.484873221385060, 0.000000000000000, 0.000000000000000, 0.000000000000000, -0.311046316543895, 0.000000000000000},
-      {0.329983164553722, -0.808290376865476, -0.333333333333334, 0.069552070794307, -0.390592317226856, -0.213844342623929, 0.000000000000000, 0.060233860193684, 0.233284737407921, 0.215499209504472},
-      {0.094280904158206, 0.846780394811451, -0.400000000000000, -0.139104141588614, 0.511810622573121, -0.132194684531156, 0.000000000000000, -0.120467720387367, -0.155523158271948, 0.215499209504471},
-      {0.565685424949238, -0.076980035891950, 0.800000000000000, 0.000000000000000, -0.242436610692530, -0.046656947481584, 0.000000000000000, 0.000000000000000, -0.155523158271948, -0.323248814256707}};
+      {{0.14142136, -0.03849002, 0.13333333, 0.06955207, -0.12121831, 0.08942582, 0.00000000, 0.06023386, -0.07776158, 0.05387480},
+      {-0.18856181, 0.07698004, -0.33333333, 0.00000000, 0.24243661, -0.34992711, 0.00000000, 0.00000000, 0.15552316, -0.16162441},
+      {0.18856181, 0.00000000, 0.33333333, 0.00000000, 0.00000000, 0.34992711, 0.00000000, 0.00000000, 0.00000000, 0.16162441},
+      {-0.14142136, -0.03849002, -0.13333333, -0.06955207, -0.12121831, -0.08942582, 0.00000000, -0.06023386, -0.07776158, -0.05387480},
+      {0.18856181, 0.07698004, 0.33333333, 0.00000000, 0.24243661, 0.34992711, 0.00000000, 0.00000000, 0.15552316, 0.16162441},
+      {-0.18856181, 0.00000000, -0.33333333, 0.00000000, 0.00000000, -0.34992711, 0.00000000, 0.00000000, 0.00000000, -0.16162441},
+      {-0.32998316, 0.15396007, 0.20000000, -0.41731242, -0.25590531, -0.12830661, 0.00000000, 0.06023386, 0.07776158, 0.05387480},
+      {0.37712362, 0.00000000, -0.20000000, 0.83462485, 0.00000000, -0.04665695, 0.00000000, -0.12046772, 0.00000000, 0.05387480},
+      {-0.32998316, -0.15396007, 0.20000000, -0.41731242, 0.25590531, -0.12830661, 0.00000000, 0.06023386, -0.07776158, 0.05387480},
+      {0.23570226, 0.03849002, 0.06666667, 0.20865621, 0.12121831, -0.08164966, 0.00000000, 0.18070158, 0.07776158, 0.00000000},
+      {-0.23570226, 0.03849002, -0.06666667, -0.20865621, 0.12121831, 0.08164966, 0.00000000, -0.18070158, 0.07776158, 0.00000000},
+      {0.00000000, -0.15396007, 0.00000000, 0.00000000, -0.48487322, 0.00000000, 0.00000000, 0.00000000, -0.31104632, 0.00000000},
+      {0.32998316, -0.80829038, -0.33333333, 0.06955207, -0.39059232, -0.21384434, 0.00000000, 0.06023386, 0.23328474, 0.21549921},
+      {0.09428090, 0.84678039, -0.40000000, -0.13910414, 0.51181062, -0.13219468, 0.00000000, -0.12046772, -0.15552316, 0.21549921},
+      {0.56568542, -0.07698004, 0.80000000, 0.00000000, -0.24243661, -0.04665695, 0.00000000, 0.00000000, -0.15552316, -0.32324881}};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 10; r++)
@@ -3928,7 +3928,7 @@ public:
                                   const ufc::cell& c) const
   {
     // Helper variable to hold values of a single dof.
-    double dof_values[5] = {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000};
+    double dof_values[5] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
     
     // Loop dofs and call evaluate_basis.
     for (unsigned int r = 0; r < 23; r++)
@@ -4036,7 +4036,7 @@ public:
     // Reset values. Assuming that values is always an array.
     for (unsigned int r = 0; r < 5*num_derivatives; r++)
     {
-      values[r] = 0.000000000000000;
+      values[r] = 0.00000000;
     }// end loop over 'r'
     
     if (0 <= i && i <= 0)
@@ -4045,39 +4045,39 @@ public:
       const unsigned int dof = i;
       
       // Array of basisvalues
-      double basisvalues[1] = {0.000000000000000};
+      double basisvalues[1] = {0.00000000};
       
       // Declare helper variables
       
       // Compute basisvalues
-      basisvalues[0] = 1.000000000000000;
+      basisvalues[0] = 1.00000000;
       
       // Table(s) of coefficients
       static const double coefficients0[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[1][1] = \
-      {{0.000000000000000}};
+      {{0.00000000}};
       
       static const double dmats1[1][1] = \
-      {{0.000000000000000}};
+      {{0.00000000}};
       
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.000000000000000;
+        derivatives[r] = 0.00000000;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -4087,10 +4087,10 @@ public:
         {
           for (unsigned int u = 0; u < 1; u++)
           {
-            dmats[t][u] = 0.000000000000000;
+            dmats[t][u] = 0.00000000;
             if (t == u)
             {
-            dmats[t][u] = 1.000000000000000;
+            dmats[t][u] = 1.00000000;
             }
             
           }// end loop over 'u'
@@ -4105,7 +4105,7 @@ public:
             for (unsigned int u = 0; u < 1; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.000000000000000;
+              dmats[t][u] = 0.00000000;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -4176,39 +4176,39 @@ public:
       const unsigned int dof = i - 1;
       
       // Array of basisvalues
-      double basisvalues[1] = {0.000000000000000};
+      double basisvalues[1] = {0.00000000};
       
       // Declare helper variables
       
       // Compute basisvalues
-      basisvalues[0] = 1.000000000000000;
+      basisvalues[0] = 1.00000000;
       
       // Table(s) of coefficients
       static const double coefficients0[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[1][1] = \
-      {{0.000000000000000}};
+      {{0.00000000}};
       
       static const double dmats1[1][1] = \
-      {{0.000000000000000}};
+      {{0.00000000}};
       
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.000000000000000;
+        derivatives[r] = 0.00000000;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[1][1] = \
-      {{1.000000000000000}};
+      {{1.00000000}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -4218,10 +4218,10 @@ public:
         {
           for (unsigned int u = 0; u < 1; u++)
           {
-            dmats[t][u] = 0.000000000000000;
+            dmats[t][u] = 0.00000000;
             if (t == u)
             {
-            dmats[t][u] = 1.000000000000000;
+            dmats[t][u] = 1.00000000;
             }
             
           }// end loop over 'u'
@@ -4236,7 +4236,7 @@ public:
             for (unsigned int u = 0; u < 1; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.000000000000000;
+              dmats[t][u] = 0.00000000;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -4307,35 +4307,35 @@ public:
       const unsigned int dof = i - 2;
       
       // Array of basisvalues
-      double basisvalues[6] = {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000};
+      double basisvalues[6] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
       
       // Declare helper variables
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.000000000000000;
-      double tmp6 = 0.000000000000000;
-      double tmp7 = 0.000000000000000;
-      double tmp0 = (1.000000000000000 + Y + 2.000000000000000*X)/2.000000000000000;
-      double tmp1 = (1.000000000000000 - Y)/2.000000000000000;
+      double tmp5 = 0.00000000;
+      double tmp6 = 0.00000000;
+      double tmp7 = 0.00000000;
+      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
+      double tmp1 = (1.00000000 - Y)/2.00000000;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues
-      basisvalues[0] = 1.000000000000000;
+      basisvalues[0] = 1.00000000;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 2; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.000000000000000 + 2.000000000000000*r)/(1.000000000000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.000000000000000 + r));
+        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.500000000000000 + r + Y*(1.500000000000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 1; r++)
       {
@@ -4344,9 +4344,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-          tmp6 = (1.000000000000000 + 4.000000000000000*r*r + 4.000000000000000*r)*(2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-          tmp7 = (1.000000000000000 + s + 2.000000000000000*r)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*s/((1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
+          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -4355,61 +4355,61 @@ public:
         for (unsigned int s = 0; s < 3 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.500000000000000 + r)*(1.000000000000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients
       static const double coefficients0[6][6] = \
-      {{0.000000000000000, -0.173205080756888, -0.100000000000000, 0.121716123890037, 0.094280904158206, 0.054433105395182},
-      {0.000000000000000, 0.173205080756888, -0.100000000000000, 0.121716123890037, -0.094280904158206, 0.054433105395182},
-      {0.000000000000000, 0.000000000000000, 0.200000000000000, 0.000000000000000, 0.000000000000000, 0.163299316185545},
-      {0.471404520791032, 0.230940107675850, 0.133333333333333, 0.000000000000000, 0.188561808316413, -0.163299316185545},
-      {0.471404520791032, -0.230940107675850, 0.133333333333333, 0.000000000000000, -0.188561808316413, -0.163299316185545},
-      {0.471404520791032, 0.000000000000000, -0.266666666666667, -0.243432247780074, 0.000000000000000, 0.054433105395182}};
+      {{0.00000000, -0.17320508, -0.10000000, 0.12171612, 0.09428090, 0.05443311},
+      {0.00000000, 0.17320508, -0.10000000, 0.12171612, -0.09428090, 0.05443311},
+      {0.00000000, 0.00000000, 0.20000000, 0.00000000, 0.00000000, 0.16329932},
+      {0.47140452, 0.23094011, 0.13333333, 0.00000000, 0.18856181, -0.16329932},
+      {0.47140452, -0.23094011, 0.13333333, 0.00000000, -0.18856181, -0.16329932},
+      {0.47140452, 0.00000000, -0.26666667, -0.24343225, 0.00000000, 0.05443311}};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[6][6] = \
-      {{0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {4.898979485566355, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 9.486832980505138, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {3.999999999999999, 0.000000000000000, 7.071067811865476, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000}};
+      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {4.89897949, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 9.48683298, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {4.00000000, 0.00000000, 7.07106781, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
       
       static const double dmats1[6][6] = \
-      {{0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {2.449489742783177, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {4.242640687119285, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {2.581988897471611, 4.743416490252570, -0.912870929175278, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {1.999999999999999, 6.123724356957944, 3.535533905932737, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {-2.309401076758502, 0.000000000000000, 8.164965809277259, 0.000000000000000, 0.000000000000000, 0.000000000000000}};
+      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {2.44948974, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {4.24264069, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {2.58198890, 4.74341649, -0.91287093, 0.00000000, 0.00000000, 0.00000000},
+      {2.00000000, 6.12372436, 3.53553391, 0.00000000, 0.00000000, 0.00000000},
+      {-2.30940108, 0.00000000, 8.16496581, 0.00000000, 0.00000000, 0.00000000}};
       
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.000000000000000;
+        derivatives[r] = 0.00000000;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[6][6] = \
-      {{1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000}};
+      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[6][6] = \
-      {{1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000}};
+      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -4419,10 +4419,10 @@ public:
         {
           for (unsigned int u = 0; u < 6; u++)
           {
-            dmats[t][u] = 0.000000000000000;
+            dmats[t][u] = 0.00000000;
             if (t == u)
             {
-            dmats[t][u] = 1.000000000000000;
+            dmats[t][u] = 1.00000000;
             }
             
           }// end loop over 'u'
@@ -4437,7 +4437,7 @@ public:
             for (unsigned int u = 0; u < 6; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.000000000000000;
+              dmats[t][u] = 0.00000000;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -4508,35 +4508,35 @@ public:
       const unsigned int dof = i - 8;
       
       // Array of basisvalues
-      double basisvalues[10] = {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000};
+      double basisvalues[10] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
       
       // Declare helper variables
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.000000000000000;
-      double tmp6 = 0.000000000000000;
-      double tmp7 = 0.000000000000000;
-      double tmp0 = (1.000000000000000 + Y + 2.000000000000000*X)/2.000000000000000;
-      double tmp1 = (1.000000000000000 - Y)/2.000000000000000;
+      double tmp5 = 0.00000000;
+      double tmp6 = 0.00000000;
+      double tmp7 = 0.00000000;
+      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
+      double tmp1 = (1.00000000 - Y)/2.00000000;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues
-      basisvalues[0] = 1.000000000000000;
+      basisvalues[0] = 1.00000000;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 3; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.000000000000000 + 2.000000000000000*r)/(1.000000000000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.000000000000000 + r));
+        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.500000000000000 + r + Y*(1.500000000000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
@@ -4545,9 +4545,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-          tmp6 = (1.000000000000000 + 4.000000000000000*r*r + 4.000000000000000*r)*(2.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)/(2.000000000000000*(1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
-          tmp7 = (1.000000000000000 + s + 2.000000000000000*r)*(3.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*s/((1.000000000000000 + 2.000000000000000*r + 2.000000000000000*s)*(1.000000000000000 + s)*(2.000000000000000 + s + 2.000000000000000*r));
+          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -4556,103 +4556,103 @@ public:
         for (unsigned int s = 0; s < 4 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.500000000000000 + r)*(1.000000000000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients
       static const double coefficients0[15][10] = \
-      {{0.188561808316413, 0.288675134594813, -0.166666666666667, 0.260820265478651, -0.202030508910442, 0.116642368703961, 0.106904496764970, -0.090350790290525, 0.069985421222376, -0.040406101782088},
-      {-0.188561808316413, -0.250185116648838, 0.233333333333334, -0.104328106191461, 0.323248814256708, -0.256613211148714, 0.000000000000000, 0.120467720387367, -0.155523158271948, 0.107749604752236},
-      {0.141421356237310, 0.096225044864938, -0.100000000000000, 0.000000000000000, -0.067343502970148, 0.151635079315149, 0.000000000000000, 0.000000000000000, 0.077761579135974, -0.080812203564177},
-      {0.329983164553722, -0.250185116648838, -0.033333333333333, 0.330372336272957, 0.323248814256707, 0.206068184710331, -0.106904496764970, -0.030116930096842, 0.007776157913597, 0.013468700594030},
-      {-0.377123616632825, 0.173205080756888, -0.100000000000000, -0.104328106191460, -0.565685424949238, -0.606540317260596, 0.000000000000000, 0.120467720387367, 0.000000000000000, -0.053874802376118},
-      {0.329983164553722, -0.096225044864938, 0.233333333333334, 0.000000000000000, 0.067343502970147, 0.501562185427031, 0.000000000000000, 0.000000000000000, -0.077761579135974, 0.080812203564177},
-      {0.141421356237310, 0.134715062810913, -0.033333333333333, 0.156492159287190, 0.053874802376118, 0.011664236870396, 0.106904496764970, 0.030116930096842, -0.007776157913597, -0.013468700594030},
-      {-0.188561808316412, -0.327165152540788, 0.100000000000000, -0.417312424765841, 0.080812203564177, 0.023328473740792, -0.213808993529940, 0.060233860193683, 0.015552315827195, -0.026937401188059},
-      {0.188561808316413, 0.288675134594813, -0.166666666666667, 0.260820265478651, -0.202030508910442, 0.116642368703961, 0.106904496764970, -0.090350790290525, 0.069985421222376, -0.040406101782088},
-      {0.329983164553722, -0.692820323027551, -0.533333333333333, -0.399924407067264, -0.026937401188059, 0.206068184710331, 0.320713490294909, -0.030116930096842, -0.023328473740792, 0.013468700594030},
-      {0.565685424949238, 0.654330305081576, -0.466666666666667, -0.191268194684344, -0.094280904158206, 0.124418526617559, -0.320713490294909, 0.150584650484209, -0.054433105395182, 0.013468700594029},
-      {0.094280904158206, 0.076980035891950, 0.933333333333333, 0.208656212382921, 0.242436610692530, -0.443241001075052, 0.000000000000000, -0.240935440774734, 0.155523158271948, -0.053874802376118},
-      {0.235702260395517, 0.076980035891950, 0.000000000000000, 0.052164053095730, 0.242436610692531, 0.058321184351981, 0.106904496764970, 0.150584650484209, -0.007776157913597, -0.067343502970148},
-      {0.000000000000000, -0.076980035891950, -0.133333333333334, -0.312984318574380, -0.242436610692531, 0.279941684889506, -0.213808993529939, -0.060233860193684, 0.171075474099143, -0.134687005940295},
-      {-0.235702260395517, -0.038490017945976, 0.066666666666668, 0.104328106191460, -0.121218305346265, -0.198292026796735, 0.000000000000000, -0.120467720387367, -0.077761579135974, 0.134687005940296}};
+      {{0.18856181, 0.28867513, -0.16666667, 0.26082027, -0.20203051, 0.11664237, 0.10690450, -0.09035079, 0.06998542, -0.04040610},
+      {-0.18856181, -0.25018512, 0.23333333, -0.10432811, 0.32324881, -0.25661321, 0.00000000, 0.12046772, -0.15552316, 0.10774960},
+      {0.14142136, 0.09622504, -0.10000000, 0.00000000, -0.06734350, 0.15163508, 0.00000000, 0.00000000, 0.07776158, -0.08081220},
+      {0.32998316, -0.25018512, -0.03333333, 0.33037234, 0.32324881, 0.20606818, -0.10690450, -0.03011693, 0.00777616, 0.01346870},
+      {-0.37712362, 0.17320508, -0.10000000, -0.10432811, -0.56568542, -0.60654032, 0.00000000, 0.12046772, 0.00000000, -0.05387480},
+      {0.32998316, -0.09622504, 0.23333333, 0.00000000, 0.06734350, 0.50156219, 0.00000000, 0.00000000, -0.07776158, 0.08081220},
+      {0.14142136, 0.13471506, -0.03333333, 0.15649216, 0.05387480, 0.01166424, 0.10690450, 0.03011693, -0.00777616, -0.01346870},
+      {-0.18856181, -0.32716515, 0.10000000, -0.41731242, 0.08081220, 0.02332847, -0.21380899, 0.06023386, 0.01555232, -0.02693740},
+      {0.18856181, 0.28867513, -0.16666667, 0.26082027, -0.20203051, 0.11664237, 0.10690450, -0.09035079, 0.06998542, -0.04040610},
+      {0.32998316, -0.69282032, -0.53333333, -0.39992441, -0.02693740, 0.20606818, 0.32071349, -0.03011693, -0.02332847, 0.01346870},
+      {0.56568542, 0.65433031, -0.46666667, -0.19126819, -0.09428090, 0.12441853, -0.32071349, 0.15058465, -0.05443311, 0.01346870},
+      {0.09428090, 0.07698004, 0.93333333, 0.20865621, 0.24243661, -0.44324100, 0.00000000, -0.24093544, 0.15552316, -0.05387480},
+      {0.23570226, 0.07698004, 0.00000000, 0.05216405, 0.24243661, 0.05832118, 0.10690450, 0.15058465, -0.00777616, -0.06734350},
+      {0.00000000, -0.07698004, -0.13333333, -0.31298432, -0.24243661, 0.27994168, -0.21380899, -0.06023386, 0.17107547, -0.13468701},
+      {-0.23570226, -0.03849002, 0.06666667, 0.10432811, -0.12121831, -0.19829203, 0.00000000, -0.12046772, -0.07776158, 0.13468701}};
       
       static const double coefficients1[15][10] = \
-      {{0.141421356237309, -0.038490017945975, 0.133333333333333, 0.069552070794307, -0.121218305346265, 0.089425816006370, 0.000000000000000, 0.060233860193683, -0.077761579135974, 0.053874802376118},
-      {-0.188561808316412, 0.076980035891950, -0.333333333333333, 0.000000000000000, 0.242436610692530, -0.349927106111882, 0.000000000000000, 0.000000000000000, 0.155523158271948, -0.161624407128353},
-      {0.188561808316413, 0.000000000000000, 0.333333333333333, 0.000000000000000, 0.000000000000000, 0.349927106111882, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.161624407128354},
-      {-0.141421356237310, -0.038490017945975, -0.133333333333333, -0.069552070794307, -0.121218305346265, -0.089425816006370, 0.000000000000000, -0.060233860193684, -0.077761579135974, -0.053874802376118},
-      {0.188561808316413, 0.076980035891950, 0.333333333333333, 0.000000000000000, 0.242436610692530, 0.349927106111882, 0.000000000000000, 0.000000000000000, 0.155523158271948, 0.161624407128354},
-      {-0.188561808316413, 0.000000000000000, -0.333333333333333, 0.000000000000000, 0.000000000000000, -0.349927106111882, 0.000000000000000, 0.000000000000000, 0.000000000000000, -0.161624407128354},
-      {-0.329983164553722, 0.153960071783900, 0.200000000000000, -0.417312424765841, -0.255905311286560, -0.128306605574357, 0.000000000000000, 0.060233860193684, 0.077761579135974, 0.053874802376118},
-      {0.377123616632825, 0.000000000000000, -0.200000000000000, 0.834624849531682, 0.000000000000000, -0.046656947481584, 0.000000000000000, -0.120467720387367, 0.000000000000000, 0.053874802376118},
-      {-0.329983164553722, -0.153960071783900, 0.200000000000000, -0.417312424765841, 0.255905311286560, -0.128306605574357, 0.000000000000000, 0.060233860193683, -0.077761579135974, 0.053874802376118},
-      {0.235702260395516, 0.038490017945975, 0.066666666666667, 0.208656212382921, 0.121218305346265, -0.081649658092773, 0.000000000000000, 0.180701580581050, 0.077761579135974, 0.000000000000000},
-      {-0.235702260395516, 0.038490017945975, -0.066666666666666, -0.208656212382920, 0.121218305346265, 0.081649658092773, 0.000000000000000, -0.180701580581050, 0.077761579135974, 0.000000000000000},
-      {0.000000000000000, -0.153960071783900, 0.000000000000000, 0.000000000000000, -0.484873221385060, 0.000000000000000, 0.000000000000000, 0.000000000000000, -0.311046316543895, 0.000000000000000},
-      {0.329983164553722, -0.808290376865476, -0.333333333333334, 0.069552070794307, -0.390592317226856, -0.213844342623929, 0.000000000000000, 0.060233860193684, 0.233284737407921, 0.215499209504472},
-      {0.094280904158206, 0.846780394811451, -0.400000000000000, -0.139104141588614, 0.511810622573121, -0.132194684531156, 0.000000000000000, -0.120467720387367, -0.155523158271948, 0.215499209504471},
-      {0.565685424949238, -0.076980035891950, 0.800000000000000, 0.000000000000000, -0.242436610692530, -0.046656947481584, 0.000000000000000, 0.000000000000000, -0.155523158271948, -0.323248814256707}};
+      {{0.14142136, -0.03849002, 0.13333333, 0.06955207, -0.12121831, 0.08942582, 0.00000000, 0.06023386, -0.07776158, 0.05387480},
+      {-0.18856181, 0.07698004, -0.33333333, 0.00000000, 0.24243661, -0.34992711, 0.00000000, 0.00000000, 0.15552316, -0.16162441},
+      {0.18856181, 0.00000000, 0.33333333, 0.00000000, 0.00000000, 0.34992711, 0.00000000, 0.00000000, 0.00000000, 0.16162441},
+      {-0.14142136, -0.03849002, -0.13333333, -0.06955207, -0.12121831, -0.08942582, 0.00000000, -0.06023386, -0.07776158, -0.05387480},
+      {0.18856181, 0.07698004, 0.33333333, 0.00000000, 0.24243661, 0.34992711, 0.00000000, 0.00000000, 0.15552316, 0.16162441},
+      {-0.18856181, 0.00000000, -0.33333333, 0.00000000, 0.00000000, -0.34992711, 0.00000000, 0.00000000, 0.00000000, -0.16162441},
+      {-0.32998316, 0.15396007, 0.20000000, -0.41731242, -0.25590531, -0.12830661, 0.00000000, 0.06023386, 0.07776158, 0.05387480},
+      {0.37712362, 0.00000000, -0.20000000, 0.83462485, 0.00000000, -0.04665695, 0.00000000, -0.12046772, 0.00000000, 0.05387480},
+      {-0.32998316, -0.15396007, 0.20000000, -0.41731242, 0.25590531, -0.12830661, 0.00000000, 0.06023386, -0.07776158, 0.05387480},
+      {0.23570226, 0.03849002, 0.06666667, 0.20865621, 0.12121831, -0.08164966, 0.00000000, 0.18070158, 0.07776158, 0.00000000},
+      {-0.23570226, 0.03849002, -0.06666667, -0.20865621, 0.12121831, 0.08164966, 0.00000000, -0.18070158, 0.07776158, 0.00000000},
+      {0.00000000, -0.15396007, 0.00000000, 0.00000000, -0.48487322, 0.00000000, 0.00000000, 0.00000000, -0.31104632, 0.00000000},
+      {0.32998316, -0.80829038, -0.33333333, 0.06955207, -0.39059232, -0.21384434, 0.00000000, 0.06023386, 0.23328474, 0.21549921},
+      {0.09428090, 0.84678039, -0.40000000, -0.13910414, 0.51181062, -0.13219468, 0.00000000, -0.12046772, -0.15552316, 0.21549921},
+      {0.56568542, -0.07698004, 0.80000000, 0.00000000, -0.24243661, -0.04665695, 0.00000000, 0.00000000, -0.15552316, -0.32324881}};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[10][10] = \
-      {{0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {4.898979485566355, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 9.486832980505142, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {3.999999999999999, 0.000000000000000, 7.071067811865475, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {5.291502622129176, 0.000000000000000, -2.993325909419151, 13.662601021279464, 0.000000000000000, 0.611010092660779, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 4.381780460041331, 0.000000000000000, 0.000000000000000, 12.521980673998822, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {3.464101615137755, 0.000000000000000, 7.838367176906168, 0.000000000000000, 0.000000000000000, 8.400000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000}};
+      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {4.89897949, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 9.48683298, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {4.00000000, 0.00000000, 7.07106781, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {5.29150262, 0.00000000, -2.99332591, 13.66260102, 0.00000000, 0.61101009, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 4.38178046, 0.00000000, 0.00000000, 12.52198067, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {3.46410162, 0.00000000, 7.83836718, 0.00000000, 0.00000000, 8.40000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
       
       static const double dmats1[10][10] = \
-      {{0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {2.449489742783177, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {4.242640687119284, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {2.581988897471610, 4.743416490252571, -0.912870929175277, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {1.999999999999999, 6.123724356957947, 3.535533905932737, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {-2.309401076758502, 0.000000000000000, 8.164965809277261, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {2.645751311064589, 5.184592558726288, -1.496662954709576, 6.831300510639734, -1.058300524425837, 0.305505046330389, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {2.236067977499788, 2.190890230020665, 2.529822128134705, 8.082903768654763, 6.260990336999409, -1.807392228230128, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {1.732050807568877, -5.091168824543142, 3.919183588453084, 0.000000000000000, 9.699484522385713, 4.200000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {5.000000000000000, 0.000000000000000, -2.828427124746192, 0.000000000000000, 0.000000000000000, 12.124355652982143, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000}};
+      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {2.44948974, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {4.24264069, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {2.58198890, 4.74341649, -0.91287093, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {2.00000000, 6.12372436, 3.53553391, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {-2.30940108, 0.00000000, 8.16496581, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {2.64575131, 5.18459256, -1.49666295, 6.83130051, -1.05830052, 0.30550505, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {2.23606798, 2.19089023, 2.52982213, 8.08290377, 6.26099034, -1.80739223, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {1.73205081, -5.09116882, 3.91918359, 0.00000000, 9.69948452, 4.20000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {5.00000000, 0.00000000, -2.82842712, 0.00000000, 0.00000000, 12.12435565, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
       
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
       double *derivatives = new double [2*num_derivatives];
       for (unsigned int r = 0; r < 2*num_derivatives; r++)
       {
-        derivatives[r] = 0.000000000000000;
+        derivatives[r] = 0.00000000;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[10][10] = \
-      {{1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000}};
+      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[10][10] = \
-      {{1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000, 0.000000000000000},
-      {0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 0.000000000000000, 1.000000000000000}};
+      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
+      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -4662,10 +4662,10 @@ public:
         {
           for (unsigned int u = 0; u < 10; u++)
           {
-            dmats[t][u] = 0.000000000000000;
+            dmats[t][u] = 0.00000000;
             if (t == u)
             {
-            dmats[t][u] = 1.000000000000000;
+            dmats[t][u] = 1.00000000;
             }
             
           }// end loop over 'u'
@@ -4680,7 +4680,7 @@ public:
             for (unsigned int u = 0; u < 10; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.000000000000000;
+              dmats[t][u] = 0.00000000;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -4773,7 +4773,7 @@ public:
     double *dof_values = new double [5*num_derivatives];
     for (unsigned int r = 0; r < 5*num_derivatives; r++)
     {
-      dof_values[r] = 0.000000000000000;
+      dof_values[r] = 0.00000000;
     }// end loop over 'r'
     
     // Loop dofs and call evaluate_basis_derivatives.
@@ -7040,29 +7040,29 @@ public:
     const double G0_ = det;
     
     // Compute element tensor
-    A[0] = 0.499999999999999*G0_;
-    A[1] = 0.000000000000000;
-    A[2] = 0.000000000000000;
-    A[3] = 0.000000000000000;
-    A[4] = 0.000000000000000;
-    A[5] = 0.000000000000000;
-    A[6] = 0.000000000000000;
-    A[7] = 0.000000000000000;
-    A[8] = 0.000000000000000;
-    A[9] = 0.000000000000000;
-    A[10] = 0.000000000000000;
-    A[11] = 0.000000000000000;
-    A[12] = 0.000000000000000;
-    A[13] = 0.000000000000000;
-    A[14] = 0.000000000000000;
-    A[15] = 0.000000000000000;
-    A[16] = 0.000000000000000;
-    A[17] = 0.000000000000000;
-    A[18] = 0.000000000000000;
-    A[19] = 0.000000000000000;
-    A[20] = 0.000000000000000;
-    A[21] = 0.000000000000000;
-    A[22] = 0.000000000000000;
+    A[0] = 0.50000000*G0_;
+    A[1] = 0.00000000;
+    A[2] = 0.00000000;
+    A[3] = 0.00000000;
+    A[4] = 0.00000000;
+    A[5] = 0.00000000;
+    A[6] = 0.00000000;
+    A[7] = 0.00000000;
+    A[8] = 0.00000000;
+    A[9] = 0.00000000;
+    A[10] = 0.00000000;
+    A[11] = 0.00000000;
+    A[12] = 0.00000000;
+    A[13] = 0.00000000;
+    A[14] = 0.00000000;
+    A[15] = 0.00000000;
+    A[16] = 0.00000000;
+    A[17] = 0.00000000;
+    A[18] = 0.00000000;
+    A[19] = 0.00000000;
+    A[20] = 0.00000000;
+    A[21] = 0.00000000;
+    A[22] = 0.00000000;
   }
 
 };
