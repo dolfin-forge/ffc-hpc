@@ -11,21 +11,21 @@ Testing finite_element
 4_cell_shape = 1
 5_space_dimension = 3
 6_value_rank = 0
-7_evaluate_basis:_0 = 1.451965
-8_evaluate_basis:_1 = 2.056769
-9_evaluate_basis:_2 = -2.508734
-10_evaluate_basis_all = 1.451965 2.056769 -2.508734
-11_evaluate_basis_derivatives_0_0 = 1.451965
-12_evaluate_basis_derivatives_0_1 = 0.1091703 -2.292576
+7_evaluate_basis:_0 = 1.45197
+8_evaluate_basis:_1 = 2.05677
+9_evaluate_basis:_2 = -2.50873
+10_evaluate_basis_all = 1.45197 2.05677 -2.50873
+11_evaluate_basis_derivatives_0_0 = 1.45197
+12_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258
 13_evaluate_basis_derivatives_0_2 = 0 0 0 0
-14_evaluate_basis_derivatives_1_0 = 2.056769
-15_evaluate_basis_derivatives_1_1 = -2.401747 0.4366812
+14_evaluate_basis_derivatives_1_0 = 2.05677
+15_evaluate_basis_derivatives_1_1 = -2.40175 0.436681
 16_evaluate_basis_derivatives_1_2 = 0 0 0 0
-17_evaluate_basis_derivatives_2_0 = -2.508734
-18_evaluate_basis_derivatives_2_1 = 2.292576 1.855895
+17_evaluate_basis_derivatives_2_0 = -2.50873
+18_evaluate_basis_derivatives_2_1 = 2.29258 1.8559
 19_evaluate_basis_derivatives_2_2 = 0 0 0 0
-20_evaluate_basis_derivatives_all_0 = 1.451965 2.056769 -2.508734
-21_evaluate_basis_derivatives_all_1 = 0.1091703 -2.292576 -2.401747 0.4366812 2.292576 1.855895
+20_evaluate_basis_derivatives_all_0 = 1.45197 2.05677 -2.50873
+21_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 -2.40175 0.436681 2.29258 1.8559
 22_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0
 23_evaluate_dof_0 = 0.306
 24_evaluate_dof_1 = 0.4256
@@ -39,21 +39,21 @@ Testing finite_element
 29_cell_shape = 1
 30_space_dimension = 3
 31_value_rank = 0
-32_evaluate_basis:_0 = 1.451965
-33_evaluate_basis:_1 = 2.056769
-34_evaluate_basis:_2 = -2.508734
-35_evaluate_basis_all = 1.451965 2.056769 -2.508734
-36_evaluate_basis_derivatives_0_0 = 1.451965
-37_evaluate_basis_derivatives_0_1 = 0.1091703 -2.292576
+32_evaluate_basis:_0 = 1.45197
+33_evaluate_basis:_1 = 2.05677
+34_evaluate_basis:_2 = -2.50873
+35_evaluate_basis_all = 1.45197 2.05677 -2.50873
+36_evaluate_basis_derivatives_0_0 = 1.45197
+37_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258
 38_evaluate_basis_derivatives_0_2 = 0 0 0 0
-39_evaluate_basis_derivatives_1_0 = 2.056769
-40_evaluate_basis_derivatives_1_1 = -2.401747 0.4366812
+39_evaluate_basis_derivatives_1_0 = 2.05677
+40_evaluate_basis_derivatives_1_1 = -2.40175 0.436681
 41_evaluate_basis_derivatives_1_2 = 0 0 0 0
-42_evaluate_basis_derivatives_2_0 = -2.508734
-43_evaluate_basis_derivatives_2_1 = 2.292576 1.855895
+42_evaluate_basis_derivatives_2_0 = -2.50873
+43_evaluate_basis_derivatives_2_1 = 2.29258 1.8559
 44_evaluate_basis_derivatives_2_2 = 0 0 0 0
-45_evaluate_basis_derivatives_all_0 = 1.451965 2.056769 -2.508734
-46_evaluate_basis_derivatives_all_1 = 0.1091703 -2.292576 -2.401747 0.4366812 2.292576 1.855895
+45_evaluate_basis_derivatives_all_0 = 1.45197 2.05677 -2.50873
+46_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 -2.40175 0.436681 2.29258 1.8559
 47_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0
 48_evaluate_dof_0 = 0.306
 49_evaluate_dof_1 = 0.4256
@@ -75,9 +75,9 @@ Testing finite_element
 62_evaluate_basis_derivatives_all_0 = 1
 63_evaluate_basis_derivatives_all_1 = 0 0
 64_evaluate_basis_derivatives_all_2 = 0 0 0 0
-65_evaluate_dof_0 = 0.5096889
-66_evaluate_dofs = 0.5096889
-67_interpolate_vertex_values = 0.5096889 0.5096889 0.5096889
+65_evaluate_dof_0 = 0.509689
+66_evaluate_dofs = 0.509689
+67_interpolate_vertex_values = 0.509689 0.509689 0.509689
 68_num_sub_elements = 0
 
 Testing dof_map
@@ -171,12 +171,12 @@ Testing dof_map
 149_tabulate_entity_dofs_1_1 =
 150_tabulate_entity_dofs_1_2 =
 151_tabulate_entity_dofs_2_0 = 0
-152_tabulate_coordinates_0 = 0.8133333 0.6266667
+152_tabulate_coordinates_0 = 0.813333 0.626667
 153_num_sub_dof_maps = 0
 
 Testing cell_integral
 ---------------------
-154_tabulate_tensor = 0.04825328 -0.01157205 -0.03668122 -0.01157205 0.05458515 -0.0430131 -0.03668122 -0.0430131 0.07969432
+154_tabulate_tensor = 0.0482533 -0.0115721 -0.0366812 -0.0115721 0.0545852 -0.0430131 -0.0366812 -0.0430131 0.0796943
 
 Testing form
 ------------
@@ -190,21 +190,21 @@ Testing finite_element
 159_cell_shape = 1
 160_space_dimension = 3
 161_value_rank = 0
-162_evaluate_basis:_0 = 1.451965
-163_evaluate_basis:_1 = 2.056769
-164_evaluate_basis:_2 = -2.508734
-165_evaluate_basis_all = 1.451965 2.056769 -2.508734
-166_evaluate_basis_derivatives_0_0 = 1.451965
-167_evaluate_basis_derivatives_0_1 = 0.1091703 -2.292576
+162_evaluate_basis:_0 = 1.45197
+163_evaluate_basis:_1 = 2.05677
+164_evaluate_basis:_2 = -2.50873
+165_evaluate_basis_all = 1.45197 2.05677 -2.50873
+166_evaluate_basis_derivatives_0_0 = 1.45197
+167_evaluate_basis_derivatives_0_1 = 0.10917 -2.29258
 168_evaluate_basis_derivatives_0_2 = 0 0 0 0
-169_evaluate_basis_derivatives_1_0 = 2.056769
-170_evaluate_basis_derivatives_1_1 = -2.401747 0.4366812
+169_evaluate_basis_derivatives_1_0 = 2.05677
+170_evaluate_basis_derivatives_1_1 = -2.40175 0.436681
 171_evaluate_basis_derivatives_1_2 = 0 0 0 0
-172_evaluate_basis_derivatives_2_0 = -2.508734
-173_evaluate_basis_derivatives_2_1 = 2.292576 1.855895
+172_evaluate_basis_derivatives_2_0 = -2.50873
+173_evaluate_basis_derivatives_2_1 = 2.29258 1.8559
 174_evaluate_basis_derivatives_2_2 = 0 0 0 0
-175_evaluate_basis_derivatives_all_0 = 1.451965 2.056769 -2.508734
-176_evaluate_basis_derivatives_all_1 = 0.1091703 -2.292576 -2.401747 0.4366812 2.292576 1.855895
+175_evaluate_basis_derivatives_all_0 = 1.45197 2.05677 -2.50873
+176_evaluate_basis_derivatives_all_1 = 0.10917 -2.29258 -2.40175 0.436681 2.29258 1.8559
 177_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0
 178_evaluate_dof_0 = 0.306
 179_evaluate_dof_1 = 0.4256
@@ -231,10 +231,10 @@ Testing finite_element
 197_evaluate_basis_derivatives_all_0 = 1 0 0 1
 198_evaluate_basis_derivatives_all_1 = 0 0 0 0 0 0 0 0
 199_evaluate_basis_derivatives_all_2 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-200_evaluate_dof_0 = 0.5096889
-201_evaluate_dof_1 = 2.038756
-202_evaluate_dofs = 0.5096889 2.038756
-203_interpolate_vertex_values = 0.5096889 2.038756 0.5096889 2.038756 0.5096889 2.038756
+200_evaluate_dof_0 = 0.509689
+201_evaluate_dof_1 = 2.03876
+202_evaluate_dofs = 0.509689 2.03876
+203_interpolate_vertex_values = 0.509689 2.03876 0.509689 2.03876 0.509689 2.03876
 204_num_sub_elements = 2
 
 Testing finite_element
@@ -250,9 +250,9 @@ Testing finite_element
 213_evaluate_basis_derivatives_all_0 = 1
 214_evaluate_basis_derivatives_all_1 = 0 0
 215_evaluate_basis_derivatives_all_2 = 0 0 0 0
-216_evaluate_dof_0 = 0.5096889
-217_evaluate_dofs = 0.5096889
-218_interpolate_vertex_values = 0.5096889 0.5096889 0.5096889
+216_evaluate_dof_0 = 0.509689
+217_evaluate_dofs = 0.509689
+218_interpolate_vertex_values = 0.509689 0.509689 0.509689
 219_num_sub_elements = 0
 
 Testing finite_element
@@ -268,9 +268,9 @@ Testing finite_element
 228_evaluate_basis_derivatives_all_0 = 1
 229_evaluate_basis_derivatives_all_1 = 0 0
 230_evaluate_basis_derivatives_all_2 = 0 0 0 0
-231_evaluate_dof_0 = 0.5096889
-232_evaluate_dofs = 0.5096889
-233_interpolate_vertex_values = 0.5096889 0.5096889 0.5096889
+231_evaluate_dof_0 = 0.509689
+232_evaluate_dofs = 0.509689
+233_interpolate_vertex_values = 0.509689 0.509689 0.509689
 234_num_sub_elements = 0
 
 Testing dof_map
@@ -332,8 +332,8 @@ Testing dof_map
 286_tabulate_entity_dofs_1_1 =
 287_tabulate_entity_dofs_1_2 =
 288_tabulate_entity_dofs_2_0 = 0 1
-289_tabulate_coordinates_0 = 0.8133333 0.6266667
-290_tabulate_coordinates_1 = 0.8133333 0.6266667
+289_tabulate_coordinates_0 = 0.813333 0.626667
+290_tabulate_coordinates_1 = 0.813333 0.626667
 291_num_sub_dof_maps = 2
 
 Testing dof_map
@@ -363,7 +363,7 @@ Testing dof_map
 314_tabulate_entity_dofs_1_1 =
 315_tabulate_entity_dofs_1_2 =
 316_tabulate_entity_dofs_2_0 = 0
-317_tabulate_coordinates_0 = 0.8133333 0.6266667
+317_tabulate_coordinates_0 = 0.813333 0.626667
 318_num_sub_dof_maps = 0
 
 Testing dof_map
@@ -393,7 +393,7 @@ Testing dof_map
 341_tabulate_entity_dofs_1_1 =
 342_tabulate_entity_dofs_1_2 =
 343_tabulate_entity_dofs_2_0 = 0
-344_tabulate_coordinates_0 = 0.8133333 0.6266667
+344_tabulate_coordinates_0 = 0.813333 0.626667
 345_num_sub_dof_maps = 0
 
 Testing cell_integral
