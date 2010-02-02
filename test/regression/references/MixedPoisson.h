@@ -417,22 +417,16 @@ public:
         for (unsigned int t = 0; t < 3; t++)
         {
           derivatives[r] += coefficients0[dof][s]*dmats[s][t]*basisvalues[t];
-        }// end loop over 't'
-      }// end loop over 's'
-      for (unsigned int s = 0; s < 3; s++)
-      {
-        for (unsigned int t = 0; t < 3; t++)
-        {
           derivatives[num_derivatives + r] += coefficients1[dof][s]*dmats[s][t]*basisvalues[t];
         }// end loop over 't'
       }// end loop over 's'
+      
+      // Using contravariant Piola transform to map values back to the physical element
+      const double tmp_ref0 = derivatives[r];
+      const double tmp_ref1 = derivatives[num_derivatives + r];
+      derivatives[r] = (1.0/detJ)*((J_00*tmp_ref0 + J_01*tmp_ref1));
+      derivatives[num_derivatives + r] = (1.0/detJ)*((J_10*tmp_ref0 + J_11*tmp_ref1));
     }// end loop over 'r'
-    
-    // Using contravariant Piola transform to map values back to the physical element
-    const double tmp_ref0 = derivatives[0];
-    const double tmp_ref1 = derivatives[1];
-    derivatives[0] = (1.0/detJ)*((J_00*tmp_ref0 + J_01*tmp_ref1));
-    derivatives[1] = (1.0/detJ)*((J_10*tmp_ref0 + J_11*tmp_ref1));
     
     // Transform derivatives back to physical element
     for (unsigned int row = 0; row < num_derivatives; row++)
@@ -440,7 +434,7 @@ public:
       for (unsigned int col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
-        values[num_derivatives + row] += transform[row][col]*(derivatives[num_derivatives + col]);
+        values[num_derivatives + row] += transform[row][col]*derivatives[num_derivatives + col];
       }
     }
     
@@ -1525,22 +1519,16 @@ public:
           for (unsigned int t = 0; t < 3; t++)
           {
             derivatives[r] += coefficients0[dof][s]*dmats[s][t]*basisvalues[t];
-          }// end loop over 't'
-        }// end loop over 's'
-        for (unsigned int s = 0; s < 3; s++)
-        {
-          for (unsigned int t = 0; t < 3; t++)
-          {
             derivatives[num_derivatives + r] += coefficients1[dof][s]*dmats[s][t]*basisvalues[t];
           }// end loop over 't'
         }// end loop over 's'
+        
+        // Using contravariant Piola transform to map values back to the physical element
+        const double tmp_ref0 = derivatives[r];
+        const double tmp_ref1 = derivatives[num_derivatives + r];
+        derivatives[r] = (1.0/detJ)*((J_00*tmp_ref0 + J_01*tmp_ref1));
+        derivatives[num_derivatives + r] = (1.0/detJ)*((J_10*tmp_ref0 + J_11*tmp_ref1));
       }// end loop over 'r'
-      
-      // Using contravariant Piola transform to map values back to the physical element
-      const double tmp_ref0 = derivatives[0];
-      const double tmp_ref1 = derivatives[1];
-      derivatives[0] = (1.0/detJ)*((J_00*tmp_ref0 + J_01*tmp_ref1));
-      derivatives[1] = (1.0/detJ)*((J_10*tmp_ref0 + J_11*tmp_ref1));
       
       // Transform derivatives back to physical element
       for (unsigned int row = 0; row < num_derivatives; row++)
@@ -1548,7 +1536,7 @@ public:
         for (unsigned int col = 0; col < num_derivatives; col++)
         {
           values[row] += transform[row][col]*derivatives[col];
-          values[num_derivatives + row] += transform[row][col]*(derivatives[num_derivatives + col]);
+          values[num_derivatives + row] += transform[row][col]*derivatives[num_derivatives + col];
         }
       }
       

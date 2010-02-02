@@ -3966,31 +3966,19 @@ public:
         for (unsigned int t = 0; t < 4; t++)
         {
           derivatives[r] += coefficients0[dof][s]*dmats[s][t]*basisvalues[t];
-        }// end loop over 't'
-      }// end loop over 's'
-      for (unsigned int s = 0; s < 4; s++)
-      {
-        for (unsigned int t = 0; t < 4; t++)
-        {
           derivatives[num_derivatives + r] += coefficients1[dof][s]*dmats[s][t]*basisvalues[t];
-        }// end loop over 't'
-      }// end loop over 's'
-      for (unsigned int s = 0; s < 4; s++)
-      {
-        for (unsigned int t = 0; t < 4; t++)
-        {
           derivatives[2*num_derivatives + r] += coefficients2[dof][s]*dmats[s][t]*basisvalues[t];
         }// end loop over 't'
       }// end loop over 's'
+      
+      // Using covariant Piola transform to map values back to the physical element
+      const double tmp_ref0 = derivatives[r];
+      const double tmp_ref1 = derivatives[num_derivatives + r];
+      const double tmp_ref2 = derivatives[2*num_derivatives + r];
+      derivatives[r] = (K_00*tmp_ref0 + K_10*tmp_ref1 + K_20*tmp_ref2);
+      derivatives[num_derivatives + r] = (K_01*tmp_ref0 + K_11*tmp_ref1 + K_21*tmp_ref2);
+      derivatives[2*num_derivatives + r] = (K_02*tmp_ref0 + K_12*tmp_ref1 + K_22*tmp_ref2);
     }// end loop over 'r'
-    
-    // Using covariant Piola transform to map values back to the physical element
-    const double tmp_ref0 = derivatives[0];
-    const double tmp_ref1 = derivatives[1];
-    const double tmp_ref2 = derivatives[2];
-    derivatives[0] = (K_00*tmp_ref0 + K_10*tmp_ref1 + K_20*tmp_ref2);
-    derivatives[1] = (K_01*tmp_ref0 + K_11*tmp_ref1 + K_21*tmp_ref2);
-    derivatives[2] = (K_02*tmp_ref0 + K_12*tmp_ref1 + K_22*tmp_ref2);
     
     // Transform derivatives back to physical element
     for (unsigned int row = 0; row < num_derivatives; row++)
@@ -3998,8 +3986,8 @@ public:
       for (unsigned int col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
-        values[num_derivatives + row] += transform[row][col]*(derivatives[num_derivatives + col]);
-        values[2*num_derivatives + row] += transform[row][col]*(derivatives[2*num_derivatives + col]);
+        values[num_derivatives + row] += transform[row][col]*derivatives[num_derivatives + col];
+        values[2*num_derivatives + row] += transform[row][col]*derivatives[2*num_derivatives + col];
       }
     }
     
@@ -5065,31 +5053,19 @@ public:
           for (unsigned int t = 0; t < 4; t++)
           {
             derivatives[r] += coefficients0[dof][s]*dmats[s][t]*basisvalues[t];
-          }// end loop over 't'
-        }// end loop over 's'
-        for (unsigned int s = 0; s < 4; s++)
-        {
-          for (unsigned int t = 0; t < 4; t++)
-          {
             derivatives[num_derivatives + r] += coefficients1[dof][s]*dmats[s][t]*basisvalues[t];
-          }// end loop over 't'
-        }// end loop over 's'
-        for (unsigned int s = 0; s < 4; s++)
-        {
-          for (unsigned int t = 0; t < 4; t++)
-          {
             derivatives[2*num_derivatives + r] += coefficients2[dof][s]*dmats[s][t]*basisvalues[t];
           }// end loop over 't'
         }// end loop over 's'
+        
+        // Using covariant Piola transform to map values back to the physical element
+        const double tmp_ref0 = derivatives[r];
+        const double tmp_ref1 = derivatives[num_derivatives + r];
+        const double tmp_ref2 = derivatives[2*num_derivatives + r];
+        derivatives[r] = (K_00*tmp_ref0 + K_10*tmp_ref1 + K_20*tmp_ref2);
+        derivatives[num_derivatives + r] = (K_01*tmp_ref0 + K_11*tmp_ref1 + K_21*tmp_ref2);
+        derivatives[2*num_derivatives + r] = (K_02*tmp_ref0 + K_12*tmp_ref1 + K_22*tmp_ref2);
       }// end loop over 'r'
-      
-      // Using covariant Piola transform to map values back to the physical element
-      const double tmp_ref0 = derivatives[0];
-      const double tmp_ref1 = derivatives[1];
-      const double tmp_ref2 = derivatives[2];
-      derivatives[0] = (K_00*tmp_ref0 + K_10*tmp_ref1 + K_20*tmp_ref2);
-      derivatives[1] = (K_01*tmp_ref0 + K_11*tmp_ref1 + K_21*tmp_ref2);
-      derivatives[2] = (K_02*tmp_ref0 + K_12*tmp_ref1 + K_22*tmp_ref2);
       
       // Transform derivatives back to physical element
       for (unsigned int row = 0; row < num_derivatives; row++)
@@ -5097,8 +5073,8 @@ public:
         for (unsigned int col = 0; col < num_derivatives; col++)
         {
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
-          values[2*num_derivatives + row] += transform[row][col]*(derivatives[num_derivatives + col]);
-          values[3*num_derivatives + row] += transform[row][col]*(derivatives[2*num_derivatives + col]);
+          values[2*num_derivatives + row] += transform[row][col]*derivatives[num_derivatives + col];
+          values[3*num_derivatives + row] += transform[row][col]*derivatives[2*num_derivatives + col];
         }
       }
       
