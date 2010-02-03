@@ -67,10 +67,6 @@ Testing finite_element
 60_evaluate_dof_1 = 0.430287
 61_evaluate_dof_2 = 0.772821
 62_evaluate_dof_3 = 0.5146425000000001
-debug Special debugging
-debug x1: (0.5610000000000001, 0.767)
-debug x2: (0.987, 0.783)
-debug dof_values[3]: 0.5146425000000001
 63_evaluate_dof_4 = 0.59985
 64_evaluate_dof_5 = 0.6859094999999999
 65_evaluate_dof_6 = 0.4171860000000001
@@ -144,10 +140,6 @@ Testing finite_element
 130_evaluate_dof_1 = 0.430287
 131_evaluate_dof_2 = 0.772821
 132_evaluate_dof_3 = 0.5146425000000001
-debug Special debugging
-debug x1: (0.5610000000000001, 0.767)
-debug x2: (0.987, 0.783)
-debug dof_values[3]: 0.5146425000000001
 133_evaluate_dof_4 = 0.59985
 134_evaluate_dof_5 = 0.6859094999999999
 135_evaluate_dof_6 = 0.4171860000000001
