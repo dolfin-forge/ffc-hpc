@@ -862,6 +862,7 @@ public:
     {-1.00000000, 1.00000000, 0.00000000},
     {-1.00000000, 1.00000000, 0.00000000}};
     
+    // Reset values in the element tensor.
     for (unsigned int r = 0; r < 9; r++)
     {
       A[r] = 0.00000000;

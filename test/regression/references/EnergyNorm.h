@@ -1041,6 +1041,7 @@ public:
     {-1.00000000, 1.00000000, 0.00000000, 0.00000000},
     {-1.00000000, 1.00000000, 0.00000000, 0.00000000}};
     
+    // Reset values in the element tensor.
     A[0] = 0.00000000;
     
     // Compute element tensor using UFL quadrature representation

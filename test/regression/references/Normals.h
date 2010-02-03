@@ -2114,6 +2114,7 @@ public:
     static const double FE0_f2_C1[1][6] = \
     {{0.00000000, 0.00000000, 0.00000000, 0.50000000, 0.50000000, 0.00000000}};
     
+    // Reset values in the element tensor.
     for (unsigned int r = 0; r < 6; r++)
     {
       A[r] = 0.00000000;
