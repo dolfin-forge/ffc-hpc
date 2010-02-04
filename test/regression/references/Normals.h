@@ -395,9 +395,12 @@ public:
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
       delete [] combinations[r];
-      delete [] transform[r];
     }// end loop over 'r'
     delete [] combinations;
+    for (unsigned int r = 0; r < num_derivatives; r++)
+    {
+      delete [] transform[r];
+    }// end loop over 'r'
     delete [] transform;
   }
 
@@ -978,9 +981,12 @@ public:
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
-        delete [] transform[r];
       }// end loop over 'r'
       delete [] combinations;
+      for (unsigned int r = 0; r < num_derivatives; r++)
+      {
+        delete [] transform[r];
+      }// end loop over 'r'
       delete [] transform;
     }
     
@@ -1137,9 +1143,12 @@ public:
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
-        delete [] transform[r];
       }// end loop over 'r'
       delete [] combinations;
+      for (unsigned int r = 0; r < num_derivatives; r++)
+      {
+        delete [] transform[r];
+      }// end loop over 'r'
       delete [] transform;
     }
     
