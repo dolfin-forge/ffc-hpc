@@ -104,16 +104,16 @@ public:
     double Z = (d_02*(2.0*coordinates[0] - C0) + d_12*(2.0*coordinates[1] - C1) + d_22*(2.0*coordinates[2] - C2)) / detJ;
     
     
-    // Reset values
+    // Reset values.
     *values = 0.00000000;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
-    // Array of basisvalues
+    // Array of basisvalues.
     double basisvalues[56] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
     
-    // Declare helper variables
+    // Declare helper variables.
     unsigned int rr = 0;
     unsigned int ss = 0;
     unsigned int tt = 0;
@@ -126,7 +126,7 @@ public:
     double tmp3 = 0.50000000*(1.00000000 - Z);
     double tmp4 = tmp3*tmp3;
     
-    // Compute basisvalues
+    // Compute basisvalues.
     basisvalues[0] = 1.00000000;
     basisvalues[1] = tmp0;
     for (unsigned int r = 1; r < 5; r++)
@@ -192,7 +192,7 @@ public:
       }// end loop over 's'
     }// end loop over 'r'
     
-    // Table(s) of coefficients
+    // Table(s) of coefficients.
     static const double coefficients0[56][56] = \
     {{0.00945067, 0.00609788, 0.00352061, 0.00248945, 0.00705946, 0.00546824, 0.00446480, 0.00315709, 0.00257775, 0.00182275, -0.00298267, -0.00252082, -0.00218309, -0.00195262, -0.00169102, -0.00138071, -0.00112734, -0.00097631, -0.00079715, -0.00056367, 0.00278687, 0.00245779, 0.00219831, 0.00207721, 0.00185791, 0.00160900, 0.00160900, 0.00143913, 0.00124633, 0.00101762, 0.00092896, 0.00083088, 0.00071957, 0.00058752, 0.00041544, -0.00705594, -0.00638233, -0.00582625, -0.00562869, -0.00513827, -0.00459581, -0.00475711, -0.00434263, -0.00388416, -0.00336379, -0.00368484, -0.00336379, -0.00300866, -0.00260558, -0.00212744, -0.00212744, -0.00194208, -0.00173705, -0.00150433, -0.00122828, -0.00086853},
     {0.00945067, -0.00609788, 0.00352061, 0.00248945, 0.00705946, -0.00546824, -0.00446480, 0.00315709, 0.00257775, 0.00182275, 0.00298267, -0.00252082, -0.00218309, 0.00195262, 0.00169102, 0.00138071, -0.00112734, -0.00097631, -0.00079715, -0.00056367, 0.00278687, -0.00245779, -0.00219831, 0.00207721, 0.00185791, 0.00160900, -0.00160900, -0.00143913, -0.00124633, -0.00101762, 0.00092896, 0.00083088, 0.00071957, 0.00058752, 0.00041544, 0.00705594, -0.00638233, -0.00582625, 0.00562869, 0.00513827, 0.00459581, -0.00475711, -0.00434263, -0.00388416, -0.00336379, 0.00368484, 0.00336379, 0.00300866, 0.00260558, 0.00212744, -0.00212744, -0.00194208, -0.00173705, -0.00150433, -0.00122828, -0.00086853},
@@ -332,8 +332,7 @@ public:
     
     
     // Compute number of derivatives.
-    unsigned int  num_derivatives = 1;
-    
+    unsigned int num_derivatives = 1;
     for (unsigned int r = 0; r < n; r++)
     {
       num_derivatives *= 3;
@@ -399,10 +398,10 @@ public:
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
-    // Array of basisvalues
+    // Array of basisvalues.
     double basisvalues[56] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
     
-    // Declare helper variables
+    // Declare helper variables.
     unsigned int rr = 0;
     unsigned int ss = 0;
     unsigned int tt = 0;
@@ -415,7 +414,7 @@ public:
     double tmp3 = 0.50000000*(1.00000000 - Z);
     double tmp4 = tmp3*tmp3;
     
-    // Compute basisvalues
+    // Compute basisvalues.
     basisvalues[0] = 1.00000000;
     basisvalues[1] = tmp0;
     for (unsigned int r = 1; r < 5; r++)
@@ -481,7 +480,7 @@ public:
       }// end loop over 's'
     }// end loop over 'r'
     
-    // Table(s) of coefficients
+    // Table(s) of coefficients.
     static const double coefficients0[56][56] = \
     {{0.00945067, 0.00609788, 0.00352061, 0.00248945, 0.00705946, 0.00546824, 0.00446480, 0.00315709, 0.00257775, 0.00182275, -0.00298267, -0.00252082, -0.00218309, -0.00195262, -0.00169102, -0.00138071, -0.00112734, -0.00097631, -0.00079715, -0.00056367, 0.00278687, 0.00245779, 0.00219831, 0.00207721, 0.00185791, 0.00160900, 0.00160900, 0.00143913, 0.00124633, 0.00101762, 0.00092896, 0.00083088, 0.00071957, 0.00058752, 0.00041544, -0.00705594, -0.00638233, -0.00582625, -0.00562869, -0.00513827, -0.00459581, -0.00475711, -0.00434263, -0.00388416, -0.00336379, -0.00368484, -0.00336379, -0.00300866, -0.00260558, -0.00212744, -0.00212744, -0.00194208, -0.00173705, -0.00150433, -0.00122828, -0.00086853},
     {0.00945067, -0.00609788, 0.00352061, 0.00248945, 0.00705946, -0.00546824, -0.00446480, 0.00315709, 0.00257775, 0.00182275, 0.00298267, -0.00252082, -0.00218309, 0.00195262, 0.00169102, 0.00138071, -0.00112734, -0.00097631, -0.00079715, -0.00056367, 0.00278687, -0.00245779, -0.00219831, 0.00207721, 0.00185791, 0.00160900, -0.00160900, -0.00143913, -0.00124633, -0.00101762, 0.00092896, 0.00083088, 0.00071957, 0.00058752, 0.00041544, 0.00705594, -0.00638233, -0.00582625, 0.00562869, 0.00513827, 0.00459581, -0.00475711, -0.00434263, -0.00388416, -0.00336379, 0.00368484, 0.00336379, 0.00300866, 0.00260558, 0.00212744, -0.00212744, -0.00194208, -0.00173705, -0.00150433, -0.00122828, -0.00086853},
@@ -717,7 +716,7 @@ public:
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
-    double *derivatives = new double [num_derivatives];
+    double *derivatives = new double[num_derivatives];
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
       derivatives[r] = 0.00000000;
@@ -925,13 +924,13 @@ public:
     }// end loop over 'r'
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (unsigned int s = 0; s < num_derivatives; s++)
       {
-        values[row] += transform[row][col]*derivatives[col];
-      }
-    }
+        values[r] += transform[r][s]*derivatives[s];
+      }// end loop over 's'
+    }// end loop over 'r'
     
     // Delete pointer to array of derivatives on FIAT element
     delete [] derivatives;
@@ -956,15 +955,14 @@ public:
                                               const ufc::cell& c) const
   {
     // Compute number of derivatives.
-    unsigned int  num_derivatives = 1;
-    
+    unsigned int num_derivatives = 1;
     for (unsigned int r = 0; r < n; r++)
     {
       num_derivatives *= 3;
     }// end loop over 'r'
     
     // Helper variable to hold values of a single dof.
-    double *dof_values = new double [num_derivatives];
+    double *dof_values = new double[num_derivatives];
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
       dof_values[r] = 0.00000000;
@@ -994,7 +992,6 @@ public:
     
     // Declare variable for physical coordinates
     double y[3];
-    
     const double * const * x = c.coordinates;
     switch (i)
     {
@@ -1517,7 +1514,6 @@ public:
     
     // Declare variable for physical coordinates
     double y[3];
-    
     const double * const * x = c.coordinates;
     y[0] = x[0][0];
     y[1] = x[0][1];
@@ -1835,7 +1831,6 @@ class p5tet_dof_map_0: public ufc::dof_map
 private:
 
   unsigned int _global_dimension;
-
 public:
 
   /// Constructor
@@ -1972,7 +1967,6 @@ public:
                              const ufc::cell& c) const
   {
     unsigned int offset = 0;
-    
     dofs[0] = offset + c.entity_indices[0][0];
     dofs[1] = offset + c.entity_indices[0][1];
     dofs[2] = offset + c.entity_indices[0][2];

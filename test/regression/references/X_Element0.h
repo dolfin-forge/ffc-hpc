@@ -98,17 +98,17 @@ public:
     double X = (J_01*(C1 - 2.0*coordinates[1]) + J_11*(2.0*coordinates[0] - C0)) / detJ;
     double Y = (J_00*(2.0*coordinates[1] - C1) + J_10*(C0 - 2.0*coordinates[0])) / detJ;
     
-    // Reset values
+    // Reset values.
     values[0] = 0.00000000;
     values[1] = 0.00000000;
     
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
-    // Array of basisvalues
+    // Array of basisvalues.
     double basisvalues[6] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
     
-    // Declare helper variables
+    // Declare helper variables.
     unsigned int rr = 0;
     unsigned int ss = 0;
     unsigned int tt = 0;
@@ -119,7 +119,7 @@ public:
     double tmp1 = (1.00000000 - Y)/2.00000000;
     double tmp2 = tmp1*tmp1;
     
-    // Compute basisvalues
+    // Compute basisvalues.
     basisvalues[0] = 1.00000000;
     basisvalues[1] = tmp0;
     for (unsigned int r = 1; r < 2; r++)
@@ -158,7 +158,7 @@ public:
       }// end loop over 's'
     }// end loop over 'r'
     
-    // Table(s) of coefficients
+    // Table(s) of coefficients.
     static const double coefficients0[8][6] = \
     {{0.00000000, -0.23094011, 0.20000000, 0.00000000, -0.18856181, 0.16329932},
     {0.00000000, 0.00000000, -0.40000000, 0.00000000, 0.00000000, -0.32659863},
@@ -186,7 +186,7 @@ public:
       values[1] += coefficients1[dof][r]*basisvalues[r];
     }// end loop over 'r'
     
-    // Using covariant Piola transform to map values back to the physical element
+    // Using covariant Piola transform to map values back to the physical element.
     const double tmp_ref0 = values[0];
     const double tmp_ref1 = values[1];
     values[0] = (K_00*tmp_ref0 + K_10*tmp_ref1);
@@ -246,8 +246,7 @@ public:
     double Y = (J_00*(2.0*coordinates[1] - C1) + J_10*(C0 - 2.0*coordinates[0])) / detJ;
     
     // Compute number of derivatives.
-    unsigned int  num_derivatives = 1;
-    
+    unsigned int num_derivatives = 1;
     for (unsigned int r = 0; r < n; r++)
     {
       num_derivatives *= 2;
@@ -313,10 +312,10 @@ public:
     // Map degree of freedom to element degree of freedom
     const unsigned int dof = i;
     
-    // Array of basisvalues
+    // Array of basisvalues.
     double basisvalues[6] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
     
-    // Declare helper variables
+    // Declare helper variables.
     unsigned int rr = 0;
     unsigned int ss = 0;
     unsigned int tt = 0;
@@ -327,7 +326,7 @@ public:
     double tmp1 = (1.00000000 - Y)/2.00000000;
     double tmp2 = tmp1*tmp1;
     
-    // Compute basisvalues
+    // Compute basisvalues.
     basisvalues[0] = 1.00000000;
     basisvalues[1] = tmp0;
     for (unsigned int r = 1; r < 2; r++)
@@ -366,7 +365,7 @@ public:
       }// end loop over 's'
     }// end loop over 'r'
     
-    // Table(s) of coefficients
+    // Table(s) of coefficients.
     static const double coefficients0[8][6] = \
     {{0.00000000, -0.23094011, 0.20000000, 0.00000000, -0.18856181, 0.16329932},
     {0.00000000, 0.00000000, -0.40000000, 0.00000000, 0.00000000, -0.32659863},
@@ -406,7 +405,7 @@ public:
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
-    double *derivatives = new double [2*num_derivatives];
+    double *derivatives = new double[2*num_derivatives];
     for (unsigned int r = 0; r < 2*num_derivatives; r++)
     {
       derivatives[r] = 0.00000000;
@@ -507,14 +506,14 @@ public:
     }// end loop over 'r'
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (unsigned int s = 0; s < num_derivatives; s++)
       {
-        values[row] += transform[row][col]*derivatives[col];
-        values[num_derivatives + row] += transform[row][col]*derivatives[num_derivatives + col];
-      }
-    }
+        values[r] += transform[r][s]*derivatives[s];
+        values[num_derivatives + r] += transform[r][s]*derivatives[num_derivatives + s];
+      }// end loop over 's'
+    }// end loop over 'r'
     
     // Delete pointer to array of derivatives on FIAT element
     delete [] derivatives;
@@ -539,15 +538,14 @@ public:
                                               const ufc::cell& c) const
   {
     // Compute number of derivatives.
-    unsigned int  num_derivatives = 1;
-    
+    unsigned int num_derivatives = 1;
     for (unsigned int r = 0; r < n; r++)
     {
       num_derivatives *= 2;
     }// end loop over 'r'
     
     // Helper variable to hold values of a single dof.
-    double *dof_values = new double [2*num_derivatives];
+    double *dof_values = new double[2*num_derivatives];
     for (unsigned int r = 0; r < 2*num_derivatives; r++)
     {
       dof_values[r] = 0.00000000;
@@ -577,9 +575,7 @@ public:
     
     // Declare variable for physical coordinates
     double y[2];
-    
     double result;
-    
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
     
@@ -647,13 +643,9 @@ public:
       {
         result = 0.0;
       double X_6[16][2] = {{0.00970378512695, 0.860240135656}, {0.137419104135, 0.583590432369}, {0.130056079217, 0.860240135656}, {0.278990463497, 0.583590432369}, {0.672946863151, 0.276843013638}, {0.0936377844373, 0.860240135656}, {0.0289120842244, 0.583590432369}, {0.48450832663, 0.276843013638}, {0.0502101232114, 0.276843013638}, {0.065466994555, 0.0571041961145}, {0.387497483407, 0.583590432369}, {0.87742880933, 0.0571041961145}, {0.311164552244, 0.0571041961145}, {0.631731251641, 0.0571041961145}, {0.238648659731, 0.276843013638}, {0.0461220799065, 0.860240135656}};
-      
       int D_6[16][1] = {{0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}};
-      
       double W_6[16][1] = {{0.00542322591053}, {0.0423397245217}, {0.00542322591053}, {0.0423397245217}, {0.0353880678981}, {0.0101672595645}, {0.0225840492824}, {0.066344216107}, {0.0353880678981}, {0.0235683681934}, {0.0225840492824}, {0.0235683681934}, {0.0441850885224}, {0.0441850885224}, {0.066344216107}, {0.0101672595645}};
-      
       double copy_6[2];
-      
       // // Loop over points
       for(unsigned int j = 0; j < 16; j++) {
       
@@ -682,13 +674,9 @@ public:
       {
         result = 0.0;
       double X_7[16][2] = {{0.00970378512695, 0.860240135656}, {0.137419104135, 0.583590432369}, {0.130056079217, 0.860240135656}, {0.278990463497, 0.583590432369}, {0.672946863151, 0.276843013638}, {0.0936377844373, 0.860240135656}, {0.0289120842244, 0.583590432369}, {0.48450832663, 0.276843013638}, {0.0502101232114, 0.276843013638}, {0.065466994555, 0.0571041961145}, {0.387497483407, 0.583590432369}, {0.87742880933, 0.0571041961145}, {0.311164552244, 0.0571041961145}, {0.631731251641, 0.0571041961145}, {0.238648659731, 0.276843013638}, {0.0461220799065, 0.860240135656}};
-      
       int D_7[16][1] = {{1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}};
-      
       double W_7[16][1] = {{0.00542322591053}, {0.0423397245217}, {0.00542322591053}, {0.0423397245217}, {0.0353880678981}, {0.0101672595645}, {0.0225840492824}, {0.066344216107}, {0.0353880678981}, {0.0235683681934}, {0.0225840492824}, {0.0235683681934}, {0.0441850885224}, {0.0441850885224}, {0.066344216107}, {0.0101672595645}};
-      
       double copy_7[2];
-      
       // // Loop over points
       for(unsigned int j = 0; j < 16; j++) {
       
@@ -728,9 +716,7 @@ public:
     
     // Declare variable for physical coordinates
     double y[2];
-    
     double result;
-    
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
     
@@ -770,13 +756,9 @@ public:
     values[5] = result;
     result = 0.0;
     double X_6[16][2] = {{0.00970378512695, 0.860240135656}, {0.137419104135, 0.583590432369}, {0.130056079217, 0.860240135656}, {0.278990463497, 0.583590432369}, {0.672946863151, 0.276843013638}, {0.0936377844373, 0.860240135656}, {0.0289120842244, 0.583590432369}, {0.48450832663, 0.276843013638}, {0.0502101232114, 0.276843013638}, {0.065466994555, 0.0571041961145}, {0.387497483407, 0.583590432369}, {0.87742880933, 0.0571041961145}, {0.311164552244, 0.0571041961145}, {0.631731251641, 0.0571041961145}, {0.238648659731, 0.276843013638}, {0.0461220799065, 0.860240135656}};
-    
     int D_6[16][1] = {{0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}};
-    
     double W_6[16][1] = {{0.00542322591053}, {0.0423397245217}, {0.00542322591053}, {0.0423397245217}, {0.0353880678981}, {0.0101672595645}, {0.0225840492824}, {0.066344216107}, {0.0353880678981}, {0.0235683681934}, {0.0225840492824}, {0.0235683681934}, {0.0441850885224}, {0.0441850885224}, {0.066344216107}, {0.0101672595645}};
-    
     double copy_6[2];
-    
     // // Loop over points
     for(unsigned int j = 0; j < 16; j++) {
     
@@ -801,13 +783,9 @@ public:
     values[6] = result;
     result = 0.0;
     double X_7[16][2] = {{0.00970378512695, 0.860240135656}, {0.137419104135, 0.583590432369}, {0.130056079217, 0.860240135656}, {0.278990463497, 0.583590432369}, {0.672946863151, 0.276843013638}, {0.0936377844373, 0.860240135656}, {0.0289120842244, 0.583590432369}, {0.48450832663, 0.276843013638}, {0.0502101232114, 0.276843013638}, {0.065466994555, 0.0571041961145}, {0.387497483407, 0.583590432369}, {0.87742880933, 0.0571041961145}, {0.311164552244, 0.0571041961145}, {0.631731251641, 0.0571041961145}, {0.238648659731, 0.276843013638}, {0.0461220799065, 0.860240135656}};
-    
     int D_7[16][1] = {{1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}};
-    
     double W_7[16][1] = {{0.00542322591053}, {0.0423397245217}, {0.00542322591053}, {0.0423397245217}, {0.0353880678981}, {0.0101672595645}, {0.0225840492824}, {0.066344216107}, {0.0353880678981}, {0.0235683681934}, {0.0225840492824}, {0.0235683681934}, {0.0441850885224}, {0.0441850885224}, {0.066344216107}, {0.0101672595645}};
-    
     double copy_7[2];
-    
     // // Loop over points
     for(unsigned int j = 0; j < 16; j++) {
     
@@ -885,7 +863,6 @@ class x_element0_dof_map_0: public ufc::dof_map
 private:
 
   unsigned int _global_dimension;
-
 public:
 
   /// Constructor
@@ -1012,7 +989,6 @@ public:
                              const ufc::cell& c) const
   {
     unsigned int offset = 0;
-    
     dofs[0] = offset + 2*c.entity_indices[1][0];
     dofs[1] = offset + 2*c.entity_indices[1][0] + 1;
     dofs[2] = offset + 2*c.entity_indices[1][1];
