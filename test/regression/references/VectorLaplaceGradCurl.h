@@ -484,8 +484,8 @@ public:
     {1.08012345, 0.00000000, 7.09929574, 2.50998008, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
     {-3.81881308, 0.00000000, 0.00000000, 8.87411967, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
     
-    // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Compute reference derivatives.
+    // Declare pointer to array of derivatives on FIAT element.
     double *derivatives = new double[num_derivatives];
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
@@ -1565,8 +1565,8 @@ public:
       {1.08012345, 0.00000000, 7.09929574, 2.50998008, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
       {-3.81881308, 0.00000000, 0.00000000, 8.87411967, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
       
-      // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Compute reference derivatives.
+      // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -1844,8 +1844,8 @@ public:
       {1.08012345, 0.00000000, 7.09929574, 2.50998008, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
       {-3.81881308, 0.00000000, 0.00000000, 8.87411967, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
       
-      // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Compute reference derivatives.
+      // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -2123,8 +2123,8 @@ public:
       {1.08012345, 0.00000000, 7.09929574, 2.50998008, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
       {-3.81881308, 0.00000000, 0.00000000, 8.87411967, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
       
-      // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Compute reference derivatives.
+      // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -3164,8 +3164,8 @@ public:
     {1.82574186, 0.00000000, 0.00000000, 0.00000000},
     {5.16397779, 0.00000000, 0.00000000, 0.00000000}};
     
-    // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Compute reference derivatives.
+    // Declare pointer to array of derivatives on FIAT element.
     double *derivatives = new double[num_derivatives];
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
@@ -3867,8 +3867,8 @@ public:
     {1.82574186, 0.00000000, 0.00000000, 0.00000000},
     {5.16397779, 0.00000000, 0.00000000, 0.00000000}};
     
-    // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Compute reference derivatives.
+    // Declare pointer to array of derivatives on FIAT element.
     double *derivatives = new double[3*num_derivatives];
     for (unsigned int r = 0; r < 3*num_derivatives; r++)
     {
@@ -4737,8 +4737,8 @@ public:
       {1.82574186, 0.00000000, 0.00000000, 0.00000000},
       {5.16397779, 0.00000000, 0.00000000, 0.00000000}};
       
-      // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Compute reference derivatives.
+      // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -4954,8 +4954,8 @@ public:
       {1.82574186, 0.00000000, 0.00000000, 0.00000000},
       {5.16397779, 0.00000000, 0.00000000, 0.00000000}};
       
-      // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Compute reference derivatives.
+      // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[3*num_derivatives];
       for (unsigned int r = 0; r < 3*num_derivatives; r++)
       {

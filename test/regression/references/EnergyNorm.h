@@ -366,8 +366,8 @@ public:
     {1.82574186, 0.00000000, 0.00000000, 0.00000000},
     {5.16397779, 0.00000000, 0.00000000, 0.00000000}};
     
-    // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Compute reference derivatives.
+    // Declare pointer to array of derivatives on FIAT element.
     double *derivatives = new double[num_derivatives];
     for (unsigned int r = 0; r < num_derivatives; r++)
     {

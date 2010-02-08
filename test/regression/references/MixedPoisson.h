@@ -331,8 +331,8 @@ public:
     {2.44948974, 0.00000000, 0.00000000},
     {4.24264069, 0.00000000, 0.00000000}};
     
-    // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Compute reference derivatives.
+    // Declare pointer to array of derivatives on FIAT element.
     double *derivatives = new double[2*num_derivatives];
     for (unsigned int r = 0; r < 2*num_derivatives; r++)
     {
@@ -420,11 +420,11 @@ public:
         }// end loop over 't'
       }// end loop over 's'
       
-      // Using contravariant Piola transform to map values back to the physical element
+      // Using contravariant Piola transform to map values back to the physical element.
       const double tmp_ref0 = derivatives[r];
       const double tmp_ref1 = derivatives[num_derivatives + r];
-      derivatives[r] = (1.0/detJ)*((J_00*tmp_ref0 + J_01*tmp_ref1));
-      derivatives[num_derivatives + r] = (1.0/detJ)*((J_10*tmp_ref0 + J_11*tmp_ref1));
+      derivatives[r] = (1.0/detJ)*(J_00*tmp_ref0 + J_01*tmp_ref1);
+      derivatives[num_derivatives + r] = (1.0/detJ)*(J_10*tmp_ref0 + J_11*tmp_ref1);
     }// end loop over 'r'
     
     // Transform derivatives back to physical element
@@ -890,8 +890,8 @@ public:
     static const double dmats1[1][1] = \
     {{0.00000000}};
     
-    // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Compute reference derivatives.
+    // Declare pointer to array of derivatives on FIAT element.
     double *derivatives = new double[num_derivatives];
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
@@ -1430,8 +1430,8 @@ public:
       {2.44948974, 0.00000000, 0.00000000},
       {4.24264069, 0.00000000, 0.00000000}};
       
-      // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Compute reference derivatives.
+      // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[2*num_derivatives];
       for (unsigned int r = 0; r < 2*num_derivatives; r++)
       {
@@ -1519,11 +1519,11 @@ public:
           }// end loop over 't'
         }// end loop over 's'
         
-        // Using contravariant Piola transform to map values back to the physical element
+        // Using contravariant Piola transform to map values back to the physical element.
         const double tmp_ref0 = derivatives[r];
         const double tmp_ref1 = derivatives[num_derivatives + r];
-        derivatives[r] = (1.0/detJ)*((J_00*tmp_ref0 + J_01*tmp_ref1));
-        derivatives[num_derivatives + r] = (1.0/detJ)*((J_10*tmp_ref0 + J_11*tmp_ref1));
+        derivatives[r] = (1.0/detJ)*(J_00*tmp_ref0 + J_01*tmp_ref1);
+        derivatives[num_derivatives + r] = (1.0/detJ)*(J_10*tmp_ref0 + J_11*tmp_ref1);
       }// end loop over 'r'
       
       // Transform derivatives back to physical element
@@ -1576,8 +1576,8 @@ public:
       static const double dmats1[1][1] = \
       {{0.00000000}};
       
-      // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Compute reference derivatives.
+      // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
