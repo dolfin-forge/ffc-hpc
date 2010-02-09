@@ -647,7 +647,6 @@ public:
       double W_6[16][1] = {{0.00542322591053}, {0.0423397245217}, {0.00542322591053}, {0.0423397245217}, {0.0353880678981}, {0.0101672595645}, {0.0225840492824}, {0.066344216107}, {0.0353880678981}, {0.0235683681934}, {0.0225840492824}, {0.0235683681934}, {0.0441850885224}, {0.0441850885224}, {0.066344216107}, {0.0101672595645}};
       double copy_6[2];
       // Loop over points.
-      f.evaluate(vals, y, c);
       for (unsigned int r = 0; r < 16; r++)
       {
         // Evaluate basis functions for affine mapping
@@ -659,6 +658,7 @@ public:
         y[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0];
         y[1] = w0*x[0][1] + w1*x[1][1] + w2*x[2][1];
         // Evaluate function at physical point.
+        f.evaluate(vals, y, c);
         // Map function to reference element.
         copy_6[0] = J_00*vals[0] + J_10*vals[1];
         copy_6[1] = J_01*vals[0] + J_11*vals[1];
@@ -679,7 +679,6 @@ public:
       double W_7[16][1] = {{0.00542322591053}, {0.0423397245217}, {0.00542322591053}, {0.0423397245217}, {0.0353880678981}, {0.0101672595645}, {0.0225840492824}, {0.066344216107}, {0.0353880678981}, {0.0235683681934}, {0.0225840492824}, {0.0235683681934}, {0.0441850885224}, {0.0441850885224}, {0.066344216107}, {0.0101672595645}};
       double copy_7[2];
       // Loop over points.
-      f.evaluate(vals, y, c);
       for (unsigned int r = 0; r < 16; r++)
       {
         // Evaluate basis functions for affine mapping
@@ -691,6 +690,7 @@ public:
         y[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0];
         y[1] = w0*x[0][1] + w1*x[1][1] + w2*x[2][1];
         // Evaluate function at physical point.
+        f.evaluate(vals, y, c);
         // Map function to reference element.
         copy_7[0] = J_00*vals[0] + J_10*vals[1];
         copy_7[1] = J_01*vals[0] + J_11*vals[1];
@@ -762,7 +762,6 @@ public:
     double W_6[16][1] = {{0.00542322591053}, {0.0423397245217}, {0.00542322591053}, {0.0423397245217}, {0.0353880678981}, {0.0101672595645}, {0.0225840492824}, {0.066344216107}, {0.0353880678981}, {0.0235683681934}, {0.0225840492824}, {0.0235683681934}, {0.0441850885224}, {0.0441850885224}, {0.066344216107}, {0.0101672595645}};
     double copy_6[2];
     // Loop over points.
-    f.evaluate(vals, y, c);
     for (unsigned int r = 0; r < 16; r++)
     {
       // Evaluate basis functions for affine mapping
@@ -774,6 +773,7 @@ public:
       y[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0];
       y[1] = w0*x[0][1] + w1*x[1][1] + w2*x[2][1];
       // Evaluate function at physical point.
+      f.evaluate(vals, y, c);
       // Map function to reference element.
       copy_6[0] = J_00*vals[0] + J_10*vals[1];
       copy_6[1] = J_01*vals[0] + J_11*vals[1];
@@ -790,7 +790,6 @@ public:
     double W_7[16][1] = {{0.00542322591053}, {0.0423397245217}, {0.00542322591053}, {0.0423397245217}, {0.0353880678981}, {0.0101672595645}, {0.0225840492824}, {0.066344216107}, {0.0353880678981}, {0.0235683681934}, {0.0225840492824}, {0.0235683681934}, {0.0441850885224}, {0.0441850885224}, {0.066344216107}, {0.0101672595645}};
     double copy_7[2];
     // Loop over points.
-    f.evaluate(vals, y, c);
     for (unsigned int r = 0; r < 16; r++)
     {
       // Evaluate basis functions for affine mapping
@@ -802,6 +801,7 @@ public:
       y[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0];
       y[1] = w0*x[0][1] + w1*x[1][1] + w2*x[2][1];
       // Evaluate function at physical point.
+      f.evaluate(vals, y, c);
       // Map function to reference element.
       copy_7[0] = J_00*vals[0] + J_10*vals[1];
       copy_7[1] = J_01*vals[0] + J_11*vals[1];
