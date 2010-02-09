@@ -98,10 +98,10 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[1];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     const double * const * x = c.coordinates;
     switch (i)
@@ -140,7 +140,7 @@ public:
       }
     }
     
-    return 0.0;
+    return 0.00000000;
   }
 
   /// Evaluate linear functionals for all dofs on the function f
@@ -148,10 +148,10 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[1];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     const double * const * x = c.coordinates;
     y[0] = 0.666390246015*x[0][0] + 0.178558728264*x[1][0] + 0.155051025722*x[2][0];
@@ -292,10 +292,10 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[2];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     const double * const * x = c.coordinates;
     switch (i)
@@ -366,7 +366,7 @@ public:
       }
     }
     
-    return 0.0;
+    return 0.00000000;
   }
 
   /// Evaluate linear functionals for all dofs on the function f
@@ -374,10 +374,10 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[2];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     const double * const * x = c.coordinates;
     y[0] = 0.666390246015*x[0][0] + 0.178558728264*x[1][0] + 0.155051025722*x[2][0];
@@ -955,10 +955,10 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[1];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     const double * const * x = c.coordinates;
     switch (i)
@@ -1013,7 +1013,7 @@ public:
       }
     }
     
-    return 0.0;
+    return 0.00000000;
   }
 
   /// Evaluate linear functionals for all dofs on the function f
@@ -1021,10 +1021,10 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[1];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     const double * const * x = c.coordinates;
     y[0] = x[0][0];

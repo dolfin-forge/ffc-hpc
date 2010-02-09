@@ -570,10 +570,10 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[2];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     double result;
     // Extract vertex coordinates
@@ -646,27 +646,28 @@ public:
       int D_6[16][1] = {{0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}};
       double W_6[16][1] = {{0.00542322591053}, {0.0423397245217}, {0.00542322591053}, {0.0423397245217}, {0.0353880678981}, {0.0101672595645}, {0.0225840492824}, {0.066344216107}, {0.0353880678981}, {0.0235683681934}, {0.0225840492824}, {0.0235683681934}, {0.0441850885224}, {0.0441850885224}, {0.066344216107}, {0.0101672595645}};
       double copy_6[2];
-      // // Loop over points
-      for(unsigned int j = 0; j < 16; j++) {
-      
+      // Loop over points.
+      f.evaluate(vals, y, c);
+      for (unsigned int r = 0; r < 16; r++)
+      {
         // Evaluate basis functions for affine mapping
-        const double w0 = 1.0 - X_6[j][0] - X_6[j][1];
-        const double w1 = X_6[j][0];
-        const double w2 = X_6[j][1];
+        const double w0 = 1.0 - X_6[r][0] - X_6[r][1];
+        const double w1 = X_6[r][0];
+        const double w2 = X_6[r][1];
         
         // Compute affine mapping y = F(X)
         y[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0];
         y[1] = w0*x[0][1] + w1*x[1][1] + w2*x[2][1];
-        // // Evaluate function at physical point
-        f.evaluate(vals, y, c);
-        // // Map function to reference element
+        // Evaluate function at physical point.
+        // Map function to reference element.
         copy_6[0] = J_00*vals[0] + J_10*vals[1];
         copy_6[1] = J_01*vals[0] + J_11*vals[1];
-        // // Loop over directions
-        for(unsigned int k = 0; k < 1; k++) {
-          result += copy_6[D_6[j][k]]*W_6[j][k];
-          }
-        }
+        // Loop over directions.
+        for (unsigned int s = 0; s < 1; s++)
+        {
+          result += copy_6[D_6[r][s]]*W_6[r][s];
+        }// end loop over 's'
+      }// end loop over 'r'
       return result;
         break;
       }
@@ -677,33 +678,34 @@ public:
       int D_7[16][1] = {{1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}};
       double W_7[16][1] = {{0.00542322591053}, {0.0423397245217}, {0.00542322591053}, {0.0423397245217}, {0.0353880678981}, {0.0101672595645}, {0.0225840492824}, {0.066344216107}, {0.0353880678981}, {0.0235683681934}, {0.0225840492824}, {0.0235683681934}, {0.0441850885224}, {0.0441850885224}, {0.066344216107}, {0.0101672595645}};
       double copy_7[2];
-      // // Loop over points
-      for(unsigned int j = 0; j < 16; j++) {
-      
+      // Loop over points.
+      f.evaluate(vals, y, c);
+      for (unsigned int r = 0; r < 16; r++)
+      {
         // Evaluate basis functions for affine mapping
-        const double w0 = 1.0 - X_7[j][0] - X_7[j][1];
-        const double w1 = X_7[j][0];
-        const double w2 = X_7[j][1];
+        const double w0 = 1.0 - X_7[r][0] - X_7[r][1];
+        const double w1 = X_7[r][0];
+        const double w2 = X_7[r][1];
         
         // Compute affine mapping y = F(X)
         y[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0];
         y[1] = w0*x[0][1] + w1*x[1][1] + w2*x[2][1];
-        // // Evaluate function at physical point
-        f.evaluate(vals, y, c);
-        // // Map function to reference element
+        // Evaluate function at physical point.
+        // Map function to reference element.
         copy_7[0] = J_00*vals[0] + J_10*vals[1];
         copy_7[1] = J_01*vals[0] + J_11*vals[1];
-        // // Loop over directions
-        for(unsigned int k = 0; k < 1; k++) {
-          result += copy_7[D_7[j][k]]*W_7[j][k];
-          }
-        }
+        // Loop over directions.
+        for (unsigned int s = 0; s < 1; s++)
+        {
+          result += copy_7[D_7[r][s]]*W_7[r][s];
+        }// end loop over 's'
+      }// end loop over 'r'
       return result;
         break;
       }
     }
     
-    return 0.0;
+    return 0.00000000;
   }
 
   /// Evaluate linear functionals for all dofs on the function f
@@ -711,10 +713,10 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[2];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     double result;
     // Extract vertex coordinates
@@ -759,54 +761,56 @@ public:
     int D_6[16][1] = {{0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}};
     double W_6[16][1] = {{0.00542322591053}, {0.0423397245217}, {0.00542322591053}, {0.0423397245217}, {0.0353880678981}, {0.0101672595645}, {0.0225840492824}, {0.066344216107}, {0.0353880678981}, {0.0235683681934}, {0.0225840492824}, {0.0235683681934}, {0.0441850885224}, {0.0441850885224}, {0.066344216107}, {0.0101672595645}};
     double copy_6[2];
-    // // Loop over points
-    for(unsigned int j = 0; j < 16; j++) {
-    
+    // Loop over points.
+    f.evaluate(vals, y, c);
+    for (unsigned int r = 0; r < 16; r++)
+    {
       // Evaluate basis functions for affine mapping
-      const double w0 = 1.0 - X_6[j][0] - X_6[j][1];
-      const double w1 = X_6[j][0];
-      const double w2 = X_6[j][1];
+      const double w0 = 1.0 - X_6[r][0] - X_6[r][1];
+      const double w1 = X_6[r][0];
+      const double w2 = X_6[r][1];
       
       // Compute affine mapping y = F(X)
       y[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0];
       y[1] = w0*x[0][1] + w1*x[1][1] + w2*x[2][1];
-      // // Evaluate function at physical point
-      f.evaluate(vals, y, c);
-      // // Map function to reference element
+      // Evaluate function at physical point.
+      // Map function to reference element.
       copy_6[0] = J_00*vals[0] + J_10*vals[1];
       copy_6[1] = J_01*vals[0] + J_11*vals[1];
-      // // Loop over directions
-      for(unsigned int k = 0; k < 1; k++) {
-        result += copy_6[D_6[j][k]]*W_6[j][k];
-        }
-      }
+      // Loop over directions.
+      for (unsigned int s = 0; s < 1; s++)
+      {
+        result += copy_6[D_6[r][s]]*W_6[r][s];
+      }// end loop over 's'
+    }// end loop over 'r'
     values[6] = result;
     result = 0.0;
     double X_7[16][2] = {{0.00970378512695, 0.860240135656}, {0.137419104135, 0.583590432369}, {0.130056079217, 0.860240135656}, {0.278990463497, 0.583590432369}, {0.672946863151, 0.276843013638}, {0.0936377844373, 0.860240135656}, {0.0289120842244, 0.583590432369}, {0.48450832663, 0.276843013638}, {0.0502101232114, 0.276843013638}, {0.065466994555, 0.0571041961145}, {0.387497483407, 0.583590432369}, {0.87742880933, 0.0571041961145}, {0.311164552244, 0.0571041961145}, {0.631731251641, 0.0571041961145}, {0.238648659731, 0.276843013638}, {0.0461220799065, 0.860240135656}};
     int D_7[16][1] = {{1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}};
     double W_7[16][1] = {{0.00542322591053}, {0.0423397245217}, {0.00542322591053}, {0.0423397245217}, {0.0353880678981}, {0.0101672595645}, {0.0225840492824}, {0.066344216107}, {0.0353880678981}, {0.0235683681934}, {0.0225840492824}, {0.0235683681934}, {0.0441850885224}, {0.0441850885224}, {0.066344216107}, {0.0101672595645}};
     double copy_7[2];
-    // // Loop over points
-    for(unsigned int j = 0; j < 16; j++) {
-    
+    // Loop over points.
+    f.evaluate(vals, y, c);
+    for (unsigned int r = 0; r < 16; r++)
+    {
       // Evaluate basis functions for affine mapping
-      const double w0 = 1.0 - X_7[j][0] - X_7[j][1];
-      const double w1 = X_7[j][0];
-      const double w2 = X_7[j][1];
+      const double w0 = 1.0 - X_7[r][0] - X_7[r][1];
+      const double w1 = X_7[r][0];
+      const double w2 = X_7[r][1];
       
       // Compute affine mapping y = F(X)
       y[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0];
       y[1] = w0*x[0][1] + w1*x[1][1] + w2*x[2][1];
-      // // Evaluate function at physical point
-      f.evaluate(vals, y, c);
-      // // Map function to reference element
+      // Evaluate function at physical point.
+      // Map function to reference element.
       copy_7[0] = J_00*vals[0] + J_10*vals[1];
       copy_7[1] = J_01*vals[0] + J_11*vals[1];
-      // // Loop over directions
-      for(unsigned int k = 0; k < 1; k++) {
-        result += copy_7[D_7[j][k]]*W_7[j][k];
-        }
-      }
+      // Loop over directions.
+      for (unsigned int s = 0; s < 1; s++)
+      {
+        result += copy_7[D_7[r][s]]*W_7[r][s];
+      }// end loop over 's'
+    }// end loop over 'r'
     values[7] = result;
   }
 

@@ -349,10 +349,10 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[1];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     const double * const * x = c.coordinates;
     switch (i)
@@ -367,7 +367,7 @@ public:
       }
     }
     
-    return 0.0;
+    return 0.00000000;
   }
 
   /// Evaluate linear functionals for all dofs on the function f
@@ -375,10 +375,10 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[1];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     const double * const * x = c.coordinates;
     y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
@@ -961,10 +961,10 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[2];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     const double * const * x = c.coordinates;
     switch (i)
@@ -987,7 +987,7 @@ public:
       }
     }
     
-    return 0.0;
+    return 0.00000000;
   }
 
   /// Evaluate linear functionals for all dofs on the function f
@@ -995,10 +995,10 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[2];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     const double * const * x = c.coordinates;
     y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
@@ -1559,10 +1559,10 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[1];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     const double * const * x = c.coordinates;
     switch (i)
@@ -1617,7 +1617,7 @@ public:
       }
     }
     
-    return 0.0;
+    return 0.00000000;
   }
 
   /// Evaluate linear functionals for all dofs on the function f
@@ -1625,10 +1625,10 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[1];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     const double * const * x = c.coordinates;
     y[0] = x[0][0];
@@ -2524,10 +2524,10 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[3];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     const double * const * x = c.coordinates;
     switch (i)
@@ -2598,7 +2598,7 @@ public:
       }
     }
     
-    return 0.0;
+    return 0.00000000;
   }
 
   /// Evaluate linear functionals for all dofs on the function f
@@ -2606,10 +2606,10 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[3];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     const double * const * x = c.coordinates;
     y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
@@ -3294,10 +3294,10 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[2];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     double result;
     // Extract vertex coordinates
@@ -3455,7 +3455,7 @@ public:
       }
     }
     
-    return 0.0;
+    return 0.00000000;
   }
 
   /// Evaluate linear functionals for all dofs on the function f
@@ -3463,10 +3463,10 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[2];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     double result;
     // Extract vertex coordinates
@@ -3581,12 +3581,12 @@ public:
     
     // Compute inverse of Jacobian
     // Evaluate function and change variables
-    vertex_values[0] = dof_values[3]*1.0/detJ*J_00*3.0 + dof_values[4]*(1.0/detJ*(J_00*(-3.0))) + dof_values[5]*1.0/detJ*J_00 + dof_values[6]*(1.0/detJ*(J_01*(-3.0))) + dof_values[7]*1.0/detJ*J_01*3.0 + dof_values[8]*(1.0/detJ*(J_01*(-1.0)));
-    vertex_values[2] = dof_values[0]*1.0/detJ*J_00*3.0 + dof_values[1]*(1.0/detJ*(J_00*(-3.0))) + dof_values[2]*1.0/detJ*J_00 + dof_values[6]*(1.0/detJ*(J_00 + J_01*(-1.0))) + dof_values[7]*(1.0/detJ*(J_00*(-3.0) + J_01*3.0)) + dof_values[8]*(1.0/detJ*(J_00*3.0 + J_01*(-3.0)));
-    vertex_values[4] = dof_values[0]*1.0/detJ*J_01 + dof_values[1]*(1.0/detJ*(J_01*(-3.0))) + dof_values[2]*1.0/detJ*J_01*3.0 + dof_values[3]*(1.0/detJ*(J_00 + J_01*(-1.0))) + dof_values[4]*(1.0/detJ*(J_00*(-3.0) + J_01*3.0)) + dof_values[5]*(1.0/detJ*(J_00*3.0 + J_01*(-3.0)));
-    vertex_values[1] = dof_values[3]*1.0/detJ*J_10*3.0 + dof_values[4]*(1.0/detJ*(J_10*(-3.0))) + dof_values[5]*1.0/detJ*J_10 + dof_values[6]*(1.0/detJ*(J_11*(-3.0))) + dof_values[7]*1.0/detJ*J_11*3.0 + dof_values[8]*(1.0/detJ*(J_11*(-1.0)));
-    vertex_values[3] = dof_values[0]*1.0/detJ*J_10*3.0 + dof_values[1]*(1.0/detJ*(J_10*(-3.0))) + dof_values[2]*1.0/detJ*J_10 + dof_values[6]*(1.0/detJ*(J_10 + J_11*(-1.0))) + dof_values[7]*(1.0/detJ*(J_10*(-3.0) + J_11*3.0)) + dof_values[8]*(1.0/detJ*(J_10*3.0 + J_11*(-3.0)));
-    vertex_values[5] = dof_values[0]*1.0/detJ*J_11 + dof_values[1]*(1.0/detJ*(J_11*(-3.0))) + dof_values[2]*1.0/detJ*J_11*3.0 + dof_values[3]*(1.0/detJ*(J_10 + J_11*(-1.0))) + dof_values[4]*(1.0/detJ*(J_10*(-3.0) + J_11*3.0)) + dof_values[5]*(1.0/detJ*(J_10*3.0 + J_11*(-3.0)));
+    vertex_values[0] = dof_values[3]*(1.0/detJ)*J_00*3.0 + dof_values[4]*((1.0/detJ)*(J_00*(-3.0))) + dof_values[5]*(1.0/detJ)*J_00 + dof_values[6]*((1.0/detJ)*(J_01*(-3.0))) + dof_values[7]*(1.0/detJ)*J_01*3.0 + dof_values[8]*((1.0/detJ)*(J_01*(-1.0)));
+    vertex_values[2] = dof_values[0]*(1.0/detJ)*J_00*3.0 + dof_values[1]*((1.0/detJ)*(J_00*(-3.0))) + dof_values[2]*(1.0/detJ)*J_00 + dof_values[6]*((1.0/detJ)*(J_00 + J_01*(-1.0))) + dof_values[7]*((1.0/detJ)*(J_00*(-3.0) + J_01*3.0)) + dof_values[8]*((1.0/detJ)*(J_00*3.0 + J_01*(-3.0)));
+    vertex_values[4] = dof_values[0]*(1.0/detJ)*J_01 + dof_values[1]*((1.0/detJ)*(J_01*(-3.0))) + dof_values[2]*(1.0/detJ)*J_01*3.0 + dof_values[3]*((1.0/detJ)*(J_00 + J_01*(-1.0))) + dof_values[4]*((1.0/detJ)*(J_00*(-3.0) + J_01*3.0)) + dof_values[5]*((1.0/detJ)*(J_00*3.0 + J_01*(-3.0)));
+    vertex_values[1] = dof_values[3]*(1.0/detJ)*J_10*3.0 + dof_values[4]*((1.0/detJ)*(J_10*(-3.0))) + dof_values[5]*(1.0/detJ)*J_10 + dof_values[6]*((1.0/detJ)*(J_11*(-3.0))) + dof_values[7]*(1.0/detJ)*J_11*3.0 + dof_values[8]*((1.0/detJ)*(J_11*(-1.0)));
+    vertex_values[3] = dof_values[0]*(1.0/detJ)*J_10*3.0 + dof_values[1]*((1.0/detJ)*(J_10*(-3.0))) + dof_values[2]*(1.0/detJ)*J_10 + dof_values[6]*((1.0/detJ)*(J_10 + J_11*(-1.0))) + dof_values[7]*((1.0/detJ)*(J_10*(-3.0) + J_11*3.0)) + dof_values[8]*((1.0/detJ)*(J_10*3.0 + J_11*(-3.0)));
+    vertex_values[5] = dof_values[0]*(1.0/detJ)*J_11 + dof_values[1]*((1.0/detJ)*(J_11*(-3.0))) + dof_values[2]*(1.0/detJ)*J_11*3.0 + dof_values[3]*((1.0/detJ)*(J_10 + J_11*(-1.0))) + dof_values[4]*((1.0/detJ)*(J_10*(-3.0) + J_11*3.0)) + dof_values[5]*((1.0/detJ)*(J_10*3.0 + J_11*(-3.0)));
   }
 
   /// Return the number of sub elements (for a mixed element)
@@ -4808,10 +4808,10 @@ public:
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[5];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     double result;
     // Extract vertex coordinates
@@ -5033,7 +5033,7 @@ public:
       }
     }
     
-    return 0.0;
+    return 0.00000000;
   }
 
   /// Evaluate linear functionals for all dofs on the function f
@@ -5041,10 +5041,10 @@ public:
                              const ufc::function& f,
                              const ufc::cell& c) const
   {
-    // Declare variables for result of evaluation
+    // Declare variables for result of evaluation.
     double vals[5];
     
-    // Declare variable for physical coordinates
+    // Declare variable for physical coordinates.
     double y[2];
     double result;
     // Extract vertex coordinates
@@ -5203,12 +5203,12 @@ public:
     vertex_values[7] = dof_values[3];
     vertex_values[12] = dof_values[4];
     // Evaluate function and change variables
-    vertex_values[3] = dof_values[11]*1.0/detJ*J_00*3.0 + dof_values[12]*(1.0/detJ*(J_00*(-3.0))) + dof_values[13]*1.0/detJ*J_00 + dof_values[14]*(1.0/detJ*(J_01*(-3.0))) + dof_values[15]*1.0/detJ*J_01*3.0 + dof_values[16]*(1.0/detJ*(J_01*(-1.0)));
-    vertex_values[8] = dof_values[8]*1.0/detJ*J_00*3.0 + dof_values[9]*(1.0/detJ*(J_00*(-3.0))) + dof_values[10]*1.0/detJ*J_00 + dof_values[14]*(1.0/detJ*(J_00 + J_01*(-1.0))) + dof_values[15]*(1.0/detJ*(J_00*(-3.0) + J_01*3.0)) + dof_values[16]*(1.0/detJ*(J_00*3.0 + J_01*(-3.0)));
-    vertex_values[13] = dof_values[8]*1.0/detJ*J_01 + dof_values[9]*(1.0/detJ*(J_01*(-3.0))) + dof_values[10]*1.0/detJ*J_01*3.0 + dof_values[11]*(1.0/detJ*(J_00 + J_01*(-1.0))) + dof_values[12]*(1.0/detJ*(J_00*(-3.0) + J_01*3.0)) + dof_values[13]*(1.0/detJ*(J_00*3.0 + J_01*(-3.0)));
-    vertex_values[4] = dof_values[11]*1.0/detJ*J_10*3.0 + dof_values[12]*(1.0/detJ*(J_10*(-3.0))) + dof_values[13]*1.0/detJ*J_10 + dof_values[14]*(1.0/detJ*(J_11*(-3.0))) + dof_values[15]*1.0/detJ*J_11*3.0 + dof_values[16]*(1.0/detJ*(J_11*(-1.0)));
-    vertex_values[9] = dof_values[8]*1.0/detJ*J_10*3.0 + dof_values[9]*(1.0/detJ*(J_10*(-3.0))) + dof_values[10]*1.0/detJ*J_10 + dof_values[14]*(1.0/detJ*(J_10 + J_11*(-1.0))) + dof_values[15]*(1.0/detJ*(J_10*(-3.0) + J_11*3.0)) + dof_values[16]*(1.0/detJ*(J_10*3.0 + J_11*(-3.0)));
-    vertex_values[14] = dof_values[8]*1.0/detJ*J_11 + dof_values[9]*(1.0/detJ*(J_11*(-3.0))) + dof_values[10]*1.0/detJ*J_11*3.0 + dof_values[11]*(1.0/detJ*(J_10 + J_11*(-1.0))) + dof_values[12]*(1.0/detJ*(J_10*(-3.0) + J_11*3.0)) + dof_values[13]*(1.0/detJ*(J_10*3.0 + J_11*(-3.0)));
+    vertex_values[3] = dof_values[11]*(1.0/detJ)*J_00*3.0 + dof_values[12]*((1.0/detJ)*(J_00*(-3.0))) + dof_values[13]*(1.0/detJ)*J_00 + dof_values[14]*((1.0/detJ)*(J_01*(-3.0))) + dof_values[15]*(1.0/detJ)*J_01*3.0 + dof_values[16]*((1.0/detJ)*(J_01*(-1.0)));
+    vertex_values[8] = dof_values[8]*(1.0/detJ)*J_00*3.0 + dof_values[9]*((1.0/detJ)*(J_00*(-3.0))) + dof_values[10]*(1.0/detJ)*J_00 + dof_values[14]*((1.0/detJ)*(J_00 + J_01*(-1.0))) + dof_values[15]*((1.0/detJ)*(J_00*(-3.0) + J_01*3.0)) + dof_values[16]*((1.0/detJ)*(J_00*3.0 + J_01*(-3.0)));
+    vertex_values[13] = dof_values[8]*(1.0/detJ)*J_01 + dof_values[9]*((1.0/detJ)*(J_01*(-3.0))) + dof_values[10]*(1.0/detJ)*J_01*3.0 + dof_values[11]*((1.0/detJ)*(J_00 + J_01*(-1.0))) + dof_values[12]*((1.0/detJ)*(J_00*(-3.0) + J_01*3.0)) + dof_values[13]*((1.0/detJ)*(J_00*3.0 + J_01*(-3.0)));
+    vertex_values[4] = dof_values[11]*(1.0/detJ)*J_10*3.0 + dof_values[12]*((1.0/detJ)*(J_10*(-3.0))) + dof_values[13]*(1.0/detJ)*J_10 + dof_values[14]*((1.0/detJ)*(J_11*(-3.0))) + dof_values[15]*(1.0/detJ)*J_11*3.0 + dof_values[16]*((1.0/detJ)*(J_11*(-1.0)));
+    vertex_values[9] = dof_values[8]*(1.0/detJ)*J_10*3.0 + dof_values[9]*((1.0/detJ)*(J_10*(-3.0))) + dof_values[10]*(1.0/detJ)*J_10 + dof_values[14]*((1.0/detJ)*(J_10 + J_11*(-1.0))) + dof_values[15]*((1.0/detJ)*(J_10*(-3.0) + J_11*3.0)) + dof_values[16]*((1.0/detJ)*(J_10*3.0 + J_11*(-3.0)));
+    vertex_values[14] = dof_values[8]*(1.0/detJ)*J_11 + dof_values[9]*((1.0/detJ)*(J_11*(-3.0))) + dof_values[10]*(1.0/detJ)*J_11*3.0 + dof_values[11]*((1.0/detJ)*(J_10 + J_11*(-1.0))) + dof_values[12]*((1.0/detJ)*(J_10*(-3.0) + J_11*3.0)) + dof_values[13]*((1.0/detJ)*(J_10*3.0 + J_11*(-3.0)));
   }
 
   /// Return the number of sub elements (for a mixed element)
