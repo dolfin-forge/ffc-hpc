@@ -1632,7 +1632,7 @@ public:
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m)
   {
-    _global_dimension = 2*m.num_entities[0];
+    _global_dimension = 2.00000000*m.num_entities[0];
     return false;
   }
 
@@ -1883,10 +1883,10 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      12
+    // Number of operations (multiply-add pairs) for Jacobian data:      11
     // Number of operations (multiply-add pairs) for geometry tensor:    8
-    // Number of operations (multiply-add pairs) for tensor contraction: 27
-    // Total number of operations (multiply-add pairs):                  47
+    // Number of operations (multiply-add pairs) for tensor contraction: 23
+    // Total number of operations (multiply-add pairs):                  42
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
@@ -1917,18 +1917,18 @@ public:
     
     // Compute element tensor
     A[0] = 0.50000000*G0_0_0 + 0.50000000*G0_0_1 + 0.50000000*G0_1_0 + 0.50000000*G0_1_1;
-    A[1] = (-0.50000000)*G0_0_0 - 0.50000000*G0_1_0;
-    A[2] = (-0.50000000)*G0_0_1 - 0.50000000*G0_1_1;
+    A[1] = -0.50000000*G0_0_0 - 0.50000000*G0_1_0;
+    A[2] = -0.50000000*G0_0_1 - 0.50000000*G0_1_1;
     A[3] = 0.00000000;
     A[4] = 0.00000000;
     A[5] = 0.00000000;
-    A[6] = (-0.50000000)*G0_0_0 - 0.50000000*G0_0_1;
+    A[6] = -0.50000000*G0_0_0 - 0.50000000*G0_0_1;
     A[7] = 0.50000000*G0_0_0;
     A[8] = 0.50000000*G0_0_1;
     A[9] = 0.00000000;
     A[10] = 0.00000000;
     A[11] = 0.00000000;
-    A[12] = (-0.50000000)*G0_1_0 - 0.50000000*G0_1_1;
+    A[12] = -0.50000000*G0_1_0 - 0.50000000*G0_1_1;
     A[13] = 0.50000000*G0_1_0;
     A[14] = 0.50000000*G0_1_1;
     A[15] = 0.00000000;
@@ -1938,18 +1938,18 @@ public:
     A[19] = 0.00000000;
     A[20] = 0.00000000;
     A[21] = 0.50000000*G0_0_0 + 0.50000000*G0_0_1 + 0.50000000*G0_1_0 + 0.50000000*G0_1_1;
-    A[22] = (-0.50000000)*G0_0_0 - 0.50000000*G0_1_0;
-    A[23] = (-0.50000000)*G0_0_1 - 0.50000000*G0_1_1;
+    A[22] = -0.50000000*G0_0_0 - 0.50000000*G0_1_0;
+    A[23] = -0.50000000*G0_0_1 - 0.50000000*G0_1_1;
     A[24] = 0.00000000;
     A[25] = 0.00000000;
     A[26] = 0.00000000;
-    A[27] = (-0.50000000)*G0_0_0 - 0.50000000*G0_0_1;
+    A[27] = -0.50000000*G0_0_0 - 0.50000000*G0_0_1;
     A[28] = 0.50000000*G0_0_0;
     A[29] = 0.50000000*G0_0_1;
     A[30] = 0.00000000;
     A[31] = 0.00000000;
     A[32] = 0.00000000;
-    A[33] = (-0.50000000)*G0_1_0 - 0.50000000*G0_1_1;
+    A[33] = -0.50000000*G0_1_0 - 0.50000000*G0_1_1;
     A[34] = 0.50000000*G0_1_0;
     A[35] = 0.50000000*G0_1_1;
   }
@@ -1981,10 +1981,10 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      12
+    // Number of operations (multiply-add pairs) for Jacobian data:      11
     // Number of operations (multiply-add pairs) for geometry tensor:    6
     // Number of operations (multiply-add pairs) for tensor contraction: 15
-    // Total number of operations (multiply-add pairs):                  33
+    // Total number of operations (multiply-add pairs):                  32
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;

@@ -359,8 +359,8 @@ public:
     {
     case 0:
       {
-        y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
-      y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
+        y[0] = 0.33333333*x[0][0] + 0.33333333*x[1][0] + 0.33333333*x[2][0];
+      y[1] = 0.33333333*x[0][1] + 0.33333333*x[1][1] + 0.33333333*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
         break;
@@ -381,8 +381,8 @@ public:
     // Declare variable for physical coordinates.
     double y[2];
     const double * const * x = c.coordinates;
-    y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
-    y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
+    y[0] = 0.33333333*x[0][0] + 0.33333333*x[1][0] + 0.33333333*x[2][0];
+    y[1] = 0.33333333*x[0][1] + 0.33333333*x[1][1] + 0.33333333*x[2][1];
     f.evaluate(vals, y, c);
     values[0] = vals[0];
   }
@@ -971,16 +971,16 @@ public:
     {
     case 0:
       {
-        y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
-      y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
+        y[0] = 0.33333333*x[0][0] + 0.33333333*x[1][0] + 0.33333333*x[2][0];
+      y[1] = 0.33333333*x[0][1] + 0.33333333*x[1][1] + 0.33333333*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
         break;
       }
     case 1:
       {
-        y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
-      y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
+        y[0] = 0.33333333*x[0][0] + 0.33333333*x[1][0] + 0.33333333*x[2][0];
+      y[1] = 0.33333333*x[0][1] + 0.33333333*x[1][1] + 0.33333333*x[2][1];
       f.evaluate(vals, y, c);
       return vals[1];
         break;
@@ -1001,12 +1001,12 @@ public:
     // Declare variable for physical coordinates.
     double y[2];
     const double * const * x = c.coordinates;
-    y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
-    y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
+    y[0] = 0.33333333*x[0][0] + 0.33333333*x[1][0] + 0.33333333*x[2][0];
+    y[1] = 0.33333333*x[0][1] + 0.33333333*x[1][1] + 0.33333333*x[2][1];
     f.evaluate(vals, y, c);
     values[0] = vals[0];
-    y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
-    y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
+    y[0] = 0.33333333*x[0][0] + 0.33333333*x[1][0] + 0.33333333*x[2][0];
+    y[1] = 0.33333333*x[0][1] + 0.33333333*x[1][1] + 0.33333333*x[2][1];
     f.evaluate(vals, y, c);
     values[1] = vals[1];
   }
@@ -1776,8 +1776,8 @@ public:
   {
     const double * const * x = c.coordinates;
     
-    coordinates[0][0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
-    coordinates[0][1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
+    coordinates[0][0] = 0.33333333*x[0][0] + 0.33333333*x[1][0] + 0.33333333*x[2][0];
+    coordinates[0][1] = 0.33333333*x[0][1] + 0.33333333*x[1][1] + 0.33333333*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -1850,7 +1850,7 @@ public:
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m)
   {
-    _global_dimension = 2*m.num_entities[2];
+    _global_dimension = 2.00000000*m.num_entities[2];
     return false;
   }
 
@@ -2001,10 +2001,10 @@ public:
   {
     const double * const * x = c.coordinates;
     
-    coordinates[0][0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
-    coordinates[0][1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
-    coordinates[1][0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
-    coordinates[1][1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
+    coordinates[0][0] = 0.33333333*x[0][0] + 0.33333333*x[1][0] + 0.33333333*x[2][0];
+    coordinates[0][1] = 0.33333333*x[0][1] + 0.33333333*x[1][1] + 0.33333333*x[2][1];
+    coordinates[1][0] = 0.33333333*x[0][0] + 0.33333333*x[1][0] + 0.33333333*x[2][0];
+    coordinates[1][1] = 0.33333333*x[0][1] + 0.33333333*x[1][1] + 0.33333333*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -2307,10 +2307,10 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      12
+    // Number of operations (multiply-add pairs) for Jacobian data:      11
     // Number of operations (multiply-add pairs) for geometry tensor:    10
-    // Number of operations (multiply-add pairs) for tensor contraction: 13
-    // Total number of operations (multiply-add pairs):                  35
+    // Number of operations (multiply-add pairs) for tensor contraction: 11
+    // Total number of operations (multiply-add pairs):                  32
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
@@ -2341,12 +2341,12 @@ public:
     
     // Compute element tensor
     A[0] = 0.50000000*G0_0_0_0 + 0.50000000*G0_0_0_1 + 0.50000000*G0_0_1_0 + 0.50000000*G0_0_1_1;
-    A[1] = (-0.50000000)*G0_0_0_0 - 0.50000000*G0_0_1_0;
-    A[2] = (-0.50000000)*G0_0_0_1 - 0.50000000*G0_0_1_1;
-    A[3] = (-0.50000000)*G0_0_0_0 - 0.50000000*G0_0_0_1;
+    A[1] = -0.50000000*G0_0_0_0 - 0.50000000*G0_0_1_0;
+    A[2] = -0.50000000*G0_0_0_1 - 0.50000000*G0_0_1_1;
+    A[3] = -0.50000000*G0_0_0_0 - 0.50000000*G0_0_0_1;
     A[4] = 0.50000000*G0_0_0_0;
     A[5] = 0.50000000*G0_0_0_1;
-    A[6] = (-0.50000000)*G0_0_1_0 - 0.50000000*G0_0_1_1;
+    A[6] = -0.50000000*G0_0_1_0 - 0.50000000*G0_0_1_1;
     A[7] = 0.50000000*G0_0_1_0;
     A[8] = 0.50000000*G0_0_1_1;
   }
@@ -2378,10 +2378,10 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      12
+    // Number of operations (multiply-add pairs) for Jacobian data:      11
     // Number of operations (multiply-add pairs) for geometry tensor:    6
-    // Number of operations (multiply-add pairs) for tensor contraction: 7
-    // Total number of operations (multiply-add pairs):                  25
+    // Number of operations (multiply-add pairs) for tensor contraction: 6
+    // Total number of operations (multiply-add pairs):                  23
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
@@ -2411,7 +2411,7 @@ public:
     const double G0_1_1_1 = det*w[0][1]*K_11*(1.0);
     
     // Compute element tensor
-    A[0] = (-0.50000000)*G0_0_0_0 - 0.50000000*G0_0_1_1 - 0.50000000*G0_1_0_0 - 0.50000000*G0_1_1_1;
+    A[0] = -0.50000000*G0_0_0_0 - 0.50000000*G0_0_1_1 - 0.50000000*G0_1_0_0 - 0.50000000*G0_1_1_1;
     A[1] = 0.50000000*G0_0_0_0 + 0.50000000*G0_0_1_1;
     A[2] = 0.50000000*G0_1_0_0 + 0.50000000*G0_1_1_1;
   }

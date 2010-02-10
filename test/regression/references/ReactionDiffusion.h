@@ -801,10 +801,10 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      12
+    // Number of operations (multiply-add pairs) for Jacobian data:      11
     // Number of operations (multiply-add pairs) for geometry tensor:    8
-    // Number of operations (multiply-add pairs) for tensor contraction: 22
-    // Total number of operations (multiply-add pairs):                  42
+    // Number of operations (multiply-add pairs) for tensor contraction: 20
+    // Total number of operations (multiply-add pairs):                  39
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
@@ -836,12 +836,12 @@ public:
     
     // Compute element tensor
     A[0] = 0.50000000*G0_0_0 + 0.50000000*G0_0_1 + 0.50000000*G0_1_0 + 0.50000000*G0_1_1 + 0.08333333*G1_;
-    A[1] = (-0.50000000)*G0_0_0 - 0.50000000*G0_1_0 + 0.04166667*G1_;
-    A[2] = (-0.50000000)*G0_0_1 - 0.50000000*G0_1_1 + 0.04166667*G1_;
-    A[3] = (-0.50000000)*G0_0_0 - 0.50000000*G0_0_1 + 0.04166667*G1_;
+    A[1] = -0.50000000*G0_0_0 - 0.50000000*G0_1_0 + 0.04166667*G1_;
+    A[2] = -0.50000000*G0_0_1 - 0.50000000*G0_1_1 + 0.04166667*G1_;
+    A[3] = -0.50000000*G0_0_0 - 0.50000000*G0_0_1 + 0.04166667*G1_;
     A[4] = 0.50000000*G0_0_0 + 0.08333333*G1_;
     A[5] = 0.50000000*G0_0_1 + 0.04166667*G1_;
-    A[6] = (-0.50000000)*G0_1_0 - 0.50000000*G0_1_1 + 0.04166667*G1_;
+    A[6] = -0.50000000*G0_1_0 - 0.50000000*G0_1_1 + 0.04166667*G1_;
     A[7] = 0.50000000*G0_1_0 + 0.04166667*G1_;
     A[8] = 0.50000000*G0_1_1 + 0.08333333*G1_;
   }
@@ -873,10 +873,10 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      12
+    // Number of operations (multiply-add pairs) for Jacobian data:      11
     // Number of operations (multiply-add pairs) for geometry tensor:    3
     // Number of operations (multiply-add pairs) for tensor contraction: 7
-    // Total number of operations (multiply-add pairs):                  22
+    // Total number of operations (multiply-add pairs):                  21
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;

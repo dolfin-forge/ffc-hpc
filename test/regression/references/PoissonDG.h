@@ -359,8 +359,8 @@ public:
     {
     case 0:
       {
-        y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
-      y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
+        y[0] = 0.33333333*x[0][0] + 0.33333333*x[1][0] + 0.33333333*x[2][0];
+      y[1] = 0.33333333*x[0][1] + 0.33333333*x[1][1] + 0.33333333*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
         break;
@@ -381,8 +381,8 @@ public:
     // Declare variable for physical coordinates.
     double y[2];
     const double * const * x = c.coordinates;
-    y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
-    y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
+    y[0] = 0.33333333*x[0][0] + 0.33333333*x[1][0] + 0.33333333*x[2][0];
+    y[1] = 0.33333333*x[0][1] + 0.33333333*x[1][1] + 0.33333333*x[2][1];
     f.evaluate(vals, y, c);
     values[0] = vals[0];
   }
@@ -1134,8 +1134,8 @@ public:
   {
     const double * const * x = c.coordinates;
     
-    coordinates[0][0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
-    coordinates[0][1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
+    coordinates[0][0] = 0.33333333*x[0][0] + 0.33333333*x[1][0] + 0.33333333*x[2][0];
+    coordinates[0][1] = 0.33333333*x[0][1] + 0.33333333*x[1][1] + 0.33333333*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -1208,7 +1208,7 @@ public:
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m)
   {
-    _global_dimension = 3*m.num_entities[2];
+    _global_dimension = 3.00000000*m.num_entities[2];
     return false;
   }
 
@@ -1405,10 +1405,10 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      12
+    // Number of operations (multiply-add pairs) for Jacobian data:      11
     // Number of operations (multiply-add pairs) for geometry tensor:    8
-    // Number of operations (multiply-add pairs) for tensor contraction: 13
-    // Total number of operations (multiply-add pairs):                  33
+    // Number of operations (multiply-add pairs) for tensor contraction: 11
+    // Total number of operations (multiply-add pairs):                  30
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
@@ -1439,12 +1439,12 @@ public:
     
     // Compute element tensor
     A[0] = 0.50000000*G0_0_0 + 0.50000000*G0_0_1 + 0.50000000*G0_1_0 + 0.50000000*G0_1_1;
-    A[1] = (-0.50000000)*G0_0_0 - 0.50000000*G0_1_0;
-    A[2] = (-0.50000000)*G0_0_1 - 0.50000000*G0_1_1;
-    A[3] = (-0.50000000)*G0_0_0 - 0.50000000*G0_0_1;
+    A[1] = -0.50000000*G0_0_0 - 0.50000000*G0_1_0;
+    A[2] = -0.50000000*G0_0_1 - 0.50000000*G0_1_1;
+    A[3] = -0.50000000*G0_0_0 - 0.50000000*G0_0_1;
     A[4] = 0.50000000*G0_0_0;
     A[5] = 0.50000000*G0_0_1;
-    A[6] = (-0.50000000)*G0_1_0 - 0.50000000*G0_1_1;
+    A[6] = -0.50000000*G0_1_0 - 0.50000000*G0_1_1;
     A[7] = 0.50000000*G0_1_0;
     A[8] = 0.50000000*G0_1_1;
   }
@@ -2026,10 +2026,10 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      12
+    // Number of operations (multiply-add pairs) for Jacobian data:      11
     // Number of operations (multiply-add pairs) for geometry tensor:    3
     // Number of operations (multiply-add pairs) for tensor contraction: 7
-    // Total number of operations (multiply-add pairs):                  22
+    // Total number of operations (multiply-add pairs):                  21
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
@@ -2087,10 +2087,10 @@ public:
                                const ufc::cell& c,
                                unsigned int facet) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      16
+    // Number of operations (multiply-add pairs) for Jacobian data:      15
     // Number of operations (multiply-add pairs) for geometry tensor:    3
     // Number of operations (multiply-add pairs) for tensor contraction: 9
-    // Total number of operations (multiply-add pairs):                  28
+    // Total number of operations (multiply-add pairs):                  27
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;

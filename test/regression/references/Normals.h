@@ -1632,7 +1632,7 @@ public:
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m)
   {
-    _global_dimension = 2*m.num_entities[0];
+    _global_dimension = 2.00000000*m.num_entities[0];
     return false;
   }
 
@@ -1884,10 +1884,10 @@ public:
                                const ufc::cell& c,
                                unsigned int facet) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      16
+    // Number of operations (multiply-add pairs) for Jacobian data:      15
     // Number of operations (multiply-add pairs) for geometry tensor:    0
     // Number of operations (multiply-add pairs) for tensor contraction: 12
-    // Total number of operations (multiply-add pairs):                  28
+    // Total number of operations (multiply-add pairs):                  27
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;

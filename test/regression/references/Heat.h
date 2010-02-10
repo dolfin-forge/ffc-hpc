@@ -359,8 +359,8 @@ public:
     {
     case 0:
       {
-        y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
-      y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
+        y[0] = 0.33333333*x[0][0] + 0.33333333*x[1][0] + 0.33333333*x[2][0];
+      y[1] = 0.33333333*x[0][1] + 0.33333333*x[1][1] + 0.33333333*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
         break;
@@ -381,8 +381,8 @@ public:
     // Declare variable for physical coordinates.
     double y[2];
     const double * const * x = c.coordinates;
-    y[0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
-    y[1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
+    y[0] = 0.33333333*x[0][0] + 0.33333333*x[1][0] + 0.33333333*x[2][0];
+    y[1] = 0.33333333*x[0][1] + 0.33333333*x[1][1] + 0.33333333*x[2][1];
     f.evaluate(vals, y, c);
     values[0] = vals[0];
   }
@@ -1134,8 +1134,8 @@ public:
   {
     const double * const * x = c.coordinates;
     
-    coordinates[0][0] = 0.333333333333*x[0][0] + 0.333333333333*x[1][0] + 0.333333333333*x[2][0];
-    coordinates[0][1] = 0.333333333333*x[0][1] + 0.333333333333*x[1][1] + 0.333333333333*x[2][1];
+    coordinates[0][0] = 0.33333333*x[0][0] + 0.33333333*x[1][0] + 0.33333333*x[2][0];
+    coordinates[0][1] = 0.33333333*x[0][1] + 0.33333333*x[1][1] + 0.33333333*x[2][1];
   }
 
   /// Return the number of sub dof maps (for a mixed element)
@@ -1530,10 +1530,10 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      12
+    // Number of operations (multiply-add pairs) for Jacobian data:      11
     // Number of operations (multiply-add pairs) for geometry tensor:    7
     // Number of operations (multiply-add pairs) for tensor contraction: 16
-    // Total number of operations (multiply-add pairs):                  35
+    // Total number of operations (multiply-add pairs):                  34
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
