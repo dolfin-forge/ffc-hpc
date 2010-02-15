@@ -75,9 +75,9 @@ Testing finite_element
 62_evaluate_basis_derivatives_all_0 = 1
 63_evaluate_basis_derivatives_all_1 = 0 0
 64_evaluate_basis_derivatives_all_2 = 0 0 0 0
-65_evaluate_dof_0 = 0.5149823333323034
-66_evaluate_dofs = 0.5149823333323034
-67_interpolate_vertex_values = 0.5149823333323034 0.5149823333323034 0.5149823333323034
+65_evaluate_dof_0 = 0.5149823230336866
+66_evaluate_dofs = 0.5149823230336866
+67_interpolate_vertex_values = 0.5149823230336866 0.5149823230336866 0.5149823230336866
 68_num_sub_elements = 0
 
 Testing dof_map
@@ -171,7 +171,7 @@ Testing dof_map
 149_tabulate_entity_dofs_1_1 =
 150_tabulate_entity_dofs_1_2 =
 151_tabulate_entity_dofs_2_0 = 0
-152_tabulate_coordinates_0 = 0.816999999999183 0.630333333332703
+152_tabulate_coordinates_0 = 0.8169999918299999 0.63033332703
 153_num_sub_dof_maps = 0
 
 Testing cell_integral
