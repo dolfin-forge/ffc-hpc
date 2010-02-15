@@ -1482,7 +1482,7 @@ public:
     for (unsigned int ip = 0; ip < 4; ip++)
     {
       
-      // Coefficient declarations
+      // Coefficient declarations.
       double F0 = 0.00000000;
       
       // Total number of operations to compute function values = 6
@@ -1497,7 +1497,7 @@ public:
         for (unsigned int k = 0; k < 3; k++)
         {
           // Number of operations to compute entry: 22
-          A[j*3 + k] += ((FE0[ip][j]*FE0[ip][k] + ((((K_00*FE0_D10[ip][j] + K_10*FE0_D01[ip][j]))*((K_00*FE0_D10[ip][k] + K_10*FE0_D01[ip][k])) + ((K_01*FE0_D10[ip][j] + K_11*FE0_D01[ip][j]))*((K_01*FE0_D10[ip][k] + K_11*FE0_D01[ip][k]))))*F0*w[1][0]))*W4[ip]*det;
+          A[j*3 + k] += (FE0[ip][j]*FE0[ip][k] + ((((K_00*FE0_D10[ip][j] + K_10*FE0_D01[ip][j]))*((K_00*FE0_D10[ip][k] + K_10*FE0_D01[ip][k])) + ((K_01*FE0_D10[ip][j] + K_11*FE0_D01[ip][j]))*((K_01*FE0_D10[ip][k] + K_11*FE0_D01[ip][k]))))*F0*w[1][0])*W4[ip]*det;
         }// end loop over 'k'
       }// end loop over 'j'
     }// end loop over 'ip'

@@ -919,7 +919,7 @@ public:
         for (unsigned int k = 0; k < 3; k++)
         {
           // Number of operations to compute entry: 18
-          A[j*3 + k] += ((((K_00*FE2_D10[ip][j] + K_10*FE2_D01[ip][j]))*((K_00*FE2_D10[ip][k] + K_10*FE2_D01[ip][k])) + ((K_01*FE2_D10[ip][j] + K_11*FE2_D01[ip][j]))*((K_01*FE2_D10[ip][k] + K_11*FE2_D01[ip][k]))))*W25[ip]*det;
+          A[j*3 + k] += (((K_00*FE2_D10[ip][j] + K_10*FE2_D01[ip][j]))*((K_00*FE2_D10[ip][k] + K_10*FE2_D01[ip][k])) + ((K_01*FE2_D10[ip][j] + K_11*FE2_D01[ip][j]))*((K_01*FE2_D10[ip][k] + K_11*FE2_D01[ip][k])))*W25[ip]*det;
         }// end loop over 'k'
       }// end loop over 'j'
     }// end loop over 'ip'
@@ -950,7 +950,7 @@ public:
       for (unsigned int k = 0; k < 3; k++)
       {
         // Number of operations to compute entry: 19
-        A[j*3 + k] += (2.00000000*((((K_00*FE0_D10[0][j] + K_10*FE0_D01[0][j]))*((K_00*FE0_D10[0][k] + K_10*FE0_D01[0][k])) + ((K_01*FE0_D10[0][j] + K_11*FE0_D01[0][j]))*((K_01*FE0_D10[0][k] + K_11*FE0_D01[0][k])))))*W1*det;
+        A[j*3 + k] += 2.00000000*((((K_00*FE0_D10[0][j] + K_10*FE0_D01[0][j]))*((K_00*FE0_D10[0][k] + K_10*FE0_D01[0][k])) + ((K_01*FE0_D10[0][j] + K_11*FE0_D01[0][j]))*((K_01*FE0_D10[0][k] + K_11*FE0_D01[0][k]))))*W1*det;
       }// end loop over 'k'
     }// end loop over 'j'
   }
@@ -1059,7 +1059,7 @@ public:
         for (unsigned int k = 0; k < 3; k++)
         {
           // Number of operations to compute entry: 18
-          A[j*3 + k] += ((((K_00*FE1_D10[ip][j] + K_10*FE1_D01[ip][j]))*((K_00*FE1_D10[ip][k] + K_10*FE1_D01[ip][k])) + ((K_01*FE1_D10[ip][j] + K_11*FE1_D01[ip][j]))*((K_01*FE1_D10[ip][k] + K_11*FE1_D01[ip][k]))))*W9[ip]*det;
+          A[j*3 + k] += (((K_00*FE1_D10[ip][j] + K_10*FE1_D01[ip][j]))*((K_00*FE1_D10[ip][k] + K_10*FE1_D01[ip][k])) + ((K_01*FE1_D10[ip][j] + K_11*FE1_D01[ip][j]))*((K_01*FE1_D10[ip][k] + K_11*FE1_D01[ip][k])))*W9[ip]*det;
         }// end loop over 'k'
       }// end loop over 'j'
     }// end loop over 'ip'
@@ -1074,7 +1074,7 @@ public:
       for (unsigned int k = 0; k < 3; k++)
       {
         // Number of operations to compute entry: 18
-        A[j*3 + k] += ((((K_00*FE0_D10[0][j] + K_10*FE0_D01[0][j]))*((K_00*FE0_D10[0][k] + K_10*FE0_D01[0][k])) + ((K_01*FE0_D10[0][j] + K_11*FE0_D01[0][j]))*((K_01*FE0_D10[0][k] + K_11*FE0_D01[0][k]))))*W1*det;
+        A[j*3 + k] += (((K_00*FE0_D10[0][j] + K_10*FE0_D01[0][j]))*((K_00*FE0_D10[0][k] + K_10*FE0_D01[0][k])) + ((K_01*FE0_D10[0][j] + K_11*FE0_D01[0][j]))*((K_01*FE0_D10[0][k] + K_11*FE0_D01[0][k])))*W1*det;
       }// end loop over 'k'
     }// end loop over 'j'
   }

@@ -1050,7 +1050,7 @@ public:
     for (unsigned int ip = 0; ip < 8; ip++)
     {
       
-      // Coefficient declarations
+      // Coefficient declarations.
       double F0 = 0.00000000;
       double F1 = 0.00000000;
       double F2 = 0.00000000;
@@ -1067,7 +1067,7 @@ public:
       
       // Number of operations for primary indices: 40
       // Number of operations to compute entry: 40
-      A[0] += ((F3*F3 + (((K_00*F0 + K_10*F1 + K_20*F2))*((K_00*F0 + K_10*F1 + K_20*F2)) + ((K_02*F0 + K_12*F1 + K_22*F2))*((K_02*F0 + K_12*F1 + K_22*F2)) + ((K_01*F0 + K_11*F1 + K_21*F2))*((K_01*F0 + K_11*F1 + K_21*F2)))))*W8[ip]*det;
+      A[0] += (F3*F3 + (((K_00*F0 + K_10*F1 + K_20*F2))*((K_00*F0 + K_10*F1 + K_20*F2)) + ((K_02*F0 + K_12*F1 + K_22*F2))*((K_02*F0 + K_12*F1 + K_22*F2)) + ((K_01*F0 + K_11*F1 + K_21*F2))*((K_01*F0 + K_11*F1 + K_21*F2))))*W8[ip]*det;
     }// end loop over 'ip'
   }
 

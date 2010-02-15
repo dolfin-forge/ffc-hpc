@@ -2749,7 +2749,7 @@ public:
     // Number of operations to compute element tensor for following IP loop = 302
     // Only 1 integration point, omitting IP loop.
     
-    // Coefficient declarations
+    // Coefficient declarations.
     double F0 = 0.00000000;
     double F1 = 0.00000000;
     double F2 = 0.00000000;
@@ -2770,7 +2770,7 @@ public:
       for (unsigned int k = 0; k < 3; k++)
       {
         // Number of operations to compute entry: 30
-        A[j*3 + k] += ((((((K_00*FE0_D10[0][k] + K_10*FE0_D01[0][k]))*F0 + ((K_01*FE0_D10[0][k] + K_11*FE0_D01[0][k]))*F1))*((K_00*FE0_D10[0][j] + K_10*FE0_D01[0][j])) + ((((K_01*FE0_D10[0][k] + K_11*FE0_D01[0][k]))*F3 + ((K_00*FE0_D10[0][k] + K_10*FE0_D01[0][k]))*F2))*((K_01*FE0_D10[0][j] + K_11*FE0_D01[0][j]))))*W1*det;
+        A[j*3 + k] += (((((K_00*FE0_D10[0][k] + K_10*FE0_D01[0][k]))*F0 + ((K_01*FE0_D10[0][k] + K_11*FE0_D01[0][k]))*F1))*((K_00*FE0_D10[0][j] + K_10*FE0_D01[0][j])) + ((((K_01*FE0_D10[0][k] + K_11*FE0_D01[0][k]))*F3 + ((K_00*FE0_D10[0][k] + K_10*FE0_D01[0][k]))*F2))*((K_01*FE0_D10[0][j] + K_11*FE0_D01[0][j])))*W1*det;
       }// end loop over 'k'
     }// end loop over 'j'
   }

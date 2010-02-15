@@ -874,7 +874,7 @@ public:
     for (unsigned int ip = 0; ip < 9; ip++)
     {
       
-      // Coefficient declarations
+      // Coefficient declarations.
       double F0 = 0.00000000;
       double F1 = 0.00000000;
       
@@ -891,7 +891,7 @@ public:
         for (unsigned int k = 0; k < 3; k++)
         {
           // Number of operations to compute entry: 25
-          A[j*3 + k] += ((FE0[ip][j]*FE0[ip][k]*std::sqrt(F1*F0)*F0 + ((((K_00*FE0_D10[ip][j] + K_10*FE0_D01[ip][j]))*((K_00*FE0_D10[ip][k] + K_10*FE0_D01[ip][k])) + ((K_01*FE0_D10[ip][j] + K_11*FE0_D01[ip][j]))*((K_01*FE0_D10[ip][k] + K_11*FE0_D01[ip][k]))))*std::sqrt(F0)*std::sqrt(1.00000000/(std::abs(1.00000000/(F1))))))*W9[ip]*det;
+          A[j*3 + k] += (FE0[ip][j]*FE0[ip][k]*std::sqrt(F1*F0)*F0 + ((((K_00*FE0_D10[ip][j] + K_10*FE0_D01[ip][j]))*((K_00*FE0_D10[ip][k] + K_10*FE0_D01[ip][k])) + ((K_01*FE0_D10[ip][j] + K_11*FE0_D01[ip][j]))*((K_01*FE0_D10[ip][k] + K_11*FE0_D01[ip][k]))))*std::sqrt(F0)*std::sqrt(1.00000000/(std::abs(1.00000000/(F1)))))*W9[ip]*det;
         }// end loop over 'k'
       }// end loop over 'j'
     }// end loop over 'ip'

@@ -2134,7 +2134,7 @@ public:
       for (unsigned int j = 0; j < 6; j++)
       {
         // Number of operations to compute entry: 6
-        A[j] += ((FE0_f0_C0[0][j]*n0 + FE0_f0_C1[0][j]*n1))*W1*det;
+        A[j] += (FE0_f0_C0[0][j]*n0 + FE0_f0_C1[0][j]*n1)*W1*det;
       }// end loop over 'j'
         break;
       }
@@ -2150,7 +2150,7 @@ public:
       for (unsigned int j = 0; j < 6; j++)
       {
         // Number of operations to compute entry: 6
-        A[j] += ((FE0_f1_C0[0][j]*n0 + FE0_f1_C1[0][j]*n1))*W1*det;
+        A[j] += (FE0_f1_C0[0][j]*n0 + FE0_f1_C1[0][j]*n1)*W1*det;
       }// end loop over 'j'
         break;
       }
@@ -2166,7 +2166,7 @@ public:
       for (unsigned int j = 0; j < 6; j++)
       {
         // Number of operations to compute entry: 6
-        A[j] += ((FE0_f2_C1[0][j]*n1 + FE0_f2_C0[0][j]*n0))*W1*det;
+        A[j] += (FE0_f2_C1[0][j]*n1 + FE0_f2_C0[0][j]*n0)*W1*det;
       }// end loop over 'j'
         break;
       }

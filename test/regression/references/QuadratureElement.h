@@ -1943,7 +1943,7 @@ public:
     for (unsigned int ip = 0; ip < 4; ip++)
     {
       
-      // Coefficient declarations
+      // Coefficient declarations.
       double F0 = 0.00000000;
       double F1 = 0.00000000;
       double F2 = 0.00000000;
@@ -1962,7 +1962,7 @@ public:
         for (unsigned int k = 0; k < 6; k++)
         {
           // Number of operations to compute entry: 42
-          A[j*6 + k] += ((((FE0[ip][k]*((((K_00*FE0_D10[ip][j] + K_10*FE0_D01[ip][j]))*2.00000000)*F0))*((K_00*F1 + K_10*F2)) + (FE0[ip][k]*((((K_01*FE0_D10[ip][j] + K_11*FE0_D01[ip][j]))*2.00000000)*F0))*((K_01*F1 + K_11*F2))) + ((((K_01*FE0_D10[ip][j] + K_11*FE0_D01[ip][j]))*w[1][ip])*((K_01*FE0_D10[ip][k] + K_11*FE0_D01[ip][k])) + (((K_00*FE0_D10[ip][j] + K_10*FE0_D01[ip][j]))*w[1][ip])*((K_00*FE0_D10[ip][k] + K_10*FE0_D01[ip][k])))))*W4[ip]*det;
+          A[j*6 + k] += (((FE0[ip][k]*((((K_00*FE0_D10[ip][j] + K_10*FE0_D01[ip][j]))*2.00000000)*F0))*((K_00*F1 + K_10*F2)) + (FE0[ip][k]*((((K_01*FE0_D10[ip][j] + K_11*FE0_D01[ip][j]))*2.00000000)*F0))*((K_01*F1 + K_11*F2))) + ((((K_01*FE0_D10[ip][j] + K_11*FE0_D01[ip][j]))*w[1][ip])*((K_01*FE0_D10[ip][k] + K_11*FE0_D01[ip][k])) + (((K_00*FE0_D10[ip][j] + K_10*FE0_D01[ip][j]))*w[1][ip])*((K_00*FE0_D10[ip][k] + K_10*FE0_D01[ip][k]))))*W4[ip]*det;
         }// end loop over 'k'
       }// end loop over 'j'
     }// end loop over 'ip'
@@ -2053,7 +2053,7 @@ public:
     for (unsigned int ip = 0; ip < 4; ip++)
     {
       
-      // Coefficient declarations
+      // Coefficient declarations.
       double F0 = 0.00000000;
       
       // Total number of operations to compute function values = 12
@@ -2066,7 +2066,7 @@ public:
       for (unsigned int j = 0; j < 6; j++)
       {
         // Number of operations to compute entry: 15
-        A[j] += ((FE0[ip][j]*F0 + ((((K_00*FE0_D10[ip][j] + K_10*FE0_D01[ip][j]))*w[0][ip] + ((K_01*FE0_D10[ip][j] + K_11*FE0_D01[ip][j]))*((w[0][ip + 4]))))*(-1.00000000)))*W4[ip]*det;
+        A[j] += (FE0[ip][j]*F0 + ((((K_00*FE0_D10[ip][j] + K_10*FE0_D01[ip][j]))*w[0][ip] + ((K_01*FE0_D10[ip][j] + K_11*FE0_D01[ip][j]))*((w[0][ip + 4]))))*(-1.00000000))*W4[ip]*det;
       }// end loop over 'j'
     }// end loop over 'ip'
   }
