@@ -970,10 +970,10 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      32
+    // Number of operations (multiply-add pairs) for Jacobian data:      18
     // Number of operations (multiply-add pairs) for geometry tensor:    0
     // Number of operations (multiply-add pairs) for tensor contraction: 8
-    // Total number of operations (multiply-add pairs):                  40
+    // Total number of operations (multiply-add pairs):                  26
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
@@ -1051,10 +1051,10 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      32
+    // Number of operations (multiply-add pairs) for Jacobian data:      18
     // Number of operations (multiply-add pairs) for geometry tensor:    0
     // Number of operations (multiply-add pairs) for tensor contraction: 8
-    // Total number of operations (multiply-add pairs):                  40
+    // Total number of operations (multiply-add pairs):                  26
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
@@ -1133,10 +1133,10 @@ public:
                                const ufc::cell& c,
                                unsigned int facet) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      52
+    // Number of operations (multiply-add pairs) for Jacobian data:      27
     // Number of operations (multiply-add pairs) for geometry tensor:    0
     // Number of operations (multiply-add pairs) for tensor contraction: 18
-    // Total number of operations (multiply-add pairs):                  70
+    // Total number of operations (multiply-add pairs):                  45
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
@@ -1297,10 +1297,10 @@ public:
                                const ufc::cell& c,
                                unsigned int facet) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      52
+    // Number of operations (multiply-add pairs) for Jacobian data:      27
     // Number of operations (multiply-add pairs) for geometry tensor:    0
     // Number of operations (multiply-add pairs) for tensor contraction: 18
-    // Total number of operations (multiply-add pairs):                  70
+    // Total number of operations (multiply-add pairs):                  45
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
@@ -1463,10 +1463,10 @@ public:
                                unsigned int facet0,
                                unsigned int facet1) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      83
+    // Number of operations (multiply-add pairs) for Jacobian data:      31
     // Number of operations (multiply-add pairs) for geometry tensor:    0
     // Number of operations (multiply-add pairs) for tensor contraction: 72
-    // Total number of operations (multiply-add pairs):                  155
+    // Total number of operations (multiply-add pairs):                  103
     
     // Extract vertex coordinates
     const double * const * x0 = c0.coordinates;
@@ -2677,10 +2677,10 @@ public:
                                unsigned int facet0,
                                unsigned int facet1) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      83
+    // Number of operations (multiply-add pairs) for Jacobian data:      31
     // Number of operations (multiply-add pairs) for geometry tensor:    0
     // Number of operations (multiply-add pairs) for tensor contraction: 72
-    // Total number of operations (multiply-add pairs):                  155
+    // Total number of operations (multiply-add pairs):                  103
     
     // Extract vertex coordinates
     const double * const * x0 = c0.coordinates;

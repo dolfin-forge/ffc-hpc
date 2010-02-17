@@ -1562,10 +1562,10 @@ public:
                                const double * const * w,
                                const ufc::cell& c) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      32
+    // Number of operations (multiply-add pairs) for Jacobian data:      18
     // Number of operations (multiply-add pairs) for geometry tensor:    0
     // Number of operations (multiply-add pairs) for tensor contraction: 140
-    // Total number of operations (multiply-add pairs):                  172
+    // Total number of operations (multiply-add pairs):                  158
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;

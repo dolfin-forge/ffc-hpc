@@ -1902,10 +1902,10 @@ public:
                                const ufc::cell& c,
                                unsigned int facet) const
   {
-    // Number of operations (multiply-add pairs) for Jacobian data:      15
+    // Number of operations (multiply-add pairs) for Jacobian data:      9
     // Number of operations (multiply-add pairs) for geometry tensor:    0
     // Number of operations (multiply-add pairs) for tensor contraction: 12
-    // Total number of operations (multiply-add pairs):                  27
+    // Total number of operations (multiply-add pairs):                  21
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
