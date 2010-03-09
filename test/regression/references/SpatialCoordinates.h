@@ -1110,11 +1110,11 @@ public:
     
     // Declare array to hold physical coordinate of quadrature point.
     double X4[2];
-    // Number of operations to compute element tensor for following IP loop = 312
+    // Number of operations to compute element tensor for following IP loop = 352
     for (unsigned int ip = 0; ip < 4; ip++)
     {
       
-      // Compute physical coordinate of quadrature point.
+      // Compute physical coordinate of quadrature point, operations: 10.
       X4[0] = FEA4_f0[ip][0]*x[0][0] + FEA4_f0[ip][1]*x[1][0] + FEA4_f0[ip][2]*x[2][0];
       X4[1] = FEA4_f0[ip][0]*x[0][1] + FEA4_f0[ip][1]*x[1][1] + FEA4_f0[ip][2]*x[2][1];
       
@@ -1216,17 +1216,17 @@ public:
     {
     case 0:
       {
-        // Total number of operations to compute element tensor (from this point): 60
+        // Total number of operations to compute element tensor (from this point): 80
       
       // Loop quadrature points for integral.
       
       // Declare array to hold physical coordinate of quadrature point.
       double X2[2];
-      // Number of operations to compute element tensor for following IP loop = 60
+      // Number of operations to compute element tensor for following IP loop = 80
       for (unsigned int ip = 0; ip < 2; ip++)
       {
         
-        // Compute physical coordinate of quadrature point.
+        // Compute physical coordinate of quadrature point, operations: 10.
         X2[0] = FEA2_f0[ip][0]*x[0][0] + FEA2_f0[ip][1]*x[1][0] + FEA2_f0[ip][2]*x[2][0];
         X2[1] = FEA2_f0[ip][0]*x[0][1] + FEA2_f0[ip][1]*x[1][1] + FEA2_f0[ip][2]*x[2][1];
         
@@ -1241,17 +1241,17 @@ public:
       }
     case 1:
       {
-        // Total number of operations to compute element tensor (from this point): 60
+        // Total number of operations to compute element tensor (from this point): 80
       
       // Loop quadrature points for integral.
       
       // Declare array to hold physical coordinate of quadrature point.
       double X2[2];
-      // Number of operations to compute element tensor for following IP loop = 60
+      // Number of operations to compute element tensor for following IP loop = 80
       for (unsigned int ip = 0; ip < 2; ip++)
       {
         
-        // Compute physical coordinate of quadrature point.
+        // Compute physical coordinate of quadrature point, operations: 10.
         X2[0] = FEA2_f1[ip][0]*x[0][0] + FEA2_f1[ip][1]*x[1][0] + FEA2_f1[ip][2]*x[2][0];
         X2[1] = FEA2_f1[ip][0]*x[0][1] + FEA2_f1[ip][1]*x[1][1] + FEA2_f1[ip][2]*x[2][1];
         
@@ -1266,17 +1266,17 @@ public:
       }
     case 2:
       {
-        // Total number of operations to compute element tensor (from this point): 60
+        // Total number of operations to compute element tensor (from this point): 80
       
       // Loop quadrature points for integral.
       
       // Declare array to hold physical coordinate of quadrature point.
       double X2[2];
-      // Number of operations to compute element tensor for following IP loop = 60
+      // Number of operations to compute element tensor for following IP loop = 80
       for (unsigned int ip = 0; ip < 2; ip++)
       {
         
-        // Compute physical coordinate of quadrature point.
+        // Compute physical coordinate of quadrature point, operations: 10.
         X2[0] = FEA2_f2[ip][0]*x[0][0] + FEA2_f2[ip][1]*x[1][0] + FEA2_f2[ip][2]*x[2][0];
         X2[1] = FEA2_f2[ip][0]*x[0][1] + FEA2_f2[ip][1]*x[1][1] + FEA2_f2[ip][2]*x[2][1];
         
