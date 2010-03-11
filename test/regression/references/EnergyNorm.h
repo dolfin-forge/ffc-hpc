@@ -1061,7 +1061,7 @@ public:
     A[0] = 0.00000000;
     
     // Compute element tensor using UFL quadrature representation
-    // Optimisations: ('simplify expressions', False), ('ignore zero tables', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False)
+    // Optimisations: ('optimisation', False), ('non zero columns', False), ('remove zero terms', False), ('ignore ones', False), ('ignore zero tables', False)
     
     // Loop quadrature points for integral.
     // Number of operations to compute element tensor for following IP loop = 576
