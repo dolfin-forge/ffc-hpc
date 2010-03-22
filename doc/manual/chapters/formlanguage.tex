@@ -205,23 +205,23 @@ element = VectorElement("BDM", "triangle", 1, 2)
 
 The data type \texttt{MixedElement} represents a mixed finite element
 on an interval, triangle or tetrahedron. The function space of a mixed finite
-element is defined as the direct sum of the function spaces of a
+element is defined as the cartesian product of the function spaces of a
 given list of elements. A \texttt{MixedElement} is declared by
 specifying a \texttt{list} of \texttt{FiniteElement}s:
 \begin{code}
 mixed_element = MixedElement([e0, e1, ...])
 \end{code}
 
-Alternatively, a \texttt{MixedElement} can be created as the sum of a
-pair\footnote{Note that summing more than two elements will create a
-nested mixed element. For example \texttt{e = e0 + e1 + e2} will
+Alternatively, a \texttt{MixedElement} can be created as the product of a
+pair\footnote{Note that multiplying more than two elements will create a
+nested mixed element. For example \texttt{e = e0 * e1 * e2} will
 correspond to \texttt{e = MixedElement([MixedElement([e0, e1]), e2])}.}
 of \texttt{FiniteElement}s. The following example illustrates how to
 create a Taylor--Hood element (quadratic velocity and linear pressure):
 \begin{code}
 P2 = VectorElement("Lagrange", "triangle", 2)
 P1 = FiniteElement("Lagrange", "triangle", 1)
-TH = P2 + P1
+TH = P2 * P1
 \end{code}
 
 Elements may be mixed at arbitrary depth, so mixed elements can be
@@ -231,8 +231,24 @@ elements. Thus, a Taylor--Hood element may also be created as follows:
 \begin{code}
 P2 = FiniteElement("Lagrange", "triangle", 2)
 P1 = FiniteElement("Lagrange", "triangle", 1)
-TH = (P2 + P2) + P1
+TH = (P2 * P2) * P1
 \end{code}
+
+\subsection{\texttt{EnrichedElement}}
+
+The data type \texttt{EnrichedElement} represents the vector sum of
+two (or more) finite elements.
+
+Example: The Mini element can be constructed as
+\begin{code}
+P1 = VectorElement("Lagrange", "triangle", 1)
+B  = VectorElement("Bubble", "triangle", 3)
+Q  = FiniteElement("Lagrange", "triangle", 1)
+
+Mini = (P1 + B) * Q
+\end{code}
+Note that an enriched element is not a finite element in the Ciarlet
+sense, in particular the basis is not a nodal basis.
 
 \subsection{\texttt{QuadratureElement}}
 \index{\texttt{QuadratureElement}}
@@ -572,7 +588,7 @@ Similarly, if \texttt{i} is an \texttt{Index} (free or fixed), then
 
 The operator \texttt{dot} accepts as arguments two logically
 vector-valued or matrix-valued expressions. In the case of two
-vector-valued epxressions it returns the 
+vector-valued epxressions it returns the
 inner product (dot product) of the two vectors:
 \begin{equation}
   \mbox{\texttt{dot(v, w)}} \leftrightarrow v \cdot w =
@@ -692,7 +708,7 @@ The operator \texttt{grad} accepts as argument an expression
 result is a vector containing the partial derivatives in the
 coordinate directions:
 \begin{equation}
-  \mbox{\texttt{grad(v)}} \leftrightarrow \mathrm{grad(v)} = \nabla v = 
+  \mbox{\texttt{grad(v)}} \leftrightarrow \mathrm{grad(v)} = \nabla v =
   (\frac{\partial v}{\partial x_0}, \frac{\partial v}{\partial x_1},
   \ldots, \frac{\partial v}{\partial x_{d-1}}).
 \end{equation}
@@ -832,7 +848,7 @@ of a function (or in general an expression) over the interior facets
 When integrating over interior facets (\texttt{*dS}), one may restrict
 expressions to the positive or negative side of the facet:
 \begin{code}
-element = FiniteElement("Discontinuous Lagrange", 
+element = FiniteElement("Discontinuous Lagrange",
                         "tetrahedron", 0)
 
 v = TestFunction(element)
@@ -972,7 +988,7 @@ a free \texttt{Index}:
   \mbox{\texttt{v[i]*w[i]}} &\leftrightarrow& \sum_{i=0}^{n-1} v_i w_i, \\
   \mbox{\texttt{D(v, i)*D(w, i)}} &\leftrightarrow&
   \sum_{i=0}^{d-1}
-  \frac{\partial v}{\partial x_i} 
+  \frac{\partial v}{\partial x_i}
   \frac{\partial w}{\partial x_i} = \nabla v \cdot \nabla w, \\
   \mbox{\texttt{D(v[i], i)}} &\leftrightarrow& \sum_{i=0}^{d-1}
   \frac{\partial v_i}{\partial x_i} = \nabla \cdot v, \\
