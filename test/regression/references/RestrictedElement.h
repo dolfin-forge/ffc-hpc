@@ -19,8 +19,8 @@
 //   representation:                 'auto'
 //   split:                          False
 
-#ifndef __ELEMENTRESTRICTION_H
-#define __ELEMENTRESTRICTION_H
+#ifndef __RESTRICTEDELEMENT_H
+#define __RESTRICTEDELEMENT_H
 
 #include <cmath>
 #include <stdexcept>
@@ -29,18 +29,18 @@
 
 /// This class defines the interface for a finite element.
 
-class elementrestriction_finite_element_0: public ufc::finite_element
+class restrictedelement_finite_element_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  elementrestriction_finite_element_0() : ufc::finite_element()
+  restrictedelement_finite_element_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~elementrestriction_finite_element_0()
+  virtual ~restrictedelement_finite_element_0()
   {
     // Do nothing
   }
@@ -48,7 +48,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "ElementRestriction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4), Cell('interval', 1, Space(1)))";
+    return "RestrictedElement(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4), Cell('interval', 1, Space(1)))";
   }
 
   /// Return the cell shape
@@ -4067,7 +4067,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class elementrestriction_dof_map_0: public ufc::dof_map
+class restrictedelement_dof_map_0: public ufc::dof_map
 {
 private:
 
@@ -4075,13 +4075,13 @@ private:
 public:
 
   /// Constructor
-  elementrestriction_dof_map_0() : ufc::dof_map()
+  restrictedelement_dof_map_0() : ufc::dof_map()
   {
     _global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~elementrestriction_dof_map_0()
+  virtual ~restrictedelement_dof_map_0()
   {
     // Do nothing
   }
@@ -4089,7 +4089,7 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dofmap for ElementRestriction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4), Cell('interval', 1, Space(1)))";
+    return "FFC dofmap for RestrictedElement(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4), Cell('interval', 1, Space(1)))";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -4383,18 +4383,18 @@ public:
 /// exterior facet tensor corresponding to the local contribution to
 /// a form from the integral over an exterior facet.
 
-class elementrestriction_exterior_facet_integral_0_0: public ufc::exterior_facet_integral
+class restrictedelement_exterior_facet_integral_0_0: public ufc::exterior_facet_integral
 {
 public:
 
   /// Constructor
-  elementrestriction_exterior_facet_integral_0_0() : ufc::exterior_facet_integral()
+  restrictedelement_exterior_facet_integral_0_0() : ufc::exterior_facet_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~elementrestriction_exterior_facet_integral_0_0()
+  virtual ~restrictedelement_exterior_facet_integral_0_0()
   {
     // Do nothing
   }
@@ -4889,18 +4889,18 @@ public:
 /// interior facet tensor corresponding to the local contribution to
 /// a form from the integral over an interior facet.
 
-class elementrestriction_interior_facet_integral_0_0: public ufc::interior_facet_integral
+class restrictedelement_interior_facet_integral_0_0: public ufc::interior_facet_integral
 {
 public:
 
   /// Constructor
-  elementrestriction_interior_facet_integral_0_0() : ufc::interior_facet_integral()
+  restrictedelement_interior_facet_integral_0_0() : ufc::interior_facet_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~elementrestriction_interior_facet_integral_0_0()
+  virtual ~restrictedelement_interior_facet_integral_0_0()
   {
     // Do nothing
   }
@@ -10217,18 +10217,18 @@ public:
 /// sequence of basis functions of Vj and w1, w2, ..., wn are given
 /// fixed functions (coefficients).
 
-class elementrestriction_form_0: public ufc::form
+class restrictedelement_form_0: public ufc::form
 {
 public:
 
   /// Constructor
-  elementrestriction_form_0() : ufc::form()
+  restrictedelement_form_0() : ufc::form()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~elementrestriction_form_0()
+  virtual ~restrictedelement_form_0()
   {
     // Do nothing
   }
@@ -10236,7 +10236,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Product(Product(FloatValue(0.5, (), (), {}), Sum(NegativeRestricted(Argument(ElementRestriction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4), Cell('interval', 1, Space(1))), 0)), PositiveRestricted(Argument(ElementRestriction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4), Cell('interval', 1, Space(1))), 0)))), Product(FloatValue(0.5, (), (), {}), Sum(NegativeRestricted(Argument(ElementRestriction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4), Cell('interval', 1, Space(1))), 1)), PositiveRestricted(Argument(ElementRestriction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4), Cell('interval', 1, Space(1))), 1))))), Measure('interior_facet', 0, None)), Integral(Product(Argument(ElementRestriction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4), Cell('interval', 1, Space(1))), 0), Argument(ElementRestriction(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4), Cell('interval', 1, Space(1))), 1)), Measure('exterior_facet', 0, None))])";
+    return "Form([Integral(Product(Product(FloatValue(0.5, (), (), {}), Sum(NegativeRestricted(Argument(RestrictedElement(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4), Cell('interval', 1, Space(1))), 0)), PositiveRestricted(Argument(RestrictedElement(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4), Cell('interval', 1, Space(1))), 0)))), Product(FloatValue(0.5, (), (), {}), Sum(NegativeRestricted(Argument(RestrictedElement(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4), Cell('interval', 1, Space(1))), 1)), PositiveRestricted(Argument(RestrictedElement(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4), Cell('interval', 1, Space(1))), 1))))), Measure('interior_facet', 0, None)), Integral(Product(Argument(RestrictedElement(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4), Cell('interval', 1, Space(1))), 0), Argument(RestrictedElement(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4), Cell('interval', 1, Space(1))), 1)), Measure('exterior_facet', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)
@@ -10276,12 +10276,12 @@ public:
     {
     case 0:
       {
-        return new elementrestriction_finite_element_0();
+        return new restrictedelement_finite_element_0();
         break;
       }
     case 1:
       {
-        return new elementrestriction_finite_element_0();
+        return new restrictedelement_finite_element_0();
         break;
       }
     }
@@ -10296,12 +10296,12 @@ public:
     {
     case 0:
       {
-        return new elementrestriction_dof_map_0();
+        return new restrictedelement_dof_map_0();
         break;
       }
     case 1:
       {
-        return new elementrestriction_dof_map_0();
+        return new restrictedelement_dof_map_0();
         break;
       }
     }
@@ -10322,7 +10322,7 @@ public:
     {
     case 0:
       {
-        return new elementrestriction_exterior_facet_integral_0_0();
+        return new restrictedelement_exterior_facet_integral_0_0();
         break;
       }
     }
@@ -10337,7 +10337,7 @@ public:
     {
     case 0:
       {
-        return new elementrestriction_interior_facet_integral_0_0();
+        return new restrictedelement_interior_facet_integral_0_0();
         break;
       }
     }

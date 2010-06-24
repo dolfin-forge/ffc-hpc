@@ -3261,7 +3261,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "ElementRestriction(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 3, 2), Cell('interval', 1, Space(1)))";
+    return "RestrictedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 3, 2), Cell('interval', 1, Space(1)))";
   }
 
   /// Return the cell shape
@@ -8827,7 +8827,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "MixedElement(*[FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3), ElementRestriction(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 3, 2), Cell('interval', 1, Space(1)))], **{'value_shape': (3,) })";
+    return "MixedElement(*[FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3), RestrictedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 3, 2), Cell('interval', 1, Space(1)))], **{'value_shape': (3,) })";
   }
 
   /// Return the cell shape
@@ -17645,7 +17645,7 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dofmap for ElementRestriction(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 3, 2), Cell('interval', 1, Space(1)))";
+    return "FFC dofmap for RestrictedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 3, 2), Cell('interval', 1, Space(1)))";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -17995,7 +17995,7 @@ public:
   /// Return a string identifying the dof map
   virtual const char* signature() const
   {
-    return "FFC dofmap for MixedElement(*[FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3), ElementRestriction(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 3, 2), Cell('interval', 1, Space(1)))], **{'value_shape': (3,) })";
+    return "FFC dofmap for MixedElement(*[FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3), RestrictedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 3, 2), Cell('interval', 1, Space(1)))], **{'value_shape': (3,) })";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
