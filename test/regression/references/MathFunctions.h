@@ -19,8 +19,8 @@
 //   representation:                 'auto'
 //   split:                          False
 
-#ifndef __FUNCTIONOPERATORS_H
-#define __FUNCTIONOPERATORS_H
+#ifndef __MATHFUNCTIONS_H
+#define __MATHFUNCTIONS_H
 
 #include <cmath>
 #include <stdexcept>
@@ -29,18 +29,18 @@
 
 /// This class defines the interface for a finite element.
 
-class functionoperators_finite_element_0: public ufc::finite_element
+class mathfunctions_finite_element_0: public ufc::finite_element
 {
 public:
 
   /// Constructor
-  functionoperators_finite_element_0() : ufc::finite_element()
+  mathfunctions_finite_element_0() : ufc::finite_element()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~functionoperators_finite_element_0()
+  virtual ~mathfunctions_finite_element_0()
   {
     // Do nothing
   }
@@ -953,7 +953,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class functionoperators_dof_map_0: public ufc::dof_map
+class mathfunctions_dof_map_0: public ufc::dof_map
 {
 private:
 
@@ -961,13 +961,13 @@ private:
 public:
 
   /// Constructor
-  functionoperators_dof_map_0() : ufc::dof_map()
+  mathfunctions_dof_map_0() : ufc::dof_map()
   {
     _global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~functionoperators_dof_map_0()
+  virtual ~mathfunctions_dof_map_0()
   {
     // Do nothing
   }
@@ -1201,18 +1201,18 @@ public:
 /// tensor corresponding to the local contribution to a form from
 /// the integral over a cell.
 
-class functionoperators_cell_integral_0_0: public ufc::cell_integral
+class mathfunctions_cell_integral_0_0: public ufc::cell_integral
 {
 public:
 
   /// Constructor
-  functionoperators_cell_integral_0_0() : ufc::cell_integral()
+  mathfunctions_cell_integral_0_0() : ufc::cell_integral()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~functionoperators_cell_integral_0_0()
+  virtual ~mathfunctions_cell_integral_0_0()
   {
     // Do nothing
   }
@@ -1235,64 +1235,30 @@ public:
     double detJ = J_00*J_11 - J_01*J_10;
     
     // Compute inverse of Jacobian
-    const double K_00 =  J_11 / detJ;
-    const double K_01 = -J_01 / detJ;
-    const double K_10 = -J_10 / detJ;
-    const double K_11 =  J_00 / detJ;
     
     // Set scale factor
     const double det = std::abs(detJ);
     
     // Array of quadrature weights.
-    static const double W9[9] = {0.05581442, 0.06367809, 0.01939638, 0.08930307, 0.10188494, 0.03103421, 0.05581442, 0.06367809, 0.01939638};
-    // Quadrature points on the UFC reference element: (0.10271765, 0.08858796), (0.06655407, 0.40946686), (0.02393113, 0.78765946), (0.45570602, 0.08858796), (0.29526657, 0.40946686), (0.10617027, 0.78765946), (0.80869439, 0.08858796), (0.52397907, 0.40946686), (0.18840941, 0.78765946)
+    static const double W4[4] = {0.15902069, 0.09097931, 0.15902069, 0.09097931};
+    // Quadrature points on the UFC reference element: (0.17855873, 0.15505103), (0.07503111, 0.64494897), (0.66639025, 0.15505103), (0.28001992, 0.64494897)
     
     // Value of basis functions at quadrature points.
-    static const double FE0[9][3] = \
-    {{0.80869439, 0.10271765, 0.08858796},
-    {0.52397907, 0.06655407, 0.40946686},
-    {0.18840941, 0.02393113, 0.78765946},
-    {0.45570602, 0.45570602, 0.08858796},
-    {0.29526657, 0.29526657, 0.40946686},
-    {0.10617027, 0.10617027, 0.78765946},
-    {0.10271765, 0.80869439, 0.08858796},
-    {0.06655407, 0.52397907, 0.40946686},
-    {0.02393113, 0.18840941, 0.78765946}};
-    
-    static const double FE0_D01[9][3] = \
-    {{-1.00000000, 0.00000000, 1.00000000},
-    {-1.00000000, 0.00000000, 1.00000000},
-    {-1.00000000, 0.00000000, 1.00000000},
-    {-1.00000000, 0.00000000, 1.00000000},
-    {-1.00000000, 0.00000000, 1.00000000},
-    {-1.00000000, 0.00000000, 1.00000000},
-    {-1.00000000, 0.00000000, 1.00000000},
-    {-1.00000000, 0.00000000, 1.00000000},
-    {-1.00000000, 0.00000000, 1.00000000}};
-    
-    static const double FE0_D10[9][3] = \
-    {{-1.00000000, 1.00000000, 0.00000000},
-    {-1.00000000, 1.00000000, 0.00000000},
-    {-1.00000000, 1.00000000, 0.00000000},
-    {-1.00000000, 1.00000000, 0.00000000},
-    {-1.00000000, 1.00000000, 0.00000000},
-    {-1.00000000, 1.00000000, 0.00000000},
-    {-1.00000000, 1.00000000, 0.00000000},
-    {-1.00000000, 1.00000000, 0.00000000},
-    {-1.00000000, 1.00000000, 0.00000000}};
+    static const double FE0[4][3] = \
+    {{0.66639025, 0.17855873, 0.15505103},
+    {0.28001992, 0.07503111, 0.64494897},
+    {0.17855873, 0.66639025, 0.15505103},
+    {0.07503111, 0.28001992, 0.64494897}};
     
     // Reset values in the element tensor.
-    for (unsigned int r = 0; r < 9; r++)
-    {
-      A[r] = 0.00000000;
-    }// end loop over 'r'
+    A[0] = 0.00000000;
     
     // Compute element tensor using UFL quadrature representation
     // Optimisations: ('eliminate zeros', False), ('ignore ones', False), ('ignore zero tables', False), ('optimisation', False), ('remove zero terms', False)
     
     // Loop quadrature points for integral.
-    // Number of operations to compute element tensor for following IP loop = 2133
-    for (unsigned int ip = 0; ip < 9; ip++)
+    // Number of operations to compute element tensor for following IP loop = 308
+    for (unsigned int ip = 0; ip < 4; ip++)
     {
       
       // Coefficient declarations.
@@ -1302,19 +1268,13 @@ public:
       // Total number of operations to compute function values = 12
       for (unsigned int r = 0; r < 3; r++)
       {
-        F0 += FE0[ip][r]*w[1][r];
-        F1 += FE0[ip][r]*w[0][r];
+        F0 += FE0[ip][r]*w[0][r];
+        F1 += FE0[ip][r]*w[1][r];
       }// end loop over 'r'
       
-      // Number of operations for primary indices: 225
-      for (unsigned int j = 0; j < 3; j++)
-      {
-        for (unsigned int k = 0; k < 3; k++)
-        {
-          // Number of operations to compute entry: 25
-          A[j*3 + k] += (FE0[ip][j]*FE0[ip][k]*std::sqrt(F1*F0)*F0 + ((((K_00*FE0_D10[ip][j] + K_10*FE0_D01[ip][j]))*((K_00*FE0_D10[ip][k] + K_10*FE0_D01[ip][k])) + ((K_01*FE0_D10[ip][j] + K_11*FE0_D01[ip][j]))*((K_01*FE0_D10[ip][k] + K_11*FE0_D01[ip][k]))))*std::sqrt(F0)*std::sqrt(1.00000000/(std::abs(1.00000000/(F1)))))*W9[ip]*det;
-        }// end loop over 'k'
-      }// end loop over 'j'
+      // Number of operations for primary indices: 65
+      // Number of operations to compute entry: 65
+      A[0] += (std::atan(F0/(F1)) + ((std::atan((F0 + (-1.00000000)*F1)) + (std::atan(F0) + ((std::asin(F0*F1) + (((((std::acos((F0 + (-1.00000000)*F1)) + (std::acos(F0) + (std::tan(F0/(F1)) + ((((std::sin(F0/(F1)) + ((std::sin((F0 + (-1.00000000)*F1)) + (std::sin(F0) + ((std::cos(F0*F1) + (std::cos((F0 + (-1.00000000)*F1)) + (((std::log(F0*F1) + (((std::exp(F0/(F1)) + ((((std::sqrt(F0/(F1)) + ((std::sqrt((F0 + (-1.00000000)*F1)) + std::sqrt(F0)) + std::sqrt(F0*F1))) + std::exp(F0)) + std::exp((F0 + (-1.00000000)*F1))) + std::exp(F0*F1))) + std::log(F0)) + std::log((F0 + (-1.00000000)*F1)))) + std::log(F0/(F1))) + std::cos(F0)))) + std::cos(F0/(F1))))) + std::sin(F0*F1))) + std::tan(F0)) + std::tan((F0 + (-1.00000000)*F1))) + std::tan(F0*F1))))) + std::acos(F0*F1)) + std::acos(F0/(F1))) + std::asin(F0)) + std::asin((F0 + (-1.00000000)*F1)))) + std::asin(F0/(F1))))) + std::atan(F0*F1)))*W4[ip]*det;
     }// end loop over 'ip'
   }
 
@@ -1335,18 +1295,18 @@ public:
 /// sequence of basis functions of Vj and w1, w2, ..., wn are given
 /// fixed functions (coefficients).
 
-class functionoperators_form_0: public ufc::form
+class mathfunctions_form_0: public ufc::form
 {
 public:
 
   /// Constructor
-  functionoperators_form_0() : ufc::form()
+  mathfunctions_form_0() : ufc::form()
   {
     // Do nothing
   }
 
   /// Destructor
-  virtual ~functionoperators_form_0()
+  virtual ~mathfunctions_form_0()
   {
     // Do nothing
   }
@@ -1354,13 +1314,13 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Sum(Product(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1), Product(Product(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1)), sqrt(Product(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1))))), Product(IndexSum(Product(Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Product(sqrt(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1)), sqrt(Division(IntValue(1, (), (), {}), Abs(Division(IntValue(1, (), (), {}), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0)))))))), Measure('cell', 0, None))])";
+    return "Form([Integral(Sum(atan(Division(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), Sum(atan(Product(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), Sum(atan(Sum(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Product(IntValue(-1, (), (), {}), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1)))), Sum(atan(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0)), Sum(asin(Division(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), Sum(asin(Product(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), Sum(asin(Sum(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Product(IntValue(-1, (), (), {}), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1)))), Sum(asin(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0)), Sum(acos(Division(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), Sum(acos(Product(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), Sum(acos(Sum(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Product(IntValue(-1, (), (), {}), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1)))), Sum(acos(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0)), Sum(Sum(Sum(Sum(Sum(sin(Division(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), Sum(sin(Product(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), Sum(sin(Sum(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Product(IntValue(-1, (), (), {}), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1)))), Sum(sin(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0)), Sum(cos(Division(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), Sum(cos(Product(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), Sum(cos(Sum(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Product(IntValue(-1, (), (), {}), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1)))), Sum(cos(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0)), Sum(ln(Division(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), Sum(ln(Product(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), Sum(ln(Sum(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Product(IntValue(-1, (), (), {}), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1)))), Sum(ln(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0)), Sum(exp(Division(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), Sum(exp(Product(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), Sum(exp(Sum(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Product(IntValue(-1, (), (), {}), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1)))), Sum(exp(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0)), Sum(sqrt(Division(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), Sum(sqrt(Product(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1))), Sum(sqrt(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0)), sqrt(Sum(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Product(IntValue(-1, (), (), {}), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1))))))))))))))))))))))), tan(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0))), tan(Sum(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Product(IntValue(-1, (), (), {}), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1))))), tan(Product(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1)))), tan(Division(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1), 1)))))))))))))))), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)
   virtual unsigned int rank() const
   {
-    return 2;
+    return 0;
   }
 
   /// Return the number of coefficients (n)
@@ -1394,22 +1354,12 @@ public:
     {
     case 0:
       {
-        return new functionoperators_finite_element_0();
+        return new mathfunctions_finite_element_0();
         break;
       }
     case 1:
       {
-        return new functionoperators_finite_element_0();
-        break;
-      }
-    case 2:
-      {
-        return new functionoperators_finite_element_0();
-        break;
-      }
-    case 3:
-      {
-        return new functionoperators_finite_element_0();
+        return new mathfunctions_finite_element_0();
         break;
       }
     }
@@ -1424,22 +1374,12 @@ public:
     {
     case 0:
       {
-        return new functionoperators_dof_map_0();
+        return new mathfunctions_dof_map_0();
         break;
       }
     case 1:
       {
-        return new functionoperators_dof_map_0();
-        break;
-      }
-    case 2:
-      {
-        return new functionoperators_dof_map_0();
-        break;
-      }
-    case 3:
-      {
-        return new functionoperators_dof_map_0();
+        return new mathfunctions_dof_map_0();
         break;
       }
     }
@@ -1454,7 +1394,7 @@ public:
     {
     case 0:
       {
-        return new functionoperators_cell_integral_0_0();
+        return new mathfunctions_cell_integral_0_0();
         break;
       }
     }
