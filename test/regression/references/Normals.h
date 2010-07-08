@@ -3294,6 +3294,8 @@ public:
     const double n0 = direction ? dx1 / det : -dx1 / det;
     const double n1 = direction ? -dx0 / det : dx0 / det;
     
+    // Cell Volume.
+    
     // Array of quadrature weights.
     static const double W1 = 1.00000000;
     // Quadrature points on the UFC reference element: (0.50000000)

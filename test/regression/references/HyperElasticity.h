@@ -6310,6 +6310,8 @@ public:
     // Set scale factor
     const double det = std::abs(detJ);
     
+    // Cell Volume.
+    
     // Array of quadrature weights.
     static const double W1 = 0.16666667;
     // Quadrature points on the UFC reference element: (0.25000000, 0.25000000, 0.25000000)
@@ -6459,6 +6461,8 @@ public:
     
     // Set scale factor
     const double det = std::abs(detJ);
+    
+    // Cell Volume.
     
     // Array of quadrature weights.
     static const double W8[8] = {0.03697986, 0.01602704, 0.02115701, 0.00916943, 0.03697986, 0.01602704, 0.02115701, 0.00916943};

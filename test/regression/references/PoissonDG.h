@@ -1925,6 +1925,8 @@ public:
     const double n0 = direction ? dx1 / det : -dx1 / det;
     const double n1 = direction ? -dx0 / det : dx0 / det;
     
+    // Cell Volume.
+    
     // Array of quadrature weights.
     static const double W2[2] = {0.50000000, 0.50000000};
     // Quadrature points on the UFC reference element: (0.21132487), (0.78867513)
@@ -2108,6 +2110,8 @@ public:
     const double n01 = direction ? -dx0 / det : dx0 / det;// Compute facet normals from the facet scale factor constants
     const double n10 = !direction ? dx1 / det : -dx1 / det;
     const double n11 = !direction ? -dx0 / det : dx0 / det;
+    
+    // Cell Volume.
     
     // Array of quadrature weights.
     static const double W2[2] = {0.50000000, 0.50000000};
