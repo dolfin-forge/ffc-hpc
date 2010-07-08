@@ -2927,6 +2927,9 @@ public:
     
     // Cell Volume.
     
+    // Compute circumradius, assuming triangle is embedded in 2D.
+    
+    
     // Array of quadrature weights.
     static const double W1 = 0.50000000;
     // Quadrature points on the UFC reference element: (0.33333333, 0.33333333)
@@ -3048,6 +3051,10 @@ public:
     const double n11 = !direction ? -dx0 / det : dx0 / det;
     
     // Cell Volume.
+    
+    // Compute circumradius, assuming triangle is embedded in 2D.
+    
+    
     
     // Array of quadrature weights.
     static const double W2[2] = {0.50000000, 0.50000000};
