@@ -6,7 +6,7 @@
 //   cache_dir:                      ''
 //   convert_exceptions_to_warnings: True
 //   cpp_optimize:                   False
-//   cpp_optimize_flags:             '-O3'
+//   cpp_optimize_flags:             '-O2'
 //   epsilon:                        1e-14
 //   form_postfix:                   True
 //   format:                         'ufc'
