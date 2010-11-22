@@ -6701,26 +6701,11 @@ public:
     const unsigned int v2 = face_vertices[facet][2];
     
     // Compute scale factor (area of face scaled by area of reference triangle)
-    const double a0 = (x[v0][1]*x[v1][2]
-                     + x[v0][2]*x[v2][1]
-                     + x[v1][1]*x[v2][2])
-                    - (x[v2][1]*x[v1][2]
-                     + x[v2][2]*x[v0][1]
-                     + x[v1][1]*x[v0][2]);
+    const double a0 = (x[v0][1]*x[v1][2] + x[v0][2]*x[v2][1] + x[v1][1]*x[v2][2]) - (x[v2][1]*x[v1][2] + x[v2][2]*x[v0][1] + x[v1][1]*x[v0][2]);
     
-    const double a1 = (x[v0][2]*x[v1][0]
-                     + x[v0][0]*x[v2][2]
-                     + x[v1][2]*x[v2][0])
-                    - (x[v2][2]*x[v1][0]
-                     + x[v2][0]*x[v0][2]
-                    + x[v1][2]*x[v0][0]);
+    const double a1 = (x[v0][2]*x[v1][0] + x[v0][0]*x[v2][2] + x[v1][2]*x[v2][0]) - (x[v2][2]*x[v1][0] + x[v2][0]*x[v0][2] + x[v1][2]*x[v0][0]);
     
-    const double a2 = (x[v0][0]*x[v1][1]
-                     + x[v0][1]*x[v2][0]
-                     + x[v1][0]*x[v2][1])
-                    - (x[v2][0]*x[v1][1]
-                     + x[v2][1]*x[v0][0]
-                     + x[v1][0]*x[v0][1]);
+    const double a2 = (x[v0][0]*x[v1][1] + x[v0][1]*x[v2][0] + x[v1][0]*x[v2][1]) - (x[v2][0]*x[v1][1] + x[v2][1]*x[v0][0] + x[v1][0]*x[v0][1]);
     
     const double det = std::sqrt(a0*a0 + a1*a1 + a2*a2);
     
