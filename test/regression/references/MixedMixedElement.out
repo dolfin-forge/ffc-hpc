@@ -2,9 +2,9 @@
 Testing form
 ------------
 0_num_coefficients = 0
-1_num_cell_integrals = 1
-2_num_exterior_facet_integrals = 0
-3_num_interior_facet_integrals = 0
+1_num_cell_domains = 1
+2_num_exterior_facet_domains = 0
+3_num_interior_facet_domains = 0
 
 Testing finite_element
 ----------------------
@@ -381,7 +381,7 @@ Testing finite_element
 356_interpolate_vertex_values = 0.3079230000000002 1.231692 0.4302869999999999 1.721147999999999 0.772821 3.091283999999998
 357_num_sub_elements = 0
 
-Testing dof_map
+Testing dofmap
 ---------------
 358_needs_mesh_entities_0 = 1
 359_needs_mesh_entities_1 = 1
@@ -431,9 +431,9 @@ Testing dof_map
 403_tabulate_coordinates_20 = 0.8385 0.5580000000000001
 404_tabulate_coordinates_21 = 0.7530000000000001 0.6645
 405_tabulate_coordinates_22 = 0.8594999999999999 0.6685000000000001
-406_num_sub_dof_maps = 2
+406_num_sub_dofmaps = 2
 
-Testing dof_map
+Testing dofmap
 ---------------
 407_needs_mesh_entities_0 = 1
 408_needs_mesh_entities_1 = 1
@@ -468,9 +468,9 @@ Testing dof_map
 437_tabulate_coordinates_5 = 0.774 0.775
 438_tabulate_coordinates_6 = 0.9450000000000001 0.5620000000000001
 439_tabulate_coordinates_7 = 0.732 0.554
-440_num_sub_dof_maps = 2
+440_num_sub_dofmaps = 2
 
-Testing dof_map
+Testing dofmap
 ---------------
 441_needs_mesh_entities_0 = 0
 442_needs_mesh_entities_1 = 0
@@ -499,9 +499,9 @@ Testing dof_map
 465_tabulate_entity_dofs_2_0 = 0 1
 466_tabulate_coordinates_0 = 0.8169999918299999 0.63033332703
 467_tabulate_coordinates_1 = 0.8169999918299999 0.63033332703
-468_num_sub_dof_maps = 2
+468_num_sub_dofmaps = 2
 
-Testing dof_map
+Testing dofmap
 ---------------
 469_needs_mesh_entities_0 = 0
 470_needs_mesh_entities_1 = 0
@@ -529,9 +529,9 @@ Testing dof_map
 492_tabulate_entity_dofs_1_2 =
 493_tabulate_entity_dofs_2_0 = 0
 494_tabulate_coordinates_0 = 0.8169999918299999 0.63033332703
-495_num_sub_dof_maps = 0
+495_num_sub_dofmaps = 0
 
-Testing dof_map
+Testing dofmap
 ---------------
 496_needs_mesh_entities_0 = 0
 497_needs_mesh_entities_1 = 0
@@ -559,9 +559,9 @@ Testing dof_map
 519_tabulate_entity_dofs_1_2 =
 520_tabulate_entity_dofs_2_0 = 0
 521_tabulate_coordinates_0 = 0.8169999918299999 0.63033332703
-522_num_sub_dof_maps = 0
+522_num_sub_dofmaps = 0
 
-Testing dof_map
+Testing dofmap
 ---------------
 523_needs_mesh_entities_0 = 1
 524_needs_mesh_entities_1 = 1
@@ -594,9 +594,9 @@ Testing dof_map
 551_tabulate_coordinates_3 = 0.774 0.775
 552_tabulate_coordinates_4 = 0.9450000000000001 0.5620000000000001
 553_tabulate_coordinates_5 = 0.732 0.554
-554_num_sub_dof_maps = 0
+554_num_sub_dofmaps = 0
 
-Testing dof_map
+Testing dofmap
 ---------------
 555_needs_mesh_entities_0 = 0
 556_needs_mesh_entities_1 = 1
@@ -638,7 +638,7 @@ Testing dof_map
 592_tabulate_coordinates_12 = 0.8385 0.5580000000000001
 593_tabulate_coordinates_13 = 0.7530000000000001 0.6645
 594_tabulate_coordinates_14 = 0.8594999999999999 0.6685000000000001
-595_num_sub_dof_maps = 0
+595_num_sub_dofmaps = 0
 
 Testing cell_integral
 ---------------------

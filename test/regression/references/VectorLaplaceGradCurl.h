@@ -59,6 +59,18 @@ public:
     return ufc::tetrahedron;
   }
 
+  /// Return the topological dimension of the cell shape
+  virtual unsigned int topological_dimension() const
+  {
+    return 3;
+  }
+
+  /// Return the geometric dimension of the cell shape
+  virtual unsigned int geometric_dimension() const
+  {
+    return 3;
+  }
+
   /// Return the dimension of the finite element function space
   virtual unsigned int space_dimension() const
   {
@@ -4132,6 +4144,22 @@ public:
     vertex_values[3] = dof_values[3];
   }
 
+  /// Map coordinate xhat from reference cell to coordinate x in cell
+  virtual void map_from_reference_cell(double* x,
+                                       const double* xhat,
+                                       const ufc::cell& c)
+  {
+    std::cerr << "*** FFC warning: " << "map_from_reference_cell not yet implemented (introduced in UFC 2.0)." << std::endl;
+  }
+
+  /// Map from coordinate x in cell to coordinate xhat in reference cell
+  virtual void map_to_reference_cell(double* xhat,
+                                     const double* x,
+                                     const ufc::cell& c)
+  {
+    std::cerr << "*** FFC warning: " << "map_to_reference_cell not yet implemented (introduced in UFC 2.0)." << std::endl;
+  }
+
   /// Return the number of sub elements (for a mixed element)
   virtual unsigned int num_sub_elements() const
   {
@@ -4142,6 +4170,12 @@ public:
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
     return 0;
+  }
+
+  /// Create a new class instance
+  virtual ufc::finite_element* create() const
+  {
+    return new vectorlaplacegradcurl_finite_element_0();
   }
 
 };
@@ -4174,6 +4208,18 @@ public:
   virtual ufc::shape cell_shape() const
   {
     return ufc::tetrahedron;
+  }
+
+  /// Return the topological dimension of the cell shape
+  virtual unsigned int topological_dimension() const
+  {
+    return 3;
+  }
+
+  /// Return the geometric dimension of the cell shape
+  virtual unsigned int geometric_dimension() const
+  {
+    return 3;
   }
 
   /// Return the dimension of the finite element function space
@@ -15833,6 +15879,22 @@ public:
     vertex_values[11] = dof_values[23];
   }
 
+  /// Map coordinate xhat from reference cell to coordinate x in cell
+  virtual void map_from_reference_cell(double* x,
+                                       const double* xhat,
+                                       const ufc::cell& c)
+  {
+    std::cerr << "*** FFC warning: " << "map_from_reference_cell not yet implemented (introduced in UFC 2.0)." << std::endl;
+  }
+
+  /// Map from coordinate x in cell to coordinate xhat in reference cell
+  virtual void map_to_reference_cell(double* xhat,
+                                     const double* x,
+                                     const ufc::cell& c)
+  {
+    std::cerr << "*** FFC warning: " << "map_to_reference_cell not yet implemented (introduced in UFC 2.0)." << std::endl;
+  }
+
   /// Return the number of sub elements (for a mixed element)
   virtual unsigned int num_sub_elements() const
   {
@@ -15862,6 +15924,12 @@ public:
     }
     
     return 0;
+  }
+
+  /// Create a new class instance
+  virtual ufc::finite_element* create() const
+  {
+    return new vectorlaplacegradcurl_finite_element_1();
   }
 
 };
@@ -15894,6 +15962,18 @@ public:
   virtual ufc::shape cell_shape() const
   {
     return ufc::tetrahedron;
+  }
+
+  /// Return the topological dimension of the cell shape
+  virtual unsigned int topological_dimension() const
+  {
+    return 3;
+  }
+
+  /// Return the geometric dimension of the cell shape
+  virtual unsigned int geometric_dimension() const
+  {
+    return 3;
   }
 
   /// Return the dimension of the finite element function space
@@ -17229,6 +17309,22 @@ public:
     vertex_values[3] = dof_values[3];
   }
 
+  /// Map coordinate xhat from reference cell to coordinate x in cell
+  virtual void map_from_reference_cell(double* x,
+                                       const double* xhat,
+                                       const ufc::cell& c)
+  {
+    std::cerr << "*** FFC warning: " << "map_from_reference_cell not yet implemented (introduced in UFC 2.0)." << std::endl;
+  }
+
+  /// Map from coordinate x in cell to coordinate xhat in reference cell
+  virtual void map_to_reference_cell(double* xhat,
+                                     const double* x,
+                                     const ufc::cell& c)
+  {
+    std::cerr << "*** FFC warning: " << "map_to_reference_cell not yet implemented (introduced in UFC 2.0)." << std::endl;
+  }
+
   /// Return the number of sub elements (for a mixed element)
   virtual unsigned int num_sub_elements() const
   {
@@ -17239,6 +17335,12 @@ public:
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
     return 0;
+  }
+
+  /// Create a new class instance
+  virtual ufc::finite_element* create() const
+  {
+    return new vectorlaplacegradcurl_finite_element_2();
   }
 
 };
@@ -17271,6 +17373,18 @@ public:
   virtual ufc::shape cell_shape() const
   {
     return ufc::tetrahedron;
+  }
+
+  /// Return the topological dimension of the cell shape
+  virtual unsigned int topological_dimension() const
+  {
+    return 3;
+  }
+
+  /// Return the geometric dimension of the cell shape
+  virtual unsigned int geometric_dimension() const
+  {
+    return 3;
   }
 
   /// Return the dimension of the finite element function space
@@ -19435,6 +19549,22 @@ public:
     vertex_values[11] = dof_values[0]*(K_12*(-1.0)) + dof_values[1]*(K_02*(-1.0)) + dof_values[3]*(K_02 + K_12 + K_22);
   }
 
+  /// Map coordinate xhat from reference cell to coordinate x in cell
+  virtual void map_from_reference_cell(double* x,
+                                       const double* xhat,
+                                       const ufc::cell& c)
+  {
+    std::cerr << "*** FFC warning: " << "map_from_reference_cell not yet implemented (introduced in UFC 2.0)." << std::endl;
+  }
+
+  /// Map from coordinate x in cell to coordinate xhat in reference cell
+  virtual void map_to_reference_cell(double* xhat,
+                                     const double* x,
+                                     const ufc::cell& c)
+  {
+    std::cerr << "*** FFC warning: " << "map_to_reference_cell not yet implemented (introduced in UFC 2.0)." << std::endl;
+  }
+
   /// Return the number of sub elements (for a mixed element)
   virtual unsigned int num_sub_elements() const
   {
@@ -19445,6 +19575,12 @@ public:
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
     return 0;
+  }
+
+  /// Create a new class instance
+  virtual ufc::finite_element* create() const
+  {
+    return new vectorlaplacegradcurl_finite_element_3();
   }
 
 };
@@ -19477,6 +19613,18 @@ public:
   virtual ufc::shape cell_shape() const
   {
     return ufc::tetrahedron;
+  }
+
+  /// Return the topological dimension of the cell shape
+  virtual unsigned int topological_dimension() const
+  {
+    return 3;
+  }
+
+  /// Return the geometric dimension of the cell shape
+  virtual unsigned int geometric_dimension() const
+  {
+    return 3;
   }
 
   /// Return the dimension of the finite element function space
@@ -22687,6 +22835,22 @@ public:
     vertex_values[15] = dof_values[4]*(K_12*(-1.0)) + dof_values[5]*(K_02*(-1.0)) + dof_values[7]*(K_02 + K_12 + K_22);
   }
 
+  /// Map coordinate xhat from reference cell to coordinate x in cell
+  virtual void map_from_reference_cell(double* x,
+                                       const double* xhat,
+                                       const ufc::cell& c)
+  {
+    std::cerr << "*** FFC warning: " << "map_from_reference_cell not yet implemented (introduced in UFC 2.0)." << std::endl;
+  }
+
+  /// Map from coordinate x in cell to coordinate xhat in reference cell
+  virtual void map_to_reference_cell(double* xhat,
+                                     const double* x,
+                                     const ufc::cell& c)
+  {
+    std::cerr << "*** FFC warning: " << "map_to_reference_cell not yet implemented (introduced in UFC 2.0)." << std::endl;
+  }
+
   /// Return the number of sub elements (for a mixed element)
   virtual unsigned int num_sub_elements() const
   {
@@ -22713,12 +22877,18 @@ public:
     return 0;
   }
 
+  /// Create a new class instance
+  virtual ufc::finite_element* create() const
+  {
+    return new vectorlaplacegradcurl_finite_element_4();
+  }
+
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class vectorlaplacegradcurl_dof_map_0: public ufc::dof_map
+class vectorlaplacegradcurl_dofmap_0: public ufc::dofmap
 {
 private:
 
@@ -22726,13 +22896,13 @@ private:
 public:
 
   /// Constructor
-  vectorlaplacegradcurl_dof_map_0() : ufc::dof_map()
+  vectorlaplacegradcurl_dofmap_0() : ufc::dofmap()
   {
     _global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~vectorlaplacegradcurl_dof_map_0()
+  virtual ~vectorlaplacegradcurl_dofmap_0()
   {
     // Do nothing
   }
@@ -22793,6 +22963,18 @@ public:
     // Do nothing
   }
 
+  /// Return the topological dimension of the associated cell shape
+  virtual unsigned int topological_dimension() const
+  {
+    return 3;
+  }
+
+  /// Return the geometric dimension of the associated cell shape
+  virtual unsigned int geometric_dimension() const
+  {
+    return 3;
+  }
+
   /// Return the dimension of the global finite element function space
   virtual unsigned int global_dimension() const
   {
@@ -22809,12 +22991,6 @@ public:
   virtual unsigned int max_local_dimension() const
   {
     return 10;
-  }
-
-  // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const
-  {
-    return 3;
   }
 
   /// Return the number of dofs on each cell facet
@@ -23063,15 +23239,21 @@ public:
   }
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const
+  virtual unsigned int num_sub_dofmaps() const
   {
     return 0;
   }
 
-  /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
+  /// Create a new dofmap for sub dof map i (for a mixed element)
+  virtual ufc::dofmap* create_sub_dofmap(unsigned int i) const
   {
     return 0;
+  }
+
+  /// Create a new class instance
+  virtual ufc::dofmap* create() const
+  {
+    return new vectorlaplacegradcurl_dofmap_0();
   }
 
 };
@@ -23079,7 +23261,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class vectorlaplacegradcurl_dof_map_1: public ufc::dof_map
+class vectorlaplacegradcurl_dofmap_1: public ufc::dofmap
 {
 private:
 
@@ -23087,13 +23269,13 @@ private:
 public:
 
   /// Constructor
-  vectorlaplacegradcurl_dof_map_1() : ufc::dof_map()
+  vectorlaplacegradcurl_dofmap_1() : ufc::dofmap()
   {
     _global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~vectorlaplacegradcurl_dof_map_1()
+  virtual ~vectorlaplacegradcurl_dofmap_1()
   {
     // Do nothing
   }
@@ -23154,6 +23336,18 @@ public:
     // Do nothing
   }
 
+  /// Return the topological dimension of the associated cell shape
+  virtual unsigned int topological_dimension() const
+  {
+    return 3;
+  }
+
+  /// Return the geometric dimension of the associated cell shape
+  virtual unsigned int geometric_dimension() const
+  {
+    return 3;
+  }
+
   /// Return the dimension of the global finite element function space
   virtual unsigned int global_dimension() const
   {
@@ -23170,12 +23364,6 @@ public:
   virtual unsigned int max_local_dimension() const
   {
     return 30;
-  }
-
-  // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const
-  {
-    return 3;
   }
 
   /// Return the number of dofs on each cell facet
@@ -23576,29 +23764,29 @@ public:
   }
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const
+  virtual unsigned int num_sub_dofmaps() const
   {
     return 3;
   }
 
-  /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
+  /// Create a new dofmap for sub dof map i (for a mixed element)
+  virtual ufc::dofmap* create_sub_dofmap(unsigned int i) const
   {
     switch (i)
     {
     case 0:
       {
-        return new vectorlaplacegradcurl_dof_map_0();
+        return new vectorlaplacegradcurl_dofmap_0();
         break;
       }
     case 1:
       {
-        return new vectorlaplacegradcurl_dof_map_0();
+        return new vectorlaplacegradcurl_dofmap_0();
         break;
       }
     case 2:
       {
-        return new vectorlaplacegradcurl_dof_map_0();
+        return new vectorlaplacegradcurl_dofmap_0();
         break;
       }
     }
@@ -23606,12 +23794,18 @@ public:
     return 0;
   }
 
+  /// Create a new class instance
+  virtual ufc::dofmap* create() const
+  {
+    return new vectorlaplacegradcurl_dofmap_1();
+  }
+
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class vectorlaplacegradcurl_dof_map_2: public ufc::dof_map
+class vectorlaplacegradcurl_dofmap_2: public ufc::dofmap
 {
 private:
 
@@ -23619,13 +23813,13 @@ private:
 public:
 
   /// Constructor
-  vectorlaplacegradcurl_dof_map_2() : ufc::dof_map()
+  vectorlaplacegradcurl_dofmap_2() : ufc::dofmap()
   {
     _global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~vectorlaplacegradcurl_dof_map_2()
+  virtual ~vectorlaplacegradcurl_dofmap_2()
   {
     // Do nothing
   }
@@ -23686,6 +23880,18 @@ public:
     // Do nothing
   }
 
+  /// Return the topological dimension of the associated cell shape
+  virtual unsigned int topological_dimension() const
+  {
+    return 3;
+  }
+
+  /// Return the geometric dimension of the associated cell shape
+  virtual unsigned int geometric_dimension() const
+  {
+    return 3;
+  }
+
   /// Return the dimension of the global finite element function space
   virtual unsigned int global_dimension() const
   {
@@ -23702,12 +23908,6 @@ public:
   virtual unsigned int max_local_dimension() const
   {
     return 4;
-  }
-
-  // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const
-  {
-    return 3;
   }
 
   /// Return the number of dofs on each cell facet
@@ -23879,15 +24079,21 @@ public:
   }
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const
+  virtual unsigned int num_sub_dofmaps() const
   {
     return 0;
   }
 
-  /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
+  /// Create a new dofmap for sub dof map i (for a mixed element)
+  virtual ufc::dofmap* create_sub_dofmap(unsigned int i) const
   {
     return 0;
+  }
+
+  /// Create a new class instance
+  virtual ufc::dofmap* create() const
+  {
+    return new vectorlaplacegradcurl_dofmap_2();
   }
 
 };
@@ -23895,7 +24101,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class vectorlaplacegradcurl_dof_map_3: public ufc::dof_map
+class vectorlaplacegradcurl_dofmap_3: public ufc::dofmap
 {
 private:
 
@@ -23903,13 +24109,13 @@ private:
 public:
 
   /// Constructor
-  vectorlaplacegradcurl_dof_map_3() : ufc::dof_map()
+  vectorlaplacegradcurl_dofmap_3() : ufc::dofmap()
   {
     _global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~vectorlaplacegradcurl_dof_map_3()
+  virtual ~vectorlaplacegradcurl_dofmap_3()
   {
     // Do nothing
   }
@@ -23970,6 +24176,18 @@ public:
     // Do nothing
   }
 
+  /// Return the topological dimension of the associated cell shape
+  virtual unsigned int topological_dimension() const
+  {
+    return 3;
+  }
+
+  /// Return the geometric dimension of the associated cell shape
+  virtual unsigned int geometric_dimension() const
+  {
+    return 3;
+  }
+
   /// Return the dimension of the global finite element function space
   virtual unsigned int global_dimension() const
   {
@@ -23986,12 +24204,6 @@ public:
   virtual unsigned int max_local_dimension() const
   {
     return 6;
-  }
-
-  // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const
-  {
-    return 3;
   }
 
   /// Return the number of dofs on each cell facet
@@ -24181,15 +24393,21 @@ public:
   }
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const
+  virtual unsigned int num_sub_dofmaps() const
   {
     return 0;
   }
 
-  /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
+  /// Create a new dofmap for sub dof map i (for a mixed element)
+  virtual ufc::dofmap* create_sub_dofmap(unsigned int i) const
   {
     return 0;
+  }
+
+  /// Create a new class instance
+  virtual ufc::dofmap* create() const
+  {
+    return new vectorlaplacegradcurl_dofmap_3();
   }
 
 };
@@ -24197,7 +24415,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class vectorlaplacegradcurl_dof_map_4: public ufc::dof_map
+class vectorlaplacegradcurl_dofmap_4: public ufc::dofmap
 {
 private:
 
@@ -24205,13 +24423,13 @@ private:
 public:
 
   /// Constructor
-  vectorlaplacegradcurl_dof_map_4() : ufc::dof_map()
+  vectorlaplacegradcurl_dofmap_4() : ufc::dofmap()
   {
     _global_dimension = 0;
   }
 
   /// Destructor
-  virtual ~vectorlaplacegradcurl_dof_map_4()
+  virtual ~vectorlaplacegradcurl_dofmap_4()
   {
     // Do nothing
   }
@@ -24272,6 +24490,18 @@ public:
     // Do nothing
   }
 
+  /// Return the topological dimension of the associated cell shape
+  virtual unsigned int topological_dimension() const
+  {
+    return 3;
+  }
+
+  /// Return the geometric dimension of the associated cell shape
+  virtual unsigned int geometric_dimension() const
+  {
+    return 3;
+  }
+
   /// Return the dimension of the global finite element function space
   virtual unsigned int global_dimension() const
   {
@@ -24288,12 +24518,6 @@ public:
   virtual unsigned int max_local_dimension() const
   {
     return 10;
-  }
-
-  // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const
-  {
-    return 3;
   }
 
   /// Return the number of dofs on each cell facet
@@ -24542,29 +24766,35 @@ public:
   }
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const
+  virtual unsigned int num_sub_dofmaps() const
   {
     return 2;
   }
 
-  /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
+  /// Create a new dofmap for sub dof map i (for a mixed element)
+  virtual ufc::dofmap* create_sub_dofmap(unsigned int i) const
   {
     switch (i)
     {
     case 0:
       {
-        return new vectorlaplacegradcurl_dof_map_2();
+        return new vectorlaplacegradcurl_dofmap_2();
         break;
       }
     case 1:
       {
-        return new vectorlaplacegradcurl_dof_map_3();
+        return new vectorlaplacegradcurl_dofmap_3();
         break;
       }
     }
     
     return 0;
+  }
+
+  /// Create a new class instance
+  virtual ufc::dofmap* create() const
+  {
+    return new vectorlaplacegradcurl_dofmap_4();
   }
 
 };
@@ -24812,6 +25042,18 @@ public:
     }// end loop over 'ip'
   }
 
+  /// Tabulate the tensor for the contribution from a local cell
+  /// using the specified reference cell quadrature points/weights
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c,
+                               unsigned int num_quadrature_points,
+                               const double * const * quadrature_points,
+                               const double* quadrature_weights) const
+  {
+    std::cerr << "*** FFC warning: " << "Quadrature version of tabulate_tensor not yet implemented (introduced in UFC 2.0)." << std::endl;
+  }
+
 };
 
 /// This class defines the interface for the tabulation of the cell
@@ -24991,6 +25233,18 @@ public:
     A[9] = -0.00277778*G0_0_20 - 0.00277778*G0_0_21 - 0.00555556*G0_0_22 - 0.00555556*G0_0_23 + 0.01111111*G0_0_24 + 0.01666667*G0_0_25 + 0.01666667*G0_0_26 + 0.01666667*G0_0_27 + 0.01666667*G0_0_28 + 0.02222222*G0_0_29 - 0.00277778*G0_1_20 - 0.00277778*G0_1_22 - 0.00277778*G0_1_23 + 0.00555556*G0_1_24 + 0.01111111*G0_1_25 + 0.01111111*G0_1_26 + 0.00555556*G0_1_27 + 0.00555556*G0_1_28 + 0.01111111*G0_1_29 - 0.00277778*G0_2_20 - 0.00277778*G0_2_22 - 0.00277778*G0_2_23 + 0.00555556*G0_2_24 + 0.01111111*G0_2_25 + 0.01111111*G0_2_26 + 0.00555556*G0_2_27 + 0.00555556*G0_2_28 + 0.01111111*G0_2_29 - 0.00277778*G1_0_0 - 0.00277778*G1_0_1 - 0.00555556*G1_0_2 - 0.00555556*G1_0_3 + 0.01111111*G1_0_4 + 0.01666667*G1_0_5 + 0.01666667*G1_0_6 + 0.01666667*G1_0_7 + 0.01666667*G1_0_8 + 0.02222222*G1_0_9 - 0.00277778*G1_1_0 - 0.00277778*G1_1_2 - 0.00277778*G1_1_3 + 0.00555556*G1_1_4 + 0.01111111*G1_1_5 + 0.01111111*G1_1_6 + 0.00555556*G1_1_7 + 0.00555556*G1_1_8 + 0.01111111*G1_1_9 - 0.00277778*G1_2_0 - 0.00277778*G1_2_2 - 0.00277778*G1_2_3 + 0.00555556*G1_2_4 + 0.01111111*G1_2_5 + 0.01111111*G1_2_6 + 0.00555556*G1_2_7 + 0.00555556*G1_2_8 + 0.01111111*G1_2_9 - 0.00277778*G2_0_10 - 0.00277778*G2_0_11 - 0.00555556*G2_0_12 - 0.00555556*G2_0_13 + 0.01111111*G2_0_14 + 0.01666667*G2_0_15 + 0.01666667*G2_0_16 + 0.01666667*G2_0_17 + 0.01666667*G2_0_18 + 0.02222222*G2_0_19 - 0.00277778*G2_1_10 - 0.00277778*G2_1_12 - 0.00277778*G2_1_13 + 0.00555556*G2_1_14 + 0.01111111*G2_1_15 + 0.01111111*G2_1_16 + 0.00555556*G2_1_17 + 0.00555556*G2_1_18 + 0.01111111*G2_1_19 - 0.00277778*G2_2_10 - 0.00277778*G2_2_12 - 0.00277778*G2_2_13 + 0.00555556*G2_2_14 + 0.01111111*G2_2_15 + 0.01111111*G2_2_16 + 0.00555556*G2_2_17 + 0.00555556*G2_2_18 + 0.01111111*G2_2_19;
   }
 
+  /// Tabulate the tensor for the contribution from a local cell
+  /// using the specified reference cell quadrature points/weights
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c,
+                               unsigned int num_quadrature_points,
+                               const double * const * quadrature_points,
+                               const double* quadrature_weights) const
+  {
+    std::cerr << "*** FFC warning: " << "Quadrature version of tabulate_tensor not available when using the FFC tensor representation." << std::endl;
+  }
+
 };
 
 /// This class defines the interface for the assembly of the global
@@ -25042,20 +25296,20 @@ public:
     return 0;
   }
 
-  /// Return the number of cell integrals
-  virtual unsigned int num_cell_integrals() const
+  /// Return the number of cell domains
+  virtual unsigned int num_cell_domains() const
   {
     return 1;
   }
 
-  /// Return the number of exterior facet integrals
-  virtual unsigned int num_exterior_facet_integrals() const
+  /// Return the number of exterior facet domains
+  virtual unsigned int num_exterior_facet_domains() const
   {
     return 0;
   }
 
-  /// Return the number of interior facet integrals
-  virtual unsigned int num_interior_facet_integrals() const
+  /// Return the number of interior facet domains
+  virtual unsigned int num_interior_facet_domains() const
   {
     return 0;
   }
@@ -25080,19 +25334,19 @@ public:
     return 0;
   }
 
-  /// Create a new dof map for argument function i
-  virtual ufc::dof_map* create_dof_map(unsigned int i) const
+  /// Create a new dofmap for argument function i
+  virtual ufc::dofmap* create_dofmap(unsigned int i) const
   {
     switch (i)
     {
     case 0:
       {
-        return new vectorlaplacegradcurl_dof_map_4();
+        return new vectorlaplacegradcurl_dofmap_4();
         break;
       }
     case 1:
       {
-        return new vectorlaplacegradcurl_dof_map_4();
+        return new vectorlaplacegradcurl_dofmap_4();
         break;
       }
     }
@@ -25178,20 +25432,20 @@ public:
     return 1;
   }
 
-  /// Return the number of cell integrals
-  virtual unsigned int num_cell_integrals() const
+  /// Return the number of cell domains
+  virtual unsigned int num_cell_domains() const
   {
     return 1;
   }
 
-  /// Return the number of exterior facet integrals
-  virtual unsigned int num_exterior_facet_integrals() const
+  /// Return the number of exterior facet domains
+  virtual unsigned int num_exterior_facet_domains() const
   {
     return 0;
   }
 
-  /// Return the number of interior facet integrals
-  virtual unsigned int num_interior_facet_integrals() const
+  /// Return the number of interior facet domains
+  virtual unsigned int num_interior_facet_domains() const
   {
     return 0;
   }
@@ -25216,19 +25470,19 @@ public:
     return 0;
   }
 
-  /// Create a new dof map for argument function i
-  virtual ufc::dof_map* create_dof_map(unsigned int i) const
+  /// Create a new dofmap for argument function i
+  virtual ufc::dofmap* create_dofmap(unsigned int i) const
   {
     switch (i)
     {
     case 0:
       {
-        return new vectorlaplacegradcurl_dof_map_4();
+        return new vectorlaplacegradcurl_dofmap_4();
         break;
       }
     case 1:
       {
-        return new vectorlaplacegradcurl_dof_map_1();
+        return new vectorlaplacegradcurl_dofmap_1();
         break;
       }
     }
