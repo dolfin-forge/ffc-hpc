@@ -5473,7 +5473,7 @@ public:
     // Do nothing
   }
 
-  /// Return a string identifying the dof map
+  /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
     return "FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('tetrahedron', 1, Space(3)), 0)";
@@ -5509,21 +5509,21 @@ public:
     return false;
   }
 
-  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  /// Initialize dofmap for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m)
   {
     _global_dimension = m.num_entities[3];
     return false;
   }
 
-  /// Initialize dof map for given cell
+  /// Initialize dofmap for given cell
   virtual void init_cell(const ufc::mesh& m,
                          const ufc::cell& c)
   {
     // Do nothing
   }
 
-  /// Finish initialization of dof map for cells
+  /// Finish initialization of dofmap for cells
   virtual void init_cell_finalize()
   {
     // Do nothing
@@ -5684,13 +5684,13 @@ public:
     coordinates[0][2] = 0.25000000*x[0][2] + 0.25000000*x[1][2] + 0.25000000*x[2][2] + 0.25000000*x[3][2];
   }
 
-  /// Return the number of sub dof maps (for a mixed element)
+  /// Return the number of sub dofmaps (for a mixed element)
   virtual unsigned int num_sub_dofmaps() const
   {
     return 0;
   }
 
-  /// Create a new dofmap for sub dof map i (for a mixed element)
+  /// Create a new dofmap for sub dofmap i (for a mixed element)
   virtual ufc::dofmap* create_sub_dofmap(unsigned int i) const
   {
     return 0;
@@ -5726,7 +5726,7 @@ public:
     // Do nothing
   }
 
-  /// Return a string identifying the dof map
+  /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
     return "FFC dofmap for FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1)";
@@ -5762,21 +5762,21 @@ public:
     return false;
   }
 
-  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  /// Initialize dofmap for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m)
   {
     _global_dimension = m.num_entities[0];
     return false;
   }
 
-  /// Initialize dof map for given cell
+  /// Initialize dofmap for given cell
   virtual void init_cell(const ufc::mesh& m,
                          const ufc::cell& c)
   {
     // Do nothing
   }
 
-  /// Finish initialization of dof map for cells
+  /// Finish initialization of dofmap for cells
   virtual void init_cell_finalize()
   {
     // Do nothing
@@ -5980,13 +5980,13 @@ public:
     coordinates[3][2] = x[3][2];
   }
 
-  /// Return the number of sub dof maps (for a mixed element)
+  /// Return the number of sub dofmaps (for a mixed element)
   virtual unsigned int num_sub_dofmaps() const
   {
     return 0;
   }
 
-  /// Create a new dofmap for sub dof map i (for a mixed element)
+  /// Create a new dofmap for sub dofmap i (for a mixed element)
   virtual ufc::dofmap* create_sub_dofmap(unsigned int i) const
   {
     return 0;
@@ -6022,7 +6022,7 @@ public:
     // Do nothing
   }
 
-  /// Return a string identifying the dof map
+  /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
     return "FFC dofmap for VectorElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, 3)";
@@ -6058,21 +6058,21 @@ public:
     return false;
   }
 
-  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  /// Initialize dofmap for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m)
   {
     _global_dimension = 3.00000000*m.num_entities[0];
     return false;
   }
 
-  /// Initialize dof map for given cell
+  /// Initialize dofmap for given cell
   virtual void init_cell(const ufc::mesh& m,
                          const ufc::cell& c)
   {
     // Do nothing
   }
 
-  /// Finish initialization of dof map for cells
+  /// Finish initialization of dofmap for cells
   virtual void init_cell_finalize()
   {
     // Do nothing
@@ -6344,13 +6344,13 @@ public:
     coordinates[11][2] = x[3][2];
   }
 
-  /// Return the number of sub dof maps (for a mixed element)
+  /// Return the number of sub dofmaps (for a mixed element)
   virtual unsigned int num_sub_dofmaps() const
   {
     return 3;
   }
 
-  /// Create a new dofmap for sub dof map i (for a mixed element)
+  /// Create a new dofmap for sub dofmap i (for a mixed element)
   virtual ufc::dofmap* create_sub_dofmap(unsigned int i) const
   {
     switch (i)
