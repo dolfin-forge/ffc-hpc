@@ -3446,7 +3446,7 @@ public:
         for (unsigned int k = 0; k < 6; k++)
         {
           // Number of operations to compute entry: 42
-          A[j*6 + k] += (((FE0[ip][k]*((((K_00*FE0_D10[ip][j] + K_10*FE0_D01[ip][j]))*2.00000000)*F0))*((K_00*F1 + K_10*F2)) + (FE0[ip][k]*((((K_01*FE0_D10[ip][j] + K_11*FE0_D01[ip][j]))*2.00000000)*F0))*((K_01*F1 + K_11*F2))) + ((((K_01*FE0_D10[ip][j] + K_11*FE0_D01[ip][j]))*w[1][ip])*((K_01*FE0_D10[ip][k] + K_11*FE0_D01[ip][k])) + (((K_00*FE0_D10[ip][j] + K_10*FE0_D01[ip][j]))*w[1][ip])*((K_00*FE0_D10[ip][k] + K_10*FE0_D01[ip][k]))))*W4[ip]*det;
+          A[j*6 + k] += (((((K_01*FE0_D10[ip][k] + K_11*FE0_D01[ip][k]))*w[1][ip])*((K_01*FE0_D10[ip][j] + K_11*FE0_D01[ip][j])) + (((K_00*FE0_D10[ip][k] + K_10*FE0_D01[ip][k]))*w[1][ip])*((K_00*FE0_D10[ip][j] + K_10*FE0_D01[ip][j]))) + ((FE0[ip][k]*(2.00000000*F0*((K_01*F1 + K_11*F2))))*((K_01*FE0_D10[ip][j] + K_11*FE0_D01[ip][j])) + (FE0[ip][k]*(2.00000000*F0*((K_00*F1 + K_10*F2))))*((K_00*FE0_D10[ip][j] + K_10*FE0_D01[ip][j]))))*W4[ip]*det;
         }// end loop over 'k'
       }// end loop over 'j'
     }// end loop over 'ip'
@@ -3620,7 +3620,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Sum(IndexSum(Product(Product(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), Product(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), Product(IntValue(2, (), (), {}), SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(0),), {Index(0): 2}))))), SpatialDerivative(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(0),), {Index(0): 2}))), MultiIndex((Index(0),), {Index(0): 2})), IndexSum(Product(Product(Coefficient(FiniteElement('Quadrature', Cell('triangle', 1, Space(2)), 3), 1), SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(0),), {Index(0): 2}))), SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(0),), {Index(0): 2}))), MultiIndex((Index(0),), {Index(0): 2}))), Measure('cell', 0, None))])";
+    return "Form([Integral(Sum(IndexSum(Product(Product(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), Product(Product(IntValue(2, (), (), {}), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0)), SpatialDerivative(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(0),), {Index(0): 2})))), SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(0),), {Index(0): 2}))), MultiIndex((Index(0),), {Index(0): 2})), IndexSum(Product(Product(Coefficient(FiniteElement('Quadrature', Cell('triangle', 1, Space(2)), 3), 1), SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(0),), {Index(0): 2}))), SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(0),), {Index(0): 2}))), MultiIndex((Index(0),), {Index(0): 2}))), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)
