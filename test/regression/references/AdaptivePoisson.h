@@ -20,6 +20,8 @@
 //   quadrature_rule:                'auto'
 //   representation:                 'auto'
 //   split:                          False
+//   swig_binary:                    'swig'
+//   swig_path:                      ''
 
 #ifndef __ADAPTIVEPOISSON_H
 #define __ADAPTIVEPOISSON_H

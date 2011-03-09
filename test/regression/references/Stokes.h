@@ -20,6 +20,8 @@
 //   quadrature_rule:                'auto'
 //   representation:                 'auto'
 //   split:                          False
+//   swig_binary:                    'swig'
+//   swig_path:                      ''
 
 #ifndef __STOKES_H
 #define __STOKES_H

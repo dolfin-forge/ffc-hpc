@@ -20,6 +20,8 @@
 //   quadrature_rule:                'auto'
 //   representation:                 'auto'
 //   split:                          False
+//   swig_binary:                    'swig'
+//   swig_path:                      ''
 
 #ifndef __POISSONDG_H
 #define __POISSONDG_H
