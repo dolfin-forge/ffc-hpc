@@ -1299,14 +1299,14 @@ public:
     
     
     // Array of quadrature weights.
-    static const double W25[25] = {0.01146508, 0.01980408, 0.01734151, 0.00875550, 0.00186555, 0.02316122, 0.04000729, 0.03503250, 0.01768745, 0.00376870, 0.02752899, 0.04755190, 0.04163897, 0.02102297, 0.00447941, 0.02316122, 0.04000729, 0.03503250, 0.01768745, 0.00376870, 0.01146508, 0.01980408, 0.01734151, 0.00875550, 0.00186555};
-    // Quadrature points on the UFC reference element: (0.04504259, 0.03980986), (0.03762125, 0.19801342), (0.02636464, 0.43797481), (0.01428579, 0.69546427), (0.00462229, 0.90146491), (0.22157861, 0.03980986), (0.18507071, 0.19801342), (0.12969594, 0.43797481), (0.07027629, 0.69546427), (0.02273848, 0.90146491), (0.48009507, 0.03980986), (0.40099329, 0.19801342), (0.28101259, 0.43797481), (0.15226786, 0.69546427), (0.04926754, 0.90146491), (0.73861153, 0.03980986), (0.61691587, 0.19801342), (0.43232925, 0.43797481), (0.23425943, 0.69546427), (0.07579660, 0.90146491), (0.91514755, 0.03980986), (0.76436533, 0.19801342), (0.53566054, 0.43797481), (0.29024993, 0.69546427), (0.09391280, 0.90146491)
+    static const double W1 = 0.50000000;
+    // Quadrature points on the UFC reference element: (0.33333333, 0.33333333)
     
     static const double W4[4] = {0.15902069, 0.09097931, 0.15902069, 0.09097931};
     // Quadrature points on the UFC reference element: (0.17855873, 0.15505103), (0.07503111, 0.64494897), (0.66639025, 0.15505103), (0.28001992, 0.64494897)
     
-    static const double W1 = 0.50000000;
-    // Quadrature points on the UFC reference element: (0.33333333, 0.33333333)
+    static const double W25[25] = {0.01146508, 0.01980408, 0.01734151, 0.00875550, 0.00186555, 0.02316122, 0.04000729, 0.03503250, 0.01768745, 0.00376870, 0.02752899, 0.04755190, 0.04163897, 0.02102297, 0.00447941, 0.02316122, 0.04000729, 0.03503250, 0.01768745, 0.00376870, 0.01146508, 0.01980408, 0.01734151, 0.00875550, 0.00186555};
+    // Quadrature points on the UFC reference element: (0.04504259, 0.03980986), (0.03762125, 0.19801342), (0.02636464, 0.43797481), (0.01428579, 0.69546427), (0.00462229, 0.90146491), (0.22157861, 0.03980986), (0.18507071, 0.19801342), (0.12969594, 0.43797481), (0.07027629, 0.69546427), (0.02273848, 0.90146491), (0.48009507, 0.03980986), (0.40099329, 0.19801342), (0.28101259, 0.43797481), (0.15226786, 0.69546427), (0.04926754, 0.90146491), (0.73861153, 0.03980986), (0.61691587, 0.19801342), (0.43232925, 0.43797481), (0.23425943, 0.69546427), (0.07579660, 0.90146491), (0.91514755, 0.03980986), (0.76436533, 0.19801342), (0.53566054, 0.43797481), (0.29024993, 0.69546427), (0.09391280, 0.90146491)
     
     // Value of basis functions at quadrature points.
     static const double FE0_D01[1][3] = \
@@ -1385,20 +1385,18 @@ public:
     // Optimisations: ('eliminate zeros', False), ('ignore ones', False), ('ignore zero tables', False), ('optimisation', False), ('remove zero terms', False)
     
     // Loop quadrature points for integral.
-    // Number of operations to compute element tensor for following IP loop = 4050
-    for (unsigned int ip = 0; ip < 25; ip++)
+    // Number of operations to compute element tensor for following IP loop = 171
+    // Only 1 integration point, omitting IP loop.
+    
+    // Number of operations for primary indices: 171
+    for (unsigned int j = 0; j < 3; j++)
     {
-      
-      // Number of operations for primary indices: 162
-      for (unsigned int j = 0; j < 3; j++)
+      for (unsigned int k = 0; k < 3; k++)
       {
-        for (unsigned int k = 0; k < 3; k++)
-        {
-          // Number of operations to compute entry: 18
-          A[j*3 + k] += (((K_00*FE2_D10[ip][j] + K_10*FE2_D01[ip][j]))*((K_00*FE2_D10[ip][k] + K_10*FE2_D01[ip][k])) + ((K_01*FE2_D10[ip][j] + K_11*FE2_D01[ip][j]))*((K_01*FE2_D10[ip][k] + K_11*FE2_D01[ip][k])))*W25[ip]*det;
-        }// end loop over 'k'
-      }// end loop over 'j'
-    }// end loop over 'ip'
+        // Number of operations to compute entry: 19
+        A[j*3 + k] += 2.00000000*((((K_00*FE0_D10[0][j] + K_10*FE0_D01[0][j]))*((K_00*FE0_D10[0][k] + K_10*FE0_D01[0][k])) + ((K_01*FE0_D10[0][j] + K_11*FE0_D01[0][j]))*((K_01*FE0_D10[0][k] + K_11*FE0_D01[0][k]))))*W1*det;
+      }// end loop over 'k'
+    }// end loop over 'j'
     
     // Loop quadrature points for integral.
     // Number of operations to compute element tensor for following IP loop = 144
@@ -1417,18 +1415,20 @@ public:
     }// end loop over 'ip'
     
     // Loop quadrature points for integral.
-    // Number of operations to compute element tensor for following IP loop = 171
-    // Only 1 integration point, omitting IP loop.
-    
-    // Number of operations for primary indices: 171
-    for (unsigned int j = 0; j < 3; j++)
+    // Number of operations to compute element tensor for following IP loop = 4050
+    for (unsigned int ip = 0; ip < 25; ip++)
     {
-      for (unsigned int k = 0; k < 3; k++)
+      
+      // Number of operations for primary indices: 162
+      for (unsigned int j = 0; j < 3; j++)
       {
-        // Number of operations to compute entry: 19
-        A[j*3 + k] += 2.00000000*((((K_00*FE0_D10[0][j] + K_10*FE0_D01[0][j]))*((K_00*FE0_D10[0][k] + K_10*FE0_D01[0][k])) + ((K_01*FE0_D10[0][j] + K_11*FE0_D01[0][j]))*((K_01*FE0_D10[0][k] + K_11*FE0_D01[0][k]))))*W1*det;
-      }// end loop over 'k'
-    }// end loop over 'j'
+        for (unsigned int k = 0; k < 3; k++)
+        {
+          // Number of operations to compute entry: 18
+          A[j*3 + k] += (((K_00*FE2_D10[ip][j] + K_10*FE2_D01[ip][j]))*((K_00*FE2_D10[ip][k] + K_10*FE2_D01[ip][k])) + ((K_01*FE2_D10[ip][j] + K_11*FE2_D01[ip][j]))*((K_01*FE2_D10[ip][k] + K_11*FE2_D01[ip][k])))*W25[ip]*det;
+        }// end loop over 'k'
+      }// end loop over 'j'
+    }// end loop over 'ip'
   }
 
   /// Tabulate the tensor for the contribution from a local cell
@@ -1497,11 +1497,11 @@ public:
     
     
     // Array of quadrature weights.
-    static const double W9[9] = {0.05581442, 0.06367809, 0.01939638, 0.08930307, 0.10188494, 0.03103421, 0.05581442, 0.06367809, 0.01939638};
-    // Quadrature points on the UFC reference element: (0.10271765, 0.08858796), (0.06655407, 0.40946686), (0.02393113, 0.78765946), (0.45570602, 0.08858796), (0.29526657, 0.40946686), (0.10617027, 0.78765946), (0.80869439, 0.08858796), (0.52397907, 0.40946686), (0.18840941, 0.78765946)
-    
     static const double W1 = 0.50000000;
     // Quadrature points on the UFC reference element: (0.33333333, 0.33333333)
+    
+    static const double W9[9] = {0.05581442, 0.06367809, 0.01939638, 0.08930307, 0.10188494, 0.03103421, 0.05581442, 0.06367809, 0.01939638};
+    // Quadrature points on the UFC reference element: (0.10271765, 0.08858796), (0.06655407, 0.40946686), (0.02393113, 0.78765946), (0.45570602, 0.08858796), (0.29526657, 0.40946686), (0.10617027, 0.78765946), (0.80869439, 0.08858796), (0.52397907, 0.40946686), (0.18840941, 0.78765946)
     
     // Value of basis functions at quadrature points.
     static const double FE0_D01[1][3] = \
@@ -1542,6 +1542,20 @@ public:
     // Optimisations: ('eliminate zeros', False), ('ignore ones', False), ('ignore zero tables', False), ('optimisation', False), ('remove zero terms', False)
     
     // Loop quadrature points for integral.
+    // Number of operations to compute element tensor for following IP loop = 162
+    // Only 1 integration point, omitting IP loop.
+    
+    // Number of operations for primary indices: 162
+    for (unsigned int j = 0; j < 3; j++)
+    {
+      for (unsigned int k = 0; k < 3; k++)
+      {
+        // Number of operations to compute entry: 18
+        A[j*3 + k] += (((K_00*FE0_D10[0][j] + K_10*FE0_D01[0][j]))*((K_00*FE0_D10[0][k] + K_10*FE0_D01[0][k])) + ((K_01*FE0_D10[0][j] + K_11*FE0_D01[0][j]))*((K_01*FE0_D10[0][k] + K_11*FE0_D01[0][k])))*W1*det;
+      }// end loop over 'k'
+    }// end loop over 'j'
+    
+    // Loop quadrature points for integral.
     // Number of operations to compute element tensor for following IP loop = 1458
     for (unsigned int ip = 0; ip < 9; ip++)
     {
@@ -1556,20 +1570,6 @@ public:
         }// end loop over 'k'
       }// end loop over 'j'
     }// end loop over 'ip'
-    
-    // Loop quadrature points for integral.
-    // Number of operations to compute element tensor for following IP loop = 162
-    // Only 1 integration point, omitting IP loop.
-    
-    // Number of operations for primary indices: 162
-    for (unsigned int j = 0; j < 3; j++)
-    {
-      for (unsigned int k = 0; k < 3; k++)
-      {
-        // Number of operations to compute entry: 18
-        A[j*3 + k] += (((K_00*FE0_D10[0][j] + K_10*FE0_D01[0][j]))*((K_00*FE0_D10[0][k] + K_10*FE0_D01[0][k])) + ((K_01*FE0_D10[0][j] + K_11*FE0_D01[0][j]))*((K_01*FE0_D10[0][k] + K_11*FE0_D01[0][k])))*W1*det;
-      }// end loop over 'k'
-    }// end loop over 'j'
   }
 
   /// Tabulate the tensor for the contribution from a local cell
