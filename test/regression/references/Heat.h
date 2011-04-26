@@ -1963,25 +1963,22 @@ public:
     
     
     // Array of quadrature weights.
-    static const double W4[4] = {0.15902069, 0.09097931, 0.15902069, 0.09097931};
-    // Quadrature points on the UFC reference element: (0.17855873, 0.15505103), (0.07503111, 0.64494897), (0.66639025, 0.15505103), (0.28001992, 0.64494897)
+    static const double W3[3] = {0.16666667, 0.16666667, 0.16666667};
+    // Quadrature points on the UFC reference element: (0.16666667, 0.16666667), (0.16666667, 0.66666667), (0.66666667, 0.16666667)
     
     // Value of basis functions at quadrature points.
-    static const double FE0[4][3] = \
-    {{0.66639025, 0.17855873, 0.15505103},
-    {0.28001992, 0.07503111, 0.64494897},
-    {0.17855873, 0.66639025, 0.15505103},
-    {0.07503111, 0.28001992, 0.64494897}};
+    static const double FE0[3][3] = \
+    {{0.66666667, 0.16666667, 0.16666667},
+    {0.16666667, 0.16666667, 0.66666667},
+    {0.16666667, 0.66666667, 0.16666667}};
     
-    static const double FE0_D01[4][3] = \
+    static const double FE0_D01[3][3] = \
     {{-1.00000000, 0.00000000, 1.00000000},
-    {-1.00000000, 0.00000000, 1.00000000},
     {-1.00000000, 0.00000000, 1.00000000},
     {-1.00000000, 0.00000000, 1.00000000}};
     
-    static const double FE0_D10[4][3] = \
+    static const double FE0_D10[3][3] = \
     {{-1.00000000, 1.00000000, 0.00000000},
-    {-1.00000000, 1.00000000, 0.00000000},
     {-1.00000000, 1.00000000, 0.00000000},
     {-1.00000000, 1.00000000, 0.00000000}};
     
@@ -1995,8 +1992,8 @@ public:
     // Optimisations: ('eliminate zeros', False), ('ignore ones', False), ('ignore zero tables', False), ('optimisation', False), ('remove zero terms', False)
     
     // Loop quadrature points for integral.
-    // Number of operations to compute element tensor for following IP loop = 816
-    for (unsigned int ip = 0; ip < 4; ip++)
+    // Number of operations to compute element tensor for following IP loop = 612
+    for (unsigned int ip = 0; ip < 3; ip++)
     {
       
       // Coefficient declarations.
@@ -2014,7 +2011,7 @@ public:
         for (unsigned int k = 0; k < 3; k++)
         {
           // Number of operations to compute entry: 22
-          A[j*3 + k] += (FE0[ip][j]*FE0[ip][k] + ((((K_00*FE0_D10[ip][j] + K_10*FE0_D01[ip][j]))*((K_00*FE0_D10[ip][k] + K_10*FE0_D01[ip][k])) + ((K_01*FE0_D10[ip][j] + K_11*FE0_D01[ip][j]))*((K_01*FE0_D10[ip][k] + K_11*FE0_D01[ip][k]))))*F0*w[1][0])*W4[ip]*det;
+          A[j*3 + k] += (FE0[ip][j]*FE0[ip][k] + ((((K_00*FE0_D10[ip][j] + K_10*FE0_D01[ip][j]))*((K_00*FE0_D10[ip][k] + K_10*FE0_D01[ip][k])) + ((K_01*FE0_D10[ip][j] + K_11*FE0_D01[ip][j]))*((K_01*FE0_D10[ip][k] + K_11*FE0_D01[ip][k]))))*F0*w[1][0])*W3[ip]*det;
         }// end loop over 'k'
       }// end loop over 'j'
     }// end loop over 'ip'
