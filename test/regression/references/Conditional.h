@@ -2359,21 +2359,19 @@ public:
     
     
     // Array of quadrature weights.
-    static const double W4[4] = {0.15902069, 0.09097931, 0.15902069, 0.09097931};
-    // Quadrature points on the UFC reference element: (0.17855873, 0.15505103), (0.07503111, 0.64494897), (0.66639025, 0.15505103), (0.28001992, 0.64494897)
+    static const double W3[3] = {0.16666667, 0.16666667, 0.16666667};
+    // Quadrature points on the UFC reference element: (0.16666667, 0.16666667), (0.16666667, 0.66666667), (0.66666667, 0.16666667)
     
     // Value of basis functions at quadrature points.
-    static const double FE0[4][6] = \
-    {{0.22176167, -0.11479229, -0.10696938, 0.11074286, 0.41329796, 0.47595918},
-    {-0.12319761, -0.06377178, 0.18696938, 0.19356495, 0.72239423, 0.08404082},
-    {-0.11479229, 0.22176167, -0.10696938, 0.41329796, 0.11074286, 0.47595918},
-    {-0.06377178, -0.12319761, 0.18696938, 0.72239423, 0.19356495, 0.08404082}};
+    static const double FE0[3][6] = \
+    {{0.22222222, -0.11111111, -0.11111111, 0.11111111, 0.44444444, 0.44444444},
+    {-0.11111111, -0.11111111, 0.22222222, 0.44444444, 0.44444444, 0.11111111},
+    {-0.11111111, 0.22222222, -0.11111111, 0.44444444, 0.11111111, 0.44444444}};
     
-    static const double FEA4_f0[4][3] = \
-    {{0.66639025, 0.17855873, 0.15505103},
-    {0.28001992, 0.07503111, 0.64494897},
-    {0.17855873, 0.66639025, 0.15505103},
-    {0.07503111, 0.28001992, 0.64494897}};
+    static const double FEA3_f0[3][3] = \
+    {{0.66666667, 0.16666667, 0.16666667},
+    {0.16666667, 0.16666667, 0.66666667},
+    {0.16666667, 0.66666667, 0.16666667}};
     
     // Reset values in the element tensor.
     for (unsigned int r = 0; r < 6; r++)
@@ -2387,35 +2385,35 @@ public:
     // Loop quadrature points for integral.
     
     // Declare array to hold physical coordinate of quadrature point.
-    double X4[2];
-    // Number of operations to compute element tensor for following IP loop = 232
-    for (unsigned int ip = 0; ip < 4; ip++)
+    double X3[2];
+    // Number of operations to compute element tensor for following IP loop = 174
+    for (unsigned int ip = 0; ip < 3; ip++)
     {
       
       // Compute physical coordinate of quadrature point, operations: 10.
-      X4[0] = FEA4_f0[ip][0]*x[0][0] + FEA4_f0[ip][1]*x[1][0] + FEA4_f0[ip][2]*x[2][0];
-      X4[1] = FEA4_f0[ip][0]*x[0][1] + FEA4_f0[ip][1]*x[1][1] + FEA4_f0[ip][2]*x[2][1];
+      X3[0] = FEA3_f0[ip][0]*x[0][0] + FEA3_f0[ip][1]*x[1][0] + FEA3_f0[ip][2]*x[2][0];
+      X3[1] = FEA3_f0[ip][0]*x[0][1] + FEA3_f0[ip][1]*x[1][1] + FEA3_f0[ip][2]*x[2][1];
       double C[7];
       // Compute conditional, operations: 0.
-      C[0] = (X4[0] >= 0.55000000) ? -1.00000000 : 0.00000000;
+      C[0] = (X3[0] >= 0.55000000) ? -1.00000000 : 0.00000000;
       // Compute conditional, operations: 0.
-      C[1] = (X4[0] <= 0.95000000) ? C[0] : 0.00000000;
+      C[1] = (X3[0] <= 0.95000000) ? C[0] : 0.00000000;
       // Compute conditional, operations: 0.
-      C[2] = (X4[1] >= 0.05000000) ? C[1] : 0.00000000;
+      C[2] = (X3[1] >= 0.05000000) ? C[1] : 0.00000000;
       // Compute conditional, operations: 0.
-      C[3] = (X4[1] <= 0.45000000) ? C[2] : 0.00000000;
+      C[3] = (X3[1] <= 0.45000000) ? C[2] : 0.00000000;
       // Compute conditional, operations: 4.
-      C[4] = ((0.55000000 + (-0.05000000 + (X4[1] + (-1.00000000)*X4[0]))) >= 0.00000000) ? C[3] : 0.00000000;
+      C[4] = ((0.55000000 + (-0.05000000 + (X3[1] + (-1.00000000)*X3[0]))) >= 0.00000000) ? C[3] : 0.00000000;
       // Compute conditional, operations: 7.
-      C[5] = ((((-0.33000000 + X4[0]))*((-0.33000000 + X4[0])) + ((-0.67000000 + X4[1]))*((-0.67000000 + X4[1]))) <= 0.01500000) ? -1.00000000 : 5.00000000;
+      C[5] = ((((X3[0] + -0.33000000))*((X3[0] + -0.33000000)) + ((-0.67000000 + X3[1]))*((-0.67000000 + X3[1]))) <= 0.01500000) ? -1.00000000 : 5.00000000;
       // Compute conditional, operations: 7.
-      C[6] = ((((-0.33000000 + X4[0]))*((-0.33000000 + X4[0])) + ((-0.67000000 + X4[1]))*((-0.67000000 + X4[1]))) <= 0.02500000) ? C[5] : 0.00000000;
+      C[6] = ((((X3[0] + -0.33000000))*((X3[0] + -0.33000000)) + ((-0.67000000 + X3[1]))*((-0.67000000 + X3[1]))) <= 0.02500000) ? C[5] : 0.00000000;
       
       // Number of operations for primary indices: 30
       for (unsigned int j = 0; j < 6; j++)
       {
         // Number of operations to compute entry: 5
-        A[j] += FE0[ip][j]*((C[6] + C[4]))*W4[ip]*det;
+        A[j] += FE0[ip][j]*((C[6] + C[4]))*W3[ip]*det;
       }// end loop over 'j'
     }// end loop over 'ip'
   }
@@ -2468,7 +2466,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Product(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), Sum(Conditional(GE(Sum(FloatValue(0.55, (), (), {}), Sum(FloatValue(-0.05, (), (), {}), Sum(Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(1),), {FixedIndex(1): 2})), Product(IntValue(-1, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(0),), {FixedIndex(0): 2})))))), Zero((), (), {})), Conditional(LE(Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(1),), {FixedIndex(1): 2})), FloatValue(0.45, (), (), {})), Conditional(GE(Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(1),), {FixedIndex(1): 2})), FloatValue(0.05, (), (), {})), Conditional(LE(Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(0),), {FixedIndex(0): 2})), FloatValue(0.95, (), (), {})), Conditional(GE(Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(0),), {FixedIndex(0): 2})), FloatValue(0.55, (), (), {})), FloatValue(-1.0, (), (), {}), Zero((), (), {})), Zero((), (), {})), Zero((), (), {})), Zero((), (), {})), Zero((), (), {})), Conditional(LE(Sum(Power(Sum(FloatValue(-0.33, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(0),), {FixedIndex(0): 2}))), IntValue(2, (), (), {})), Power(Sum(FloatValue(-0.67, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(1),), {FixedIndex(1): 2}))), IntValue(2, (), (), {}))), FloatValue(0.025, (), (), {})), Conditional(LE(Sum(Power(Sum(FloatValue(-0.33, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(0),), {FixedIndex(0): 2}))), IntValue(2, (), (), {})), Power(Sum(FloatValue(-0.67, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(1),), {FixedIndex(1): 2}))), IntValue(2, (), (), {}))), FloatValue(0.015, (), (), {})), FloatValue(-1.0, (), (), {}), FloatValue(5.0, (), (), {})), Zero((), (), {})))), Measure('cell', 0, None))])";
+    return "Form([Integral(Product(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), Sum(Conditional(GE(Sum(FloatValue(0.55000000000000004, (), (), {}), Sum(FloatValue(-0.050000000000000003, (), (), {}), Sum(Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(1),), {FixedIndex(1): 2})), Product(IntValue(-1, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(0),), {FixedIndex(0): 2})))))), Zero((), (), {})), Conditional(LE(Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(1),), {FixedIndex(1): 2})), FloatValue(0.45000000000000001, (), (), {})), Conditional(GE(Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(1),), {FixedIndex(1): 2})), FloatValue(0.050000000000000003, (), (), {})), Conditional(LE(Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(0),), {FixedIndex(0): 2})), FloatValue(0.94999999999999996, (), (), {})), Conditional(GE(Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(0),), {FixedIndex(0): 2})), FloatValue(0.55000000000000004, (), (), {})), FloatValue(-1.0, (), (), {}), Zero((), (), {})), Zero((), (), {})), Zero((), (), {})), Zero((), (), {})), Zero((), (), {})), Conditional(LE(Sum(Power(Sum(FloatValue(-0.33000000000000002, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(0),), {FixedIndex(0): 2}))), IntValue(2, (), (), {})), Power(Sum(FloatValue(-0.67000000000000004, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(1),), {FixedIndex(1): 2}))), IntValue(2, (), (), {}))), FloatValue(0.025000000000000001, (), (), {})), Conditional(LE(Sum(Power(Sum(FloatValue(-0.33000000000000002, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(0),), {FixedIndex(0): 2}))), IntValue(2, (), (), {})), Power(Sum(FloatValue(-0.67000000000000004, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', 1, Space(2))), MultiIndex((FixedIndex(1),), {FixedIndex(1): 2}))), IntValue(2, (), (), {}))), FloatValue(0.014999999999999999, (), (), {})), FloatValue(-1.0, (), (), {}), FloatValue(5.0, (), (), {})), Zero((), (), {})))), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)
