@@ -52,7 +52,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Quadrature', Cell('triangle', 1, Space(2)), 3)";
+    return "FiniteElement('Quadrature', Cell('triangle', 1, Space(2)), 3, '?')";
   }
 
   /// Return the cell shape
@@ -295,7 +295,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "VectorElement('Quadrature', Cell('triangle', 1, Space(2)), 3, 2)";
+    return "VectorElement('Quadrature', Cell('triangle', 1, Space(2)), 3, 2, '?')";
   }
 
   /// Return the cell shape
@@ -633,7 +633,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)";
+    return "FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2, '?')";
   }
 
   /// Return the cell shape
@@ -2620,7 +2620,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for FiniteElement('Quadrature', Cell('triangle', 1, Space(2)), 3)";
+    return "FFC dofmap for FiniteElement('Quadrature', Cell('triangle', 1, Space(2)), 3, '?')";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -2872,7 +2872,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for VectorElement('Quadrature', Cell('triangle', 1, Space(2)), 3, 2)";
+    return "FFC dofmap for VectorElement('Quadrature', Cell('triangle', 1, Space(2)), 3, 2, '?')";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -3165,7 +3165,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2)";
+    return "FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2, '?')";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -3730,7 +3730,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Sum(IndexSum(Product(Product(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), Product(Product(IntValue(2, (), (), {}), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0)), SpatialDerivative(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(0),), {Index(0): 2})))), SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(0),), {Index(0): 2}))), MultiIndex((Index(0),), {Index(0): 2})), IndexSum(Product(Product(Coefficient(FiniteElement('Quadrature', Cell('triangle', 1, Space(2)), 3), 1), SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1), MultiIndex((Index(0),), {Index(0): 2}))), SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(0),), {Index(0): 2}))), MultiIndex((Index(0),), {Index(0): 2}))), Measure('cell', 0, None))])";
+    return "Form([Integral(Sum(IndexSum(Product(Product(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2, '?'), 1), Product(Product(IntValue(2, (), (), {}), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2, '?'), 0)), SpatialDerivative(Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2, '?'), 0), MultiIndex((Index(0),), {Index(0): 2})))), SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2, '?'), 0), MultiIndex((Index(0),), {Index(0): 2}))), MultiIndex((Index(0),), {Index(0): 2})), IndexSum(Product(Product(Coefficient(FiniteElement('Quadrature', Cell('triangle', 1, Space(2)), 3, '?'), 1), SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2, '?'), 1), MultiIndex((Index(0),), {Index(0): 2}))), SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2, '?'), 0), MultiIndex((Index(0),), {Index(0): 2}))), MultiIndex((Index(0),), {Index(0): 2}))), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)
@@ -3886,7 +3886,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Sum(Product(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 1)), Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(Coefficient(VectorElement('Quadrature', Cell('triangle', 1, Space(2)), 3, 2), 0), MultiIndex((Index(0),), {Index(0): 2})), Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2), 0), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(0),), {Index(0): 2}))), MultiIndex((Index(0),), {Index(0): 2})))), Measure('cell', 0, None))])";
+    return "Form([Integral(Sum(Product(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2, '?'), 0), Coefficient(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2, '?'), 1)), Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(Coefficient(VectorElement('Quadrature', Cell('triangle', 1, Space(2)), 3, 2, '?'), 0), MultiIndex((Index(0),), {Index(0): 2})), Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2, '?'), 0), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((Index(0),), {Index(0): 2}))), MultiIndex((Index(0),), {Index(0): 2})))), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)

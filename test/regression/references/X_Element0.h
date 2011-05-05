@@ -52,7 +52,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Nedelec 1st kind H(curl)', Cell('triangle', 1, Space(2)), 2)";
+    return "FiniteElement('Nedelec 1st kind H(curl)', Cell('triangle', 1, Space(2)), 2, '?')";
   }
 
   /// Return the cell shape
@@ -2918,7 +2918,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for FiniteElement('Nedelec 1st kind H(curl)', Cell('triangle', 1, Space(2)), 2)";
+    return "FFC dofmap for FiniteElement('Nedelec 1st kind H(curl)', Cell('triangle', 1, Space(2)), 2, '?')";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed

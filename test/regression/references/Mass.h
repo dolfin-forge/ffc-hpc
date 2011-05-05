@@ -52,7 +52,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 3)";
+    return "FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 3, '?')";
   }
 
   /// Return the cell shape
@@ -8987,7 +8987,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 3)";
+    return "FFC dofmap for FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 3, '?')";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -9937,7 +9937,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Product(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 3), 0), Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 3), 1)), Measure('cell', 0, None))])";
+    return "Form([Integral(Product(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 3, '?'), 0), Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 3, '?'), 1)), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)
