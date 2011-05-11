@@ -52,7 +52,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "RestrictedElement(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4, '?'), Cell('interval', 1, Space(1)))";
+    return "RestrictedElement(FiniteElement('Lagrange', Cell('triangle', Space(2)), 4, None), Cell('interval', Space(1)))";
   }
 
   /// Return the cell shape
@@ -4127,7 +4127,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for RestrictedElement(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4, '?'), Cell('interval', 1, Space(1)))";
+    return "FFC dofmap for RestrictedElement(FiniteElement('Lagrange', Cell('triangle', Space(2)), 4, None), Cell('interval', Space(1)))";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -10310,7 +10310,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Product(Product(FloatValue(0.5, (), (), {}), Sum(NegativeRestricted(Argument(RestrictedElement(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4, '?'), Cell('interval', 1, Space(1))), 0)), PositiveRestricted(Argument(RestrictedElement(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4, '?'), Cell('interval', 1, Space(1))), 0)))), Product(FloatValue(0.5, (), (), {}), Sum(NegativeRestricted(Argument(RestrictedElement(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4, '?'), Cell('interval', 1, Space(1))), 1)), PositiveRestricted(Argument(RestrictedElement(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4, '?'), Cell('interval', 1, Space(1))), 1))))), Measure('interior_facet', 0, None)), Integral(Product(Argument(RestrictedElement(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4, '?'), Cell('interval', 1, Space(1))), 0), Argument(RestrictedElement(FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 4, '?'), Cell('interval', 1, Space(1))), 1)), Measure('exterior_facet', 0, None))])";
+    return "Form([Integral(Product(Product(FloatValue(0.5, (), (), {}), Sum(NegativeRestricted(Argument(RestrictedElement(FiniteElement('Lagrange', Cell('triangle', Space(2)), 4, None), Cell('interval', Space(1))), 0)), PositiveRestricted(Argument(RestrictedElement(FiniteElement('Lagrange', Cell('triangle', Space(2)), 4, None), Cell('interval', Space(1))), 0)))), Product(FloatValue(0.5, (), (), {}), Sum(NegativeRestricted(Argument(RestrictedElement(FiniteElement('Lagrange', Cell('triangle', Space(2)), 4, None), Cell('interval', Space(1))), 1)), PositiveRestricted(Argument(RestrictedElement(FiniteElement('Lagrange', Cell('triangle', Space(2)), 4, None), Cell('interval', Space(1))), 1))))), Measure('interior_facet', 0, None)), Integral(Product(Argument(RestrictedElement(FiniteElement('Lagrange', Cell('triangle', Space(2)), 4, None), Cell('interval', Space(1))), 0), Argument(RestrictedElement(FiniteElement('Lagrange', Cell('triangle', Space(2)), 4, None), Cell('interval', Space(1))), 1)), Measure('exterior_facet', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)

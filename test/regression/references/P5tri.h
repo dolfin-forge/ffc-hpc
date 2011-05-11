@@ -52,7 +52,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 5, '?')";
+    return "FiniteElement('Lagrange', Cell('triangle', Space(2)), 5, None)";
   }
 
   /// Return the cell shape
@@ -7439,7 +7439,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 5, '?')";
+    return "FFC dofmap for FiniteElement('Lagrange', Cell('triangle', Space(2)), 5, None)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed

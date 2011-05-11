@@ -52,7 +52,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3, '?')";
+    return "FiniteElement('Lagrange', Cell('triangle', Space(2)), 3, None)";
   }
 
   /// Return the cell shape
@@ -3299,7 +3299,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "RestrictedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 3, 2, '?'), Cell('interval', 1, Space(1)))";
+    return "RestrictedElement(VectorElement('Lagrange', Cell('triangle', Space(2)), 3, 2, None), Cell('interval', Space(1)))";
   }
 
   /// Return the cell shape
@@ -8899,7 +8899,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "MixedElement(*[FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3, '?'), RestrictedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 3, 2, '?'), Cell('interval', 1, Space(1)))], **{'value_shape': (3,) })";
+    return "MixedElement(*[FiniteElement('Lagrange', Cell('triangle', Space(2)), 3, None), RestrictedElement(VectorElement('Lagrange', Cell('triangle', Space(2)), 3, 2, None), Cell('interval', Space(1)))], **{'value_shape': (3,) })";
   }
 
   /// Return the cell shape
@@ -17442,7 +17442,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3, '?')";
+    return "FFC dofmap for FiniteElement('Lagrange', Cell('triangle', Space(2)), 3, None)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -17763,7 +17763,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for RestrictedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 3, 2, '?'), Cell('interval', 1, Space(1)))";
+    return "FFC dofmap for RestrictedElement(VectorElement('Lagrange', Cell('triangle', Space(2)), 3, 2, None), Cell('interval', Space(1)))";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -18125,7 +18125,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for MixedElement(*[FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 3, '?'), RestrictedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 3, 2, '?'), Cell('interval', 1, Space(1)))], **{'value_shape': (3,) })";
+    return "FFC dofmap for MixedElement(*[FiniteElement('Lagrange', Cell('triangle', Space(2)), 3, None), RestrictedElement(VectorElement('Lagrange', Cell('triangle', Space(2)), 3, 2, None), Cell('interval', Space(1)))], **{'value_shape': (3,) })";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed

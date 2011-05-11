@@ -52,7 +52,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "EnrichedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2, '?'), VectorElement('Bubble', Cell('triangle', 1, Space(2)), 3, 2, '?'))";
+    return "EnrichedElement(VectorElement('Lagrange', Cell('triangle', Space(2)), 1, 2, None), VectorElement('Bubble', Cell('triangle', Space(2)), 3, 2, None))";
   }
 
   /// Return the cell shape
@@ -2239,7 +2239,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1, '?')";
+    return "FiniteElement('Lagrange', Cell('triangle', Space(2)), 1, None)";
   }
 
   /// Return the cell shape
@@ -3196,7 +3196,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2, '?'), VectorElement('Bubble', Cell('triangle', 1, Space(2)), 3, 2, '?')), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1, '?')], **{'value_shape': (3,) })";
+    return "MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', Space(2)), 1, 2, None), VectorElement('Bubble', Cell('triangle', Space(2)), 3, 2, None)), FiniteElement('Lagrange', Cell('triangle', Space(2)), 1, None)], **{'value_shape': (3,) })";
   }
 
   /// Return the cell shape
@@ -6036,7 +6036,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for EnrichedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2, '?'), VectorElement('Bubble', Cell('triangle', 1, Space(2)), 3, 2, '?'))";
+    return "FFC dofmap for EnrichedElement(VectorElement('Lagrange', Cell('triangle', Space(2)), 1, 2, None), VectorElement('Bubble', Cell('triangle', Space(2)), 3, 2, None))";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -6328,7 +6328,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1, '?')";
+    return "FFC dofmap for FiniteElement('Lagrange', Cell('triangle', Space(2)), 1, None)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -6587,7 +6587,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2, '?'), VectorElement('Bubble', Cell('triangle', 1, Space(2)), 3, 2, '?')), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1, '?')], **{'value_shape': (3,) })";
+    return "FFC dofmap for MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', Space(2)), 1, 2, None), VectorElement('Bubble', Cell('triangle', Space(2)), 3, 2, None)), FiniteElement('Lagrange', Cell('triangle', Space(2)), 1, None)], **{'value_shape': (3,) })";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -7136,7 +7136,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Sum(Product(IndexSum(Indexed(ListTensor(Indexed(SpatialDerivative(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2, '?'), VectorElement('Bubble', Cell('triangle', 1, Space(2)), 3, 2, '?')), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1, '?')], **{'value_shape': (3,) }), 1), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2, '?'), VectorElement('Bubble', Cell('triangle', 1, Space(2)), 3, 2, '?')), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1, '?')], **{'value_shape': (3,) }), 1), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), Indexed(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2, '?'), VectorElement('Bubble', Cell('triangle', 1, Space(2)), 3, 2, '?')), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1, '?')], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3}))), Sum(IndexSum(IndexSum(Product(Indexed(ComponentTensor(Indexed(ListTensor(Indexed(SpatialDerivative(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2, '?'), VectorElement('Bubble', Cell('triangle', 1, Space(2)), 3, 2, '?')), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1, '?')], **{'value_shape': (3,) }), 0), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2, '?'), VectorElement('Bubble', Cell('triangle', 1, Space(2)), 3, 2, '?')), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1, '?')], **{'value_shape': (3,) }), 0), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2), Index(1)), {Index(2): 2, Index(1): 2})), MultiIndex((Index(3), Index(4)), {Index(4): 2, Index(3): 2})), Indexed(ComponentTensor(Indexed(ListTensor(Indexed(SpatialDerivative(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2, '?'), VectorElement('Bubble', Cell('triangle', 1, Space(2)), 3, 2, '?')), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1, '?')], **{'value_shape': (3,) }), 1), MultiIndex((Index(5),), {Index(5): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2, '?'), VectorElement('Bubble', Cell('triangle', 1, Space(2)), 3, 2, '?')), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1, '?')], **{'value_shape': (3,) }), 1), MultiIndex((Index(5),), {Index(5): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(6),), {Index(6): 2})), MultiIndex((Index(6), Index(5)), {Index(5): 2, Index(6): 2})), MultiIndex((Index(3), Index(4)), {Index(4): 2, Index(3): 2}))), MultiIndex((Index(3),), {Index(3): 2})), MultiIndex((Index(4),), {Index(4): 2})), Product(IntValue(-1, (), (), {}), Product(IndexSum(Indexed(ListTensor(Indexed(SpatialDerivative(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2, '?'), VectorElement('Bubble', Cell('triangle', 1, Space(2)), 3, 2, '?')), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1, '?')], **{'value_shape': (3,) }), 0), MultiIndex((Index(7),), {Index(7): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2, '?'), VectorElement('Bubble', Cell('triangle', 1, Space(2)), 3, 2, '?')), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1, '?')], **{'value_shape': (3,) }), 0), MultiIndex((Index(7),), {Index(7): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(7),), {Index(7): 2})), MultiIndex((Index(7),), {Index(7): 2})), Indexed(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', 1, Space(2)), 1, 2, '?'), VectorElement('Bubble', Cell('triangle', 1, Space(2)), 3, 2, '?')), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 1, '?')], **{'value_shape': (3,) }), 1), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3})))))), Measure('cell', 0, None))])";
+    return "Form([Integral(Sum(Product(IndexSum(Indexed(ListTensor(Indexed(SpatialDerivative(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', Space(2)), 1, 2, None), VectorElement('Bubble', Cell('triangle', Space(2)), 3, 2, None)), FiniteElement('Lagrange', Cell('triangle', Space(2)), 1, None)], **{'value_shape': (3,) }), 1), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', Space(2)), 1, 2, None), VectorElement('Bubble', Cell('triangle', Space(2)), 3, 2, None)), FiniteElement('Lagrange', Cell('triangle', Space(2)), 1, None)], **{'value_shape': (3,) }), 1), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), Indexed(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', Space(2)), 1, 2, None), VectorElement('Bubble', Cell('triangle', Space(2)), 3, 2, None)), FiniteElement('Lagrange', Cell('triangle', Space(2)), 1, None)], **{'value_shape': (3,) }), 0), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3}))), Sum(IndexSum(IndexSum(Product(Indexed(ComponentTensor(Indexed(ListTensor(Indexed(SpatialDerivative(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', Space(2)), 1, 2, None), VectorElement('Bubble', Cell('triangle', Space(2)), 3, 2, None)), FiniteElement('Lagrange', Cell('triangle', Space(2)), 1, None)], **{'value_shape': (3,) }), 0), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', Space(2)), 1, 2, None), VectorElement('Bubble', Cell('triangle', Space(2)), 3, 2, None)), FiniteElement('Lagrange', Cell('triangle', Space(2)), 1, None)], **{'value_shape': (3,) }), 0), MultiIndex((Index(1),), {Index(1): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2), Index(1)), {Index(2): 2, Index(1): 2})), MultiIndex((Index(3), Index(4)), {Index(4): 2, Index(3): 2})), Indexed(ComponentTensor(Indexed(ListTensor(Indexed(SpatialDerivative(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', Space(2)), 1, 2, None), VectorElement('Bubble', Cell('triangle', Space(2)), 3, 2, None)), FiniteElement('Lagrange', Cell('triangle', Space(2)), 1, None)], **{'value_shape': (3,) }), 1), MultiIndex((Index(5),), {Index(5): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', Space(2)), 1, 2, None), VectorElement('Bubble', Cell('triangle', Space(2)), 3, 2, None)), FiniteElement('Lagrange', Cell('triangle', Space(2)), 1, None)], **{'value_shape': (3,) }), 1), MultiIndex((Index(5),), {Index(5): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(6),), {Index(6): 2})), MultiIndex((Index(6), Index(5)), {Index(5): 2, Index(6): 2})), MultiIndex((Index(3), Index(4)), {Index(4): 2, Index(3): 2}))), MultiIndex((Index(3),), {Index(3): 2})), MultiIndex((Index(4),), {Index(4): 2})), Product(IntValue(-1, (), (), {}), Product(IndexSum(Indexed(ListTensor(Indexed(SpatialDerivative(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', Space(2)), 1, 2, None), VectorElement('Bubble', Cell('triangle', Space(2)), 3, 2, None)), FiniteElement('Lagrange', Cell('triangle', Space(2)), 1, None)], **{'value_shape': (3,) }), 0), MultiIndex((Index(7),), {Index(7): 2})), MultiIndex((FixedIndex(0),), {})), Indexed(SpatialDerivative(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', Space(2)), 1, 2, None), VectorElement('Bubble', Cell('triangle', Space(2)), 3, 2, None)), FiniteElement('Lagrange', Cell('triangle', Space(2)), 1, None)], **{'value_shape': (3,) }), 0), MultiIndex((Index(7),), {Index(7): 2})), MultiIndex((FixedIndex(1),), {}))), MultiIndex((Index(7),), {Index(7): 2})), MultiIndex((Index(7),), {Index(7): 2})), Indexed(Argument(MixedElement(*[EnrichedElement(VectorElement('Lagrange', Cell('triangle', Space(2)), 1, 2, None), VectorElement('Bubble', Cell('triangle', Space(2)), 3, 2, None)), FiniteElement('Lagrange', Cell('triangle', Space(2)), 1, None)], **{'value_shape': (3,) }), 1), MultiIndex((FixedIndex(2),), {FixedIndex(2): 3})))))), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)

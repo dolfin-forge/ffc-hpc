@@ -52,7 +52,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0, '?')";
+    return "FiniteElement('Discontinuous Lagrange', Cell('triangle', Space(2)), 0, None)";
   }
 
   /// Return the cell shape
@@ -484,7 +484,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "VectorElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0, 2, '?')";
+    return "VectorElement('Discontinuous Lagrange', Cell('triangle', Space(2)), 0, 2, None)";
   }
 
   /// Return the cell shape
@@ -1160,7 +1160,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2, '?')";
+    return "FiniteElement('Lagrange', Cell('triangle', Space(2)), 2, None)";
   }
 
   /// Return the cell shape
@@ -3143,7 +3143,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "MixedElement(*[VectorElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0, 2, '?'), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2, '?')], **{'value_shape': (3,) })";
+    return "MixedElement(*[VectorElement('Discontinuous Lagrange', Cell('triangle', Space(2)), 0, 2, None), FiniteElement('Lagrange', Cell('triangle', Space(2)), 2, None)], **{'value_shape': (3,) })";
   }
 
   /// Return the cell shape
@@ -5494,7 +5494,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Raviart-Thomas', Cell('triangle', 1, Space(2)), 3, '?')";
+    return "FiniteElement('Raviart-Thomas', Cell('triangle', Space(2)), 3, None)";
   }
 
   /// Return the cell shape
@@ -10607,7 +10607,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "MixedElement(*[MixedElement(*[VectorElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0, 2, '?'), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2, '?')], **{'value_shape': (3,) }), FiniteElement('Raviart-Thomas', Cell('triangle', 1, Space(2)), 3, '?')], **{'value_shape': (5,) })";
+    return "MixedElement(*[MixedElement(*[VectorElement('Discontinuous Lagrange', Cell('triangle', Space(2)), 0, 2, None), FiniteElement('Lagrange', Cell('triangle', Space(2)), 2, None)], **{'value_shape': (3,) }), FiniteElement('Raviart-Thomas', Cell('triangle', Space(2)), 3, None)], **{'value_shape': (5,) })";
   }
 
   /// Return the cell shape
@@ -17741,7 +17741,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0, '?')";
+    return "FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', Space(2)), 0, None)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -17973,7 +17973,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for VectorElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0, 2, '?')";
+    return "FFC dofmap for VectorElement('Discontinuous Lagrange', Cell('triangle', Space(2)), 0, 2, None)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -18226,7 +18226,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2, '?')";
+    return "FFC dofmap for FiniteElement('Lagrange', Cell('triangle', Space(2)), 2, None)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -18523,7 +18523,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for MixedElement(*[VectorElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0, 2, '?'), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2, '?')], **{'value_shape': (3,) })";
+    return "FFC dofmap for MixedElement(*[VectorElement('Discontinuous Lagrange', Cell('triangle', Space(2)), 0, 2, None), FiniteElement('Lagrange', Cell('triangle', Space(2)), 2, None)], **{'value_shape': (3,) })";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -18848,7 +18848,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for FiniteElement('Raviart-Thomas', Cell('triangle', 1, Space(2)), 3, '?')";
+    return "FFC dofmap for FiniteElement('Raviart-Thomas', Cell('triangle', Space(2)), 3, None)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -19165,7 +19165,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for MixedElement(*[MixedElement(*[VectorElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0, 2, '?'), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2, '?')], **{'value_shape': (3,) }), FiniteElement('Raviart-Thomas', Cell('triangle', 1, Space(2)), 3, '?')], **{'value_shape': (5,) })";
+    return "FFC dofmap for MixedElement(*[MixedElement(*[VectorElement('Discontinuous Lagrange', Cell('triangle', Space(2)), 0, 2, None), FiniteElement('Lagrange', Cell('triangle', Space(2)), 2, None)], **{'value_shape': (3,) }), FiniteElement('Raviart-Thomas', Cell('triangle', Space(2)), 3, None)], **{'value_shape': (5,) })";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -19660,7 +19660,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Indexed(Argument(MixedElement(*[MixedElement(*[VectorElement('Discontinuous Lagrange', Cell('triangle', 1, Space(2)), 0, 2, '?'), FiniteElement('Lagrange', Cell('triangle', 1, Space(2)), 2, '?')], **{'value_shape': (3,) }), FiniteElement('Raviart-Thomas', Cell('triangle', 1, Space(2)), 3, '?')], **{'value_shape': (5,) }), 0), MultiIndex((FixedIndex(0),), {FixedIndex(0): 5})), Measure('cell', 0, None))])";
+    return "Form([Integral(Indexed(Argument(MixedElement(*[MixedElement(*[VectorElement('Discontinuous Lagrange', Cell('triangle', Space(2)), 0, 2, None), FiniteElement('Lagrange', Cell('triangle', Space(2)), 2, None)], **{'value_shape': (3,) }), FiniteElement('Raviart-Thomas', Cell('triangle', Space(2)), 3, None)], **{'value_shape': (5,) }), 0), MultiIndex((FixedIndex(0),), {FixedIndex(0): 5})), Measure('cell', 0, None))])";
   }
 
   /// Return the rank of the global tensor (r)
