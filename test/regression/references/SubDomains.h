@@ -52,7 +52,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, '?')";
+    return "FiniteElement('Lagrange', Cell('tetrahedron', Space(3)), 1, None)";
   }
 
   /// Return the cell shape
@@ -1467,7 +1467,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, '?')";
+    return "FFC dofmap for FiniteElement('Lagrange', Cell('tetrahedron', Space(3)), 1, None)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -4702,7 +4702,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Product(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, '?'), 0), Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, '?'), 1)), Measure('cell', 0, None)), Integral(Product(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, '?'), 0), Product(FloatValue(10.0, (), (), {}), Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, '?'), 1))), Measure('cell', 1, None)), Integral(Product(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, '?'), 0), Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, '?'), 1)), Measure('exterior_facet', 0, None)), Integral(Product(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, '?'), 0), Product(FloatValue(2.0, (), (), {}), Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, '?'), 1))), Measure('exterior_facet', 1, None)), Integral(Product(PositiveRestricted(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, '?'), 0)), PositiveRestricted(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, '?'), 1))), Measure('interior_facet', 0, None)), Integral(Product(PositiveRestricted(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, '?'), 0)), Product(FloatValue(4.3, (), (), {}), PositiveRestricted(Argument(FiniteElement('Lagrange', Cell('tetrahedron', 1, Space(3)), 1, '?'), 1)))), Measure('interior_facet', 1, None))])";
+    return "Form([Integral(Product(Argument(FiniteElement('Lagrange', Cell('tetrahedron', Space(3)), 1, None), 0), Argument(FiniteElement('Lagrange', Cell('tetrahedron', Space(3)), 1, None), 1)), Measure('cell', 0, None)), Integral(Product(Argument(FiniteElement('Lagrange', Cell('tetrahedron', Space(3)), 1, None), 0), Product(FloatValue(10.0, (), (), {}), Argument(FiniteElement('Lagrange', Cell('tetrahedron', Space(3)), 1, None), 1))), Measure('cell', 1, None)), Integral(Product(Argument(FiniteElement('Lagrange', Cell('tetrahedron', Space(3)), 1, None), 0), Argument(FiniteElement('Lagrange', Cell('tetrahedron', Space(3)), 1, None), 1)), Measure('exterior_facet', 0, None)), Integral(Product(Argument(FiniteElement('Lagrange', Cell('tetrahedron', Space(3)), 1, None), 0), Product(FloatValue(2.0, (), (), {}), Argument(FiniteElement('Lagrange', Cell('tetrahedron', Space(3)), 1, None), 1))), Measure('exterior_facet', 1, None)), Integral(Product(PositiveRestricted(Argument(FiniteElement('Lagrange', Cell('tetrahedron', Space(3)), 1, None), 0)), PositiveRestricted(Argument(FiniteElement('Lagrange', Cell('tetrahedron', Space(3)), 1, None), 1))), Measure('interior_facet', 0, None)), Integral(Product(PositiveRestricted(Argument(FiniteElement('Lagrange', Cell('tetrahedron', Space(3)), 1, None), 0)), Product(FloatValue(4.3, (), (), {}), PositiveRestricted(Argument(FiniteElement('Lagrange', Cell('tetrahedron', Space(3)), 1, None), 1)))), Measure('interior_facet', 1, None))])";
   }
 
   /// Return the rank of the global tensor (r)
