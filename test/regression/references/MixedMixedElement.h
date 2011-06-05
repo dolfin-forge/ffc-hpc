@@ -19660,7 +19660,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Indexed(Argument(MixedElement(*[MixedElement(*[VectorElement('Discontinuous Lagrange', Cell('triangle', Space(2)), 0, 2, None), FiniteElement('Lagrange', Cell('triangle', Space(2)), 2, None)], **{'value_shape': (3,) }), FiniteElement('Raviart-Thomas', Cell('triangle', Space(2)), 3, None)], **{'value_shape': (5,) }), 0), MultiIndex((FixedIndex(0),), {FixedIndex(0): 5})), Measure('cell', 0, None))])";
+    return "Form([Integral(Indexed(Argument(MixedElement(*[MixedElement(*[VectorElement('Discontinuous Lagrange', Cell('triangle', Space(2)), 0, 2, None), FiniteElement('Lagrange', Cell('triangle', Space(2)), 2, None)], **{'value_shape': (3,) }), FiniteElement('Raviart-Thomas', Cell('triangle', Space(2)), 3, None)], **{'value_shape': (5,) }), 0), MultiIndex((FixedIndex(0),), {FixedIndex(0): 5})), Measure('cell', 0, None, None))])";
   }
 
   /// Return the rank of the global tensor (r)
