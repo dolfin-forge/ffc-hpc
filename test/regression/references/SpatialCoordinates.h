@@ -2469,19 +2469,37 @@ public:
     
     
     // Array of quadrature weights.
-    static const double W3[3] = {0.16666667, 0.16666667, 0.16666667};
-    // Quadrature points on the UFC reference element: (0.16666667, 0.16666667), (0.16666667, 0.66666667), (0.66666667, 0.16666667)
+    static const double W12[12] = {0.02542245, 0.02542245, 0.02542245, 0.05839314, 0.05839314, 0.05839314, 0.04142554, 0.04142554, 0.04142554, 0.04142554, 0.04142554, 0.04142554};
+    // Quadrature points on the UFC reference element: (0.87382197, 0.06308901), (0.06308901, 0.87382197), (0.06308901, 0.06308901), (0.50142651, 0.24928675), (0.24928675, 0.50142651), (0.24928675, 0.24928675), (0.63650250, 0.31035245), (0.63650250, 0.05314505), (0.31035245, 0.63650250), (0.31035245, 0.05314505), (0.05314505, 0.63650250), (0.05314505, 0.31035245)
     
     // Value of basis functions at quadrature points.
-    static const double FE0[3][6] = \
-    {{0.22222222, -0.11111111, -0.11111111, 0.11111111, 0.44444444, 0.44444444},
-    {-0.11111111, -0.11111111, 0.22222222, 0.44444444, 0.44444444, 0.11111111},
-    {-0.11111111, 0.22222222, -0.11111111, 0.44444444, 0.11111111, 0.44444444}};
+    static const double FE0[12][6] = \
+    {{-0.05512857, 0.65330770, -0.05512857, 0.22051427, 0.01592089, 0.22051427},
+    {-0.05512857, -0.05512857, 0.65330770, 0.22051427, 0.22051427, 0.01592089},
+    {0.65330770, -0.05512857, -0.05512857, 0.01592089, 0.22051427, 0.22051427},
+    {-0.12499898, 0.00143058, -0.12499898, 0.49999593, 0.24857553, 0.49999593},
+    {-0.12499898, -0.12499898, 0.00143058, 0.49999593, 0.49999593, 0.24857553},
+    {0.00143058, -0.12499898, -0.12499898, 0.24857553, 0.49999593, 0.49999593},
+    {-0.04749626, 0.17376836, -0.11771516, 0.79016044, 0.06597479, 0.13530783},
+    {-0.11771516, 0.17376836, -0.04749626, 0.13530783, 0.06597479, 0.79016044},
+    {-0.04749626, -0.11771516, 0.17376836, 0.79016044, 0.13530783, 0.06597479},
+    {0.17376836, -0.11771516, -0.04749626, 0.06597479, 0.13530783, 0.79016044},
+    {-0.11771516, -0.04749626, 0.17376836, 0.13530783, 0.79016044, 0.06597479},
+    {0.17376836, -0.04749626, -0.11771516, 0.06597479, 0.79016044, 0.13530783}};
     
-    static const double FEA3_f0[3][3] = \
-    {{0.66666667, 0.16666667, 0.16666667},
-    {0.16666667, 0.16666667, 0.66666667},
-    {0.16666667, 0.66666667, 0.16666667}};
+    static const double FEA12_f0[12][3] = \
+    {{0.06308901, 0.87382197, 0.06308901},
+    {0.06308901, 0.06308901, 0.87382197},
+    {0.87382197, 0.06308901, 0.06308901},
+    {0.24928675, 0.50142651, 0.24928675},
+    {0.24928675, 0.24928675, 0.50142651},
+    {0.50142651, 0.24928675, 0.24928675},
+    {0.05314505, 0.63650250, 0.31035245},
+    {0.31035245, 0.63650250, 0.05314505},
+    {0.05314505, 0.31035245, 0.63650250},
+    {0.63650250, 0.31035245, 0.05314505},
+    {0.31035245, 0.05314505, 0.63650250},
+    {0.63650250, 0.05314505, 0.31035245}};
     
     // Reset values in the element tensor.
     for (unsigned int r = 0; r < 6; r++)
@@ -2495,20 +2513,20 @@ public:
     // Loop quadrature points for integral.
     
     // Declare array to hold physical coordinate of quadrature point.
-    double X3[2];
-    // Number of operations to compute element tensor for following IP loop = 264
-    for (unsigned int ip = 0; ip < 3; ip++)
+    double X12[2];
+    // Number of operations to compute element tensor for following IP loop = 1056
+    for (unsigned int ip = 0; ip < 12; ip++)
     {
       
       // Compute physical coordinate of quadrature point, operations: 10.
-      X3[0] = FEA3_f0[ip][0]*x[0][0] + FEA3_f0[ip][1]*x[1][0] + FEA3_f0[ip][2]*x[2][0];
-      X3[1] = FEA3_f0[ip][0]*x[0][1] + FEA3_f0[ip][1]*x[1][1] + FEA3_f0[ip][2]*x[2][1];
+      X12[0] = FEA12_f0[ip][0]*x[0][0] + FEA12_f0[ip][1]*x[1][0] + FEA12_f0[ip][2]*x[2][0];
+      X12[1] = FEA12_f0[ip][0]*x[0][1] + FEA12_f0[ip][1]*x[1][1] + FEA12_f0[ip][2]*x[2][1];
       
       // Number of operations for primary indices: 78
       for (unsigned int j = 0; j < 6; j++)
       {
         // Number of operations to compute entry: 13
-        A[j] += FE0[ip][j]*(10.00000000*(std::exp((-1.00000000)*((((X3[0] + -0.50000000))*((X3[0] + -0.50000000)) + ((X3[1] + -0.50000000))*((X3[1] + -0.50000000))))/(0.02000000))))*W3[ip]*det;
+        A[j] += FE0[ip][j]*(10.00000000*(std::exp((-1.00000000)*((((X12[0] + -0.50000000))*((X12[0] + -0.50000000)) + ((X12[1] + -0.50000000))*((X12[1] + -0.50000000))))/(0.02000000))))*W12[ip]*det;
       }// end loop over 'j'
     }// end loop over 'ip'
   }
@@ -2579,33 +2597,39 @@ public:
     
     
     // Array of quadrature weights.
-    static const double W2[2] = {0.50000000, 0.50000000};
-    // Quadrature points on the UFC reference element: (0.21132487), (0.78867513)
+    static const double W3[3] = {0.27777778, 0.44444444, 0.27777778};
+    // Quadrature points on the UFC reference element: (0.11270167), (0.50000000), (0.88729833)
     
     // Value of basis functions at quadrature points.
-    static const double FE0_f0[2][6] = \
-    {{0.00000000, 0.45534180, -0.12200847, 0.66666667, 0.00000000, 0.00000000},
-    {0.00000000, -0.12200847, 0.45534180, 0.66666667, 0.00000000, 0.00000000}};
+    static const double FE0_f0[3][6] = \
+    {{0.00000000, 0.68729833, -0.08729833, 0.40000000, 0.00000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
+    {0.00000000, -0.08729833, 0.68729833, 0.40000000, 0.00000000, 0.00000000}};
     
-    static const double FE0_f1[2][6] = \
-    {{0.45534180, 0.00000000, -0.12200847, 0.00000000, 0.66666667, 0.00000000},
-    {-0.12200847, 0.00000000, 0.45534180, 0.00000000, 0.66666667, 0.00000000}};
+    static const double FE0_f1[3][6] = \
+    {{0.68729833, 0.00000000, -0.08729833, 0.00000000, 0.40000000, 0.00000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
+    {-0.08729833, 0.00000000, 0.68729833, 0.00000000, 0.40000000, 0.00000000}};
     
-    static const double FE0_f2[2][6] = \
-    {{0.45534180, -0.12200847, 0.00000000, 0.00000000, 0.00000000, 0.66666667},
-    {-0.12200847, 0.45534180, 0.00000000, 0.00000000, 0.00000000, 0.66666667}};
+    static const double FE0_f2[3][6] = \
+    {{0.68729833, -0.08729833, 0.00000000, 0.00000000, 0.00000000, 0.40000000},
+    {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000},
+    {-0.08729833, 0.68729833, 0.00000000, 0.00000000, 0.00000000, 0.40000000}};
     
-    static const double FEA2_f0[2][3] = \
-    {{0.00000000, 0.78867513, 0.21132487},
-    {0.00000000, 0.21132487, 0.78867513}};
+    static const double FEA3_f0[3][3] = \
+    {{0.00000000, 0.88729833, 0.11270167},
+    {0.00000000, 0.50000000, 0.50000000},
+    {0.00000000, 0.11270167, 0.88729833}};
     
-    static const double FEA2_f1[2][3] = \
-    {{0.78867513, 0.00000000, 0.21132487},
-    {0.21132487, 0.00000000, 0.78867513}};
+    static const double FEA3_f1[3][3] = \
+    {{0.88729833, 0.00000000, 0.11270167},
+    {0.50000000, 0.00000000, 0.50000000},
+    {0.11270167, 0.00000000, 0.88729833}};
     
-    static const double FEA2_f2[2][3] = \
-    {{0.78867513, 0.21132487, 0.00000000},
-    {0.21132487, 0.78867513, 0.00000000}};
+    static const double FEA3_f2[3][3] = \
+    {{0.88729833, 0.11270167, 0.00000000},
+    {0.50000000, 0.50000000, 0.00000000},
+    {0.11270167, 0.88729833, 0.00000000}};
     
     // Reset values in the element tensor.
     for (unsigned int r = 0; r < 6; r++)
@@ -2619,75 +2643,75 @@ public:
     {
     case 0:
       {
-        // Total number of operations to compute element tensor (from this point): 80
+        // Total number of operations to compute element tensor (from this point): 120
       
       // Loop quadrature points for integral.
       
       // Declare array to hold physical coordinate of quadrature point.
-      double X2[2];
-      // Number of operations to compute element tensor for following IP loop = 80
-      for (unsigned int ip = 0; ip < 2; ip++)
+      double X3[2];
+      // Number of operations to compute element tensor for following IP loop = 120
+      for (unsigned int ip = 0; ip < 3; ip++)
       {
         
         // Compute physical coordinate of quadrature point, operations: 10.
-        X2[0] = FEA2_f0[ip][0]*x[0][0] + FEA2_f0[ip][1]*x[1][0] + FEA2_f0[ip][2]*x[2][0];
-        X2[1] = FEA2_f0[ip][0]*x[0][1] + FEA2_f0[ip][1]*x[1][1] + FEA2_f0[ip][2]*x[2][1];
+        X3[0] = FEA3_f0[ip][0]*x[0][0] + FEA3_f0[ip][1]*x[1][0] + FEA3_f0[ip][2]*x[2][0];
+        X3[1] = FEA3_f0[ip][0]*x[0][1] + FEA3_f0[ip][1]*x[1][1] + FEA3_f0[ip][2]*x[2][1];
         
         // Number of operations for primary indices: 30
         for (unsigned int j = 0; j < 6; j++)
         {
           // Number of operations to compute entry: 5
-          A[j] += FE0_f0[ip][j]*std::sin(5.00000000*X2[0])*W2[ip]*det;
+          A[j] += FE0_f0[ip][j]*std::sin(5.00000000*X3[0])*W3[ip]*det;
         }// end loop over 'j'
       }// end loop over 'ip'
         break;
       }
     case 1:
       {
-        // Total number of operations to compute element tensor (from this point): 80
+        // Total number of operations to compute element tensor (from this point): 120
       
       // Loop quadrature points for integral.
       
       // Declare array to hold physical coordinate of quadrature point.
-      double X2[2];
-      // Number of operations to compute element tensor for following IP loop = 80
-      for (unsigned int ip = 0; ip < 2; ip++)
+      double X3[2];
+      // Number of operations to compute element tensor for following IP loop = 120
+      for (unsigned int ip = 0; ip < 3; ip++)
       {
         
         // Compute physical coordinate of quadrature point, operations: 10.
-        X2[0] = FEA2_f1[ip][0]*x[0][0] + FEA2_f1[ip][1]*x[1][0] + FEA2_f1[ip][2]*x[2][0];
-        X2[1] = FEA2_f1[ip][0]*x[0][1] + FEA2_f1[ip][1]*x[1][1] + FEA2_f1[ip][2]*x[2][1];
+        X3[0] = FEA3_f1[ip][0]*x[0][0] + FEA3_f1[ip][1]*x[1][0] + FEA3_f1[ip][2]*x[2][0];
+        X3[1] = FEA3_f1[ip][0]*x[0][1] + FEA3_f1[ip][1]*x[1][1] + FEA3_f1[ip][2]*x[2][1];
         
         // Number of operations for primary indices: 30
         for (unsigned int j = 0; j < 6; j++)
         {
           // Number of operations to compute entry: 5
-          A[j] += FE0_f1[ip][j]*std::sin(5.00000000*X2[0])*W2[ip]*det;
+          A[j] += FE0_f1[ip][j]*std::sin(5.00000000*X3[0])*W3[ip]*det;
         }// end loop over 'j'
       }// end loop over 'ip'
         break;
       }
     case 2:
       {
-        // Total number of operations to compute element tensor (from this point): 80
+        // Total number of operations to compute element tensor (from this point): 120
       
       // Loop quadrature points for integral.
       
       // Declare array to hold physical coordinate of quadrature point.
-      double X2[2];
-      // Number of operations to compute element tensor for following IP loop = 80
-      for (unsigned int ip = 0; ip < 2; ip++)
+      double X3[2];
+      // Number of operations to compute element tensor for following IP loop = 120
+      for (unsigned int ip = 0; ip < 3; ip++)
       {
         
         // Compute physical coordinate of quadrature point, operations: 10.
-        X2[0] = FEA2_f2[ip][0]*x[0][0] + FEA2_f2[ip][1]*x[1][0] + FEA2_f2[ip][2]*x[2][0];
-        X2[1] = FEA2_f2[ip][0]*x[0][1] + FEA2_f2[ip][1]*x[1][1] + FEA2_f2[ip][2]*x[2][1];
+        X3[0] = FEA3_f2[ip][0]*x[0][0] + FEA3_f2[ip][1]*x[1][0] + FEA3_f2[ip][2]*x[2][0];
+        X3[1] = FEA3_f2[ip][0]*x[0][1] + FEA3_f2[ip][1]*x[1][1] + FEA3_f2[ip][2]*x[2][1];
         
         // Number of operations for primary indices: 30
         for (unsigned int j = 0; j < 6; j++)
         {
           // Number of operations to compute entry: 5
-          A[j] += FE0_f2[ip][j]*std::sin(5.00000000*X2[0])*W2[ip]*det;
+          A[j] += FE0_f2[ip][j]*std::sin(5.00000000*X3[0])*W3[ip]*det;
         }// end loop over 'j'
       }// end loop over 'ip'
         break;
@@ -2880,7 +2904,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Product(Argument(FiniteElement('Lagrange', Cell('triangle', Space(2)), 2, None), 0), Product(FloatValue(10.00000000, (), (), {}), exp(Division(Product(IntValue(-1, (), (), {}), Sum(Power(Sum(FloatValue(-0.50000000, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(0),), {FixedIndex(0): 2}))), IntValue(2, (), (), {})), Power(Sum(FloatValue(-0.50000000, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(1),), {FixedIndex(1): 2}))), IntValue(2, (), (), {})))), FloatValue(0.02000000, (), (), {}))))), Measure('cell', 0, None, None)), Integral(Product(Argument(FiniteElement('Lagrange', Cell('triangle', Space(2)), 2, None), 0), sin(Product(FloatValue(5.00000000, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(0),), {FixedIndex(0): 2}))))), Measure('exterior_facet', 0, None, None))])";
+    return "Form([Integral(Product(Argument(FiniteElement('Lagrange', Cell('triangle', Space(2)), 2, None), 0), Product(FloatValue(10.00000000, (), (), {}), exp(Division(Product(IntValue(-1, (), (), {}), Sum(Power(Sum(FloatValue(-0.50000000, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(0),), {}))), IntValue(2, (), (), {})), Power(Sum(FloatValue(-0.50000000, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(1),), {}))), IntValue(2, (), (), {})))), FloatValue(0.02000000, (), (), {}))))), Measure('cell', 0, None, None)), Integral(Product(Argument(FiniteElement('Lagrange', Cell('triangle', Space(2)), 2, None), 0), sin(Product(FloatValue(5.00000000, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(0),), {}))))), Measure('exterior_facet', 0, None, None))])";
   }
 
   /// Return the rank of the global tensor (r)

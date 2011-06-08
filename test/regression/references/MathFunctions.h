@@ -1295,14 +1295,17 @@ public:
     
     
     // Array of quadrature weights.
-    static const double W3[3] = {0.16666667, 0.16666667, 0.16666667};
-    // Quadrature points on the UFC reference element: (0.16666667, 0.16666667), (0.16666667, 0.66666667), (0.66666667, 0.16666667)
+    static const double W6[6] = {0.05497587, 0.05497587, 0.05497587, 0.11169079, 0.11169079, 0.11169079};
+    // Quadrature points on the UFC reference element: (0.81684757, 0.09157621), (0.09157621, 0.81684757), (0.09157621, 0.09157621), (0.10810302, 0.44594849), (0.44594849, 0.10810302), (0.44594849, 0.44594849)
     
     // Value of basis functions at quadrature points.
-    static const double FE0[3][3] = \
-    {{0.66666667, 0.16666667, 0.16666667},
-    {0.16666667, 0.16666667, 0.66666667},
-    {0.16666667, 0.66666667, 0.16666667}};
+    static const double FE0[6][3] = \
+    {{0.09157621, 0.81684757, 0.09157621},
+    {0.09157621, 0.09157621, 0.81684757},
+    {0.81684757, 0.09157621, 0.09157621},
+    {0.44594849, 0.10810302, 0.44594849},
+    {0.44594849, 0.44594849, 0.10810302},
+    {0.10810302, 0.44594849, 0.44594849}};
     
     // Reset values in the element tensor.
     A[0] = 0.00000000;
@@ -1311,8 +1314,8 @@ public:
     // Optimisations: ('eliminate zeros', False), ('ignore ones', False), ('ignore zero tables', False), ('optimisation', False), ('remove zero terms', False)
     
     // Loop quadrature points for integral.
-    // Number of operations to compute element tensor for following IP loop = 231
-    for (unsigned int ip = 0; ip < 3; ip++)
+    // Number of operations to compute element tensor for following IP loop = 462
+    for (unsigned int ip = 0; ip < 6; ip++)
     {
       
       // Coefficient declarations.
@@ -1328,7 +1331,7 @@ public:
       
       // Number of operations for primary indices: 65
       // Number of operations to compute entry: 65
-      A[0] += (std::atan(F0/(F1)) + ((std::atan((F0 + (-1.00000000)*F1)) + (std::atan(F0) + ((std::asin(F0*F1) + (((((std::acos((F0 + (-1.00000000)*F1)) + (std::acos(F0) + (std::tan(F0/(F1)) + ((((std::sin(F0/(F1)) + ((std::sin((F0 + (-1.00000000)*F1)) + (std::sin(F0) + ((std::cos(F0*F1) + (std::cos((F0 + (-1.00000000)*F1)) + (((std::log(F0*F1) + (((std::exp(F0/(F1)) + ((((std::sqrt(F0/(F1)) + ((std::sqrt((F0 + (-1.00000000)*F1)) + std::sqrt(F0)) + std::sqrt(F0*F1))) + std::exp(F0)) + std::exp((F0 + (-1.00000000)*F1))) + std::exp(F0*F1))) + std::log(F0)) + std::log((F0 + (-1.00000000)*F1)))) + std::log(F0/(F1))) + std::cos(F0)))) + std::cos(F0/(F1))))) + std::sin(F0*F1))) + std::tan(F0)) + std::tan((F0 + (-1.00000000)*F1))) + std::tan(F0*F1))))) + std::acos(F0*F1)) + std::acos(F0/(F1))) + std::asin(F0)) + std::asin((F0 + (-1.00000000)*F1)))) + std::asin(F0/(F1))))) + std::atan(F0*F1)))*W3[ip]*det;
+      A[0] += (std::atan(F0/(F1)) + ((std::atan((F0 + (-1.00000000)*F1)) + (std::atan(F0) + ((std::asin(F0*F1) + (((((std::acos((F0 + (-1.00000000)*F1)) + (std::acos(F0) + (std::tan(F0/(F1)) + ((((std::sin(F0/(F1)) + ((std::sin((F0 + (-1.00000000)*F1)) + (std::sin(F0) + ((std::cos(F0*F1) + (std::cos((F0 + (-1.00000000)*F1)) + (((std::log(F0*F1) + (((std::exp(F0/(F1)) + ((((std::sqrt(F0/(F1)) + ((std::sqrt((F0 + (-1.00000000)*F1)) + std::sqrt(F0)) + std::sqrt(F0*F1))) + std::exp(F0)) + std::exp((F0 + (-1.00000000)*F1))) + std::exp(F0*F1))) + std::log(F0)) + std::log((F0 + (-1.00000000)*F1)))) + std::log(F0/(F1))) + std::cos(F0)))) + std::cos(F0/(F1))))) + std::sin(F0*F1))) + std::tan(F0)) + std::tan((F0 + (-1.00000000)*F1))) + std::tan(F0*F1))))) + std::acos(F0*F1)) + std::acos(F0/(F1))) + std::asin(F0)) + std::asin((F0 + (-1.00000000)*F1)))) + std::asin(F0/(F1))))) + std::atan(F0*F1)))*W6[ip]*det;
     }// end loop over 'ip'
   }
 
