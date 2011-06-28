@@ -2399,27 +2399,19 @@ public:
       // Compute physical coordinate of quadrature point, operations: 10.
       X6[0] = FEA6_f0[ip][0]*x[0][0] + FEA6_f0[ip][1]*x[1][0] + FEA6_f0[ip][2]*x[2][0];
       X6[1] = FEA6_f0[ip][0]*x[0][1] + FEA6_f0[ip][1]*x[1][1] + FEA6_f0[ip][2]*x[2][1];
-      double C[7];
-      // Compute conditional, operations: 0.
-      C[0] = (X6[0] >= 0.55000000) ? -1.00000000 : 0.00000000;
-      // Compute conditional, operations: 0.
-      C[1] = (X6[0] <= 0.95000000) ? C[0] : 0.00000000;
-      // Compute conditional, operations: 0.
-      C[2] = (X6[1] >= 0.05000000) ? C[1] : 0.00000000;
-      // Compute conditional, operations: 0.
-      C[3] = (X6[1] <= 0.45000000) ? C[2] : 0.00000000;
+      double C[3];
       // Compute conditional, operations: 4.
-      C[4] = ((0.55000000 + (((-1.00000000)*X6[0] + X6[1]) + -0.05000000)) >= 0.00000000) ? C[3] : 0.00000000;
+      C[0] = ((0.55000000 + (((-1.00000000)*X6[0] + X6[1]) + -0.05000000)) >= 0.00000000 && X6[0] >= 0.55000000 && X6[0] <= 0.95000000 && !(X6[1] < 0.05000000 || X6[1] > 0.45000000)) ? -1.00000000 : 0.00000000;
       // Compute conditional, operations: 7.
-      C[5] = ((((X6[0] + -0.33000000))*((X6[0] + -0.33000000)) + ((-0.67000000 + X6[1]))*((-0.67000000 + X6[1]))) <= 0.01500000) ? -1.00000000 : 5.00000000;
+      C[1] = ((((X6[0] + -0.33000000))*((X6[0] + -0.33000000)) + ((-0.67000000 + X6[1]))*((-0.67000000 + X6[1]))) <= 0.01500000) ? -1.00000000 : 5.00000000;
       // Compute conditional, operations: 7.
-      C[6] = ((((X6[0] + -0.33000000))*((X6[0] + -0.33000000)) + ((-0.67000000 + X6[1]))*((-0.67000000 + X6[1]))) <= 0.02500000) ? C[5] : 0.00000000;
+      C[2] = ((((X6[0] + -0.33000000))*((X6[0] + -0.33000000)) + ((-0.67000000 + X6[1]))*((-0.67000000 + X6[1]))) <= 0.02500000) ? C[1] : 0.00000000;
       
       // Number of operations for primary indices: 30
       for (unsigned int j = 0; j < 6; j++)
       {
         // Number of operations to compute entry: 5
-        A[j] += FE0[ip][j]*((C[6] + C[4]))*W6[ip]*det;
+        A[j] += FE0[ip][j]*((C[0] + C[2]))*W6[ip]*det;
       }// end loop over 'j'
     }// end loop over 'ip'
   }
@@ -2472,7 +2464,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Product(Argument(FiniteElement('Lagrange', Cell('triangle', Space(2)), 2, None), 0), Sum(Conditional(GE(Sum(FloatValue(0.55, (), (), {}), Sum(FloatValue(-0.05, (), (), {}), Sum(Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(1),), {})), Product(IntValue(-1, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(0),), {})))))), Zero((), (), {})), Conditional(LE(Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(1),), {})), FloatValue(0.45, (), (), {})), Conditional(GE(Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(1),), {})), FloatValue(0.05, (), (), {})), Conditional(LE(Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(0),), {})), FloatValue(0.95, (), (), {})), Conditional(GE(Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(0),), {})), FloatValue(0.55, (), (), {})), FloatValue(-1, (), (), {}), Zero((), (), {})), Zero((), (), {})), Zero((), (), {})), Zero((), (), {})), Zero((), (), {})), Conditional(LE(Sum(Power(Sum(FloatValue(-0.33, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(0),), {}))), IntValue(2, (), (), {})), Power(Sum(FloatValue(-0.67, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(1),), {}))), IntValue(2, (), (), {}))), FloatValue(0.025, (), (), {})), Conditional(LE(Sum(Power(Sum(FloatValue(-0.33, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(0),), {}))), IntValue(2, (), (), {})), Power(Sum(FloatValue(-0.67, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(1),), {}))), IntValue(2, (), (), {}))), FloatValue(0.015, (), (), {})), FloatValue(-1, (), (), {}), FloatValue(5, (), (), {})), Zero((), (), {})))), Measure('cell', 0, None, None))])";
+    return "Form([Integral(Product(Argument(FiniteElement('Lagrange', Cell('triangle', Space(2)), 2, None), 0), Sum(Conditional(AndCondition(GE(Sum(FloatValue(0.55, (), (), {}), Sum(FloatValue(-0.05, (), (), {}), Sum(Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(1),), {})), Product(IntValue(-1, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(0),), {})))))), Zero((), (), {})), AndCondition(AndCondition(GE(Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(0),), {})), FloatValue(0.55, (), (), {})), LE(Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(0),), {})), FloatValue(0.95, (), (), {}))), NotCondition(OrCondition(LT(Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(1),), {})), FloatValue(0.05, (), (), {})), GT(Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(1),), {})), FloatValue(0.45, (), (), {})))))), FloatValue(-1, (), (), {}), Zero((), (), {})), Conditional(LE(Sum(Power(Sum(FloatValue(-0.33, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(0),), {}))), IntValue(2, (), (), {})), Power(Sum(FloatValue(-0.67, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(1),), {}))), IntValue(2, (), (), {}))), FloatValue(0.025, (), (), {})), Conditional(LE(Sum(Power(Sum(FloatValue(-0.33, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(0),), {}))), IntValue(2, (), (), {})), Power(Sum(FloatValue(-0.67, (), (), {}), Indexed(SpatialCoordinate(Cell('triangle', Space(2))), MultiIndex((FixedIndex(1),), {}))), IntValue(2, (), (), {}))), FloatValue(0.015, (), (), {})), FloatValue(-1, (), (), {}), FloatValue(5, (), (), {})), Zero((), (), {})))), Measure('cell', 0, None, None))])";
   }
 
   /// Return the rank of the global tensor (r)
