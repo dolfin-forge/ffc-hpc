@@ -1957,7 +1957,7 @@ public:
   /// Return a string identifying the form
   virtual const char* signature() const
   {
-    return "Form([Integral(Coefficient(FiniteElement('Lagrange', Cell('tetrahedron', Space(3)), 1, None), 0), Measure('cell', 2, None, None)), Integral(Coefficient(FiniteElement('Lagrange', Cell('tetrahedron', Space(3)), 1, None), 0), Measure('exterior_facet', 5, None, None))])";
+    return "Form([Integral(Coefficient(FiniteElement('Lagrange', Cell('tetrahedron', Space(3)), 1, None), 0), Measure('cell', 2, None)), Integral(Coefficient(FiniteElement('Lagrange', Cell('tetrahedron', Space(3)), 1, None), 0), Measure('exterior_facet', 5, None))])";
   }
 
   /// Return the rank of the global tensor (r)
