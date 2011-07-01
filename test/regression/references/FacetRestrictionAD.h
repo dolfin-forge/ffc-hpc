@@ -1811,6 +1811,333 @@ public:
 
 };
 
+/// This class defines the interface for the tabulation of the cell
+/// tensor corresponding to the local contribution to a form from
+/// the integral over a cell.
+
+class facetrestrictionad_cell_integral_1_0: public ufc::cell_integral
+{
+public:
+
+  /// Constructor
+  facetrestrictionad_cell_integral_1_0() : ufc::cell_integral()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~facetrestrictionad_cell_integral_1_0()
+  {
+    // Do nothing
+  }
+
+  /// Tabulate the tensor for the contribution from a local cell
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c) const
+  {
+    // Number of operations (multiply-add pairs) for Jacobian data:      11
+    // Number of operations (multiply-add pairs) for geometry tensor:    20
+    // Number of operations (multiply-add pairs) for tensor contraction: 14
+    // Total number of operations (multiply-add pairs):                  45
+    
+    // Extract vertex coordinates
+    const double * const * x = c.coordinates;
+    
+    // Compute Jacobian of affine map from reference cell
+    const double J_00 = x[1][0] - x[0][0];
+    const double J_01 = x[2][0] - x[0][0];
+    const double J_10 = x[1][1] - x[0][1];
+    const double J_11 = x[2][1] - x[0][1];
+    
+    // Compute determinant of Jacobian
+    double detJ = J_00*J_11 - J_01*J_10;
+    
+    // Compute inverse of Jacobian
+    const double K_00 =  J_11 / detJ;
+    const double K_01 = -J_01 / detJ;
+    const double K_10 = -J_10 / detJ;
+    const double K_11 =  J_00 / detJ;
+    
+    // Set scale factor
+    const double det = std::abs(detJ);
+    
+    // Compute geometry tensor
+    const double G0_0_0_0 = det*(w[0][0]*((K_00*K_00 + K_01*K_01)));
+    const double G0_0_0_1 = det*(w[0][0]*((K_00*K_10 + K_01*K_11)));
+    const double G0_0_1_0 = det*(w[0][1]*((K_00*K_00 + K_01*K_01)));
+    const double G0_0_2_1 = det*(w[0][2]*((K_00*K_10 + K_01*K_11)));
+    const double G0_1_0_0 = det*(w[0][0]*((K_10*K_00 + K_11*K_01)));
+    const double G0_1_0_1 = det*(w[0][0]*((K_10*K_10 + K_11*K_11)));
+    const double G0_1_1_0 = det*(w[0][1]*((K_10*K_00 + K_11*K_01)));
+    const double G0_1_2_1 = det*(w[0][2]*((K_10*K_10 + K_11*K_11)));
+    
+    // Compute element tensor
+    A[0] = 0.50000000*G0_0_0_0 + 0.50000000*G0_0_0_1 - 0.50000000*G0_0_1_0 - 0.50000000*G0_0_2_1 + 0.50000000*G0_1_0_0 + 0.50000000*G0_1_0_1 - 0.50000000*G0_1_1_0 - 0.50000000*G0_1_2_1;
+    A[1] = -0.50000000*G0_0_0_0 - 0.50000000*G0_0_0_1 + 0.50000000*G0_0_1_0 + 0.50000000*G0_0_2_1;
+    A[2] = -0.50000000*G0_1_0_0 - 0.50000000*G0_1_0_1 + 0.50000000*G0_1_1_0 + 0.50000000*G0_1_2_1;
+  }
+
+  /// Tabulate the tensor for the contribution from a local cell
+  /// using the specified reference cell quadrature points/weights
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c,
+                               unsigned int num_quadrature_points,
+                               const double * const * quadrature_points,
+                               const double* quadrature_weights) const
+  {
+    std::cerr << "*** FFC warning: " << "Quadrature version of tabulate_tensor not available when using the FFC tensor representation." << std::endl;
+  }
+
+};
+
+/// This class defines the interface for the tabulation of the
+/// interior facet tensor corresponding to the local contribution to
+/// a form from the integral over an interior facet.
+
+class facetrestrictionad_interior_facet_integral_1_0: public ufc::interior_facet_integral
+{
+public:
+
+  /// Constructor
+  facetrestrictionad_interior_facet_integral_1_0() : ufc::interior_facet_integral()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~facetrestrictionad_interior_facet_integral_1_0()
+  {
+    // Do nothing
+  }
+
+  /// Tabulate the tensor for the contribution from a local interior facet
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c0,
+                               const ufc::cell& c1,
+                               unsigned int facet0,
+                               unsigned int facet1) const
+  {
+    // Number of operations (multiply-add pairs) for Jacobian data:      25
+    // Number of operations (multiply-add pairs) for geometry tensor:    80
+    // Number of operations (multiply-add pairs) for tensor contraction: 549
+    // Total number of operations (multiply-add pairs):                  654
+    
+    // Extract vertex coordinates
+    const double * const * x0 = c0.coordinates;
+    
+    // Compute Jacobian of affine map from reference cell
+    const double J0_00 = x0[1][0] - x0[0][0];
+    const double J0_01 = x0[2][0] - x0[0][0];
+    const double J0_10 = x0[1][1] - x0[0][1];
+    const double J0_11 = x0[2][1] - x0[0][1];
+    
+    // Compute determinant of Jacobian
+    double detJ0 = J0_00*J0_11 - J0_01*J0_10;
+    
+    // Compute inverse of Jacobian
+    const double K0_00 =  J0_11 / detJ0;
+    const double K0_01 = -J0_01 / detJ0;
+    const double K0_10 = -J0_10 / detJ0;
+    const double K0_11 =  J0_00 / detJ0;// Extract vertex coordinates
+    const double * const * x1 = c1.coordinates;
+    
+    // Compute Jacobian of affine map from reference cell
+    const double J1_00 = x1[1][0] - x1[0][0];
+    const double J1_01 = x1[2][0] - x1[0][0];
+    const double J1_10 = x1[1][1] - x1[0][1];
+    const double J1_11 = x1[2][1] - x1[0][1];
+    
+    // Compute determinant of Jacobian
+    double detJ1 = J1_00*J1_11 - J1_01*J1_10;
+    
+    // Compute inverse of Jacobian
+    const double K1_00 =  J1_11 / detJ1;
+    const double K1_01 = -J1_01 / detJ1;
+    const double K1_10 = -J1_10 / detJ1;
+    const double K1_11 =  J1_00 / detJ1;
+    
+    // Get vertices on edge
+    static unsigned int edge_vertices[3][2] = {{1, 2}, {0, 2}, {0, 1}};
+    const unsigned int v0 = edge_vertices[facet0][0];
+    const unsigned int v1 = edge_vertices[facet0][1];
+    
+    // Compute scale factor (length of edge scaled by length of reference interval)
+    const double dx0 = x0[v1][0] - x0[v0][0];
+    const double dx1 = x0[v1][1] - x0[v0][1];
+    const double det = std::sqrt(dx0*dx0 + dx1*dx1);
+    
+    // Compute geometry tensor
+    const double G0_0_3_0 = det*(w[0][3]*((K1_00*K1_00 + K1_01*K1_01)));
+    const double G0_0_3_1 = det*(w[0][3]*((K1_00*K1_10 + K1_01*K1_11)));
+    const double G0_0_4_0 = det*(w[0][4]*((K1_00*K1_00 + K1_01*K1_01)));
+    const double G0_0_5_1 = det*(w[0][5]*((K1_00*K1_10 + K1_01*K1_11)));
+    const double G0_1_3_0 = det*(w[0][3]*((K1_10*K1_00 + K1_11*K1_01)));
+    const double G0_1_3_1 = det*(w[0][3]*((K1_10*K1_10 + K1_11*K1_11)));
+    const double G0_1_4_0 = det*(w[0][4]*((K1_10*K1_00 + K1_11*K1_01)));
+    const double G0_1_5_1 = det*(w[0][5]*((K1_10*K1_10 + K1_11*K1_11)));
+    const double G1_0_0_0 = det*(w[0][0]*((K1_00*K0_00 + K1_01*K0_01)));
+    const double G1_0_0_1 = det*(w[0][0]*((K1_00*K0_10 + K1_01*K0_11)));
+    const double G1_0_1_0 = det*(w[0][1]*((K1_00*K0_00 + K1_01*K0_01)));
+    const double G1_0_2_1 = det*(w[0][2]*((K1_00*K0_10 + K1_01*K0_11)));
+    const double G1_1_0_0 = det*(w[0][0]*((K1_10*K0_00 + K1_11*K0_01)));
+    const double G1_1_0_1 = det*(w[0][0]*((K1_10*K0_10 + K1_11*K0_11)));
+    const double G1_1_1_0 = det*(w[0][1]*((K1_10*K0_00 + K1_11*K0_01)));
+    const double G1_1_2_1 = det*(w[0][2]*((K1_10*K0_10 + K1_11*K0_11)));
+    const double G2_0_3_0 = det*(w[0][3]*((K0_00*K1_00 + K0_01*K1_01)));
+    const double G2_0_3_1 = det*(w[0][3]*((K0_00*K1_10 + K0_01*K1_11)));
+    const double G2_0_4_0 = det*(w[0][4]*((K0_00*K1_00 + K0_01*K1_01)));
+    const double G2_0_5_1 = det*(w[0][5]*((K0_00*K1_10 + K0_01*K1_11)));
+    const double G2_1_3_0 = det*(w[0][3]*((K0_10*K1_00 + K0_11*K1_01)));
+    const double G2_1_3_1 = det*(w[0][3]*((K0_10*K1_10 + K0_11*K1_11)));
+    const double G2_1_4_0 = det*(w[0][4]*((K0_10*K1_00 + K0_11*K1_01)));
+    const double G2_1_5_1 = det*(w[0][5]*((K0_10*K1_10 + K0_11*K1_11)));
+    const double G3_0_0_0 = det*(w[0][0]*((K0_00*K0_00 + K0_01*K0_01)));
+    const double G3_0_0_1 = det*(w[0][0]*((K0_00*K0_10 + K0_01*K0_11)));
+    const double G3_0_1_0 = det*(w[0][1]*((K0_00*K0_00 + K0_01*K0_01)));
+    const double G3_0_2_1 = det*(w[0][2]*((K0_00*K0_10 + K0_01*K0_11)));
+    const double G3_1_0_0 = det*(w[0][0]*((K0_10*K0_00 + K0_11*K0_01)));
+    const double G3_1_0_1 = det*(w[0][0]*((K0_10*K0_10 + K0_11*K0_11)));
+    const double G3_1_1_0 = det*(w[0][1]*((K0_10*K0_00 + K0_11*K0_01)));
+    const double G3_1_2_1 = det*(w[0][2]*((K0_10*K0_10 + K0_11*K0_11)));
+    
+    // Compute element tensor
+    switch (facet0)
+    {
+    case 0:
+      {
+        switch (facet1)
+      {
+      case 0:
+        {
+          A[0] = -0.25000000*G2_0_3_0 - 0.25000000*G2_0_3_1 + 0.25000000*G2_0_4_0 + 0.25000000*G2_0_5_1 - 0.25000000*G2_1_3_0 - 0.25000000*G2_1_3_1 + 0.25000000*G2_1_4_0 + 0.25000000*G2_1_5_1 - 0.25000000*G3_0_0_0 - 0.25000000*G3_0_0_1 + 0.25000000*G3_0_1_0 + 0.25000000*G3_0_2_1 - 0.25000000*G3_1_0_0 - 0.25000000*G3_1_0_1 + 0.25000000*G3_1_1_0 + 0.25000000*G3_1_2_1;
+        A[1] = 0.25000000*G2_0_3_0 + 0.25000000*G2_0_3_1 - 0.25000000*G2_0_4_0 - 0.25000000*G2_0_5_1 + 0.25000000*G3_0_0_0 + 0.25000000*G3_0_0_1 - 0.25000000*G3_0_1_0 - 0.25000000*G3_0_2_1;
+        A[2] = 0.25000000*G2_1_3_0 + 0.25000000*G2_1_3_1 - 0.25000000*G2_1_4_0 - 0.25000000*G2_1_5_1 + 0.25000000*G3_1_0_0 + 0.25000000*G3_1_0_1 - 0.25000000*G3_1_1_0 - 0.25000000*G3_1_2_1;
+        A[3] = -0.25000000*G0_0_3_0 - 0.25000000*G0_0_3_1 + 0.25000000*G0_0_4_0 + 0.25000000*G0_0_5_1 - 0.25000000*G0_1_3_0 - 0.25000000*G0_1_3_1 + 0.25000000*G0_1_4_0 + 0.25000000*G0_1_5_1 - 0.25000000*G1_0_0_0 - 0.25000000*G1_0_0_1 + 0.25000000*G1_0_1_0 + 0.25000000*G1_0_2_1 - 0.25000000*G1_1_0_0 - 0.25000000*G1_1_0_1 + 0.25000000*G1_1_1_0 + 0.25000000*G1_1_2_1;
+        A[4] = 0.25000000*G0_0_3_0 + 0.25000000*G0_0_3_1 - 0.25000000*G0_0_4_0 - 0.25000000*G0_0_5_1 + 0.25000000*G1_0_0_0 + 0.25000000*G1_0_0_1 - 0.25000000*G1_0_1_0 - 0.25000000*G1_0_2_1;
+        A[5] = 0.25000000*G0_1_3_0 + 0.25000000*G0_1_3_1 - 0.25000000*G0_1_4_0 - 0.25000000*G0_1_5_1 + 0.25000000*G1_1_0_0 + 0.25000000*G1_1_0_1 - 0.25000000*G1_1_1_0 - 0.25000000*G1_1_2_1;
+          break;
+        }
+      case 1:
+        {
+          A[0] = -0.25000000*G2_0_3_0 - 0.25000000*G2_0_3_1 + 0.25000000*G2_0_4_0 + 0.25000000*G2_0_5_1 - 0.25000000*G2_1_3_0 - 0.25000000*G2_1_3_1 + 0.25000000*G2_1_4_0 + 0.25000000*G2_1_5_1 - 0.25000000*G3_0_0_0 - 0.25000000*G3_0_0_1 + 0.25000000*G3_0_1_0 + 0.25000000*G3_0_2_1 - 0.25000000*G3_1_0_0 - 0.25000000*G3_1_0_1 + 0.25000000*G3_1_1_0 + 0.25000000*G3_1_2_1;
+        A[1] = 0.25000000*G2_0_3_0 + 0.25000000*G2_0_3_1 - 0.25000000*G2_0_4_0 - 0.25000000*G2_0_5_1 + 0.25000000*G3_0_0_0 + 0.25000000*G3_0_0_1 - 0.25000000*G3_0_1_0 - 0.25000000*G3_0_2_1;
+        A[2] = 0.25000000*G2_1_3_0 + 0.25000000*G2_1_3_1 - 0.25000000*G2_1_4_0 - 0.25000000*G2_1_5_1 + 0.25000000*G3_1_0_0 + 0.25000000*G3_1_0_1 - 0.25000000*G3_1_1_0 - 0.25000000*G3_1_2_1;
+        A[3] = -0.25000000*G0_0_3_0 - 0.25000000*G0_0_3_1 + 0.25000000*G0_0_4_0 + 0.25000000*G0_0_5_1 - 0.25000000*G0_1_3_0 - 0.25000000*G0_1_3_1 + 0.25000000*G0_1_4_0 + 0.25000000*G0_1_5_1 - 0.25000000*G1_0_0_0 - 0.25000000*G1_0_0_1 + 0.25000000*G1_0_1_0 + 0.25000000*G1_0_2_1 - 0.25000000*G1_1_0_0 - 0.25000000*G1_1_0_1 + 0.25000000*G1_1_1_0 + 0.25000000*G1_1_2_1;
+        A[4] = 0.25000000*G0_0_3_0 + 0.25000000*G0_0_3_1 - 0.25000000*G0_0_4_0 - 0.25000000*G0_0_5_1 + 0.25000000*G1_0_0_0 + 0.25000000*G1_0_0_1 - 0.25000000*G1_0_1_0 - 0.25000000*G1_0_2_1;
+        A[5] = 0.25000000*G0_1_3_0 + 0.25000000*G0_1_3_1 - 0.25000000*G0_1_4_0 - 0.25000000*G0_1_5_1 + 0.25000000*G1_1_0_0 + 0.25000000*G1_1_0_1 - 0.25000000*G1_1_1_0 - 0.25000000*G1_1_2_1;
+          break;
+        }
+      case 2:
+        {
+          A[0] = -0.25000000*G2_0_3_0 - 0.25000000*G2_0_3_1 + 0.25000000*G2_0_4_0 + 0.25000000*G2_0_5_1 - 0.25000000*G2_1_3_0 - 0.25000000*G2_1_3_1 + 0.25000000*G2_1_4_0 + 0.25000000*G2_1_5_1 - 0.25000000*G3_0_0_0 - 0.25000000*G3_0_0_1 + 0.25000000*G3_0_1_0 + 0.25000000*G3_0_2_1 - 0.25000000*G3_1_0_0 - 0.25000000*G3_1_0_1 + 0.25000000*G3_1_1_0 + 0.25000000*G3_1_2_1;
+        A[1] = 0.25000000*G2_0_3_0 + 0.25000000*G2_0_3_1 - 0.25000000*G2_0_4_0 - 0.25000000*G2_0_5_1 + 0.25000000*G3_0_0_0 + 0.25000000*G3_0_0_1 - 0.25000000*G3_0_1_0 - 0.25000000*G3_0_2_1;
+        A[2] = 0.25000000*G2_1_3_0 + 0.25000000*G2_1_3_1 - 0.25000000*G2_1_4_0 - 0.25000000*G2_1_5_1 + 0.25000000*G3_1_0_0 + 0.25000000*G3_1_0_1 - 0.25000000*G3_1_1_0 - 0.25000000*G3_1_2_1;
+        A[3] = -0.25000000*G0_0_3_0 - 0.25000000*G0_0_3_1 + 0.25000000*G0_0_4_0 + 0.25000000*G0_0_5_1 - 0.25000000*G0_1_3_0 - 0.25000000*G0_1_3_1 + 0.25000000*G0_1_4_0 + 0.25000000*G0_1_5_1 - 0.25000000*G1_0_0_0 - 0.25000000*G1_0_0_1 + 0.25000000*G1_0_1_0 + 0.25000000*G1_0_2_1 - 0.25000000*G1_1_0_0 - 0.25000000*G1_1_0_1 + 0.25000000*G1_1_1_0 + 0.25000000*G1_1_2_1;
+        A[4] = 0.25000000*G0_0_3_0 + 0.25000000*G0_0_3_1 - 0.25000000*G0_0_4_0 - 0.25000000*G0_0_5_1 + 0.25000000*G1_0_0_0 + 0.25000000*G1_0_0_1 - 0.25000000*G1_0_1_0 - 0.25000000*G1_0_2_1;
+        A[5] = 0.25000000*G0_1_3_0 + 0.25000000*G0_1_3_1 - 0.25000000*G0_1_4_0 - 0.25000000*G0_1_5_1 + 0.25000000*G1_1_0_0 + 0.25000000*G1_1_0_1 - 0.25000000*G1_1_1_0 - 0.25000000*G1_1_2_1;
+          break;
+        }
+      }
+      
+        break;
+      }
+    case 1:
+      {
+        switch (facet1)
+      {
+      case 0:
+        {
+          A[0] = -0.25000000*G2_0_3_0 - 0.25000000*G2_0_3_1 + 0.25000000*G2_0_4_0 + 0.25000000*G2_0_5_1 - 0.25000000*G2_1_3_0 - 0.25000000*G2_1_3_1 + 0.25000000*G2_1_4_0 + 0.25000000*G2_1_5_1 - 0.25000000*G3_0_0_0 - 0.25000000*G3_0_0_1 + 0.25000000*G3_0_1_0 + 0.25000000*G3_0_2_1 - 0.25000000*G3_1_0_0 - 0.25000000*G3_1_0_1 + 0.25000000*G3_1_1_0 + 0.25000000*G3_1_2_1;
+        A[1] = 0.25000000*G2_0_3_0 + 0.25000000*G2_0_3_1 - 0.25000000*G2_0_4_0 - 0.25000000*G2_0_5_1 + 0.25000000*G3_0_0_0 + 0.25000000*G3_0_0_1 - 0.25000000*G3_0_1_0 - 0.25000000*G3_0_2_1;
+        A[2] = 0.25000000*G2_1_3_0 + 0.25000000*G2_1_3_1 - 0.25000000*G2_1_4_0 - 0.25000000*G2_1_5_1 + 0.25000000*G3_1_0_0 + 0.25000000*G3_1_0_1 - 0.25000000*G3_1_1_0 - 0.25000000*G3_1_2_1;
+        A[3] = -0.25000000*G0_0_3_0 - 0.25000000*G0_0_3_1 + 0.25000000*G0_0_4_0 + 0.25000000*G0_0_5_1 - 0.25000000*G0_1_3_0 - 0.25000000*G0_1_3_1 + 0.25000000*G0_1_4_0 + 0.25000000*G0_1_5_1 - 0.25000000*G1_0_0_0 - 0.25000000*G1_0_0_1 + 0.25000000*G1_0_1_0 + 0.25000000*G1_0_2_1 - 0.25000000*G1_1_0_0 - 0.25000000*G1_1_0_1 + 0.25000000*G1_1_1_0 + 0.25000000*G1_1_2_1;
+        A[4] = 0.25000000*G0_0_3_0 + 0.25000000*G0_0_3_1 - 0.25000000*G0_0_4_0 - 0.25000000*G0_0_5_1 + 0.25000000*G1_0_0_0 + 0.25000000*G1_0_0_1 - 0.25000000*G1_0_1_0 - 0.25000000*G1_0_2_1;
+        A[5] = 0.25000000*G0_1_3_0 + 0.25000000*G0_1_3_1 - 0.25000000*G0_1_4_0 - 0.25000000*G0_1_5_1 + 0.25000000*G1_1_0_0 + 0.25000000*G1_1_0_1 - 0.25000000*G1_1_1_0 - 0.25000000*G1_1_2_1;
+          break;
+        }
+      case 1:
+        {
+          A[0] = -0.25000000*G2_0_3_0 - 0.25000000*G2_0_3_1 + 0.25000000*G2_0_4_0 + 0.25000000*G2_0_5_1 - 0.25000000*G2_1_3_0 - 0.25000000*G2_1_3_1 + 0.25000000*G2_1_4_0 + 0.25000000*G2_1_5_1 - 0.25000000*G3_0_0_0 - 0.25000000*G3_0_0_1 + 0.25000000*G3_0_1_0 + 0.25000000*G3_0_2_1 - 0.25000000*G3_1_0_0 - 0.25000000*G3_1_0_1 + 0.25000000*G3_1_1_0 + 0.25000000*G3_1_2_1;
+        A[1] = 0.25000000*G2_0_3_0 + 0.25000000*G2_0_3_1 - 0.25000000*G2_0_4_0 - 0.25000000*G2_0_5_1 + 0.25000000*G3_0_0_0 + 0.25000000*G3_0_0_1 - 0.25000000*G3_0_1_0 - 0.25000000*G3_0_2_1;
+        A[2] = 0.25000000*G2_1_3_0 + 0.25000000*G2_1_3_1 - 0.25000000*G2_1_4_0 - 0.25000000*G2_1_5_1 + 0.25000000*G3_1_0_0 + 0.25000000*G3_1_0_1 - 0.25000000*G3_1_1_0 - 0.25000000*G3_1_2_1;
+        A[3] = -0.25000000*G0_0_3_0 - 0.25000000*G0_0_3_1 + 0.25000000*G0_0_4_0 + 0.25000000*G0_0_5_1 - 0.25000000*G0_1_3_0 - 0.25000000*G0_1_3_1 + 0.25000000*G0_1_4_0 + 0.25000000*G0_1_5_1 - 0.25000000*G1_0_0_0 - 0.25000000*G1_0_0_1 + 0.25000000*G1_0_1_0 + 0.25000000*G1_0_2_1 - 0.25000000*G1_1_0_0 - 0.25000000*G1_1_0_1 + 0.25000000*G1_1_1_0 + 0.25000000*G1_1_2_1;
+        A[4] = 0.25000000*G0_0_3_0 + 0.25000000*G0_0_3_1 - 0.25000000*G0_0_4_0 - 0.25000000*G0_0_5_1 + 0.25000000*G1_0_0_0 + 0.25000000*G1_0_0_1 - 0.25000000*G1_0_1_0 - 0.25000000*G1_0_2_1;
+        A[5] = 0.25000000*G0_1_3_0 + 0.25000000*G0_1_3_1 - 0.25000000*G0_1_4_0 - 0.25000000*G0_1_5_1 + 0.25000000*G1_1_0_0 + 0.25000000*G1_1_0_1 - 0.25000000*G1_1_1_0 - 0.25000000*G1_1_2_1;
+          break;
+        }
+      case 2:
+        {
+          A[0] = -0.25000000*G2_0_3_0 - 0.25000000*G2_0_3_1 + 0.25000000*G2_0_4_0 + 0.25000000*G2_0_5_1 - 0.25000000*G2_1_3_0 - 0.25000000*G2_1_3_1 + 0.25000000*G2_1_4_0 + 0.25000000*G2_1_5_1 - 0.25000000*G3_0_0_0 - 0.25000000*G3_0_0_1 + 0.25000000*G3_0_1_0 + 0.25000000*G3_0_2_1 - 0.25000000*G3_1_0_0 - 0.25000000*G3_1_0_1 + 0.25000000*G3_1_1_0 + 0.25000000*G3_1_2_1;
+        A[1] = 0.25000000*G2_0_3_0 + 0.25000000*G2_0_3_1 - 0.25000000*G2_0_4_0 - 0.25000000*G2_0_5_1 + 0.25000000*G3_0_0_0 + 0.25000000*G3_0_0_1 - 0.25000000*G3_0_1_0 - 0.25000000*G3_0_2_1;
+        A[2] = 0.25000000*G2_1_3_0 + 0.25000000*G2_1_3_1 - 0.25000000*G2_1_4_0 - 0.25000000*G2_1_5_1 + 0.25000000*G3_1_0_0 + 0.25000000*G3_1_0_1 - 0.25000000*G3_1_1_0 - 0.25000000*G3_1_2_1;
+        A[3] = -0.25000000*G0_0_3_0 - 0.25000000*G0_0_3_1 + 0.25000000*G0_0_4_0 + 0.25000000*G0_0_5_1 - 0.25000000*G0_1_3_0 - 0.25000000*G0_1_3_1 + 0.25000000*G0_1_4_0 + 0.25000000*G0_1_5_1 - 0.25000000*G1_0_0_0 - 0.25000000*G1_0_0_1 + 0.25000000*G1_0_1_0 + 0.25000000*G1_0_2_1 - 0.25000000*G1_1_0_0 - 0.25000000*G1_1_0_1 + 0.25000000*G1_1_1_0 + 0.25000000*G1_1_2_1;
+        A[4] = 0.25000000*G0_0_3_0 + 0.25000000*G0_0_3_1 - 0.25000000*G0_0_4_0 - 0.25000000*G0_0_5_1 + 0.25000000*G1_0_0_0 + 0.25000000*G1_0_0_1 - 0.25000000*G1_0_1_0 - 0.25000000*G1_0_2_1;
+        A[5] = 0.25000000*G0_1_3_0 + 0.25000000*G0_1_3_1 - 0.25000000*G0_1_4_0 - 0.25000000*G0_1_5_1 + 0.25000000*G1_1_0_0 + 0.25000000*G1_1_0_1 - 0.25000000*G1_1_1_0 - 0.25000000*G1_1_2_1;
+          break;
+        }
+      }
+      
+        break;
+      }
+    case 2:
+      {
+        switch (facet1)
+      {
+      case 0:
+        {
+          A[0] = -0.25000000*G2_0_3_0 - 0.25000000*G2_0_3_1 + 0.25000000*G2_0_4_0 + 0.25000000*G2_0_5_1 - 0.25000000*G2_1_3_0 - 0.25000000*G2_1_3_1 + 0.25000000*G2_1_4_0 + 0.25000000*G2_1_5_1 - 0.25000000*G3_0_0_0 - 0.25000000*G3_0_0_1 + 0.25000000*G3_0_1_0 + 0.25000000*G3_0_2_1 - 0.25000000*G3_1_0_0 - 0.25000000*G3_1_0_1 + 0.25000000*G3_1_1_0 + 0.25000000*G3_1_2_1;
+        A[1] = 0.25000000*G2_0_3_0 + 0.25000000*G2_0_3_1 - 0.25000000*G2_0_4_0 - 0.25000000*G2_0_5_1 + 0.25000000*G3_0_0_0 + 0.25000000*G3_0_0_1 - 0.25000000*G3_0_1_0 - 0.25000000*G3_0_2_1;
+        A[2] = 0.25000000*G2_1_3_0 + 0.25000000*G2_1_3_1 - 0.25000000*G2_1_4_0 - 0.25000000*G2_1_5_1 + 0.25000000*G3_1_0_0 + 0.25000000*G3_1_0_1 - 0.25000000*G3_1_1_0 - 0.25000000*G3_1_2_1;
+        A[3] = -0.25000000*G0_0_3_0 - 0.25000000*G0_0_3_1 + 0.25000000*G0_0_4_0 + 0.25000000*G0_0_5_1 - 0.25000000*G0_1_3_0 - 0.25000000*G0_1_3_1 + 0.25000000*G0_1_4_0 + 0.25000000*G0_1_5_1 - 0.25000000*G1_0_0_0 - 0.25000000*G1_0_0_1 + 0.25000000*G1_0_1_0 + 0.25000000*G1_0_2_1 - 0.25000000*G1_1_0_0 - 0.25000000*G1_1_0_1 + 0.25000000*G1_1_1_0 + 0.25000000*G1_1_2_1;
+        A[4] = 0.25000000*G0_0_3_0 + 0.25000000*G0_0_3_1 - 0.25000000*G0_0_4_0 - 0.25000000*G0_0_5_1 + 0.25000000*G1_0_0_0 + 0.25000000*G1_0_0_1 - 0.25000000*G1_0_1_0 - 0.25000000*G1_0_2_1;
+        A[5] = 0.25000000*G0_1_3_0 + 0.25000000*G0_1_3_1 - 0.25000000*G0_1_4_0 - 0.25000000*G0_1_5_1 + 0.25000000*G1_1_0_0 + 0.25000000*G1_1_0_1 - 0.25000000*G1_1_1_0 - 0.25000000*G1_1_2_1;
+          break;
+        }
+      case 1:
+        {
+          A[0] = -0.25000000*G2_0_3_0 - 0.25000000*G2_0_3_1 + 0.25000000*G2_0_4_0 + 0.25000000*G2_0_5_1 - 0.25000000*G2_1_3_0 - 0.25000000*G2_1_3_1 + 0.25000000*G2_1_4_0 + 0.25000000*G2_1_5_1 - 0.25000000*G3_0_0_0 - 0.25000000*G3_0_0_1 + 0.25000000*G3_0_1_0 + 0.25000000*G3_0_2_1 - 0.25000000*G3_1_0_0 - 0.25000000*G3_1_0_1 + 0.25000000*G3_1_1_0 + 0.25000000*G3_1_2_1;
+        A[1] = 0.25000000*G2_0_3_0 + 0.25000000*G2_0_3_1 - 0.25000000*G2_0_4_0 - 0.25000000*G2_0_5_1 + 0.25000000*G3_0_0_0 + 0.25000000*G3_0_0_1 - 0.25000000*G3_0_1_0 - 0.25000000*G3_0_2_1;
+        A[2] = 0.25000000*G2_1_3_0 + 0.25000000*G2_1_3_1 - 0.25000000*G2_1_4_0 - 0.25000000*G2_1_5_1 + 0.25000000*G3_1_0_0 + 0.25000000*G3_1_0_1 - 0.25000000*G3_1_1_0 - 0.25000000*G3_1_2_1;
+        A[3] = -0.25000000*G0_0_3_0 - 0.25000000*G0_0_3_1 + 0.25000000*G0_0_4_0 + 0.25000000*G0_0_5_1 - 0.25000000*G0_1_3_0 - 0.25000000*G0_1_3_1 + 0.25000000*G0_1_4_0 + 0.25000000*G0_1_5_1 - 0.25000000*G1_0_0_0 - 0.25000000*G1_0_0_1 + 0.25000000*G1_0_1_0 + 0.25000000*G1_0_2_1 - 0.25000000*G1_1_0_0 - 0.25000000*G1_1_0_1 + 0.25000000*G1_1_1_0 + 0.25000000*G1_1_2_1;
+        A[4] = 0.25000000*G0_0_3_0 + 0.25000000*G0_0_3_1 - 0.25000000*G0_0_4_0 - 0.25000000*G0_0_5_1 + 0.25000000*G1_0_0_0 + 0.25000000*G1_0_0_1 - 0.25000000*G1_0_1_0 - 0.25000000*G1_0_2_1;
+        A[5] = 0.25000000*G0_1_3_0 + 0.25000000*G0_1_3_1 - 0.25000000*G0_1_4_0 - 0.25000000*G0_1_5_1 + 0.25000000*G1_1_0_0 + 0.25000000*G1_1_0_1 - 0.25000000*G1_1_1_0 - 0.25000000*G1_1_2_1;
+          break;
+        }
+      case 2:
+        {
+          A[0] = -0.25000000*G2_0_3_0 - 0.25000000*G2_0_3_1 + 0.25000000*G2_0_4_0 + 0.25000000*G2_0_5_1 - 0.25000000*G2_1_3_0 - 0.25000000*G2_1_3_1 + 0.25000000*G2_1_4_0 + 0.25000000*G2_1_5_1 - 0.25000000*G3_0_0_0 - 0.25000000*G3_0_0_1 + 0.25000000*G3_0_1_0 + 0.25000000*G3_0_2_1 - 0.25000000*G3_1_0_0 - 0.25000000*G3_1_0_1 + 0.25000000*G3_1_1_0 + 0.25000000*G3_1_2_1;
+        A[1] = 0.25000000*G2_0_3_0 + 0.25000000*G2_0_3_1 - 0.25000000*G2_0_4_0 - 0.25000000*G2_0_5_1 + 0.25000000*G3_0_0_0 + 0.25000000*G3_0_0_1 - 0.25000000*G3_0_1_0 - 0.25000000*G3_0_2_1;
+        A[2] = 0.25000000*G2_1_3_0 + 0.25000000*G2_1_3_1 - 0.25000000*G2_1_4_0 - 0.25000000*G2_1_5_1 + 0.25000000*G3_1_0_0 + 0.25000000*G3_1_0_1 - 0.25000000*G3_1_1_0 - 0.25000000*G3_1_2_1;
+        A[3] = -0.25000000*G0_0_3_0 - 0.25000000*G0_0_3_1 + 0.25000000*G0_0_4_0 + 0.25000000*G0_0_5_1 - 0.25000000*G0_1_3_0 - 0.25000000*G0_1_3_1 + 0.25000000*G0_1_4_0 + 0.25000000*G0_1_5_1 - 0.25000000*G1_0_0_0 - 0.25000000*G1_0_0_1 + 0.25000000*G1_0_1_0 + 0.25000000*G1_0_2_1 - 0.25000000*G1_1_0_0 - 0.25000000*G1_1_0_1 + 0.25000000*G1_1_1_0 + 0.25000000*G1_1_2_1;
+        A[4] = 0.25000000*G0_0_3_0 + 0.25000000*G0_0_3_1 - 0.25000000*G0_0_4_0 - 0.25000000*G0_0_5_1 + 0.25000000*G1_0_0_0 + 0.25000000*G1_0_0_1 - 0.25000000*G1_0_1_0 - 0.25000000*G1_0_2_1;
+        A[5] = 0.25000000*G0_1_3_0 + 0.25000000*G0_1_3_1 - 0.25000000*G0_1_4_0 - 0.25000000*G0_1_5_1 + 0.25000000*G1_1_0_0 + 0.25000000*G1_1_0_1 - 0.25000000*G1_1_1_0 - 0.25000000*G1_1_2_1;
+          break;
+        }
+      }
+      
+        break;
+      }
+    }
+    
+  }
+
+  /// Tabulate the tensor for the contribution from a local interior facet
+  /// using the specified reference cell quadrature points/weights
+  virtual void tabulate_tensor(double* A,
+                               const double * const * w,
+                               const ufc::cell& c,
+                               unsigned int num_quadrature_points,
+                               const double * const * quadrature_points,
+                               const double* quadrature_weights) const
+  {
+    std::cerr << "*** FFC warning: " << "Quadrature version of tabulate_tensor not available when using the FFC tensor representation." << std::endl;
+  }
+
+};
+
 /// This class defines the interface for the assembly of the global
 /// tensor corresponding to a form with r + n arguments, that is, a
 /// mapping
@@ -1947,6 +2274,151 @@ public:
     case 0:
       {
         return new facetrestrictionad_interior_facet_integral_0_0();
+        break;
+      }
+    }
+    
+    return 0;
+  }
+
+};
+
+/// This class defines the interface for the assembly of the global
+/// tensor corresponding to a form with r + n arguments, that is, a
+/// mapping
+///
+///     a : V1 x V2 x ... Vr x W1 x W2 x ... x Wn -> R
+///
+/// with arguments v1, v2, ..., vr, w1, w2, ..., wn. The rank r
+/// global tensor A is defined by
+///
+///     A = a(V1, V2, ..., Vr, w1, w2, ..., wn),
+///
+/// where each argument Vj represents the application to the
+/// sequence of basis functions of Vj and w1, w2, ..., wn are given
+/// fixed functions (coefficients).
+
+class facetrestrictionad_form_1: public ufc::form
+{
+public:
+
+  /// Constructor
+  facetrestrictionad_form_1() : ufc::form()
+  {
+    // Do nothing
+  }
+
+  /// Destructor
+  virtual ~facetrestrictionad_form_1()
+  {
+    // Do nothing
+  }
+
+  /// Return a string identifying the form
+  virtual const char* signature() const
+  {
+    return "Form([Integral(IndexSum(Product(Indexed(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', Space(2)), 1, None), 0), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(0),), {Index(0): 2})), MultiIndex((Index(1),), {Index(1): 2})), Indexed(ComponentTensor(SpatialDerivative(Coefficient(FiniteElement('Discontinuous Lagrange', Cell('triangle', Space(2)), 1, None), 0), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(2),), {Index(2): 2})), MultiIndex((Index(1),), {Index(1): 2}))), MultiIndex((Index(1),), {Index(1): 2})), Measure('cell', 0, None)), Integral(Product(IntValue(-1, (), (), {}), IndexSum(Product(Indexed(ComponentTensor(Product(FloatValue(0.5, (), (), {}), Indexed(Sum(NegativeRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', Space(2)), 1, None), 0), MultiIndex((Index(3),), {Index(3): 2})), MultiIndex((Index(3),), {Index(3): 2}))), PositiveRestricted(ComponentTensor(SpatialDerivative(Argument(FiniteElement('Discontinuous Lagrange', Cell('triangle', Space(2)), 1, None), 0), MultiIndex((Index(4),), {Index(4): 2})), MultiIndex((Index(4),), {Index(4): 2})))), MultiIndex((Index(5),), {Index(5): 2}))), MultiIndex((Index(5),), {Index(5): 2})), MultiIndex((Index(6),), {Index(6): 2})), Indexed(ComponentTensor(Product(FloatValue(0.5, (), (), {}), Indexed(Sum(NegativeRestricted(ComponentTensor(SpatialDerivative(Coefficient(FiniteElement('Discontinuous Lagrange', Cell('triangle', Space(2)), 1, None), 0), MultiIndex((Index(7),), {Index(7): 2})), MultiIndex((Index(7),), {Index(7): 2}))), PositiveRestricted(ComponentTensor(SpatialDerivative(Coefficient(FiniteElement('Discontinuous Lagrange', Cell('triangle', Space(2)), 1, None), 0), MultiIndex((Index(8),), {Index(8): 2})), MultiIndex((Index(8),), {Index(8): 2})))), MultiIndex((Index(9),), {Index(9): 2}))), MultiIndex((Index(9),), {Index(9): 2})), MultiIndex((Index(6),), {Index(6): 2}))), MultiIndex((Index(6),), {Index(6): 2}))), Measure('interior_facet', 0, None))])";
+  }
+
+  /// Return the rank of the global tensor (r)
+  virtual unsigned int rank() const
+  {
+    return 1;
+  }
+
+  /// Return the number of coefficients (n)
+  virtual unsigned int num_coefficients() const
+  {
+    return 1;
+  }
+
+  /// Return the number of cell domains
+  virtual unsigned int num_cell_domains() const
+  {
+    return 1;
+  }
+
+  /// Return the number of exterior facet domains
+  virtual unsigned int num_exterior_facet_domains() const
+  {
+    return 0;
+  }
+
+  /// Return the number of interior facet domains
+  virtual unsigned int num_interior_facet_domains() const
+  {
+    return 1;
+  }
+
+  /// Create a new finite element for argument function i
+  virtual ufc::finite_element* create_finite_element(unsigned int i) const
+  {
+    switch (i)
+    {
+    case 0:
+      {
+        return new facetrestrictionad_finite_element_0();
+        break;
+      }
+    case 1:
+      {
+        return new facetrestrictionad_finite_element_0();
+        break;
+      }
+    }
+    
+    return 0;
+  }
+
+  /// Create a new dofmap for argument function i
+  virtual ufc::dofmap* create_dofmap(unsigned int i) const
+  {
+    switch (i)
+    {
+    case 0:
+      {
+        return new facetrestrictionad_dofmap_0();
+        break;
+      }
+    case 1:
+      {
+        return new facetrestrictionad_dofmap_0();
+        break;
+      }
+    }
+    
+    return 0;
+  }
+
+  /// Create a new cell integral on sub domain i
+  virtual ufc::cell_integral* create_cell_integral(unsigned int i) const
+  {
+    switch (i)
+    {
+    case 0:
+      {
+        return new facetrestrictionad_cell_integral_1_0();
+        break;
+      }
+    }
+    
+    return 0;
+  }
+
+  /// Create a new exterior facet integral on sub domain i
+  virtual ufc::exterior_facet_integral* create_exterior_facet_integral(unsigned int i) const
+  {
+    return 0;
+  }
+
+  /// Create a new interior facet integral on sub domain i
+  virtual ufc::interior_facet_integral* create_interior_facet_integral(unsigned int i) const
+  {
+    switch (i)
+    {
+    case 0:
+      {
+        return new facetrestrictionad_interior_facet_integral_1_0();
         break;
       }
     }
