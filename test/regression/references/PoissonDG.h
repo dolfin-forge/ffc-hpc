@@ -110,19 +110,19 @@ public:
     // Get coordinates and map to the reference (FIAT) element
     
     // Reset values.
-    *values = 0.00000000;
+    *values = 0.0;
     
     // Array of basisvalues.
-    double basisvalues[1] = {0.00000000};
+    double basisvalues[1] = {0.0};
     
     // Declare helper variables.
     
     // Compute basisvalues.
-    basisvalues[0] = 1.00000000;
+    basisvalues[0] = 1.0;
     
     // Table(s) of coefficients.
     static const double coefficients0[1] = \
-    {1.00000000};
+    {1.0};
     
     // Compute value(s).
     for (unsigned int r = 0; r < 1; r++)
@@ -230,44 +230,44 @@ public:
     // Reset values. Assuming that values is always an array.
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      values[r] = 0.00000000;
+      values[r] = 0.0;
     }// end loop over 'r'
     
     
     // Array of basisvalues.
-    double basisvalues[1] = {0.00000000};
+    double basisvalues[1] = {0.0};
     
     // Declare helper variables.
     
     // Compute basisvalues.
-    basisvalues[0] = 1.00000000;
+    basisvalues[0] = 1.0;
     
     // Table(s) of coefficients.
     static const double coefficients0[1] = \
-    {1.00000000};
+    {1.0};
     
     // Tables of derivatives of the polynomial base (transpose).
     static const double dmats0[1][1] = \
-    {{0.00000000}};
+    {{0.0}};
     
     static const double dmats1[1][1] = \
-    {{0.00000000}};
+    {{0.0}};
     
     // Compute reference derivatives.
     // Declare pointer to array of derivatives on FIAT element.
     double *derivatives = new double[num_derivatives];
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      derivatives[r] = 0.00000000;
+      derivatives[r] = 0.0;
     }// end loop over 'r'
     
     // Declare derivative matrix (of polynomial basis).
     double dmats[1][1] = \
-    {{1.00000000}};
+    {{1.0}};
     
     // Declare (auxiliary) derivative matrix (of polynomial basis).
     double dmats_old[1][1] = \
-    {{1.00000000}};
+    {{1.0}};
     
     // Loop possible derivatives.
     for (unsigned int r = 0; r < num_derivatives; r++)
@@ -277,10 +277,10 @@ public:
       {
         for (unsigned int u = 0; u < 1; u++)
         {
-          dmats[t][u] = 0.00000000;
+          dmats[t][u] = 0.0;
           if (t == u)
           {
-          dmats[t][u] = 1.00000000;
+          dmats[t][u] = 1.0;
           }
           
         }// end loop over 'u'
@@ -295,7 +295,7 @@ public:
           for (unsigned int u = 0; u < 1; u++)
           {
             dmats_old[t][u] = dmats[t][u];
-            dmats[t][u] = 0.00000000;
+            dmats[t][u] = 0.0;
           }// end loop over 'u'
         }// end loop over 't'
         
@@ -396,7 +396,7 @@ public:
       }
     }
     
-    return 0.00000000;
+    return 0.0;
   }
 
   /// Evaluate linear functionals for all dofs on the function f
@@ -552,35 +552,35 @@ public:
     double Y = (J_00*(2.0*coordinates[1] - C1) + J_10*(C0 - 2.0*coordinates[0])) / detJ;
     
     // Reset values.
-    *values = 0.00000000;
+    *values = 0.0;
     switch (i)
     {
     case 0:
       {
         
       // Array of basisvalues.
-      double basisvalues[3] = {0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[3] = {0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 0; r < 1; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
         for (unsigned int s = 0; s < 2 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
@@ -599,28 +599,28 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[3] = {0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[3] = {0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 0; r < 1; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
         for (unsigned int s = 0; s < 2 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
@@ -639,34 +639,34 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[3] = {0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[3] = {0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 0; r < 1; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
         for (unsigned int s = 0; s < 2 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[3] = \
-      {0.47140452, 0.00000000, 0.33333333};
+      {0.47140452, 0.0, 0.33333333};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 3; r++)
@@ -685,7 +685,7 @@ public:
                                   const ufc::cell& c) const
   {
     // Helper variable to hold values of a single dof.
-    double dof_values = 0.00000000;
+    double dof_values = 0.0;
     
     // Loop dofs and call evaluate_basis.
     for (unsigned int r = 0; r < 3; r++)
@@ -789,7 +789,7 @@ public:
     // Reset values. Assuming that values is always an array.
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      values[r] = 0.00000000;
+      values[r] = 0.0;
     }// end loop over 'r'
     
     switch (i)
@@ -798,28 +798,28 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[3] = {0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[3] = {0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 0; r < 1; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
         for (unsigned int s = 0; s < 2 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
@@ -829,34 +829,34 @@ public:
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[3][3] = \
-      {{0.00000000, 0.00000000, 0.00000000},
-      {4.89897949, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0},
+      {4.8989795, 0.0, 0.0},
+      {0.0, 0.0, 0.0}};
       
       static const double dmats1[3][3] = \
-      {{0.00000000, 0.00000000, 0.00000000},
-      {2.44948974, 0.00000000, 0.00000000},
-      {4.24264069, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0},
+      {2.4494897, 0.0, 0.0},
+      {4.2426407, 0.0, 0.0}};
       
       // Compute reference derivatives.
       // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.00000000;
+        derivatives[r] = 0.0;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[3][3] = \
-      {{1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0},
+      {0.0, 0.0, 1.0}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[3][3] = \
-      {{1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0},
+      {0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -866,10 +866,10 @@ public:
         {
           for (unsigned int u = 0; u < 3; u++)
           {
-            dmats[t][u] = 0.00000000;
+            dmats[t][u] = 0.0;
             if (t == u)
             {
-            dmats[t][u] = 1.00000000;
+            dmats[t][u] = 1.0;
             }
             
           }// end loop over 'u'
@@ -884,7 +884,7 @@ public:
             for (unsigned int u = 0; u < 3; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.00000000;
+              dmats[t][u] = 0.0;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -956,28 +956,28 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[3] = {0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[3] = {0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 0; r < 1; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
         for (unsigned int s = 0; s < 2 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
@@ -987,34 +987,34 @@ public:
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[3][3] = \
-      {{0.00000000, 0.00000000, 0.00000000},
-      {4.89897949, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0},
+      {4.8989795, 0.0, 0.0},
+      {0.0, 0.0, 0.0}};
       
       static const double dmats1[3][3] = \
-      {{0.00000000, 0.00000000, 0.00000000},
-      {2.44948974, 0.00000000, 0.00000000},
-      {4.24264069, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0},
+      {2.4494897, 0.0, 0.0},
+      {4.2426407, 0.0, 0.0}};
       
       // Compute reference derivatives.
       // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.00000000;
+        derivatives[r] = 0.0;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[3][3] = \
-      {{1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0},
+      {0.0, 0.0, 1.0}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[3][3] = \
-      {{1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0},
+      {0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -1024,10 +1024,10 @@ public:
         {
           for (unsigned int u = 0; u < 3; u++)
           {
-            dmats[t][u] = 0.00000000;
+            dmats[t][u] = 0.0;
             if (t == u)
             {
-            dmats[t][u] = 1.00000000;
+            dmats[t][u] = 1.0;
             }
             
           }// end loop over 'u'
@@ -1042,7 +1042,7 @@ public:
             for (unsigned int u = 0; u < 3; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.00000000;
+              dmats[t][u] = 0.0;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -1114,65 +1114,65 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[3] = {0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[3] = {0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 0; r < 1; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 2; r++)
       {
         for (unsigned int s = 0; s < 2 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[3] = \
-      {0.47140452, 0.00000000, 0.33333333};
+      {0.47140452, 0.0, 0.33333333};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[3][3] = \
-      {{0.00000000, 0.00000000, 0.00000000},
-      {4.89897949, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0},
+      {4.8989795, 0.0, 0.0},
+      {0.0, 0.0, 0.0}};
       
       static const double dmats1[3][3] = \
-      {{0.00000000, 0.00000000, 0.00000000},
-      {2.44948974, 0.00000000, 0.00000000},
-      {4.24264069, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0},
+      {2.4494897, 0.0, 0.0},
+      {4.2426407, 0.0, 0.0}};
       
       // Compute reference derivatives.
       // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.00000000;
+        derivatives[r] = 0.0;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[3][3] = \
-      {{1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0},
+      {0.0, 0.0, 1.0}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[3][3] = \
-      {{1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0},
+      {0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -1182,10 +1182,10 @@ public:
         {
           for (unsigned int u = 0; u < 3; u++)
           {
-            dmats[t][u] = 0.00000000;
+            dmats[t][u] = 0.0;
             if (t == u)
             {
-            dmats[t][u] = 1.00000000;
+            dmats[t][u] = 1.0;
             }
             
           }// end loop over 'u'
@@ -1200,7 +1200,7 @@ public:
             for (unsigned int u = 0; u < 3; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.00000000;
+              dmats[t][u] = 0.0;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -1289,7 +1289,7 @@ public:
     double *dof_values = new double[num_derivatives];
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      dof_values[r] = 0.00000000;
+      dof_values[r] = 0.0;
     }// end loop over 'r'
     
     // Loop dofs and call evaluate_basis_derivatives.
@@ -1345,7 +1345,7 @@ public:
       }
     }
     
-    return 0.00000000;
+    return 0.0;
   }
 
   /// Evaluate linear functionals for all dofs on the function f
@@ -1708,7 +1708,7 @@ public:
   /// Initialize dofmap for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m)
   {
-    _global_dimension = 3.00000000*m.num_entities[2];
+    _global_dimension = 3.0*m.num_entities[2];
     return false;
   }
 
@@ -1950,15 +1950,15 @@ public:
     const double G0_1_1 = det*(K_10*K_10 + K_11*K_11);
     
     // Compute element tensor
-    A[0] = 0.50000000*G0_0_0 + 0.50000000*G0_0_1 + 0.50000000*G0_1_0 + 0.50000000*G0_1_1;
-    A[1] = -0.50000000*G0_0_0 - 0.50000000*G0_1_0;
-    A[2] = -0.50000000*G0_0_1 - 0.50000000*G0_1_1;
-    A[3] = -0.50000000*G0_0_0 - 0.50000000*G0_0_1;
-    A[4] = 0.50000000*G0_0_0;
-    A[5] = 0.50000000*G0_0_1;
-    A[6] = -0.50000000*G0_1_0 - 0.50000000*G0_1_1;
-    A[7] = 0.50000000*G0_1_0;
-    A[8] = 0.50000000*G0_1_1;
+    A[0] = 0.5*G0_0_0 + 0.5*G0_0_1 + 0.5*G0_1_0 + 0.5*G0_1_1;
+    A[1] = -0.5*G0_0_0 - 0.5*G0_1_0;
+    A[2] = -0.5*G0_0_1 - 0.5*G0_1_1;
+    A[3] = -0.5*G0_0_0 - 0.5*G0_0_1;
+    A[4] = 0.5*G0_0_0;
+    A[5] = 0.5*G0_0_1;
+    A[6] = -0.5*G0_1_0 - 0.5*G0_1_1;
+    A[7] = 0.5*G0_1_0;
+    A[8] = 0.5*G0_1_1;
   }
 
   /// Tabulate the tensor for the contribution from a local cell
@@ -2039,34 +2039,34 @@ public:
     
     
     // Array of quadrature weights.
-    static const double W2[2] = {0.50000000, 0.50000000};
+    static const double W2[2] = {0.5, 0.5};
     // Quadrature points on the UFC reference element: (0.21132487), (0.78867513)
     
     // Value of basis functions at quadrature points.
     static const double FE1_f0[2][3] = \
-    {{0.00000000, 0.78867513, 0.21132487},
-    {0.00000000, 0.21132487, 0.78867513}};
+    {{0.0, 0.78867513, 0.21132487},
+    {0.0, 0.21132487, 0.78867513}};
     
     static const double FE1_f0_D01[2][3] = \
-    {{-1.00000000, 0.00000000, 1.00000000},
-    {-1.00000000, 0.00000000, 1.00000000}};
+    {{-1.0, 0.0, 1.0},
+    {-1.0, 0.0, 1.0}};
     
     static const double FE1_f0_D10[2][3] = \
-    {{-1.00000000, 1.00000000, 0.00000000},
-    {-1.00000000, 1.00000000, 0.00000000}};
+    {{-1.0, 1.0, 0.0},
+    {-1.0, 1.0, 0.0}};
     
     static const double FE1_f1[2][3] = \
-    {{0.78867513, 0.00000000, 0.21132487},
-    {0.21132487, 0.00000000, 0.78867513}};
+    {{0.78867513, 0.0, 0.21132487},
+    {0.21132487, 0.0, 0.78867513}};
     
     static const double FE1_f2[2][3] = \
-    {{0.78867513, 0.21132487, 0.00000000},
-    {0.21132487, 0.78867513, 0.00000000}};
+    {{0.78867513, 0.21132487, 0.0},
+    {0.21132487, 0.78867513, 0.0}};
     
     // Reset values in the element tensor.
     for (unsigned int r = 0; r < 9; r++)
     {
-      A[r] = 0.00000000;
+      A[r] = 0.0;
     }// end loop over 'r'
     
     // Compute element tensor using UFL quadrature representation
@@ -2088,7 +2088,7 @@ public:
           for (unsigned int k = 0; k < 3; k++)
           {
             // Number of operations to compute entry: 31
-            A[j*3 + k] += (FE1_f0[ip][j]*FE1_f0[ip][k]*8.00000000/(w[0][0]) + (((FE1_f0[ip][j]*n1*((K_01*FE1_f0_D10[ip][k] + K_11*FE1_f0_D01[ip][k])) + FE1_f0[ip][j]*n0*((K_00*FE1_f0_D10[ip][k] + K_10*FE1_f0_D01[ip][k]))))*(-1.00000000) + ((FE1_f0[ip][k]*n1*((K_01*FE1_f0_D10[ip][j] + K_11*FE1_f0_D01[ip][j])) + FE1_f0[ip][k]*n0*((K_00*FE1_f0_D10[ip][j] + K_10*FE1_f0_D01[ip][j]))))*(-1.00000000)))*W2[ip]*det;
+            A[j*3 + k] += (FE1_f0[ip][j]*FE1_f0[ip][k]*8.0/(w[0][0]) + (((FE1_f0[ip][k]*n1*((K_01*FE1_f0_D10[ip][j] + K_11*FE1_f0_D01[ip][j])) + FE1_f0[ip][k]*n0*((K_00*FE1_f0_D10[ip][j] + K_10*FE1_f0_D01[ip][j]))))*(-1.0) + ((FE1_f0[ip][j]*n1*((K_01*FE1_f0_D10[ip][k] + K_11*FE1_f0_D01[ip][k])) + FE1_f0[ip][j]*n0*((K_00*FE1_f0_D10[ip][k] + K_10*FE1_f0_D01[ip][k]))))*(-1.0)))*W2[ip]*det;
           }// end loop over 'k'
         }// end loop over 'j'
       }// end loop over 'ip'
@@ -2109,7 +2109,7 @@ public:
           for (unsigned int k = 0; k < 3; k++)
           {
             // Number of operations to compute entry: 31
-            A[j*3 + k] += ((((FE1_f1[ip][j]*n0*((K_00*FE1_f0_D10[ip][k] + K_10*FE1_f0_D01[ip][k])) + FE1_f1[ip][j]*n1*((K_01*FE1_f0_D10[ip][k] + K_11*FE1_f0_D01[ip][k]))))*(-1.00000000) + ((FE1_f1[ip][k]*n0*((K_00*FE1_f0_D10[ip][j] + K_10*FE1_f0_D01[ip][j])) + FE1_f1[ip][k]*n1*((K_01*FE1_f0_D10[ip][j] + K_11*FE1_f0_D01[ip][j]))))*(-1.00000000)) + FE1_f1[ip][j]*FE1_f1[ip][k]*8.00000000/(w[0][0]))*W2[ip]*det;
+            A[j*3 + k] += (FE1_f1[ip][j]*FE1_f1[ip][k]*8.0/(w[0][0]) + (((FE1_f1[ip][k]*n0*((K_00*FE1_f0_D10[ip][j] + K_10*FE1_f0_D01[ip][j])) + FE1_f1[ip][k]*n1*((K_01*FE1_f0_D10[ip][j] + K_11*FE1_f0_D01[ip][j]))))*(-1.0) + ((FE1_f1[ip][j]*n0*((K_00*FE1_f0_D10[ip][k] + K_10*FE1_f0_D01[ip][k])) + FE1_f1[ip][j]*n1*((K_01*FE1_f0_D10[ip][k] + K_11*FE1_f0_D01[ip][k]))))*(-1.0)))*W2[ip]*det;
           }// end loop over 'k'
         }// end loop over 'j'
       }// end loop over 'ip'
@@ -2130,7 +2130,7 @@ public:
           for (unsigned int k = 0; k < 3; k++)
           {
             // Number of operations to compute entry: 31
-            A[j*3 + k] += (FE1_f2[ip][j]*FE1_f2[ip][k]*8.00000000/(w[0][0]) + (((FE1_f2[ip][j]*n1*((K_01*FE1_f0_D10[ip][k] + K_11*FE1_f0_D01[ip][k])) + FE1_f2[ip][j]*n0*((K_00*FE1_f0_D10[ip][k] + K_10*FE1_f0_D01[ip][k]))))*(-1.00000000) + ((FE1_f2[ip][k]*n1*((K_01*FE1_f0_D10[ip][j] + K_11*FE1_f0_D01[ip][j])) + FE1_f2[ip][k]*n0*((K_00*FE1_f0_D10[ip][j] + K_10*FE1_f0_D01[ip][j]))))*(-1.00000000)))*W2[ip]*det;
+            A[j*3 + k] += (FE1_f2[ip][j]*FE1_f2[ip][k]*8.0/(w[0][0]) + (((FE1_f2[ip][j]*n1*((K_01*FE1_f0_D10[ip][k] + K_11*FE1_f0_D01[ip][k])) + FE1_f2[ip][j]*n0*((K_00*FE1_f0_D10[ip][k] + K_10*FE1_f0_D01[ip][k]))))*(-1.0) + ((FE1_f2[ip][k]*n1*((K_01*FE1_f0_D10[ip][j] + K_11*FE1_f0_D01[ip][j])) + FE1_f2[ip][k]*n0*((K_00*FE1_f0_D10[ip][j] + K_10*FE1_f0_D01[ip][j]))))*(-1.0)))*W2[ip]*det;
           }// end loop over 'k'
         }// end loop over 'j'
       }// end loop over 'ip'
@@ -2241,34 +2241,34 @@ public:
     
     
     // Array of quadrature weights.
-    static const double W2[2] = {0.50000000, 0.50000000};
+    static const double W2[2] = {0.5, 0.5};
     // Quadrature points on the UFC reference element: (0.21132487), (0.78867513)
     
     // Value of basis functions at quadrature points.
     static const double FE1_f0[2][3] = \
-    {{0.00000000, 0.78867513, 0.21132487},
-    {0.00000000, 0.21132487, 0.78867513}};
+    {{0.0, 0.78867513, 0.21132487},
+    {0.0, 0.21132487, 0.78867513}};
     
     static const double FE1_f0_D01[2][3] = \
-    {{-1.00000000, 0.00000000, 1.00000000},
-    {-1.00000000, 0.00000000, 1.00000000}};
+    {{-1.0, 0.0, 1.0},
+    {-1.0, 0.0, 1.0}};
     
     static const double FE1_f0_D10[2][3] = \
-    {{-1.00000000, 1.00000000, 0.00000000},
-    {-1.00000000, 1.00000000, 0.00000000}};
+    {{-1.0, 1.0, 0.0},
+    {-1.0, 1.0, 0.0}};
     
     static const double FE1_f1[2][3] = \
-    {{0.78867513, 0.00000000, 0.21132487},
-    {0.21132487, 0.00000000, 0.78867513}};
+    {{0.78867513, 0.0, 0.21132487},
+    {0.21132487, 0.0, 0.78867513}};
     
     static const double FE1_f2[2][3] = \
-    {{0.78867513, 0.21132487, 0.00000000},
-    {0.21132487, 0.78867513, 0.00000000}};
+    {{0.78867513, 0.21132487, 0.0},
+    {0.21132487, 0.78867513, 0.0}};
     
     // Reset values in the element tensor.
     for (unsigned int r = 0; r < 36; r++)
     {
-      A[r] = 0.00000000;
+      A[r] = 0.0;
     }// end loop over 'r'
     
     // Compute element tensor using UFL quadrature representation
@@ -2294,13 +2294,13 @@ public:
             for (unsigned int k = 0; k < 3; k++)
             {
               // Number of operations to compute entry: 42
-              A[(j + 3)*6 + k] += (((((((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n01 + (((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n00))*(-1.00000000) + (((((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n10 + (((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n11))*(-1.00000000)) + ((FE1_f0[ip][j]*n10*FE1_f0[ip][k]*n00 + FE1_f0[ip][j]*n11*FE1_f0[ip][k]*n01))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))))*W2[ip]*det;
+              A[(j + 3)*6 + k] += (((FE1_f0[ip][j]*n10*FE1_f0[ip][k]*n00 + FE1_f0[ip][j]*n11*FE1_f0[ip][k]*n01))*(4.0/((w[0][0] + w[0][1])/(2.0))) + ((((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n11 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n10))*(-1.0) + (((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n00 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n01))*(-1.0)))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[j*6 + (k + 3)] += (((FE1_f0[ip][j]*n00*FE1_f0[ip][k]*n10 + FE1_f0[ip][j]*n01*FE1_f0[ip][k]*n11))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n00 + (((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n01))*(-1.00000000) + (((((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n10 + (((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n11))*(-1.00000000)))*W2[ip]*det;
+              A[j*6 + (k + 3)] += (((((((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n01 + (((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n00))*(-1.0) + (((((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n11 + (((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n10))*(-1.0)) + ((FE1_f0[ip][j]*n00*FE1_f0[ip][k]*n10 + FE1_f0[ip][j]*n01*FE1_f0[ip][k]*n11))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[j*6 + k] += (((((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n01 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n00))*(-1.00000000) + (((((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n01 + (((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n00))*(-1.00000000)) + ((FE1_f0[ip][j]*n00*FE1_f0[ip][k]*n00 + FE1_f0[ip][j]*n01*FE1_f0[ip][k]*n01))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))))*W2[ip]*det;
+              A[j*6 + k] += (((((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n01 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n00))*(-1.0) + (((((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n00 + (((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n01))*(-1.0)) + ((FE1_f0[ip][j]*n00*FE1_f0[ip][k]*n00 + FE1_f0[ip][j]*n01*FE1_f0[ip][k]*n01))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[(j + 3)*6 + (k + 3)] += (((FE1_f0[ip][j]*n11*FE1_f0[ip][k]*n11 + FE1_f0[ip][j]*n10*FE1_f0[ip][k]*n10))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n10 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n11))*(-1.00000000) + (((((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n11 + (((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n10))*(-1.00000000)))*W2[ip]*det;
+              A[(j + 3)*6 + (k + 3)] += (((((((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n10 + (((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n11))*(-1.0) + (((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n10 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n11))*(-1.0)) + ((FE1_f0[ip][j]*n11*FE1_f0[ip][k]*n11 + FE1_f0[ip][j]*n10*FE1_f0[ip][k]*n10))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
@@ -2321,13 +2321,13 @@ public:
             for (unsigned int k = 0; k < 3; k++)
             {
               // Number of operations to compute entry: 42
-              A[(j + 3)*6 + k] += (((((((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n01 + (((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n00))*(-1.00000000) + (((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n11 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n10))*(-1.00000000)) + ((FE1_f1[ip][j]*n10*FE1_f0[ip][k]*n00 + FE1_f1[ip][j]*n11*FE1_f0[ip][k]*n01))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))))*W2[ip]*det;
+              A[(j + 3)*6 + k] += (((FE1_f1[ip][j]*n10*FE1_f0[ip][k]*n00 + FE1_f1[ip][j]*n11*FE1_f0[ip][k]*n01))*(4.0/((w[0][0] + w[0][1])/(2.0))) + ((((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n00 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n01))*(-1.0) + (((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n11 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n10))*(-1.0)))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[j*6 + (k + 3)] += (((((((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n00 + (((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n01))*(-1.00000000) + (((((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n11 + (((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n10))*(-1.00000000)) + ((FE1_f0[ip][j]*n00*FE1_f1[ip][k]*n10 + FE1_f0[ip][j]*n01*FE1_f1[ip][k]*n11))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))))*W2[ip]*det;
+              A[j*6 + (k + 3)] += (((FE1_f0[ip][j]*n00*FE1_f1[ip][k]*n10 + FE1_f0[ip][j]*n01*FE1_f1[ip][k]*n11))*(4.0/((w[0][0] + w[0][1])/(2.0))) + ((((((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n01 + (((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n00))*(-1.0) + (((((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n10 + (((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n11))*(-1.0)))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[j*6 + k] += (((((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n01 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n00))*(-1.00000000) + (((((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n01 + (((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n00))*(-1.00000000)) + ((FE1_f0[ip][j]*n00*FE1_f0[ip][k]*n00 + FE1_f0[ip][j]*n01*FE1_f0[ip][k]*n01))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))))*W2[ip]*det;
+              A[j*6 + k] += (((((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n01 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n00))*(-1.0) + (((((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n00 + (((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n01))*(-1.0)) + ((FE1_f0[ip][j]*n00*FE1_f0[ip][k]*n00 + FE1_f0[ip][j]*n01*FE1_f0[ip][k]*n01))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[(j + 3)*6 + (k + 3)] += (((FE1_f1[ip][j]*n10*FE1_f1[ip][k]*n10 + FE1_f1[ip][j]*n11*FE1_f1[ip][k]*n11))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n11 + (((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n10))*(-1.00000000) + (((((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n10 + (((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n11))*(-1.00000000)))*W2[ip]*det;
+              A[(j + 3)*6 + (k + 3)] += (((((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n10 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n11))*(-1.0) + (((((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n11 + (((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n10))*(-1.0)) + ((FE1_f1[ip][j]*n10*FE1_f1[ip][k]*n10 + FE1_f1[ip][j]*n11*FE1_f1[ip][k]*n11))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
@@ -2348,13 +2348,13 @@ public:
             for (unsigned int k = 0; k < 3; k++)
             {
               // Number of operations to compute entry: 42
-              A[(j + 3)*6 + k] += (((FE1_f2[ip][j]*n10*FE1_f0[ip][k]*n00 + FE1_f2[ip][j]*n11*FE1_f0[ip][k]*n01))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n01 + (((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n00))*(-1.00000000) + (((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n11 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n10))*(-1.00000000)))*W2[ip]*det;
+              A[(j + 3)*6 + k] += (((((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n00 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n01))*(-1.0) + (((((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n10 + (((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n11))*(-1.0)) + ((FE1_f2[ip][j]*n10*FE1_f0[ip][k]*n00 + FE1_f2[ip][j]*n11*FE1_f0[ip][k]*n01))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[j*6 + (k + 3)] += (((FE1_f0[ip][j]*n01*FE1_f2[ip][k]*n11 + FE1_f0[ip][j]*n00*FE1_f2[ip][k]*n10))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n00 + (((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n01))*(-1.00000000) + (((((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n10 + (((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n11))*(-1.00000000)))*W2[ip]*det;
+              A[j*6 + (k + 3)] += (((((((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n01 + (((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n00))*(-1.0) + (((((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n11 + (((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n10))*(-1.0)) + ((FE1_f0[ip][j]*n01*FE1_f2[ip][k]*n11 + FE1_f0[ip][j]*n00*FE1_f2[ip][k]*n10))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[j*6 + k] += (((((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n01 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n00))*(-1.00000000) + (((((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n01 + (((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n00))*(-1.00000000)) + ((FE1_f0[ip][j]*n00*FE1_f0[ip][k]*n00 + FE1_f0[ip][j]*n01*FE1_f0[ip][k]*n01))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))))*W2[ip]*det;
+              A[j*6 + k] += (((((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n01 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n00))*(-1.0) + (((((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n00 + (((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n01))*(-1.0)) + ((FE1_f0[ip][j]*n00*FE1_f0[ip][k]*n00 + FE1_f0[ip][j]*n01*FE1_f0[ip][k]*n01))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[(j + 3)*6 + (k + 3)] += (((((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n10 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n11))*(-1.00000000) + (((((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n11 + (((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n10))*(-1.00000000)) + ((FE1_f2[ip][j]*n11*FE1_f2[ip][k]*n11 + FE1_f2[ip][j]*n10*FE1_f2[ip][k]*n10))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))))*W2[ip]*det;
+              A[(j + 3)*6 + (k + 3)] += (((FE1_f2[ip][j]*n11*FE1_f2[ip][k]*n11 + FE1_f2[ip][j]*n10*FE1_f2[ip][k]*n10))*(4.0/((w[0][0] + w[0][1])/(2.0))) + ((((((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n10 + (((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n11))*(-1.0) + (((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n10 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n11))*(-1.0)))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
@@ -2383,13 +2383,13 @@ public:
             for (unsigned int k = 0; k < 3; k++)
             {
               // Number of operations to compute entry: 42
-              A[(j + 3)*6 + k] += (((((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n00 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n01))*(-1.00000000) + (((((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n10 + (((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n11))*(-1.00000000)) + ((FE1_f0[ip][j]*n11*FE1_f1[ip][k]*n01 + FE1_f0[ip][j]*n10*FE1_f1[ip][k]*n00))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))))*W2[ip]*det;
+              A[(j + 3)*6 + k] += (((((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n11 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n10))*(-1.0) + (((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n00 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n01))*(-1.0)) + ((FE1_f0[ip][j]*n11*FE1_f1[ip][k]*n01 + FE1_f0[ip][j]*n10*FE1_f1[ip][k]*n00))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[j*6 + (k + 3)] += (((FE1_f1[ip][j]*n01*FE1_f0[ip][k]*n11 + FE1_f1[ip][j]*n00*FE1_f0[ip][k]*n10))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n01 + (((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n00))*(-1.00000000) + (((((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n10 + (((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n11))*(-1.00000000)))*W2[ip]*det;
+              A[j*6 + (k + 3)] += (((((((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n00 + (((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n01))*(-1.0) + (((((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n11 + (((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n10))*(-1.0)) + ((FE1_f1[ip][j]*n01*FE1_f0[ip][k]*n11 + FE1_f1[ip][j]*n00*FE1_f0[ip][k]*n10))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[j*6 + k] += (((FE1_f1[ip][j]*n01*FE1_f1[ip][k]*n01 + FE1_f1[ip][j]*n00*FE1_f1[ip][k]*n00))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n00 + (((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n01))*(-1.00000000) + (((((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n00 + (((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n01))*(-1.00000000)))*W2[ip]*det;
+              A[j*6 + k] += (((((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n01 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n00))*(-1.0) + (((((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n01 + (((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n00))*(-1.0)) + ((FE1_f1[ip][j]*n01*FE1_f1[ip][k]*n01 + FE1_f1[ip][j]*n00*FE1_f1[ip][k]*n00))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[(j + 3)*6 + (k + 3)] += (((FE1_f0[ip][j]*n11*FE1_f0[ip][k]*n11 + FE1_f0[ip][j]*n10*FE1_f0[ip][k]*n10))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n10 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n11))*(-1.00000000) + (((((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n11 + (((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n10))*(-1.00000000)))*W2[ip]*det;
+              A[(j + 3)*6 + (k + 3)] += (((((((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n10 + (((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n11))*(-1.0) + (((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n10 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n11))*(-1.0)) + ((FE1_f0[ip][j]*n11*FE1_f0[ip][k]*n11 + FE1_f0[ip][j]*n10*FE1_f0[ip][k]*n10))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
@@ -2410,13 +2410,13 @@ public:
             for (unsigned int k = 0; k < 3; k++)
             {
               // Number of operations to compute entry: 42
-              A[(j + 3)*6 + k] += (((FE1_f1[ip][j]*n10*FE1_f1[ip][k]*n00 + FE1_f1[ip][j]*n11*FE1_f1[ip][k]*n01))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n00 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n01))*(-1.00000000) + (((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n11 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n10))*(-1.00000000)))*W2[ip]*det;
+              A[(j + 3)*6 + k] += (((((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n11 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n10))*(-1.0) + (((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n00 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n01))*(-1.0)) + ((FE1_f1[ip][j]*n10*FE1_f1[ip][k]*n00 + FE1_f1[ip][j]*n11*FE1_f1[ip][k]*n01))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[j*6 + (k + 3)] += (((((((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n01 + (((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n00))*(-1.00000000) + (((((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n11 + (((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n10))*(-1.00000000)) + ((FE1_f1[ip][j]*n00*FE1_f1[ip][k]*n10 + FE1_f1[ip][j]*n01*FE1_f1[ip][k]*n11))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))))*W2[ip]*det;
+              A[j*6 + (k + 3)] += (((FE1_f1[ip][j]*n00*FE1_f1[ip][k]*n10 + FE1_f1[ip][j]*n01*FE1_f1[ip][k]*n11))*(4.0/((w[0][0] + w[0][1])/(2.0))) + ((((((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n00 + (((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n01))*(-1.0) + (((((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n10 + (((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n11))*(-1.0)))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[j*6 + k] += (((FE1_f1[ip][j]*n01*FE1_f1[ip][k]*n01 + FE1_f1[ip][j]*n00*FE1_f1[ip][k]*n00))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n00 + (((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n01))*(-1.00000000) + (((((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n00 + (((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n01))*(-1.00000000)))*W2[ip]*det;
+              A[j*6 + k] += (((((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n01 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n00))*(-1.0) + (((((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n01 + (((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n00))*(-1.0)) + ((FE1_f1[ip][j]*n01*FE1_f1[ip][k]*n01 + FE1_f1[ip][j]*n00*FE1_f1[ip][k]*n00))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[(j + 3)*6 + (k + 3)] += (((FE1_f1[ip][j]*n10*FE1_f1[ip][k]*n10 + FE1_f1[ip][j]*n11*FE1_f1[ip][k]*n11))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n11 + (((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n10))*(-1.00000000) + (((((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n10 + (((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n11))*(-1.00000000)))*W2[ip]*det;
+              A[(j + 3)*6 + (k + 3)] += (((((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n10 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n11))*(-1.0) + (((((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n11 + (((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n10))*(-1.0)) + ((FE1_f1[ip][j]*n10*FE1_f1[ip][k]*n10 + FE1_f1[ip][j]*n11*FE1_f1[ip][k]*n11))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
@@ -2437,13 +2437,13 @@ public:
             for (unsigned int k = 0; k < 3; k++)
             {
               // Number of operations to compute entry: 42
-              A[(j + 3)*6 + k] += (((FE1_f2[ip][j]*n10*FE1_f1[ip][k]*n00 + FE1_f2[ip][j]*n11*FE1_f1[ip][k]*n01))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n00 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n01))*(-1.00000000) + (((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n11 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n10))*(-1.00000000)))*W2[ip]*det;
+              A[(j + 3)*6 + k] += (((FE1_f2[ip][j]*n10*FE1_f1[ip][k]*n00 + FE1_f2[ip][j]*n11*FE1_f1[ip][k]*n01))*(4.0/((w[0][0] + w[0][1])/(2.0))) + ((((((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n10 + (((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n11))*(-1.0) + (((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n00 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n01))*(-1.0)))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[j*6 + (k + 3)] += (((FE1_f1[ip][j]*n00*FE1_f2[ip][k]*n10 + FE1_f1[ip][j]*n01*FE1_f2[ip][k]*n11))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n01 + (((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n00))*(-1.00000000) + (((((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n10 + (((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n11))*(-1.00000000)))*W2[ip]*det;
+              A[j*6 + (k + 3)] += (((((((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n00 + (((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n01))*(-1.0) + (((((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n11 + (((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n10))*(-1.0)) + ((FE1_f1[ip][j]*n00*FE1_f2[ip][k]*n10 + FE1_f1[ip][j]*n01*FE1_f2[ip][k]*n11))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[j*6 + k] += (((FE1_f1[ip][j]*n01*FE1_f1[ip][k]*n01 + FE1_f1[ip][j]*n00*FE1_f1[ip][k]*n00))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n00 + (((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n01))*(-1.00000000) + (((((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n00 + (((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n01))*(-1.00000000)))*W2[ip]*det;
+              A[j*6 + k] += (((((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n01 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n00))*(-1.0) + (((((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n01 + (((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n00))*(-1.0)) + ((FE1_f1[ip][j]*n01*FE1_f1[ip][k]*n01 + FE1_f1[ip][j]*n00*FE1_f1[ip][k]*n00))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[(j + 3)*6 + (k + 3)] += (((((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n10 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n11))*(-1.00000000) + (((((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n11 + (((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n10))*(-1.00000000)) + ((FE1_f2[ip][j]*n11*FE1_f2[ip][k]*n11 + FE1_f2[ip][j]*n10*FE1_f2[ip][k]*n10))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))))*W2[ip]*det;
+              A[(j + 3)*6 + (k + 3)] += (((FE1_f2[ip][j]*n11*FE1_f2[ip][k]*n11 + FE1_f2[ip][j]*n10*FE1_f2[ip][k]*n10))*(4.0/((w[0][0] + w[0][1])/(2.0))) + ((((((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n10 + (((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n11))*(-1.0) + (((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n10 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n11))*(-1.0)))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
@@ -2472,13 +2472,13 @@ public:
             for (unsigned int k = 0; k < 3; k++)
             {
               // Number of operations to compute entry: 42
-              A[(j + 3)*6 + k] += (((((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n00 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n01))*(-1.00000000) + (((((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n10 + (((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n11))*(-1.00000000)) + ((FE1_f0[ip][j]*n11*FE1_f2[ip][k]*n01 + FE1_f0[ip][j]*n10*FE1_f2[ip][k]*n00))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))))*W2[ip]*det;
+              A[(j + 3)*6 + k] += (((FE1_f0[ip][j]*n11*FE1_f2[ip][k]*n01 + FE1_f0[ip][j]*n10*FE1_f2[ip][k]*n00))*(4.0/((w[0][0] + w[0][1])/(2.0))) + ((((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n11 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n10))*(-1.0) + (((((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n01 + (((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n00))*(-1.0)))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[j*6 + (k + 3)] += (((((((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n00 + (((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n01))*(-1.00000000) + (((((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n10 + (((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n11))*(-1.00000000)) + ((FE1_f2[ip][j]*n01*FE1_f0[ip][k]*n11 + FE1_f2[ip][j]*n00*FE1_f0[ip][k]*n10))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))))*W2[ip]*det;
+              A[j*6 + (k + 3)] += (((FE1_f2[ip][j]*n01*FE1_f0[ip][k]*n11 + FE1_f2[ip][j]*n00*FE1_f0[ip][k]*n10))*(4.0/((w[0][0] + w[0][1])/(2.0))) + ((((((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n01 + (((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n00))*(-1.0) + (((((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n11 + (((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n10))*(-1.0)))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[j*6 + k] += (((FE1_f2[ip][j]*n00*FE1_f2[ip][k]*n00 + FE1_f2[ip][j]*n01*FE1_f2[ip][k]*n01))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n01 + (((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n00))*(-1.00000000) + (((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n01 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n00))*(-1.00000000)))*W2[ip]*det;
+              A[j*6 + k] += (((((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n01 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n00))*(-1.0) + (((((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n00 + (((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n01))*(-1.0)) + ((FE1_f2[ip][j]*n00*FE1_f2[ip][k]*n00 + FE1_f2[ip][j]*n01*FE1_f2[ip][k]*n01))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[(j + 3)*6 + (k + 3)] += (((FE1_f0[ip][j]*n11*FE1_f0[ip][k]*n11 + FE1_f0[ip][j]*n10*FE1_f0[ip][k]*n10))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n10 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f0[ip][k]*n11))*(-1.00000000) + (((((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n11 + (((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f0[ip][j]*n10))*(-1.00000000)))*W2[ip]*det;
+              A[(j + 3)*6 + (k + 3)] += (((((((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n10 + (((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f0[ip][j]*n11))*(-1.0) + (((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n10 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f0[ip][k]*n11))*(-1.0)) + ((FE1_f0[ip][j]*n11*FE1_f0[ip][k]*n11 + FE1_f0[ip][j]*n10*FE1_f0[ip][k]*n10))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
@@ -2499,13 +2499,13 @@ public:
             for (unsigned int k = 0; k < 3; k++)
             {
               // Number of operations to compute entry: 42
-              A[(j + 3)*6 + k] += (((FE1_f1[ip][j]*n11*FE1_f2[ip][k]*n01 + FE1_f1[ip][j]*n10*FE1_f2[ip][k]*n00))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n00 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n01))*(-1.00000000) + (((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n11 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n10))*(-1.00000000)))*W2[ip]*det;
+              A[(j + 3)*6 + k] += (((FE1_f1[ip][j]*n11*FE1_f2[ip][k]*n01 + FE1_f1[ip][j]*n10*FE1_f2[ip][k]*n00))*(4.0/((w[0][0] + w[0][1])/(2.0))) + ((((((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n01 + (((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n00))*(-1.0) + (((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n11 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n10))*(-1.0)))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[j*6 + (k + 3)] += (((FE1_f2[ip][j]*n01*FE1_f1[ip][k]*n11 + FE1_f2[ip][j]*n00*FE1_f1[ip][k]*n10))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n00 + (((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n01))*(-1.00000000) + (((((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n11 + (((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n10))*(-1.00000000)))*W2[ip]*det;
+              A[j*6 + (k + 3)] += (((((((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n01 + (((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n00))*(-1.0) + (((((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n10 + (((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n11))*(-1.0)) + ((FE1_f2[ip][j]*n01*FE1_f1[ip][k]*n11 + FE1_f2[ip][j]*n00*FE1_f1[ip][k]*n10))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[j*6 + k] += (((FE1_f2[ip][j]*n00*FE1_f2[ip][k]*n00 + FE1_f2[ip][j]*n01*FE1_f2[ip][k]*n01))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n01 + (((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n00))*(-1.00000000) + (((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n01 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n00))*(-1.00000000)))*W2[ip]*det;
+              A[j*6 + k] += (((((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n01 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n00))*(-1.0) + (((((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n00 + (((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n01))*(-1.0)) + ((FE1_f2[ip][j]*n00*FE1_f2[ip][k]*n00 + FE1_f2[ip][j]*n01*FE1_f2[ip][k]*n01))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[(j + 3)*6 + (k + 3)] += (((FE1_f1[ip][j]*n10*FE1_f1[ip][k]*n10 + FE1_f1[ip][j]*n11*FE1_f1[ip][k]*n11))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n11 + (((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f1[ip][k]*n10))*(-1.00000000) + (((((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n10 + (((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f1[ip][j]*n11))*(-1.00000000)))*W2[ip]*det;
+              A[(j + 3)*6 + (k + 3)] += (((((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n10 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f1[ip][k]*n11))*(-1.0) + (((((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n11 + (((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f1[ip][j]*n10))*(-1.0)) + ((FE1_f1[ip][j]*n10*FE1_f1[ip][k]*n10 + FE1_f1[ip][j]*n11*FE1_f1[ip][k]*n11))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
@@ -2526,13 +2526,13 @@ public:
             for (unsigned int k = 0; k < 3; k++)
             {
               // Number of operations to compute entry: 42
-              A[(j + 3)*6 + k] += (((((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n00 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n01))*(-1.00000000) + (((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n11 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n10))*(-1.00000000)) + ((FE1_f2[ip][j]*n10*FE1_f2[ip][k]*n00 + FE1_f2[ip][j]*n11*FE1_f2[ip][k]*n01))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))))*W2[ip]*det;
+              A[(j + 3)*6 + k] += (((((((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n01 + (((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n00))*(-1.0) + (((((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n10 + (((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n11))*(-1.0)) + ((FE1_f2[ip][j]*n10*FE1_f2[ip][k]*n00 + FE1_f2[ip][j]*n11*FE1_f2[ip][k]*n01))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[j*6 + (k + 3)] += (((((((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n00 + (((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n01))*(-1.00000000) + (((((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n10 + (((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n11))*(-1.00000000)) + ((FE1_f2[ip][j]*n01*FE1_f2[ip][k]*n11 + FE1_f2[ip][j]*n00*FE1_f2[ip][k]*n10))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))))*W2[ip]*det;
+              A[j*6 + (k + 3)] += (((FE1_f2[ip][j]*n01*FE1_f2[ip][k]*n11 + FE1_f2[ip][j]*n00*FE1_f2[ip][k]*n10))*(4.0/((w[0][0] + w[0][1])/(2.0))) + ((((((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n01 + (((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n00))*(-1.0) + (((((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n11 + (((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n10))*(-1.0)))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[j*6 + k] += (((FE1_f2[ip][j]*n00*FE1_f2[ip][k]*n00 + FE1_f2[ip][j]*n01*FE1_f2[ip][k]*n01))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))) + ((((((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n01 + (((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n00))*(-1.00000000) + (((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n01 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n00))*(-1.00000000)))*W2[ip]*det;
+              A[j*6 + k] += (((((((K0_01*FE1_f0_D10[ip][k] + K0_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n01 + (((K0_00*FE1_f0_D10[ip][k] + K0_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n00))*(-1.0) + (((((K0_00*FE1_f0_D10[ip][j] + K0_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n00 + (((K0_01*FE1_f0_D10[ip][j] + K0_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n01))*(-1.0)) + ((FE1_f2[ip][j]*n00*FE1_f2[ip][k]*n00 + FE1_f2[ip][j]*n01*FE1_f2[ip][k]*n01))*(4.0/((w[0][0] + w[0][1])/(2.0))))*W2[ip]*det;
               // Number of operations to compute entry: 42
-              A[(j + 3)*6 + (k + 3)] += (((((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n10 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.50000000)*FE1_f2[ip][k]*n11))*(-1.00000000) + (((((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n11 + (((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.50000000)*FE1_f2[ip][j]*n10))*(-1.00000000)) + ((FE1_f2[ip][j]*n11*FE1_f2[ip][k]*n11 + FE1_f2[ip][j]*n10*FE1_f2[ip][k]*n10))*(4.00000000/((w[0][0] + w[0][1])/(2.00000000))))*W2[ip]*det;
+              A[(j + 3)*6 + (k + 3)] += (((FE1_f2[ip][j]*n11*FE1_f2[ip][k]*n11 + FE1_f2[ip][j]*n10*FE1_f2[ip][k]*n10))*(4.0/((w[0][0] + w[0][1])/(2.0))) + ((((((K1_00*FE1_f0_D10[ip][k] + K1_10*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n10 + (((K1_01*FE1_f0_D10[ip][k] + K1_11*FE1_f0_D01[ip][k]))*0.5)*FE1_f2[ip][j]*n11))*(-1.0) + (((((K1_00*FE1_f0_D10[ip][j] + K1_10*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n10 + (((K1_01*FE1_f0_D10[ip][j] + K1_11*FE1_f0_D01[ip][j]))*0.5)*FE1_f2[ip][k]*n11))*(-1.0)))*W2[ip]*det;
             }// end loop over 'k'
           }// end loop over 'j'
         }// end loop over 'ip'
@@ -2613,9 +2613,9 @@ public:
     const double G0_2 = det*w[0][2]*(1.0);
     
     // Compute element tensor
-    A[0] = 0.08333333*G0_0 + 0.04166667*G0_1 + 0.04166667*G0_2;
-    A[1] = 0.04166667*G0_0 + 0.08333333*G0_1 + 0.04166667*G0_2;
-    A[2] = 0.04166667*G0_0 + 0.04166667*G0_1 + 0.08333333*G0_2;
+    A[0] = 0.083333333*G0_0 + 0.041666667*G0_1 + 0.041666667*G0_2;
+    A[1] = 0.041666667*G0_0 + 0.083333333*G0_1 + 0.041666667*G0_2;
+    A[2] = 0.041666667*G0_0 + 0.041666667*G0_1 + 0.083333333*G0_2;
   }
 
   /// Tabulate the tensor for the contribution from a local cell
@@ -2692,7 +2692,7 @@ public:
     {
     case 0:
       {
-        A[0] = 0.00000000;
+        A[0] = 0.0;
       A[1] = 0.33333333*G0_1 + 0.16666667*G0_2;
       A[2] = 0.16666667*G0_1 + 0.33333333*G0_2;
         break;
@@ -2700,7 +2700,7 @@ public:
     case 1:
       {
         A[0] = 0.33333333*G0_0 + 0.16666667*G0_2;
-      A[1] = 0.00000000;
+      A[1] = 0.0;
       A[2] = 0.16666667*G0_0 + 0.33333333*G0_2;
         break;
       }
@@ -2708,7 +2708,7 @@ public:
       {
         A[0] = 0.33333333*G0_0 + 0.16666667*G0_1;
       A[1] = 0.16666667*G0_0 + 0.33333333*G0_1;
-      A[2] = 0.00000000;
+      A[2] = 0.0;
         break;
       }
     }

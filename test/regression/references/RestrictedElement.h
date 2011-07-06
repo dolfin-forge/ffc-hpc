@@ -120,42 +120,42 @@ public:
     double Y = (J_00*(2.0*coordinates[1] - C1) + J_10*(C0 - 2.0*coordinates[0])) / detJ;
     
     // Reset values.
-    *values = 0.00000000;
+    *values = 0.0;
     switch (i)
     {
     case 0:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -164,9 +164,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -175,13 +175,13 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {0.00000000, -0.04123930, -0.02380952, 0.02898003, 0.02244783, 0.01296026, -0.03959426, -0.03346326, -0.02592053, -0.01496522, 0.03212473, 0.02833134, 0.02394436, 0.01854722, 0.01070824};
+      {0.0, -0.041239305, -0.023809524, 0.028980029, 0.022447834, 0.012960263, -0.039594258, -0.033463256, -0.025920526, -0.014965223, 0.032124725, 0.028331345, 0.023944357, 0.018547219, 0.010708242};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 15; r++)
@@ -194,35 +194,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -231,9 +231,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -242,13 +242,13 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {0.00000000, 0.04123930, -0.02380952, 0.02898003, -0.02244783, 0.01296026, 0.03959426, -0.03346326, 0.02592053, -0.01496522, 0.03212473, -0.02833134, 0.02394436, -0.01854722, 0.01070824};
+      {0.0, 0.041239305, -0.023809524, 0.028980029, -0.022447834, 0.012960263, 0.039594258, -0.033463256, 0.025920526, -0.014965223, 0.032124725, -0.028331345, 0.023944357, -0.018547219, 0.010708242};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 15; r++)
@@ -261,35 +261,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -298,9 +298,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -309,13 +309,13 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {0.00000000, 0.00000000, 0.04761905, 0.00000000, 0.00000000, 0.03888079, 0.00000000, 0.00000000, 0.00000000, 0.05986089, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.05354121};
+      {0.0, 0.0, 0.047619048, 0.0, 0.0, 0.03888079, 0.0, 0.0, 0.0, 0.059860892, 0.0, 0.0, 0.0, 0.0, 0.053541209};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 15; r++)
@@ -328,35 +328,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -365,9 +365,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -376,13 +376,13 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {0.12570787, 0.13196578, -0.02539683, 0.13910414, -0.07183307, 0.03110463, 0.06335081, 0.02677060, -0.06220926, 0.04788871, 0.00000000, 0.05666269, -0.08380525, 0.08346248, -0.05354121};
+      {0.12570787, 0.13196578, -0.025396825, 0.13910414, -0.07183307, 0.031104632, 0.063350813, 0.026770605, -0.062209263, 0.047888713, 0.0, 0.05666269, -0.083805248, 0.083462485, -0.053541209};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 15; r++)
@@ -395,35 +395,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -432,9 +432,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -443,13 +443,13 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {-0.03142697, 0.01099715, 0.00634921, 0.00000000, 0.18856181, -0.16329932, 0.00000000, 0.09369712, 0.00000000, -0.04190262, 0.00000000, 0.00000000, 0.08380525, -0.13910414, 0.10708242};
+      {-0.031426968, 0.010997148, 0.0063492063, 0.0, 0.18856181, -0.16329932, 0.0, 0.093697116, 0.0, -0.041902624, 0.0, 0.0, 0.083805248, -0.13910414, 0.10708242};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 15; r++)
@@ -462,35 +462,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -499,9 +499,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -510,13 +510,13 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {0.12570787, 0.04398859, 0.12698413, 0.00000000, 0.03591653, 0.15552316, 0.00000000, 0.00000000, 0.10368211, -0.01197218, 0.00000000, 0.00000000, 0.00000000, 0.09273609, -0.10708242};
+      {0.12570787, 0.043988592, 0.12698413, 0.0, 0.035916535, 0.15552316, 0.0, 0.0, 0.10368211, -0.011972178, 0.0, 0.0, 0.0, 0.092736094, -0.10708242};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 15; r++)
@@ -529,35 +529,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -566,9 +566,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -577,13 +577,13 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {0.12570787, -0.13196578, -0.02539683, 0.13910414, 0.07183307, 0.03110463, -0.06335081, 0.02677060, 0.06220926, 0.04788871, 0.00000000, -0.05666269, -0.08380525, -0.08346248, -0.05354121};
+      {0.12570787, -0.13196578, -0.025396825, 0.13910414, 0.07183307, 0.031104632, -0.063350813, 0.026770605, 0.062209263, 0.047888713, 0.0, -0.05666269, -0.083805248, -0.083462485, -0.053541209};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 15; r++)
@@ -596,35 +596,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -633,9 +633,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -644,13 +644,13 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {-0.03142697, -0.01099715, 0.00634921, 0.00000000, -0.18856181, -0.16329932, 0.00000000, 0.09369712, 0.00000000, -0.04190262, 0.00000000, 0.00000000, 0.08380525, 0.13910414, 0.10708242};
+      {-0.031426968, -0.010997148, 0.0063492063, 0.0, -0.18856181, -0.16329932, 0.0, 0.093697116, 0.0, -0.041902624, 0.0, 0.0, 0.083805248, 0.13910414, 0.10708242};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 15; r++)
@@ -663,35 +663,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -700,9 +700,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -711,13 +711,13 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {0.12570787, -0.04398859, 0.12698413, 0.00000000, -0.03591653, 0.15552316, 0.00000000, 0.00000000, -0.10368211, -0.01197218, 0.00000000, 0.00000000, 0.00000000, -0.09273609, -0.10708242};
+      {0.12570787, -0.043988592, 0.12698413, 0.0, -0.035916535, 0.15552316, 0.0, 0.0, -0.10368211, -0.011972178, 0.0, 0.0, 0.0, -0.092736094, -0.10708242};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 15; r++)
@@ -730,35 +730,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -767,9 +767,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -778,13 +778,13 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {0.12570787, -0.08797718, -0.10158730, 0.09273609, 0.10774960, 0.07257747, 0.07918852, -0.01338530, -0.05184105, -0.04190262, -0.12849890, -0.05666269, -0.01197218, 0.00927361, 0.01070824};
+      {0.12570787, -0.087977184, -0.1015873, 0.092736094, 0.1077496, 0.072577474, 0.079188516, -0.013385302, -0.051841053, -0.041902624, -0.1284989, -0.05666269, -0.011972178, 0.0092736094, 0.010708242};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 15; r++)
@@ -797,35 +797,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -834,9 +834,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -845,13 +845,13 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {-0.03142697, 0.00000000, -0.01269841, -0.24343225, 0.00000000, 0.05443311, 0.00000000, 0.09369712, 0.00000000, -0.04190262, 0.19274835, 0.00000000, -0.02394436, 0.00000000, 0.01070824};
+      {-0.031426968, 0.0, -0.012698413, -0.24343225, 0.0, 0.054433105, 0.0, 0.093697116, 0.0, -0.041902624, 0.19274835, 0.0, -0.023944357, 0.0, 0.010708242};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 15; r++)
@@ -864,35 +864,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -901,9 +901,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -912,13 +912,13 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {0.12570787, 0.08797718, -0.10158730, 0.09273609, -0.10774960, 0.07257747, -0.07918852, -0.01338530, 0.05184105, -0.04190262, -0.12849890, 0.05666269, -0.01197218, -0.00927361, 0.01070824};
+      {0.12570787, 0.087977184, -0.1015873, 0.092736094, -0.1077496, 0.072577474, -0.079188516, -0.013385302, 0.051841053, -0.041902624, -0.1284989, 0.05666269, -0.011972178, -0.0092736094, 0.010708242};
       
       // Compute value(s).
       for (unsigned int r = 0; r < 15; r++)
@@ -937,7 +937,7 @@ public:
                                   const ufc::cell& c) const
   {
     // Helper variable to hold values of a single dof.
-    double dof_values = 0.00000000;
+    double dof_values = 0.0;
     
     // Loop dofs and call evaluate_basis.
     for (unsigned int r = 0; r < 12; r++)
@@ -1041,7 +1041,7 @@ public:
     // Reset values. Assuming that values is always an array.
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      values[r] = 0.00000000;
+      values[r] = 0.0;
     }// end loop over 'r'
     
     switch (i)
@@ -1050,35 +1050,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -1087,9 +1087,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -1098,92 +1098,92 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {0.00000000, -0.04123930, -0.02380952, 0.02898003, 0.02244783, 0.01296026, -0.03959426, -0.03346326, -0.02592053, -0.01496522, 0.03212473, 0.02833134, 0.02394436, 0.01854722, 0.01070824};
+      {0.0, -0.041239305, -0.023809524, 0.028980029, 0.022447834, 0.012960263, -0.039594258, -0.033463256, -0.025920526, -0.014965223, 0.032124725, 0.028331345, 0.023944357, 0.018547219, 0.010708242};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.89897949, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 9.48683298, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.00000000, 0.00000000, 7.07106781, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.29150262, 0.00000000, -2.99332591, 13.66260102, 0.00000000, 0.61101009, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 4.38178046, 0.00000000, 0.00000000, 12.52198067, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.46410162, 0.00000000, 7.83836718, 0.00000000, 0.00000000, 8.40000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 10.95445115, 0.00000000, 0.00000000, -3.83325939, 0.00000000, 17.74823935, 0.00000000, 0.55328334, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.73286383, 0.00000000, 3.34664011, 4.36435780, 0.00000000, -5.07468038, 0.00000000, 17.00840129, 0.00000000, 1.52127766, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 2.44948974, 0.00000000, 0.00000000, 9.14285714, 0.00000000, 0.00000000, 0.00000000, 14.84614978, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.09838668, 0.00000000, 7.66811581, 0.00000000, 0.00000000, 10.73312629, 0.00000000, 0.00000000, 0.00000000, 9.29516003, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.8989795, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 9.486833, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.0, 0.0, 7.0710678, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.2915026, 0.0, -2.9933259, 13.662601, 0.0, 0.61101009, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 4.3817805, 0.0, 0.0, 12.521981, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.4641016, 0.0, 7.8383672, 0.0, 0.0, 8.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 10.954451, 0.0, 0.0, -3.8332594, 0.0, 17.748239, 0.0, 0.55328334, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.7328638, 0.0, 3.3466401, 4.3643578, 0.0, -5.0746804, 0.0, 17.008401, 0.0, 1.5212777, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 2.4494897, 0.0, 0.0, 9.1428571, 0.0, 0.0, 0.0, 14.84615, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.0983867, 0.0, 7.6681158, 0.0, 0.0, 10.733126, 0.0, 0.0, 0.0, 9.29516, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       static const double dmats1[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.44948974, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.24264069, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.58198890, 4.74341649, -0.91287093, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 6.12372436, 3.53553391, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-2.30940108, 0.00000000, 8.16496581, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.64575131, 5.18459256, -1.49666295, 6.83130051, -1.05830052, 0.30550505, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.23606798, 2.19089023, 2.52982213, 8.08290377, 6.26099034, -1.80739223, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.73205081, -5.09116882, 3.91918359, 0.00000000, 9.69948452, 4.20000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.00000000, 0.00000000, -2.82842712, 0.00000000, 0.00000000, 12.12435565, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.68328157, 5.47722558, -1.89736660, 7.42307489, -1.91662969, 0.66394000, 8.87411967, -1.07142857, 0.27664167, -0.09583148, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.36643191, 2.89827535, 1.67332005, 2.18217890, 5.74704893, -2.53734019, 10.06230590, 8.50420064, -2.19577516, 0.76063883, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 1.22474487, 3.53553391, -7.37711114, 4.57142857, 1.64957220, 0.00000000, 11.49977817, 7.42307489, -2.57142857, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.54919334, 6.64078309, 3.83405790, 0.00000000, -6.19677335, 5.36656315, 0.00000000, 0.00000000, 13.41640786, 4.64758002, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-3.57770876, 0.00000000, 8.85437745, 0.00000000, 0.00000000, -3.09838668, 0.00000000, 0.00000000, 0.00000000, 16.09968944, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.4494897, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.2426407, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.5819889, 4.7434165, -0.91287093, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 6.1237244, 3.5355339, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-2.3094011, 0.0, 8.1649658, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6457513, 5.1845926, -1.496663, 6.8313005, -1.0583005, 0.30550505, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.236068, 2.1908902, 2.5298221, 8.0829038, 6.2609903, -1.8073922, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.7320508, -5.0911688, 3.9191836, 0.0, 9.6994845, 4.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.0, 0.0, -2.8284271, 0.0, 0.0, 12.124356, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6832816, 5.4772256, -1.8973666, 7.4230749, -1.9166297, 0.66394, 8.8741197, -1.0714286, 0.27664167, -0.095831485, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.3664319, 2.8982753, 1.6733201, 2.1821789, 5.7470489, -2.5373402, 10.062306, 8.5042006, -2.1957752, 0.76063883, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 1.2247449, 3.5355339, -7.3771111, 4.5714286, 1.6495722, 0.0, 11.499778, 7.4230749, -2.5714286, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.5491933, 6.6407831, 3.8340579, 0.0, -6.1967734, 5.3665631, 0.0, 0.0, 13.416408, 4.64758, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-3.5777088, 0.0, 8.8543774, 0.0, 0.0, -3.0983867, 0.0, 0.0, 0.0, 16.099689, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
       // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.00000000;
+        derivatives[r] = 0.0;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -1193,10 +1193,10 @@ public:
         {
           for (unsigned int u = 0; u < 15; u++)
           {
-            dmats[t][u] = 0.00000000;
+            dmats[t][u] = 0.0;
             if (t == u)
             {
-            dmats[t][u] = 1.00000000;
+            dmats[t][u] = 1.0;
             }
             
           }// end loop over 'u'
@@ -1211,7 +1211,7 @@ public:
             for (unsigned int u = 0; u < 15; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.00000000;
+              dmats[t][u] = 0.0;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -1283,35 +1283,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -1320,9 +1320,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -1331,92 +1331,92 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {0.00000000, 0.04123930, -0.02380952, 0.02898003, -0.02244783, 0.01296026, 0.03959426, -0.03346326, 0.02592053, -0.01496522, 0.03212473, -0.02833134, 0.02394436, -0.01854722, 0.01070824};
+      {0.0, 0.041239305, -0.023809524, 0.028980029, -0.022447834, 0.012960263, 0.039594258, -0.033463256, 0.025920526, -0.014965223, 0.032124725, -0.028331345, 0.023944357, -0.018547219, 0.010708242};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.89897949, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 9.48683298, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.00000000, 0.00000000, 7.07106781, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.29150262, 0.00000000, -2.99332591, 13.66260102, 0.00000000, 0.61101009, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 4.38178046, 0.00000000, 0.00000000, 12.52198067, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.46410162, 0.00000000, 7.83836718, 0.00000000, 0.00000000, 8.40000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 10.95445115, 0.00000000, 0.00000000, -3.83325939, 0.00000000, 17.74823935, 0.00000000, 0.55328334, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.73286383, 0.00000000, 3.34664011, 4.36435780, 0.00000000, -5.07468038, 0.00000000, 17.00840129, 0.00000000, 1.52127766, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 2.44948974, 0.00000000, 0.00000000, 9.14285714, 0.00000000, 0.00000000, 0.00000000, 14.84614978, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.09838668, 0.00000000, 7.66811581, 0.00000000, 0.00000000, 10.73312629, 0.00000000, 0.00000000, 0.00000000, 9.29516003, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.8989795, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 9.486833, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.0, 0.0, 7.0710678, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.2915026, 0.0, -2.9933259, 13.662601, 0.0, 0.61101009, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 4.3817805, 0.0, 0.0, 12.521981, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.4641016, 0.0, 7.8383672, 0.0, 0.0, 8.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 10.954451, 0.0, 0.0, -3.8332594, 0.0, 17.748239, 0.0, 0.55328334, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.7328638, 0.0, 3.3466401, 4.3643578, 0.0, -5.0746804, 0.0, 17.008401, 0.0, 1.5212777, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 2.4494897, 0.0, 0.0, 9.1428571, 0.0, 0.0, 0.0, 14.84615, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.0983867, 0.0, 7.6681158, 0.0, 0.0, 10.733126, 0.0, 0.0, 0.0, 9.29516, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       static const double dmats1[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.44948974, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.24264069, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.58198890, 4.74341649, -0.91287093, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 6.12372436, 3.53553391, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-2.30940108, 0.00000000, 8.16496581, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.64575131, 5.18459256, -1.49666295, 6.83130051, -1.05830052, 0.30550505, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.23606798, 2.19089023, 2.52982213, 8.08290377, 6.26099034, -1.80739223, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.73205081, -5.09116882, 3.91918359, 0.00000000, 9.69948452, 4.20000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.00000000, 0.00000000, -2.82842712, 0.00000000, 0.00000000, 12.12435565, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.68328157, 5.47722558, -1.89736660, 7.42307489, -1.91662969, 0.66394000, 8.87411967, -1.07142857, 0.27664167, -0.09583148, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.36643191, 2.89827535, 1.67332005, 2.18217890, 5.74704893, -2.53734019, 10.06230590, 8.50420064, -2.19577516, 0.76063883, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 1.22474487, 3.53553391, -7.37711114, 4.57142857, 1.64957220, 0.00000000, 11.49977817, 7.42307489, -2.57142857, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.54919334, 6.64078309, 3.83405790, 0.00000000, -6.19677335, 5.36656315, 0.00000000, 0.00000000, 13.41640786, 4.64758002, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-3.57770876, 0.00000000, 8.85437745, 0.00000000, 0.00000000, -3.09838668, 0.00000000, 0.00000000, 0.00000000, 16.09968944, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.4494897, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.2426407, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.5819889, 4.7434165, -0.91287093, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 6.1237244, 3.5355339, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-2.3094011, 0.0, 8.1649658, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6457513, 5.1845926, -1.496663, 6.8313005, -1.0583005, 0.30550505, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.236068, 2.1908902, 2.5298221, 8.0829038, 6.2609903, -1.8073922, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.7320508, -5.0911688, 3.9191836, 0.0, 9.6994845, 4.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.0, 0.0, -2.8284271, 0.0, 0.0, 12.124356, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6832816, 5.4772256, -1.8973666, 7.4230749, -1.9166297, 0.66394, 8.8741197, -1.0714286, 0.27664167, -0.095831485, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.3664319, 2.8982753, 1.6733201, 2.1821789, 5.7470489, -2.5373402, 10.062306, 8.5042006, -2.1957752, 0.76063883, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 1.2247449, 3.5355339, -7.3771111, 4.5714286, 1.6495722, 0.0, 11.499778, 7.4230749, -2.5714286, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.5491933, 6.6407831, 3.8340579, 0.0, -6.1967734, 5.3665631, 0.0, 0.0, 13.416408, 4.64758, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-3.5777088, 0.0, 8.8543774, 0.0, 0.0, -3.0983867, 0.0, 0.0, 0.0, 16.099689, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
       // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.00000000;
+        derivatives[r] = 0.0;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -1426,10 +1426,10 @@ public:
         {
           for (unsigned int u = 0; u < 15; u++)
           {
-            dmats[t][u] = 0.00000000;
+            dmats[t][u] = 0.0;
             if (t == u)
             {
-            dmats[t][u] = 1.00000000;
+            dmats[t][u] = 1.0;
             }
             
           }// end loop over 'u'
@@ -1444,7 +1444,7 @@ public:
             for (unsigned int u = 0; u < 15; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.00000000;
+              dmats[t][u] = 0.0;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -1516,35 +1516,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -1553,9 +1553,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -1564,92 +1564,92 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {0.00000000, 0.00000000, 0.04761905, 0.00000000, 0.00000000, 0.03888079, 0.00000000, 0.00000000, 0.00000000, 0.05986089, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.05354121};
+      {0.0, 0.0, 0.047619048, 0.0, 0.0, 0.03888079, 0.0, 0.0, 0.0, 0.059860892, 0.0, 0.0, 0.0, 0.0, 0.053541209};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.89897949, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 9.48683298, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.00000000, 0.00000000, 7.07106781, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.29150262, 0.00000000, -2.99332591, 13.66260102, 0.00000000, 0.61101009, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 4.38178046, 0.00000000, 0.00000000, 12.52198067, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.46410162, 0.00000000, 7.83836718, 0.00000000, 0.00000000, 8.40000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 10.95445115, 0.00000000, 0.00000000, -3.83325939, 0.00000000, 17.74823935, 0.00000000, 0.55328334, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.73286383, 0.00000000, 3.34664011, 4.36435780, 0.00000000, -5.07468038, 0.00000000, 17.00840129, 0.00000000, 1.52127766, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 2.44948974, 0.00000000, 0.00000000, 9.14285714, 0.00000000, 0.00000000, 0.00000000, 14.84614978, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.09838668, 0.00000000, 7.66811581, 0.00000000, 0.00000000, 10.73312629, 0.00000000, 0.00000000, 0.00000000, 9.29516003, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.8989795, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 9.486833, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.0, 0.0, 7.0710678, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.2915026, 0.0, -2.9933259, 13.662601, 0.0, 0.61101009, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 4.3817805, 0.0, 0.0, 12.521981, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.4641016, 0.0, 7.8383672, 0.0, 0.0, 8.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 10.954451, 0.0, 0.0, -3.8332594, 0.0, 17.748239, 0.0, 0.55328334, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.7328638, 0.0, 3.3466401, 4.3643578, 0.0, -5.0746804, 0.0, 17.008401, 0.0, 1.5212777, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 2.4494897, 0.0, 0.0, 9.1428571, 0.0, 0.0, 0.0, 14.84615, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.0983867, 0.0, 7.6681158, 0.0, 0.0, 10.733126, 0.0, 0.0, 0.0, 9.29516, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       static const double dmats1[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.44948974, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.24264069, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.58198890, 4.74341649, -0.91287093, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 6.12372436, 3.53553391, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-2.30940108, 0.00000000, 8.16496581, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.64575131, 5.18459256, -1.49666295, 6.83130051, -1.05830052, 0.30550505, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.23606798, 2.19089023, 2.52982213, 8.08290377, 6.26099034, -1.80739223, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.73205081, -5.09116882, 3.91918359, 0.00000000, 9.69948452, 4.20000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.00000000, 0.00000000, -2.82842712, 0.00000000, 0.00000000, 12.12435565, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.68328157, 5.47722558, -1.89736660, 7.42307489, -1.91662969, 0.66394000, 8.87411967, -1.07142857, 0.27664167, -0.09583148, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.36643191, 2.89827535, 1.67332005, 2.18217890, 5.74704893, -2.53734019, 10.06230590, 8.50420064, -2.19577516, 0.76063883, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 1.22474487, 3.53553391, -7.37711114, 4.57142857, 1.64957220, 0.00000000, 11.49977817, 7.42307489, -2.57142857, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.54919334, 6.64078309, 3.83405790, 0.00000000, -6.19677335, 5.36656315, 0.00000000, 0.00000000, 13.41640786, 4.64758002, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-3.57770876, 0.00000000, 8.85437745, 0.00000000, 0.00000000, -3.09838668, 0.00000000, 0.00000000, 0.00000000, 16.09968944, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.4494897, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.2426407, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.5819889, 4.7434165, -0.91287093, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 6.1237244, 3.5355339, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-2.3094011, 0.0, 8.1649658, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6457513, 5.1845926, -1.496663, 6.8313005, -1.0583005, 0.30550505, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.236068, 2.1908902, 2.5298221, 8.0829038, 6.2609903, -1.8073922, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.7320508, -5.0911688, 3.9191836, 0.0, 9.6994845, 4.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.0, 0.0, -2.8284271, 0.0, 0.0, 12.124356, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6832816, 5.4772256, -1.8973666, 7.4230749, -1.9166297, 0.66394, 8.8741197, -1.0714286, 0.27664167, -0.095831485, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.3664319, 2.8982753, 1.6733201, 2.1821789, 5.7470489, -2.5373402, 10.062306, 8.5042006, -2.1957752, 0.76063883, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 1.2247449, 3.5355339, -7.3771111, 4.5714286, 1.6495722, 0.0, 11.499778, 7.4230749, -2.5714286, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.5491933, 6.6407831, 3.8340579, 0.0, -6.1967734, 5.3665631, 0.0, 0.0, 13.416408, 4.64758, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-3.5777088, 0.0, 8.8543774, 0.0, 0.0, -3.0983867, 0.0, 0.0, 0.0, 16.099689, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
       // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.00000000;
+        derivatives[r] = 0.0;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -1659,10 +1659,10 @@ public:
         {
           for (unsigned int u = 0; u < 15; u++)
           {
-            dmats[t][u] = 0.00000000;
+            dmats[t][u] = 0.0;
             if (t == u)
             {
-            dmats[t][u] = 1.00000000;
+            dmats[t][u] = 1.0;
             }
             
           }// end loop over 'u'
@@ -1677,7 +1677,7 @@ public:
             for (unsigned int u = 0; u < 15; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.00000000;
+              dmats[t][u] = 0.0;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -1749,35 +1749,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -1786,9 +1786,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -1797,92 +1797,92 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {0.12570787, 0.13196578, -0.02539683, 0.13910414, -0.07183307, 0.03110463, 0.06335081, 0.02677060, -0.06220926, 0.04788871, 0.00000000, 0.05666269, -0.08380525, 0.08346248, -0.05354121};
+      {0.12570787, 0.13196578, -0.025396825, 0.13910414, -0.07183307, 0.031104632, 0.063350813, 0.026770605, -0.062209263, 0.047888713, 0.0, 0.05666269, -0.083805248, 0.083462485, -0.053541209};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.89897949, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 9.48683298, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.00000000, 0.00000000, 7.07106781, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.29150262, 0.00000000, -2.99332591, 13.66260102, 0.00000000, 0.61101009, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 4.38178046, 0.00000000, 0.00000000, 12.52198067, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.46410162, 0.00000000, 7.83836718, 0.00000000, 0.00000000, 8.40000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 10.95445115, 0.00000000, 0.00000000, -3.83325939, 0.00000000, 17.74823935, 0.00000000, 0.55328334, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.73286383, 0.00000000, 3.34664011, 4.36435780, 0.00000000, -5.07468038, 0.00000000, 17.00840129, 0.00000000, 1.52127766, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 2.44948974, 0.00000000, 0.00000000, 9.14285714, 0.00000000, 0.00000000, 0.00000000, 14.84614978, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.09838668, 0.00000000, 7.66811581, 0.00000000, 0.00000000, 10.73312629, 0.00000000, 0.00000000, 0.00000000, 9.29516003, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.8989795, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 9.486833, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.0, 0.0, 7.0710678, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.2915026, 0.0, -2.9933259, 13.662601, 0.0, 0.61101009, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 4.3817805, 0.0, 0.0, 12.521981, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.4641016, 0.0, 7.8383672, 0.0, 0.0, 8.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 10.954451, 0.0, 0.0, -3.8332594, 0.0, 17.748239, 0.0, 0.55328334, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.7328638, 0.0, 3.3466401, 4.3643578, 0.0, -5.0746804, 0.0, 17.008401, 0.0, 1.5212777, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 2.4494897, 0.0, 0.0, 9.1428571, 0.0, 0.0, 0.0, 14.84615, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.0983867, 0.0, 7.6681158, 0.0, 0.0, 10.733126, 0.0, 0.0, 0.0, 9.29516, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       static const double dmats1[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.44948974, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.24264069, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.58198890, 4.74341649, -0.91287093, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 6.12372436, 3.53553391, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-2.30940108, 0.00000000, 8.16496581, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.64575131, 5.18459256, -1.49666295, 6.83130051, -1.05830052, 0.30550505, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.23606798, 2.19089023, 2.52982213, 8.08290377, 6.26099034, -1.80739223, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.73205081, -5.09116882, 3.91918359, 0.00000000, 9.69948452, 4.20000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.00000000, 0.00000000, -2.82842712, 0.00000000, 0.00000000, 12.12435565, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.68328157, 5.47722558, -1.89736660, 7.42307489, -1.91662969, 0.66394000, 8.87411967, -1.07142857, 0.27664167, -0.09583148, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.36643191, 2.89827535, 1.67332005, 2.18217890, 5.74704893, -2.53734019, 10.06230590, 8.50420064, -2.19577516, 0.76063883, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 1.22474487, 3.53553391, -7.37711114, 4.57142857, 1.64957220, 0.00000000, 11.49977817, 7.42307489, -2.57142857, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.54919334, 6.64078309, 3.83405790, 0.00000000, -6.19677335, 5.36656315, 0.00000000, 0.00000000, 13.41640786, 4.64758002, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-3.57770876, 0.00000000, 8.85437745, 0.00000000, 0.00000000, -3.09838668, 0.00000000, 0.00000000, 0.00000000, 16.09968944, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.4494897, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.2426407, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.5819889, 4.7434165, -0.91287093, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 6.1237244, 3.5355339, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-2.3094011, 0.0, 8.1649658, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6457513, 5.1845926, -1.496663, 6.8313005, -1.0583005, 0.30550505, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.236068, 2.1908902, 2.5298221, 8.0829038, 6.2609903, -1.8073922, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.7320508, -5.0911688, 3.9191836, 0.0, 9.6994845, 4.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.0, 0.0, -2.8284271, 0.0, 0.0, 12.124356, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6832816, 5.4772256, -1.8973666, 7.4230749, -1.9166297, 0.66394, 8.8741197, -1.0714286, 0.27664167, -0.095831485, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.3664319, 2.8982753, 1.6733201, 2.1821789, 5.7470489, -2.5373402, 10.062306, 8.5042006, -2.1957752, 0.76063883, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 1.2247449, 3.5355339, -7.3771111, 4.5714286, 1.6495722, 0.0, 11.499778, 7.4230749, -2.5714286, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.5491933, 6.6407831, 3.8340579, 0.0, -6.1967734, 5.3665631, 0.0, 0.0, 13.416408, 4.64758, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-3.5777088, 0.0, 8.8543774, 0.0, 0.0, -3.0983867, 0.0, 0.0, 0.0, 16.099689, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
       // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.00000000;
+        derivatives[r] = 0.0;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -1892,10 +1892,10 @@ public:
         {
           for (unsigned int u = 0; u < 15; u++)
           {
-            dmats[t][u] = 0.00000000;
+            dmats[t][u] = 0.0;
             if (t == u)
             {
-            dmats[t][u] = 1.00000000;
+            dmats[t][u] = 1.0;
             }
             
           }// end loop over 'u'
@@ -1910,7 +1910,7 @@ public:
             for (unsigned int u = 0; u < 15; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.00000000;
+              dmats[t][u] = 0.0;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -1982,35 +1982,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -2019,9 +2019,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -2030,92 +2030,92 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {-0.03142697, 0.01099715, 0.00634921, 0.00000000, 0.18856181, -0.16329932, 0.00000000, 0.09369712, 0.00000000, -0.04190262, 0.00000000, 0.00000000, 0.08380525, -0.13910414, 0.10708242};
+      {-0.031426968, 0.010997148, 0.0063492063, 0.0, 0.18856181, -0.16329932, 0.0, 0.093697116, 0.0, -0.041902624, 0.0, 0.0, 0.083805248, -0.13910414, 0.10708242};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.89897949, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 9.48683298, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.00000000, 0.00000000, 7.07106781, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.29150262, 0.00000000, -2.99332591, 13.66260102, 0.00000000, 0.61101009, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 4.38178046, 0.00000000, 0.00000000, 12.52198067, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.46410162, 0.00000000, 7.83836718, 0.00000000, 0.00000000, 8.40000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 10.95445115, 0.00000000, 0.00000000, -3.83325939, 0.00000000, 17.74823935, 0.00000000, 0.55328334, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.73286383, 0.00000000, 3.34664011, 4.36435780, 0.00000000, -5.07468038, 0.00000000, 17.00840129, 0.00000000, 1.52127766, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 2.44948974, 0.00000000, 0.00000000, 9.14285714, 0.00000000, 0.00000000, 0.00000000, 14.84614978, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.09838668, 0.00000000, 7.66811581, 0.00000000, 0.00000000, 10.73312629, 0.00000000, 0.00000000, 0.00000000, 9.29516003, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.8989795, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 9.486833, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.0, 0.0, 7.0710678, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.2915026, 0.0, -2.9933259, 13.662601, 0.0, 0.61101009, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 4.3817805, 0.0, 0.0, 12.521981, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.4641016, 0.0, 7.8383672, 0.0, 0.0, 8.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 10.954451, 0.0, 0.0, -3.8332594, 0.0, 17.748239, 0.0, 0.55328334, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.7328638, 0.0, 3.3466401, 4.3643578, 0.0, -5.0746804, 0.0, 17.008401, 0.0, 1.5212777, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 2.4494897, 0.0, 0.0, 9.1428571, 0.0, 0.0, 0.0, 14.84615, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.0983867, 0.0, 7.6681158, 0.0, 0.0, 10.733126, 0.0, 0.0, 0.0, 9.29516, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       static const double dmats1[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.44948974, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.24264069, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.58198890, 4.74341649, -0.91287093, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 6.12372436, 3.53553391, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-2.30940108, 0.00000000, 8.16496581, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.64575131, 5.18459256, -1.49666295, 6.83130051, -1.05830052, 0.30550505, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.23606798, 2.19089023, 2.52982213, 8.08290377, 6.26099034, -1.80739223, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.73205081, -5.09116882, 3.91918359, 0.00000000, 9.69948452, 4.20000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.00000000, 0.00000000, -2.82842712, 0.00000000, 0.00000000, 12.12435565, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.68328157, 5.47722558, -1.89736660, 7.42307489, -1.91662969, 0.66394000, 8.87411967, -1.07142857, 0.27664167, -0.09583148, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.36643191, 2.89827535, 1.67332005, 2.18217890, 5.74704893, -2.53734019, 10.06230590, 8.50420064, -2.19577516, 0.76063883, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 1.22474487, 3.53553391, -7.37711114, 4.57142857, 1.64957220, 0.00000000, 11.49977817, 7.42307489, -2.57142857, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.54919334, 6.64078309, 3.83405790, 0.00000000, -6.19677335, 5.36656315, 0.00000000, 0.00000000, 13.41640786, 4.64758002, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-3.57770876, 0.00000000, 8.85437745, 0.00000000, 0.00000000, -3.09838668, 0.00000000, 0.00000000, 0.00000000, 16.09968944, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.4494897, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.2426407, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.5819889, 4.7434165, -0.91287093, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 6.1237244, 3.5355339, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-2.3094011, 0.0, 8.1649658, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6457513, 5.1845926, -1.496663, 6.8313005, -1.0583005, 0.30550505, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.236068, 2.1908902, 2.5298221, 8.0829038, 6.2609903, -1.8073922, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.7320508, -5.0911688, 3.9191836, 0.0, 9.6994845, 4.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.0, 0.0, -2.8284271, 0.0, 0.0, 12.124356, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6832816, 5.4772256, -1.8973666, 7.4230749, -1.9166297, 0.66394, 8.8741197, -1.0714286, 0.27664167, -0.095831485, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.3664319, 2.8982753, 1.6733201, 2.1821789, 5.7470489, -2.5373402, 10.062306, 8.5042006, -2.1957752, 0.76063883, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 1.2247449, 3.5355339, -7.3771111, 4.5714286, 1.6495722, 0.0, 11.499778, 7.4230749, -2.5714286, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.5491933, 6.6407831, 3.8340579, 0.0, -6.1967734, 5.3665631, 0.0, 0.0, 13.416408, 4.64758, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-3.5777088, 0.0, 8.8543774, 0.0, 0.0, -3.0983867, 0.0, 0.0, 0.0, 16.099689, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
       // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.00000000;
+        derivatives[r] = 0.0;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -2125,10 +2125,10 @@ public:
         {
           for (unsigned int u = 0; u < 15; u++)
           {
-            dmats[t][u] = 0.00000000;
+            dmats[t][u] = 0.0;
             if (t == u)
             {
-            dmats[t][u] = 1.00000000;
+            dmats[t][u] = 1.0;
             }
             
           }// end loop over 'u'
@@ -2143,7 +2143,7 @@ public:
             for (unsigned int u = 0; u < 15; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.00000000;
+              dmats[t][u] = 0.0;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -2215,35 +2215,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -2252,9 +2252,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -2263,92 +2263,92 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {0.12570787, 0.04398859, 0.12698413, 0.00000000, 0.03591653, 0.15552316, 0.00000000, 0.00000000, 0.10368211, -0.01197218, 0.00000000, 0.00000000, 0.00000000, 0.09273609, -0.10708242};
+      {0.12570787, 0.043988592, 0.12698413, 0.0, 0.035916535, 0.15552316, 0.0, 0.0, 0.10368211, -0.011972178, 0.0, 0.0, 0.0, 0.092736094, -0.10708242};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.89897949, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 9.48683298, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.00000000, 0.00000000, 7.07106781, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.29150262, 0.00000000, -2.99332591, 13.66260102, 0.00000000, 0.61101009, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 4.38178046, 0.00000000, 0.00000000, 12.52198067, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.46410162, 0.00000000, 7.83836718, 0.00000000, 0.00000000, 8.40000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 10.95445115, 0.00000000, 0.00000000, -3.83325939, 0.00000000, 17.74823935, 0.00000000, 0.55328334, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.73286383, 0.00000000, 3.34664011, 4.36435780, 0.00000000, -5.07468038, 0.00000000, 17.00840129, 0.00000000, 1.52127766, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 2.44948974, 0.00000000, 0.00000000, 9.14285714, 0.00000000, 0.00000000, 0.00000000, 14.84614978, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.09838668, 0.00000000, 7.66811581, 0.00000000, 0.00000000, 10.73312629, 0.00000000, 0.00000000, 0.00000000, 9.29516003, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.8989795, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 9.486833, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.0, 0.0, 7.0710678, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.2915026, 0.0, -2.9933259, 13.662601, 0.0, 0.61101009, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 4.3817805, 0.0, 0.0, 12.521981, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.4641016, 0.0, 7.8383672, 0.0, 0.0, 8.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 10.954451, 0.0, 0.0, -3.8332594, 0.0, 17.748239, 0.0, 0.55328334, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.7328638, 0.0, 3.3466401, 4.3643578, 0.0, -5.0746804, 0.0, 17.008401, 0.0, 1.5212777, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 2.4494897, 0.0, 0.0, 9.1428571, 0.0, 0.0, 0.0, 14.84615, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.0983867, 0.0, 7.6681158, 0.0, 0.0, 10.733126, 0.0, 0.0, 0.0, 9.29516, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       static const double dmats1[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.44948974, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.24264069, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.58198890, 4.74341649, -0.91287093, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 6.12372436, 3.53553391, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-2.30940108, 0.00000000, 8.16496581, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.64575131, 5.18459256, -1.49666295, 6.83130051, -1.05830052, 0.30550505, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.23606798, 2.19089023, 2.52982213, 8.08290377, 6.26099034, -1.80739223, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.73205081, -5.09116882, 3.91918359, 0.00000000, 9.69948452, 4.20000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.00000000, 0.00000000, -2.82842712, 0.00000000, 0.00000000, 12.12435565, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.68328157, 5.47722558, -1.89736660, 7.42307489, -1.91662969, 0.66394000, 8.87411967, -1.07142857, 0.27664167, -0.09583148, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.36643191, 2.89827535, 1.67332005, 2.18217890, 5.74704893, -2.53734019, 10.06230590, 8.50420064, -2.19577516, 0.76063883, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 1.22474487, 3.53553391, -7.37711114, 4.57142857, 1.64957220, 0.00000000, 11.49977817, 7.42307489, -2.57142857, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.54919334, 6.64078309, 3.83405790, 0.00000000, -6.19677335, 5.36656315, 0.00000000, 0.00000000, 13.41640786, 4.64758002, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-3.57770876, 0.00000000, 8.85437745, 0.00000000, 0.00000000, -3.09838668, 0.00000000, 0.00000000, 0.00000000, 16.09968944, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.4494897, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.2426407, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.5819889, 4.7434165, -0.91287093, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 6.1237244, 3.5355339, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-2.3094011, 0.0, 8.1649658, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6457513, 5.1845926, -1.496663, 6.8313005, -1.0583005, 0.30550505, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.236068, 2.1908902, 2.5298221, 8.0829038, 6.2609903, -1.8073922, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.7320508, -5.0911688, 3.9191836, 0.0, 9.6994845, 4.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.0, 0.0, -2.8284271, 0.0, 0.0, 12.124356, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6832816, 5.4772256, -1.8973666, 7.4230749, -1.9166297, 0.66394, 8.8741197, -1.0714286, 0.27664167, -0.095831485, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.3664319, 2.8982753, 1.6733201, 2.1821789, 5.7470489, -2.5373402, 10.062306, 8.5042006, -2.1957752, 0.76063883, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 1.2247449, 3.5355339, -7.3771111, 4.5714286, 1.6495722, 0.0, 11.499778, 7.4230749, -2.5714286, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.5491933, 6.6407831, 3.8340579, 0.0, -6.1967734, 5.3665631, 0.0, 0.0, 13.416408, 4.64758, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-3.5777088, 0.0, 8.8543774, 0.0, 0.0, -3.0983867, 0.0, 0.0, 0.0, 16.099689, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
       // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.00000000;
+        derivatives[r] = 0.0;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -2358,10 +2358,10 @@ public:
         {
           for (unsigned int u = 0; u < 15; u++)
           {
-            dmats[t][u] = 0.00000000;
+            dmats[t][u] = 0.0;
             if (t == u)
             {
-            dmats[t][u] = 1.00000000;
+            dmats[t][u] = 1.0;
             }
             
           }// end loop over 'u'
@@ -2376,7 +2376,7 @@ public:
             for (unsigned int u = 0; u < 15; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.00000000;
+              dmats[t][u] = 0.0;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -2448,35 +2448,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -2485,9 +2485,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -2496,92 +2496,92 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {0.12570787, -0.13196578, -0.02539683, 0.13910414, 0.07183307, 0.03110463, -0.06335081, 0.02677060, 0.06220926, 0.04788871, 0.00000000, -0.05666269, -0.08380525, -0.08346248, -0.05354121};
+      {0.12570787, -0.13196578, -0.025396825, 0.13910414, 0.07183307, 0.031104632, -0.063350813, 0.026770605, 0.062209263, 0.047888713, 0.0, -0.05666269, -0.083805248, -0.083462485, -0.053541209};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.89897949, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 9.48683298, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.00000000, 0.00000000, 7.07106781, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.29150262, 0.00000000, -2.99332591, 13.66260102, 0.00000000, 0.61101009, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 4.38178046, 0.00000000, 0.00000000, 12.52198067, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.46410162, 0.00000000, 7.83836718, 0.00000000, 0.00000000, 8.40000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 10.95445115, 0.00000000, 0.00000000, -3.83325939, 0.00000000, 17.74823935, 0.00000000, 0.55328334, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.73286383, 0.00000000, 3.34664011, 4.36435780, 0.00000000, -5.07468038, 0.00000000, 17.00840129, 0.00000000, 1.52127766, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 2.44948974, 0.00000000, 0.00000000, 9.14285714, 0.00000000, 0.00000000, 0.00000000, 14.84614978, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.09838668, 0.00000000, 7.66811581, 0.00000000, 0.00000000, 10.73312629, 0.00000000, 0.00000000, 0.00000000, 9.29516003, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.8989795, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 9.486833, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.0, 0.0, 7.0710678, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.2915026, 0.0, -2.9933259, 13.662601, 0.0, 0.61101009, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 4.3817805, 0.0, 0.0, 12.521981, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.4641016, 0.0, 7.8383672, 0.0, 0.0, 8.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 10.954451, 0.0, 0.0, -3.8332594, 0.0, 17.748239, 0.0, 0.55328334, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.7328638, 0.0, 3.3466401, 4.3643578, 0.0, -5.0746804, 0.0, 17.008401, 0.0, 1.5212777, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 2.4494897, 0.0, 0.0, 9.1428571, 0.0, 0.0, 0.0, 14.84615, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.0983867, 0.0, 7.6681158, 0.0, 0.0, 10.733126, 0.0, 0.0, 0.0, 9.29516, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       static const double dmats1[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.44948974, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.24264069, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.58198890, 4.74341649, -0.91287093, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 6.12372436, 3.53553391, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-2.30940108, 0.00000000, 8.16496581, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.64575131, 5.18459256, -1.49666295, 6.83130051, -1.05830052, 0.30550505, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.23606798, 2.19089023, 2.52982213, 8.08290377, 6.26099034, -1.80739223, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.73205081, -5.09116882, 3.91918359, 0.00000000, 9.69948452, 4.20000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.00000000, 0.00000000, -2.82842712, 0.00000000, 0.00000000, 12.12435565, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.68328157, 5.47722558, -1.89736660, 7.42307489, -1.91662969, 0.66394000, 8.87411967, -1.07142857, 0.27664167, -0.09583148, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.36643191, 2.89827535, 1.67332005, 2.18217890, 5.74704893, -2.53734019, 10.06230590, 8.50420064, -2.19577516, 0.76063883, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 1.22474487, 3.53553391, -7.37711114, 4.57142857, 1.64957220, 0.00000000, 11.49977817, 7.42307489, -2.57142857, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.54919334, 6.64078309, 3.83405790, 0.00000000, -6.19677335, 5.36656315, 0.00000000, 0.00000000, 13.41640786, 4.64758002, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-3.57770876, 0.00000000, 8.85437745, 0.00000000, 0.00000000, -3.09838668, 0.00000000, 0.00000000, 0.00000000, 16.09968944, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.4494897, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.2426407, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.5819889, 4.7434165, -0.91287093, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 6.1237244, 3.5355339, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-2.3094011, 0.0, 8.1649658, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6457513, 5.1845926, -1.496663, 6.8313005, -1.0583005, 0.30550505, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.236068, 2.1908902, 2.5298221, 8.0829038, 6.2609903, -1.8073922, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.7320508, -5.0911688, 3.9191836, 0.0, 9.6994845, 4.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.0, 0.0, -2.8284271, 0.0, 0.0, 12.124356, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6832816, 5.4772256, -1.8973666, 7.4230749, -1.9166297, 0.66394, 8.8741197, -1.0714286, 0.27664167, -0.095831485, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.3664319, 2.8982753, 1.6733201, 2.1821789, 5.7470489, -2.5373402, 10.062306, 8.5042006, -2.1957752, 0.76063883, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 1.2247449, 3.5355339, -7.3771111, 4.5714286, 1.6495722, 0.0, 11.499778, 7.4230749, -2.5714286, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.5491933, 6.6407831, 3.8340579, 0.0, -6.1967734, 5.3665631, 0.0, 0.0, 13.416408, 4.64758, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-3.5777088, 0.0, 8.8543774, 0.0, 0.0, -3.0983867, 0.0, 0.0, 0.0, 16.099689, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
       // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.00000000;
+        derivatives[r] = 0.0;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -2591,10 +2591,10 @@ public:
         {
           for (unsigned int u = 0; u < 15; u++)
           {
-            dmats[t][u] = 0.00000000;
+            dmats[t][u] = 0.0;
             if (t == u)
             {
-            dmats[t][u] = 1.00000000;
+            dmats[t][u] = 1.0;
             }
             
           }// end loop over 'u'
@@ -2609,7 +2609,7 @@ public:
             for (unsigned int u = 0; u < 15; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.00000000;
+              dmats[t][u] = 0.0;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -2681,35 +2681,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -2718,9 +2718,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -2729,92 +2729,92 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {-0.03142697, -0.01099715, 0.00634921, 0.00000000, -0.18856181, -0.16329932, 0.00000000, 0.09369712, 0.00000000, -0.04190262, 0.00000000, 0.00000000, 0.08380525, 0.13910414, 0.10708242};
+      {-0.031426968, -0.010997148, 0.0063492063, 0.0, -0.18856181, -0.16329932, 0.0, 0.093697116, 0.0, -0.041902624, 0.0, 0.0, 0.083805248, 0.13910414, 0.10708242};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.89897949, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 9.48683298, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.00000000, 0.00000000, 7.07106781, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.29150262, 0.00000000, -2.99332591, 13.66260102, 0.00000000, 0.61101009, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 4.38178046, 0.00000000, 0.00000000, 12.52198067, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.46410162, 0.00000000, 7.83836718, 0.00000000, 0.00000000, 8.40000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 10.95445115, 0.00000000, 0.00000000, -3.83325939, 0.00000000, 17.74823935, 0.00000000, 0.55328334, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.73286383, 0.00000000, 3.34664011, 4.36435780, 0.00000000, -5.07468038, 0.00000000, 17.00840129, 0.00000000, 1.52127766, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 2.44948974, 0.00000000, 0.00000000, 9.14285714, 0.00000000, 0.00000000, 0.00000000, 14.84614978, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.09838668, 0.00000000, 7.66811581, 0.00000000, 0.00000000, 10.73312629, 0.00000000, 0.00000000, 0.00000000, 9.29516003, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.8989795, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 9.486833, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.0, 0.0, 7.0710678, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.2915026, 0.0, -2.9933259, 13.662601, 0.0, 0.61101009, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 4.3817805, 0.0, 0.0, 12.521981, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.4641016, 0.0, 7.8383672, 0.0, 0.0, 8.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 10.954451, 0.0, 0.0, -3.8332594, 0.0, 17.748239, 0.0, 0.55328334, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.7328638, 0.0, 3.3466401, 4.3643578, 0.0, -5.0746804, 0.0, 17.008401, 0.0, 1.5212777, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 2.4494897, 0.0, 0.0, 9.1428571, 0.0, 0.0, 0.0, 14.84615, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.0983867, 0.0, 7.6681158, 0.0, 0.0, 10.733126, 0.0, 0.0, 0.0, 9.29516, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       static const double dmats1[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.44948974, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.24264069, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.58198890, 4.74341649, -0.91287093, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 6.12372436, 3.53553391, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-2.30940108, 0.00000000, 8.16496581, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.64575131, 5.18459256, -1.49666295, 6.83130051, -1.05830052, 0.30550505, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.23606798, 2.19089023, 2.52982213, 8.08290377, 6.26099034, -1.80739223, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.73205081, -5.09116882, 3.91918359, 0.00000000, 9.69948452, 4.20000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.00000000, 0.00000000, -2.82842712, 0.00000000, 0.00000000, 12.12435565, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.68328157, 5.47722558, -1.89736660, 7.42307489, -1.91662969, 0.66394000, 8.87411967, -1.07142857, 0.27664167, -0.09583148, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.36643191, 2.89827535, 1.67332005, 2.18217890, 5.74704893, -2.53734019, 10.06230590, 8.50420064, -2.19577516, 0.76063883, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 1.22474487, 3.53553391, -7.37711114, 4.57142857, 1.64957220, 0.00000000, 11.49977817, 7.42307489, -2.57142857, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.54919334, 6.64078309, 3.83405790, 0.00000000, -6.19677335, 5.36656315, 0.00000000, 0.00000000, 13.41640786, 4.64758002, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-3.57770876, 0.00000000, 8.85437745, 0.00000000, 0.00000000, -3.09838668, 0.00000000, 0.00000000, 0.00000000, 16.09968944, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.4494897, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.2426407, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.5819889, 4.7434165, -0.91287093, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 6.1237244, 3.5355339, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-2.3094011, 0.0, 8.1649658, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6457513, 5.1845926, -1.496663, 6.8313005, -1.0583005, 0.30550505, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.236068, 2.1908902, 2.5298221, 8.0829038, 6.2609903, -1.8073922, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.7320508, -5.0911688, 3.9191836, 0.0, 9.6994845, 4.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.0, 0.0, -2.8284271, 0.0, 0.0, 12.124356, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6832816, 5.4772256, -1.8973666, 7.4230749, -1.9166297, 0.66394, 8.8741197, -1.0714286, 0.27664167, -0.095831485, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.3664319, 2.8982753, 1.6733201, 2.1821789, 5.7470489, -2.5373402, 10.062306, 8.5042006, -2.1957752, 0.76063883, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 1.2247449, 3.5355339, -7.3771111, 4.5714286, 1.6495722, 0.0, 11.499778, 7.4230749, -2.5714286, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.5491933, 6.6407831, 3.8340579, 0.0, -6.1967734, 5.3665631, 0.0, 0.0, 13.416408, 4.64758, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-3.5777088, 0.0, 8.8543774, 0.0, 0.0, -3.0983867, 0.0, 0.0, 0.0, 16.099689, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
       // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.00000000;
+        derivatives[r] = 0.0;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -2824,10 +2824,10 @@ public:
         {
           for (unsigned int u = 0; u < 15; u++)
           {
-            dmats[t][u] = 0.00000000;
+            dmats[t][u] = 0.0;
             if (t == u)
             {
-            dmats[t][u] = 1.00000000;
+            dmats[t][u] = 1.0;
             }
             
           }// end loop over 'u'
@@ -2842,7 +2842,7 @@ public:
             for (unsigned int u = 0; u < 15; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.00000000;
+              dmats[t][u] = 0.0;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -2914,35 +2914,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -2951,9 +2951,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -2962,92 +2962,92 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {0.12570787, -0.04398859, 0.12698413, 0.00000000, -0.03591653, 0.15552316, 0.00000000, 0.00000000, -0.10368211, -0.01197218, 0.00000000, 0.00000000, 0.00000000, -0.09273609, -0.10708242};
+      {0.12570787, -0.043988592, 0.12698413, 0.0, -0.035916535, 0.15552316, 0.0, 0.0, -0.10368211, -0.011972178, 0.0, 0.0, 0.0, -0.092736094, -0.10708242};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.89897949, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 9.48683298, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.00000000, 0.00000000, 7.07106781, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.29150262, 0.00000000, -2.99332591, 13.66260102, 0.00000000, 0.61101009, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 4.38178046, 0.00000000, 0.00000000, 12.52198067, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.46410162, 0.00000000, 7.83836718, 0.00000000, 0.00000000, 8.40000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 10.95445115, 0.00000000, 0.00000000, -3.83325939, 0.00000000, 17.74823935, 0.00000000, 0.55328334, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.73286383, 0.00000000, 3.34664011, 4.36435780, 0.00000000, -5.07468038, 0.00000000, 17.00840129, 0.00000000, 1.52127766, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 2.44948974, 0.00000000, 0.00000000, 9.14285714, 0.00000000, 0.00000000, 0.00000000, 14.84614978, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.09838668, 0.00000000, 7.66811581, 0.00000000, 0.00000000, 10.73312629, 0.00000000, 0.00000000, 0.00000000, 9.29516003, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.8989795, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 9.486833, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.0, 0.0, 7.0710678, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.2915026, 0.0, -2.9933259, 13.662601, 0.0, 0.61101009, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 4.3817805, 0.0, 0.0, 12.521981, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.4641016, 0.0, 7.8383672, 0.0, 0.0, 8.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 10.954451, 0.0, 0.0, -3.8332594, 0.0, 17.748239, 0.0, 0.55328334, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.7328638, 0.0, 3.3466401, 4.3643578, 0.0, -5.0746804, 0.0, 17.008401, 0.0, 1.5212777, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 2.4494897, 0.0, 0.0, 9.1428571, 0.0, 0.0, 0.0, 14.84615, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.0983867, 0.0, 7.6681158, 0.0, 0.0, 10.733126, 0.0, 0.0, 0.0, 9.29516, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       static const double dmats1[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.44948974, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.24264069, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.58198890, 4.74341649, -0.91287093, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 6.12372436, 3.53553391, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-2.30940108, 0.00000000, 8.16496581, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.64575131, 5.18459256, -1.49666295, 6.83130051, -1.05830052, 0.30550505, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.23606798, 2.19089023, 2.52982213, 8.08290377, 6.26099034, -1.80739223, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.73205081, -5.09116882, 3.91918359, 0.00000000, 9.69948452, 4.20000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.00000000, 0.00000000, -2.82842712, 0.00000000, 0.00000000, 12.12435565, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.68328157, 5.47722558, -1.89736660, 7.42307489, -1.91662969, 0.66394000, 8.87411967, -1.07142857, 0.27664167, -0.09583148, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.36643191, 2.89827535, 1.67332005, 2.18217890, 5.74704893, -2.53734019, 10.06230590, 8.50420064, -2.19577516, 0.76063883, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 1.22474487, 3.53553391, -7.37711114, 4.57142857, 1.64957220, 0.00000000, 11.49977817, 7.42307489, -2.57142857, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.54919334, 6.64078309, 3.83405790, 0.00000000, -6.19677335, 5.36656315, 0.00000000, 0.00000000, 13.41640786, 4.64758002, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-3.57770876, 0.00000000, 8.85437745, 0.00000000, 0.00000000, -3.09838668, 0.00000000, 0.00000000, 0.00000000, 16.09968944, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.4494897, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.2426407, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.5819889, 4.7434165, -0.91287093, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 6.1237244, 3.5355339, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-2.3094011, 0.0, 8.1649658, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6457513, 5.1845926, -1.496663, 6.8313005, -1.0583005, 0.30550505, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.236068, 2.1908902, 2.5298221, 8.0829038, 6.2609903, -1.8073922, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.7320508, -5.0911688, 3.9191836, 0.0, 9.6994845, 4.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.0, 0.0, -2.8284271, 0.0, 0.0, 12.124356, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6832816, 5.4772256, -1.8973666, 7.4230749, -1.9166297, 0.66394, 8.8741197, -1.0714286, 0.27664167, -0.095831485, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.3664319, 2.8982753, 1.6733201, 2.1821789, 5.7470489, -2.5373402, 10.062306, 8.5042006, -2.1957752, 0.76063883, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 1.2247449, 3.5355339, -7.3771111, 4.5714286, 1.6495722, 0.0, 11.499778, 7.4230749, -2.5714286, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.5491933, 6.6407831, 3.8340579, 0.0, -6.1967734, 5.3665631, 0.0, 0.0, 13.416408, 4.64758, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-3.5777088, 0.0, 8.8543774, 0.0, 0.0, -3.0983867, 0.0, 0.0, 0.0, 16.099689, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
       // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.00000000;
+        derivatives[r] = 0.0;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -3057,10 +3057,10 @@ public:
         {
           for (unsigned int u = 0; u < 15; u++)
           {
-            dmats[t][u] = 0.00000000;
+            dmats[t][u] = 0.0;
             if (t == u)
             {
-            dmats[t][u] = 1.00000000;
+            dmats[t][u] = 1.0;
             }
             
           }// end loop over 'u'
@@ -3075,7 +3075,7 @@ public:
             for (unsigned int u = 0; u < 15; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.00000000;
+              dmats[t][u] = 0.0;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -3147,35 +3147,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -3184,9 +3184,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -3195,92 +3195,92 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {0.12570787, -0.08797718, -0.10158730, 0.09273609, 0.10774960, 0.07257747, 0.07918852, -0.01338530, -0.05184105, -0.04190262, -0.12849890, -0.05666269, -0.01197218, 0.00927361, 0.01070824};
+      {0.12570787, -0.087977184, -0.1015873, 0.092736094, 0.1077496, 0.072577474, 0.079188516, -0.013385302, -0.051841053, -0.041902624, -0.1284989, -0.05666269, -0.011972178, 0.0092736094, 0.010708242};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.89897949, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 9.48683298, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.00000000, 0.00000000, 7.07106781, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.29150262, 0.00000000, -2.99332591, 13.66260102, 0.00000000, 0.61101009, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 4.38178046, 0.00000000, 0.00000000, 12.52198067, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.46410162, 0.00000000, 7.83836718, 0.00000000, 0.00000000, 8.40000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 10.95445115, 0.00000000, 0.00000000, -3.83325939, 0.00000000, 17.74823935, 0.00000000, 0.55328334, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.73286383, 0.00000000, 3.34664011, 4.36435780, 0.00000000, -5.07468038, 0.00000000, 17.00840129, 0.00000000, 1.52127766, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 2.44948974, 0.00000000, 0.00000000, 9.14285714, 0.00000000, 0.00000000, 0.00000000, 14.84614978, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.09838668, 0.00000000, 7.66811581, 0.00000000, 0.00000000, 10.73312629, 0.00000000, 0.00000000, 0.00000000, 9.29516003, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.8989795, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 9.486833, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.0, 0.0, 7.0710678, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.2915026, 0.0, -2.9933259, 13.662601, 0.0, 0.61101009, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 4.3817805, 0.0, 0.0, 12.521981, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.4641016, 0.0, 7.8383672, 0.0, 0.0, 8.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 10.954451, 0.0, 0.0, -3.8332594, 0.0, 17.748239, 0.0, 0.55328334, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.7328638, 0.0, 3.3466401, 4.3643578, 0.0, -5.0746804, 0.0, 17.008401, 0.0, 1.5212777, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 2.4494897, 0.0, 0.0, 9.1428571, 0.0, 0.0, 0.0, 14.84615, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.0983867, 0.0, 7.6681158, 0.0, 0.0, 10.733126, 0.0, 0.0, 0.0, 9.29516, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       static const double dmats1[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.44948974, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.24264069, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.58198890, 4.74341649, -0.91287093, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 6.12372436, 3.53553391, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-2.30940108, 0.00000000, 8.16496581, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.64575131, 5.18459256, -1.49666295, 6.83130051, -1.05830052, 0.30550505, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.23606798, 2.19089023, 2.52982213, 8.08290377, 6.26099034, -1.80739223, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.73205081, -5.09116882, 3.91918359, 0.00000000, 9.69948452, 4.20000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.00000000, 0.00000000, -2.82842712, 0.00000000, 0.00000000, 12.12435565, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.68328157, 5.47722558, -1.89736660, 7.42307489, -1.91662969, 0.66394000, 8.87411967, -1.07142857, 0.27664167, -0.09583148, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.36643191, 2.89827535, 1.67332005, 2.18217890, 5.74704893, -2.53734019, 10.06230590, 8.50420064, -2.19577516, 0.76063883, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 1.22474487, 3.53553391, -7.37711114, 4.57142857, 1.64957220, 0.00000000, 11.49977817, 7.42307489, -2.57142857, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.54919334, 6.64078309, 3.83405790, 0.00000000, -6.19677335, 5.36656315, 0.00000000, 0.00000000, 13.41640786, 4.64758002, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-3.57770876, 0.00000000, 8.85437745, 0.00000000, 0.00000000, -3.09838668, 0.00000000, 0.00000000, 0.00000000, 16.09968944, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.4494897, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.2426407, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.5819889, 4.7434165, -0.91287093, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 6.1237244, 3.5355339, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-2.3094011, 0.0, 8.1649658, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6457513, 5.1845926, -1.496663, 6.8313005, -1.0583005, 0.30550505, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.236068, 2.1908902, 2.5298221, 8.0829038, 6.2609903, -1.8073922, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.7320508, -5.0911688, 3.9191836, 0.0, 9.6994845, 4.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.0, 0.0, -2.8284271, 0.0, 0.0, 12.124356, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6832816, 5.4772256, -1.8973666, 7.4230749, -1.9166297, 0.66394, 8.8741197, -1.0714286, 0.27664167, -0.095831485, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.3664319, 2.8982753, 1.6733201, 2.1821789, 5.7470489, -2.5373402, 10.062306, 8.5042006, -2.1957752, 0.76063883, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 1.2247449, 3.5355339, -7.3771111, 4.5714286, 1.6495722, 0.0, 11.499778, 7.4230749, -2.5714286, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.5491933, 6.6407831, 3.8340579, 0.0, -6.1967734, 5.3665631, 0.0, 0.0, 13.416408, 4.64758, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-3.5777088, 0.0, 8.8543774, 0.0, 0.0, -3.0983867, 0.0, 0.0, 0.0, 16.099689, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
       // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.00000000;
+        derivatives[r] = 0.0;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -3290,10 +3290,10 @@ public:
         {
           for (unsigned int u = 0; u < 15; u++)
           {
-            dmats[t][u] = 0.00000000;
+            dmats[t][u] = 0.0;
             if (t == u)
             {
-            dmats[t][u] = 1.00000000;
+            dmats[t][u] = 1.0;
             }
             
           }// end loop over 'u'
@@ -3308,7 +3308,7 @@ public:
             for (unsigned int u = 0; u < 15; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.00000000;
+              dmats[t][u] = 0.0;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -3380,35 +3380,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -3417,9 +3417,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -3428,92 +3428,92 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {-0.03142697, 0.00000000, -0.01269841, -0.24343225, 0.00000000, 0.05443311, 0.00000000, 0.09369712, 0.00000000, -0.04190262, 0.19274835, 0.00000000, -0.02394436, 0.00000000, 0.01070824};
+      {-0.031426968, 0.0, -0.012698413, -0.24343225, 0.0, 0.054433105, 0.0, 0.093697116, 0.0, -0.041902624, 0.19274835, 0.0, -0.023944357, 0.0, 0.010708242};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.89897949, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 9.48683298, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.00000000, 0.00000000, 7.07106781, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.29150262, 0.00000000, -2.99332591, 13.66260102, 0.00000000, 0.61101009, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 4.38178046, 0.00000000, 0.00000000, 12.52198067, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.46410162, 0.00000000, 7.83836718, 0.00000000, 0.00000000, 8.40000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 10.95445115, 0.00000000, 0.00000000, -3.83325939, 0.00000000, 17.74823935, 0.00000000, 0.55328334, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.73286383, 0.00000000, 3.34664011, 4.36435780, 0.00000000, -5.07468038, 0.00000000, 17.00840129, 0.00000000, 1.52127766, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 2.44948974, 0.00000000, 0.00000000, 9.14285714, 0.00000000, 0.00000000, 0.00000000, 14.84614978, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.09838668, 0.00000000, 7.66811581, 0.00000000, 0.00000000, 10.73312629, 0.00000000, 0.00000000, 0.00000000, 9.29516003, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.8989795, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 9.486833, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.0, 0.0, 7.0710678, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.2915026, 0.0, -2.9933259, 13.662601, 0.0, 0.61101009, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 4.3817805, 0.0, 0.0, 12.521981, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.4641016, 0.0, 7.8383672, 0.0, 0.0, 8.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 10.954451, 0.0, 0.0, -3.8332594, 0.0, 17.748239, 0.0, 0.55328334, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.7328638, 0.0, 3.3466401, 4.3643578, 0.0, -5.0746804, 0.0, 17.008401, 0.0, 1.5212777, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 2.4494897, 0.0, 0.0, 9.1428571, 0.0, 0.0, 0.0, 14.84615, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.0983867, 0.0, 7.6681158, 0.0, 0.0, 10.733126, 0.0, 0.0, 0.0, 9.29516, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       static const double dmats1[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.44948974, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.24264069, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.58198890, 4.74341649, -0.91287093, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 6.12372436, 3.53553391, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-2.30940108, 0.00000000, 8.16496581, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.64575131, 5.18459256, -1.49666295, 6.83130051, -1.05830052, 0.30550505, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.23606798, 2.19089023, 2.52982213, 8.08290377, 6.26099034, -1.80739223, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.73205081, -5.09116882, 3.91918359, 0.00000000, 9.69948452, 4.20000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.00000000, 0.00000000, -2.82842712, 0.00000000, 0.00000000, 12.12435565, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.68328157, 5.47722558, -1.89736660, 7.42307489, -1.91662969, 0.66394000, 8.87411967, -1.07142857, 0.27664167, -0.09583148, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.36643191, 2.89827535, 1.67332005, 2.18217890, 5.74704893, -2.53734019, 10.06230590, 8.50420064, -2.19577516, 0.76063883, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 1.22474487, 3.53553391, -7.37711114, 4.57142857, 1.64957220, 0.00000000, 11.49977817, 7.42307489, -2.57142857, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.54919334, 6.64078309, 3.83405790, 0.00000000, -6.19677335, 5.36656315, 0.00000000, 0.00000000, 13.41640786, 4.64758002, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-3.57770876, 0.00000000, 8.85437745, 0.00000000, 0.00000000, -3.09838668, 0.00000000, 0.00000000, 0.00000000, 16.09968944, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.4494897, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.2426407, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.5819889, 4.7434165, -0.91287093, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 6.1237244, 3.5355339, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-2.3094011, 0.0, 8.1649658, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6457513, 5.1845926, -1.496663, 6.8313005, -1.0583005, 0.30550505, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.236068, 2.1908902, 2.5298221, 8.0829038, 6.2609903, -1.8073922, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.7320508, -5.0911688, 3.9191836, 0.0, 9.6994845, 4.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.0, 0.0, -2.8284271, 0.0, 0.0, 12.124356, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6832816, 5.4772256, -1.8973666, 7.4230749, -1.9166297, 0.66394, 8.8741197, -1.0714286, 0.27664167, -0.095831485, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.3664319, 2.8982753, 1.6733201, 2.1821789, 5.7470489, -2.5373402, 10.062306, 8.5042006, -2.1957752, 0.76063883, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 1.2247449, 3.5355339, -7.3771111, 4.5714286, 1.6495722, 0.0, 11.499778, 7.4230749, -2.5714286, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.5491933, 6.6407831, 3.8340579, 0.0, -6.1967734, 5.3665631, 0.0, 0.0, 13.416408, 4.64758, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-3.5777088, 0.0, 8.8543774, 0.0, 0.0, -3.0983867, 0.0, 0.0, 0.0, 16.099689, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
       // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.00000000;
+        derivatives[r] = 0.0;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -3523,10 +3523,10 @@ public:
         {
           for (unsigned int u = 0; u < 15; u++)
           {
-            dmats[t][u] = 0.00000000;
+            dmats[t][u] = 0.0;
             if (t == u)
             {
-            dmats[t][u] = 1.00000000;
+            dmats[t][u] = 1.0;
             }
             
           }// end loop over 'u'
@@ -3541,7 +3541,7 @@ public:
             for (unsigned int u = 0; u < 15; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.00000000;
+              dmats[t][u] = 0.0;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -3613,35 +3613,35 @@ public:
       {
         
       // Array of basisvalues.
-      double basisvalues[15] = {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000};
+      double basisvalues[15] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
       unsigned int rr = 0;
       unsigned int ss = 0;
       unsigned int tt = 0;
-      double tmp5 = 0.00000000;
-      double tmp6 = 0.00000000;
-      double tmp7 = 0.00000000;
-      double tmp0 = (1.00000000 + Y + 2.00000000*X)/2.00000000;
-      double tmp1 = (1.00000000 - Y)/2.00000000;
+      double tmp5 = 0.0;
+      double tmp6 = 0.0;
+      double tmp7 = 0.0;
+      double tmp0 = (1.0 + Y + 2.0*X)/2.0;
+      double tmp1 = (1.0 - Y)/2.0;
       double tmp2 = tmp1*tmp1;
       
       // Compute basisvalues.
-      basisvalues[0] = 1.00000000;
+      basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
       for (unsigned int r = 1; r < 4; r++)
       {
         rr = (r + 1)*((r + 1) + 1)/2;
         ss = r*(r + 1)/2;
         tt = (r - 1)*((r - 1) + 1)/2;
-        tmp5 = (1.00000000 + 2.00000000*r)/(1.00000000 + r);
-        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.00000000 + r));
+        tmp5 = (1.0 + 2.0*r)/(1.0 + r);
+        basisvalues[rr] = (basisvalues[ss]*tmp0*tmp5 - basisvalues[tt]*tmp2*r/(1.0 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 4; r++)
       {
         rr = (r + 1)*(r + 1 + 1)/2 + 1;
         ss = r*(r + 1)/2;
-        basisvalues[rr] = basisvalues[ss]*(0.50000000 + r + Y*(1.50000000 + r));
+        basisvalues[rr] = basisvalues[ss]*(0.5 + r + Y*(1.5 + r));
       }// end loop over 'r'
       for (unsigned int r = 0; r < 3; r++)
       {
@@ -3650,9 +3650,9 @@ public:
           rr = (r + s + 1)*(r + s + 1 + 1)/2 + s + 1;
           ss = (r + s)*(r + s + 1)/2 + s;
           tt = (r + s - 1)*(r + s - 1 + 1)/2 + s - 1;
-          tmp5 = (2.00000000 + 2.00000000*r + 2.00000000*s)*(3.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp6 = (1.00000000 + 4.00000000*r*r + 4.00000000*r)*(2.00000000 + 2.00000000*r + 2.00000000*s)/(2.00000000*(1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
-          tmp7 = (1.00000000 + s + 2.00000000*r)*(3.00000000 + 2.00000000*r + 2.00000000*s)*s/((1.00000000 + 2.00000000*r + 2.00000000*s)*(1.00000000 + s)*(2.00000000 + s + 2.00000000*r));
+          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
+          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
           basisvalues[rr] = (basisvalues[ss]*(tmp6 + Y*tmp5) - basisvalues[tt]*tmp7);
         }// end loop over 's'
       }// end loop over 'r'
@@ -3661,92 +3661,92 @@ public:
         for (unsigned int s = 0; s < 5 - r; s++)
         {
           rr = (r + s)*(r + s + 1)/2 + s;
-          basisvalues[rr] *= std::sqrt((0.50000000 + r)*(1.00000000 + r + s));
+          basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s));
         }// end loop over 's'
       }// end loop over 'r'
       
       // Table(s) of coefficients.
       static const double coefficients0[15] = \
-      {0.12570787, 0.08797718, -0.10158730, 0.09273609, -0.10774960, 0.07257747, -0.07918852, -0.01338530, 0.05184105, -0.04190262, -0.12849890, 0.05666269, -0.01197218, -0.00927361, 0.01070824};
+      {0.12570787, 0.087977184, -0.1015873, 0.092736094, -0.1077496, 0.072577474, -0.079188516, -0.013385302, 0.051841053, -0.041902624, -0.1284989, 0.05666269, -0.011972178, -0.0092736094, 0.010708242};
       
       // Tables of derivatives of the polynomial base (transpose).
       static const double dmats0[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.89897949, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 9.48683298, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.00000000, 0.00000000, 7.07106781, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.29150262, 0.00000000, -2.99332591, 13.66260102, 0.00000000, 0.61101009, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 4.38178046, 0.00000000, 0.00000000, 12.52198067, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.46410162, 0.00000000, 7.83836718, 0.00000000, 0.00000000, 8.40000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 10.95445115, 0.00000000, 0.00000000, -3.83325939, 0.00000000, 17.74823935, 0.00000000, 0.55328334, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.73286383, 0.00000000, 3.34664011, 4.36435780, 0.00000000, -5.07468038, 0.00000000, 17.00840129, 0.00000000, 1.52127766, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 2.44948974, 0.00000000, 0.00000000, 9.14285714, 0.00000000, 0.00000000, 0.00000000, 14.84614978, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {3.09838668, 0.00000000, 7.66811581, 0.00000000, 0.00000000, 10.73312629, 0.00000000, 0.00000000, 0.00000000, 9.29516003, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.8989795, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 9.486833, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.0, 0.0, 7.0710678, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.2915026, 0.0, -2.9933259, 13.662601, 0.0, 0.61101009, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 4.3817805, 0.0, 0.0, 12.521981, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.4641016, 0.0, 7.8383672, 0.0, 0.0, 8.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 10.954451, 0.0, 0.0, -3.8332594, 0.0, 17.748239, 0.0, 0.55328334, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.7328638, 0.0, 3.3466401, 4.3643578, 0.0, -5.0746804, 0.0, 17.008401, 0.0, 1.5212777, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 2.4494897, 0.0, 0.0, 9.1428571, 0.0, 0.0, 0.0, 14.84615, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {3.0983867, 0.0, 7.6681158, 0.0, 0.0, 10.733126, 0.0, 0.0, 0.0, 9.29516, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       static const double dmats1[15][15] = \
-      {{0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.44948974, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {4.24264069, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.58198890, 4.74341649, -0.91287093, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 6.12372436, 3.53553391, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-2.30940108, 0.00000000, 8.16496581, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.64575131, 5.18459256, -1.49666295, 6.83130051, -1.05830052, 0.30550505, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.23606798, 2.19089023, 2.52982213, 8.08290377, 6.26099034, -1.80739223, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.73205081, -5.09116882, 3.91918359, 0.00000000, 9.69948452, 4.20000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {5.00000000, 0.00000000, -2.82842712, 0.00000000, 0.00000000, 12.12435565, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.68328157, 5.47722558, -1.89736660, 7.42307489, -1.91662969, 0.66394000, 8.87411967, -1.07142857, 0.27664167, -0.09583148, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.36643191, 2.89827535, 1.67332005, 2.18217890, 5.74704893, -2.53734019, 10.06230590, 8.50420064, -2.19577516, 0.76063883, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {2.00000000, 1.22474487, 3.53553391, -7.37711114, 4.57142857, 1.64957220, 0.00000000, 11.49977817, 7.42307489, -2.57142857, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {1.54919334, 6.64078309, 3.83405790, 0.00000000, -6.19677335, 5.36656315, 0.00000000, 0.00000000, 13.41640786, 4.64758002, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {-3.57770876, 0.00000000, 8.85437745, 0.00000000, 0.00000000, -3.09838668, 0.00000000, 0.00000000, 0.00000000, 16.09968944, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000}};
+      {{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.4494897, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {4.2426407, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.5819889, 4.7434165, -0.91287093, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 6.1237244, 3.5355339, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-2.3094011, 0.0, 8.1649658, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6457513, 5.1845926, -1.496663, 6.8313005, -1.0583005, 0.30550505, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.236068, 2.1908902, 2.5298221, 8.0829038, 6.2609903, -1.8073922, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.7320508, -5.0911688, 3.9191836, 0.0, 9.6994845, 4.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {5.0, 0.0, -2.8284271, 0.0, 0.0, 12.124356, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.6832816, 5.4772256, -1.8973666, 7.4230749, -1.9166297, 0.66394, 8.8741197, -1.0714286, 0.27664167, -0.095831485, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.3664319, 2.8982753, 1.6733201, 2.1821789, 5.7470489, -2.5373402, 10.062306, 8.5042006, -2.1957752, 0.76063883, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {2.0, 1.2247449, 3.5355339, -7.3771111, 4.5714286, 1.6495722, 0.0, 11.499778, 7.4230749, -2.5714286, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {1.5491933, 6.6407831, 3.8340579, 0.0, -6.1967734, 5.3665631, 0.0, 0.0, 13.416408, 4.64758, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {-3.5777088, 0.0, 8.8543774, 0.0, 0.0, -3.0983867, 0.0, 0.0, 0.0, 16.099689, 0.0, 0.0, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
       // Declare pointer to array of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
-        derivatives[r] = 0.00000000;
+        derivatives[r] = 0.0;
       }// end loop over 'r'
       
       // Declare derivative matrix (of polynomial basis).
       double dmats[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Declare (auxiliary) derivative matrix (of polynomial basis).
       double dmats_old[15][15] = \
-      {{1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000, 0.00000000},
-      {0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 0.00000000, 1.00000000}};
+      {{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+      {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
       for (unsigned int r = 0; r < num_derivatives; r++)
@@ -3756,10 +3756,10 @@ public:
         {
           for (unsigned int u = 0; u < 15; u++)
           {
-            dmats[t][u] = 0.00000000;
+            dmats[t][u] = 0.0;
             if (t == u)
             {
-            dmats[t][u] = 1.00000000;
+            dmats[t][u] = 1.0;
             }
             
           }// end loop over 'u'
@@ -3774,7 +3774,7 @@ public:
             for (unsigned int u = 0; u < 15; u++)
             {
               dmats_old[t][u] = dmats[t][u];
-              dmats[t][u] = 0.00000000;
+              dmats[t][u] = 0.0;
             }// end loop over 'u'
           }// end loop over 't'
           
@@ -3863,7 +3863,7 @@ public:
     double *dof_values = new double[num_derivatives];
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
-      dof_values[r] = 0.00000000;
+      dof_values[r] = 0.0;
     }// end loop over 'r'
     
     // Loop dofs and call evaluate_basis_derivatives.
@@ -3919,79 +3919,79 @@ public:
       }
     case 3:
       {
-        y[0] = 0.75000000*x[1][0] + 0.25000000*x[2][0];
-      y[1] = 0.75000000*x[1][1] + 0.25000000*x[2][1];
+        y[0] = 0.75*x[1][0] + 0.25*x[2][0];
+      y[1] = 0.75*x[1][1] + 0.25*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
         break;
       }
     case 4:
       {
-        y[0] = 0.50000000*x[1][0] + 0.50000000*x[2][0];
-      y[1] = 0.50000000*x[1][1] + 0.50000000*x[2][1];
+        y[0] = 0.5*x[1][0] + 0.5*x[2][0];
+      y[1] = 0.5*x[1][1] + 0.5*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
         break;
       }
     case 5:
       {
-        y[0] = 0.25000000*x[1][0] + 0.75000000*x[2][0];
-      y[1] = 0.25000000*x[1][1] + 0.75000000*x[2][1];
+        y[0] = 0.25*x[1][0] + 0.75*x[2][0];
+      y[1] = 0.25*x[1][1] + 0.75*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
         break;
       }
     case 6:
       {
-        y[0] = 0.75000000*x[0][0] + 0.25000000*x[2][0];
-      y[1] = 0.75000000*x[0][1] + 0.25000000*x[2][1];
+        y[0] = 0.75*x[0][0] + 0.25*x[2][0];
+      y[1] = 0.75*x[0][1] + 0.25*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
         break;
       }
     case 7:
       {
-        y[0] = 0.50000000*x[0][0] + 0.50000000*x[2][0];
-      y[1] = 0.50000000*x[0][1] + 0.50000000*x[2][1];
+        y[0] = 0.5*x[0][0] + 0.5*x[2][0];
+      y[1] = 0.5*x[0][1] + 0.5*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
         break;
       }
     case 8:
       {
-        y[0] = 0.25000000*x[0][0] + 0.75000000*x[2][0];
-      y[1] = 0.25000000*x[0][1] + 0.75000000*x[2][1];
+        y[0] = 0.25*x[0][0] + 0.75*x[2][0];
+      y[1] = 0.25*x[0][1] + 0.75*x[2][1];
       f.evaluate(vals, y, c);
       return vals[0];
         break;
       }
     case 9:
       {
-        y[0] = 0.75000000*x[0][0] + 0.25000000*x[1][0];
-      y[1] = 0.75000000*x[0][1] + 0.25000000*x[1][1];
+        y[0] = 0.75*x[0][0] + 0.25*x[1][0];
+      y[1] = 0.75*x[0][1] + 0.25*x[1][1];
       f.evaluate(vals, y, c);
       return vals[0];
         break;
       }
     case 10:
       {
-        y[0] = 0.50000000*x[0][0] + 0.50000000*x[1][0];
-      y[1] = 0.50000000*x[0][1] + 0.50000000*x[1][1];
+        y[0] = 0.5*x[0][0] + 0.5*x[1][0];
+      y[1] = 0.5*x[0][1] + 0.5*x[1][1];
       f.evaluate(vals, y, c);
       return vals[0];
         break;
       }
     case 11:
       {
-        y[0] = 0.25000000*x[0][0] + 0.75000000*x[1][0];
-      y[1] = 0.25000000*x[0][1] + 0.75000000*x[1][1];
+        y[0] = 0.25*x[0][0] + 0.75*x[1][0];
+      y[1] = 0.25*x[0][1] + 0.75*x[1][1];
       f.evaluate(vals, y, c);
       return vals[0];
         break;
       }
     }
     
-    return 0.00000000;
+    return 0.0;
   }
 
   /// Evaluate linear functionals for all dofs on the function f
@@ -4017,40 +4017,40 @@ public:
     y[1] = x[2][1];
     f.evaluate(vals, y, c);
     values[2] = vals[0];
-    y[0] = 0.75000000*x[1][0] + 0.25000000*x[2][0];
-    y[1] = 0.75000000*x[1][1] + 0.25000000*x[2][1];
+    y[0] = 0.75*x[1][0] + 0.25*x[2][0];
+    y[1] = 0.75*x[1][1] + 0.25*x[2][1];
     f.evaluate(vals, y, c);
     values[3] = vals[0];
-    y[0] = 0.50000000*x[1][0] + 0.50000000*x[2][0];
-    y[1] = 0.50000000*x[1][1] + 0.50000000*x[2][1];
+    y[0] = 0.5*x[1][0] + 0.5*x[2][0];
+    y[1] = 0.5*x[1][1] + 0.5*x[2][1];
     f.evaluate(vals, y, c);
     values[4] = vals[0];
-    y[0] = 0.25000000*x[1][0] + 0.75000000*x[2][0];
-    y[1] = 0.25000000*x[1][1] + 0.75000000*x[2][1];
+    y[0] = 0.25*x[1][0] + 0.75*x[2][0];
+    y[1] = 0.25*x[1][1] + 0.75*x[2][1];
     f.evaluate(vals, y, c);
     values[5] = vals[0];
-    y[0] = 0.75000000*x[0][0] + 0.25000000*x[2][0];
-    y[1] = 0.75000000*x[0][1] + 0.25000000*x[2][1];
+    y[0] = 0.75*x[0][0] + 0.25*x[2][0];
+    y[1] = 0.75*x[0][1] + 0.25*x[2][1];
     f.evaluate(vals, y, c);
     values[6] = vals[0];
-    y[0] = 0.50000000*x[0][0] + 0.50000000*x[2][0];
-    y[1] = 0.50000000*x[0][1] + 0.50000000*x[2][1];
+    y[0] = 0.5*x[0][0] + 0.5*x[2][0];
+    y[1] = 0.5*x[0][1] + 0.5*x[2][1];
     f.evaluate(vals, y, c);
     values[7] = vals[0];
-    y[0] = 0.25000000*x[0][0] + 0.75000000*x[2][0];
-    y[1] = 0.25000000*x[0][1] + 0.75000000*x[2][1];
+    y[0] = 0.25*x[0][0] + 0.75*x[2][0];
+    y[1] = 0.25*x[0][1] + 0.75*x[2][1];
     f.evaluate(vals, y, c);
     values[8] = vals[0];
-    y[0] = 0.75000000*x[0][0] + 0.25000000*x[1][0];
-    y[1] = 0.75000000*x[0][1] + 0.25000000*x[1][1];
+    y[0] = 0.75*x[0][0] + 0.25*x[1][0];
+    y[1] = 0.75*x[0][1] + 0.25*x[1][1];
     f.evaluate(vals, y, c);
     values[9] = vals[0];
-    y[0] = 0.50000000*x[0][0] + 0.50000000*x[1][0];
-    y[1] = 0.50000000*x[0][1] + 0.50000000*x[1][1];
+    y[0] = 0.5*x[0][0] + 0.5*x[1][0];
+    y[1] = 0.5*x[0][1] + 0.5*x[1][1];
     f.evaluate(vals, y, c);
     values[10] = vals[0];
-    y[0] = 0.25000000*x[0][0] + 0.75000000*x[1][0];
-    y[1] = 0.25000000*x[0][1] + 0.75000000*x[1][1];
+    y[0] = 0.25*x[0][0] + 0.75*x[1][0];
+    y[1] = 0.25*x[0][1] + 0.75*x[1][1];
     f.evaluate(vals, y, c);
     values[11] = vals[0];
   }
@@ -4158,7 +4158,7 @@ public:
   /// Initialize dofmap for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m)
   {
-    _global_dimension = m.num_entities[0] + 3.00000000*m.num_entities[1];
+    _global_dimension = m.num_entities[0] + 3.0*m.num_entities[1];
     return false;
   }
 
@@ -4389,24 +4389,24 @@ public:
     coordinates[1][1] = x[1][1];
     coordinates[2][0] = x[2][0];
     coordinates[2][1] = x[2][1];
-    coordinates[3][0] = 0.75000000*x[1][0] + 0.25000000*x[2][0];
-    coordinates[3][1] = 0.75000000*x[1][1] + 0.25000000*x[2][1];
-    coordinates[4][0] = 0.50000000*x[1][0] + 0.50000000*x[2][0];
-    coordinates[4][1] = 0.50000000*x[1][1] + 0.50000000*x[2][1];
-    coordinates[5][0] = 0.25000000*x[1][0] + 0.75000000*x[2][0];
-    coordinates[5][1] = 0.25000000*x[1][1] + 0.75000000*x[2][1];
-    coordinates[6][0] = 0.75000000*x[0][0] + 0.25000000*x[2][0];
-    coordinates[6][1] = 0.75000000*x[0][1] + 0.25000000*x[2][1];
-    coordinates[7][0] = 0.50000000*x[0][0] + 0.50000000*x[2][0];
-    coordinates[7][1] = 0.50000000*x[0][1] + 0.50000000*x[2][1];
-    coordinates[8][0] = 0.25000000*x[0][0] + 0.75000000*x[2][0];
-    coordinates[8][1] = 0.25000000*x[0][1] + 0.75000000*x[2][1];
-    coordinates[9][0] = 0.75000000*x[0][0] + 0.25000000*x[1][0];
-    coordinates[9][1] = 0.75000000*x[0][1] + 0.25000000*x[1][1];
-    coordinates[10][0] = 0.50000000*x[0][0] + 0.50000000*x[1][0];
-    coordinates[10][1] = 0.50000000*x[0][1] + 0.50000000*x[1][1];
-    coordinates[11][0] = 0.25000000*x[0][0] + 0.75000000*x[1][0];
-    coordinates[11][1] = 0.25000000*x[0][1] + 0.75000000*x[1][1];
+    coordinates[3][0] = 0.75*x[1][0] + 0.25*x[2][0];
+    coordinates[3][1] = 0.75*x[1][1] + 0.25*x[2][1];
+    coordinates[4][0] = 0.5*x[1][0] + 0.5*x[2][0];
+    coordinates[4][1] = 0.5*x[1][1] + 0.5*x[2][1];
+    coordinates[5][0] = 0.25*x[1][0] + 0.75*x[2][0];
+    coordinates[5][1] = 0.25*x[1][1] + 0.75*x[2][1];
+    coordinates[6][0] = 0.75*x[0][0] + 0.25*x[2][0];
+    coordinates[6][1] = 0.75*x[0][1] + 0.25*x[2][1];
+    coordinates[7][0] = 0.5*x[0][0] + 0.5*x[2][0];
+    coordinates[7][1] = 0.5*x[0][1] + 0.5*x[2][1];
+    coordinates[8][0] = 0.25*x[0][0] + 0.75*x[2][0];
+    coordinates[8][1] = 0.25*x[0][1] + 0.75*x[2][1];
+    coordinates[9][0] = 0.75*x[0][0] + 0.25*x[1][0];
+    coordinates[9][1] = 0.75*x[0][1] + 0.25*x[1][1];
+    coordinates[10][0] = 0.5*x[0][0] + 0.5*x[1][0];
+    coordinates[10][1] = 0.5*x[0][1] + 0.5*x[1][1];
+    coordinates[11][0] = 0.25*x[0][0] + 0.75*x[1][0];
+    coordinates[11][1] = 0.25*x[0][1] + 0.75*x[1][1];
   }
 
   /// Return the number of sub dofmaps (for a mixed element)
@@ -4487,445 +4487,445 @@ public:
     {
     case 0:
       {
-        A[0] = 0.00000000;
-      A[1] = 0.00000000;
-      A[2] = 0.00000000;
-      A[3] = 0.00000000;
-      A[4] = 0.00000000;
-      A[5] = 0.00000000;
-      A[6] = 0.00000000;
-      A[7] = 0.00000000;
-      A[8] = 0.00000000;
-      A[9] = 0.00000000;
-      A[10] = 0.00000000;
-      A[11] = 0.00000000;
-      A[12] = 0.00000000;
-      A[13] = 0.05149912*G0_;
-      A[14] = -0.00511464*G0_;
-      A[15] = 0.05220459*G0_;
-      A[16] = -0.03068783*G0_;
-      A[17] = 0.00987654*G0_;
-      A[18] = 0.00000000;
-      A[19] = 0.00000000;
-      A[20] = 0.00000000;
-      A[21] = 0.00000000;
-      A[22] = 0.00000000;
-      A[23] = 0.00000000;
-      A[24] = 0.00000000;
-      A[25] = -0.00511464*G0_;
-      A[26] = 0.05149912*G0_;
-      A[27] = 0.00987654*G0_;
-      A[28] = -0.03068783*G0_;
-      A[29] = 0.05220459*G0_;
-      A[30] = 0.00000000;
-      A[31] = 0.00000000;
-      A[32] = 0.00000000;
-      A[33] = 0.00000000;
-      A[34] = 0.00000000;
-      A[35] = 0.00000000;
-      A[36] = 0.00000000;
-      A[37] = 0.05220459*G0_;
-      A[38] = 0.00987654*G0_;
+        A[0] = 0.0;
+      A[1] = 0.0;
+      A[2] = 0.0;
+      A[3] = 0.0;
+      A[4] = 0.0;
+      A[5] = 0.0;
+      A[6] = 0.0;
+      A[7] = 0.0;
+      A[8] = 0.0;
+      A[9] = 0.0;
+      A[10] = 0.0;
+      A[11] = 0.0;
+      A[12] = 0.0;
+      A[13] = 0.051499118*G0_;
+      A[14] = -0.0051146384*G0_;
+      A[15] = 0.052204586*G0_;
+      A[16] = -0.030687831*G0_;
+      A[17] = 0.0098765432*G0_;
+      A[18] = 0.0;
+      A[19] = 0.0;
+      A[20] = 0.0;
+      A[21] = 0.0;
+      A[22] = 0.0;
+      A[23] = 0.0;
+      A[24] = 0.0;
+      A[25] = -0.0051146384*G0_;
+      A[26] = 0.051499118*G0_;
+      A[27] = 0.0098765432*G0_;
+      A[28] = -0.030687831*G0_;
+      A[29] = 0.052204586*G0_;
+      A[30] = 0.0;
+      A[31] = 0.0;
+      A[32] = 0.0;
+      A[33] = 0.0;
+      A[34] = 0.0;
+      A[35] = 0.0;
+      A[36] = 0.0;
+      A[37] = 0.052204586*G0_;
+      A[38] = 0.0098765432*G0_;
       A[39] = 0.31604938*G0_;
-      A[40] = -0.06772487*G0_;
-      A[41] = 0.04514991*G0_;
-      A[42] = 0.00000000;
-      A[43] = 0.00000000;
-      A[44] = 0.00000000;
-      A[45] = 0.00000000;
-      A[46] = 0.00000000;
-      A[47] = 0.00000000;
-      A[48] = 0.00000000;
-      A[49] = -0.03068783*G0_;
-      A[50] = -0.03068783*G0_;
-      A[51] = -0.06772487*G0_;
+      A[40] = -0.067724868*G0_;
+      A[41] = 0.045149912*G0_;
+      A[42] = 0.0;
+      A[43] = 0.0;
+      A[44] = 0.0;
+      A[45] = 0.0;
+      A[46] = 0.0;
+      A[47] = 0.0;
+      A[48] = 0.0;
+      A[49] = -0.030687831*G0_;
+      A[50] = -0.030687831*G0_;
+      A[51] = -0.067724868*G0_;
       A[52] = 0.33015873*G0_;
-      A[53] = -0.06772487*G0_;
-      A[54] = 0.00000000;
-      A[55] = 0.00000000;
-      A[56] = 0.00000000;
-      A[57] = 0.00000000;
-      A[58] = 0.00000000;
-      A[59] = 0.00000000;
-      A[60] = 0.00000000;
-      A[61] = 0.00987654*G0_;
-      A[62] = 0.05220459*G0_;
-      A[63] = 0.04514991*G0_;
-      A[64] = -0.06772487*G0_;
+      A[53] = -0.067724868*G0_;
+      A[54] = 0.0;
+      A[55] = 0.0;
+      A[56] = 0.0;
+      A[57] = 0.0;
+      A[58] = 0.0;
+      A[59] = 0.0;
+      A[60] = 0.0;
+      A[61] = 0.0098765432*G0_;
+      A[62] = 0.052204586*G0_;
+      A[63] = 0.045149912*G0_;
+      A[64] = -0.067724868*G0_;
       A[65] = 0.31604938*G0_;
-      A[66] = 0.00000000;
-      A[67] = 0.00000000;
-      A[68] = 0.00000000;
-      A[69] = 0.00000000;
-      A[70] = 0.00000000;
-      A[71] = 0.00000000;
-      A[72] = 0.00000000;
-      A[73] = 0.00000000;
-      A[74] = 0.00000000;
-      A[75] = 0.00000000;
-      A[76] = 0.00000000;
-      A[77] = 0.00000000;
-      A[78] = 0.00000000;
-      A[79] = 0.00000000;
-      A[80] = 0.00000000;
-      A[81] = 0.00000000;
-      A[82] = 0.00000000;
-      A[83] = 0.00000000;
-      A[84] = 0.00000000;
-      A[85] = 0.00000000;
-      A[86] = 0.00000000;
-      A[87] = 0.00000000;
-      A[88] = 0.00000000;
-      A[89] = 0.00000000;
-      A[90] = 0.00000000;
-      A[91] = 0.00000000;
-      A[92] = 0.00000000;
-      A[93] = 0.00000000;
-      A[94] = 0.00000000;
-      A[95] = 0.00000000;
-      A[96] = 0.00000000;
-      A[97] = 0.00000000;
-      A[98] = 0.00000000;
-      A[99] = 0.00000000;
-      A[100] = 0.00000000;
-      A[101] = 0.00000000;
-      A[102] = 0.00000000;
-      A[103] = 0.00000000;
-      A[104] = 0.00000000;
-      A[105] = 0.00000000;
-      A[106] = 0.00000000;
-      A[107] = 0.00000000;
-      A[108] = 0.00000000;
-      A[109] = 0.00000000;
-      A[110] = 0.00000000;
-      A[111] = 0.00000000;
-      A[112] = 0.00000000;
-      A[113] = 0.00000000;
-      A[114] = 0.00000000;
-      A[115] = 0.00000000;
-      A[116] = 0.00000000;
-      A[117] = 0.00000000;
-      A[118] = 0.00000000;
-      A[119] = 0.00000000;
-      A[120] = 0.00000000;
-      A[121] = 0.00000000;
-      A[122] = 0.00000000;
-      A[123] = 0.00000000;
-      A[124] = 0.00000000;
-      A[125] = 0.00000000;
-      A[126] = 0.00000000;
-      A[127] = 0.00000000;
-      A[128] = 0.00000000;
-      A[129] = 0.00000000;
-      A[130] = 0.00000000;
-      A[131] = 0.00000000;
-      A[132] = 0.00000000;
-      A[133] = 0.00000000;
-      A[134] = 0.00000000;
-      A[135] = 0.00000000;
-      A[136] = 0.00000000;
-      A[137] = 0.00000000;
-      A[138] = 0.00000000;
-      A[139] = 0.00000000;
-      A[140] = 0.00000000;
-      A[141] = 0.00000000;
-      A[142] = 0.00000000;
-      A[143] = 0.00000000;
+      A[66] = 0.0;
+      A[67] = 0.0;
+      A[68] = 0.0;
+      A[69] = 0.0;
+      A[70] = 0.0;
+      A[71] = 0.0;
+      A[72] = 0.0;
+      A[73] = 0.0;
+      A[74] = 0.0;
+      A[75] = 0.0;
+      A[76] = 0.0;
+      A[77] = 0.0;
+      A[78] = 0.0;
+      A[79] = 0.0;
+      A[80] = 0.0;
+      A[81] = 0.0;
+      A[82] = 0.0;
+      A[83] = 0.0;
+      A[84] = 0.0;
+      A[85] = 0.0;
+      A[86] = 0.0;
+      A[87] = 0.0;
+      A[88] = 0.0;
+      A[89] = 0.0;
+      A[90] = 0.0;
+      A[91] = 0.0;
+      A[92] = 0.0;
+      A[93] = 0.0;
+      A[94] = 0.0;
+      A[95] = 0.0;
+      A[96] = 0.0;
+      A[97] = 0.0;
+      A[98] = 0.0;
+      A[99] = 0.0;
+      A[100] = 0.0;
+      A[101] = 0.0;
+      A[102] = 0.0;
+      A[103] = 0.0;
+      A[104] = 0.0;
+      A[105] = 0.0;
+      A[106] = 0.0;
+      A[107] = 0.0;
+      A[108] = 0.0;
+      A[109] = 0.0;
+      A[110] = 0.0;
+      A[111] = 0.0;
+      A[112] = 0.0;
+      A[113] = 0.0;
+      A[114] = 0.0;
+      A[115] = 0.0;
+      A[116] = 0.0;
+      A[117] = 0.0;
+      A[118] = 0.0;
+      A[119] = 0.0;
+      A[120] = 0.0;
+      A[121] = 0.0;
+      A[122] = 0.0;
+      A[123] = 0.0;
+      A[124] = 0.0;
+      A[125] = 0.0;
+      A[126] = 0.0;
+      A[127] = 0.0;
+      A[128] = 0.0;
+      A[129] = 0.0;
+      A[130] = 0.0;
+      A[131] = 0.0;
+      A[132] = 0.0;
+      A[133] = 0.0;
+      A[134] = 0.0;
+      A[135] = 0.0;
+      A[136] = 0.0;
+      A[137] = 0.0;
+      A[138] = 0.0;
+      A[139] = 0.0;
+      A[140] = 0.0;
+      A[141] = 0.0;
+      A[142] = 0.0;
+      A[143] = 0.0;
         break;
       }
     case 1:
       {
-        A[0] = 0.05149912*G0_;
-      A[1] = 0.00000000;
-      A[2] = -0.00511464*G0_;
-      A[3] = 0.00000000;
-      A[4] = 0.00000000;
-      A[5] = 0.00000000;
-      A[6] = 0.05220459*G0_;
-      A[7] = -0.03068783*G0_;
-      A[8] = 0.00987654*G0_;
-      A[9] = 0.00000000;
-      A[10] = 0.00000000;
-      A[11] = 0.00000000;
-      A[12] = 0.00000000;
-      A[13] = 0.00000000;
-      A[14] = 0.00000000;
-      A[15] = 0.00000000;
-      A[16] = 0.00000000;
-      A[17] = 0.00000000;
-      A[18] = 0.00000000;
-      A[19] = 0.00000000;
-      A[20] = 0.00000000;
-      A[21] = 0.00000000;
-      A[22] = 0.00000000;
-      A[23] = 0.00000000;
-      A[24] = -0.00511464*G0_;
-      A[25] = 0.00000000;
-      A[26] = 0.05149912*G0_;
-      A[27] = 0.00000000;
-      A[28] = 0.00000000;
-      A[29] = 0.00000000;
-      A[30] = 0.00987654*G0_;
-      A[31] = -0.03068783*G0_;
-      A[32] = 0.05220459*G0_;
-      A[33] = 0.00000000;
-      A[34] = 0.00000000;
-      A[35] = 0.00000000;
-      A[36] = 0.00000000;
-      A[37] = 0.00000000;
-      A[38] = 0.00000000;
-      A[39] = 0.00000000;
-      A[40] = 0.00000000;
-      A[41] = 0.00000000;
-      A[42] = 0.00000000;
-      A[43] = 0.00000000;
-      A[44] = 0.00000000;
-      A[45] = 0.00000000;
-      A[46] = 0.00000000;
-      A[47] = 0.00000000;
-      A[48] = 0.00000000;
-      A[49] = 0.00000000;
-      A[50] = 0.00000000;
-      A[51] = 0.00000000;
-      A[52] = 0.00000000;
-      A[53] = 0.00000000;
-      A[54] = 0.00000000;
-      A[55] = 0.00000000;
-      A[56] = 0.00000000;
-      A[57] = 0.00000000;
-      A[58] = 0.00000000;
-      A[59] = 0.00000000;
-      A[60] = 0.00000000;
-      A[61] = 0.00000000;
-      A[62] = 0.00000000;
-      A[63] = 0.00000000;
-      A[64] = 0.00000000;
-      A[65] = 0.00000000;
-      A[66] = 0.00000000;
-      A[67] = 0.00000000;
-      A[68] = 0.00000000;
-      A[69] = 0.00000000;
-      A[70] = 0.00000000;
-      A[71] = 0.00000000;
-      A[72] = 0.05220459*G0_;
-      A[73] = 0.00000000;
-      A[74] = 0.00987654*G0_;
-      A[75] = 0.00000000;
-      A[76] = 0.00000000;
-      A[77] = 0.00000000;
+        A[0] = 0.051499118*G0_;
+      A[1] = 0.0;
+      A[2] = -0.0051146384*G0_;
+      A[3] = 0.0;
+      A[4] = 0.0;
+      A[5] = 0.0;
+      A[6] = 0.052204586*G0_;
+      A[7] = -0.030687831*G0_;
+      A[8] = 0.0098765432*G0_;
+      A[9] = 0.0;
+      A[10] = 0.0;
+      A[11] = 0.0;
+      A[12] = 0.0;
+      A[13] = 0.0;
+      A[14] = 0.0;
+      A[15] = 0.0;
+      A[16] = 0.0;
+      A[17] = 0.0;
+      A[18] = 0.0;
+      A[19] = 0.0;
+      A[20] = 0.0;
+      A[21] = 0.0;
+      A[22] = 0.0;
+      A[23] = 0.0;
+      A[24] = -0.0051146384*G0_;
+      A[25] = 0.0;
+      A[26] = 0.051499118*G0_;
+      A[27] = 0.0;
+      A[28] = 0.0;
+      A[29] = 0.0;
+      A[30] = 0.0098765432*G0_;
+      A[31] = -0.030687831*G0_;
+      A[32] = 0.052204586*G0_;
+      A[33] = 0.0;
+      A[34] = 0.0;
+      A[35] = 0.0;
+      A[36] = 0.0;
+      A[37] = 0.0;
+      A[38] = 0.0;
+      A[39] = 0.0;
+      A[40] = 0.0;
+      A[41] = 0.0;
+      A[42] = 0.0;
+      A[43] = 0.0;
+      A[44] = 0.0;
+      A[45] = 0.0;
+      A[46] = 0.0;
+      A[47] = 0.0;
+      A[48] = 0.0;
+      A[49] = 0.0;
+      A[50] = 0.0;
+      A[51] = 0.0;
+      A[52] = 0.0;
+      A[53] = 0.0;
+      A[54] = 0.0;
+      A[55] = 0.0;
+      A[56] = 0.0;
+      A[57] = 0.0;
+      A[58] = 0.0;
+      A[59] = 0.0;
+      A[60] = 0.0;
+      A[61] = 0.0;
+      A[62] = 0.0;
+      A[63] = 0.0;
+      A[64] = 0.0;
+      A[65] = 0.0;
+      A[66] = 0.0;
+      A[67] = 0.0;
+      A[68] = 0.0;
+      A[69] = 0.0;
+      A[70] = 0.0;
+      A[71] = 0.0;
+      A[72] = 0.052204586*G0_;
+      A[73] = 0.0;
+      A[74] = 0.0098765432*G0_;
+      A[75] = 0.0;
+      A[76] = 0.0;
+      A[77] = 0.0;
       A[78] = 0.31604938*G0_;
-      A[79] = -0.06772487*G0_;
-      A[80] = 0.04514991*G0_;
-      A[81] = 0.00000000;
-      A[82] = 0.00000000;
-      A[83] = 0.00000000;
-      A[84] = -0.03068783*G0_;
-      A[85] = 0.00000000;
-      A[86] = -0.03068783*G0_;
-      A[87] = 0.00000000;
-      A[88] = 0.00000000;
-      A[89] = 0.00000000;
-      A[90] = -0.06772487*G0_;
+      A[79] = -0.067724868*G0_;
+      A[80] = 0.045149912*G0_;
+      A[81] = 0.0;
+      A[82] = 0.0;
+      A[83] = 0.0;
+      A[84] = -0.030687831*G0_;
+      A[85] = 0.0;
+      A[86] = -0.030687831*G0_;
+      A[87] = 0.0;
+      A[88] = 0.0;
+      A[89] = 0.0;
+      A[90] = -0.067724868*G0_;
       A[91] = 0.33015873*G0_;
-      A[92] = -0.06772487*G0_;
-      A[93] = 0.00000000;
-      A[94] = 0.00000000;
-      A[95] = 0.00000000;
-      A[96] = 0.00987654*G0_;
-      A[97] = 0.00000000;
-      A[98] = 0.05220459*G0_;
-      A[99] = 0.00000000;
-      A[100] = 0.00000000;
-      A[101] = 0.00000000;
-      A[102] = 0.04514991*G0_;
-      A[103] = -0.06772487*G0_;
+      A[92] = -0.067724868*G0_;
+      A[93] = 0.0;
+      A[94] = 0.0;
+      A[95] = 0.0;
+      A[96] = 0.0098765432*G0_;
+      A[97] = 0.0;
+      A[98] = 0.052204586*G0_;
+      A[99] = 0.0;
+      A[100] = 0.0;
+      A[101] = 0.0;
+      A[102] = 0.045149912*G0_;
+      A[103] = -0.067724868*G0_;
       A[104] = 0.31604938*G0_;
-      A[105] = 0.00000000;
-      A[106] = 0.00000000;
-      A[107] = 0.00000000;
-      A[108] = 0.00000000;
-      A[109] = 0.00000000;
-      A[110] = 0.00000000;
-      A[111] = 0.00000000;
-      A[112] = 0.00000000;
-      A[113] = 0.00000000;
-      A[114] = 0.00000000;
-      A[115] = 0.00000000;
-      A[116] = 0.00000000;
-      A[117] = 0.00000000;
-      A[118] = 0.00000000;
-      A[119] = 0.00000000;
-      A[120] = 0.00000000;
-      A[121] = 0.00000000;
-      A[122] = 0.00000000;
-      A[123] = 0.00000000;
-      A[124] = 0.00000000;
-      A[125] = 0.00000000;
-      A[126] = 0.00000000;
-      A[127] = 0.00000000;
-      A[128] = 0.00000000;
-      A[129] = 0.00000000;
-      A[130] = 0.00000000;
-      A[131] = 0.00000000;
-      A[132] = 0.00000000;
-      A[133] = 0.00000000;
-      A[134] = 0.00000000;
-      A[135] = 0.00000000;
-      A[136] = 0.00000000;
-      A[137] = 0.00000000;
-      A[138] = 0.00000000;
-      A[139] = 0.00000000;
-      A[140] = 0.00000000;
-      A[141] = 0.00000000;
-      A[142] = 0.00000000;
-      A[143] = 0.00000000;
+      A[105] = 0.0;
+      A[106] = 0.0;
+      A[107] = 0.0;
+      A[108] = 0.0;
+      A[109] = 0.0;
+      A[110] = 0.0;
+      A[111] = 0.0;
+      A[112] = 0.0;
+      A[113] = 0.0;
+      A[114] = 0.0;
+      A[115] = 0.0;
+      A[116] = 0.0;
+      A[117] = 0.0;
+      A[118] = 0.0;
+      A[119] = 0.0;
+      A[120] = 0.0;
+      A[121] = 0.0;
+      A[122] = 0.0;
+      A[123] = 0.0;
+      A[124] = 0.0;
+      A[125] = 0.0;
+      A[126] = 0.0;
+      A[127] = 0.0;
+      A[128] = 0.0;
+      A[129] = 0.0;
+      A[130] = 0.0;
+      A[131] = 0.0;
+      A[132] = 0.0;
+      A[133] = 0.0;
+      A[134] = 0.0;
+      A[135] = 0.0;
+      A[136] = 0.0;
+      A[137] = 0.0;
+      A[138] = 0.0;
+      A[139] = 0.0;
+      A[140] = 0.0;
+      A[141] = 0.0;
+      A[142] = 0.0;
+      A[143] = 0.0;
         break;
       }
     case 2:
       {
-        A[0] = 0.05149912*G0_;
-      A[1] = -0.00511464*G0_;
-      A[2] = 0.00000000;
-      A[3] = 0.00000000;
-      A[4] = 0.00000000;
-      A[5] = 0.00000000;
-      A[6] = 0.00000000;
-      A[7] = 0.00000000;
-      A[8] = 0.00000000;
-      A[9] = 0.05220459*G0_;
-      A[10] = -0.03068783*G0_;
-      A[11] = 0.00987654*G0_;
-      A[12] = -0.00511464*G0_;
-      A[13] = 0.05149912*G0_;
-      A[14] = 0.00000000;
-      A[15] = 0.00000000;
-      A[16] = 0.00000000;
-      A[17] = 0.00000000;
-      A[18] = 0.00000000;
-      A[19] = 0.00000000;
-      A[20] = 0.00000000;
-      A[21] = 0.00987654*G0_;
-      A[22] = -0.03068783*G0_;
-      A[23] = 0.05220459*G0_;
-      A[24] = 0.00000000;
-      A[25] = 0.00000000;
-      A[26] = 0.00000000;
-      A[27] = 0.00000000;
-      A[28] = 0.00000000;
-      A[29] = 0.00000000;
-      A[30] = 0.00000000;
-      A[31] = 0.00000000;
-      A[32] = 0.00000000;
-      A[33] = 0.00000000;
-      A[34] = 0.00000000;
-      A[35] = 0.00000000;
-      A[36] = 0.00000000;
-      A[37] = 0.00000000;
-      A[38] = 0.00000000;
-      A[39] = 0.00000000;
-      A[40] = 0.00000000;
-      A[41] = 0.00000000;
-      A[42] = 0.00000000;
-      A[43] = 0.00000000;
-      A[44] = 0.00000000;
-      A[45] = 0.00000000;
-      A[46] = 0.00000000;
-      A[47] = 0.00000000;
-      A[48] = 0.00000000;
-      A[49] = 0.00000000;
-      A[50] = 0.00000000;
-      A[51] = 0.00000000;
-      A[52] = 0.00000000;
-      A[53] = 0.00000000;
-      A[54] = 0.00000000;
-      A[55] = 0.00000000;
-      A[56] = 0.00000000;
-      A[57] = 0.00000000;
-      A[58] = 0.00000000;
-      A[59] = 0.00000000;
-      A[60] = 0.00000000;
-      A[61] = 0.00000000;
-      A[62] = 0.00000000;
-      A[63] = 0.00000000;
-      A[64] = 0.00000000;
-      A[65] = 0.00000000;
-      A[66] = 0.00000000;
-      A[67] = 0.00000000;
-      A[68] = 0.00000000;
-      A[69] = 0.00000000;
-      A[70] = 0.00000000;
-      A[71] = 0.00000000;
-      A[72] = 0.00000000;
-      A[73] = 0.00000000;
-      A[74] = 0.00000000;
-      A[75] = 0.00000000;
-      A[76] = 0.00000000;
-      A[77] = 0.00000000;
-      A[78] = 0.00000000;
-      A[79] = 0.00000000;
-      A[80] = 0.00000000;
-      A[81] = 0.00000000;
-      A[82] = 0.00000000;
-      A[83] = 0.00000000;
-      A[84] = 0.00000000;
-      A[85] = 0.00000000;
-      A[86] = 0.00000000;
-      A[87] = 0.00000000;
-      A[88] = 0.00000000;
-      A[89] = 0.00000000;
-      A[90] = 0.00000000;
-      A[91] = 0.00000000;
-      A[92] = 0.00000000;
-      A[93] = 0.00000000;
-      A[94] = 0.00000000;
-      A[95] = 0.00000000;
-      A[96] = 0.00000000;
-      A[97] = 0.00000000;
-      A[98] = 0.00000000;
-      A[99] = 0.00000000;
-      A[100] = 0.00000000;
-      A[101] = 0.00000000;
-      A[102] = 0.00000000;
-      A[103] = 0.00000000;
-      A[104] = 0.00000000;
-      A[105] = 0.00000000;
-      A[106] = 0.00000000;
-      A[107] = 0.00000000;
-      A[108] = 0.05220459*G0_;
-      A[109] = 0.00987654*G0_;
-      A[110] = 0.00000000;
-      A[111] = 0.00000000;
-      A[112] = 0.00000000;
-      A[113] = 0.00000000;
-      A[114] = 0.00000000;
-      A[115] = 0.00000000;
-      A[116] = 0.00000000;
+        A[0] = 0.051499118*G0_;
+      A[1] = -0.0051146384*G0_;
+      A[2] = 0.0;
+      A[3] = 0.0;
+      A[4] = 0.0;
+      A[5] = 0.0;
+      A[6] = 0.0;
+      A[7] = 0.0;
+      A[8] = 0.0;
+      A[9] = 0.052204586*G0_;
+      A[10] = -0.030687831*G0_;
+      A[11] = 0.0098765432*G0_;
+      A[12] = -0.0051146384*G0_;
+      A[13] = 0.051499118*G0_;
+      A[14] = 0.0;
+      A[15] = 0.0;
+      A[16] = 0.0;
+      A[17] = 0.0;
+      A[18] = 0.0;
+      A[19] = 0.0;
+      A[20] = 0.0;
+      A[21] = 0.0098765432*G0_;
+      A[22] = -0.030687831*G0_;
+      A[23] = 0.052204586*G0_;
+      A[24] = 0.0;
+      A[25] = 0.0;
+      A[26] = 0.0;
+      A[27] = 0.0;
+      A[28] = 0.0;
+      A[29] = 0.0;
+      A[30] = 0.0;
+      A[31] = 0.0;
+      A[32] = 0.0;
+      A[33] = 0.0;
+      A[34] = 0.0;
+      A[35] = 0.0;
+      A[36] = 0.0;
+      A[37] = 0.0;
+      A[38] = 0.0;
+      A[39] = 0.0;
+      A[40] = 0.0;
+      A[41] = 0.0;
+      A[42] = 0.0;
+      A[43] = 0.0;
+      A[44] = 0.0;
+      A[45] = 0.0;
+      A[46] = 0.0;
+      A[47] = 0.0;
+      A[48] = 0.0;
+      A[49] = 0.0;
+      A[50] = 0.0;
+      A[51] = 0.0;
+      A[52] = 0.0;
+      A[53] = 0.0;
+      A[54] = 0.0;
+      A[55] = 0.0;
+      A[56] = 0.0;
+      A[57] = 0.0;
+      A[58] = 0.0;
+      A[59] = 0.0;
+      A[60] = 0.0;
+      A[61] = 0.0;
+      A[62] = 0.0;
+      A[63] = 0.0;
+      A[64] = 0.0;
+      A[65] = 0.0;
+      A[66] = 0.0;
+      A[67] = 0.0;
+      A[68] = 0.0;
+      A[69] = 0.0;
+      A[70] = 0.0;
+      A[71] = 0.0;
+      A[72] = 0.0;
+      A[73] = 0.0;
+      A[74] = 0.0;
+      A[75] = 0.0;
+      A[76] = 0.0;
+      A[77] = 0.0;
+      A[78] = 0.0;
+      A[79] = 0.0;
+      A[80] = 0.0;
+      A[81] = 0.0;
+      A[82] = 0.0;
+      A[83] = 0.0;
+      A[84] = 0.0;
+      A[85] = 0.0;
+      A[86] = 0.0;
+      A[87] = 0.0;
+      A[88] = 0.0;
+      A[89] = 0.0;
+      A[90] = 0.0;
+      A[91] = 0.0;
+      A[92] = 0.0;
+      A[93] = 0.0;
+      A[94] = 0.0;
+      A[95] = 0.0;
+      A[96] = 0.0;
+      A[97] = 0.0;
+      A[98] = 0.0;
+      A[99] = 0.0;
+      A[100] = 0.0;
+      A[101] = 0.0;
+      A[102] = 0.0;
+      A[103] = 0.0;
+      A[104] = 0.0;
+      A[105] = 0.0;
+      A[106] = 0.0;
+      A[107] = 0.0;
+      A[108] = 0.052204586*G0_;
+      A[109] = 0.0098765432*G0_;
+      A[110] = 0.0;
+      A[111] = 0.0;
+      A[112] = 0.0;
+      A[113] = 0.0;
+      A[114] = 0.0;
+      A[115] = 0.0;
+      A[116] = 0.0;
       A[117] = 0.31604938*G0_;
-      A[118] = -0.06772487*G0_;
-      A[119] = 0.04514991*G0_;
-      A[120] = -0.03068783*G0_;
-      A[121] = -0.03068783*G0_;
-      A[122] = 0.00000000;
-      A[123] = 0.00000000;
-      A[124] = 0.00000000;
-      A[125] = 0.00000000;
-      A[126] = 0.00000000;
-      A[127] = 0.00000000;
-      A[128] = 0.00000000;
-      A[129] = -0.06772487*G0_;
+      A[118] = -0.067724868*G0_;
+      A[119] = 0.045149912*G0_;
+      A[120] = -0.030687831*G0_;
+      A[121] = -0.030687831*G0_;
+      A[122] = 0.0;
+      A[123] = 0.0;
+      A[124] = 0.0;
+      A[125] = 0.0;
+      A[126] = 0.0;
+      A[127] = 0.0;
+      A[128] = 0.0;
+      A[129] = -0.067724868*G0_;
       A[130] = 0.33015873*G0_;
-      A[131] = -0.06772487*G0_;
-      A[132] = 0.00987654*G0_;
-      A[133] = 0.05220459*G0_;
-      A[134] = 0.00000000;
-      A[135] = 0.00000000;
-      A[136] = 0.00000000;
-      A[137] = 0.00000000;
-      A[138] = 0.00000000;
-      A[139] = 0.00000000;
-      A[140] = 0.00000000;
-      A[141] = 0.04514991*G0_;
-      A[142] = -0.06772487*G0_;
+      A[131] = -0.067724868*G0_;
+      A[132] = 0.0098765432*G0_;
+      A[133] = 0.052204586*G0_;
+      A[134] = 0.0;
+      A[135] = 0.0;
+      A[136] = 0.0;
+      A[137] = 0.0;
+      A[138] = 0.0;
+      A[139] = 0.0;
+      A[140] = 0.0;
+      A[141] = 0.045149912*G0_;
+      A[142] = -0.067724868*G0_;
       A[143] = 0.31604938*G0_;
         break;
       }
@@ -5020,1742 +5020,1742 @@ public:
       {
       case 0:
         {
-          A[0] = 0.00000000;
-        A[1] = 0.00000000;
-        A[2] = 0.00000000;
-        A[3] = 0.00000000;
-        A[4] = 0.00000000;
-        A[5] = 0.00000000;
-        A[6] = 0.00000000;
-        A[7] = 0.00000000;
-        A[8] = 0.00000000;
-        A[9] = 0.00000000;
-        A[10] = 0.00000000;
-        A[11] = 0.00000000;
-        A[12] = 0.00000000;
-        A[13] = 0.00000000;
-        A[14] = 0.00000000;
-        A[15] = 0.00000000;
-        A[16] = 0.00000000;
-        A[17] = 0.00000000;
-        A[18] = 0.00000000;
-        A[19] = 0.00000000;
-        A[20] = 0.00000000;
-        A[21] = 0.00000000;
-        A[22] = 0.00000000;
-        A[23] = 0.00000000;
-        A[24] = 0.00000000;
+          A[0] = 0.0;
+        A[1] = 0.0;
+        A[2] = 0.0;
+        A[3] = 0.0;
+        A[4] = 0.0;
+        A[5] = 0.0;
+        A[6] = 0.0;
+        A[7] = 0.0;
+        A[8] = 0.0;
+        A[9] = 0.0;
+        A[10] = 0.0;
+        A[11] = 0.0;
+        A[12] = 0.0;
+        A[13] = 0.0;
+        A[14] = 0.0;
+        A[15] = 0.0;
+        A[16] = 0.0;
+        A[17] = 0.0;
+        A[18] = 0.0;
+        A[19] = 0.0;
+        A[20] = 0.0;
+        A[21] = 0.0;
+        A[22] = 0.0;
+        A[23] = 0.0;
+        A[24] = 0.0;
         A[25] = 0.01287478*G3_;
-        A[26] = -0.00127866*G3_;
-        A[27] = 0.01305115*G3_;
-        A[28] = -0.00767196*G3_;
-        A[29] = 0.00246914*G3_;
-        A[30] = 0.00000000;
-        A[31] = 0.00000000;
-        A[32] = 0.00000000;
-        A[33] = 0.00000000;
-        A[34] = 0.00000000;
-        A[35] = 0.00000000;
-        A[36] = 0.00000000;
+        A[26] = -0.0012786596*G3_;
+        A[27] = 0.013051146*G3_;
+        A[28] = -0.0076719577*G3_;
+        A[29] = 0.0024691358*G3_;
+        A[30] = 0.0;
+        A[31] = 0.0;
+        A[32] = 0.0;
+        A[33] = 0.0;
+        A[34] = 0.0;
+        A[35] = 0.0;
+        A[36] = 0.0;
         A[37] = 0.01287478*G2_;
-        A[38] = -0.00127866*G2_;
-        A[39] = 0.01305115*G2_;
-        A[40] = -0.00767196*G2_;
-        A[41] = 0.00246914*G2_;
-        A[42] = 0.00000000;
-        A[43] = 0.00000000;
-        A[44] = 0.00000000;
-        A[45] = 0.00000000;
-        A[46] = 0.00000000;
-        A[47] = 0.00000000;
-        A[48] = 0.00000000;
-        A[49] = -0.00127866*G3_;
+        A[38] = -0.0012786596*G2_;
+        A[39] = 0.013051146*G2_;
+        A[40] = -0.0076719577*G2_;
+        A[41] = 0.0024691358*G2_;
+        A[42] = 0.0;
+        A[43] = 0.0;
+        A[44] = 0.0;
+        A[45] = 0.0;
+        A[46] = 0.0;
+        A[47] = 0.0;
+        A[48] = 0.0;
+        A[49] = -0.0012786596*G3_;
         A[50] = 0.01287478*G3_;
-        A[51] = 0.00246914*G3_;
-        A[52] = -0.00767196*G3_;
-        A[53] = 0.01305115*G3_;
-        A[54] = 0.00000000;
-        A[55] = 0.00000000;
-        A[56] = 0.00000000;
-        A[57] = 0.00000000;
-        A[58] = 0.00000000;
-        A[59] = 0.00000000;
-        A[60] = 0.00000000;
-        A[61] = -0.00127866*G2_;
+        A[51] = 0.0024691358*G3_;
+        A[52] = -0.0076719577*G3_;
+        A[53] = 0.013051146*G3_;
+        A[54] = 0.0;
+        A[55] = 0.0;
+        A[56] = 0.0;
+        A[57] = 0.0;
+        A[58] = 0.0;
+        A[59] = 0.0;
+        A[60] = 0.0;
+        A[61] = -0.0012786596*G2_;
         A[62] = 0.01287478*G2_;
-        A[63] = 0.00246914*G2_;
-        A[64] = -0.00767196*G2_;
-        A[65] = 0.01305115*G2_;
-        A[66] = 0.00000000;
-        A[67] = 0.00000000;
-        A[68] = 0.00000000;
-        A[69] = 0.00000000;
-        A[70] = 0.00000000;
-        A[71] = 0.00000000;
-        A[72] = 0.00000000;
-        A[73] = 0.01305115*G3_;
-        A[74] = 0.00246914*G3_;
-        A[75] = 0.07901235*G3_;
-        A[76] = -0.01693122*G3_;
-        A[77] = 0.01128748*G3_;
-        A[78] = 0.00000000;
-        A[79] = 0.00000000;
-        A[80] = 0.00000000;
-        A[81] = 0.00000000;
-        A[82] = 0.00000000;
-        A[83] = 0.00000000;
-        A[84] = 0.00000000;
-        A[85] = 0.01305115*G2_;
-        A[86] = 0.00246914*G2_;
-        A[87] = 0.07901235*G2_;
-        A[88] = -0.01693122*G2_;
-        A[89] = 0.01128748*G2_;
-        A[90] = 0.00000000;
-        A[91] = 0.00000000;
-        A[92] = 0.00000000;
-        A[93] = 0.00000000;
-        A[94] = 0.00000000;
-        A[95] = 0.00000000;
-        A[96] = 0.00000000;
-        A[97] = -0.00767196*G3_;
-        A[98] = -0.00767196*G3_;
-        A[99] = -0.01693122*G3_;
-        A[100] = 0.08253968*G3_;
-        A[101] = -0.01693122*G3_;
-        A[102] = 0.00000000;
-        A[103] = 0.00000000;
-        A[104] = 0.00000000;
-        A[105] = 0.00000000;
-        A[106] = 0.00000000;
-        A[107] = 0.00000000;
-        A[108] = 0.00000000;
-        A[109] = -0.00767196*G2_;
-        A[110] = -0.00767196*G2_;
-        A[111] = -0.01693122*G2_;
-        A[112] = 0.08253968*G2_;
-        A[113] = -0.01693122*G2_;
-        A[114] = 0.00000000;
-        A[115] = 0.00000000;
-        A[116] = 0.00000000;
-        A[117] = 0.00000000;
-        A[118] = 0.00000000;
-        A[119] = 0.00000000;
-        A[120] = 0.00000000;
-        A[121] = 0.00246914*G3_;
-        A[122] = 0.01305115*G3_;
-        A[123] = 0.01128748*G3_;
-        A[124] = -0.01693122*G3_;
-        A[125] = 0.07901235*G3_;
-        A[126] = 0.00000000;
-        A[127] = 0.00000000;
-        A[128] = 0.00000000;
-        A[129] = 0.00000000;
-        A[130] = 0.00000000;
-        A[131] = 0.00000000;
-        A[132] = 0.00000000;
-        A[133] = 0.00246914*G2_;
-        A[134] = 0.01305115*G2_;
-        A[135] = 0.01128748*G2_;
-        A[136] = -0.01693122*G2_;
-        A[137] = 0.07901235*G2_;
-        A[138] = 0.00000000;
-        A[139] = 0.00000000;
-        A[140] = 0.00000000;
-        A[141] = 0.00000000;
-        A[142] = 0.00000000;
-        A[143] = 0.00000000;
-        A[144] = 0.00000000;
-        A[145] = 0.00000000;
-        A[146] = 0.00000000;
-        A[147] = 0.00000000;
-        A[148] = 0.00000000;
-        A[149] = 0.00000000;
-        A[150] = 0.00000000;
-        A[151] = 0.00000000;
-        A[152] = 0.00000000;
-        A[153] = 0.00000000;
-        A[154] = 0.00000000;
-        A[155] = 0.00000000;
-        A[156] = 0.00000000;
-        A[157] = 0.00000000;
-        A[158] = 0.00000000;
-        A[159] = 0.00000000;
-        A[160] = 0.00000000;
-        A[161] = 0.00000000;
-        A[162] = 0.00000000;
-        A[163] = 0.00000000;
-        A[164] = 0.00000000;
-        A[165] = 0.00000000;
-        A[166] = 0.00000000;
-        A[167] = 0.00000000;
-        A[168] = 0.00000000;
-        A[169] = 0.00000000;
-        A[170] = 0.00000000;
-        A[171] = 0.00000000;
-        A[172] = 0.00000000;
-        A[173] = 0.00000000;
-        A[174] = 0.00000000;
-        A[175] = 0.00000000;
-        A[176] = 0.00000000;
-        A[177] = 0.00000000;
-        A[178] = 0.00000000;
-        A[179] = 0.00000000;
-        A[180] = 0.00000000;
-        A[181] = 0.00000000;
-        A[182] = 0.00000000;
-        A[183] = 0.00000000;
-        A[184] = 0.00000000;
-        A[185] = 0.00000000;
-        A[186] = 0.00000000;
-        A[187] = 0.00000000;
-        A[188] = 0.00000000;
-        A[189] = 0.00000000;
-        A[190] = 0.00000000;
-        A[191] = 0.00000000;
-        A[192] = 0.00000000;
-        A[193] = 0.00000000;
-        A[194] = 0.00000000;
-        A[195] = 0.00000000;
-        A[196] = 0.00000000;
-        A[197] = 0.00000000;
-        A[198] = 0.00000000;
-        A[199] = 0.00000000;
-        A[200] = 0.00000000;
-        A[201] = 0.00000000;
-        A[202] = 0.00000000;
-        A[203] = 0.00000000;
-        A[204] = 0.00000000;
-        A[205] = 0.00000000;
-        A[206] = 0.00000000;
-        A[207] = 0.00000000;
-        A[208] = 0.00000000;
-        A[209] = 0.00000000;
-        A[210] = 0.00000000;
-        A[211] = 0.00000000;
-        A[212] = 0.00000000;
-        A[213] = 0.00000000;
-        A[214] = 0.00000000;
-        A[215] = 0.00000000;
-        A[216] = 0.00000000;
-        A[217] = 0.00000000;
-        A[218] = 0.00000000;
-        A[219] = 0.00000000;
-        A[220] = 0.00000000;
-        A[221] = 0.00000000;
-        A[222] = 0.00000000;
-        A[223] = 0.00000000;
-        A[224] = 0.00000000;
-        A[225] = 0.00000000;
-        A[226] = 0.00000000;
-        A[227] = 0.00000000;
-        A[228] = 0.00000000;
-        A[229] = 0.00000000;
-        A[230] = 0.00000000;
-        A[231] = 0.00000000;
-        A[232] = 0.00000000;
-        A[233] = 0.00000000;
-        A[234] = 0.00000000;
-        A[235] = 0.00000000;
-        A[236] = 0.00000000;
-        A[237] = 0.00000000;
-        A[238] = 0.00000000;
-        A[239] = 0.00000000;
-        A[240] = 0.00000000;
-        A[241] = 0.00000000;
-        A[242] = 0.00000000;
-        A[243] = 0.00000000;
-        A[244] = 0.00000000;
-        A[245] = 0.00000000;
-        A[246] = 0.00000000;
-        A[247] = 0.00000000;
-        A[248] = 0.00000000;
-        A[249] = 0.00000000;
-        A[250] = 0.00000000;
-        A[251] = 0.00000000;
-        A[252] = 0.00000000;
-        A[253] = 0.00000000;
-        A[254] = 0.00000000;
-        A[255] = 0.00000000;
-        A[256] = 0.00000000;
-        A[257] = 0.00000000;
-        A[258] = 0.00000000;
-        A[259] = 0.00000000;
-        A[260] = 0.00000000;
-        A[261] = 0.00000000;
-        A[262] = 0.00000000;
-        A[263] = 0.00000000;
-        A[264] = 0.00000000;
-        A[265] = 0.00000000;
-        A[266] = 0.00000000;
-        A[267] = 0.00000000;
-        A[268] = 0.00000000;
-        A[269] = 0.00000000;
-        A[270] = 0.00000000;
-        A[271] = 0.00000000;
-        A[272] = 0.00000000;
-        A[273] = 0.00000000;
-        A[274] = 0.00000000;
-        A[275] = 0.00000000;
-        A[276] = 0.00000000;
-        A[277] = 0.00000000;
-        A[278] = 0.00000000;
-        A[279] = 0.00000000;
-        A[280] = 0.00000000;
-        A[281] = 0.00000000;
-        A[282] = 0.00000000;
-        A[283] = 0.00000000;
-        A[284] = 0.00000000;
-        A[285] = 0.00000000;
-        A[286] = 0.00000000;
-        A[287] = 0.00000000;
-        A[288] = 0.00000000;
-        A[289] = 0.00000000;
-        A[290] = 0.00000000;
-        A[291] = 0.00000000;
-        A[292] = 0.00000000;
-        A[293] = 0.00000000;
-        A[294] = 0.00000000;
-        A[295] = 0.00000000;
-        A[296] = 0.00000000;
-        A[297] = 0.00000000;
-        A[298] = 0.00000000;
-        A[299] = 0.00000000;
-        A[300] = 0.00000000;
-        A[301] = 0.00000000;
-        A[302] = 0.00000000;
-        A[303] = 0.00000000;
-        A[304] = 0.00000000;
-        A[305] = 0.00000000;
-        A[306] = 0.00000000;
-        A[307] = 0.00000000;
-        A[308] = 0.00000000;
-        A[309] = 0.00000000;
-        A[310] = 0.00000000;
-        A[311] = 0.00000000;
-        A[312] = 0.00000000;
+        A[63] = 0.0024691358*G2_;
+        A[64] = -0.0076719577*G2_;
+        A[65] = 0.013051146*G2_;
+        A[66] = 0.0;
+        A[67] = 0.0;
+        A[68] = 0.0;
+        A[69] = 0.0;
+        A[70] = 0.0;
+        A[71] = 0.0;
+        A[72] = 0.0;
+        A[73] = 0.013051146*G3_;
+        A[74] = 0.0024691358*G3_;
+        A[75] = 0.079012346*G3_;
+        A[76] = -0.016931217*G3_;
+        A[77] = 0.011287478*G3_;
+        A[78] = 0.0;
+        A[79] = 0.0;
+        A[80] = 0.0;
+        A[81] = 0.0;
+        A[82] = 0.0;
+        A[83] = 0.0;
+        A[84] = 0.0;
+        A[85] = 0.013051146*G2_;
+        A[86] = 0.0024691358*G2_;
+        A[87] = 0.079012346*G2_;
+        A[88] = -0.016931217*G2_;
+        A[89] = 0.011287478*G2_;
+        A[90] = 0.0;
+        A[91] = 0.0;
+        A[92] = 0.0;
+        A[93] = 0.0;
+        A[94] = 0.0;
+        A[95] = 0.0;
+        A[96] = 0.0;
+        A[97] = -0.0076719577*G3_;
+        A[98] = -0.0076719577*G3_;
+        A[99] = -0.016931217*G3_;
+        A[100] = 0.082539683*G3_;
+        A[101] = -0.016931217*G3_;
+        A[102] = 0.0;
+        A[103] = 0.0;
+        A[104] = 0.0;
+        A[105] = 0.0;
+        A[106] = 0.0;
+        A[107] = 0.0;
+        A[108] = 0.0;
+        A[109] = -0.0076719577*G2_;
+        A[110] = -0.0076719577*G2_;
+        A[111] = -0.016931217*G2_;
+        A[112] = 0.082539683*G2_;
+        A[113] = -0.016931217*G2_;
+        A[114] = 0.0;
+        A[115] = 0.0;
+        A[116] = 0.0;
+        A[117] = 0.0;
+        A[118] = 0.0;
+        A[119] = 0.0;
+        A[120] = 0.0;
+        A[121] = 0.0024691358*G3_;
+        A[122] = 0.013051146*G3_;
+        A[123] = 0.011287478*G3_;
+        A[124] = -0.016931217*G3_;
+        A[125] = 0.079012346*G3_;
+        A[126] = 0.0;
+        A[127] = 0.0;
+        A[128] = 0.0;
+        A[129] = 0.0;
+        A[130] = 0.0;
+        A[131] = 0.0;
+        A[132] = 0.0;
+        A[133] = 0.0024691358*G2_;
+        A[134] = 0.013051146*G2_;
+        A[135] = 0.011287478*G2_;
+        A[136] = -0.016931217*G2_;
+        A[137] = 0.079012346*G2_;
+        A[138] = 0.0;
+        A[139] = 0.0;
+        A[140] = 0.0;
+        A[141] = 0.0;
+        A[142] = 0.0;
+        A[143] = 0.0;
+        A[144] = 0.0;
+        A[145] = 0.0;
+        A[146] = 0.0;
+        A[147] = 0.0;
+        A[148] = 0.0;
+        A[149] = 0.0;
+        A[150] = 0.0;
+        A[151] = 0.0;
+        A[152] = 0.0;
+        A[153] = 0.0;
+        A[154] = 0.0;
+        A[155] = 0.0;
+        A[156] = 0.0;
+        A[157] = 0.0;
+        A[158] = 0.0;
+        A[159] = 0.0;
+        A[160] = 0.0;
+        A[161] = 0.0;
+        A[162] = 0.0;
+        A[163] = 0.0;
+        A[164] = 0.0;
+        A[165] = 0.0;
+        A[166] = 0.0;
+        A[167] = 0.0;
+        A[168] = 0.0;
+        A[169] = 0.0;
+        A[170] = 0.0;
+        A[171] = 0.0;
+        A[172] = 0.0;
+        A[173] = 0.0;
+        A[174] = 0.0;
+        A[175] = 0.0;
+        A[176] = 0.0;
+        A[177] = 0.0;
+        A[178] = 0.0;
+        A[179] = 0.0;
+        A[180] = 0.0;
+        A[181] = 0.0;
+        A[182] = 0.0;
+        A[183] = 0.0;
+        A[184] = 0.0;
+        A[185] = 0.0;
+        A[186] = 0.0;
+        A[187] = 0.0;
+        A[188] = 0.0;
+        A[189] = 0.0;
+        A[190] = 0.0;
+        A[191] = 0.0;
+        A[192] = 0.0;
+        A[193] = 0.0;
+        A[194] = 0.0;
+        A[195] = 0.0;
+        A[196] = 0.0;
+        A[197] = 0.0;
+        A[198] = 0.0;
+        A[199] = 0.0;
+        A[200] = 0.0;
+        A[201] = 0.0;
+        A[202] = 0.0;
+        A[203] = 0.0;
+        A[204] = 0.0;
+        A[205] = 0.0;
+        A[206] = 0.0;
+        A[207] = 0.0;
+        A[208] = 0.0;
+        A[209] = 0.0;
+        A[210] = 0.0;
+        A[211] = 0.0;
+        A[212] = 0.0;
+        A[213] = 0.0;
+        A[214] = 0.0;
+        A[215] = 0.0;
+        A[216] = 0.0;
+        A[217] = 0.0;
+        A[218] = 0.0;
+        A[219] = 0.0;
+        A[220] = 0.0;
+        A[221] = 0.0;
+        A[222] = 0.0;
+        A[223] = 0.0;
+        A[224] = 0.0;
+        A[225] = 0.0;
+        A[226] = 0.0;
+        A[227] = 0.0;
+        A[228] = 0.0;
+        A[229] = 0.0;
+        A[230] = 0.0;
+        A[231] = 0.0;
+        A[232] = 0.0;
+        A[233] = 0.0;
+        A[234] = 0.0;
+        A[235] = 0.0;
+        A[236] = 0.0;
+        A[237] = 0.0;
+        A[238] = 0.0;
+        A[239] = 0.0;
+        A[240] = 0.0;
+        A[241] = 0.0;
+        A[242] = 0.0;
+        A[243] = 0.0;
+        A[244] = 0.0;
+        A[245] = 0.0;
+        A[246] = 0.0;
+        A[247] = 0.0;
+        A[248] = 0.0;
+        A[249] = 0.0;
+        A[250] = 0.0;
+        A[251] = 0.0;
+        A[252] = 0.0;
+        A[253] = 0.0;
+        A[254] = 0.0;
+        A[255] = 0.0;
+        A[256] = 0.0;
+        A[257] = 0.0;
+        A[258] = 0.0;
+        A[259] = 0.0;
+        A[260] = 0.0;
+        A[261] = 0.0;
+        A[262] = 0.0;
+        A[263] = 0.0;
+        A[264] = 0.0;
+        A[265] = 0.0;
+        A[266] = 0.0;
+        A[267] = 0.0;
+        A[268] = 0.0;
+        A[269] = 0.0;
+        A[270] = 0.0;
+        A[271] = 0.0;
+        A[272] = 0.0;
+        A[273] = 0.0;
+        A[274] = 0.0;
+        A[275] = 0.0;
+        A[276] = 0.0;
+        A[277] = 0.0;
+        A[278] = 0.0;
+        A[279] = 0.0;
+        A[280] = 0.0;
+        A[281] = 0.0;
+        A[282] = 0.0;
+        A[283] = 0.0;
+        A[284] = 0.0;
+        A[285] = 0.0;
+        A[286] = 0.0;
+        A[287] = 0.0;
+        A[288] = 0.0;
+        A[289] = 0.0;
+        A[290] = 0.0;
+        A[291] = 0.0;
+        A[292] = 0.0;
+        A[293] = 0.0;
+        A[294] = 0.0;
+        A[295] = 0.0;
+        A[296] = 0.0;
+        A[297] = 0.0;
+        A[298] = 0.0;
+        A[299] = 0.0;
+        A[300] = 0.0;
+        A[301] = 0.0;
+        A[302] = 0.0;
+        A[303] = 0.0;
+        A[304] = 0.0;
+        A[305] = 0.0;
+        A[306] = 0.0;
+        A[307] = 0.0;
+        A[308] = 0.0;
+        A[309] = 0.0;
+        A[310] = 0.0;
+        A[311] = 0.0;
+        A[312] = 0.0;
         A[313] = 0.01287478*G1_;
-        A[314] = -0.00127866*G1_;
-        A[315] = 0.01305115*G1_;
-        A[316] = -0.00767196*G1_;
-        A[317] = 0.00246914*G1_;
-        A[318] = 0.00000000;
-        A[319] = 0.00000000;
-        A[320] = 0.00000000;
-        A[321] = 0.00000000;
-        A[322] = 0.00000000;
-        A[323] = 0.00000000;
-        A[324] = 0.00000000;
+        A[314] = -0.0012786596*G1_;
+        A[315] = 0.013051146*G1_;
+        A[316] = -0.0076719577*G1_;
+        A[317] = 0.0024691358*G1_;
+        A[318] = 0.0;
+        A[319] = 0.0;
+        A[320] = 0.0;
+        A[321] = 0.0;
+        A[322] = 0.0;
+        A[323] = 0.0;
+        A[324] = 0.0;
         A[325] = 0.01287478*G0_;
-        A[326] = -0.00127866*G0_;
-        A[327] = 0.01305115*G0_;
-        A[328] = -0.00767196*G0_;
-        A[329] = 0.00246914*G0_;
-        A[330] = 0.00000000;
-        A[331] = 0.00000000;
-        A[332] = 0.00000000;
-        A[333] = 0.00000000;
-        A[334] = 0.00000000;
-        A[335] = 0.00000000;
-        A[336] = 0.00000000;
-        A[337] = -0.00127866*G1_;
+        A[326] = -0.0012786596*G0_;
+        A[327] = 0.013051146*G0_;
+        A[328] = -0.0076719577*G0_;
+        A[329] = 0.0024691358*G0_;
+        A[330] = 0.0;
+        A[331] = 0.0;
+        A[332] = 0.0;
+        A[333] = 0.0;
+        A[334] = 0.0;
+        A[335] = 0.0;
+        A[336] = 0.0;
+        A[337] = -0.0012786596*G1_;
         A[338] = 0.01287478*G1_;
-        A[339] = 0.00246914*G1_;
-        A[340] = -0.00767196*G1_;
-        A[341] = 0.01305115*G1_;
-        A[342] = 0.00000000;
-        A[343] = 0.00000000;
-        A[344] = 0.00000000;
-        A[345] = 0.00000000;
-        A[346] = 0.00000000;
-        A[347] = 0.00000000;
-        A[348] = 0.00000000;
-        A[349] = -0.00127866*G0_;
+        A[339] = 0.0024691358*G1_;
+        A[340] = -0.0076719577*G1_;
+        A[341] = 0.013051146*G1_;
+        A[342] = 0.0;
+        A[343] = 0.0;
+        A[344] = 0.0;
+        A[345] = 0.0;
+        A[346] = 0.0;
+        A[347] = 0.0;
+        A[348] = 0.0;
+        A[349] = -0.0012786596*G0_;
         A[350] = 0.01287478*G0_;
-        A[351] = 0.00246914*G0_;
-        A[352] = -0.00767196*G0_;
-        A[353] = 0.01305115*G0_;
-        A[354] = 0.00000000;
-        A[355] = 0.00000000;
-        A[356] = 0.00000000;
-        A[357] = 0.00000000;
-        A[358] = 0.00000000;
-        A[359] = 0.00000000;
-        A[360] = 0.00000000;
-        A[361] = 0.01305115*G1_;
-        A[362] = 0.00246914*G1_;
-        A[363] = 0.07901235*G1_;
-        A[364] = -0.01693122*G1_;
-        A[365] = 0.01128748*G1_;
-        A[366] = 0.00000000;
-        A[367] = 0.00000000;
-        A[368] = 0.00000000;
-        A[369] = 0.00000000;
-        A[370] = 0.00000000;
-        A[371] = 0.00000000;
-        A[372] = 0.00000000;
-        A[373] = 0.01305115*G0_;
-        A[374] = 0.00246914*G0_;
-        A[375] = 0.07901235*G0_;
-        A[376] = -0.01693122*G0_;
-        A[377] = 0.01128748*G0_;
-        A[378] = 0.00000000;
-        A[379] = 0.00000000;
-        A[380] = 0.00000000;
-        A[381] = 0.00000000;
-        A[382] = 0.00000000;
-        A[383] = 0.00000000;
-        A[384] = 0.00000000;
-        A[385] = -0.00767196*G1_;
-        A[386] = -0.00767196*G1_;
-        A[387] = -0.01693122*G1_;
-        A[388] = 0.08253968*G1_;
-        A[389] = -0.01693122*G1_;
-        A[390] = 0.00000000;
-        A[391] = 0.00000000;
-        A[392] = 0.00000000;
-        A[393] = 0.00000000;
-        A[394] = 0.00000000;
-        A[395] = 0.00000000;
-        A[396] = 0.00000000;
-        A[397] = -0.00767196*G0_;
-        A[398] = -0.00767196*G0_;
-        A[399] = -0.01693122*G0_;
-        A[400] = 0.08253968*G0_;
-        A[401] = -0.01693122*G0_;
-        A[402] = 0.00000000;
-        A[403] = 0.00000000;
-        A[404] = 0.00000000;
-        A[405] = 0.00000000;
-        A[406] = 0.00000000;
-        A[407] = 0.00000000;
-        A[408] = 0.00000000;
-        A[409] = 0.00246914*G1_;
-        A[410] = 0.01305115*G1_;
-        A[411] = 0.01128748*G1_;
-        A[412] = -0.01693122*G1_;
-        A[413] = 0.07901235*G1_;
-        A[414] = 0.00000000;
-        A[415] = 0.00000000;
-        A[416] = 0.00000000;
-        A[417] = 0.00000000;
-        A[418] = 0.00000000;
-        A[419] = 0.00000000;
-        A[420] = 0.00000000;
-        A[421] = 0.00246914*G0_;
-        A[422] = 0.01305115*G0_;
-        A[423] = 0.01128748*G0_;
-        A[424] = -0.01693122*G0_;
-        A[425] = 0.07901235*G0_;
-        A[426] = 0.00000000;
-        A[427] = 0.00000000;
-        A[428] = 0.00000000;
-        A[429] = 0.00000000;
-        A[430] = 0.00000000;
-        A[431] = 0.00000000;
-        A[432] = 0.00000000;
-        A[433] = 0.00000000;
-        A[434] = 0.00000000;
-        A[435] = 0.00000000;
-        A[436] = 0.00000000;
-        A[437] = 0.00000000;
-        A[438] = 0.00000000;
-        A[439] = 0.00000000;
-        A[440] = 0.00000000;
-        A[441] = 0.00000000;
-        A[442] = 0.00000000;
-        A[443] = 0.00000000;
-        A[444] = 0.00000000;
-        A[445] = 0.00000000;
-        A[446] = 0.00000000;
-        A[447] = 0.00000000;
-        A[448] = 0.00000000;
-        A[449] = 0.00000000;
-        A[450] = 0.00000000;
-        A[451] = 0.00000000;
-        A[452] = 0.00000000;
-        A[453] = 0.00000000;
-        A[454] = 0.00000000;
-        A[455] = 0.00000000;
-        A[456] = 0.00000000;
-        A[457] = 0.00000000;
-        A[458] = 0.00000000;
-        A[459] = 0.00000000;
-        A[460] = 0.00000000;
-        A[461] = 0.00000000;
-        A[462] = 0.00000000;
-        A[463] = 0.00000000;
-        A[464] = 0.00000000;
-        A[465] = 0.00000000;
-        A[466] = 0.00000000;
-        A[467] = 0.00000000;
-        A[468] = 0.00000000;
-        A[469] = 0.00000000;
-        A[470] = 0.00000000;
-        A[471] = 0.00000000;
-        A[472] = 0.00000000;
-        A[473] = 0.00000000;
-        A[474] = 0.00000000;
-        A[475] = 0.00000000;
-        A[476] = 0.00000000;
-        A[477] = 0.00000000;
-        A[478] = 0.00000000;
-        A[479] = 0.00000000;
-        A[480] = 0.00000000;
-        A[481] = 0.00000000;
-        A[482] = 0.00000000;
-        A[483] = 0.00000000;
-        A[484] = 0.00000000;
-        A[485] = 0.00000000;
-        A[486] = 0.00000000;
-        A[487] = 0.00000000;
-        A[488] = 0.00000000;
-        A[489] = 0.00000000;
-        A[490] = 0.00000000;
-        A[491] = 0.00000000;
-        A[492] = 0.00000000;
-        A[493] = 0.00000000;
-        A[494] = 0.00000000;
-        A[495] = 0.00000000;
-        A[496] = 0.00000000;
-        A[497] = 0.00000000;
-        A[498] = 0.00000000;
-        A[499] = 0.00000000;
-        A[500] = 0.00000000;
-        A[501] = 0.00000000;
-        A[502] = 0.00000000;
-        A[503] = 0.00000000;
-        A[504] = 0.00000000;
-        A[505] = 0.00000000;
-        A[506] = 0.00000000;
-        A[507] = 0.00000000;
-        A[508] = 0.00000000;
-        A[509] = 0.00000000;
-        A[510] = 0.00000000;
-        A[511] = 0.00000000;
-        A[512] = 0.00000000;
-        A[513] = 0.00000000;
-        A[514] = 0.00000000;
-        A[515] = 0.00000000;
-        A[516] = 0.00000000;
-        A[517] = 0.00000000;
-        A[518] = 0.00000000;
-        A[519] = 0.00000000;
-        A[520] = 0.00000000;
-        A[521] = 0.00000000;
-        A[522] = 0.00000000;
-        A[523] = 0.00000000;
-        A[524] = 0.00000000;
-        A[525] = 0.00000000;
-        A[526] = 0.00000000;
-        A[527] = 0.00000000;
-        A[528] = 0.00000000;
-        A[529] = 0.00000000;
-        A[530] = 0.00000000;
-        A[531] = 0.00000000;
-        A[532] = 0.00000000;
-        A[533] = 0.00000000;
-        A[534] = 0.00000000;
-        A[535] = 0.00000000;
-        A[536] = 0.00000000;
-        A[537] = 0.00000000;
-        A[538] = 0.00000000;
-        A[539] = 0.00000000;
-        A[540] = 0.00000000;
-        A[541] = 0.00000000;
-        A[542] = 0.00000000;
-        A[543] = 0.00000000;
-        A[544] = 0.00000000;
-        A[545] = 0.00000000;
-        A[546] = 0.00000000;
-        A[547] = 0.00000000;
-        A[548] = 0.00000000;
-        A[549] = 0.00000000;
-        A[550] = 0.00000000;
-        A[551] = 0.00000000;
-        A[552] = 0.00000000;
-        A[553] = 0.00000000;
-        A[554] = 0.00000000;
-        A[555] = 0.00000000;
-        A[556] = 0.00000000;
-        A[557] = 0.00000000;
-        A[558] = 0.00000000;
-        A[559] = 0.00000000;
-        A[560] = 0.00000000;
-        A[561] = 0.00000000;
-        A[562] = 0.00000000;
-        A[563] = 0.00000000;
-        A[564] = 0.00000000;
-        A[565] = 0.00000000;
-        A[566] = 0.00000000;
-        A[567] = 0.00000000;
-        A[568] = 0.00000000;
-        A[569] = 0.00000000;
-        A[570] = 0.00000000;
-        A[571] = 0.00000000;
-        A[572] = 0.00000000;
-        A[573] = 0.00000000;
-        A[574] = 0.00000000;
-        A[575] = 0.00000000;
+        A[351] = 0.0024691358*G0_;
+        A[352] = -0.0076719577*G0_;
+        A[353] = 0.013051146*G0_;
+        A[354] = 0.0;
+        A[355] = 0.0;
+        A[356] = 0.0;
+        A[357] = 0.0;
+        A[358] = 0.0;
+        A[359] = 0.0;
+        A[360] = 0.0;
+        A[361] = 0.013051146*G1_;
+        A[362] = 0.0024691358*G1_;
+        A[363] = 0.079012346*G1_;
+        A[364] = -0.016931217*G1_;
+        A[365] = 0.011287478*G1_;
+        A[366] = 0.0;
+        A[367] = 0.0;
+        A[368] = 0.0;
+        A[369] = 0.0;
+        A[370] = 0.0;
+        A[371] = 0.0;
+        A[372] = 0.0;
+        A[373] = 0.013051146*G0_;
+        A[374] = 0.0024691358*G0_;
+        A[375] = 0.079012346*G0_;
+        A[376] = -0.016931217*G0_;
+        A[377] = 0.011287478*G0_;
+        A[378] = 0.0;
+        A[379] = 0.0;
+        A[380] = 0.0;
+        A[381] = 0.0;
+        A[382] = 0.0;
+        A[383] = 0.0;
+        A[384] = 0.0;
+        A[385] = -0.0076719577*G1_;
+        A[386] = -0.0076719577*G1_;
+        A[387] = -0.016931217*G1_;
+        A[388] = 0.082539683*G1_;
+        A[389] = -0.016931217*G1_;
+        A[390] = 0.0;
+        A[391] = 0.0;
+        A[392] = 0.0;
+        A[393] = 0.0;
+        A[394] = 0.0;
+        A[395] = 0.0;
+        A[396] = 0.0;
+        A[397] = -0.0076719577*G0_;
+        A[398] = -0.0076719577*G0_;
+        A[399] = -0.016931217*G0_;
+        A[400] = 0.082539683*G0_;
+        A[401] = -0.016931217*G0_;
+        A[402] = 0.0;
+        A[403] = 0.0;
+        A[404] = 0.0;
+        A[405] = 0.0;
+        A[406] = 0.0;
+        A[407] = 0.0;
+        A[408] = 0.0;
+        A[409] = 0.0024691358*G1_;
+        A[410] = 0.013051146*G1_;
+        A[411] = 0.011287478*G1_;
+        A[412] = -0.016931217*G1_;
+        A[413] = 0.079012346*G1_;
+        A[414] = 0.0;
+        A[415] = 0.0;
+        A[416] = 0.0;
+        A[417] = 0.0;
+        A[418] = 0.0;
+        A[419] = 0.0;
+        A[420] = 0.0;
+        A[421] = 0.0024691358*G0_;
+        A[422] = 0.013051146*G0_;
+        A[423] = 0.011287478*G0_;
+        A[424] = -0.016931217*G0_;
+        A[425] = 0.079012346*G0_;
+        A[426] = 0.0;
+        A[427] = 0.0;
+        A[428] = 0.0;
+        A[429] = 0.0;
+        A[430] = 0.0;
+        A[431] = 0.0;
+        A[432] = 0.0;
+        A[433] = 0.0;
+        A[434] = 0.0;
+        A[435] = 0.0;
+        A[436] = 0.0;
+        A[437] = 0.0;
+        A[438] = 0.0;
+        A[439] = 0.0;
+        A[440] = 0.0;
+        A[441] = 0.0;
+        A[442] = 0.0;
+        A[443] = 0.0;
+        A[444] = 0.0;
+        A[445] = 0.0;
+        A[446] = 0.0;
+        A[447] = 0.0;
+        A[448] = 0.0;
+        A[449] = 0.0;
+        A[450] = 0.0;
+        A[451] = 0.0;
+        A[452] = 0.0;
+        A[453] = 0.0;
+        A[454] = 0.0;
+        A[455] = 0.0;
+        A[456] = 0.0;
+        A[457] = 0.0;
+        A[458] = 0.0;
+        A[459] = 0.0;
+        A[460] = 0.0;
+        A[461] = 0.0;
+        A[462] = 0.0;
+        A[463] = 0.0;
+        A[464] = 0.0;
+        A[465] = 0.0;
+        A[466] = 0.0;
+        A[467] = 0.0;
+        A[468] = 0.0;
+        A[469] = 0.0;
+        A[470] = 0.0;
+        A[471] = 0.0;
+        A[472] = 0.0;
+        A[473] = 0.0;
+        A[474] = 0.0;
+        A[475] = 0.0;
+        A[476] = 0.0;
+        A[477] = 0.0;
+        A[478] = 0.0;
+        A[479] = 0.0;
+        A[480] = 0.0;
+        A[481] = 0.0;
+        A[482] = 0.0;
+        A[483] = 0.0;
+        A[484] = 0.0;
+        A[485] = 0.0;
+        A[486] = 0.0;
+        A[487] = 0.0;
+        A[488] = 0.0;
+        A[489] = 0.0;
+        A[490] = 0.0;
+        A[491] = 0.0;
+        A[492] = 0.0;
+        A[493] = 0.0;
+        A[494] = 0.0;
+        A[495] = 0.0;
+        A[496] = 0.0;
+        A[497] = 0.0;
+        A[498] = 0.0;
+        A[499] = 0.0;
+        A[500] = 0.0;
+        A[501] = 0.0;
+        A[502] = 0.0;
+        A[503] = 0.0;
+        A[504] = 0.0;
+        A[505] = 0.0;
+        A[506] = 0.0;
+        A[507] = 0.0;
+        A[508] = 0.0;
+        A[509] = 0.0;
+        A[510] = 0.0;
+        A[511] = 0.0;
+        A[512] = 0.0;
+        A[513] = 0.0;
+        A[514] = 0.0;
+        A[515] = 0.0;
+        A[516] = 0.0;
+        A[517] = 0.0;
+        A[518] = 0.0;
+        A[519] = 0.0;
+        A[520] = 0.0;
+        A[521] = 0.0;
+        A[522] = 0.0;
+        A[523] = 0.0;
+        A[524] = 0.0;
+        A[525] = 0.0;
+        A[526] = 0.0;
+        A[527] = 0.0;
+        A[528] = 0.0;
+        A[529] = 0.0;
+        A[530] = 0.0;
+        A[531] = 0.0;
+        A[532] = 0.0;
+        A[533] = 0.0;
+        A[534] = 0.0;
+        A[535] = 0.0;
+        A[536] = 0.0;
+        A[537] = 0.0;
+        A[538] = 0.0;
+        A[539] = 0.0;
+        A[540] = 0.0;
+        A[541] = 0.0;
+        A[542] = 0.0;
+        A[543] = 0.0;
+        A[544] = 0.0;
+        A[545] = 0.0;
+        A[546] = 0.0;
+        A[547] = 0.0;
+        A[548] = 0.0;
+        A[549] = 0.0;
+        A[550] = 0.0;
+        A[551] = 0.0;
+        A[552] = 0.0;
+        A[553] = 0.0;
+        A[554] = 0.0;
+        A[555] = 0.0;
+        A[556] = 0.0;
+        A[557] = 0.0;
+        A[558] = 0.0;
+        A[559] = 0.0;
+        A[560] = 0.0;
+        A[561] = 0.0;
+        A[562] = 0.0;
+        A[563] = 0.0;
+        A[564] = 0.0;
+        A[565] = 0.0;
+        A[566] = 0.0;
+        A[567] = 0.0;
+        A[568] = 0.0;
+        A[569] = 0.0;
+        A[570] = 0.0;
+        A[571] = 0.0;
+        A[572] = 0.0;
+        A[573] = 0.0;
+        A[574] = 0.0;
+        A[575] = 0.0;
           break;
         }
       case 1:
         {
-          A[0] = 0.00000000;
-        A[1] = 0.00000000;
-        A[2] = 0.00000000;
-        A[3] = 0.00000000;
-        A[4] = 0.00000000;
-        A[5] = 0.00000000;
-        A[6] = 0.00000000;
-        A[7] = 0.00000000;
-        A[8] = 0.00000000;
-        A[9] = 0.00000000;
-        A[10] = 0.00000000;
-        A[11] = 0.00000000;
-        A[12] = 0.00000000;
-        A[13] = 0.00000000;
-        A[14] = 0.00000000;
-        A[15] = 0.00000000;
-        A[16] = 0.00000000;
-        A[17] = 0.00000000;
-        A[18] = 0.00000000;
-        A[19] = 0.00000000;
-        A[20] = 0.00000000;
-        A[21] = 0.00000000;
-        A[22] = 0.00000000;
-        A[23] = 0.00000000;
-        A[24] = 0.00000000;
+          A[0] = 0.0;
+        A[1] = 0.0;
+        A[2] = 0.0;
+        A[3] = 0.0;
+        A[4] = 0.0;
+        A[5] = 0.0;
+        A[6] = 0.0;
+        A[7] = 0.0;
+        A[8] = 0.0;
+        A[9] = 0.0;
+        A[10] = 0.0;
+        A[11] = 0.0;
+        A[12] = 0.0;
+        A[13] = 0.0;
+        A[14] = 0.0;
+        A[15] = 0.0;
+        A[16] = 0.0;
+        A[17] = 0.0;
+        A[18] = 0.0;
+        A[19] = 0.0;
+        A[20] = 0.0;
+        A[21] = 0.0;
+        A[22] = 0.0;
+        A[23] = 0.0;
+        A[24] = 0.0;
         A[25] = 0.01287478*G3_;
-        A[26] = -0.00127866*G3_;
-        A[27] = 0.01305115*G3_;
-        A[28] = -0.00767196*G3_;
-        A[29] = 0.00246914*G3_;
-        A[30] = 0.00000000;
-        A[31] = 0.00000000;
-        A[32] = 0.00000000;
-        A[33] = 0.00000000;
-        A[34] = 0.00000000;
-        A[35] = 0.00000000;
+        A[26] = -0.0012786596*G3_;
+        A[27] = 0.013051146*G3_;
+        A[28] = -0.0076719577*G3_;
+        A[29] = 0.0024691358*G3_;
+        A[30] = 0.0;
+        A[31] = 0.0;
+        A[32] = 0.0;
+        A[33] = 0.0;
+        A[34] = 0.0;
+        A[35] = 0.0;
         A[36] = 0.01287478*G2_;
-        A[37] = 0.00000000;
-        A[38] = -0.00127866*G2_;
-        A[39] = 0.00000000;
-        A[40] = 0.00000000;
-        A[41] = 0.00000000;
-        A[42] = 0.01305115*G2_;
-        A[43] = -0.00767196*G2_;
-        A[44] = 0.00246914*G2_;
-        A[45] = 0.00000000;
-        A[46] = 0.00000000;
-        A[47] = 0.00000000;
-        A[48] = 0.00000000;
-        A[49] = -0.00127866*G3_;
+        A[37] = 0.0;
+        A[38] = -0.0012786596*G2_;
+        A[39] = 0.0;
+        A[40] = 0.0;
+        A[41] = 0.0;
+        A[42] = 0.013051146*G2_;
+        A[43] = -0.0076719577*G2_;
+        A[44] = 0.0024691358*G2_;
+        A[45] = 0.0;
+        A[46] = 0.0;
+        A[47] = 0.0;
+        A[48] = 0.0;
+        A[49] = -0.0012786596*G3_;
         A[50] = 0.01287478*G3_;
-        A[51] = 0.00246914*G3_;
-        A[52] = -0.00767196*G3_;
-        A[53] = 0.01305115*G3_;
-        A[54] = 0.00000000;
-        A[55] = 0.00000000;
-        A[56] = 0.00000000;
-        A[57] = 0.00000000;
-        A[58] = 0.00000000;
-        A[59] = 0.00000000;
-        A[60] = -0.00127866*G2_;
-        A[61] = 0.00000000;
+        A[51] = 0.0024691358*G3_;
+        A[52] = -0.0076719577*G3_;
+        A[53] = 0.013051146*G3_;
+        A[54] = 0.0;
+        A[55] = 0.0;
+        A[56] = 0.0;
+        A[57] = 0.0;
+        A[58] = 0.0;
+        A[59] = 0.0;
+        A[60] = -0.0012786596*G2_;
+        A[61] = 0.0;
         A[62] = 0.01287478*G2_;
-        A[63] = 0.00000000;
-        A[64] = 0.00000000;
-        A[65] = 0.00000000;
-        A[66] = 0.00246914*G2_;
-        A[67] = -0.00767196*G2_;
-        A[68] = 0.01305115*G2_;
-        A[69] = 0.00000000;
-        A[70] = 0.00000000;
-        A[71] = 0.00000000;
-        A[72] = 0.00000000;
-        A[73] = 0.01305115*G3_;
-        A[74] = 0.00246914*G3_;
-        A[75] = 0.07901235*G3_;
-        A[76] = -0.01693122*G3_;
-        A[77] = 0.01128748*G3_;
-        A[78] = 0.00000000;
-        A[79] = 0.00000000;
-        A[80] = 0.00000000;
-        A[81] = 0.00000000;
-        A[82] = 0.00000000;
-        A[83] = 0.00000000;
-        A[84] = 0.01305115*G2_;
-        A[85] = 0.00000000;
-        A[86] = 0.00246914*G2_;
-        A[87] = 0.00000000;
-        A[88] = 0.00000000;
-        A[89] = 0.00000000;
-        A[90] = 0.07901235*G2_;
-        A[91] = -0.01693122*G2_;
-        A[92] = 0.01128748*G2_;
-        A[93] = 0.00000000;
-        A[94] = 0.00000000;
-        A[95] = 0.00000000;
-        A[96] = 0.00000000;
-        A[97] = -0.00767196*G3_;
-        A[98] = -0.00767196*G3_;
-        A[99] = -0.01693122*G3_;
-        A[100] = 0.08253968*G3_;
-        A[101] = -0.01693122*G3_;
-        A[102] = 0.00000000;
-        A[103] = 0.00000000;
-        A[104] = 0.00000000;
-        A[105] = 0.00000000;
-        A[106] = 0.00000000;
-        A[107] = 0.00000000;
-        A[108] = -0.00767196*G2_;
-        A[109] = 0.00000000;
-        A[110] = -0.00767196*G2_;
-        A[111] = 0.00000000;
-        A[112] = 0.00000000;
-        A[113] = 0.00000000;
-        A[114] = -0.01693122*G2_;
-        A[115] = 0.08253968*G2_;
-        A[116] = -0.01693122*G2_;
-        A[117] = 0.00000000;
-        A[118] = 0.00000000;
-        A[119] = 0.00000000;
-        A[120] = 0.00000000;
-        A[121] = 0.00246914*G3_;
-        A[122] = 0.01305115*G3_;
-        A[123] = 0.01128748*G3_;
-        A[124] = -0.01693122*G3_;
-        A[125] = 0.07901235*G3_;
-        A[126] = 0.00000000;
-        A[127] = 0.00000000;
-        A[128] = 0.00000000;
-        A[129] = 0.00000000;
-        A[130] = 0.00000000;
-        A[131] = 0.00000000;
-        A[132] = 0.00246914*G2_;
-        A[133] = 0.00000000;
-        A[134] = 0.01305115*G2_;
-        A[135] = 0.00000000;
-        A[136] = 0.00000000;
-        A[137] = 0.00000000;
-        A[138] = 0.01128748*G2_;
-        A[139] = -0.01693122*G2_;
-        A[140] = 0.07901235*G2_;
-        A[141] = 0.00000000;
-        A[142] = 0.00000000;
-        A[143] = 0.00000000;
-        A[144] = 0.00000000;
-        A[145] = 0.00000000;
-        A[146] = 0.00000000;
-        A[147] = 0.00000000;
-        A[148] = 0.00000000;
-        A[149] = 0.00000000;
-        A[150] = 0.00000000;
-        A[151] = 0.00000000;
-        A[152] = 0.00000000;
-        A[153] = 0.00000000;
-        A[154] = 0.00000000;
-        A[155] = 0.00000000;
-        A[156] = 0.00000000;
-        A[157] = 0.00000000;
-        A[158] = 0.00000000;
-        A[159] = 0.00000000;
-        A[160] = 0.00000000;
-        A[161] = 0.00000000;
-        A[162] = 0.00000000;
-        A[163] = 0.00000000;
-        A[164] = 0.00000000;
-        A[165] = 0.00000000;
-        A[166] = 0.00000000;
-        A[167] = 0.00000000;
-        A[168] = 0.00000000;
-        A[169] = 0.00000000;
-        A[170] = 0.00000000;
-        A[171] = 0.00000000;
-        A[172] = 0.00000000;
-        A[173] = 0.00000000;
-        A[174] = 0.00000000;
-        A[175] = 0.00000000;
-        A[176] = 0.00000000;
-        A[177] = 0.00000000;
-        A[178] = 0.00000000;
-        A[179] = 0.00000000;
-        A[180] = 0.00000000;
-        A[181] = 0.00000000;
-        A[182] = 0.00000000;
-        A[183] = 0.00000000;
-        A[184] = 0.00000000;
-        A[185] = 0.00000000;
-        A[186] = 0.00000000;
-        A[187] = 0.00000000;
-        A[188] = 0.00000000;
-        A[189] = 0.00000000;
-        A[190] = 0.00000000;
-        A[191] = 0.00000000;
-        A[192] = 0.00000000;
-        A[193] = 0.00000000;
-        A[194] = 0.00000000;
-        A[195] = 0.00000000;
-        A[196] = 0.00000000;
-        A[197] = 0.00000000;
-        A[198] = 0.00000000;
-        A[199] = 0.00000000;
-        A[200] = 0.00000000;
-        A[201] = 0.00000000;
-        A[202] = 0.00000000;
-        A[203] = 0.00000000;
-        A[204] = 0.00000000;
-        A[205] = 0.00000000;
-        A[206] = 0.00000000;
-        A[207] = 0.00000000;
-        A[208] = 0.00000000;
-        A[209] = 0.00000000;
-        A[210] = 0.00000000;
-        A[211] = 0.00000000;
-        A[212] = 0.00000000;
-        A[213] = 0.00000000;
-        A[214] = 0.00000000;
-        A[215] = 0.00000000;
-        A[216] = 0.00000000;
-        A[217] = 0.00000000;
-        A[218] = 0.00000000;
-        A[219] = 0.00000000;
-        A[220] = 0.00000000;
-        A[221] = 0.00000000;
-        A[222] = 0.00000000;
-        A[223] = 0.00000000;
-        A[224] = 0.00000000;
-        A[225] = 0.00000000;
-        A[226] = 0.00000000;
-        A[227] = 0.00000000;
-        A[228] = 0.00000000;
-        A[229] = 0.00000000;
-        A[230] = 0.00000000;
-        A[231] = 0.00000000;
-        A[232] = 0.00000000;
-        A[233] = 0.00000000;
-        A[234] = 0.00000000;
-        A[235] = 0.00000000;
-        A[236] = 0.00000000;
-        A[237] = 0.00000000;
-        A[238] = 0.00000000;
-        A[239] = 0.00000000;
-        A[240] = 0.00000000;
-        A[241] = 0.00000000;
-        A[242] = 0.00000000;
-        A[243] = 0.00000000;
-        A[244] = 0.00000000;
-        A[245] = 0.00000000;
-        A[246] = 0.00000000;
-        A[247] = 0.00000000;
-        A[248] = 0.00000000;
-        A[249] = 0.00000000;
-        A[250] = 0.00000000;
-        A[251] = 0.00000000;
-        A[252] = 0.00000000;
-        A[253] = 0.00000000;
-        A[254] = 0.00000000;
-        A[255] = 0.00000000;
-        A[256] = 0.00000000;
-        A[257] = 0.00000000;
-        A[258] = 0.00000000;
-        A[259] = 0.00000000;
-        A[260] = 0.00000000;
-        A[261] = 0.00000000;
-        A[262] = 0.00000000;
-        A[263] = 0.00000000;
-        A[264] = 0.00000000;
-        A[265] = 0.00000000;
-        A[266] = 0.00000000;
-        A[267] = 0.00000000;
-        A[268] = 0.00000000;
-        A[269] = 0.00000000;
-        A[270] = 0.00000000;
-        A[271] = 0.00000000;
-        A[272] = 0.00000000;
-        A[273] = 0.00000000;
-        A[274] = 0.00000000;
-        A[275] = 0.00000000;
-        A[276] = 0.00000000;
-        A[277] = 0.00000000;
-        A[278] = 0.00000000;
-        A[279] = 0.00000000;
-        A[280] = 0.00000000;
-        A[281] = 0.00000000;
-        A[282] = 0.00000000;
-        A[283] = 0.00000000;
-        A[284] = 0.00000000;
-        A[285] = 0.00000000;
-        A[286] = 0.00000000;
-        A[287] = 0.00000000;
-        A[288] = 0.00000000;
+        A[63] = 0.0;
+        A[64] = 0.0;
+        A[65] = 0.0;
+        A[66] = 0.0024691358*G2_;
+        A[67] = -0.0076719577*G2_;
+        A[68] = 0.013051146*G2_;
+        A[69] = 0.0;
+        A[70] = 0.0;
+        A[71] = 0.0;
+        A[72] = 0.0;
+        A[73] = 0.013051146*G3_;
+        A[74] = 0.0024691358*G3_;
+        A[75] = 0.079012346*G3_;
+        A[76] = -0.016931217*G3_;
+        A[77] = 0.011287478*G3_;
+        A[78] = 0.0;
+        A[79] = 0.0;
+        A[80] = 0.0;
+        A[81] = 0.0;
+        A[82] = 0.0;
+        A[83] = 0.0;
+        A[84] = 0.013051146*G2_;
+        A[85] = 0.0;
+        A[86] = 0.0024691358*G2_;
+        A[87] = 0.0;
+        A[88] = 0.0;
+        A[89] = 0.0;
+        A[90] = 0.079012346*G2_;
+        A[91] = -0.016931217*G2_;
+        A[92] = 0.011287478*G2_;
+        A[93] = 0.0;
+        A[94] = 0.0;
+        A[95] = 0.0;
+        A[96] = 0.0;
+        A[97] = -0.0076719577*G3_;
+        A[98] = -0.0076719577*G3_;
+        A[99] = -0.016931217*G3_;
+        A[100] = 0.082539683*G3_;
+        A[101] = -0.016931217*G3_;
+        A[102] = 0.0;
+        A[103] = 0.0;
+        A[104] = 0.0;
+        A[105] = 0.0;
+        A[106] = 0.0;
+        A[107] = 0.0;
+        A[108] = -0.0076719577*G2_;
+        A[109] = 0.0;
+        A[110] = -0.0076719577*G2_;
+        A[111] = 0.0;
+        A[112] = 0.0;
+        A[113] = 0.0;
+        A[114] = -0.016931217*G2_;
+        A[115] = 0.082539683*G2_;
+        A[116] = -0.016931217*G2_;
+        A[117] = 0.0;
+        A[118] = 0.0;
+        A[119] = 0.0;
+        A[120] = 0.0;
+        A[121] = 0.0024691358*G3_;
+        A[122] = 0.013051146*G3_;
+        A[123] = 0.011287478*G3_;
+        A[124] = -0.016931217*G3_;
+        A[125] = 0.079012346*G3_;
+        A[126] = 0.0;
+        A[127] = 0.0;
+        A[128] = 0.0;
+        A[129] = 0.0;
+        A[130] = 0.0;
+        A[131] = 0.0;
+        A[132] = 0.0024691358*G2_;
+        A[133] = 0.0;
+        A[134] = 0.013051146*G2_;
+        A[135] = 0.0;
+        A[136] = 0.0;
+        A[137] = 0.0;
+        A[138] = 0.011287478*G2_;
+        A[139] = -0.016931217*G2_;
+        A[140] = 0.079012346*G2_;
+        A[141] = 0.0;
+        A[142] = 0.0;
+        A[143] = 0.0;
+        A[144] = 0.0;
+        A[145] = 0.0;
+        A[146] = 0.0;
+        A[147] = 0.0;
+        A[148] = 0.0;
+        A[149] = 0.0;
+        A[150] = 0.0;
+        A[151] = 0.0;
+        A[152] = 0.0;
+        A[153] = 0.0;
+        A[154] = 0.0;
+        A[155] = 0.0;
+        A[156] = 0.0;
+        A[157] = 0.0;
+        A[158] = 0.0;
+        A[159] = 0.0;
+        A[160] = 0.0;
+        A[161] = 0.0;
+        A[162] = 0.0;
+        A[163] = 0.0;
+        A[164] = 0.0;
+        A[165] = 0.0;
+        A[166] = 0.0;
+        A[167] = 0.0;
+        A[168] = 0.0;
+        A[169] = 0.0;
+        A[170] = 0.0;
+        A[171] = 0.0;
+        A[172] = 0.0;
+        A[173] = 0.0;
+        A[174] = 0.0;
+        A[175] = 0.0;
+        A[176] = 0.0;
+        A[177] = 0.0;
+        A[178] = 0.0;
+        A[179] = 0.0;
+        A[180] = 0.0;
+        A[181] = 0.0;
+        A[182] = 0.0;
+        A[183] = 0.0;
+        A[184] = 0.0;
+        A[185] = 0.0;
+        A[186] = 0.0;
+        A[187] = 0.0;
+        A[188] = 0.0;
+        A[189] = 0.0;
+        A[190] = 0.0;
+        A[191] = 0.0;
+        A[192] = 0.0;
+        A[193] = 0.0;
+        A[194] = 0.0;
+        A[195] = 0.0;
+        A[196] = 0.0;
+        A[197] = 0.0;
+        A[198] = 0.0;
+        A[199] = 0.0;
+        A[200] = 0.0;
+        A[201] = 0.0;
+        A[202] = 0.0;
+        A[203] = 0.0;
+        A[204] = 0.0;
+        A[205] = 0.0;
+        A[206] = 0.0;
+        A[207] = 0.0;
+        A[208] = 0.0;
+        A[209] = 0.0;
+        A[210] = 0.0;
+        A[211] = 0.0;
+        A[212] = 0.0;
+        A[213] = 0.0;
+        A[214] = 0.0;
+        A[215] = 0.0;
+        A[216] = 0.0;
+        A[217] = 0.0;
+        A[218] = 0.0;
+        A[219] = 0.0;
+        A[220] = 0.0;
+        A[221] = 0.0;
+        A[222] = 0.0;
+        A[223] = 0.0;
+        A[224] = 0.0;
+        A[225] = 0.0;
+        A[226] = 0.0;
+        A[227] = 0.0;
+        A[228] = 0.0;
+        A[229] = 0.0;
+        A[230] = 0.0;
+        A[231] = 0.0;
+        A[232] = 0.0;
+        A[233] = 0.0;
+        A[234] = 0.0;
+        A[235] = 0.0;
+        A[236] = 0.0;
+        A[237] = 0.0;
+        A[238] = 0.0;
+        A[239] = 0.0;
+        A[240] = 0.0;
+        A[241] = 0.0;
+        A[242] = 0.0;
+        A[243] = 0.0;
+        A[244] = 0.0;
+        A[245] = 0.0;
+        A[246] = 0.0;
+        A[247] = 0.0;
+        A[248] = 0.0;
+        A[249] = 0.0;
+        A[250] = 0.0;
+        A[251] = 0.0;
+        A[252] = 0.0;
+        A[253] = 0.0;
+        A[254] = 0.0;
+        A[255] = 0.0;
+        A[256] = 0.0;
+        A[257] = 0.0;
+        A[258] = 0.0;
+        A[259] = 0.0;
+        A[260] = 0.0;
+        A[261] = 0.0;
+        A[262] = 0.0;
+        A[263] = 0.0;
+        A[264] = 0.0;
+        A[265] = 0.0;
+        A[266] = 0.0;
+        A[267] = 0.0;
+        A[268] = 0.0;
+        A[269] = 0.0;
+        A[270] = 0.0;
+        A[271] = 0.0;
+        A[272] = 0.0;
+        A[273] = 0.0;
+        A[274] = 0.0;
+        A[275] = 0.0;
+        A[276] = 0.0;
+        A[277] = 0.0;
+        A[278] = 0.0;
+        A[279] = 0.0;
+        A[280] = 0.0;
+        A[281] = 0.0;
+        A[282] = 0.0;
+        A[283] = 0.0;
+        A[284] = 0.0;
+        A[285] = 0.0;
+        A[286] = 0.0;
+        A[287] = 0.0;
+        A[288] = 0.0;
         A[289] = 0.01287478*G1_;
-        A[290] = -0.00127866*G1_;
-        A[291] = 0.01305115*G1_;
-        A[292] = -0.00767196*G1_;
-        A[293] = 0.00246914*G1_;
-        A[294] = 0.00000000;
-        A[295] = 0.00000000;
-        A[296] = 0.00000000;
-        A[297] = 0.00000000;
-        A[298] = 0.00000000;
-        A[299] = 0.00000000;
+        A[290] = -0.0012786596*G1_;
+        A[291] = 0.013051146*G1_;
+        A[292] = -0.0076719577*G1_;
+        A[293] = 0.0024691358*G1_;
+        A[294] = 0.0;
+        A[295] = 0.0;
+        A[296] = 0.0;
+        A[297] = 0.0;
+        A[298] = 0.0;
+        A[299] = 0.0;
         A[300] = 0.01287478*G0_;
-        A[301] = 0.00000000;
-        A[302] = -0.00127866*G0_;
-        A[303] = 0.00000000;
-        A[304] = 0.00000000;
-        A[305] = 0.00000000;
-        A[306] = 0.01305115*G0_;
-        A[307] = -0.00767196*G0_;
-        A[308] = 0.00246914*G0_;
-        A[309] = 0.00000000;
-        A[310] = 0.00000000;
-        A[311] = 0.00000000;
-        A[312] = 0.00000000;
-        A[313] = 0.00000000;
-        A[314] = 0.00000000;
-        A[315] = 0.00000000;
-        A[316] = 0.00000000;
-        A[317] = 0.00000000;
-        A[318] = 0.00000000;
-        A[319] = 0.00000000;
-        A[320] = 0.00000000;
-        A[321] = 0.00000000;
-        A[322] = 0.00000000;
-        A[323] = 0.00000000;
-        A[324] = 0.00000000;
-        A[325] = 0.00000000;
-        A[326] = 0.00000000;
-        A[327] = 0.00000000;
-        A[328] = 0.00000000;
-        A[329] = 0.00000000;
-        A[330] = 0.00000000;
-        A[331] = 0.00000000;
-        A[332] = 0.00000000;
-        A[333] = 0.00000000;
-        A[334] = 0.00000000;
-        A[335] = 0.00000000;
-        A[336] = 0.00000000;
-        A[337] = -0.00127866*G1_;
+        A[301] = 0.0;
+        A[302] = -0.0012786596*G0_;
+        A[303] = 0.0;
+        A[304] = 0.0;
+        A[305] = 0.0;
+        A[306] = 0.013051146*G0_;
+        A[307] = -0.0076719577*G0_;
+        A[308] = 0.0024691358*G0_;
+        A[309] = 0.0;
+        A[310] = 0.0;
+        A[311] = 0.0;
+        A[312] = 0.0;
+        A[313] = 0.0;
+        A[314] = 0.0;
+        A[315] = 0.0;
+        A[316] = 0.0;
+        A[317] = 0.0;
+        A[318] = 0.0;
+        A[319] = 0.0;
+        A[320] = 0.0;
+        A[321] = 0.0;
+        A[322] = 0.0;
+        A[323] = 0.0;
+        A[324] = 0.0;
+        A[325] = 0.0;
+        A[326] = 0.0;
+        A[327] = 0.0;
+        A[328] = 0.0;
+        A[329] = 0.0;
+        A[330] = 0.0;
+        A[331] = 0.0;
+        A[332] = 0.0;
+        A[333] = 0.0;
+        A[334] = 0.0;
+        A[335] = 0.0;
+        A[336] = 0.0;
+        A[337] = -0.0012786596*G1_;
         A[338] = 0.01287478*G1_;
-        A[339] = 0.00246914*G1_;
-        A[340] = -0.00767196*G1_;
-        A[341] = 0.01305115*G1_;
-        A[342] = 0.00000000;
-        A[343] = 0.00000000;
-        A[344] = 0.00000000;
-        A[345] = 0.00000000;
-        A[346] = 0.00000000;
-        A[347] = 0.00000000;
-        A[348] = -0.00127866*G0_;
-        A[349] = 0.00000000;
+        A[339] = 0.0024691358*G1_;
+        A[340] = -0.0076719577*G1_;
+        A[341] = 0.013051146*G1_;
+        A[342] = 0.0;
+        A[343] = 0.0;
+        A[344] = 0.0;
+        A[345] = 0.0;
+        A[346] = 0.0;
+        A[347] = 0.0;
+        A[348] = -0.0012786596*G0_;
+        A[349] = 0.0;
         A[350] = 0.01287478*G0_;
-        A[351] = 0.00000000;
-        A[352] = 0.00000000;
-        A[353] = 0.00000000;
-        A[354] = 0.00246914*G0_;
-        A[355] = -0.00767196*G0_;
-        A[356] = 0.01305115*G0_;
-        A[357] = 0.00000000;
-        A[358] = 0.00000000;
-        A[359] = 0.00000000;
-        A[360] = 0.00000000;
-        A[361] = 0.00000000;
-        A[362] = 0.00000000;
-        A[363] = 0.00000000;
-        A[364] = 0.00000000;
-        A[365] = 0.00000000;
-        A[366] = 0.00000000;
-        A[367] = 0.00000000;
-        A[368] = 0.00000000;
-        A[369] = 0.00000000;
-        A[370] = 0.00000000;
-        A[371] = 0.00000000;
-        A[372] = 0.00000000;
-        A[373] = 0.00000000;
-        A[374] = 0.00000000;
-        A[375] = 0.00000000;
-        A[376] = 0.00000000;
-        A[377] = 0.00000000;
-        A[378] = 0.00000000;
-        A[379] = 0.00000000;
-        A[380] = 0.00000000;
-        A[381] = 0.00000000;
-        A[382] = 0.00000000;
-        A[383] = 0.00000000;
-        A[384] = 0.00000000;
-        A[385] = 0.00000000;
-        A[386] = 0.00000000;
-        A[387] = 0.00000000;
-        A[388] = 0.00000000;
-        A[389] = 0.00000000;
-        A[390] = 0.00000000;
-        A[391] = 0.00000000;
-        A[392] = 0.00000000;
-        A[393] = 0.00000000;
-        A[394] = 0.00000000;
-        A[395] = 0.00000000;
-        A[396] = 0.00000000;
-        A[397] = 0.00000000;
-        A[398] = 0.00000000;
-        A[399] = 0.00000000;
-        A[400] = 0.00000000;
-        A[401] = 0.00000000;
-        A[402] = 0.00000000;
-        A[403] = 0.00000000;
-        A[404] = 0.00000000;
-        A[405] = 0.00000000;
-        A[406] = 0.00000000;
-        A[407] = 0.00000000;
-        A[408] = 0.00000000;
-        A[409] = 0.00000000;
-        A[410] = 0.00000000;
-        A[411] = 0.00000000;
-        A[412] = 0.00000000;
-        A[413] = 0.00000000;
-        A[414] = 0.00000000;
-        A[415] = 0.00000000;
-        A[416] = 0.00000000;
-        A[417] = 0.00000000;
-        A[418] = 0.00000000;
-        A[419] = 0.00000000;
-        A[420] = 0.00000000;
-        A[421] = 0.00000000;
-        A[422] = 0.00000000;
-        A[423] = 0.00000000;
-        A[424] = 0.00000000;
-        A[425] = 0.00000000;
-        A[426] = 0.00000000;
-        A[427] = 0.00000000;
-        A[428] = 0.00000000;
-        A[429] = 0.00000000;
-        A[430] = 0.00000000;
-        A[431] = 0.00000000;
-        A[432] = 0.00000000;
-        A[433] = 0.01305115*G1_;
-        A[434] = 0.00246914*G1_;
-        A[435] = 0.07901235*G1_;
-        A[436] = -0.01693122*G1_;
-        A[437] = 0.01128748*G1_;
-        A[438] = 0.00000000;
-        A[439] = 0.00000000;
-        A[440] = 0.00000000;
-        A[441] = 0.00000000;
-        A[442] = 0.00000000;
-        A[443] = 0.00000000;
-        A[444] = 0.01305115*G0_;
-        A[445] = 0.00000000;
-        A[446] = 0.00246914*G0_;
-        A[447] = 0.00000000;
-        A[448] = 0.00000000;
-        A[449] = 0.00000000;
-        A[450] = 0.07901235*G0_;
-        A[451] = -0.01693122*G0_;
-        A[452] = 0.01128748*G0_;
-        A[453] = 0.00000000;
-        A[454] = 0.00000000;
-        A[455] = 0.00000000;
-        A[456] = 0.00000000;
-        A[457] = -0.00767196*G1_;
-        A[458] = -0.00767196*G1_;
-        A[459] = -0.01693122*G1_;
-        A[460] = 0.08253968*G1_;
-        A[461] = -0.01693122*G1_;
-        A[462] = 0.00000000;
-        A[463] = 0.00000000;
-        A[464] = 0.00000000;
-        A[465] = 0.00000000;
-        A[466] = 0.00000000;
-        A[467] = 0.00000000;
-        A[468] = -0.00767196*G0_;
-        A[469] = 0.00000000;
-        A[470] = -0.00767196*G0_;
-        A[471] = 0.00000000;
-        A[472] = 0.00000000;
-        A[473] = 0.00000000;
-        A[474] = -0.01693122*G0_;
-        A[475] = 0.08253968*G0_;
-        A[476] = -0.01693122*G0_;
-        A[477] = 0.00000000;
-        A[478] = 0.00000000;
-        A[479] = 0.00000000;
-        A[480] = 0.00000000;
-        A[481] = 0.00246914*G1_;
-        A[482] = 0.01305115*G1_;
-        A[483] = 0.01128748*G1_;
-        A[484] = -0.01693122*G1_;
-        A[485] = 0.07901235*G1_;
-        A[486] = 0.00000000;
-        A[487] = 0.00000000;
-        A[488] = 0.00000000;
-        A[489] = 0.00000000;
-        A[490] = 0.00000000;
-        A[491] = 0.00000000;
-        A[492] = 0.00246914*G0_;
-        A[493] = 0.00000000;
-        A[494] = 0.01305115*G0_;
-        A[495] = 0.00000000;
-        A[496] = 0.00000000;
-        A[497] = 0.00000000;
-        A[498] = 0.01128748*G0_;
-        A[499] = -0.01693122*G0_;
-        A[500] = 0.07901235*G0_;
-        A[501] = 0.00000000;
-        A[502] = 0.00000000;
-        A[503] = 0.00000000;
-        A[504] = 0.00000000;
-        A[505] = 0.00000000;
-        A[506] = 0.00000000;
-        A[507] = 0.00000000;
-        A[508] = 0.00000000;
-        A[509] = 0.00000000;
-        A[510] = 0.00000000;
-        A[511] = 0.00000000;
-        A[512] = 0.00000000;
-        A[513] = 0.00000000;
-        A[514] = 0.00000000;
-        A[515] = 0.00000000;
-        A[516] = 0.00000000;
-        A[517] = 0.00000000;
-        A[518] = 0.00000000;
-        A[519] = 0.00000000;
-        A[520] = 0.00000000;
-        A[521] = 0.00000000;
-        A[522] = 0.00000000;
-        A[523] = 0.00000000;
-        A[524] = 0.00000000;
-        A[525] = 0.00000000;
-        A[526] = 0.00000000;
-        A[527] = 0.00000000;
-        A[528] = 0.00000000;
-        A[529] = 0.00000000;
-        A[530] = 0.00000000;
-        A[531] = 0.00000000;
-        A[532] = 0.00000000;
-        A[533] = 0.00000000;
-        A[534] = 0.00000000;
-        A[535] = 0.00000000;
-        A[536] = 0.00000000;
-        A[537] = 0.00000000;
-        A[538] = 0.00000000;
-        A[539] = 0.00000000;
-        A[540] = 0.00000000;
-        A[541] = 0.00000000;
-        A[542] = 0.00000000;
-        A[543] = 0.00000000;
-        A[544] = 0.00000000;
-        A[545] = 0.00000000;
-        A[546] = 0.00000000;
-        A[547] = 0.00000000;
-        A[548] = 0.00000000;
-        A[549] = 0.00000000;
-        A[550] = 0.00000000;
-        A[551] = 0.00000000;
-        A[552] = 0.00000000;
-        A[553] = 0.00000000;
-        A[554] = 0.00000000;
-        A[555] = 0.00000000;
-        A[556] = 0.00000000;
-        A[557] = 0.00000000;
-        A[558] = 0.00000000;
-        A[559] = 0.00000000;
-        A[560] = 0.00000000;
-        A[561] = 0.00000000;
-        A[562] = 0.00000000;
-        A[563] = 0.00000000;
-        A[564] = 0.00000000;
-        A[565] = 0.00000000;
-        A[566] = 0.00000000;
-        A[567] = 0.00000000;
-        A[568] = 0.00000000;
-        A[569] = 0.00000000;
-        A[570] = 0.00000000;
-        A[571] = 0.00000000;
-        A[572] = 0.00000000;
-        A[573] = 0.00000000;
-        A[574] = 0.00000000;
-        A[575] = 0.00000000;
+        A[351] = 0.0;
+        A[352] = 0.0;
+        A[353] = 0.0;
+        A[354] = 0.0024691358*G0_;
+        A[355] = -0.0076719577*G0_;
+        A[356] = 0.013051146*G0_;
+        A[357] = 0.0;
+        A[358] = 0.0;
+        A[359] = 0.0;
+        A[360] = 0.0;
+        A[361] = 0.0;
+        A[362] = 0.0;
+        A[363] = 0.0;
+        A[364] = 0.0;
+        A[365] = 0.0;
+        A[366] = 0.0;
+        A[367] = 0.0;
+        A[368] = 0.0;
+        A[369] = 0.0;
+        A[370] = 0.0;
+        A[371] = 0.0;
+        A[372] = 0.0;
+        A[373] = 0.0;
+        A[374] = 0.0;
+        A[375] = 0.0;
+        A[376] = 0.0;
+        A[377] = 0.0;
+        A[378] = 0.0;
+        A[379] = 0.0;
+        A[380] = 0.0;
+        A[381] = 0.0;
+        A[382] = 0.0;
+        A[383] = 0.0;
+        A[384] = 0.0;
+        A[385] = 0.0;
+        A[386] = 0.0;
+        A[387] = 0.0;
+        A[388] = 0.0;
+        A[389] = 0.0;
+        A[390] = 0.0;
+        A[391] = 0.0;
+        A[392] = 0.0;
+        A[393] = 0.0;
+        A[394] = 0.0;
+        A[395] = 0.0;
+        A[396] = 0.0;
+        A[397] = 0.0;
+        A[398] = 0.0;
+        A[399] = 0.0;
+        A[400] = 0.0;
+        A[401] = 0.0;
+        A[402] = 0.0;
+        A[403] = 0.0;
+        A[404] = 0.0;
+        A[405] = 0.0;
+        A[406] = 0.0;
+        A[407] = 0.0;
+        A[408] = 0.0;
+        A[409] = 0.0;
+        A[410] = 0.0;
+        A[411] = 0.0;
+        A[412] = 0.0;
+        A[413] = 0.0;
+        A[414] = 0.0;
+        A[415] = 0.0;
+        A[416] = 0.0;
+        A[417] = 0.0;
+        A[418] = 0.0;
+        A[419] = 0.0;
+        A[420] = 0.0;
+        A[421] = 0.0;
+        A[422] = 0.0;
+        A[423] = 0.0;
+        A[424] = 0.0;
+        A[425] = 0.0;
+        A[426] = 0.0;
+        A[427] = 0.0;
+        A[428] = 0.0;
+        A[429] = 0.0;
+        A[430] = 0.0;
+        A[431] = 0.0;
+        A[432] = 0.0;
+        A[433] = 0.013051146*G1_;
+        A[434] = 0.0024691358*G1_;
+        A[435] = 0.079012346*G1_;
+        A[436] = -0.016931217*G1_;
+        A[437] = 0.011287478*G1_;
+        A[438] = 0.0;
+        A[439] = 0.0;
+        A[440] = 0.0;
+        A[441] = 0.0;
+        A[442] = 0.0;
+        A[443] = 0.0;
+        A[444] = 0.013051146*G0_;
+        A[445] = 0.0;
+        A[446] = 0.0024691358*G0_;
+        A[447] = 0.0;
+        A[448] = 0.0;
+        A[449] = 0.0;
+        A[450] = 0.079012346*G0_;
+        A[451] = -0.016931217*G0_;
+        A[452] = 0.011287478*G0_;
+        A[453] = 0.0;
+        A[454] = 0.0;
+        A[455] = 0.0;
+        A[456] = 0.0;
+        A[457] = -0.0076719577*G1_;
+        A[458] = -0.0076719577*G1_;
+        A[459] = -0.016931217*G1_;
+        A[460] = 0.082539683*G1_;
+        A[461] = -0.016931217*G1_;
+        A[462] = 0.0;
+        A[463] = 0.0;
+        A[464] = 0.0;
+        A[465] = 0.0;
+        A[466] = 0.0;
+        A[467] = 0.0;
+        A[468] = -0.0076719577*G0_;
+        A[469] = 0.0;
+        A[470] = -0.0076719577*G0_;
+        A[471] = 0.0;
+        A[472] = 0.0;
+        A[473] = 0.0;
+        A[474] = -0.016931217*G0_;
+        A[475] = 0.082539683*G0_;
+        A[476] = -0.016931217*G0_;
+        A[477] = 0.0;
+        A[478] = 0.0;
+        A[479] = 0.0;
+        A[480] = 0.0;
+        A[481] = 0.0024691358*G1_;
+        A[482] = 0.013051146*G1_;
+        A[483] = 0.011287478*G1_;
+        A[484] = -0.016931217*G1_;
+        A[485] = 0.079012346*G1_;
+        A[486] = 0.0;
+        A[487] = 0.0;
+        A[488] = 0.0;
+        A[489] = 0.0;
+        A[490] = 0.0;
+        A[491] = 0.0;
+        A[492] = 0.0024691358*G0_;
+        A[493] = 0.0;
+        A[494] = 0.013051146*G0_;
+        A[495] = 0.0;
+        A[496] = 0.0;
+        A[497] = 0.0;
+        A[498] = 0.011287478*G0_;
+        A[499] = -0.016931217*G0_;
+        A[500] = 0.079012346*G0_;
+        A[501] = 0.0;
+        A[502] = 0.0;
+        A[503] = 0.0;
+        A[504] = 0.0;
+        A[505] = 0.0;
+        A[506] = 0.0;
+        A[507] = 0.0;
+        A[508] = 0.0;
+        A[509] = 0.0;
+        A[510] = 0.0;
+        A[511] = 0.0;
+        A[512] = 0.0;
+        A[513] = 0.0;
+        A[514] = 0.0;
+        A[515] = 0.0;
+        A[516] = 0.0;
+        A[517] = 0.0;
+        A[518] = 0.0;
+        A[519] = 0.0;
+        A[520] = 0.0;
+        A[521] = 0.0;
+        A[522] = 0.0;
+        A[523] = 0.0;
+        A[524] = 0.0;
+        A[525] = 0.0;
+        A[526] = 0.0;
+        A[527] = 0.0;
+        A[528] = 0.0;
+        A[529] = 0.0;
+        A[530] = 0.0;
+        A[531] = 0.0;
+        A[532] = 0.0;
+        A[533] = 0.0;
+        A[534] = 0.0;
+        A[535] = 0.0;
+        A[536] = 0.0;
+        A[537] = 0.0;
+        A[538] = 0.0;
+        A[539] = 0.0;
+        A[540] = 0.0;
+        A[541] = 0.0;
+        A[542] = 0.0;
+        A[543] = 0.0;
+        A[544] = 0.0;
+        A[545] = 0.0;
+        A[546] = 0.0;
+        A[547] = 0.0;
+        A[548] = 0.0;
+        A[549] = 0.0;
+        A[550] = 0.0;
+        A[551] = 0.0;
+        A[552] = 0.0;
+        A[553] = 0.0;
+        A[554] = 0.0;
+        A[555] = 0.0;
+        A[556] = 0.0;
+        A[557] = 0.0;
+        A[558] = 0.0;
+        A[559] = 0.0;
+        A[560] = 0.0;
+        A[561] = 0.0;
+        A[562] = 0.0;
+        A[563] = 0.0;
+        A[564] = 0.0;
+        A[565] = 0.0;
+        A[566] = 0.0;
+        A[567] = 0.0;
+        A[568] = 0.0;
+        A[569] = 0.0;
+        A[570] = 0.0;
+        A[571] = 0.0;
+        A[572] = 0.0;
+        A[573] = 0.0;
+        A[574] = 0.0;
+        A[575] = 0.0;
           break;
         }
       case 2:
         {
-          A[0] = 0.00000000;
-        A[1] = 0.00000000;
-        A[2] = 0.00000000;
-        A[3] = 0.00000000;
-        A[4] = 0.00000000;
-        A[5] = 0.00000000;
-        A[6] = 0.00000000;
-        A[7] = 0.00000000;
-        A[8] = 0.00000000;
-        A[9] = 0.00000000;
-        A[10] = 0.00000000;
-        A[11] = 0.00000000;
-        A[12] = 0.00000000;
-        A[13] = 0.00000000;
-        A[14] = 0.00000000;
-        A[15] = 0.00000000;
-        A[16] = 0.00000000;
-        A[17] = 0.00000000;
-        A[18] = 0.00000000;
-        A[19] = 0.00000000;
-        A[20] = 0.00000000;
-        A[21] = 0.00000000;
-        A[22] = 0.00000000;
-        A[23] = 0.00000000;
-        A[24] = 0.00000000;
+          A[0] = 0.0;
+        A[1] = 0.0;
+        A[2] = 0.0;
+        A[3] = 0.0;
+        A[4] = 0.0;
+        A[5] = 0.0;
+        A[6] = 0.0;
+        A[7] = 0.0;
+        A[8] = 0.0;
+        A[9] = 0.0;
+        A[10] = 0.0;
+        A[11] = 0.0;
+        A[12] = 0.0;
+        A[13] = 0.0;
+        A[14] = 0.0;
+        A[15] = 0.0;
+        A[16] = 0.0;
+        A[17] = 0.0;
+        A[18] = 0.0;
+        A[19] = 0.0;
+        A[20] = 0.0;
+        A[21] = 0.0;
+        A[22] = 0.0;
+        A[23] = 0.0;
+        A[24] = 0.0;
         A[25] = 0.01287478*G3_;
-        A[26] = -0.00127866*G3_;
-        A[27] = 0.01305115*G3_;
-        A[28] = -0.00767196*G3_;
-        A[29] = 0.00246914*G3_;
-        A[30] = 0.00000000;
-        A[31] = 0.00000000;
-        A[32] = 0.00000000;
-        A[33] = 0.00000000;
-        A[34] = 0.00000000;
-        A[35] = 0.00000000;
+        A[26] = -0.0012786596*G3_;
+        A[27] = 0.013051146*G3_;
+        A[28] = -0.0076719577*G3_;
+        A[29] = 0.0024691358*G3_;
+        A[30] = 0.0;
+        A[31] = 0.0;
+        A[32] = 0.0;
+        A[33] = 0.0;
+        A[34] = 0.0;
+        A[35] = 0.0;
         A[36] = 0.01287478*G2_;
-        A[37] = -0.00127866*G2_;
-        A[38] = 0.00000000;
-        A[39] = 0.00000000;
-        A[40] = 0.00000000;
-        A[41] = 0.00000000;
-        A[42] = 0.00000000;
-        A[43] = 0.00000000;
-        A[44] = 0.00000000;
-        A[45] = 0.01305115*G2_;
-        A[46] = -0.00767196*G2_;
-        A[47] = 0.00246914*G2_;
-        A[48] = 0.00000000;
-        A[49] = -0.00127866*G3_;
+        A[37] = -0.0012786596*G2_;
+        A[38] = 0.0;
+        A[39] = 0.0;
+        A[40] = 0.0;
+        A[41] = 0.0;
+        A[42] = 0.0;
+        A[43] = 0.0;
+        A[44] = 0.0;
+        A[45] = 0.013051146*G2_;
+        A[46] = -0.0076719577*G2_;
+        A[47] = 0.0024691358*G2_;
+        A[48] = 0.0;
+        A[49] = -0.0012786596*G3_;
         A[50] = 0.01287478*G3_;
-        A[51] = 0.00246914*G3_;
-        A[52] = -0.00767196*G3_;
-        A[53] = 0.01305115*G3_;
-        A[54] = 0.00000000;
-        A[55] = 0.00000000;
-        A[56] = 0.00000000;
-        A[57] = 0.00000000;
-        A[58] = 0.00000000;
-        A[59] = 0.00000000;
-        A[60] = -0.00127866*G2_;
+        A[51] = 0.0024691358*G3_;
+        A[52] = -0.0076719577*G3_;
+        A[53] = 0.013051146*G3_;
+        A[54] = 0.0;
+        A[55] = 0.0;
+        A[56] = 0.0;
+        A[57] = 0.0;
+        A[58] = 0.0;
+        A[59] = 0.0;
+        A[60] = -0.0012786596*G2_;
         A[61] = 0.01287478*G2_;
-        A[62] = 0.00000000;
-        A[63] = 0.00000000;
-        A[64] = 0.00000000;
-        A[65] = 0.00000000;
-        A[66] = 0.00000000;
-        A[67] = 0.00000000;
-        A[68] = 0.00000000;
-        A[69] = 0.00246914*G2_;
-        A[70] = -0.00767196*G2_;
-        A[71] = 0.01305115*G2_;
-        A[72] = 0.00000000;
-        A[73] = 0.01305115*G3_;
-        A[74] = 0.00246914*G3_;
-        A[75] = 0.07901235*G3_;
-        A[76] = -0.01693122*G3_;
-        A[77] = 0.01128748*G3_;
-        A[78] = 0.00000000;
-        A[79] = 0.00000000;
-        A[80] = 0.00000000;
-        A[81] = 0.00000000;
-        A[82] = 0.00000000;
-        A[83] = 0.00000000;
-        A[84] = 0.01305115*G2_;
-        A[85] = 0.00246914*G2_;
-        A[86] = 0.00000000;
-        A[87] = 0.00000000;
-        A[88] = 0.00000000;
-        A[89] = 0.00000000;
-        A[90] = 0.00000000;
-        A[91] = 0.00000000;
-        A[92] = 0.00000000;
-        A[93] = 0.07901235*G2_;
-        A[94] = -0.01693122*G2_;
-        A[95] = 0.01128748*G2_;
-        A[96] = 0.00000000;
-        A[97] = -0.00767196*G3_;
-        A[98] = -0.00767196*G3_;
-        A[99] = -0.01693122*G3_;
-        A[100] = 0.08253968*G3_;
-        A[101] = -0.01693122*G3_;
-        A[102] = 0.00000000;
-        A[103] = 0.00000000;
-        A[104] = 0.00000000;
-        A[105] = 0.00000000;
-        A[106] = 0.00000000;
-        A[107] = 0.00000000;
-        A[108] = -0.00767196*G2_;
-        A[109] = -0.00767196*G2_;
-        A[110] = 0.00000000;
-        A[111] = 0.00000000;
-        A[112] = 0.00000000;
-        A[113] = 0.00000000;
-        A[114] = 0.00000000;
-        A[115] = 0.00000000;
-        A[116] = 0.00000000;
-        A[117] = -0.01693122*G2_;
-        A[118] = 0.08253968*G2_;
-        A[119] = -0.01693122*G2_;
-        A[120] = 0.00000000;
-        A[121] = 0.00246914*G3_;
-        A[122] = 0.01305115*G3_;
-        A[123] = 0.01128748*G3_;
-        A[124] = -0.01693122*G3_;
-        A[125] = 0.07901235*G3_;
-        A[126] = 0.00000000;
-        A[127] = 0.00000000;
-        A[128] = 0.00000000;
-        A[129] = 0.00000000;
-        A[130] = 0.00000000;
-        A[131] = 0.00000000;
-        A[132] = 0.00246914*G2_;
-        A[133] = 0.01305115*G2_;
-        A[134] = 0.00000000;
-        A[135] = 0.00000000;
-        A[136] = 0.00000000;
-        A[137] = 0.00000000;
-        A[138] = 0.00000000;
-        A[139] = 0.00000000;
-        A[140] = 0.00000000;
-        A[141] = 0.01128748*G2_;
-        A[142] = -0.01693122*G2_;
-        A[143] = 0.07901235*G2_;
-        A[144] = 0.00000000;
-        A[145] = 0.00000000;
-        A[146] = 0.00000000;
-        A[147] = 0.00000000;
-        A[148] = 0.00000000;
-        A[149] = 0.00000000;
-        A[150] = 0.00000000;
-        A[151] = 0.00000000;
-        A[152] = 0.00000000;
-        A[153] = 0.00000000;
-        A[154] = 0.00000000;
-        A[155] = 0.00000000;
-        A[156] = 0.00000000;
-        A[157] = 0.00000000;
-        A[158] = 0.00000000;
-        A[159] = 0.00000000;
-        A[160] = 0.00000000;
-        A[161] = 0.00000000;
-        A[162] = 0.00000000;
-        A[163] = 0.00000000;
-        A[164] = 0.00000000;
-        A[165] = 0.00000000;
-        A[166] = 0.00000000;
-        A[167] = 0.00000000;
-        A[168] = 0.00000000;
-        A[169] = 0.00000000;
-        A[170] = 0.00000000;
-        A[171] = 0.00000000;
-        A[172] = 0.00000000;
-        A[173] = 0.00000000;
-        A[174] = 0.00000000;
-        A[175] = 0.00000000;
-        A[176] = 0.00000000;
-        A[177] = 0.00000000;
-        A[178] = 0.00000000;
-        A[179] = 0.00000000;
-        A[180] = 0.00000000;
-        A[181] = 0.00000000;
-        A[182] = 0.00000000;
-        A[183] = 0.00000000;
-        A[184] = 0.00000000;
-        A[185] = 0.00000000;
-        A[186] = 0.00000000;
-        A[187] = 0.00000000;
-        A[188] = 0.00000000;
-        A[189] = 0.00000000;
-        A[190] = 0.00000000;
-        A[191] = 0.00000000;
-        A[192] = 0.00000000;
-        A[193] = 0.00000000;
-        A[194] = 0.00000000;
-        A[195] = 0.00000000;
-        A[196] = 0.00000000;
-        A[197] = 0.00000000;
-        A[198] = 0.00000000;
-        A[199] = 0.00000000;
-        A[200] = 0.00000000;
-        A[201] = 0.00000000;
-        A[202] = 0.00000000;
-        A[203] = 0.00000000;
-        A[204] = 0.00000000;
-        A[205] = 0.00000000;
-        A[206] = 0.00000000;
-        A[207] = 0.00000000;
-        A[208] = 0.00000000;
-        A[209] = 0.00000000;
-        A[210] = 0.00000000;
-        A[211] = 0.00000000;
-        A[212] = 0.00000000;
-        A[213] = 0.00000000;
-        A[214] = 0.00000000;
-        A[215] = 0.00000000;
-        A[216] = 0.00000000;
-        A[217] = 0.00000000;
-        A[218] = 0.00000000;
-        A[219] = 0.00000000;
-        A[220] = 0.00000000;
-        A[221] = 0.00000000;
-        A[222] = 0.00000000;
-        A[223] = 0.00000000;
-        A[224] = 0.00000000;
-        A[225] = 0.00000000;
-        A[226] = 0.00000000;
-        A[227] = 0.00000000;
-        A[228] = 0.00000000;
-        A[229] = 0.00000000;
-        A[230] = 0.00000000;
-        A[231] = 0.00000000;
-        A[232] = 0.00000000;
-        A[233] = 0.00000000;
-        A[234] = 0.00000000;
-        A[235] = 0.00000000;
-        A[236] = 0.00000000;
-        A[237] = 0.00000000;
-        A[238] = 0.00000000;
-        A[239] = 0.00000000;
-        A[240] = 0.00000000;
-        A[241] = 0.00000000;
-        A[242] = 0.00000000;
-        A[243] = 0.00000000;
-        A[244] = 0.00000000;
-        A[245] = 0.00000000;
-        A[246] = 0.00000000;
-        A[247] = 0.00000000;
-        A[248] = 0.00000000;
-        A[249] = 0.00000000;
-        A[250] = 0.00000000;
-        A[251] = 0.00000000;
-        A[252] = 0.00000000;
-        A[253] = 0.00000000;
-        A[254] = 0.00000000;
-        A[255] = 0.00000000;
-        A[256] = 0.00000000;
-        A[257] = 0.00000000;
-        A[258] = 0.00000000;
-        A[259] = 0.00000000;
-        A[260] = 0.00000000;
-        A[261] = 0.00000000;
-        A[262] = 0.00000000;
-        A[263] = 0.00000000;
-        A[264] = 0.00000000;
-        A[265] = 0.00000000;
-        A[266] = 0.00000000;
-        A[267] = 0.00000000;
-        A[268] = 0.00000000;
-        A[269] = 0.00000000;
-        A[270] = 0.00000000;
-        A[271] = 0.00000000;
-        A[272] = 0.00000000;
-        A[273] = 0.00000000;
-        A[274] = 0.00000000;
-        A[275] = 0.00000000;
-        A[276] = 0.00000000;
-        A[277] = 0.00000000;
-        A[278] = 0.00000000;
-        A[279] = 0.00000000;
-        A[280] = 0.00000000;
-        A[281] = 0.00000000;
-        A[282] = 0.00000000;
-        A[283] = 0.00000000;
-        A[284] = 0.00000000;
-        A[285] = 0.00000000;
-        A[286] = 0.00000000;
-        A[287] = 0.00000000;
-        A[288] = 0.00000000;
+        A[62] = 0.0;
+        A[63] = 0.0;
+        A[64] = 0.0;
+        A[65] = 0.0;
+        A[66] = 0.0;
+        A[67] = 0.0;
+        A[68] = 0.0;
+        A[69] = 0.0024691358*G2_;
+        A[70] = -0.0076719577*G2_;
+        A[71] = 0.013051146*G2_;
+        A[72] = 0.0;
+        A[73] = 0.013051146*G3_;
+        A[74] = 0.0024691358*G3_;
+        A[75] = 0.079012346*G3_;
+        A[76] = -0.016931217*G3_;
+        A[77] = 0.011287478*G3_;
+        A[78] = 0.0;
+        A[79] = 0.0;
+        A[80] = 0.0;
+        A[81] = 0.0;
+        A[82] = 0.0;
+        A[83] = 0.0;
+        A[84] = 0.013051146*G2_;
+        A[85] = 0.0024691358*G2_;
+        A[86] = 0.0;
+        A[87] = 0.0;
+        A[88] = 0.0;
+        A[89] = 0.0;
+        A[90] = 0.0;
+        A[91] = 0.0;
+        A[92] = 0.0;
+        A[93] = 0.079012346*G2_;
+        A[94] = -0.016931217*G2_;
+        A[95] = 0.011287478*G2_;
+        A[96] = 0.0;
+        A[97] = -0.0076719577*G3_;
+        A[98] = -0.0076719577*G3_;
+        A[99] = -0.016931217*G3_;
+        A[100] = 0.082539683*G3_;
+        A[101] = -0.016931217*G3_;
+        A[102] = 0.0;
+        A[103] = 0.0;
+        A[104] = 0.0;
+        A[105] = 0.0;
+        A[106] = 0.0;
+        A[107] = 0.0;
+        A[108] = -0.0076719577*G2_;
+        A[109] = -0.0076719577*G2_;
+        A[110] = 0.0;
+        A[111] = 0.0;
+        A[112] = 0.0;
+        A[113] = 0.0;
+        A[114] = 0.0;
+        A[115] = 0.0;
+        A[116] = 0.0;
+        A[117] = -0.016931217*G2_;
+        A[118] = 0.082539683*G2_;
+        A[119] = -0.016931217*G2_;
+        A[120] = 0.0;
+        A[121] = 0.0024691358*G3_;
+        A[122] = 0.013051146*G3_;
+        A[123] = 0.011287478*G3_;
+        A[124] = -0.016931217*G3_;
+        A[125] = 0.079012346*G3_;
+        A[126] = 0.0;
+        A[127] = 0.0;
+        A[128] = 0.0;
+        A[129] = 0.0;
+        A[130] = 0.0;
+        A[131] = 0.0;
+        A[132] = 0.0024691358*G2_;
+        A[133] = 0.013051146*G2_;
+        A[134] = 0.0;
+        A[135] = 0.0;
+        A[136] = 0.0;
+        A[137] = 0.0;
+        A[138] = 0.0;
+        A[139] = 0.0;
+        A[140] = 0.0;
+        A[141] = 0.011287478*G2_;
+        A[142] = -0.016931217*G2_;
+        A[143] = 0.079012346*G2_;
+        A[144] = 0.0;
+        A[145] = 0.0;
+        A[146] = 0.0;
+        A[147] = 0.0;
+        A[148] = 0.0;
+        A[149] = 0.0;
+        A[150] = 0.0;
+        A[151] = 0.0;
+        A[152] = 0.0;
+        A[153] = 0.0;
+        A[154] = 0.0;
+        A[155] = 0.0;
+        A[156] = 0.0;
+        A[157] = 0.0;
+        A[158] = 0.0;
+        A[159] = 0.0;
+        A[160] = 0.0;
+        A[161] = 0.0;
+        A[162] = 0.0;
+        A[163] = 0.0;
+        A[164] = 0.0;
+        A[165] = 0.0;
+        A[166] = 0.0;
+        A[167] = 0.0;
+        A[168] = 0.0;
+        A[169] = 0.0;
+        A[170] = 0.0;
+        A[171] = 0.0;
+        A[172] = 0.0;
+        A[173] = 0.0;
+        A[174] = 0.0;
+        A[175] = 0.0;
+        A[176] = 0.0;
+        A[177] = 0.0;
+        A[178] = 0.0;
+        A[179] = 0.0;
+        A[180] = 0.0;
+        A[181] = 0.0;
+        A[182] = 0.0;
+        A[183] = 0.0;
+        A[184] = 0.0;
+        A[185] = 0.0;
+        A[186] = 0.0;
+        A[187] = 0.0;
+        A[188] = 0.0;
+        A[189] = 0.0;
+        A[190] = 0.0;
+        A[191] = 0.0;
+        A[192] = 0.0;
+        A[193] = 0.0;
+        A[194] = 0.0;
+        A[195] = 0.0;
+        A[196] = 0.0;
+        A[197] = 0.0;
+        A[198] = 0.0;
+        A[199] = 0.0;
+        A[200] = 0.0;
+        A[201] = 0.0;
+        A[202] = 0.0;
+        A[203] = 0.0;
+        A[204] = 0.0;
+        A[205] = 0.0;
+        A[206] = 0.0;
+        A[207] = 0.0;
+        A[208] = 0.0;
+        A[209] = 0.0;
+        A[210] = 0.0;
+        A[211] = 0.0;
+        A[212] = 0.0;
+        A[213] = 0.0;
+        A[214] = 0.0;
+        A[215] = 0.0;
+        A[216] = 0.0;
+        A[217] = 0.0;
+        A[218] = 0.0;
+        A[219] = 0.0;
+        A[220] = 0.0;
+        A[221] = 0.0;
+        A[222] = 0.0;
+        A[223] = 0.0;
+        A[224] = 0.0;
+        A[225] = 0.0;
+        A[226] = 0.0;
+        A[227] = 0.0;
+        A[228] = 0.0;
+        A[229] = 0.0;
+        A[230] = 0.0;
+        A[231] = 0.0;
+        A[232] = 0.0;
+        A[233] = 0.0;
+        A[234] = 0.0;
+        A[235] = 0.0;
+        A[236] = 0.0;
+        A[237] = 0.0;
+        A[238] = 0.0;
+        A[239] = 0.0;
+        A[240] = 0.0;
+        A[241] = 0.0;
+        A[242] = 0.0;
+        A[243] = 0.0;
+        A[244] = 0.0;
+        A[245] = 0.0;
+        A[246] = 0.0;
+        A[247] = 0.0;
+        A[248] = 0.0;
+        A[249] = 0.0;
+        A[250] = 0.0;
+        A[251] = 0.0;
+        A[252] = 0.0;
+        A[253] = 0.0;
+        A[254] = 0.0;
+        A[255] = 0.0;
+        A[256] = 0.0;
+        A[257] = 0.0;
+        A[258] = 0.0;
+        A[259] = 0.0;
+        A[260] = 0.0;
+        A[261] = 0.0;
+        A[262] = 0.0;
+        A[263] = 0.0;
+        A[264] = 0.0;
+        A[265] = 0.0;
+        A[266] = 0.0;
+        A[267] = 0.0;
+        A[268] = 0.0;
+        A[269] = 0.0;
+        A[270] = 0.0;
+        A[271] = 0.0;
+        A[272] = 0.0;
+        A[273] = 0.0;
+        A[274] = 0.0;
+        A[275] = 0.0;
+        A[276] = 0.0;
+        A[277] = 0.0;
+        A[278] = 0.0;
+        A[279] = 0.0;
+        A[280] = 0.0;
+        A[281] = 0.0;
+        A[282] = 0.0;
+        A[283] = 0.0;
+        A[284] = 0.0;
+        A[285] = 0.0;
+        A[286] = 0.0;
+        A[287] = 0.0;
+        A[288] = 0.0;
         A[289] = 0.01287478*G1_;
-        A[290] = -0.00127866*G1_;
-        A[291] = 0.01305115*G1_;
-        A[292] = -0.00767196*G1_;
-        A[293] = 0.00246914*G1_;
-        A[294] = 0.00000000;
-        A[295] = 0.00000000;
-        A[296] = 0.00000000;
-        A[297] = 0.00000000;
-        A[298] = 0.00000000;
-        A[299] = 0.00000000;
+        A[290] = -0.0012786596*G1_;
+        A[291] = 0.013051146*G1_;
+        A[292] = -0.0076719577*G1_;
+        A[293] = 0.0024691358*G1_;
+        A[294] = 0.0;
+        A[295] = 0.0;
+        A[296] = 0.0;
+        A[297] = 0.0;
+        A[298] = 0.0;
+        A[299] = 0.0;
         A[300] = 0.01287478*G0_;
-        A[301] = -0.00127866*G0_;
-        A[302] = 0.00000000;
-        A[303] = 0.00000000;
-        A[304] = 0.00000000;
-        A[305] = 0.00000000;
-        A[306] = 0.00000000;
-        A[307] = 0.00000000;
-        A[308] = 0.00000000;
-        A[309] = 0.01305115*G0_;
-        A[310] = -0.00767196*G0_;
-        A[311] = 0.00246914*G0_;
-        A[312] = 0.00000000;
-        A[313] = -0.00127866*G1_;
+        A[301] = -0.0012786596*G0_;
+        A[302] = 0.0;
+        A[303] = 0.0;
+        A[304] = 0.0;
+        A[305] = 0.0;
+        A[306] = 0.0;
+        A[307] = 0.0;
+        A[308] = 0.0;
+        A[309] = 0.013051146*G0_;
+        A[310] = -0.0076719577*G0_;
+        A[311] = 0.0024691358*G0_;
+        A[312] = 0.0;
+        A[313] = -0.0012786596*G1_;
         A[314] = 0.01287478*G1_;
-        A[315] = 0.00246914*G1_;
-        A[316] = -0.00767196*G1_;
-        A[317] = 0.01305115*G1_;
-        A[318] = 0.00000000;
-        A[319] = 0.00000000;
-        A[320] = 0.00000000;
-        A[321] = 0.00000000;
-        A[322] = 0.00000000;
-        A[323] = 0.00000000;
-        A[324] = -0.00127866*G0_;
+        A[315] = 0.0024691358*G1_;
+        A[316] = -0.0076719577*G1_;
+        A[317] = 0.013051146*G1_;
+        A[318] = 0.0;
+        A[319] = 0.0;
+        A[320] = 0.0;
+        A[321] = 0.0;
+        A[322] = 0.0;
+        A[323] = 0.0;
+        A[324] = -0.0012786596*G0_;
         A[325] = 0.01287478*G0_;
-        A[326] = 0.00000000;
-        A[327] = 0.00000000;
-        A[328] = 0.00000000;
-        A[329] = 0.00000000;
-        A[330] = 0.00000000;
-        A[331] = 0.00000000;
-        A[332] = 0.00000000;
-        A[333] = 0.00246914*G0_;
-        A[334] = -0.00767196*G0_;
-        A[335] = 0.01305115*G0_;
-        A[336] = 0.00000000;
-        A[337] = 0.00000000;
-        A[338] = 0.00000000;
-        A[339] = 0.00000000;
-        A[340] = 0.00000000;
-        A[341] = 0.00000000;
-        A[342] = 0.00000000;
-        A[343] = 0.00000000;
-        A[344] = 0.00000000;
-        A[345] = 0.00000000;
-        A[346] = 0.00000000;
-        A[347] = 0.00000000;
-        A[348] = 0.00000000;
-        A[349] = 0.00000000;
-        A[350] = 0.00000000;
-        A[351] = 0.00000000;
-        A[352] = 0.00000000;
-        A[353] = 0.00000000;
-        A[354] = 0.00000000;
-        A[355] = 0.00000000;
-        A[356] = 0.00000000;
-        A[357] = 0.00000000;
-        A[358] = 0.00000000;
-        A[359] = 0.00000000;
-        A[360] = 0.00000000;
-        A[361] = 0.00000000;
-        A[362] = 0.00000000;
-        A[363] = 0.00000000;
-        A[364] = 0.00000000;
-        A[365] = 0.00000000;
-        A[366] = 0.00000000;
-        A[367] = 0.00000000;
-        A[368] = 0.00000000;
-        A[369] = 0.00000000;
-        A[370] = 0.00000000;
-        A[371] = 0.00000000;
-        A[372] = 0.00000000;
-        A[373] = 0.00000000;
-        A[374] = 0.00000000;
-        A[375] = 0.00000000;
-        A[376] = 0.00000000;
-        A[377] = 0.00000000;
-        A[378] = 0.00000000;
-        A[379] = 0.00000000;
-        A[380] = 0.00000000;
-        A[381] = 0.00000000;
-        A[382] = 0.00000000;
-        A[383] = 0.00000000;
-        A[384] = 0.00000000;
-        A[385] = 0.00000000;
-        A[386] = 0.00000000;
-        A[387] = 0.00000000;
-        A[388] = 0.00000000;
-        A[389] = 0.00000000;
-        A[390] = 0.00000000;
-        A[391] = 0.00000000;
-        A[392] = 0.00000000;
-        A[393] = 0.00000000;
-        A[394] = 0.00000000;
-        A[395] = 0.00000000;
-        A[396] = 0.00000000;
-        A[397] = 0.00000000;
-        A[398] = 0.00000000;
-        A[399] = 0.00000000;
-        A[400] = 0.00000000;
-        A[401] = 0.00000000;
-        A[402] = 0.00000000;
-        A[403] = 0.00000000;
-        A[404] = 0.00000000;
-        A[405] = 0.00000000;
-        A[406] = 0.00000000;
-        A[407] = 0.00000000;
-        A[408] = 0.00000000;
-        A[409] = 0.00000000;
-        A[410] = 0.00000000;
-        A[411] = 0.00000000;
-        A[412] = 0.00000000;
-        A[413] = 0.00000000;
-        A[414] = 0.00000000;
-        A[415] = 0.00000000;
-        A[416] = 0.00000000;
-        A[417] = 0.00000000;
-        A[418] = 0.00000000;
-        A[419] = 0.00000000;
-        A[420] = 0.00000000;
-        A[421] = 0.00000000;
-        A[422] = 0.00000000;
-        A[423] = 0.00000000;
-        A[424] = 0.00000000;
-        A[425] = 0.00000000;
-        A[426] = 0.00000000;
-        A[427] = 0.00000000;
-        A[428] = 0.00000000;
-        A[429] = 0.00000000;
-        A[430] = 0.00000000;
-        A[431] = 0.00000000;
-        A[432] = 0.00000000;
-        A[433] = 0.00000000;
-        A[434] = 0.00000000;
-        A[435] = 0.00000000;
-        A[436] = 0.00000000;
-        A[437] = 0.00000000;
-        A[438] = 0.00000000;
-        A[439] = 0.00000000;
-        A[440] = 0.00000000;
-        A[441] = 0.00000000;
-        A[442] = 0.00000000;
-        A[443] = 0.00000000;
-        A[444] = 0.00000000;
-        A[445] = 0.00000000;
-        A[446] = 0.00000000;
-        A[447] = 0.00000000;
-        A[448] = 0.00000000;
-        A[449] = 0.00000000;
-        A[450] = 0.00000000;
-        A[451] = 0.00000000;
-        A[452] = 0.00000000;
-        A[453] = 0.00000000;
-        A[454] = 0.00000000;
-        A[455] = 0.00000000;
-        A[456] = 0.00000000;
-        A[457] = 0.00000000;
-        A[458] = 0.00000000;
-        A[459] = 0.00000000;
-        A[460] = 0.00000000;
-        A[461] = 0.00000000;
-        A[462] = 0.00000000;
-        A[463] = 0.00000000;
-        A[464] = 0.00000000;
-        A[465] = 0.00000000;
-        A[466] = 0.00000000;
-        A[467] = 0.00000000;
-        A[468] = 0.00000000;
-        A[469] = 0.00000000;
-        A[470] = 0.00000000;
-        A[471] = 0.00000000;
-        A[472] = 0.00000000;
-        A[473] = 0.00000000;
-        A[474] = 0.00000000;
-        A[475] = 0.00000000;
-        A[476] = 0.00000000;
-        A[477] = 0.00000000;
-        A[478] = 0.00000000;
-        A[479] = 0.00000000;
-        A[480] = 0.00000000;
-        A[481] = 0.00000000;
-        A[482] = 0.00000000;
-        A[483] = 0.00000000;
-        A[484] = 0.00000000;
-        A[485] = 0.00000000;
-        A[486] = 0.00000000;
-        A[487] = 0.00000000;
-        A[488] = 0.00000000;
-        A[489] = 0.00000000;
-        A[490] = 0.00000000;
-        A[491] = 0.00000000;
-        A[492] = 0.00000000;
-        A[493] = 0.00000000;
-        A[494] = 0.00000000;
-        A[495] = 0.00000000;
-        A[496] = 0.00000000;
-        A[497] = 0.00000000;
-        A[498] = 0.00000000;
-        A[499] = 0.00000000;
-        A[500] = 0.00000000;
-        A[501] = 0.00000000;
-        A[502] = 0.00000000;
-        A[503] = 0.00000000;
-        A[504] = 0.00000000;
-        A[505] = 0.01305115*G1_;
-        A[506] = 0.00246914*G1_;
-        A[507] = 0.07901235*G1_;
-        A[508] = -0.01693122*G1_;
-        A[509] = 0.01128748*G1_;
-        A[510] = 0.00000000;
-        A[511] = 0.00000000;
-        A[512] = 0.00000000;
-        A[513] = 0.00000000;
-        A[514] = 0.00000000;
-        A[515] = 0.00000000;
-        A[516] = 0.01305115*G0_;
-        A[517] = 0.00246914*G0_;
-        A[518] = 0.00000000;
-        A[519] = 0.00000000;
-        A[520] = 0.00000000;
-        A[521] = 0.00000000;
-        A[522] = 0.00000000;
-        A[523] = 0.00000000;
-        A[524] = 0.00000000;
-        A[525] = 0.07901235*G0_;
-        A[526] = -0.01693122*G0_;
-        A[527] = 0.01128748*G0_;
-        A[528] = 0.00000000;
-        A[529] = -0.00767196*G1_;
-        A[530] = -0.00767196*G1_;
-        A[531] = -0.01693122*G1_;
-        A[532] = 0.08253968*G1_;
-        A[533] = -0.01693122*G1_;
-        A[534] = 0.00000000;
-        A[535] = 0.00000000;
-        A[536] = 0.00000000;
-        A[537] = 0.00000000;
-        A[538] = 0.00000000;
-        A[539] = 0.00000000;
-        A[540] = -0.00767196*G0_;
-        A[541] = -0.00767196*G0_;
-        A[542] = 0.00000000;
-        A[543] = 0.00000000;
-        A[544] = 0.00000000;
-        A[545] = 0.00000000;
-        A[546] = 0.00000000;
-        A[547] = 0.00000000;
-        A[548] = 0.00000000;
-        A[549] = -0.01693122*G0_;
-        A[550] = 0.08253968*G0_;
-        A[551] = -0.01693122*G0_;
-        A[552] = 0.00000000;
-        A[553] = 0.00246914*G1_;
-        A[554] = 0.01305115*G1_;
-        A[555] = 0.01128748*G1_;
-        A[556] = -0.01693122*G1_;
-        A[557] = 0.07901235*G1_;
-        A[558] = 0.00000000;
-        A[559] = 0.00000000;
-        A[560] = 0.00000000;
-        A[561] = 0.00000000;
-        A[562] = 0.00000000;
-        A[563] = 0.00000000;
-        A[564] = 0.00246914*G0_;
-        A[565] = 0.01305115*G0_;
-        A[566] = 0.00000000;
-        A[567] = 0.00000000;
-        A[568] = 0.00000000;
-        A[569] = 0.00000000;
-        A[570] = 0.00000000;
-        A[571] = 0.00000000;
-        A[572] = 0.00000000;
-        A[573] = 0.01128748*G0_;
-        A[574] = -0.01693122*G0_;
-        A[575] = 0.07901235*G0_;
+        A[326] = 0.0;
+        A[327] = 0.0;
+        A[328] = 0.0;
+        A[329] = 0.0;
+        A[330] = 0.0;
+        A[331] = 0.0;
+        A[332] = 0.0;
+        A[333] = 0.0024691358*G0_;
+        A[334] = -0.0076719577*G0_;
+        A[335] = 0.013051146*G0_;
+        A[336] = 0.0;
+        A[337] = 0.0;
+        A[338] = 0.0;
+        A[339] = 0.0;
+        A[340] = 0.0;
+        A[341] = 0.0;
+        A[342] = 0.0;
+        A[343] = 0.0;
+        A[344] = 0.0;
+        A[345] = 0.0;
+        A[346] = 0.0;
+        A[347] = 0.0;
+        A[348] = 0.0;
+        A[349] = 0.0;
+        A[350] = 0.0;
+        A[351] = 0.0;
+        A[352] = 0.0;
+        A[353] = 0.0;
+        A[354] = 0.0;
+        A[355] = 0.0;
+        A[356] = 0.0;
+        A[357] = 0.0;
+        A[358] = 0.0;
+        A[359] = 0.0;
+        A[360] = 0.0;
+        A[361] = 0.0;
+        A[362] = 0.0;
+        A[363] = 0.0;
+        A[364] = 0.0;
+        A[365] = 0.0;
+        A[366] = 0.0;
+        A[367] = 0.0;
+        A[368] = 0.0;
+        A[369] = 0.0;
+        A[370] = 0.0;
+        A[371] = 0.0;
+        A[372] = 0.0;
+        A[373] = 0.0;
+        A[374] = 0.0;
+        A[375] = 0.0;
+        A[376] = 0.0;
+        A[377] = 0.0;
+        A[378] = 0.0;
+        A[379] = 0.0;
+        A[380] = 0.0;
+        A[381] = 0.0;
+        A[382] = 0.0;
+        A[383] = 0.0;
+        A[384] = 0.0;
+        A[385] = 0.0;
+        A[386] = 0.0;
+        A[387] = 0.0;
+        A[388] = 0.0;
+        A[389] = 0.0;
+        A[390] = 0.0;
+        A[391] = 0.0;
+        A[392] = 0.0;
+        A[393] = 0.0;
+        A[394] = 0.0;
+        A[395] = 0.0;
+        A[396] = 0.0;
+        A[397] = 0.0;
+        A[398] = 0.0;
+        A[399] = 0.0;
+        A[400] = 0.0;
+        A[401] = 0.0;
+        A[402] = 0.0;
+        A[403] = 0.0;
+        A[404] = 0.0;
+        A[405] = 0.0;
+        A[406] = 0.0;
+        A[407] = 0.0;
+        A[408] = 0.0;
+        A[409] = 0.0;
+        A[410] = 0.0;
+        A[411] = 0.0;
+        A[412] = 0.0;
+        A[413] = 0.0;
+        A[414] = 0.0;
+        A[415] = 0.0;
+        A[416] = 0.0;
+        A[417] = 0.0;
+        A[418] = 0.0;
+        A[419] = 0.0;
+        A[420] = 0.0;
+        A[421] = 0.0;
+        A[422] = 0.0;
+        A[423] = 0.0;
+        A[424] = 0.0;
+        A[425] = 0.0;
+        A[426] = 0.0;
+        A[427] = 0.0;
+        A[428] = 0.0;
+        A[429] = 0.0;
+        A[430] = 0.0;
+        A[431] = 0.0;
+        A[432] = 0.0;
+        A[433] = 0.0;
+        A[434] = 0.0;
+        A[435] = 0.0;
+        A[436] = 0.0;
+        A[437] = 0.0;
+        A[438] = 0.0;
+        A[439] = 0.0;
+        A[440] = 0.0;
+        A[441] = 0.0;
+        A[442] = 0.0;
+        A[443] = 0.0;
+        A[444] = 0.0;
+        A[445] = 0.0;
+        A[446] = 0.0;
+        A[447] = 0.0;
+        A[448] = 0.0;
+        A[449] = 0.0;
+        A[450] = 0.0;
+        A[451] = 0.0;
+        A[452] = 0.0;
+        A[453] = 0.0;
+        A[454] = 0.0;
+        A[455] = 0.0;
+        A[456] = 0.0;
+        A[457] = 0.0;
+        A[458] = 0.0;
+        A[459] = 0.0;
+        A[460] = 0.0;
+        A[461] = 0.0;
+        A[462] = 0.0;
+        A[463] = 0.0;
+        A[464] = 0.0;
+        A[465] = 0.0;
+        A[466] = 0.0;
+        A[467] = 0.0;
+        A[468] = 0.0;
+        A[469] = 0.0;
+        A[470] = 0.0;
+        A[471] = 0.0;
+        A[472] = 0.0;
+        A[473] = 0.0;
+        A[474] = 0.0;
+        A[475] = 0.0;
+        A[476] = 0.0;
+        A[477] = 0.0;
+        A[478] = 0.0;
+        A[479] = 0.0;
+        A[480] = 0.0;
+        A[481] = 0.0;
+        A[482] = 0.0;
+        A[483] = 0.0;
+        A[484] = 0.0;
+        A[485] = 0.0;
+        A[486] = 0.0;
+        A[487] = 0.0;
+        A[488] = 0.0;
+        A[489] = 0.0;
+        A[490] = 0.0;
+        A[491] = 0.0;
+        A[492] = 0.0;
+        A[493] = 0.0;
+        A[494] = 0.0;
+        A[495] = 0.0;
+        A[496] = 0.0;
+        A[497] = 0.0;
+        A[498] = 0.0;
+        A[499] = 0.0;
+        A[500] = 0.0;
+        A[501] = 0.0;
+        A[502] = 0.0;
+        A[503] = 0.0;
+        A[504] = 0.0;
+        A[505] = 0.013051146*G1_;
+        A[506] = 0.0024691358*G1_;
+        A[507] = 0.079012346*G1_;
+        A[508] = -0.016931217*G1_;
+        A[509] = 0.011287478*G1_;
+        A[510] = 0.0;
+        A[511] = 0.0;
+        A[512] = 0.0;
+        A[513] = 0.0;
+        A[514] = 0.0;
+        A[515] = 0.0;
+        A[516] = 0.013051146*G0_;
+        A[517] = 0.0024691358*G0_;
+        A[518] = 0.0;
+        A[519] = 0.0;
+        A[520] = 0.0;
+        A[521] = 0.0;
+        A[522] = 0.0;
+        A[523] = 0.0;
+        A[524] = 0.0;
+        A[525] = 0.079012346*G0_;
+        A[526] = -0.016931217*G0_;
+        A[527] = 0.011287478*G0_;
+        A[528] = 0.0;
+        A[529] = -0.0076719577*G1_;
+        A[530] = -0.0076719577*G1_;
+        A[531] = -0.016931217*G1_;
+        A[532] = 0.082539683*G1_;
+        A[533] = -0.016931217*G1_;
+        A[534] = 0.0;
+        A[535] = 0.0;
+        A[536] = 0.0;
+        A[537] = 0.0;
+        A[538] = 0.0;
+        A[539] = 0.0;
+        A[540] = -0.0076719577*G0_;
+        A[541] = -0.0076719577*G0_;
+        A[542] = 0.0;
+        A[543] = 0.0;
+        A[544] = 0.0;
+        A[545] = 0.0;
+        A[546] = 0.0;
+        A[547] = 0.0;
+        A[548] = 0.0;
+        A[549] = -0.016931217*G0_;
+        A[550] = 0.082539683*G0_;
+        A[551] = -0.016931217*G0_;
+        A[552] = 0.0;
+        A[553] = 0.0024691358*G1_;
+        A[554] = 0.013051146*G1_;
+        A[555] = 0.011287478*G1_;
+        A[556] = -0.016931217*G1_;
+        A[557] = 0.079012346*G1_;
+        A[558] = 0.0;
+        A[559] = 0.0;
+        A[560] = 0.0;
+        A[561] = 0.0;
+        A[562] = 0.0;
+        A[563] = 0.0;
+        A[564] = 0.0024691358*G0_;
+        A[565] = 0.013051146*G0_;
+        A[566] = 0.0;
+        A[567] = 0.0;
+        A[568] = 0.0;
+        A[569] = 0.0;
+        A[570] = 0.0;
+        A[571] = 0.0;
+        A[572] = 0.0;
+        A[573] = 0.011287478*G0_;
+        A[574] = -0.016931217*G0_;
+        A[575] = 0.079012346*G0_;
           break;
         }
       }
@@ -6769,1741 +6769,1741 @@ public:
       case 0:
         {
           A[0] = 0.01287478*G3_;
-        A[1] = 0.00000000;
-        A[2] = -0.00127866*G3_;
-        A[3] = 0.00000000;
-        A[4] = 0.00000000;
-        A[5] = 0.00000000;
-        A[6] = 0.01305115*G3_;
-        A[7] = -0.00767196*G3_;
-        A[8] = 0.00246914*G3_;
-        A[9] = 0.00000000;
-        A[10] = 0.00000000;
-        A[11] = 0.00000000;
-        A[12] = 0.00000000;
+        A[1] = 0.0;
+        A[2] = -0.0012786596*G3_;
+        A[3] = 0.0;
+        A[4] = 0.0;
+        A[5] = 0.0;
+        A[6] = 0.013051146*G3_;
+        A[7] = -0.0076719577*G3_;
+        A[8] = 0.0024691358*G3_;
+        A[9] = 0.0;
+        A[10] = 0.0;
+        A[11] = 0.0;
+        A[12] = 0.0;
         A[13] = 0.01287478*G2_;
-        A[14] = -0.00127866*G2_;
-        A[15] = 0.01305115*G2_;
-        A[16] = -0.00767196*G2_;
-        A[17] = 0.00246914*G2_;
-        A[18] = 0.00000000;
-        A[19] = 0.00000000;
-        A[20] = 0.00000000;
-        A[21] = 0.00000000;
-        A[22] = 0.00000000;
-        A[23] = 0.00000000;
-        A[24] = 0.00000000;
-        A[25] = 0.00000000;
-        A[26] = 0.00000000;
-        A[27] = 0.00000000;
-        A[28] = 0.00000000;
-        A[29] = 0.00000000;
-        A[30] = 0.00000000;
-        A[31] = 0.00000000;
-        A[32] = 0.00000000;
-        A[33] = 0.00000000;
-        A[34] = 0.00000000;
-        A[35] = 0.00000000;
-        A[36] = 0.00000000;
-        A[37] = 0.00000000;
-        A[38] = 0.00000000;
-        A[39] = 0.00000000;
-        A[40] = 0.00000000;
-        A[41] = 0.00000000;
-        A[42] = 0.00000000;
-        A[43] = 0.00000000;
-        A[44] = 0.00000000;
-        A[45] = 0.00000000;
-        A[46] = 0.00000000;
-        A[47] = 0.00000000;
-        A[48] = -0.00127866*G3_;
-        A[49] = 0.00000000;
+        A[14] = -0.0012786596*G2_;
+        A[15] = 0.013051146*G2_;
+        A[16] = -0.0076719577*G2_;
+        A[17] = 0.0024691358*G2_;
+        A[18] = 0.0;
+        A[19] = 0.0;
+        A[20] = 0.0;
+        A[21] = 0.0;
+        A[22] = 0.0;
+        A[23] = 0.0;
+        A[24] = 0.0;
+        A[25] = 0.0;
+        A[26] = 0.0;
+        A[27] = 0.0;
+        A[28] = 0.0;
+        A[29] = 0.0;
+        A[30] = 0.0;
+        A[31] = 0.0;
+        A[32] = 0.0;
+        A[33] = 0.0;
+        A[34] = 0.0;
+        A[35] = 0.0;
+        A[36] = 0.0;
+        A[37] = 0.0;
+        A[38] = 0.0;
+        A[39] = 0.0;
+        A[40] = 0.0;
+        A[41] = 0.0;
+        A[42] = 0.0;
+        A[43] = 0.0;
+        A[44] = 0.0;
+        A[45] = 0.0;
+        A[46] = 0.0;
+        A[47] = 0.0;
+        A[48] = -0.0012786596*G3_;
+        A[49] = 0.0;
         A[50] = 0.01287478*G3_;
-        A[51] = 0.00000000;
-        A[52] = 0.00000000;
-        A[53] = 0.00000000;
-        A[54] = 0.00246914*G3_;
-        A[55] = -0.00767196*G3_;
-        A[56] = 0.01305115*G3_;
-        A[57] = 0.00000000;
-        A[58] = 0.00000000;
-        A[59] = 0.00000000;
-        A[60] = 0.00000000;
-        A[61] = -0.00127866*G2_;
+        A[51] = 0.0;
+        A[52] = 0.0;
+        A[53] = 0.0;
+        A[54] = 0.0024691358*G3_;
+        A[55] = -0.0076719577*G3_;
+        A[56] = 0.013051146*G3_;
+        A[57] = 0.0;
+        A[58] = 0.0;
+        A[59] = 0.0;
+        A[60] = 0.0;
+        A[61] = -0.0012786596*G2_;
         A[62] = 0.01287478*G2_;
-        A[63] = 0.00246914*G2_;
-        A[64] = -0.00767196*G2_;
-        A[65] = 0.01305115*G2_;
-        A[66] = 0.00000000;
-        A[67] = 0.00000000;
-        A[68] = 0.00000000;
-        A[69] = 0.00000000;
-        A[70] = 0.00000000;
-        A[71] = 0.00000000;
-        A[72] = 0.00000000;
-        A[73] = 0.00000000;
-        A[74] = 0.00000000;
-        A[75] = 0.00000000;
-        A[76] = 0.00000000;
-        A[77] = 0.00000000;
-        A[78] = 0.00000000;
-        A[79] = 0.00000000;
-        A[80] = 0.00000000;
-        A[81] = 0.00000000;
-        A[82] = 0.00000000;
-        A[83] = 0.00000000;
-        A[84] = 0.00000000;
-        A[85] = 0.00000000;
-        A[86] = 0.00000000;
-        A[87] = 0.00000000;
-        A[88] = 0.00000000;
-        A[89] = 0.00000000;
-        A[90] = 0.00000000;
-        A[91] = 0.00000000;
-        A[92] = 0.00000000;
-        A[93] = 0.00000000;
-        A[94] = 0.00000000;
-        A[95] = 0.00000000;
-        A[96] = 0.00000000;
-        A[97] = 0.00000000;
-        A[98] = 0.00000000;
-        A[99] = 0.00000000;
-        A[100] = 0.00000000;
-        A[101] = 0.00000000;
-        A[102] = 0.00000000;
-        A[103] = 0.00000000;
-        A[104] = 0.00000000;
-        A[105] = 0.00000000;
-        A[106] = 0.00000000;
-        A[107] = 0.00000000;
-        A[108] = 0.00000000;
-        A[109] = 0.00000000;
-        A[110] = 0.00000000;
-        A[111] = 0.00000000;
-        A[112] = 0.00000000;
-        A[113] = 0.00000000;
-        A[114] = 0.00000000;
-        A[115] = 0.00000000;
-        A[116] = 0.00000000;
-        A[117] = 0.00000000;
-        A[118] = 0.00000000;
-        A[119] = 0.00000000;
-        A[120] = 0.00000000;
-        A[121] = 0.00000000;
-        A[122] = 0.00000000;
-        A[123] = 0.00000000;
-        A[124] = 0.00000000;
-        A[125] = 0.00000000;
-        A[126] = 0.00000000;
-        A[127] = 0.00000000;
-        A[128] = 0.00000000;
-        A[129] = 0.00000000;
-        A[130] = 0.00000000;
-        A[131] = 0.00000000;
-        A[132] = 0.00000000;
-        A[133] = 0.00000000;
-        A[134] = 0.00000000;
-        A[135] = 0.00000000;
-        A[136] = 0.00000000;
-        A[137] = 0.00000000;
-        A[138] = 0.00000000;
-        A[139] = 0.00000000;
-        A[140] = 0.00000000;
-        A[141] = 0.00000000;
-        A[142] = 0.00000000;
-        A[143] = 0.00000000;
-        A[144] = 0.01305115*G3_;
-        A[145] = 0.00000000;
-        A[146] = 0.00246914*G3_;
-        A[147] = 0.00000000;
-        A[148] = 0.00000000;
-        A[149] = 0.00000000;
-        A[150] = 0.07901235*G3_;
-        A[151] = -0.01693122*G3_;
-        A[152] = 0.01128748*G3_;
-        A[153] = 0.00000000;
-        A[154] = 0.00000000;
-        A[155] = 0.00000000;
-        A[156] = 0.00000000;
-        A[157] = 0.01305115*G2_;
-        A[158] = 0.00246914*G2_;
-        A[159] = 0.07901235*G2_;
-        A[160] = -0.01693122*G2_;
-        A[161] = 0.01128748*G2_;
-        A[162] = 0.00000000;
-        A[163] = 0.00000000;
-        A[164] = 0.00000000;
-        A[165] = 0.00000000;
-        A[166] = 0.00000000;
-        A[167] = 0.00000000;
-        A[168] = -0.00767196*G3_;
-        A[169] = 0.00000000;
-        A[170] = -0.00767196*G3_;
-        A[171] = 0.00000000;
-        A[172] = 0.00000000;
-        A[173] = 0.00000000;
-        A[174] = -0.01693122*G3_;
-        A[175] = 0.08253968*G3_;
-        A[176] = -0.01693122*G3_;
-        A[177] = 0.00000000;
-        A[178] = 0.00000000;
-        A[179] = 0.00000000;
-        A[180] = 0.00000000;
-        A[181] = -0.00767196*G2_;
-        A[182] = -0.00767196*G2_;
-        A[183] = -0.01693122*G2_;
-        A[184] = 0.08253968*G2_;
-        A[185] = -0.01693122*G2_;
-        A[186] = 0.00000000;
-        A[187] = 0.00000000;
-        A[188] = 0.00000000;
-        A[189] = 0.00000000;
-        A[190] = 0.00000000;
-        A[191] = 0.00000000;
-        A[192] = 0.00246914*G3_;
-        A[193] = 0.00000000;
-        A[194] = 0.01305115*G3_;
-        A[195] = 0.00000000;
-        A[196] = 0.00000000;
-        A[197] = 0.00000000;
-        A[198] = 0.01128748*G3_;
-        A[199] = -0.01693122*G3_;
-        A[200] = 0.07901235*G3_;
-        A[201] = 0.00000000;
-        A[202] = 0.00000000;
-        A[203] = 0.00000000;
-        A[204] = 0.00000000;
-        A[205] = 0.00246914*G2_;
-        A[206] = 0.01305115*G2_;
-        A[207] = 0.01128748*G2_;
-        A[208] = -0.01693122*G2_;
-        A[209] = 0.07901235*G2_;
-        A[210] = 0.00000000;
-        A[211] = 0.00000000;
-        A[212] = 0.00000000;
-        A[213] = 0.00000000;
-        A[214] = 0.00000000;
-        A[215] = 0.00000000;
-        A[216] = 0.00000000;
-        A[217] = 0.00000000;
-        A[218] = 0.00000000;
-        A[219] = 0.00000000;
-        A[220] = 0.00000000;
-        A[221] = 0.00000000;
-        A[222] = 0.00000000;
-        A[223] = 0.00000000;
-        A[224] = 0.00000000;
-        A[225] = 0.00000000;
-        A[226] = 0.00000000;
-        A[227] = 0.00000000;
-        A[228] = 0.00000000;
-        A[229] = 0.00000000;
-        A[230] = 0.00000000;
-        A[231] = 0.00000000;
-        A[232] = 0.00000000;
-        A[233] = 0.00000000;
-        A[234] = 0.00000000;
-        A[235] = 0.00000000;
-        A[236] = 0.00000000;
-        A[237] = 0.00000000;
-        A[238] = 0.00000000;
-        A[239] = 0.00000000;
-        A[240] = 0.00000000;
-        A[241] = 0.00000000;
-        A[242] = 0.00000000;
-        A[243] = 0.00000000;
-        A[244] = 0.00000000;
-        A[245] = 0.00000000;
-        A[246] = 0.00000000;
-        A[247] = 0.00000000;
-        A[248] = 0.00000000;
-        A[249] = 0.00000000;
-        A[250] = 0.00000000;
-        A[251] = 0.00000000;
-        A[252] = 0.00000000;
-        A[253] = 0.00000000;
-        A[254] = 0.00000000;
-        A[255] = 0.00000000;
-        A[256] = 0.00000000;
-        A[257] = 0.00000000;
-        A[258] = 0.00000000;
-        A[259] = 0.00000000;
-        A[260] = 0.00000000;
-        A[261] = 0.00000000;
-        A[262] = 0.00000000;
-        A[263] = 0.00000000;
-        A[264] = 0.00000000;
-        A[265] = 0.00000000;
-        A[266] = 0.00000000;
-        A[267] = 0.00000000;
-        A[268] = 0.00000000;
-        A[269] = 0.00000000;
-        A[270] = 0.00000000;
-        A[271] = 0.00000000;
-        A[272] = 0.00000000;
-        A[273] = 0.00000000;
-        A[274] = 0.00000000;
-        A[275] = 0.00000000;
-        A[276] = 0.00000000;
-        A[277] = 0.00000000;
-        A[278] = 0.00000000;
-        A[279] = 0.00000000;
-        A[280] = 0.00000000;
-        A[281] = 0.00000000;
-        A[282] = 0.00000000;
-        A[283] = 0.00000000;
-        A[284] = 0.00000000;
-        A[285] = 0.00000000;
-        A[286] = 0.00000000;
-        A[287] = 0.00000000;
-        A[288] = 0.00000000;
-        A[289] = 0.00000000;
-        A[290] = 0.00000000;
-        A[291] = 0.00000000;
-        A[292] = 0.00000000;
-        A[293] = 0.00000000;
-        A[294] = 0.00000000;
-        A[295] = 0.00000000;
-        A[296] = 0.00000000;
-        A[297] = 0.00000000;
-        A[298] = 0.00000000;
-        A[299] = 0.00000000;
-        A[300] = 0.00000000;
-        A[301] = 0.00000000;
-        A[302] = 0.00000000;
-        A[303] = 0.00000000;
-        A[304] = 0.00000000;
-        A[305] = 0.00000000;
-        A[306] = 0.00000000;
-        A[307] = 0.00000000;
-        A[308] = 0.00000000;
-        A[309] = 0.00000000;
-        A[310] = 0.00000000;
-        A[311] = 0.00000000;
+        A[63] = 0.0024691358*G2_;
+        A[64] = -0.0076719577*G2_;
+        A[65] = 0.013051146*G2_;
+        A[66] = 0.0;
+        A[67] = 0.0;
+        A[68] = 0.0;
+        A[69] = 0.0;
+        A[70] = 0.0;
+        A[71] = 0.0;
+        A[72] = 0.0;
+        A[73] = 0.0;
+        A[74] = 0.0;
+        A[75] = 0.0;
+        A[76] = 0.0;
+        A[77] = 0.0;
+        A[78] = 0.0;
+        A[79] = 0.0;
+        A[80] = 0.0;
+        A[81] = 0.0;
+        A[82] = 0.0;
+        A[83] = 0.0;
+        A[84] = 0.0;
+        A[85] = 0.0;
+        A[86] = 0.0;
+        A[87] = 0.0;
+        A[88] = 0.0;
+        A[89] = 0.0;
+        A[90] = 0.0;
+        A[91] = 0.0;
+        A[92] = 0.0;
+        A[93] = 0.0;
+        A[94] = 0.0;
+        A[95] = 0.0;
+        A[96] = 0.0;
+        A[97] = 0.0;
+        A[98] = 0.0;
+        A[99] = 0.0;
+        A[100] = 0.0;
+        A[101] = 0.0;
+        A[102] = 0.0;
+        A[103] = 0.0;
+        A[104] = 0.0;
+        A[105] = 0.0;
+        A[106] = 0.0;
+        A[107] = 0.0;
+        A[108] = 0.0;
+        A[109] = 0.0;
+        A[110] = 0.0;
+        A[111] = 0.0;
+        A[112] = 0.0;
+        A[113] = 0.0;
+        A[114] = 0.0;
+        A[115] = 0.0;
+        A[116] = 0.0;
+        A[117] = 0.0;
+        A[118] = 0.0;
+        A[119] = 0.0;
+        A[120] = 0.0;
+        A[121] = 0.0;
+        A[122] = 0.0;
+        A[123] = 0.0;
+        A[124] = 0.0;
+        A[125] = 0.0;
+        A[126] = 0.0;
+        A[127] = 0.0;
+        A[128] = 0.0;
+        A[129] = 0.0;
+        A[130] = 0.0;
+        A[131] = 0.0;
+        A[132] = 0.0;
+        A[133] = 0.0;
+        A[134] = 0.0;
+        A[135] = 0.0;
+        A[136] = 0.0;
+        A[137] = 0.0;
+        A[138] = 0.0;
+        A[139] = 0.0;
+        A[140] = 0.0;
+        A[141] = 0.0;
+        A[142] = 0.0;
+        A[143] = 0.0;
+        A[144] = 0.013051146*G3_;
+        A[145] = 0.0;
+        A[146] = 0.0024691358*G3_;
+        A[147] = 0.0;
+        A[148] = 0.0;
+        A[149] = 0.0;
+        A[150] = 0.079012346*G3_;
+        A[151] = -0.016931217*G3_;
+        A[152] = 0.011287478*G3_;
+        A[153] = 0.0;
+        A[154] = 0.0;
+        A[155] = 0.0;
+        A[156] = 0.0;
+        A[157] = 0.013051146*G2_;
+        A[158] = 0.0024691358*G2_;
+        A[159] = 0.079012346*G2_;
+        A[160] = -0.016931217*G2_;
+        A[161] = 0.011287478*G2_;
+        A[162] = 0.0;
+        A[163] = 0.0;
+        A[164] = 0.0;
+        A[165] = 0.0;
+        A[166] = 0.0;
+        A[167] = 0.0;
+        A[168] = -0.0076719577*G3_;
+        A[169] = 0.0;
+        A[170] = -0.0076719577*G3_;
+        A[171] = 0.0;
+        A[172] = 0.0;
+        A[173] = 0.0;
+        A[174] = -0.016931217*G3_;
+        A[175] = 0.082539683*G3_;
+        A[176] = -0.016931217*G3_;
+        A[177] = 0.0;
+        A[178] = 0.0;
+        A[179] = 0.0;
+        A[180] = 0.0;
+        A[181] = -0.0076719577*G2_;
+        A[182] = -0.0076719577*G2_;
+        A[183] = -0.016931217*G2_;
+        A[184] = 0.082539683*G2_;
+        A[185] = -0.016931217*G2_;
+        A[186] = 0.0;
+        A[187] = 0.0;
+        A[188] = 0.0;
+        A[189] = 0.0;
+        A[190] = 0.0;
+        A[191] = 0.0;
+        A[192] = 0.0024691358*G3_;
+        A[193] = 0.0;
+        A[194] = 0.013051146*G3_;
+        A[195] = 0.0;
+        A[196] = 0.0;
+        A[197] = 0.0;
+        A[198] = 0.011287478*G3_;
+        A[199] = -0.016931217*G3_;
+        A[200] = 0.079012346*G3_;
+        A[201] = 0.0;
+        A[202] = 0.0;
+        A[203] = 0.0;
+        A[204] = 0.0;
+        A[205] = 0.0024691358*G2_;
+        A[206] = 0.013051146*G2_;
+        A[207] = 0.011287478*G2_;
+        A[208] = -0.016931217*G2_;
+        A[209] = 0.079012346*G2_;
+        A[210] = 0.0;
+        A[211] = 0.0;
+        A[212] = 0.0;
+        A[213] = 0.0;
+        A[214] = 0.0;
+        A[215] = 0.0;
+        A[216] = 0.0;
+        A[217] = 0.0;
+        A[218] = 0.0;
+        A[219] = 0.0;
+        A[220] = 0.0;
+        A[221] = 0.0;
+        A[222] = 0.0;
+        A[223] = 0.0;
+        A[224] = 0.0;
+        A[225] = 0.0;
+        A[226] = 0.0;
+        A[227] = 0.0;
+        A[228] = 0.0;
+        A[229] = 0.0;
+        A[230] = 0.0;
+        A[231] = 0.0;
+        A[232] = 0.0;
+        A[233] = 0.0;
+        A[234] = 0.0;
+        A[235] = 0.0;
+        A[236] = 0.0;
+        A[237] = 0.0;
+        A[238] = 0.0;
+        A[239] = 0.0;
+        A[240] = 0.0;
+        A[241] = 0.0;
+        A[242] = 0.0;
+        A[243] = 0.0;
+        A[244] = 0.0;
+        A[245] = 0.0;
+        A[246] = 0.0;
+        A[247] = 0.0;
+        A[248] = 0.0;
+        A[249] = 0.0;
+        A[250] = 0.0;
+        A[251] = 0.0;
+        A[252] = 0.0;
+        A[253] = 0.0;
+        A[254] = 0.0;
+        A[255] = 0.0;
+        A[256] = 0.0;
+        A[257] = 0.0;
+        A[258] = 0.0;
+        A[259] = 0.0;
+        A[260] = 0.0;
+        A[261] = 0.0;
+        A[262] = 0.0;
+        A[263] = 0.0;
+        A[264] = 0.0;
+        A[265] = 0.0;
+        A[266] = 0.0;
+        A[267] = 0.0;
+        A[268] = 0.0;
+        A[269] = 0.0;
+        A[270] = 0.0;
+        A[271] = 0.0;
+        A[272] = 0.0;
+        A[273] = 0.0;
+        A[274] = 0.0;
+        A[275] = 0.0;
+        A[276] = 0.0;
+        A[277] = 0.0;
+        A[278] = 0.0;
+        A[279] = 0.0;
+        A[280] = 0.0;
+        A[281] = 0.0;
+        A[282] = 0.0;
+        A[283] = 0.0;
+        A[284] = 0.0;
+        A[285] = 0.0;
+        A[286] = 0.0;
+        A[287] = 0.0;
+        A[288] = 0.0;
+        A[289] = 0.0;
+        A[290] = 0.0;
+        A[291] = 0.0;
+        A[292] = 0.0;
+        A[293] = 0.0;
+        A[294] = 0.0;
+        A[295] = 0.0;
+        A[296] = 0.0;
+        A[297] = 0.0;
+        A[298] = 0.0;
+        A[299] = 0.0;
+        A[300] = 0.0;
+        A[301] = 0.0;
+        A[302] = 0.0;
+        A[303] = 0.0;
+        A[304] = 0.0;
+        A[305] = 0.0;
+        A[306] = 0.0;
+        A[307] = 0.0;
+        A[308] = 0.0;
+        A[309] = 0.0;
+        A[310] = 0.0;
+        A[311] = 0.0;
         A[312] = 0.01287478*G1_;
-        A[313] = 0.00000000;
-        A[314] = -0.00127866*G1_;
-        A[315] = 0.00000000;
-        A[316] = 0.00000000;
-        A[317] = 0.00000000;
-        A[318] = 0.01305115*G1_;
-        A[319] = -0.00767196*G1_;
-        A[320] = 0.00246914*G1_;
-        A[321] = 0.00000000;
-        A[322] = 0.00000000;
-        A[323] = 0.00000000;
-        A[324] = 0.00000000;
+        A[313] = 0.0;
+        A[314] = -0.0012786596*G1_;
+        A[315] = 0.0;
+        A[316] = 0.0;
+        A[317] = 0.0;
+        A[318] = 0.013051146*G1_;
+        A[319] = -0.0076719577*G1_;
+        A[320] = 0.0024691358*G1_;
+        A[321] = 0.0;
+        A[322] = 0.0;
+        A[323] = 0.0;
+        A[324] = 0.0;
         A[325] = 0.01287478*G0_;
-        A[326] = -0.00127866*G0_;
-        A[327] = 0.01305115*G0_;
-        A[328] = -0.00767196*G0_;
-        A[329] = 0.00246914*G0_;
-        A[330] = 0.00000000;
-        A[331] = 0.00000000;
-        A[332] = 0.00000000;
-        A[333] = 0.00000000;
-        A[334] = 0.00000000;
-        A[335] = 0.00000000;
-        A[336] = -0.00127866*G1_;
-        A[337] = 0.00000000;
+        A[326] = -0.0012786596*G0_;
+        A[327] = 0.013051146*G0_;
+        A[328] = -0.0076719577*G0_;
+        A[329] = 0.0024691358*G0_;
+        A[330] = 0.0;
+        A[331] = 0.0;
+        A[332] = 0.0;
+        A[333] = 0.0;
+        A[334] = 0.0;
+        A[335] = 0.0;
+        A[336] = -0.0012786596*G1_;
+        A[337] = 0.0;
         A[338] = 0.01287478*G1_;
-        A[339] = 0.00000000;
-        A[340] = 0.00000000;
-        A[341] = 0.00000000;
-        A[342] = 0.00246914*G1_;
-        A[343] = -0.00767196*G1_;
-        A[344] = 0.01305115*G1_;
-        A[345] = 0.00000000;
-        A[346] = 0.00000000;
-        A[347] = 0.00000000;
-        A[348] = 0.00000000;
-        A[349] = -0.00127866*G0_;
+        A[339] = 0.0;
+        A[340] = 0.0;
+        A[341] = 0.0;
+        A[342] = 0.0024691358*G1_;
+        A[343] = -0.0076719577*G1_;
+        A[344] = 0.013051146*G1_;
+        A[345] = 0.0;
+        A[346] = 0.0;
+        A[347] = 0.0;
+        A[348] = 0.0;
+        A[349] = -0.0012786596*G0_;
         A[350] = 0.01287478*G0_;
-        A[351] = 0.00246914*G0_;
-        A[352] = -0.00767196*G0_;
-        A[353] = 0.01305115*G0_;
-        A[354] = 0.00000000;
-        A[355] = 0.00000000;
-        A[356] = 0.00000000;
-        A[357] = 0.00000000;
-        A[358] = 0.00000000;
-        A[359] = 0.00000000;
-        A[360] = 0.01305115*G1_;
-        A[361] = 0.00000000;
-        A[362] = 0.00246914*G1_;
-        A[363] = 0.00000000;
-        A[364] = 0.00000000;
-        A[365] = 0.00000000;
-        A[366] = 0.07901235*G1_;
-        A[367] = -0.01693122*G1_;
-        A[368] = 0.01128748*G1_;
-        A[369] = 0.00000000;
-        A[370] = 0.00000000;
-        A[371] = 0.00000000;
-        A[372] = 0.00000000;
-        A[373] = 0.01305115*G0_;
-        A[374] = 0.00246914*G0_;
-        A[375] = 0.07901235*G0_;
-        A[376] = -0.01693122*G0_;
-        A[377] = 0.01128748*G0_;
-        A[378] = 0.00000000;
-        A[379] = 0.00000000;
-        A[380] = 0.00000000;
-        A[381] = 0.00000000;
-        A[382] = 0.00000000;
-        A[383] = 0.00000000;
-        A[384] = -0.00767196*G1_;
-        A[385] = 0.00000000;
-        A[386] = -0.00767196*G1_;
-        A[387] = 0.00000000;
-        A[388] = 0.00000000;
-        A[389] = 0.00000000;
-        A[390] = -0.01693122*G1_;
-        A[391] = 0.08253968*G1_;
-        A[392] = -0.01693122*G1_;
-        A[393] = 0.00000000;
-        A[394] = 0.00000000;
-        A[395] = 0.00000000;
-        A[396] = 0.00000000;
-        A[397] = -0.00767196*G0_;
-        A[398] = -0.00767196*G0_;
-        A[399] = -0.01693122*G0_;
-        A[400] = 0.08253968*G0_;
-        A[401] = -0.01693122*G0_;
-        A[402] = 0.00000000;
-        A[403] = 0.00000000;
-        A[404] = 0.00000000;
-        A[405] = 0.00000000;
-        A[406] = 0.00000000;
-        A[407] = 0.00000000;
-        A[408] = 0.00246914*G1_;
-        A[409] = 0.00000000;
-        A[410] = 0.01305115*G1_;
-        A[411] = 0.00000000;
-        A[412] = 0.00000000;
-        A[413] = 0.00000000;
-        A[414] = 0.01128748*G1_;
-        A[415] = -0.01693122*G1_;
-        A[416] = 0.07901235*G1_;
-        A[417] = 0.00000000;
-        A[418] = 0.00000000;
-        A[419] = 0.00000000;
-        A[420] = 0.00000000;
-        A[421] = 0.00246914*G0_;
-        A[422] = 0.01305115*G0_;
-        A[423] = 0.01128748*G0_;
-        A[424] = -0.01693122*G0_;
-        A[425] = 0.07901235*G0_;
-        A[426] = 0.00000000;
-        A[427] = 0.00000000;
-        A[428] = 0.00000000;
-        A[429] = 0.00000000;
-        A[430] = 0.00000000;
-        A[431] = 0.00000000;
-        A[432] = 0.00000000;
-        A[433] = 0.00000000;
-        A[434] = 0.00000000;
-        A[435] = 0.00000000;
-        A[436] = 0.00000000;
-        A[437] = 0.00000000;
-        A[438] = 0.00000000;
-        A[439] = 0.00000000;
-        A[440] = 0.00000000;
-        A[441] = 0.00000000;
-        A[442] = 0.00000000;
-        A[443] = 0.00000000;
-        A[444] = 0.00000000;
-        A[445] = 0.00000000;
-        A[446] = 0.00000000;
-        A[447] = 0.00000000;
-        A[448] = 0.00000000;
-        A[449] = 0.00000000;
-        A[450] = 0.00000000;
-        A[451] = 0.00000000;
-        A[452] = 0.00000000;
-        A[453] = 0.00000000;
-        A[454] = 0.00000000;
-        A[455] = 0.00000000;
-        A[456] = 0.00000000;
-        A[457] = 0.00000000;
-        A[458] = 0.00000000;
-        A[459] = 0.00000000;
-        A[460] = 0.00000000;
-        A[461] = 0.00000000;
-        A[462] = 0.00000000;
-        A[463] = 0.00000000;
-        A[464] = 0.00000000;
-        A[465] = 0.00000000;
-        A[466] = 0.00000000;
-        A[467] = 0.00000000;
-        A[468] = 0.00000000;
-        A[469] = 0.00000000;
-        A[470] = 0.00000000;
-        A[471] = 0.00000000;
-        A[472] = 0.00000000;
-        A[473] = 0.00000000;
-        A[474] = 0.00000000;
-        A[475] = 0.00000000;
-        A[476] = 0.00000000;
-        A[477] = 0.00000000;
-        A[478] = 0.00000000;
-        A[479] = 0.00000000;
-        A[480] = 0.00000000;
-        A[481] = 0.00000000;
-        A[482] = 0.00000000;
-        A[483] = 0.00000000;
-        A[484] = 0.00000000;
-        A[485] = 0.00000000;
-        A[486] = 0.00000000;
-        A[487] = 0.00000000;
-        A[488] = 0.00000000;
-        A[489] = 0.00000000;
-        A[490] = 0.00000000;
-        A[491] = 0.00000000;
-        A[492] = 0.00000000;
-        A[493] = 0.00000000;
-        A[494] = 0.00000000;
-        A[495] = 0.00000000;
-        A[496] = 0.00000000;
-        A[497] = 0.00000000;
-        A[498] = 0.00000000;
-        A[499] = 0.00000000;
-        A[500] = 0.00000000;
-        A[501] = 0.00000000;
-        A[502] = 0.00000000;
-        A[503] = 0.00000000;
-        A[504] = 0.00000000;
-        A[505] = 0.00000000;
-        A[506] = 0.00000000;
-        A[507] = 0.00000000;
-        A[508] = 0.00000000;
-        A[509] = 0.00000000;
-        A[510] = 0.00000000;
-        A[511] = 0.00000000;
-        A[512] = 0.00000000;
-        A[513] = 0.00000000;
-        A[514] = 0.00000000;
-        A[515] = 0.00000000;
-        A[516] = 0.00000000;
-        A[517] = 0.00000000;
-        A[518] = 0.00000000;
-        A[519] = 0.00000000;
-        A[520] = 0.00000000;
-        A[521] = 0.00000000;
-        A[522] = 0.00000000;
-        A[523] = 0.00000000;
-        A[524] = 0.00000000;
-        A[525] = 0.00000000;
-        A[526] = 0.00000000;
-        A[527] = 0.00000000;
-        A[528] = 0.00000000;
-        A[529] = 0.00000000;
-        A[530] = 0.00000000;
-        A[531] = 0.00000000;
-        A[532] = 0.00000000;
-        A[533] = 0.00000000;
-        A[534] = 0.00000000;
-        A[535] = 0.00000000;
-        A[536] = 0.00000000;
-        A[537] = 0.00000000;
-        A[538] = 0.00000000;
-        A[539] = 0.00000000;
-        A[540] = 0.00000000;
-        A[541] = 0.00000000;
-        A[542] = 0.00000000;
-        A[543] = 0.00000000;
-        A[544] = 0.00000000;
-        A[545] = 0.00000000;
-        A[546] = 0.00000000;
-        A[547] = 0.00000000;
-        A[548] = 0.00000000;
-        A[549] = 0.00000000;
-        A[550] = 0.00000000;
-        A[551] = 0.00000000;
-        A[552] = 0.00000000;
-        A[553] = 0.00000000;
-        A[554] = 0.00000000;
-        A[555] = 0.00000000;
-        A[556] = 0.00000000;
-        A[557] = 0.00000000;
-        A[558] = 0.00000000;
-        A[559] = 0.00000000;
-        A[560] = 0.00000000;
-        A[561] = 0.00000000;
-        A[562] = 0.00000000;
-        A[563] = 0.00000000;
-        A[564] = 0.00000000;
-        A[565] = 0.00000000;
-        A[566] = 0.00000000;
-        A[567] = 0.00000000;
-        A[568] = 0.00000000;
-        A[569] = 0.00000000;
-        A[570] = 0.00000000;
-        A[571] = 0.00000000;
-        A[572] = 0.00000000;
-        A[573] = 0.00000000;
-        A[574] = 0.00000000;
-        A[575] = 0.00000000;
+        A[351] = 0.0024691358*G0_;
+        A[352] = -0.0076719577*G0_;
+        A[353] = 0.013051146*G0_;
+        A[354] = 0.0;
+        A[355] = 0.0;
+        A[356] = 0.0;
+        A[357] = 0.0;
+        A[358] = 0.0;
+        A[359] = 0.0;
+        A[360] = 0.013051146*G1_;
+        A[361] = 0.0;
+        A[362] = 0.0024691358*G1_;
+        A[363] = 0.0;
+        A[364] = 0.0;
+        A[365] = 0.0;
+        A[366] = 0.079012346*G1_;
+        A[367] = -0.016931217*G1_;
+        A[368] = 0.011287478*G1_;
+        A[369] = 0.0;
+        A[370] = 0.0;
+        A[371] = 0.0;
+        A[372] = 0.0;
+        A[373] = 0.013051146*G0_;
+        A[374] = 0.0024691358*G0_;
+        A[375] = 0.079012346*G0_;
+        A[376] = -0.016931217*G0_;
+        A[377] = 0.011287478*G0_;
+        A[378] = 0.0;
+        A[379] = 0.0;
+        A[380] = 0.0;
+        A[381] = 0.0;
+        A[382] = 0.0;
+        A[383] = 0.0;
+        A[384] = -0.0076719577*G1_;
+        A[385] = 0.0;
+        A[386] = -0.0076719577*G1_;
+        A[387] = 0.0;
+        A[388] = 0.0;
+        A[389] = 0.0;
+        A[390] = -0.016931217*G1_;
+        A[391] = 0.082539683*G1_;
+        A[392] = -0.016931217*G1_;
+        A[393] = 0.0;
+        A[394] = 0.0;
+        A[395] = 0.0;
+        A[396] = 0.0;
+        A[397] = -0.0076719577*G0_;
+        A[398] = -0.0076719577*G0_;
+        A[399] = -0.016931217*G0_;
+        A[400] = 0.082539683*G0_;
+        A[401] = -0.016931217*G0_;
+        A[402] = 0.0;
+        A[403] = 0.0;
+        A[404] = 0.0;
+        A[405] = 0.0;
+        A[406] = 0.0;
+        A[407] = 0.0;
+        A[408] = 0.0024691358*G1_;
+        A[409] = 0.0;
+        A[410] = 0.013051146*G1_;
+        A[411] = 0.0;
+        A[412] = 0.0;
+        A[413] = 0.0;
+        A[414] = 0.011287478*G1_;
+        A[415] = -0.016931217*G1_;
+        A[416] = 0.079012346*G1_;
+        A[417] = 0.0;
+        A[418] = 0.0;
+        A[419] = 0.0;
+        A[420] = 0.0;
+        A[421] = 0.0024691358*G0_;
+        A[422] = 0.013051146*G0_;
+        A[423] = 0.011287478*G0_;
+        A[424] = -0.016931217*G0_;
+        A[425] = 0.079012346*G0_;
+        A[426] = 0.0;
+        A[427] = 0.0;
+        A[428] = 0.0;
+        A[429] = 0.0;
+        A[430] = 0.0;
+        A[431] = 0.0;
+        A[432] = 0.0;
+        A[433] = 0.0;
+        A[434] = 0.0;
+        A[435] = 0.0;
+        A[436] = 0.0;
+        A[437] = 0.0;
+        A[438] = 0.0;
+        A[439] = 0.0;
+        A[440] = 0.0;
+        A[441] = 0.0;
+        A[442] = 0.0;
+        A[443] = 0.0;
+        A[444] = 0.0;
+        A[445] = 0.0;
+        A[446] = 0.0;
+        A[447] = 0.0;
+        A[448] = 0.0;
+        A[449] = 0.0;
+        A[450] = 0.0;
+        A[451] = 0.0;
+        A[452] = 0.0;
+        A[453] = 0.0;
+        A[454] = 0.0;
+        A[455] = 0.0;
+        A[456] = 0.0;
+        A[457] = 0.0;
+        A[458] = 0.0;
+        A[459] = 0.0;
+        A[460] = 0.0;
+        A[461] = 0.0;
+        A[462] = 0.0;
+        A[463] = 0.0;
+        A[464] = 0.0;
+        A[465] = 0.0;
+        A[466] = 0.0;
+        A[467] = 0.0;
+        A[468] = 0.0;
+        A[469] = 0.0;
+        A[470] = 0.0;
+        A[471] = 0.0;
+        A[472] = 0.0;
+        A[473] = 0.0;
+        A[474] = 0.0;
+        A[475] = 0.0;
+        A[476] = 0.0;
+        A[477] = 0.0;
+        A[478] = 0.0;
+        A[479] = 0.0;
+        A[480] = 0.0;
+        A[481] = 0.0;
+        A[482] = 0.0;
+        A[483] = 0.0;
+        A[484] = 0.0;
+        A[485] = 0.0;
+        A[486] = 0.0;
+        A[487] = 0.0;
+        A[488] = 0.0;
+        A[489] = 0.0;
+        A[490] = 0.0;
+        A[491] = 0.0;
+        A[492] = 0.0;
+        A[493] = 0.0;
+        A[494] = 0.0;
+        A[495] = 0.0;
+        A[496] = 0.0;
+        A[497] = 0.0;
+        A[498] = 0.0;
+        A[499] = 0.0;
+        A[500] = 0.0;
+        A[501] = 0.0;
+        A[502] = 0.0;
+        A[503] = 0.0;
+        A[504] = 0.0;
+        A[505] = 0.0;
+        A[506] = 0.0;
+        A[507] = 0.0;
+        A[508] = 0.0;
+        A[509] = 0.0;
+        A[510] = 0.0;
+        A[511] = 0.0;
+        A[512] = 0.0;
+        A[513] = 0.0;
+        A[514] = 0.0;
+        A[515] = 0.0;
+        A[516] = 0.0;
+        A[517] = 0.0;
+        A[518] = 0.0;
+        A[519] = 0.0;
+        A[520] = 0.0;
+        A[521] = 0.0;
+        A[522] = 0.0;
+        A[523] = 0.0;
+        A[524] = 0.0;
+        A[525] = 0.0;
+        A[526] = 0.0;
+        A[527] = 0.0;
+        A[528] = 0.0;
+        A[529] = 0.0;
+        A[530] = 0.0;
+        A[531] = 0.0;
+        A[532] = 0.0;
+        A[533] = 0.0;
+        A[534] = 0.0;
+        A[535] = 0.0;
+        A[536] = 0.0;
+        A[537] = 0.0;
+        A[538] = 0.0;
+        A[539] = 0.0;
+        A[540] = 0.0;
+        A[541] = 0.0;
+        A[542] = 0.0;
+        A[543] = 0.0;
+        A[544] = 0.0;
+        A[545] = 0.0;
+        A[546] = 0.0;
+        A[547] = 0.0;
+        A[548] = 0.0;
+        A[549] = 0.0;
+        A[550] = 0.0;
+        A[551] = 0.0;
+        A[552] = 0.0;
+        A[553] = 0.0;
+        A[554] = 0.0;
+        A[555] = 0.0;
+        A[556] = 0.0;
+        A[557] = 0.0;
+        A[558] = 0.0;
+        A[559] = 0.0;
+        A[560] = 0.0;
+        A[561] = 0.0;
+        A[562] = 0.0;
+        A[563] = 0.0;
+        A[564] = 0.0;
+        A[565] = 0.0;
+        A[566] = 0.0;
+        A[567] = 0.0;
+        A[568] = 0.0;
+        A[569] = 0.0;
+        A[570] = 0.0;
+        A[571] = 0.0;
+        A[572] = 0.0;
+        A[573] = 0.0;
+        A[574] = 0.0;
+        A[575] = 0.0;
           break;
         }
       case 1:
         {
           A[0] = 0.01287478*G3_;
-        A[1] = 0.00000000;
-        A[2] = -0.00127866*G3_;
-        A[3] = 0.00000000;
-        A[4] = 0.00000000;
-        A[5] = 0.00000000;
-        A[6] = 0.01305115*G3_;
-        A[7] = -0.00767196*G3_;
-        A[8] = 0.00246914*G3_;
-        A[9] = 0.00000000;
-        A[10] = 0.00000000;
-        A[11] = 0.00000000;
+        A[1] = 0.0;
+        A[2] = -0.0012786596*G3_;
+        A[3] = 0.0;
+        A[4] = 0.0;
+        A[5] = 0.0;
+        A[6] = 0.013051146*G3_;
+        A[7] = -0.0076719577*G3_;
+        A[8] = 0.0024691358*G3_;
+        A[9] = 0.0;
+        A[10] = 0.0;
+        A[11] = 0.0;
         A[12] = 0.01287478*G2_;
-        A[13] = 0.00000000;
-        A[14] = -0.00127866*G2_;
-        A[15] = 0.00000000;
-        A[16] = 0.00000000;
-        A[17] = 0.00000000;
-        A[18] = 0.01305115*G2_;
-        A[19] = -0.00767196*G2_;
-        A[20] = 0.00246914*G2_;
-        A[21] = 0.00000000;
-        A[22] = 0.00000000;
-        A[23] = 0.00000000;
-        A[24] = 0.00000000;
-        A[25] = 0.00000000;
-        A[26] = 0.00000000;
-        A[27] = 0.00000000;
-        A[28] = 0.00000000;
-        A[29] = 0.00000000;
-        A[30] = 0.00000000;
-        A[31] = 0.00000000;
-        A[32] = 0.00000000;
-        A[33] = 0.00000000;
-        A[34] = 0.00000000;
-        A[35] = 0.00000000;
-        A[36] = 0.00000000;
-        A[37] = 0.00000000;
-        A[38] = 0.00000000;
-        A[39] = 0.00000000;
-        A[40] = 0.00000000;
-        A[41] = 0.00000000;
-        A[42] = 0.00000000;
-        A[43] = 0.00000000;
-        A[44] = 0.00000000;
-        A[45] = 0.00000000;
-        A[46] = 0.00000000;
-        A[47] = 0.00000000;
-        A[48] = -0.00127866*G3_;
-        A[49] = 0.00000000;
+        A[13] = 0.0;
+        A[14] = -0.0012786596*G2_;
+        A[15] = 0.0;
+        A[16] = 0.0;
+        A[17] = 0.0;
+        A[18] = 0.013051146*G2_;
+        A[19] = -0.0076719577*G2_;
+        A[20] = 0.0024691358*G2_;
+        A[21] = 0.0;
+        A[22] = 0.0;
+        A[23] = 0.0;
+        A[24] = 0.0;
+        A[25] = 0.0;
+        A[26] = 0.0;
+        A[27] = 0.0;
+        A[28] = 0.0;
+        A[29] = 0.0;
+        A[30] = 0.0;
+        A[31] = 0.0;
+        A[32] = 0.0;
+        A[33] = 0.0;
+        A[34] = 0.0;
+        A[35] = 0.0;
+        A[36] = 0.0;
+        A[37] = 0.0;
+        A[38] = 0.0;
+        A[39] = 0.0;
+        A[40] = 0.0;
+        A[41] = 0.0;
+        A[42] = 0.0;
+        A[43] = 0.0;
+        A[44] = 0.0;
+        A[45] = 0.0;
+        A[46] = 0.0;
+        A[47] = 0.0;
+        A[48] = -0.0012786596*G3_;
+        A[49] = 0.0;
         A[50] = 0.01287478*G3_;
-        A[51] = 0.00000000;
-        A[52] = 0.00000000;
-        A[53] = 0.00000000;
-        A[54] = 0.00246914*G3_;
-        A[55] = -0.00767196*G3_;
-        A[56] = 0.01305115*G3_;
-        A[57] = 0.00000000;
-        A[58] = 0.00000000;
-        A[59] = 0.00000000;
-        A[60] = -0.00127866*G2_;
-        A[61] = 0.00000000;
+        A[51] = 0.0;
+        A[52] = 0.0;
+        A[53] = 0.0;
+        A[54] = 0.0024691358*G3_;
+        A[55] = -0.0076719577*G3_;
+        A[56] = 0.013051146*G3_;
+        A[57] = 0.0;
+        A[58] = 0.0;
+        A[59] = 0.0;
+        A[60] = -0.0012786596*G2_;
+        A[61] = 0.0;
         A[62] = 0.01287478*G2_;
-        A[63] = 0.00000000;
-        A[64] = 0.00000000;
-        A[65] = 0.00000000;
-        A[66] = 0.00246914*G2_;
-        A[67] = -0.00767196*G2_;
-        A[68] = 0.01305115*G2_;
-        A[69] = 0.00000000;
-        A[70] = 0.00000000;
-        A[71] = 0.00000000;
-        A[72] = 0.00000000;
-        A[73] = 0.00000000;
-        A[74] = 0.00000000;
-        A[75] = 0.00000000;
-        A[76] = 0.00000000;
-        A[77] = 0.00000000;
-        A[78] = 0.00000000;
-        A[79] = 0.00000000;
-        A[80] = 0.00000000;
-        A[81] = 0.00000000;
-        A[82] = 0.00000000;
-        A[83] = 0.00000000;
-        A[84] = 0.00000000;
-        A[85] = 0.00000000;
-        A[86] = 0.00000000;
-        A[87] = 0.00000000;
-        A[88] = 0.00000000;
-        A[89] = 0.00000000;
-        A[90] = 0.00000000;
-        A[91] = 0.00000000;
-        A[92] = 0.00000000;
-        A[93] = 0.00000000;
-        A[94] = 0.00000000;
-        A[95] = 0.00000000;
-        A[96] = 0.00000000;
-        A[97] = 0.00000000;
-        A[98] = 0.00000000;
-        A[99] = 0.00000000;
-        A[100] = 0.00000000;
-        A[101] = 0.00000000;
-        A[102] = 0.00000000;
-        A[103] = 0.00000000;
-        A[104] = 0.00000000;
-        A[105] = 0.00000000;
-        A[106] = 0.00000000;
-        A[107] = 0.00000000;
-        A[108] = 0.00000000;
-        A[109] = 0.00000000;
-        A[110] = 0.00000000;
-        A[111] = 0.00000000;
-        A[112] = 0.00000000;
-        A[113] = 0.00000000;
-        A[114] = 0.00000000;
-        A[115] = 0.00000000;
-        A[116] = 0.00000000;
-        A[117] = 0.00000000;
-        A[118] = 0.00000000;
-        A[119] = 0.00000000;
-        A[120] = 0.00000000;
-        A[121] = 0.00000000;
-        A[122] = 0.00000000;
-        A[123] = 0.00000000;
-        A[124] = 0.00000000;
-        A[125] = 0.00000000;
-        A[126] = 0.00000000;
-        A[127] = 0.00000000;
-        A[128] = 0.00000000;
-        A[129] = 0.00000000;
-        A[130] = 0.00000000;
-        A[131] = 0.00000000;
-        A[132] = 0.00000000;
-        A[133] = 0.00000000;
-        A[134] = 0.00000000;
-        A[135] = 0.00000000;
-        A[136] = 0.00000000;
-        A[137] = 0.00000000;
-        A[138] = 0.00000000;
-        A[139] = 0.00000000;
-        A[140] = 0.00000000;
-        A[141] = 0.00000000;
-        A[142] = 0.00000000;
-        A[143] = 0.00000000;
-        A[144] = 0.01305115*G3_;
-        A[145] = 0.00000000;
-        A[146] = 0.00246914*G3_;
-        A[147] = 0.00000000;
-        A[148] = 0.00000000;
-        A[149] = 0.00000000;
-        A[150] = 0.07901235*G3_;
-        A[151] = -0.01693122*G3_;
-        A[152] = 0.01128748*G3_;
-        A[153] = 0.00000000;
-        A[154] = 0.00000000;
-        A[155] = 0.00000000;
-        A[156] = 0.01305115*G2_;
-        A[157] = 0.00000000;
-        A[158] = 0.00246914*G2_;
-        A[159] = 0.00000000;
-        A[160] = 0.00000000;
-        A[161] = 0.00000000;
-        A[162] = 0.07901235*G2_;
-        A[163] = -0.01693122*G2_;
-        A[164] = 0.01128748*G2_;
-        A[165] = 0.00000000;
-        A[166] = 0.00000000;
-        A[167] = 0.00000000;
-        A[168] = -0.00767196*G3_;
-        A[169] = 0.00000000;
-        A[170] = -0.00767196*G3_;
-        A[171] = 0.00000000;
-        A[172] = 0.00000000;
-        A[173] = 0.00000000;
-        A[174] = -0.01693122*G3_;
-        A[175] = 0.08253968*G3_;
-        A[176] = -0.01693122*G3_;
-        A[177] = 0.00000000;
-        A[178] = 0.00000000;
-        A[179] = 0.00000000;
-        A[180] = -0.00767196*G2_;
-        A[181] = 0.00000000;
-        A[182] = -0.00767196*G2_;
-        A[183] = 0.00000000;
-        A[184] = 0.00000000;
-        A[185] = 0.00000000;
-        A[186] = -0.01693122*G2_;
-        A[187] = 0.08253968*G2_;
-        A[188] = -0.01693122*G2_;
-        A[189] = 0.00000000;
-        A[190] = 0.00000000;
-        A[191] = 0.00000000;
-        A[192] = 0.00246914*G3_;
-        A[193] = 0.00000000;
-        A[194] = 0.01305115*G3_;
-        A[195] = 0.00000000;
-        A[196] = 0.00000000;
-        A[197] = 0.00000000;
-        A[198] = 0.01128748*G3_;
-        A[199] = -0.01693122*G3_;
-        A[200] = 0.07901235*G3_;
-        A[201] = 0.00000000;
-        A[202] = 0.00000000;
-        A[203] = 0.00000000;
-        A[204] = 0.00246914*G2_;
-        A[205] = 0.00000000;
-        A[206] = 0.01305115*G2_;
-        A[207] = 0.00000000;
-        A[208] = 0.00000000;
-        A[209] = 0.00000000;
-        A[210] = 0.01128748*G2_;
-        A[211] = -0.01693122*G2_;
-        A[212] = 0.07901235*G2_;
-        A[213] = 0.00000000;
-        A[214] = 0.00000000;
-        A[215] = 0.00000000;
-        A[216] = 0.00000000;
-        A[217] = 0.00000000;
-        A[218] = 0.00000000;
-        A[219] = 0.00000000;
-        A[220] = 0.00000000;
-        A[221] = 0.00000000;
-        A[222] = 0.00000000;
-        A[223] = 0.00000000;
-        A[224] = 0.00000000;
-        A[225] = 0.00000000;
-        A[226] = 0.00000000;
-        A[227] = 0.00000000;
-        A[228] = 0.00000000;
-        A[229] = 0.00000000;
-        A[230] = 0.00000000;
-        A[231] = 0.00000000;
-        A[232] = 0.00000000;
-        A[233] = 0.00000000;
-        A[234] = 0.00000000;
-        A[235] = 0.00000000;
-        A[236] = 0.00000000;
-        A[237] = 0.00000000;
-        A[238] = 0.00000000;
-        A[239] = 0.00000000;
-        A[240] = 0.00000000;
-        A[241] = 0.00000000;
-        A[242] = 0.00000000;
-        A[243] = 0.00000000;
-        A[244] = 0.00000000;
-        A[245] = 0.00000000;
-        A[246] = 0.00000000;
-        A[247] = 0.00000000;
-        A[248] = 0.00000000;
-        A[249] = 0.00000000;
-        A[250] = 0.00000000;
-        A[251] = 0.00000000;
-        A[252] = 0.00000000;
-        A[253] = 0.00000000;
-        A[254] = 0.00000000;
-        A[255] = 0.00000000;
-        A[256] = 0.00000000;
-        A[257] = 0.00000000;
-        A[258] = 0.00000000;
-        A[259] = 0.00000000;
-        A[260] = 0.00000000;
-        A[261] = 0.00000000;
-        A[262] = 0.00000000;
-        A[263] = 0.00000000;
-        A[264] = 0.00000000;
-        A[265] = 0.00000000;
-        A[266] = 0.00000000;
-        A[267] = 0.00000000;
-        A[268] = 0.00000000;
-        A[269] = 0.00000000;
-        A[270] = 0.00000000;
-        A[271] = 0.00000000;
-        A[272] = 0.00000000;
-        A[273] = 0.00000000;
-        A[274] = 0.00000000;
-        A[275] = 0.00000000;
-        A[276] = 0.00000000;
-        A[277] = 0.00000000;
-        A[278] = 0.00000000;
-        A[279] = 0.00000000;
-        A[280] = 0.00000000;
-        A[281] = 0.00000000;
-        A[282] = 0.00000000;
-        A[283] = 0.00000000;
-        A[284] = 0.00000000;
-        A[285] = 0.00000000;
-        A[286] = 0.00000000;
-        A[287] = 0.00000000;
+        A[63] = 0.0;
+        A[64] = 0.0;
+        A[65] = 0.0;
+        A[66] = 0.0024691358*G2_;
+        A[67] = -0.0076719577*G2_;
+        A[68] = 0.013051146*G2_;
+        A[69] = 0.0;
+        A[70] = 0.0;
+        A[71] = 0.0;
+        A[72] = 0.0;
+        A[73] = 0.0;
+        A[74] = 0.0;
+        A[75] = 0.0;
+        A[76] = 0.0;
+        A[77] = 0.0;
+        A[78] = 0.0;
+        A[79] = 0.0;
+        A[80] = 0.0;
+        A[81] = 0.0;
+        A[82] = 0.0;
+        A[83] = 0.0;
+        A[84] = 0.0;
+        A[85] = 0.0;
+        A[86] = 0.0;
+        A[87] = 0.0;
+        A[88] = 0.0;
+        A[89] = 0.0;
+        A[90] = 0.0;
+        A[91] = 0.0;
+        A[92] = 0.0;
+        A[93] = 0.0;
+        A[94] = 0.0;
+        A[95] = 0.0;
+        A[96] = 0.0;
+        A[97] = 0.0;
+        A[98] = 0.0;
+        A[99] = 0.0;
+        A[100] = 0.0;
+        A[101] = 0.0;
+        A[102] = 0.0;
+        A[103] = 0.0;
+        A[104] = 0.0;
+        A[105] = 0.0;
+        A[106] = 0.0;
+        A[107] = 0.0;
+        A[108] = 0.0;
+        A[109] = 0.0;
+        A[110] = 0.0;
+        A[111] = 0.0;
+        A[112] = 0.0;
+        A[113] = 0.0;
+        A[114] = 0.0;
+        A[115] = 0.0;
+        A[116] = 0.0;
+        A[117] = 0.0;
+        A[118] = 0.0;
+        A[119] = 0.0;
+        A[120] = 0.0;
+        A[121] = 0.0;
+        A[122] = 0.0;
+        A[123] = 0.0;
+        A[124] = 0.0;
+        A[125] = 0.0;
+        A[126] = 0.0;
+        A[127] = 0.0;
+        A[128] = 0.0;
+        A[129] = 0.0;
+        A[130] = 0.0;
+        A[131] = 0.0;
+        A[132] = 0.0;
+        A[133] = 0.0;
+        A[134] = 0.0;
+        A[135] = 0.0;
+        A[136] = 0.0;
+        A[137] = 0.0;
+        A[138] = 0.0;
+        A[139] = 0.0;
+        A[140] = 0.0;
+        A[141] = 0.0;
+        A[142] = 0.0;
+        A[143] = 0.0;
+        A[144] = 0.013051146*G3_;
+        A[145] = 0.0;
+        A[146] = 0.0024691358*G3_;
+        A[147] = 0.0;
+        A[148] = 0.0;
+        A[149] = 0.0;
+        A[150] = 0.079012346*G3_;
+        A[151] = -0.016931217*G3_;
+        A[152] = 0.011287478*G3_;
+        A[153] = 0.0;
+        A[154] = 0.0;
+        A[155] = 0.0;
+        A[156] = 0.013051146*G2_;
+        A[157] = 0.0;
+        A[158] = 0.0024691358*G2_;
+        A[159] = 0.0;
+        A[160] = 0.0;
+        A[161] = 0.0;
+        A[162] = 0.079012346*G2_;
+        A[163] = -0.016931217*G2_;
+        A[164] = 0.011287478*G2_;
+        A[165] = 0.0;
+        A[166] = 0.0;
+        A[167] = 0.0;
+        A[168] = -0.0076719577*G3_;
+        A[169] = 0.0;
+        A[170] = -0.0076719577*G3_;
+        A[171] = 0.0;
+        A[172] = 0.0;
+        A[173] = 0.0;
+        A[174] = -0.016931217*G3_;
+        A[175] = 0.082539683*G3_;
+        A[176] = -0.016931217*G3_;
+        A[177] = 0.0;
+        A[178] = 0.0;
+        A[179] = 0.0;
+        A[180] = -0.0076719577*G2_;
+        A[181] = 0.0;
+        A[182] = -0.0076719577*G2_;
+        A[183] = 0.0;
+        A[184] = 0.0;
+        A[185] = 0.0;
+        A[186] = -0.016931217*G2_;
+        A[187] = 0.082539683*G2_;
+        A[188] = -0.016931217*G2_;
+        A[189] = 0.0;
+        A[190] = 0.0;
+        A[191] = 0.0;
+        A[192] = 0.0024691358*G3_;
+        A[193] = 0.0;
+        A[194] = 0.013051146*G3_;
+        A[195] = 0.0;
+        A[196] = 0.0;
+        A[197] = 0.0;
+        A[198] = 0.011287478*G3_;
+        A[199] = -0.016931217*G3_;
+        A[200] = 0.079012346*G3_;
+        A[201] = 0.0;
+        A[202] = 0.0;
+        A[203] = 0.0;
+        A[204] = 0.0024691358*G2_;
+        A[205] = 0.0;
+        A[206] = 0.013051146*G2_;
+        A[207] = 0.0;
+        A[208] = 0.0;
+        A[209] = 0.0;
+        A[210] = 0.011287478*G2_;
+        A[211] = -0.016931217*G2_;
+        A[212] = 0.079012346*G2_;
+        A[213] = 0.0;
+        A[214] = 0.0;
+        A[215] = 0.0;
+        A[216] = 0.0;
+        A[217] = 0.0;
+        A[218] = 0.0;
+        A[219] = 0.0;
+        A[220] = 0.0;
+        A[221] = 0.0;
+        A[222] = 0.0;
+        A[223] = 0.0;
+        A[224] = 0.0;
+        A[225] = 0.0;
+        A[226] = 0.0;
+        A[227] = 0.0;
+        A[228] = 0.0;
+        A[229] = 0.0;
+        A[230] = 0.0;
+        A[231] = 0.0;
+        A[232] = 0.0;
+        A[233] = 0.0;
+        A[234] = 0.0;
+        A[235] = 0.0;
+        A[236] = 0.0;
+        A[237] = 0.0;
+        A[238] = 0.0;
+        A[239] = 0.0;
+        A[240] = 0.0;
+        A[241] = 0.0;
+        A[242] = 0.0;
+        A[243] = 0.0;
+        A[244] = 0.0;
+        A[245] = 0.0;
+        A[246] = 0.0;
+        A[247] = 0.0;
+        A[248] = 0.0;
+        A[249] = 0.0;
+        A[250] = 0.0;
+        A[251] = 0.0;
+        A[252] = 0.0;
+        A[253] = 0.0;
+        A[254] = 0.0;
+        A[255] = 0.0;
+        A[256] = 0.0;
+        A[257] = 0.0;
+        A[258] = 0.0;
+        A[259] = 0.0;
+        A[260] = 0.0;
+        A[261] = 0.0;
+        A[262] = 0.0;
+        A[263] = 0.0;
+        A[264] = 0.0;
+        A[265] = 0.0;
+        A[266] = 0.0;
+        A[267] = 0.0;
+        A[268] = 0.0;
+        A[269] = 0.0;
+        A[270] = 0.0;
+        A[271] = 0.0;
+        A[272] = 0.0;
+        A[273] = 0.0;
+        A[274] = 0.0;
+        A[275] = 0.0;
+        A[276] = 0.0;
+        A[277] = 0.0;
+        A[278] = 0.0;
+        A[279] = 0.0;
+        A[280] = 0.0;
+        A[281] = 0.0;
+        A[282] = 0.0;
+        A[283] = 0.0;
+        A[284] = 0.0;
+        A[285] = 0.0;
+        A[286] = 0.0;
+        A[287] = 0.0;
         A[288] = 0.01287478*G1_;
-        A[289] = 0.00000000;
-        A[290] = -0.00127866*G1_;
-        A[291] = 0.00000000;
-        A[292] = 0.00000000;
-        A[293] = 0.00000000;
-        A[294] = 0.01305115*G1_;
-        A[295] = -0.00767196*G1_;
-        A[296] = 0.00246914*G1_;
-        A[297] = 0.00000000;
-        A[298] = 0.00000000;
-        A[299] = 0.00000000;
+        A[289] = 0.0;
+        A[290] = -0.0012786596*G1_;
+        A[291] = 0.0;
+        A[292] = 0.0;
+        A[293] = 0.0;
+        A[294] = 0.013051146*G1_;
+        A[295] = -0.0076719577*G1_;
+        A[296] = 0.0024691358*G1_;
+        A[297] = 0.0;
+        A[298] = 0.0;
+        A[299] = 0.0;
         A[300] = 0.01287478*G0_;
-        A[301] = 0.00000000;
-        A[302] = -0.00127866*G0_;
-        A[303] = 0.00000000;
-        A[304] = 0.00000000;
-        A[305] = 0.00000000;
-        A[306] = 0.01305115*G0_;
-        A[307] = -0.00767196*G0_;
-        A[308] = 0.00246914*G0_;
-        A[309] = 0.00000000;
-        A[310] = 0.00000000;
-        A[311] = 0.00000000;
-        A[312] = 0.00000000;
-        A[313] = 0.00000000;
-        A[314] = 0.00000000;
-        A[315] = 0.00000000;
-        A[316] = 0.00000000;
-        A[317] = 0.00000000;
-        A[318] = 0.00000000;
-        A[319] = 0.00000000;
-        A[320] = 0.00000000;
-        A[321] = 0.00000000;
-        A[322] = 0.00000000;
-        A[323] = 0.00000000;
-        A[324] = 0.00000000;
-        A[325] = 0.00000000;
-        A[326] = 0.00000000;
-        A[327] = 0.00000000;
-        A[328] = 0.00000000;
-        A[329] = 0.00000000;
-        A[330] = 0.00000000;
-        A[331] = 0.00000000;
-        A[332] = 0.00000000;
-        A[333] = 0.00000000;
-        A[334] = 0.00000000;
-        A[335] = 0.00000000;
-        A[336] = -0.00127866*G1_;
-        A[337] = 0.00000000;
+        A[301] = 0.0;
+        A[302] = -0.0012786596*G0_;
+        A[303] = 0.0;
+        A[304] = 0.0;
+        A[305] = 0.0;
+        A[306] = 0.013051146*G0_;
+        A[307] = -0.0076719577*G0_;
+        A[308] = 0.0024691358*G0_;
+        A[309] = 0.0;
+        A[310] = 0.0;
+        A[311] = 0.0;
+        A[312] = 0.0;
+        A[313] = 0.0;
+        A[314] = 0.0;
+        A[315] = 0.0;
+        A[316] = 0.0;
+        A[317] = 0.0;
+        A[318] = 0.0;
+        A[319] = 0.0;
+        A[320] = 0.0;
+        A[321] = 0.0;
+        A[322] = 0.0;
+        A[323] = 0.0;
+        A[324] = 0.0;
+        A[325] = 0.0;
+        A[326] = 0.0;
+        A[327] = 0.0;
+        A[328] = 0.0;
+        A[329] = 0.0;
+        A[330] = 0.0;
+        A[331] = 0.0;
+        A[332] = 0.0;
+        A[333] = 0.0;
+        A[334] = 0.0;
+        A[335] = 0.0;
+        A[336] = -0.0012786596*G1_;
+        A[337] = 0.0;
         A[338] = 0.01287478*G1_;
-        A[339] = 0.00000000;
-        A[340] = 0.00000000;
-        A[341] = 0.00000000;
-        A[342] = 0.00246914*G1_;
-        A[343] = -0.00767196*G1_;
-        A[344] = 0.01305115*G1_;
-        A[345] = 0.00000000;
-        A[346] = 0.00000000;
-        A[347] = 0.00000000;
-        A[348] = -0.00127866*G0_;
-        A[349] = 0.00000000;
+        A[339] = 0.0;
+        A[340] = 0.0;
+        A[341] = 0.0;
+        A[342] = 0.0024691358*G1_;
+        A[343] = -0.0076719577*G1_;
+        A[344] = 0.013051146*G1_;
+        A[345] = 0.0;
+        A[346] = 0.0;
+        A[347] = 0.0;
+        A[348] = -0.0012786596*G0_;
+        A[349] = 0.0;
         A[350] = 0.01287478*G0_;
-        A[351] = 0.00000000;
-        A[352] = 0.00000000;
-        A[353] = 0.00000000;
-        A[354] = 0.00246914*G0_;
-        A[355] = -0.00767196*G0_;
-        A[356] = 0.01305115*G0_;
-        A[357] = 0.00000000;
-        A[358] = 0.00000000;
-        A[359] = 0.00000000;
-        A[360] = 0.00000000;
-        A[361] = 0.00000000;
-        A[362] = 0.00000000;
-        A[363] = 0.00000000;
-        A[364] = 0.00000000;
-        A[365] = 0.00000000;
-        A[366] = 0.00000000;
-        A[367] = 0.00000000;
-        A[368] = 0.00000000;
-        A[369] = 0.00000000;
-        A[370] = 0.00000000;
-        A[371] = 0.00000000;
-        A[372] = 0.00000000;
-        A[373] = 0.00000000;
-        A[374] = 0.00000000;
-        A[375] = 0.00000000;
-        A[376] = 0.00000000;
-        A[377] = 0.00000000;
-        A[378] = 0.00000000;
-        A[379] = 0.00000000;
-        A[380] = 0.00000000;
-        A[381] = 0.00000000;
-        A[382] = 0.00000000;
-        A[383] = 0.00000000;
-        A[384] = 0.00000000;
-        A[385] = 0.00000000;
-        A[386] = 0.00000000;
-        A[387] = 0.00000000;
-        A[388] = 0.00000000;
-        A[389] = 0.00000000;
-        A[390] = 0.00000000;
-        A[391] = 0.00000000;
-        A[392] = 0.00000000;
-        A[393] = 0.00000000;
-        A[394] = 0.00000000;
-        A[395] = 0.00000000;
-        A[396] = 0.00000000;
-        A[397] = 0.00000000;
-        A[398] = 0.00000000;
-        A[399] = 0.00000000;
-        A[400] = 0.00000000;
-        A[401] = 0.00000000;
-        A[402] = 0.00000000;
-        A[403] = 0.00000000;
-        A[404] = 0.00000000;
-        A[405] = 0.00000000;
-        A[406] = 0.00000000;
-        A[407] = 0.00000000;
-        A[408] = 0.00000000;
-        A[409] = 0.00000000;
-        A[410] = 0.00000000;
-        A[411] = 0.00000000;
-        A[412] = 0.00000000;
-        A[413] = 0.00000000;
-        A[414] = 0.00000000;
-        A[415] = 0.00000000;
-        A[416] = 0.00000000;
-        A[417] = 0.00000000;
-        A[418] = 0.00000000;
-        A[419] = 0.00000000;
-        A[420] = 0.00000000;
-        A[421] = 0.00000000;
-        A[422] = 0.00000000;
-        A[423] = 0.00000000;
-        A[424] = 0.00000000;
-        A[425] = 0.00000000;
-        A[426] = 0.00000000;
-        A[427] = 0.00000000;
-        A[428] = 0.00000000;
-        A[429] = 0.00000000;
-        A[430] = 0.00000000;
-        A[431] = 0.00000000;
-        A[432] = 0.01305115*G1_;
-        A[433] = 0.00000000;
-        A[434] = 0.00246914*G1_;
-        A[435] = 0.00000000;
-        A[436] = 0.00000000;
-        A[437] = 0.00000000;
-        A[438] = 0.07901235*G1_;
-        A[439] = -0.01693122*G1_;
-        A[440] = 0.01128748*G1_;
-        A[441] = 0.00000000;
-        A[442] = 0.00000000;
-        A[443] = 0.00000000;
-        A[444] = 0.01305115*G0_;
-        A[445] = 0.00000000;
-        A[446] = 0.00246914*G0_;
-        A[447] = 0.00000000;
-        A[448] = 0.00000000;
-        A[449] = 0.00000000;
-        A[450] = 0.07901235*G0_;
-        A[451] = -0.01693122*G0_;
-        A[452] = 0.01128748*G0_;
-        A[453] = 0.00000000;
-        A[454] = 0.00000000;
-        A[455] = 0.00000000;
-        A[456] = -0.00767196*G1_;
-        A[457] = 0.00000000;
-        A[458] = -0.00767196*G1_;
-        A[459] = 0.00000000;
-        A[460] = 0.00000000;
-        A[461] = 0.00000000;
-        A[462] = -0.01693122*G1_;
-        A[463] = 0.08253968*G1_;
-        A[464] = -0.01693122*G1_;
-        A[465] = 0.00000000;
-        A[466] = 0.00000000;
-        A[467] = 0.00000000;
-        A[468] = -0.00767196*G0_;
-        A[469] = 0.00000000;
-        A[470] = -0.00767196*G0_;
-        A[471] = 0.00000000;
-        A[472] = 0.00000000;
-        A[473] = 0.00000000;
-        A[474] = -0.01693122*G0_;
-        A[475] = 0.08253968*G0_;
-        A[476] = -0.01693122*G0_;
-        A[477] = 0.00000000;
-        A[478] = 0.00000000;
-        A[479] = 0.00000000;
-        A[480] = 0.00246914*G1_;
-        A[481] = 0.00000000;
-        A[482] = 0.01305115*G1_;
-        A[483] = 0.00000000;
-        A[484] = 0.00000000;
-        A[485] = 0.00000000;
-        A[486] = 0.01128748*G1_;
-        A[487] = -0.01693122*G1_;
-        A[488] = 0.07901235*G1_;
-        A[489] = 0.00000000;
-        A[490] = 0.00000000;
-        A[491] = 0.00000000;
-        A[492] = 0.00246914*G0_;
-        A[493] = 0.00000000;
-        A[494] = 0.01305115*G0_;
-        A[495] = 0.00000000;
-        A[496] = 0.00000000;
-        A[497] = 0.00000000;
-        A[498] = 0.01128748*G0_;
-        A[499] = -0.01693122*G0_;
-        A[500] = 0.07901235*G0_;
-        A[501] = 0.00000000;
-        A[502] = 0.00000000;
-        A[503] = 0.00000000;
-        A[504] = 0.00000000;
-        A[505] = 0.00000000;
-        A[506] = 0.00000000;
-        A[507] = 0.00000000;
-        A[508] = 0.00000000;
-        A[509] = 0.00000000;
-        A[510] = 0.00000000;
-        A[511] = 0.00000000;
-        A[512] = 0.00000000;
-        A[513] = 0.00000000;
-        A[514] = 0.00000000;
-        A[515] = 0.00000000;
-        A[516] = 0.00000000;
-        A[517] = 0.00000000;
-        A[518] = 0.00000000;
-        A[519] = 0.00000000;
-        A[520] = 0.00000000;
-        A[521] = 0.00000000;
-        A[522] = 0.00000000;
-        A[523] = 0.00000000;
-        A[524] = 0.00000000;
-        A[525] = 0.00000000;
-        A[526] = 0.00000000;
-        A[527] = 0.00000000;
-        A[528] = 0.00000000;
-        A[529] = 0.00000000;
-        A[530] = 0.00000000;
-        A[531] = 0.00000000;
-        A[532] = 0.00000000;
-        A[533] = 0.00000000;
-        A[534] = 0.00000000;
-        A[535] = 0.00000000;
-        A[536] = 0.00000000;
-        A[537] = 0.00000000;
-        A[538] = 0.00000000;
-        A[539] = 0.00000000;
-        A[540] = 0.00000000;
-        A[541] = 0.00000000;
-        A[542] = 0.00000000;
-        A[543] = 0.00000000;
-        A[544] = 0.00000000;
-        A[545] = 0.00000000;
-        A[546] = 0.00000000;
-        A[547] = 0.00000000;
-        A[548] = 0.00000000;
-        A[549] = 0.00000000;
-        A[550] = 0.00000000;
-        A[551] = 0.00000000;
-        A[552] = 0.00000000;
-        A[553] = 0.00000000;
-        A[554] = 0.00000000;
-        A[555] = 0.00000000;
-        A[556] = 0.00000000;
-        A[557] = 0.00000000;
-        A[558] = 0.00000000;
-        A[559] = 0.00000000;
-        A[560] = 0.00000000;
-        A[561] = 0.00000000;
-        A[562] = 0.00000000;
-        A[563] = 0.00000000;
-        A[564] = 0.00000000;
-        A[565] = 0.00000000;
-        A[566] = 0.00000000;
-        A[567] = 0.00000000;
-        A[568] = 0.00000000;
-        A[569] = 0.00000000;
-        A[570] = 0.00000000;
-        A[571] = 0.00000000;
-        A[572] = 0.00000000;
-        A[573] = 0.00000000;
-        A[574] = 0.00000000;
-        A[575] = 0.00000000;
+        A[351] = 0.0;
+        A[352] = 0.0;
+        A[353] = 0.0;
+        A[354] = 0.0024691358*G0_;
+        A[355] = -0.0076719577*G0_;
+        A[356] = 0.013051146*G0_;
+        A[357] = 0.0;
+        A[358] = 0.0;
+        A[359] = 0.0;
+        A[360] = 0.0;
+        A[361] = 0.0;
+        A[362] = 0.0;
+        A[363] = 0.0;
+        A[364] = 0.0;
+        A[365] = 0.0;
+        A[366] = 0.0;
+        A[367] = 0.0;
+        A[368] = 0.0;
+        A[369] = 0.0;
+        A[370] = 0.0;
+        A[371] = 0.0;
+        A[372] = 0.0;
+        A[373] = 0.0;
+        A[374] = 0.0;
+        A[375] = 0.0;
+        A[376] = 0.0;
+        A[377] = 0.0;
+        A[378] = 0.0;
+        A[379] = 0.0;
+        A[380] = 0.0;
+        A[381] = 0.0;
+        A[382] = 0.0;
+        A[383] = 0.0;
+        A[384] = 0.0;
+        A[385] = 0.0;
+        A[386] = 0.0;
+        A[387] = 0.0;
+        A[388] = 0.0;
+        A[389] = 0.0;
+        A[390] = 0.0;
+        A[391] = 0.0;
+        A[392] = 0.0;
+        A[393] = 0.0;
+        A[394] = 0.0;
+        A[395] = 0.0;
+        A[396] = 0.0;
+        A[397] = 0.0;
+        A[398] = 0.0;
+        A[399] = 0.0;
+        A[400] = 0.0;
+        A[401] = 0.0;
+        A[402] = 0.0;
+        A[403] = 0.0;
+        A[404] = 0.0;
+        A[405] = 0.0;
+        A[406] = 0.0;
+        A[407] = 0.0;
+        A[408] = 0.0;
+        A[409] = 0.0;
+        A[410] = 0.0;
+        A[411] = 0.0;
+        A[412] = 0.0;
+        A[413] = 0.0;
+        A[414] = 0.0;
+        A[415] = 0.0;
+        A[416] = 0.0;
+        A[417] = 0.0;
+        A[418] = 0.0;
+        A[419] = 0.0;
+        A[420] = 0.0;
+        A[421] = 0.0;
+        A[422] = 0.0;
+        A[423] = 0.0;
+        A[424] = 0.0;
+        A[425] = 0.0;
+        A[426] = 0.0;
+        A[427] = 0.0;
+        A[428] = 0.0;
+        A[429] = 0.0;
+        A[430] = 0.0;
+        A[431] = 0.0;
+        A[432] = 0.013051146*G1_;
+        A[433] = 0.0;
+        A[434] = 0.0024691358*G1_;
+        A[435] = 0.0;
+        A[436] = 0.0;
+        A[437] = 0.0;
+        A[438] = 0.079012346*G1_;
+        A[439] = -0.016931217*G1_;
+        A[440] = 0.011287478*G1_;
+        A[441] = 0.0;
+        A[442] = 0.0;
+        A[443] = 0.0;
+        A[444] = 0.013051146*G0_;
+        A[445] = 0.0;
+        A[446] = 0.0024691358*G0_;
+        A[447] = 0.0;
+        A[448] = 0.0;
+        A[449] = 0.0;
+        A[450] = 0.079012346*G0_;
+        A[451] = -0.016931217*G0_;
+        A[452] = 0.011287478*G0_;
+        A[453] = 0.0;
+        A[454] = 0.0;
+        A[455] = 0.0;
+        A[456] = -0.0076719577*G1_;
+        A[457] = 0.0;
+        A[458] = -0.0076719577*G1_;
+        A[459] = 0.0;
+        A[460] = 0.0;
+        A[461] = 0.0;
+        A[462] = -0.016931217*G1_;
+        A[463] = 0.082539683*G1_;
+        A[464] = -0.016931217*G1_;
+        A[465] = 0.0;
+        A[466] = 0.0;
+        A[467] = 0.0;
+        A[468] = -0.0076719577*G0_;
+        A[469] = 0.0;
+        A[470] = -0.0076719577*G0_;
+        A[471] = 0.0;
+        A[472] = 0.0;
+        A[473] = 0.0;
+        A[474] = -0.016931217*G0_;
+        A[475] = 0.082539683*G0_;
+        A[476] = -0.016931217*G0_;
+        A[477] = 0.0;
+        A[478] = 0.0;
+        A[479] = 0.0;
+        A[480] = 0.0024691358*G1_;
+        A[481] = 0.0;
+        A[482] = 0.013051146*G1_;
+        A[483] = 0.0;
+        A[484] = 0.0;
+        A[485] = 0.0;
+        A[486] = 0.011287478*G1_;
+        A[487] = -0.016931217*G1_;
+        A[488] = 0.079012346*G1_;
+        A[489] = 0.0;
+        A[490] = 0.0;
+        A[491] = 0.0;
+        A[492] = 0.0024691358*G0_;
+        A[493] = 0.0;
+        A[494] = 0.013051146*G0_;
+        A[495] = 0.0;
+        A[496] = 0.0;
+        A[497] = 0.0;
+        A[498] = 0.011287478*G0_;
+        A[499] = -0.016931217*G0_;
+        A[500] = 0.079012346*G0_;
+        A[501] = 0.0;
+        A[502] = 0.0;
+        A[503] = 0.0;
+        A[504] = 0.0;
+        A[505] = 0.0;
+        A[506] = 0.0;
+        A[507] = 0.0;
+        A[508] = 0.0;
+        A[509] = 0.0;
+        A[510] = 0.0;
+        A[511] = 0.0;
+        A[512] = 0.0;
+        A[513] = 0.0;
+        A[514] = 0.0;
+        A[515] = 0.0;
+        A[516] = 0.0;
+        A[517] = 0.0;
+        A[518] = 0.0;
+        A[519] = 0.0;
+        A[520] = 0.0;
+        A[521] = 0.0;
+        A[522] = 0.0;
+        A[523] = 0.0;
+        A[524] = 0.0;
+        A[525] = 0.0;
+        A[526] = 0.0;
+        A[527] = 0.0;
+        A[528] = 0.0;
+        A[529] = 0.0;
+        A[530] = 0.0;
+        A[531] = 0.0;
+        A[532] = 0.0;
+        A[533] = 0.0;
+        A[534] = 0.0;
+        A[535] = 0.0;
+        A[536] = 0.0;
+        A[537] = 0.0;
+        A[538] = 0.0;
+        A[539] = 0.0;
+        A[540] = 0.0;
+        A[541] = 0.0;
+        A[542] = 0.0;
+        A[543] = 0.0;
+        A[544] = 0.0;
+        A[545] = 0.0;
+        A[546] = 0.0;
+        A[547] = 0.0;
+        A[548] = 0.0;
+        A[549] = 0.0;
+        A[550] = 0.0;
+        A[551] = 0.0;
+        A[552] = 0.0;
+        A[553] = 0.0;
+        A[554] = 0.0;
+        A[555] = 0.0;
+        A[556] = 0.0;
+        A[557] = 0.0;
+        A[558] = 0.0;
+        A[559] = 0.0;
+        A[560] = 0.0;
+        A[561] = 0.0;
+        A[562] = 0.0;
+        A[563] = 0.0;
+        A[564] = 0.0;
+        A[565] = 0.0;
+        A[566] = 0.0;
+        A[567] = 0.0;
+        A[568] = 0.0;
+        A[569] = 0.0;
+        A[570] = 0.0;
+        A[571] = 0.0;
+        A[572] = 0.0;
+        A[573] = 0.0;
+        A[574] = 0.0;
+        A[575] = 0.0;
           break;
         }
       case 2:
         {
           A[0] = 0.01287478*G3_;
-        A[1] = 0.00000000;
-        A[2] = -0.00127866*G3_;
-        A[3] = 0.00000000;
-        A[4] = 0.00000000;
-        A[5] = 0.00000000;
-        A[6] = 0.01305115*G3_;
-        A[7] = -0.00767196*G3_;
-        A[8] = 0.00246914*G3_;
-        A[9] = 0.00000000;
-        A[10] = 0.00000000;
-        A[11] = 0.00000000;
+        A[1] = 0.0;
+        A[2] = -0.0012786596*G3_;
+        A[3] = 0.0;
+        A[4] = 0.0;
+        A[5] = 0.0;
+        A[6] = 0.013051146*G3_;
+        A[7] = -0.0076719577*G3_;
+        A[8] = 0.0024691358*G3_;
+        A[9] = 0.0;
+        A[10] = 0.0;
+        A[11] = 0.0;
         A[12] = 0.01287478*G2_;
-        A[13] = -0.00127866*G2_;
-        A[14] = 0.00000000;
-        A[15] = 0.00000000;
-        A[16] = 0.00000000;
-        A[17] = 0.00000000;
-        A[18] = 0.00000000;
-        A[19] = 0.00000000;
-        A[20] = 0.00000000;
-        A[21] = 0.01305115*G2_;
-        A[22] = -0.00767196*G2_;
-        A[23] = 0.00246914*G2_;
-        A[24] = 0.00000000;
-        A[25] = 0.00000000;
-        A[26] = 0.00000000;
-        A[27] = 0.00000000;
-        A[28] = 0.00000000;
-        A[29] = 0.00000000;
-        A[30] = 0.00000000;
-        A[31] = 0.00000000;
-        A[32] = 0.00000000;
-        A[33] = 0.00000000;
-        A[34] = 0.00000000;
-        A[35] = 0.00000000;
-        A[36] = 0.00000000;
-        A[37] = 0.00000000;
-        A[38] = 0.00000000;
-        A[39] = 0.00000000;
-        A[40] = 0.00000000;
-        A[41] = 0.00000000;
-        A[42] = 0.00000000;
-        A[43] = 0.00000000;
-        A[44] = 0.00000000;
-        A[45] = 0.00000000;
-        A[46] = 0.00000000;
-        A[47] = 0.00000000;
-        A[48] = -0.00127866*G3_;
-        A[49] = 0.00000000;
+        A[13] = -0.0012786596*G2_;
+        A[14] = 0.0;
+        A[15] = 0.0;
+        A[16] = 0.0;
+        A[17] = 0.0;
+        A[18] = 0.0;
+        A[19] = 0.0;
+        A[20] = 0.0;
+        A[21] = 0.013051146*G2_;
+        A[22] = -0.0076719577*G2_;
+        A[23] = 0.0024691358*G2_;
+        A[24] = 0.0;
+        A[25] = 0.0;
+        A[26] = 0.0;
+        A[27] = 0.0;
+        A[28] = 0.0;
+        A[29] = 0.0;
+        A[30] = 0.0;
+        A[31] = 0.0;
+        A[32] = 0.0;
+        A[33] = 0.0;
+        A[34] = 0.0;
+        A[35] = 0.0;
+        A[36] = 0.0;
+        A[37] = 0.0;
+        A[38] = 0.0;
+        A[39] = 0.0;
+        A[40] = 0.0;
+        A[41] = 0.0;
+        A[42] = 0.0;
+        A[43] = 0.0;
+        A[44] = 0.0;
+        A[45] = 0.0;
+        A[46] = 0.0;
+        A[47] = 0.0;
+        A[48] = -0.0012786596*G3_;
+        A[49] = 0.0;
         A[50] = 0.01287478*G3_;
-        A[51] = 0.00000000;
-        A[52] = 0.00000000;
-        A[53] = 0.00000000;
-        A[54] = 0.00246914*G3_;
-        A[55] = -0.00767196*G3_;
-        A[56] = 0.01305115*G3_;
-        A[57] = 0.00000000;
-        A[58] = 0.00000000;
-        A[59] = 0.00000000;
-        A[60] = -0.00127866*G2_;
+        A[51] = 0.0;
+        A[52] = 0.0;
+        A[53] = 0.0;
+        A[54] = 0.0024691358*G3_;
+        A[55] = -0.0076719577*G3_;
+        A[56] = 0.013051146*G3_;
+        A[57] = 0.0;
+        A[58] = 0.0;
+        A[59] = 0.0;
+        A[60] = -0.0012786596*G2_;
         A[61] = 0.01287478*G2_;
-        A[62] = 0.00000000;
-        A[63] = 0.00000000;
-        A[64] = 0.00000000;
-        A[65] = 0.00000000;
-        A[66] = 0.00000000;
-        A[67] = 0.00000000;
-        A[68] = 0.00000000;
-        A[69] = 0.00246914*G2_;
-        A[70] = -0.00767196*G2_;
-        A[71] = 0.01305115*G2_;
-        A[72] = 0.00000000;
-        A[73] = 0.00000000;
-        A[74] = 0.00000000;
-        A[75] = 0.00000000;
-        A[76] = 0.00000000;
-        A[77] = 0.00000000;
-        A[78] = 0.00000000;
-        A[79] = 0.00000000;
-        A[80] = 0.00000000;
-        A[81] = 0.00000000;
-        A[82] = 0.00000000;
-        A[83] = 0.00000000;
-        A[84] = 0.00000000;
-        A[85] = 0.00000000;
-        A[86] = 0.00000000;
-        A[87] = 0.00000000;
-        A[88] = 0.00000000;
-        A[89] = 0.00000000;
-        A[90] = 0.00000000;
-        A[91] = 0.00000000;
-        A[92] = 0.00000000;
-        A[93] = 0.00000000;
-        A[94] = 0.00000000;
-        A[95] = 0.00000000;
-        A[96] = 0.00000000;
-        A[97] = 0.00000000;
-        A[98] = 0.00000000;
-        A[99] = 0.00000000;
-        A[100] = 0.00000000;
-        A[101] = 0.00000000;
-        A[102] = 0.00000000;
-        A[103] = 0.00000000;
-        A[104] = 0.00000000;
-        A[105] = 0.00000000;
-        A[106] = 0.00000000;
-        A[107] = 0.00000000;
-        A[108] = 0.00000000;
-        A[109] = 0.00000000;
-        A[110] = 0.00000000;
-        A[111] = 0.00000000;
-        A[112] = 0.00000000;
-        A[113] = 0.00000000;
-        A[114] = 0.00000000;
-        A[115] = 0.00000000;
-        A[116] = 0.00000000;
-        A[117] = 0.00000000;
-        A[118] = 0.00000000;
-        A[119] = 0.00000000;
-        A[120] = 0.00000000;
-        A[121] = 0.00000000;
-        A[122] = 0.00000000;
-        A[123] = 0.00000000;
-        A[124] = 0.00000000;
-        A[125] = 0.00000000;
-        A[126] = 0.00000000;
-        A[127] = 0.00000000;
-        A[128] = 0.00000000;
-        A[129] = 0.00000000;
-        A[130] = 0.00000000;
-        A[131] = 0.00000000;
-        A[132] = 0.00000000;
-        A[133] = 0.00000000;
-        A[134] = 0.00000000;
-        A[135] = 0.00000000;
-        A[136] = 0.00000000;
-        A[137] = 0.00000000;
-        A[138] = 0.00000000;
-        A[139] = 0.00000000;
-        A[140] = 0.00000000;
-        A[141] = 0.00000000;
-        A[142] = 0.00000000;
-        A[143] = 0.00000000;
-        A[144] = 0.01305115*G3_;
-        A[145] = 0.00000000;
-        A[146] = 0.00246914*G3_;
-        A[147] = 0.00000000;
-        A[148] = 0.00000000;
-        A[149] = 0.00000000;
-        A[150] = 0.07901235*G3_;
-        A[151] = -0.01693122*G3_;
-        A[152] = 0.01128748*G3_;
-        A[153] = 0.00000000;
-        A[154] = 0.00000000;
-        A[155] = 0.00000000;
-        A[156] = 0.01305115*G2_;
-        A[157] = 0.00246914*G2_;
-        A[158] = 0.00000000;
-        A[159] = 0.00000000;
-        A[160] = 0.00000000;
-        A[161] = 0.00000000;
-        A[162] = 0.00000000;
-        A[163] = 0.00000000;
-        A[164] = 0.00000000;
-        A[165] = 0.07901235*G2_;
-        A[166] = -0.01693122*G2_;
-        A[167] = 0.01128748*G2_;
-        A[168] = -0.00767196*G3_;
-        A[169] = 0.00000000;
-        A[170] = -0.00767196*G3_;
-        A[171] = 0.00000000;
-        A[172] = 0.00000000;
-        A[173] = 0.00000000;
-        A[174] = -0.01693122*G3_;
-        A[175] = 0.08253968*G3_;
-        A[176] = -0.01693122*G3_;
-        A[177] = 0.00000000;
-        A[178] = 0.00000000;
-        A[179] = 0.00000000;
-        A[180] = -0.00767196*G2_;
-        A[181] = -0.00767196*G2_;
-        A[182] = 0.00000000;
-        A[183] = 0.00000000;
-        A[184] = 0.00000000;
-        A[185] = 0.00000000;
-        A[186] = 0.00000000;
-        A[187] = 0.00000000;
-        A[188] = 0.00000000;
-        A[189] = -0.01693122*G2_;
-        A[190] = 0.08253968*G2_;
-        A[191] = -0.01693122*G2_;
-        A[192] = 0.00246914*G3_;
-        A[193] = 0.00000000;
-        A[194] = 0.01305115*G3_;
-        A[195] = 0.00000000;
-        A[196] = 0.00000000;
-        A[197] = 0.00000000;
-        A[198] = 0.01128748*G3_;
-        A[199] = -0.01693122*G3_;
-        A[200] = 0.07901235*G3_;
-        A[201] = 0.00000000;
-        A[202] = 0.00000000;
-        A[203] = 0.00000000;
-        A[204] = 0.00246914*G2_;
-        A[205] = 0.01305115*G2_;
-        A[206] = 0.00000000;
-        A[207] = 0.00000000;
-        A[208] = 0.00000000;
-        A[209] = 0.00000000;
-        A[210] = 0.00000000;
-        A[211] = 0.00000000;
-        A[212] = 0.00000000;
-        A[213] = 0.01128748*G2_;
-        A[214] = -0.01693122*G2_;
-        A[215] = 0.07901235*G2_;
-        A[216] = 0.00000000;
-        A[217] = 0.00000000;
-        A[218] = 0.00000000;
-        A[219] = 0.00000000;
-        A[220] = 0.00000000;
-        A[221] = 0.00000000;
-        A[222] = 0.00000000;
-        A[223] = 0.00000000;
-        A[224] = 0.00000000;
-        A[225] = 0.00000000;
-        A[226] = 0.00000000;
-        A[227] = 0.00000000;
-        A[228] = 0.00000000;
-        A[229] = 0.00000000;
-        A[230] = 0.00000000;
-        A[231] = 0.00000000;
-        A[232] = 0.00000000;
-        A[233] = 0.00000000;
-        A[234] = 0.00000000;
-        A[235] = 0.00000000;
-        A[236] = 0.00000000;
-        A[237] = 0.00000000;
-        A[238] = 0.00000000;
-        A[239] = 0.00000000;
-        A[240] = 0.00000000;
-        A[241] = 0.00000000;
-        A[242] = 0.00000000;
-        A[243] = 0.00000000;
-        A[244] = 0.00000000;
-        A[245] = 0.00000000;
-        A[246] = 0.00000000;
-        A[247] = 0.00000000;
-        A[248] = 0.00000000;
-        A[249] = 0.00000000;
-        A[250] = 0.00000000;
-        A[251] = 0.00000000;
-        A[252] = 0.00000000;
-        A[253] = 0.00000000;
-        A[254] = 0.00000000;
-        A[255] = 0.00000000;
-        A[256] = 0.00000000;
-        A[257] = 0.00000000;
-        A[258] = 0.00000000;
-        A[259] = 0.00000000;
-        A[260] = 0.00000000;
-        A[261] = 0.00000000;
-        A[262] = 0.00000000;
-        A[263] = 0.00000000;
-        A[264] = 0.00000000;
-        A[265] = 0.00000000;
-        A[266] = 0.00000000;
-        A[267] = 0.00000000;
-        A[268] = 0.00000000;
-        A[269] = 0.00000000;
-        A[270] = 0.00000000;
-        A[271] = 0.00000000;
-        A[272] = 0.00000000;
-        A[273] = 0.00000000;
-        A[274] = 0.00000000;
-        A[275] = 0.00000000;
-        A[276] = 0.00000000;
-        A[277] = 0.00000000;
-        A[278] = 0.00000000;
-        A[279] = 0.00000000;
-        A[280] = 0.00000000;
-        A[281] = 0.00000000;
-        A[282] = 0.00000000;
-        A[283] = 0.00000000;
-        A[284] = 0.00000000;
-        A[285] = 0.00000000;
-        A[286] = 0.00000000;
-        A[287] = 0.00000000;
+        A[62] = 0.0;
+        A[63] = 0.0;
+        A[64] = 0.0;
+        A[65] = 0.0;
+        A[66] = 0.0;
+        A[67] = 0.0;
+        A[68] = 0.0;
+        A[69] = 0.0024691358*G2_;
+        A[70] = -0.0076719577*G2_;
+        A[71] = 0.013051146*G2_;
+        A[72] = 0.0;
+        A[73] = 0.0;
+        A[74] = 0.0;
+        A[75] = 0.0;
+        A[76] = 0.0;
+        A[77] = 0.0;
+        A[78] = 0.0;
+        A[79] = 0.0;
+        A[80] = 0.0;
+        A[81] = 0.0;
+        A[82] = 0.0;
+        A[83] = 0.0;
+        A[84] = 0.0;
+        A[85] = 0.0;
+        A[86] = 0.0;
+        A[87] = 0.0;
+        A[88] = 0.0;
+        A[89] = 0.0;
+        A[90] = 0.0;
+        A[91] = 0.0;
+        A[92] = 0.0;
+        A[93] = 0.0;
+        A[94] = 0.0;
+        A[95] = 0.0;
+        A[96] = 0.0;
+        A[97] = 0.0;
+        A[98] = 0.0;
+        A[99] = 0.0;
+        A[100] = 0.0;
+        A[101] = 0.0;
+        A[102] = 0.0;
+        A[103] = 0.0;
+        A[104] = 0.0;
+        A[105] = 0.0;
+        A[106] = 0.0;
+        A[107] = 0.0;
+        A[108] = 0.0;
+        A[109] = 0.0;
+        A[110] = 0.0;
+        A[111] = 0.0;
+        A[112] = 0.0;
+        A[113] = 0.0;
+        A[114] = 0.0;
+        A[115] = 0.0;
+        A[116] = 0.0;
+        A[117] = 0.0;
+        A[118] = 0.0;
+        A[119] = 0.0;
+        A[120] = 0.0;
+        A[121] = 0.0;
+        A[122] = 0.0;
+        A[123] = 0.0;
+        A[124] = 0.0;
+        A[125] = 0.0;
+        A[126] = 0.0;
+        A[127] = 0.0;
+        A[128] = 0.0;
+        A[129] = 0.0;
+        A[130] = 0.0;
+        A[131] = 0.0;
+        A[132] = 0.0;
+        A[133] = 0.0;
+        A[134] = 0.0;
+        A[135] = 0.0;
+        A[136] = 0.0;
+        A[137] = 0.0;
+        A[138] = 0.0;
+        A[139] = 0.0;
+        A[140] = 0.0;
+        A[141] = 0.0;
+        A[142] = 0.0;
+        A[143] = 0.0;
+        A[144] = 0.013051146*G3_;
+        A[145] = 0.0;
+        A[146] = 0.0024691358*G3_;
+        A[147] = 0.0;
+        A[148] = 0.0;
+        A[149] = 0.0;
+        A[150] = 0.079012346*G3_;
+        A[151] = -0.016931217*G3_;
+        A[152] = 0.011287478*G3_;
+        A[153] = 0.0;
+        A[154] = 0.0;
+        A[155] = 0.0;
+        A[156] = 0.013051146*G2_;
+        A[157] = 0.0024691358*G2_;
+        A[158] = 0.0;
+        A[159] = 0.0;
+        A[160] = 0.0;
+        A[161] = 0.0;
+        A[162] = 0.0;
+        A[163] = 0.0;
+        A[164] = 0.0;
+        A[165] = 0.079012346*G2_;
+        A[166] = -0.016931217*G2_;
+        A[167] = 0.011287478*G2_;
+        A[168] = -0.0076719577*G3_;
+        A[169] = 0.0;
+        A[170] = -0.0076719577*G3_;
+        A[171] = 0.0;
+        A[172] = 0.0;
+        A[173] = 0.0;
+        A[174] = -0.016931217*G3_;
+        A[175] = 0.082539683*G3_;
+        A[176] = -0.016931217*G3_;
+        A[177] = 0.0;
+        A[178] = 0.0;
+        A[179] = 0.0;
+        A[180] = -0.0076719577*G2_;
+        A[181] = -0.0076719577*G2_;
+        A[182] = 0.0;
+        A[183] = 0.0;
+        A[184] = 0.0;
+        A[185] = 0.0;
+        A[186] = 0.0;
+        A[187] = 0.0;
+        A[188] = 0.0;
+        A[189] = -0.016931217*G2_;
+        A[190] = 0.082539683*G2_;
+        A[191] = -0.016931217*G2_;
+        A[192] = 0.0024691358*G3_;
+        A[193] = 0.0;
+        A[194] = 0.013051146*G3_;
+        A[195] = 0.0;
+        A[196] = 0.0;
+        A[197] = 0.0;
+        A[198] = 0.011287478*G3_;
+        A[199] = -0.016931217*G3_;
+        A[200] = 0.079012346*G3_;
+        A[201] = 0.0;
+        A[202] = 0.0;
+        A[203] = 0.0;
+        A[204] = 0.0024691358*G2_;
+        A[205] = 0.013051146*G2_;
+        A[206] = 0.0;
+        A[207] = 0.0;
+        A[208] = 0.0;
+        A[209] = 0.0;
+        A[210] = 0.0;
+        A[211] = 0.0;
+        A[212] = 0.0;
+        A[213] = 0.011287478*G2_;
+        A[214] = -0.016931217*G2_;
+        A[215] = 0.079012346*G2_;
+        A[216] = 0.0;
+        A[217] = 0.0;
+        A[218] = 0.0;
+        A[219] = 0.0;
+        A[220] = 0.0;
+        A[221] = 0.0;
+        A[222] = 0.0;
+        A[223] = 0.0;
+        A[224] = 0.0;
+        A[225] = 0.0;
+        A[226] = 0.0;
+        A[227] = 0.0;
+        A[228] = 0.0;
+        A[229] = 0.0;
+        A[230] = 0.0;
+        A[231] = 0.0;
+        A[232] = 0.0;
+        A[233] = 0.0;
+        A[234] = 0.0;
+        A[235] = 0.0;
+        A[236] = 0.0;
+        A[237] = 0.0;
+        A[238] = 0.0;
+        A[239] = 0.0;
+        A[240] = 0.0;
+        A[241] = 0.0;
+        A[242] = 0.0;
+        A[243] = 0.0;
+        A[244] = 0.0;
+        A[245] = 0.0;
+        A[246] = 0.0;
+        A[247] = 0.0;
+        A[248] = 0.0;
+        A[249] = 0.0;
+        A[250] = 0.0;
+        A[251] = 0.0;
+        A[252] = 0.0;
+        A[253] = 0.0;
+        A[254] = 0.0;
+        A[255] = 0.0;
+        A[256] = 0.0;
+        A[257] = 0.0;
+        A[258] = 0.0;
+        A[259] = 0.0;
+        A[260] = 0.0;
+        A[261] = 0.0;
+        A[262] = 0.0;
+        A[263] = 0.0;
+        A[264] = 0.0;
+        A[265] = 0.0;
+        A[266] = 0.0;
+        A[267] = 0.0;
+        A[268] = 0.0;
+        A[269] = 0.0;
+        A[270] = 0.0;
+        A[271] = 0.0;
+        A[272] = 0.0;
+        A[273] = 0.0;
+        A[274] = 0.0;
+        A[275] = 0.0;
+        A[276] = 0.0;
+        A[277] = 0.0;
+        A[278] = 0.0;
+        A[279] = 0.0;
+        A[280] = 0.0;
+        A[281] = 0.0;
+        A[282] = 0.0;
+        A[283] = 0.0;
+        A[284] = 0.0;
+        A[285] = 0.0;
+        A[286] = 0.0;
+        A[287] = 0.0;
         A[288] = 0.01287478*G1_;
-        A[289] = 0.00000000;
-        A[290] = -0.00127866*G1_;
-        A[291] = 0.00000000;
-        A[292] = 0.00000000;
-        A[293] = 0.00000000;
-        A[294] = 0.01305115*G1_;
-        A[295] = -0.00767196*G1_;
-        A[296] = 0.00246914*G1_;
-        A[297] = 0.00000000;
-        A[298] = 0.00000000;
-        A[299] = 0.00000000;
+        A[289] = 0.0;
+        A[290] = -0.0012786596*G1_;
+        A[291] = 0.0;
+        A[292] = 0.0;
+        A[293] = 0.0;
+        A[294] = 0.013051146*G1_;
+        A[295] = -0.0076719577*G1_;
+        A[296] = 0.0024691358*G1_;
+        A[297] = 0.0;
+        A[298] = 0.0;
+        A[299] = 0.0;
         A[300] = 0.01287478*G0_;
-        A[301] = -0.00127866*G0_;
-        A[302] = 0.00000000;
-        A[303] = 0.00000000;
-        A[304] = 0.00000000;
-        A[305] = 0.00000000;
-        A[306] = 0.00000000;
-        A[307] = 0.00000000;
-        A[308] = 0.00000000;
-        A[309] = 0.01305115*G0_;
-        A[310] = -0.00767196*G0_;
-        A[311] = 0.00246914*G0_;
-        A[312] = -0.00127866*G1_;
-        A[313] = 0.00000000;
+        A[301] = -0.0012786596*G0_;
+        A[302] = 0.0;
+        A[303] = 0.0;
+        A[304] = 0.0;
+        A[305] = 0.0;
+        A[306] = 0.0;
+        A[307] = 0.0;
+        A[308] = 0.0;
+        A[309] = 0.013051146*G0_;
+        A[310] = -0.0076719577*G0_;
+        A[311] = 0.0024691358*G0_;
+        A[312] = -0.0012786596*G1_;
+        A[313] = 0.0;
         A[314] = 0.01287478*G1_;
-        A[315] = 0.00000000;
-        A[316] = 0.00000000;
-        A[317] = 0.00000000;
-        A[318] = 0.00246914*G1_;
-        A[319] = -0.00767196*G1_;
-        A[320] = 0.01305115*G1_;
-        A[321] = 0.00000000;
-        A[322] = 0.00000000;
-        A[323] = 0.00000000;
-        A[324] = -0.00127866*G0_;
+        A[315] = 0.0;
+        A[316] = 0.0;
+        A[317] = 0.0;
+        A[318] = 0.0024691358*G1_;
+        A[319] = -0.0076719577*G1_;
+        A[320] = 0.013051146*G1_;
+        A[321] = 0.0;
+        A[322] = 0.0;
+        A[323] = 0.0;
+        A[324] = -0.0012786596*G0_;
         A[325] = 0.01287478*G0_;
-        A[326] = 0.00000000;
-        A[327] = 0.00000000;
-        A[328] = 0.00000000;
-        A[329] = 0.00000000;
-        A[330] = 0.00000000;
-        A[331] = 0.00000000;
-        A[332] = 0.00000000;
-        A[333] = 0.00246914*G0_;
-        A[334] = -0.00767196*G0_;
-        A[335] = 0.01305115*G0_;
-        A[336] = 0.00000000;
-        A[337] = 0.00000000;
-        A[338] = 0.00000000;
-        A[339] = 0.00000000;
-        A[340] = 0.00000000;
-        A[341] = 0.00000000;
-        A[342] = 0.00000000;
-        A[343] = 0.00000000;
-        A[344] = 0.00000000;
-        A[345] = 0.00000000;
-        A[346] = 0.00000000;
-        A[347] = 0.00000000;
-        A[348] = 0.00000000;
-        A[349] = 0.00000000;
-        A[350] = 0.00000000;
-        A[351] = 0.00000000;
-        A[352] = 0.00000000;
-        A[353] = 0.00000000;
-        A[354] = 0.00000000;
-        A[355] = 0.00000000;
-        A[356] = 0.00000000;
-        A[357] = 0.00000000;
-        A[358] = 0.00000000;
-        A[359] = 0.00000000;
-        A[360] = 0.00000000;
-        A[361] = 0.00000000;
-        A[362] = 0.00000000;
-        A[363] = 0.00000000;
-        A[364] = 0.00000000;
-        A[365] = 0.00000000;
-        A[366] = 0.00000000;
-        A[367] = 0.00000000;
-        A[368] = 0.00000000;
-        A[369] = 0.00000000;
-        A[370] = 0.00000000;
-        A[371] = 0.00000000;
-        A[372] = 0.00000000;
-        A[373] = 0.00000000;
-        A[374] = 0.00000000;
-        A[375] = 0.00000000;
-        A[376] = 0.00000000;
-        A[377] = 0.00000000;
-        A[378] = 0.00000000;
-        A[379] = 0.00000000;
-        A[380] = 0.00000000;
-        A[381] = 0.00000000;
-        A[382] = 0.00000000;
-        A[383] = 0.00000000;
-        A[384] = 0.00000000;
-        A[385] = 0.00000000;
-        A[386] = 0.00000000;
-        A[387] = 0.00000000;
-        A[388] = 0.00000000;
-        A[389] = 0.00000000;
-        A[390] = 0.00000000;
-        A[391] = 0.00000000;
-        A[392] = 0.00000000;
-        A[393] = 0.00000000;
-        A[394] = 0.00000000;
-        A[395] = 0.00000000;
-        A[396] = 0.00000000;
-        A[397] = 0.00000000;
-        A[398] = 0.00000000;
-        A[399] = 0.00000000;
-        A[400] = 0.00000000;
-        A[401] = 0.00000000;
-        A[402] = 0.00000000;
-        A[403] = 0.00000000;
-        A[404] = 0.00000000;
-        A[405] = 0.00000000;
-        A[406] = 0.00000000;
-        A[407] = 0.00000000;
-        A[408] = 0.00000000;
-        A[409] = 0.00000000;
-        A[410] = 0.00000000;
-        A[411] = 0.00000000;
-        A[412] = 0.00000000;
-        A[413] = 0.00000000;
-        A[414] = 0.00000000;
-        A[415] = 0.00000000;
-        A[416] = 0.00000000;
-        A[417] = 0.00000000;
-        A[418] = 0.00000000;
-        A[419] = 0.00000000;
-        A[420] = 0.00000000;
-        A[421] = 0.00000000;
-        A[422] = 0.00000000;
-        A[423] = 0.00000000;
-        A[424] = 0.00000000;
-        A[425] = 0.00000000;
-        A[426] = 0.00000000;
-        A[427] = 0.00000000;
-        A[428] = 0.00000000;
-        A[429] = 0.00000000;
-        A[430] = 0.00000000;
-        A[431] = 0.00000000;
-        A[432] = 0.00000000;
-        A[433] = 0.00000000;
-        A[434] = 0.00000000;
-        A[435] = 0.00000000;
-        A[436] = 0.00000000;
-        A[437] = 0.00000000;
-        A[438] = 0.00000000;
-        A[439] = 0.00000000;
-        A[440] = 0.00000000;
-        A[441] = 0.00000000;
-        A[442] = 0.00000000;
-        A[443] = 0.00000000;
-        A[444] = 0.00000000;
-        A[445] = 0.00000000;
-        A[446] = 0.00000000;
-        A[447] = 0.00000000;
-        A[448] = 0.00000000;
-        A[449] = 0.00000000;
-        A[450] = 0.00000000;
-        A[451] = 0.00000000;
-        A[452] = 0.00000000;
-        A[453] = 0.00000000;
-        A[454] = 0.00000000;
-        A[455] = 0.00000000;
-        A[456] = 0.00000000;
-        A[457] = 0.00000000;
-        A[458] = 0.00000000;
-        A[459] = 0.00000000;
-        A[460] = 0.00000000;
-        A[461] = 0.00000000;
-        A[462] = 0.00000000;
-        A[463] = 0.00000000;
-        A[464] = 0.00000000;
-        A[465] = 0.00000000;
-        A[466] = 0.00000000;
-        A[467] = 0.00000000;
-        A[468] = 0.00000000;
-        A[469] = 0.00000000;
-        A[470] = 0.00000000;
-        A[471] = 0.00000000;
-        A[472] = 0.00000000;
-        A[473] = 0.00000000;
-        A[474] = 0.00000000;
-        A[475] = 0.00000000;
-        A[476] = 0.00000000;
-        A[477] = 0.00000000;
-        A[478] = 0.00000000;
-        A[479] = 0.00000000;
-        A[480] = 0.00000000;
-        A[481] = 0.00000000;
-        A[482] = 0.00000000;
-        A[483] = 0.00000000;
-        A[484] = 0.00000000;
-        A[485] = 0.00000000;
-        A[486] = 0.00000000;
-        A[487] = 0.00000000;
-        A[488] = 0.00000000;
-        A[489] = 0.00000000;
-        A[490] = 0.00000000;
-        A[491] = 0.00000000;
-        A[492] = 0.00000000;
-        A[493] = 0.00000000;
-        A[494] = 0.00000000;
-        A[495] = 0.00000000;
-        A[496] = 0.00000000;
-        A[497] = 0.00000000;
-        A[498] = 0.00000000;
-        A[499] = 0.00000000;
-        A[500] = 0.00000000;
-        A[501] = 0.00000000;
-        A[502] = 0.00000000;
-        A[503] = 0.00000000;
-        A[504] = 0.01305115*G1_;
-        A[505] = 0.00000000;
-        A[506] = 0.00246914*G1_;
-        A[507] = 0.00000000;
-        A[508] = 0.00000000;
-        A[509] = 0.00000000;
-        A[510] = 0.07901235*G1_;
-        A[511] = -0.01693122*G1_;
-        A[512] = 0.01128748*G1_;
-        A[513] = 0.00000000;
-        A[514] = 0.00000000;
-        A[515] = 0.00000000;
-        A[516] = 0.01305115*G0_;
-        A[517] = 0.00246914*G0_;
-        A[518] = 0.00000000;
-        A[519] = 0.00000000;
-        A[520] = 0.00000000;
-        A[521] = 0.00000000;
-        A[522] = 0.00000000;
-        A[523] = 0.00000000;
-        A[524] = 0.00000000;
-        A[525] = 0.07901235*G0_;
-        A[526] = -0.01693122*G0_;
-        A[527] = 0.01128748*G0_;
-        A[528] = -0.00767196*G1_;
-        A[529] = 0.00000000;
-        A[530] = -0.00767196*G1_;
-        A[531] = 0.00000000;
-        A[532] = 0.00000000;
-        A[533] = 0.00000000;
-        A[534] = -0.01693122*G1_;
-        A[535] = 0.08253968*G1_;
-        A[536] = -0.01693122*G1_;
-        A[537] = 0.00000000;
-        A[538] = 0.00000000;
-        A[539] = 0.00000000;
-        A[540] = -0.00767196*G0_;
-        A[541] = -0.00767196*G0_;
-        A[542] = 0.00000000;
-        A[543] = 0.00000000;
-        A[544] = 0.00000000;
-        A[545] = 0.00000000;
-        A[546] = 0.00000000;
-        A[547] = 0.00000000;
-        A[548] = 0.00000000;
-        A[549] = -0.01693122*G0_;
-        A[550] = 0.08253968*G0_;
-        A[551] = -0.01693122*G0_;
-        A[552] = 0.00246914*G1_;
-        A[553] = 0.00000000;
-        A[554] = 0.01305115*G1_;
-        A[555] = 0.00000000;
-        A[556] = 0.00000000;
-        A[557] = 0.00000000;
-        A[558] = 0.01128748*G1_;
-        A[559] = -0.01693122*G1_;
-        A[560] = 0.07901235*G1_;
-        A[561] = 0.00000000;
-        A[562] = 0.00000000;
-        A[563] = 0.00000000;
-        A[564] = 0.00246914*G0_;
-        A[565] = 0.01305115*G0_;
-        A[566] = 0.00000000;
-        A[567] = 0.00000000;
-        A[568] = 0.00000000;
-        A[569] = 0.00000000;
-        A[570] = 0.00000000;
-        A[571] = 0.00000000;
-        A[572] = 0.00000000;
-        A[573] = 0.01128748*G0_;
-        A[574] = -0.01693122*G0_;
-        A[575] = 0.07901235*G0_;
+        A[326] = 0.0;
+        A[327] = 0.0;
+        A[328] = 0.0;
+        A[329] = 0.0;
+        A[330] = 0.0;
+        A[331] = 0.0;
+        A[332] = 0.0;
+        A[333] = 0.0024691358*G0_;
+        A[334] = -0.0076719577*G0_;
+        A[335] = 0.013051146*G0_;
+        A[336] = 0.0;
+        A[337] = 0.0;
+        A[338] = 0.0;
+        A[339] = 0.0;
+        A[340] = 0.0;
+        A[341] = 0.0;
+        A[342] = 0.0;
+        A[343] = 0.0;
+        A[344] = 0.0;
+        A[345] = 0.0;
+        A[346] = 0.0;
+        A[347] = 0.0;
+        A[348] = 0.0;
+        A[349] = 0.0;
+        A[350] = 0.0;
+        A[351] = 0.0;
+        A[352] = 0.0;
+        A[353] = 0.0;
+        A[354] = 0.0;
+        A[355] = 0.0;
+        A[356] = 0.0;
+        A[357] = 0.0;
+        A[358] = 0.0;
+        A[359] = 0.0;
+        A[360] = 0.0;
+        A[361] = 0.0;
+        A[362] = 0.0;
+        A[363] = 0.0;
+        A[364] = 0.0;
+        A[365] = 0.0;
+        A[366] = 0.0;
+        A[367] = 0.0;
+        A[368] = 0.0;
+        A[369] = 0.0;
+        A[370] = 0.0;
+        A[371] = 0.0;
+        A[372] = 0.0;
+        A[373] = 0.0;
+        A[374] = 0.0;
+        A[375] = 0.0;
+        A[376] = 0.0;
+        A[377] = 0.0;
+        A[378] = 0.0;
+        A[379] = 0.0;
+        A[380] = 0.0;
+        A[381] = 0.0;
+        A[382] = 0.0;
+        A[383] = 0.0;
+        A[384] = 0.0;
+        A[385] = 0.0;
+        A[386] = 0.0;
+        A[387] = 0.0;
+        A[388] = 0.0;
+        A[389] = 0.0;
+        A[390] = 0.0;
+        A[391] = 0.0;
+        A[392] = 0.0;
+        A[393] = 0.0;
+        A[394] = 0.0;
+        A[395] = 0.0;
+        A[396] = 0.0;
+        A[397] = 0.0;
+        A[398] = 0.0;
+        A[399] = 0.0;
+        A[400] = 0.0;
+        A[401] = 0.0;
+        A[402] = 0.0;
+        A[403] = 0.0;
+        A[404] = 0.0;
+        A[405] = 0.0;
+        A[406] = 0.0;
+        A[407] = 0.0;
+        A[408] = 0.0;
+        A[409] = 0.0;
+        A[410] = 0.0;
+        A[411] = 0.0;
+        A[412] = 0.0;
+        A[413] = 0.0;
+        A[414] = 0.0;
+        A[415] = 0.0;
+        A[416] = 0.0;
+        A[417] = 0.0;
+        A[418] = 0.0;
+        A[419] = 0.0;
+        A[420] = 0.0;
+        A[421] = 0.0;
+        A[422] = 0.0;
+        A[423] = 0.0;
+        A[424] = 0.0;
+        A[425] = 0.0;
+        A[426] = 0.0;
+        A[427] = 0.0;
+        A[428] = 0.0;
+        A[429] = 0.0;
+        A[430] = 0.0;
+        A[431] = 0.0;
+        A[432] = 0.0;
+        A[433] = 0.0;
+        A[434] = 0.0;
+        A[435] = 0.0;
+        A[436] = 0.0;
+        A[437] = 0.0;
+        A[438] = 0.0;
+        A[439] = 0.0;
+        A[440] = 0.0;
+        A[441] = 0.0;
+        A[442] = 0.0;
+        A[443] = 0.0;
+        A[444] = 0.0;
+        A[445] = 0.0;
+        A[446] = 0.0;
+        A[447] = 0.0;
+        A[448] = 0.0;
+        A[449] = 0.0;
+        A[450] = 0.0;
+        A[451] = 0.0;
+        A[452] = 0.0;
+        A[453] = 0.0;
+        A[454] = 0.0;
+        A[455] = 0.0;
+        A[456] = 0.0;
+        A[457] = 0.0;
+        A[458] = 0.0;
+        A[459] = 0.0;
+        A[460] = 0.0;
+        A[461] = 0.0;
+        A[462] = 0.0;
+        A[463] = 0.0;
+        A[464] = 0.0;
+        A[465] = 0.0;
+        A[466] = 0.0;
+        A[467] = 0.0;
+        A[468] = 0.0;
+        A[469] = 0.0;
+        A[470] = 0.0;
+        A[471] = 0.0;
+        A[472] = 0.0;
+        A[473] = 0.0;
+        A[474] = 0.0;
+        A[475] = 0.0;
+        A[476] = 0.0;
+        A[477] = 0.0;
+        A[478] = 0.0;
+        A[479] = 0.0;
+        A[480] = 0.0;
+        A[481] = 0.0;
+        A[482] = 0.0;
+        A[483] = 0.0;
+        A[484] = 0.0;
+        A[485] = 0.0;
+        A[486] = 0.0;
+        A[487] = 0.0;
+        A[488] = 0.0;
+        A[489] = 0.0;
+        A[490] = 0.0;
+        A[491] = 0.0;
+        A[492] = 0.0;
+        A[493] = 0.0;
+        A[494] = 0.0;
+        A[495] = 0.0;
+        A[496] = 0.0;
+        A[497] = 0.0;
+        A[498] = 0.0;
+        A[499] = 0.0;
+        A[500] = 0.0;
+        A[501] = 0.0;
+        A[502] = 0.0;
+        A[503] = 0.0;
+        A[504] = 0.013051146*G1_;
+        A[505] = 0.0;
+        A[506] = 0.0024691358*G1_;
+        A[507] = 0.0;
+        A[508] = 0.0;
+        A[509] = 0.0;
+        A[510] = 0.079012346*G1_;
+        A[511] = -0.016931217*G1_;
+        A[512] = 0.011287478*G1_;
+        A[513] = 0.0;
+        A[514] = 0.0;
+        A[515] = 0.0;
+        A[516] = 0.013051146*G0_;
+        A[517] = 0.0024691358*G0_;
+        A[518] = 0.0;
+        A[519] = 0.0;
+        A[520] = 0.0;
+        A[521] = 0.0;
+        A[522] = 0.0;
+        A[523] = 0.0;
+        A[524] = 0.0;
+        A[525] = 0.079012346*G0_;
+        A[526] = -0.016931217*G0_;
+        A[527] = 0.011287478*G0_;
+        A[528] = -0.0076719577*G1_;
+        A[529] = 0.0;
+        A[530] = -0.0076719577*G1_;
+        A[531] = 0.0;
+        A[532] = 0.0;
+        A[533] = 0.0;
+        A[534] = -0.016931217*G1_;
+        A[535] = 0.082539683*G1_;
+        A[536] = -0.016931217*G1_;
+        A[537] = 0.0;
+        A[538] = 0.0;
+        A[539] = 0.0;
+        A[540] = -0.0076719577*G0_;
+        A[541] = -0.0076719577*G0_;
+        A[542] = 0.0;
+        A[543] = 0.0;
+        A[544] = 0.0;
+        A[545] = 0.0;
+        A[546] = 0.0;
+        A[547] = 0.0;
+        A[548] = 0.0;
+        A[549] = -0.016931217*G0_;
+        A[550] = 0.082539683*G0_;
+        A[551] = -0.016931217*G0_;
+        A[552] = 0.0024691358*G1_;
+        A[553] = 0.0;
+        A[554] = 0.013051146*G1_;
+        A[555] = 0.0;
+        A[556] = 0.0;
+        A[557] = 0.0;
+        A[558] = 0.011287478*G1_;
+        A[559] = -0.016931217*G1_;
+        A[560] = 0.079012346*G1_;
+        A[561] = 0.0;
+        A[562] = 0.0;
+        A[563] = 0.0;
+        A[564] = 0.0024691358*G0_;
+        A[565] = 0.013051146*G0_;
+        A[566] = 0.0;
+        A[567] = 0.0;
+        A[568] = 0.0;
+        A[569] = 0.0;
+        A[570] = 0.0;
+        A[571] = 0.0;
+        A[572] = 0.0;
+        A[573] = 0.011287478*G0_;
+        A[574] = -0.016931217*G0_;
+        A[575] = 0.079012346*G0_;
           break;
         }
       }
@@ -8517,1741 +8517,1741 @@ public:
       case 0:
         {
           A[0] = 0.01287478*G3_;
-        A[1] = -0.00127866*G3_;
-        A[2] = 0.00000000;
-        A[3] = 0.00000000;
-        A[4] = 0.00000000;
-        A[5] = 0.00000000;
-        A[6] = 0.00000000;
-        A[7] = 0.00000000;
-        A[8] = 0.00000000;
-        A[9] = 0.01305115*G3_;
-        A[10] = -0.00767196*G3_;
-        A[11] = 0.00246914*G3_;
-        A[12] = 0.00000000;
+        A[1] = -0.0012786596*G3_;
+        A[2] = 0.0;
+        A[3] = 0.0;
+        A[4] = 0.0;
+        A[5] = 0.0;
+        A[6] = 0.0;
+        A[7] = 0.0;
+        A[8] = 0.0;
+        A[9] = 0.013051146*G3_;
+        A[10] = -0.0076719577*G3_;
+        A[11] = 0.0024691358*G3_;
+        A[12] = 0.0;
         A[13] = 0.01287478*G2_;
-        A[14] = -0.00127866*G2_;
-        A[15] = 0.01305115*G2_;
-        A[16] = -0.00767196*G2_;
-        A[17] = 0.00246914*G2_;
-        A[18] = 0.00000000;
-        A[19] = 0.00000000;
-        A[20] = 0.00000000;
-        A[21] = 0.00000000;
-        A[22] = 0.00000000;
-        A[23] = 0.00000000;
-        A[24] = -0.00127866*G3_;
+        A[14] = -0.0012786596*G2_;
+        A[15] = 0.013051146*G2_;
+        A[16] = -0.0076719577*G2_;
+        A[17] = 0.0024691358*G2_;
+        A[18] = 0.0;
+        A[19] = 0.0;
+        A[20] = 0.0;
+        A[21] = 0.0;
+        A[22] = 0.0;
+        A[23] = 0.0;
+        A[24] = -0.0012786596*G3_;
         A[25] = 0.01287478*G3_;
-        A[26] = 0.00000000;
-        A[27] = 0.00000000;
-        A[28] = 0.00000000;
-        A[29] = 0.00000000;
-        A[30] = 0.00000000;
-        A[31] = 0.00000000;
-        A[32] = 0.00000000;
-        A[33] = 0.00246914*G3_;
-        A[34] = -0.00767196*G3_;
-        A[35] = 0.01305115*G3_;
-        A[36] = 0.00000000;
-        A[37] = -0.00127866*G2_;
+        A[26] = 0.0;
+        A[27] = 0.0;
+        A[28] = 0.0;
+        A[29] = 0.0;
+        A[30] = 0.0;
+        A[31] = 0.0;
+        A[32] = 0.0;
+        A[33] = 0.0024691358*G3_;
+        A[34] = -0.0076719577*G3_;
+        A[35] = 0.013051146*G3_;
+        A[36] = 0.0;
+        A[37] = -0.0012786596*G2_;
         A[38] = 0.01287478*G2_;
-        A[39] = 0.00246914*G2_;
-        A[40] = -0.00767196*G2_;
-        A[41] = 0.01305115*G2_;
-        A[42] = 0.00000000;
-        A[43] = 0.00000000;
-        A[44] = 0.00000000;
-        A[45] = 0.00000000;
-        A[46] = 0.00000000;
-        A[47] = 0.00000000;
-        A[48] = 0.00000000;
-        A[49] = 0.00000000;
-        A[50] = 0.00000000;
-        A[51] = 0.00000000;
-        A[52] = 0.00000000;
-        A[53] = 0.00000000;
-        A[54] = 0.00000000;
-        A[55] = 0.00000000;
-        A[56] = 0.00000000;
-        A[57] = 0.00000000;
-        A[58] = 0.00000000;
-        A[59] = 0.00000000;
-        A[60] = 0.00000000;
-        A[61] = 0.00000000;
-        A[62] = 0.00000000;
-        A[63] = 0.00000000;
-        A[64] = 0.00000000;
-        A[65] = 0.00000000;
-        A[66] = 0.00000000;
-        A[67] = 0.00000000;
-        A[68] = 0.00000000;
-        A[69] = 0.00000000;
-        A[70] = 0.00000000;
-        A[71] = 0.00000000;
-        A[72] = 0.00000000;
-        A[73] = 0.00000000;
-        A[74] = 0.00000000;
-        A[75] = 0.00000000;
-        A[76] = 0.00000000;
-        A[77] = 0.00000000;
-        A[78] = 0.00000000;
-        A[79] = 0.00000000;
-        A[80] = 0.00000000;
-        A[81] = 0.00000000;
-        A[82] = 0.00000000;
-        A[83] = 0.00000000;
-        A[84] = 0.00000000;
-        A[85] = 0.00000000;
-        A[86] = 0.00000000;
-        A[87] = 0.00000000;
-        A[88] = 0.00000000;
-        A[89] = 0.00000000;
-        A[90] = 0.00000000;
-        A[91] = 0.00000000;
-        A[92] = 0.00000000;
-        A[93] = 0.00000000;
-        A[94] = 0.00000000;
-        A[95] = 0.00000000;
-        A[96] = 0.00000000;
-        A[97] = 0.00000000;
-        A[98] = 0.00000000;
-        A[99] = 0.00000000;
-        A[100] = 0.00000000;
-        A[101] = 0.00000000;
-        A[102] = 0.00000000;
-        A[103] = 0.00000000;
-        A[104] = 0.00000000;
-        A[105] = 0.00000000;
-        A[106] = 0.00000000;
-        A[107] = 0.00000000;
-        A[108] = 0.00000000;
-        A[109] = 0.00000000;
-        A[110] = 0.00000000;
-        A[111] = 0.00000000;
-        A[112] = 0.00000000;
-        A[113] = 0.00000000;
-        A[114] = 0.00000000;
-        A[115] = 0.00000000;
-        A[116] = 0.00000000;
-        A[117] = 0.00000000;
-        A[118] = 0.00000000;
-        A[119] = 0.00000000;
-        A[120] = 0.00000000;
-        A[121] = 0.00000000;
-        A[122] = 0.00000000;
-        A[123] = 0.00000000;
-        A[124] = 0.00000000;
-        A[125] = 0.00000000;
-        A[126] = 0.00000000;
-        A[127] = 0.00000000;
-        A[128] = 0.00000000;
-        A[129] = 0.00000000;
-        A[130] = 0.00000000;
-        A[131] = 0.00000000;
-        A[132] = 0.00000000;
-        A[133] = 0.00000000;
-        A[134] = 0.00000000;
-        A[135] = 0.00000000;
-        A[136] = 0.00000000;
-        A[137] = 0.00000000;
-        A[138] = 0.00000000;
-        A[139] = 0.00000000;
-        A[140] = 0.00000000;
-        A[141] = 0.00000000;
-        A[142] = 0.00000000;
-        A[143] = 0.00000000;
-        A[144] = 0.00000000;
-        A[145] = 0.00000000;
-        A[146] = 0.00000000;
-        A[147] = 0.00000000;
-        A[148] = 0.00000000;
-        A[149] = 0.00000000;
-        A[150] = 0.00000000;
-        A[151] = 0.00000000;
-        A[152] = 0.00000000;
-        A[153] = 0.00000000;
-        A[154] = 0.00000000;
-        A[155] = 0.00000000;
-        A[156] = 0.00000000;
-        A[157] = 0.00000000;
-        A[158] = 0.00000000;
-        A[159] = 0.00000000;
-        A[160] = 0.00000000;
-        A[161] = 0.00000000;
-        A[162] = 0.00000000;
-        A[163] = 0.00000000;
-        A[164] = 0.00000000;
-        A[165] = 0.00000000;
-        A[166] = 0.00000000;
-        A[167] = 0.00000000;
-        A[168] = 0.00000000;
-        A[169] = 0.00000000;
-        A[170] = 0.00000000;
-        A[171] = 0.00000000;
-        A[172] = 0.00000000;
-        A[173] = 0.00000000;
-        A[174] = 0.00000000;
-        A[175] = 0.00000000;
-        A[176] = 0.00000000;
-        A[177] = 0.00000000;
-        A[178] = 0.00000000;
-        A[179] = 0.00000000;
-        A[180] = 0.00000000;
-        A[181] = 0.00000000;
-        A[182] = 0.00000000;
-        A[183] = 0.00000000;
-        A[184] = 0.00000000;
-        A[185] = 0.00000000;
-        A[186] = 0.00000000;
-        A[187] = 0.00000000;
-        A[188] = 0.00000000;
-        A[189] = 0.00000000;
-        A[190] = 0.00000000;
-        A[191] = 0.00000000;
-        A[192] = 0.00000000;
-        A[193] = 0.00000000;
-        A[194] = 0.00000000;
-        A[195] = 0.00000000;
-        A[196] = 0.00000000;
-        A[197] = 0.00000000;
-        A[198] = 0.00000000;
-        A[199] = 0.00000000;
-        A[200] = 0.00000000;
-        A[201] = 0.00000000;
-        A[202] = 0.00000000;
-        A[203] = 0.00000000;
-        A[204] = 0.00000000;
-        A[205] = 0.00000000;
-        A[206] = 0.00000000;
-        A[207] = 0.00000000;
-        A[208] = 0.00000000;
-        A[209] = 0.00000000;
-        A[210] = 0.00000000;
-        A[211] = 0.00000000;
-        A[212] = 0.00000000;
-        A[213] = 0.00000000;
-        A[214] = 0.00000000;
-        A[215] = 0.00000000;
-        A[216] = 0.01305115*G3_;
-        A[217] = 0.00246914*G3_;
-        A[218] = 0.00000000;
-        A[219] = 0.00000000;
-        A[220] = 0.00000000;
-        A[221] = 0.00000000;
-        A[222] = 0.00000000;
-        A[223] = 0.00000000;
-        A[224] = 0.00000000;
-        A[225] = 0.07901235*G3_;
-        A[226] = -0.01693122*G3_;
-        A[227] = 0.01128748*G3_;
-        A[228] = 0.00000000;
-        A[229] = 0.01305115*G2_;
-        A[230] = 0.00246914*G2_;
-        A[231] = 0.07901235*G2_;
-        A[232] = -0.01693122*G2_;
-        A[233] = 0.01128748*G2_;
-        A[234] = 0.00000000;
-        A[235] = 0.00000000;
-        A[236] = 0.00000000;
-        A[237] = 0.00000000;
-        A[238] = 0.00000000;
-        A[239] = 0.00000000;
-        A[240] = -0.00767196*G3_;
-        A[241] = -0.00767196*G3_;
-        A[242] = 0.00000000;
-        A[243] = 0.00000000;
-        A[244] = 0.00000000;
-        A[245] = 0.00000000;
-        A[246] = 0.00000000;
-        A[247] = 0.00000000;
-        A[248] = 0.00000000;
-        A[249] = -0.01693122*G3_;
-        A[250] = 0.08253968*G3_;
-        A[251] = -0.01693122*G3_;
-        A[252] = 0.00000000;
-        A[253] = -0.00767196*G2_;
-        A[254] = -0.00767196*G2_;
-        A[255] = -0.01693122*G2_;
-        A[256] = 0.08253968*G2_;
-        A[257] = -0.01693122*G2_;
-        A[258] = 0.00000000;
-        A[259] = 0.00000000;
-        A[260] = 0.00000000;
-        A[261] = 0.00000000;
-        A[262] = 0.00000000;
-        A[263] = 0.00000000;
-        A[264] = 0.00246914*G3_;
-        A[265] = 0.01305115*G3_;
-        A[266] = 0.00000000;
-        A[267] = 0.00000000;
-        A[268] = 0.00000000;
-        A[269] = 0.00000000;
-        A[270] = 0.00000000;
-        A[271] = 0.00000000;
-        A[272] = 0.00000000;
-        A[273] = 0.01128748*G3_;
-        A[274] = -0.01693122*G3_;
-        A[275] = 0.07901235*G3_;
-        A[276] = 0.00000000;
-        A[277] = 0.00246914*G2_;
-        A[278] = 0.01305115*G2_;
-        A[279] = 0.01128748*G2_;
-        A[280] = -0.01693122*G2_;
-        A[281] = 0.07901235*G2_;
-        A[282] = 0.00000000;
-        A[283] = 0.00000000;
-        A[284] = 0.00000000;
-        A[285] = 0.00000000;
-        A[286] = 0.00000000;
-        A[287] = 0.00000000;
-        A[288] = 0.00000000;
-        A[289] = 0.00000000;
-        A[290] = 0.00000000;
-        A[291] = 0.00000000;
-        A[292] = 0.00000000;
-        A[293] = 0.00000000;
-        A[294] = 0.00000000;
-        A[295] = 0.00000000;
-        A[296] = 0.00000000;
-        A[297] = 0.00000000;
-        A[298] = 0.00000000;
-        A[299] = 0.00000000;
-        A[300] = 0.00000000;
-        A[301] = 0.00000000;
-        A[302] = 0.00000000;
-        A[303] = 0.00000000;
-        A[304] = 0.00000000;
-        A[305] = 0.00000000;
-        A[306] = 0.00000000;
-        A[307] = 0.00000000;
-        A[308] = 0.00000000;
-        A[309] = 0.00000000;
-        A[310] = 0.00000000;
-        A[311] = 0.00000000;
+        A[39] = 0.0024691358*G2_;
+        A[40] = -0.0076719577*G2_;
+        A[41] = 0.013051146*G2_;
+        A[42] = 0.0;
+        A[43] = 0.0;
+        A[44] = 0.0;
+        A[45] = 0.0;
+        A[46] = 0.0;
+        A[47] = 0.0;
+        A[48] = 0.0;
+        A[49] = 0.0;
+        A[50] = 0.0;
+        A[51] = 0.0;
+        A[52] = 0.0;
+        A[53] = 0.0;
+        A[54] = 0.0;
+        A[55] = 0.0;
+        A[56] = 0.0;
+        A[57] = 0.0;
+        A[58] = 0.0;
+        A[59] = 0.0;
+        A[60] = 0.0;
+        A[61] = 0.0;
+        A[62] = 0.0;
+        A[63] = 0.0;
+        A[64] = 0.0;
+        A[65] = 0.0;
+        A[66] = 0.0;
+        A[67] = 0.0;
+        A[68] = 0.0;
+        A[69] = 0.0;
+        A[70] = 0.0;
+        A[71] = 0.0;
+        A[72] = 0.0;
+        A[73] = 0.0;
+        A[74] = 0.0;
+        A[75] = 0.0;
+        A[76] = 0.0;
+        A[77] = 0.0;
+        A[78] = 0.0;
+        A[79] = 0.0;
+        A[80] = 0.0;
+        A[81] = 0.0;
+        A[82] = 0.0;
+        A[83] = 0.0;
+        A[84] = 0.0;
+        A[85] = 0.0;
+        A[86] = 0.0;
+        A[87] = 0.0;
+        A[88] = 0.0;
+        A[89] = 0.0;
+        A[90] = 0.0;
+        A[91] = 0.0;
+        A[92] = 0.0;
+        A[93] = 0.0;
+        A[94] = 0.0;
+        A[95] = 0.0;
+        A[96] = 0.0;
+        A[97] = 0.0;
+        A[98] = 0.0;
+        A[99] = 0.0;
+        A[100] = 0.0;
+        A[101] = 0.0;
+        A[102] = 0.0;
+        A[103] = 0.0;
+        A[104] = 0.0;
+        A[105] = 0.0;
+        A[106] = 0.0;
+        A[107] = 0.0;
+        A[108] = 0.0;
+        A[109] = 0.0;
+        A[110] = 0.0;
+        A[111] = 0.0;
+        A[112] = 0.0;
+        A[113] = 0.0;
+        A[114] = 0.0;
+        A[115] = 0.0;
+        A[116] = 0.0;
+        A[117] = 0.0;
+        A[118] = 0.0;
+        A[119] = 0.0;
+        A[120] = 0.0;
+        A[121] = 0.0;
+        A[122] = 0.0;
+        A[123] = 0.0;
+        A[124] = 0.0;
+        A[125] = 0.0;
+        A[126] = 0.0;
+        A[127] = 0.0;
+        A[128] = 0.0;
+        A[129] = 0.0;
+        A[130] = 0.0;
+        A[131] = 0.0;
+        A[132] = 0.0;
+        A[133] = 0.0;
+        A[134] = 0.0;
+        A[135] = 0.0;
+        A[136] = 0.0;
+        A[137] = 0.0;
+        A[138] = 0.0;
+        A[139] = 0.0;
+        A[140] = 0.0;
+        A[141] = 0.0;
+        A[142] = 0.0;
+        A[143] = 0.0;
+        A[144] = 0.0;
+        A[145] = 0.0;
+        A[146] = 0.0;
+        A[147] = 0.0;
+        A[148] = 0.0;
+        A[149] = 0.0;
+        A[150] = 0.0;
+        A[151] = 0.0;
+        A[152] = 0.0;
+        A[153] = 0.0;
+        A[154] = 0.0;
+        A[155] = 0.0;
+        A[156] = 0.0;
+        A[157] = 0.0;
+        A[158] = 0.0;
+        A[159] = 0.0;
+        A[160] = 0.0;
+        A[161] = 0.0;
+        A[162] = 0.0;
+        A[163] = 0.0;
+        A[164] = 0.0;
+        A[165] = 0.0;
+        A[166] = 0.0;
+        A[167] = 0.0;
+        A[168] = 0.0;
+        A[169] = 0.0;
+        A[170] = 0.0;
+        A[171] = 0.0;
+        A[172] = 0.0;
+        A[173] = 0.0;
+        A[174] = 0.0;
+        A[175] = 0.0;
+        A[176] = 0.0;
+        A[177] = 0.0;
+        A[178] = 0.0;
+        A[179] = 0.0;
+        A[180] = 0.0;
+        A[181] = 0.0;
+        A[182] = 0.0;
+        A[183] = 0.0;
+        A[184] = 0.0;
+        A[185] = 0.0;
+        A[186] = 0.0;
+        A[187] = 0.0;
+        A[188] = 0.0;
+        A[189] = 0.0;
+        A[190] = 0.0;
+        A[191] = 0.0;
+        A[192] = 0.0;
+        A[193] = 0.0;
+        A[194] = 0.0;
+        A[195] = 0.0;
+        A[196] = 0.0;
+        A[197] = 0.0;
+        A[198] = 0.0;
+        A[199] = 0.0;
+        A[200] = 0.0;
+        A[201] = 0.0;
+        A[202] = 0.0;
+        A[203] = 0.0;
+        A[204] = 0.0;
+        A[205] = 0.0;
+        A[206] = 0.0;
+        A[207] = 0.0;
+        A[208] = 0.0;
+        A[209] = 0.0;
+        A[210] = 0.0;
+        A[211] = 0.0;
+        A[212] = 0.0;
+        A[213] = 0.0;
+        A[214] = 0.0;
+        A[215] = 0.0;
+        A[216] = 0.013051146*G3_;
+        A[217] = 0.0024691358*G3_;
+        A[218] = 0.0;
+        A[219] = 0.0;
+        A[220] = 0.0;
+        A[221] = 0.0;
+        A[222] = 0.0;
+        A[223] = 0.0;
+        A[224] = 0.0;
+        A[225] = 0.079012346*G3_;
+        A[226] = -0.016931217*G3_;
+        A[227] = 0.011287478*G3_;
+        A[228] = 0.0;
+        A[229] = 0.013051146*G2_;
+        A[230] = 0.0024691358*G2_;
+        A[231] = 0.079012346*G2_;
+        A[232] = -0.016931217*G2_;
+        A[233] = 0.011287478*G2_;
+        A[234] = 0.0;
+        A[235] = 0.0;
+        A[236] = 0.0;
+        A[237] = 0.0;
+        A[238] = 0.0;
+        A[239] = 0.0;
+        A[240] = -0.0076719577*G3_;
+        A[241] = -0.0076719577*G3_;
+        A[242] = 0.0;
+        A[243] = 0.0;
+        A[244] = 0.0;
+        A[245] = 0.0;
+        A[246] = 0.0;
+        A[247] = 0.0;
+        A[248] = 0.0;
+        A[249] = -0.016931217*G3_;
+        A[250] = 0.082539683*G3_;
+        A[251] = -0.016931217*G3_;
+        A[252] = 0.0;
+        A[253] = -0.0076719577*G2_;
+        A[254] = -0.0076719577*G2_;
+        A[255] = -0.016931217*G2_;
+        A[256] = 0.082539683*G2_;
+        A[257] = -0.016931217*G2_;
+        A[258] = 0.0;
+        A[259] = 0.0;
+        A[260] = 0.0;
+        A[261] = 0.0;
+        A[262] = 0.0;
+        A[263] = 0.0;
+        A[264] = 0.0024691358*G3_;
+        A[265] = 0.013051146*G3_;
+        A[266] = 0.0;
+        A[267] = 0.0;
+        A[268] = 0.0;
+        A[269] = 0.0;
+        A[270] = 0.0;
+        A[271] = 0.0;
+        A[272] = 0.0;
+        A[273] = 0.011287478*G3_;
+        A[274] = -0.016931217*G3_;
+        A[275] = 0.079012346*G3_;
+        A[276] = 0.0;
+        A[277] = 0.0024691358*G2_;
+        A[278] = 0.013051146*G2_;
+        A[279] = 0.011287478*G2_;
+        A[280] = -0.016931217*G2_;
+        A[281] = 0.079012346*G2_;
+        A[282] = 0.0;
+        A[283] = 0.0;
+        A[284] = 0.0;
+        A[285] = 0.0;
+        A[286] = 0.0;
+        A[287] = 0.0;
+        A[288] = 0.0;
+        A[289] = 0.0;
+        A[290] = 0.0;
+        A[291] = 0.0;
+        A[292] = 0.0;
+        A[293] = 0.0;
+        A[294] = 0.0;
+        A[295] = 0.0;
+        A[296] = 0.0;
+        A[297] = 0.0;
+        A[298] = 0.0;
+        A[299] = 0.0;
+        A[300] = 0.0;
+        A[301] = 0.0;
+        A[302] = 0.0;
+        A[303] = 0.0;
+        A[304] = 0.0;
+        A[305] = 0.0;
+        A[306] = 0.0;
+        A[307] = 0.0;
+        A[308] = 0.0;
+        A[309] = 0.0;
+        A[310] = 0.0;
+        A[311] = 0.0;
         A[312] = 0.01287478*G1_;
-        A[313] = -0.00127866*G1_;
-        A[314] = 0.00000000;
-        A[315] = 0.00000000;
-        A[316] = 0.00000000;
-        A[317] = 0.00000000;
-        A[318] = 0.00000000;
-        A[319] = 0.00000000;
-        A[320] = 0.00000000;
-        A[321] = 0.01305115*G1_;
-        A[322] = -0.00767196*G1_;
-        A[323] = 0.00246914*G1_;
-        A[324] = 0.00000000;
+        A[313] = -0.0012786596*G1_;
+        A[314] = 0.0;
+        A[315] = 0.0;
+        A[316] = 0.0;
+        A[317] = 0.0;
+        A[318] = 0.0;
+        A[319] = 0.0;
+        A[320] = 0.0;
+        A[321] = 0.013051146*G1_;
+        A[322] = -0.0076719577*G1_;
+        A[323] = 0.0024691358*G1_;
+        A[324] = 0.0;
         A[325] = 0.01287478*G0_;
-        A[326] = -0.00127866*G0_;
-        A[327] = 0.01305115*G0_;
-        A[328] = -0.00767196*G0_;
-        A[329] = 0.00246914*G0_;
-        A[330] = 0.00000000;
-        A[331] = 0.00000000;
-        A[332] = 0.00000000;
-        A[333] = 0.00000000;
-        A[334] = 0.00000000;
-        A[335] = 0.00000000;
-        A[336] = -0.00127866*G1_;
+        A[326] = -0.0012786596*G0_;
+        A[327] = 0.013051146*G0_;
+        A[328] = -0.0076719577*G0_;
+        A[329] = 0.0024691358*G0_;
+        A[330] = 0.0;
+        A[331] = 0.0;
+        A[332] = 0.0;
+        A[333] = 0.0;
+        A[334] = 0.0;
+        A[335] = 0.0;
+        A[336] = -0.0012786596*G1_;
         A[337] = 0.01287478*G1_;
-        A[338] = 0.00000000;
-        A[339] = 0.00000000;
-        A[340] = 0.00000000;
-        A[341] = 0.00000000;
-        A[342] = 0.00000000;
-        A[343] = 0.00000000;
-        A[344] = 0.00000000;
-        A[345] = 0.00246914*G1_;
-        A[346] = -0.00767196*G1_;
-        A[347] = 0.01305115*G1_;
-        A[348] = 0.00000000;
-        A[349] = -0.00127866*G0_;
+        A[338] = 0.0;
+        A[339] = 0.0;
+        A[340] = 0.0;
+        A[341] = 0.0;
+        A[342] = 0.0;
+        A[343] = 0.0;
+        A[344] = 0.0;
+        A[345] = 0.0024691358*G1_;
+        A[346] = -0.0076719577*G1_;
+        A[347] = 0.013051146*G1_;
+        A[348] = 0.0;
+        A[349] = -0.0012786596*G0_;
         A[350] = 0.01287478*G0_;
-        A[351] = 0.00246914*G0_;
-        A[352] = -0.00767196*G0_;
-        A[353] = 0.01305115*G0_;
-        A[354] = 0.00000000;
-        A[355] = 0.00000000;
-        A[356] = 0.00000000;
-        A[357] = 0.00000000;
-        A[358] = 0.00000000;
-        A[359] = 0.00000000;
-        A[360] = 0.01305115*G1_;
-        A[361] = 0.00246914*G1_;
-        A[362] = 0.00000000;
-        A[363] = 0.00000000;
-        A[364] = 0.00000000;
-        A[365] = 0.00000000;
-        A[366] = 0.00000000;
-        A[367] = 0.00000000;
-        A[368] = 0.00000000;
-        A[369] = 0.07901235*G1_;
-        A[370] = -0.01693122*G1_;
-        A[371] = 0.01128748*G1_;
-        A[372] = 0.00000000;
-        A[373] = 0.01305115*G0_;
-        A[374] = 0.00246914*G0_;
-        A[375] = 0.07901235*G0_;
-        A[376] = -0.01693122*G0_;
-        A[377] = 0.01128748*G0_;
-        A[378] = 0.00000000;
-        A[379] = 0.00000000;
-        A[380] = 0.00000000;
-        A[381] = 0.00000000;
-        A[382] = 0.00000000;
-        A[383] = 0.00000000;
-        A[384] = -0.00767196*G1_;
-        A[385] = -0.00767196*G1_;
-        A[386] = 0.00000000;
-        A[387] = 0.00000000;
-        A[388] = 0.00000000;
-        A[389] = 0.00000000;
-        A[390] = 0.00000000;
-        A[391] = 0.00000000;
-        A[392] = 0.00000000;
-        A[393] = -0.01693122*G1_;
-        A[394] = 0.08253968*G1_;
-        A[395] = -0.01693122*G1_;
-        A[396] = 0.00000000;
-        A[397] = -0.00767196*G0_;
-        A[398] = -0.00767196*G0_;
-        A[399] = -0.01693122*G0_;
-        A[400] = 0.08253968*G0_;
-        A[401] = -0.01693122*G0_;
-        A[402] = 0.00000000;
-        A[403] = 0.00000000;
-        A[404] = 0.00000000;
-        A[405] = 0.00000000;
-        A[406] = 0.00000000;
-        A[407] = 0.00000000;
-        A[408] = 0.00246914*G1_;
-        A[409] = 0.01305115*G1_;
-        A[410] = 0.00000000;
-        A[411] = 0.00000000;
-        A[412] = 0.00000000;
-        A[413] = 0.00000000;
-        A[414] = 0.00000000;
-        A[415] = 0.00000000;
-        A[416] = 0.00000000;
-        A[417] = 0.01128748*G1_;
-        A[418] = -0.01693122*G1_;
-        A[419] = 0.07901235*G1_;
-        A[420] = 0.00000000;
-        A[421] = 0.00246914*G0_;
-        A[422] = 0.01305115*G0_;
-        A[423] = 0.01128748*G0_;
-        A[424] = -0.01693122*G0_;
-        A[425] = 0.07901235*G0_;
-        A[426] = 0.00000000;
-        A[427] = 0.00000000;
-        A[428] = 0.00000000;
-        A[429] = 0.00000000;
-        A[430] = 0.00000000;
-        A[431] = 0.00000000;
-        A[432] = 0.00000000;
-        A[433] = 0.00000000;
-        A[434] = 0.00000000;
-        A[435] = 0.00000000;
-        A[436] = 0.00000000;
-        A[437] = 0.00000000;
-        A[438] = 0.00000000;
-        A[439] = 0.00000000;
-        A[440] = 0.00000000;
-        A[441] = 0.00000000;
-        A[442] = 0.00000000;
-        A[443] = 0.00000000;
-        A[444] = 0.00000000;
-        A[445] = 0.00000000;
-        A[446] = 0.00000000;
-        A[447] = 0.00000000;
-        A[448] = 0.00000000;
-        A[449] = 0.00000000;
-        A[450] = 0.00000000;
-        A[451] = 0.00000000;
-        A[452] = 0.00000000;
-        A[453] = 0.00000000;
-        A[454] = 0.00000000;
-        A[455] = 0.00000000;
-        A[456] = 0.00000000;
-        A[457] = 0.00000000;
-        A[458] = 0.00000000;
-        A[459] = 0.00000000;
-        A[460] = 0.00000000;
-        A[461] = 0.00000000;
-        A[462] = 0.00000000;
-        A[463] = 0.00000000;
-        A[464] = 0.00000000;
-        A[465] = 0.00000000;
-        A[466] = 0.00000000;
-        A[467] = 0.00000000;
-        A[468] = 0.00000000;
-        A[469] = 0.00000000;
-        A[470] = 0.00000000;
-        A[471] = 0.00000000;
-        A[472] = 0.00000000;
-        A[473] = 0.00000000;
-        A[474] = 0.00000000;
-        A[475] = 0.00000000;
-        A[476] = 0.00000000;
-        A[477] = 0.00000000;
-        A[478] = 0.00000000;
-        A[479] = 0.00000000;
-        A[480] = 0.00000000;
-        A[481] = 0.00000000;
-        A[482] = 0.00000000;
-        A[483] = 0.00000000;
-        A[484] = 0.00000000;
-        A[485] = 0.00000000;
-        A[486] = 0.00000000;
-        A[487] = 0.00000000;
-        A[488] = 0.00000000;
-        A[489] = 0.00000000;
-        A[490] = 0.00000000;
-        A[491] = 0.00000000;
-        A[492] = 0.00000000;
-        A[493] = 0.00000000;
-        A[494] = 0.00000000;
-        A[495] = 0.00000000;
-        A[496] = 0.00000000;
-        A[497] = 0.00000000;
-        A[498] = 0.00000000;
-        A[499] = 0.00000000;
-        A[500] = 0.00000000;
-        A[501] = 0.00000000;
-        A[502] = 0.00000000;
-        A[503] = 0.00000000;
-        A[504] = 0.00000000;
-        A[505] = 0.00000000;
-        A[506] = 0.00000000;
-        A[507] = 0.00000000;
-        A[508] = 0.00000000;
-        A[509] = 0.00000000;
-        A[510] = 0.00000000;
-        A[511] = 0.00000000;
-        A[512] = 0.00000000;
-        A[513] = 0.00000000;
-        A[514] = 0.00000000;
-        A[515] = 0.00000000;
-        A[516] = 0.00000000;
-        A[517] = 0.00000000;
-        A[518] = 0.00000000;
-        A[519] = 0.00000000;
-        A[520] = 0.00000000;
-        A[521] = 0.00000000;
-        A[522] = 0.00000000;
-        A[523] = 0.00000000;
-        A[524] = 0.00000000;
-        A[525] = 0.00000000;
-        A[526] = 0.00000000;
-        A[527] = 0.00000000;
-        A[528] = 0.00000000;
-        A[529] = 0.00000000;
-        A[530] = 0.00000000;
-        A[531] = 0.00000000;
-        A[532] = 0.00000000;
-        A[533] = 0.00000000;
-        A[534] = 0.00000000;
-        A[535] = 0.00000000;
-        A[536] = 0.00000000;
-        A[537] = 0.00000000;
-        A[538] = 0.00000000;
-        A[539] = 0.00000000;
-        A[540] = 0.00000000;
-        A[541] = 0.00000000;
-        A[542] = 0.00000000;
-        A[543] = 0.00000000;
-        A[544] = 0.00000000;
-        A[545] = 0.00000000;
-        A[546] = 0.00000000;
-        A[547] = 0.00000000;
-        A[548] = 0.00000000;
-        A[549] = 0.00000000;
-        A[550] = 0.00000000;
-        A[551] = 0.00000000;
-        A[552] = 0.00000000;
-        A[553] = 0.00000000;
-        A[554] = 0.00000000;
-        A[555] = 0.00000000;
-        A[556] = 0.00000000;
-        A[557] = 0.00000000;
-        A[558] = 0.00000000;
-        A[559] = 0.00000000;
-        A[560] = 0.00000000;
-        A[561] = 0.00000000;
-        A[562] = 0.00000000;
-        A[563] = 0.00000000;
-        A[564] = 0.00000000;
-        A[565] = 0.00000000;
-        A[566] = 0.00000000;
-        A[567] = 0.00000000;
-        A[568] = 0.00000000;
-        A[569] = 0.00000000;
-        A[570] = 0.00000000;
-        A[571] = 0.00000000;
-        A[572] = 0.00000000;
-        A[573] = 0.00000000;
-        A[574] = 0.00000000;
-        A[575] = 0.00000000;
+        A[351] = 0.0024691358*G0_;
+        A[352] = -0.0076719577*G0_;
+        A[353] = 0.013051146*G0_;
+        A[354] = 0.0;
+        A[355] = 0.0;
+        A[356] = 0.0;
+        A[357] = 0.0;
+        A[358] = 0.0;
+        A[359] = 0.0;
+        A[360] = 0.013051146*G1_;
+        A[361] = 0.0024691358*G1_;
+        A[362] = 0.0;
+        A[363] = 0.0;
+        A[364] = 0.0;
+        A[365] = 0.0;
+        A[366] = 0.0;
+        A[367] = 0.0;
+        A[368] = 0.0;
+        A[369] = 0.079012346*G1_;
+        A[370] = -0.016931217*G1_;
+        A[371] = 0.011287478*G1_;
+        A[372] = 0.0;
+        A[373] = 0.013051146*G0_;
+        A[374] = 0.0024691358*G0_;
+        A[375] = 0.079012346*G0_;
+        A[376] = -0.016931217*G0_;
+        A[377] = 0.011287478*G0_;
+        A[378] = 0.0;
+        A[379] = 0.0;
+        A[380] = 0.0;
+        A[381] = 0.0;
+        A[382] = 0.0;
+        A[383] = 0.0;
+        A[384] = -0.0076719577*G1_;
+        A[385] = -0.0076719577*G1_;
+        A[386] = 0.0;
+        A[387] = 0.0;
+        A[388] = 0.0;
+        A[389] = 0.0;
+        A[390] = 0.0;
+        A[391] = 0.0;
+        A[392] = 0.0;
+        A[393] = -0.016931217*G1_;
+        A[394] = 0.082539683*G1_;
+        A[395] = -0.016931217*G1_;
+        A[396] = 0.0;
+        A[397] = -0.0076719577*G0_;
+        A[398] = -0.0076719577*G0_;
+        A[399] = -0.016931217*G0_;
+        A[400] = 0.082539683*G0_;
+        A[401] = -0.016931217*G0_;
+        A[402] = 0.0;
+        A[403] = 0.0;
+        A[404] = 0.0;
+        A[405] = 0.0;
+        A[406] = 0.0;
+        A[407] = 0.0;
+        A[408] = 0.0024691358*G1_;
+        A[409] = 0.013051146*G1_;
+        A[410] = 0.0;
+        A[411] = 0.0;
+        A[412] = 0.0;
+        A[413] = 0.0;
+        A[414] = 0.0;
+        A[415] = 0.0;
+        A[416] = 0.0;
+        A[417] = 0.011287478*G1_;
+        A[418] = -0.016931217*G1_;
+        A[419] = 0.079012346*G1_;
+        A[420] = 0.0;
+        A[421] = 0.0024691358*G0_;
+        A[422] = 0.013051146*G0_;
+        A[423] = 0.011287478*G0_;
+        A[424] = -0.016931217*G0_;
+        A[425] = 0.079012346*G0_;
+        A[426] = 0.0;
+        A[427] = 0.0;
+        A[428] = 0.0;
+        A[429] = 0.0;
+        A[430] = 0.0;
+        A[431] = 0.0;
+        A[432] = 0.0;
+        A[433] = 0.0;
+        A[434] = 0.0;
+        A[435] = 0.0;
+        A[436] = 0.0;
+        A[437] = 0.0;
+        A[438] = 0.0;
+        A[439] = 0.0;
+        A[440] = 0.0;
+        A[441] = 0.0;
+        A[442] = 0.0;
+        A[443] = 0.0;
+        A[444] = 0.0;
+        A[445] = 0.0;
+        A[446] = 0.0;
+        A[447] = 0.0;
+        A[448] = 0.0;
+        A[449] = 0.0;
+        A[450] = 0.0;
+        A[451] = 0.0;
+        A[452] = 0.0;
+        A[453] = 0.0;
+        A[454] = 0.0;
+        A[455] = 0.0;
+        A[456] = 0.0;
+        A[457] = 0.0;
+        A[458] = 0.0;
+        A[459] = 0.0;
+        A[460] = 0.0;
+        A[461] = 0.0;
+        A[462] = 0.0;
+        A[463] = 0.0;
+        A[464] = 0.0;
+        A[465] = 0.0;
+        A[466] = 0.0;
+        A[467] = 0.0;
+        A[468] = 0.0;
+        A[469] = 0.0;
+        A[470] = 0.0;
+        A[471] = 0.0;
+        A[472] = 0.0;
+        A[473] = 0.0;
+        A[474] = 0.0;
+        A[475] = 0.0;
+        A[476] = 0.0;
+        A[477] = 0.0;
+        A[478] = 0.0;
+        A[479] = 0.0;
+        A[480] = 0.0;
+        A[481] = 0.0;
+        A[482] = 0.0;
+        A[483] = 0.0;
+        A[484] = 0.0;
+        A[485] = 0.0;
+        A[486] = 0.0;
+        A[487] = 0.0;
+        A[488] = 0.0;
+        A[489] = 0.0;
+        A[490] = 0.0;
+        A[491] = 0.0;
+        A[492] = 0.0;
+        A[493] = 0.0;
+        A[494] = 0.0;
+        A[495] = 0.0;
+        A[496] = 0.0;
+        A[497] = 0.0;
+        A[498] = 0.0;
+        A[499] = 0.0;
+        A[500] = 0.0;
+        A[501] = 0.0;
+        A[502] = 0.0;
+        A[503] = 0.0;
+        A[504] = 0.0;
+        A[505] = 0.0;
+        A[506] = 0.0;
+        A[507] = 0.0;
+        A[508] = 0.0;
+        A[509] = 0.0;
+        A[510] = 0.0;
+        A[511] = 0.0;
+        A[512] = 0.0;
+        A[513] = 0.0;
+        A[514] = 0.0;
+        A[515] = 0.0;
+        A[516] = 0.0;
+        A[517] = 0.0;
+        A[518] = 0.0;
+        A[519] = 0.0;
+        A[520] = 0.0;
+        A[521] = 0.0;
+        A[522] = 0.0;
+        A[523] = 0.0;
+        A[524] = 0.0;
+        A[525] = 0.0;
+        A[526] = 0.0;
+        A[527] = 0.0;
+        A[528] = 0.0;
+        A[529] = 0.0;
+        A[530] = 0.0;
+        A[531] = 0.0;
+        A[532] = 0.0;
+        A[533] = 0.0;
+        A[534] = 0.0;
+        A[535] = 0.0;
+        A[536] = 0.0;
+        A[537] = 0.0;
+        A[538] = 0.0;
+        A[539] = 0.0;
+        A[540] = 0.0;
+        A[541] = 0.0;
+        A[542] = 0.0;
+        A[543] = 0.0;
+        A[544] = 0.0;
+        A[545] = 0.0;
+        A[546] = 0.0;
+        A[547] = 0.0;
+        A[548] = 0.0;
+        A[549] = 0.0;
+        A[550] = 0.0;
+        A[551] = 0.0;
+        A[552] = 0.0;
+        A[553] = 0.0;
+        A[554] = 0.0;
+        A[555] = 0.0;
+        A[556] = 0.0;
+        A[557] = 0.0;
+        A[558] = 0.0;
+        A[559] = 0.0;
+        A[560] = 0.0;
+        A[561] = 0.0;
+        A[562] = 0.0;
+        A[563] = 0.0;
+        A[564] = 0.0;
+        A[565] = 0.0;
+        A[566] = 0.0;
+        A[567] = 0.0;
+        A[568] = 0.0;
+        A[569] = 0.0;
+        A[570] = 0.0;
+        A[571] = 0.0;
+        A[572] = 0.0;
+        A[573] = 0.0;
+        A[574] = 0.0;
+        A[575] = 0.0;
           break;
         }
       case 1:
         {
           A[0] = 0.01287478*G3_;
-        A[1] = -0.00127866*G3_;
-        A[2] = 0.00000000;
-        A[3] = 0.00000000;
-        A[4] = 0.00000000;
-        A[5] = 0.00000000;
-        A[6] = 0.00000000;
-        A[7] = 0.00000000;
-        A[8] = 0.00000000;
-        A[9] = 0.01305115*G3_;
-        A[10] = -0.00767196*G3_;
-        A[11] = 0.00246914*G3_;
+        A[1] = -0.0012786596*G3_;
+        A[2] = 0.0;
+        A[3] = 0.0;
+        A[4] = 0.0;
+        A[5] = 0.0;
+        A[6] = 0.0;
+        A[7] = 0.0;
+        A[8] = 0.0;
+        A[9] = 0.013051146*G3_;
+        A[10] = -0.0076719577*G3_;
+        A[11] = 0.0024691358*G3_;
         A[12] = 0.01287478*G2_;
-        A[13] = 0.00000000;
-        A[14] = -0.00127866*G2_;
-        A[15] = 0.00000000;
-        A[16] = 0.00000000;
-        A[17] = 0.00000000;
-        A[18] = 0.01305115*G2_;
-        A[19] = -0.00767196*G2_;
-        A[20] = 0.00246914*G2_;
-        A[21] = 0.00000000;
-        A[22] = 0.00000000;
-        A[23] = 0.00000000;
-        A[24] = -0.00127866*G3_;
+        A[13] = 0.0;
+        A[14] = -0.0012786596*G2_;
+        A[15] = 0.0;
+        A[16] = 0.0;
+        A[17] = 0.0;
+        A[18] = 0.013051146*G2_;
+        A[19] = -0.0076719577*G2_;
+        A[20] = 0.0024691358*G2_;
+        A[21] = 0.0;
+        A[22] = 0.0;
+        A[23] = 0.0;
+        A[24] = -0.0012786596*G3_;
         A[25] = 0.01287478*G3_;
-        A[26] = 0.00000000;
-        A[27] = 0.00000000;
-        A[28] = 0.00000000;
-        A[29] = 0.00000000;
-        A[30] = 0.00000000;
-        A[31] = 0.00000000;
-        A[32] = 0.00000000;
-        A[33] = 0.00246914*G3_;
-        A[34] = -0.00767196*G3_;
-        A[35] = 0.01305115*G3_;
-        A[36] = -0.00127866*G2_;
-        A[37] = 0.00000000;
+        A[26] = 0.0;
+        A[27] = 0.0;
+        A[28] = 0.0;
+        A[29] = 0.0;
+        A[30] = 0.0;
+        A[31] = 0.0;
+        A[32] = 0.0;
+        A[33] = 0.0024691358*G3_;
+        A[34] = -0.0076719577*G3_;
+        A[35] = 0.013051146*G3_;
+        A[36] = -0.0012786596*G2_;
+        A[37] = 0.0;
         A[38] = 0.01287478*G2_;
-        A[39] = 0.00000000;
-        A[40] = 0.00000000;
-        A[41] = 0.00000000;
-        A[42] = 0.00246914*G2_;
-        A[43] = -0.00767196*G2_;
-        A[44] = 0.01305115*G2_;
-        A[45] = 0.00000000;
-        A[46] = 0.00000000;
-        A[47] = 0.00000000;
-        A[48] = 0.00000000;
-        A[49] = 0.00000000;
-        A[50] = 0.00000000;
-        A[51] = 0.00000000;
-        A[52] = 0.00000000;
-        A[53] = 0.00000000;
-        A[54] = 0.00000000;
-        A[55] = 0.00000000;
-        A[56] = 0.00000000;
-        A[57] = 0.00000000;
-        A[58] = 0.00000000;
-        A[59] = 0.00000000;
-        A[60] = 0.00000000;
-        A[61] = 0.00000000;
-        A[62] = 0.00000000;
-        A[63] = 0.00000000;
-        A[64] = 0.00000000;
-        A[65] = 0.00000000;
-        A[66] = 0.00000000;
-        A[67] = 0.00000000;
-        A[68] = 0.00000000;
-        A[69] = 0.00000000;
-        A[70] = 0.00000000;
-        A[71] = 0.00000000;
-        A[72] = 0.00000000;
-        A[73] = 0.00000000;
-        A[74] = 0.00000000;
-        A[75] = 0.00000000;
-        A[76] = 0.00000000;
-        A[77] = 0.00000000;
-        A[78] = 0.00000000;
-        A[79] = 0.00000000;
-        A[80] = 0.00000000;
-        A[81] = 0.00000000;
-        A[82] = 0.00000000;
-        A[83] = 0.00000000;
-        A[84] = 0.00000000;
-        A[85] = 0.00000000;
-        A[86] = 0.00000000;
-        A[87] = 0.00000000;
-        A[88] = 0.00000000;
-        A[89] = 0.00000000;
-        A[90] = 0.00000000;
-        A[91] = 0.00000000;
-        A[92] = 0.00000000;
-        A[93] = 0.00000000;
-        A[94] = 0.00000000;
-        A[95] = 0.00000000;
-        A[96] = 0.00000000;
-        A[97] = 0.00000000;
-        A[98] = 0.00000000;
-        A[99] = 0.00000000;
-        A[100] = 0.00000000;
-        A[101] = 0.00000000;
-        A[102] = 0.00000000;
-        A[103] = 0.00000000;
-        A[104] = 0.00000000;
-        A[105] = 0.00000000;
-        A[106] = 0.00000000;
-        A[107] = 0.00000000;
-        A[108] = 0.00000000;
-        A[109] = 0.00000000;
-        A[110] = 0.00000000;
-        A[111] = 0.00000000;
-        A[112] = 0.00000000;
-        A[113] = 0.00000000;
-        A[114] = 0.00000000;
-        A[115] = 0.00000000;
-        A[116] = 0.00000000;
-        A[117] = 0.00000000;
-        A[118] = 0.00000000;
-        A[119] = 0.00000000;
-        A[120] = 0.00000000;
-        A[121] = 0.00000000;
-        A[122] = 0.00000000;
-        A[123] = 0.00000000;
-        A[124] = 0.00000000;
-        A[125] = 0.00000000;
-        A[126] = 0.00000000;
-        A[127] = 0.00000000;
-        A[128] = 0.00000000;
-        A[129] = 0.00000000;
-        A[130] = 0.00000000;
-        A[131] = 0.00000000;
-        A[132] = 0.00000000;
-        A[133] = 0.00000000;
-        A[134] = 0.00000000;
-        A[135] = 0.00000000;
-        A[136] = 0.00000000;
-        A[137] = 0.00000000;
-        A[138] = 0.00000000;
-        A[139] = 0.00000000;
-        A[140] = 0.00000000;
-        A[141] = 0.00000000;
-        A[142] = 0.00000000;
-        A[143] = 0.00000000;
-        A[144] = 0.00000000;
-        A[145] = 0.00000000;
-        A[146] = 0.00000000;
-        A[147] = 0.00000000;
-        A[148] = 0.00000000;
-        A[149] = 0.00000000;
-        A[150] = 0.00000000;
-        A[151] = 0.00000000;
-        A[152] = 0.00000000;
-        A[153] = 0.00000000;
-        A[154] = 0.00000000;
-        A[155] = 0.00000000;
-        A[156] = 0.00000000;
-        A[157] = 0.00000000;
-        A[158] = 0.00000000;
-        A[159] = 0.00000000;
-        A[160] = 0.00000000;
-        A[161] = 0.00000000;
-        A[162] = 0.00000000;
-        A[163] = 0.00000000;
-        A[164] = 0.00000000;
-        A[165] = 0.00000000;
-        A[166] = 0.00000000;
-        A[167] = 0.00000000;
-        A[168] = 0.00000000;
-        A[169] = 0.00000000;
-        A[170] = 0.00000000;
-        A[171] = 0.00000000;
-        A[172] = 0.00000000;
-        A[173] = 0.00000000;
-        A[174] = 0.00000000;
-        A[175] = 0.00000000;
-        A[176] = 0.00000000;
-        A[177] = 0.00000000;
-        A[178] = 0.00000000;
-        A[179] = 0.00000000;
-        A[180] = 0.00000000;
-        A[181] = 0.00000000;
-        A[182] = 0.00000000;
-        A[183] = 0.00000000;
-        A[184] = 0.00000000;
-        A[185] = 0.00000000;
-        A[186] = 0.00000000;
-        A[187] = 0.00000000;
-        A[188] = 0.00000000;
-        A[189] = 0.00000000;
-        A[190] = 0.00000000;
-        A[191] = 0.00000000;
-        A[192] = 0.00000000;
-        A[193] = 0.00000000;
-        A[194] = 0.00000000;
-        A[195] = 0.00000000;
-        A[196] = 0.00000000;
-        A[197] = 0.00000000;
-        A[198] = 0.00000000;
-        A[199] = 0.00000000;
-        A[200] = 0.00000000;
-        A[201] = 0.00000000;
-        A[202] = 0.00000000;
-        A[203] = 0.00000000;
-        A[204] = 0.00000000;
-        A[205] = 0.00000000;
-        A[206] = 0.00000000;
-        A[207] = 0.00000000;
-        A[208] = 0.00000000;
-        A[209] = 0.00000000;
-        A[210] = 0.00000000;
-        A[211] = 0.00000000;
-        A[212] = 0.00000000;
-        A[213] = 0.00000000;
-        A[214] = 0.00000000;
-        A[215] = 0.00000000;
-        A[216] = 0.01305115*G3_;
-        A[217] = 0.00246914*G3_;
-        A[218] = 0.00000000;
-        A[219] = 0.00000000;
-        A[220] = 0.00000000;
-        A[221] = 0.00000000;
-        A[222] = 0.00000000;
-        A[223] = 0.00000000;
-        A[224] = 0.00000000;
-        A[225] = 0.07901235*G3_;
-        A[226] = -0.01693122*G3_;
-        A[227] = 0.01128748*G3_;
-        A[228] = 0.01305115*G2_;
-        A[229] = 0.00000000;
-        A[230] = 0.00246914*G2_;
-        A[231] = 0.00000000;
-        A[232] = 0.00000000;
-        A[233] = 0.00000000;
-        A[234] = 0.07901235*G2_;
-        A[235] = -0.01693122*G2_;
-        A[236] = 0.01128748*G2_;
-        A[237] = 0.00000000;
-        A[238] = 0.00000000;
-        A[239] = 0.00000000;
-        A[240] = -0.00767196*G3_;
-        A[241] = -0.00767196*G3_;
-        A[242] = 0.00000000;
-        A[243] = 0.00000000;
-        A[244] = 0.00000000;
-        A[245] = 0.00000000;
-        A[246] = 0.00000000;
-        A[247] = 0.00000000;
-        A[248] = 0.00000000;
-        A[249] = -0.01693122*G3_;
-        A[250] = 0.08253968*G3_;
-        A[251] = -0.01693122*G3_;
-        A[252] = -0.00767196*G2_;
-        A[253] = 0.00000000;
-        A[254] = -0.00767196*G2_;
-        A[255] = 0.00000000;
-        A[256] = 0.00000000;
-        A[257] = 0.00000000;
-        A[258] = -0.01693122*G2_;
-        A[259] = 0.08253968*G2_;
-        A[260] = -0.01693122*G2_;
-        A[261] = 0.00000000;
-        A[262] = 0.00000000;
-        A[263] = 0.00000000;
-        A[264] = 0.00246914*G3_;
-        A[265] = 0.01305115*G3_;
-        A[266] = 0.00000000;
-        A[267] = 0.00000000;
-        A[268] = 0.00000000;
-        A[269] = 0.00000000;
-        A[270] = 0.00000000;
-        A[271] = 0.00000000;
-        A[272] = 0.00000000;
-        A[273] = 0.01128748*G3_;
-        A[274] = -0.01693122*G3_;
-        A[275] = 0.07901235*G3_;
-        A[276] = 0.00246914*G2_;
-        A[277] = 0.00000000;
-        A[278] = 0.01305115*G2_;
-        A[279] = 0.00000000;
-        A[280] = 0.00000000;
-        A[281] = 0.00000000;
-        A[282] = 0.01128748*G2_;
-        A[283] = -0.01693122*G2_;
-        A[284] = 0.07901235*G2_;
-        A[285] = 0.00000000;
-        A[286] = 0.00000000;
-        A[287] = 0.00000000;
+        A[39] = 0.0;
+        A[40] = 0.0;
+        A[41] = 0.0;
+        A[42] = 0.0024691358*G2_;
+        A[43] = -0.0076719577*G2_;
+        A[44] = 0.013051146*G2_;
+        A[45] = 0.0;
+        A[46] = 0.0;
+        A[47] = 0.0;
+        A[48] = 0.0;
+        A[49] = 0.0;
+        A[50] = 0.0;
+        A[51] = 0.0;
+        A[52] = 0.0;
+        A[53] = 0.0;
+        A[54] = 0.0;
+        A[55] = 0.0;
+        A[56] = 0.0;
+        A[57] = 0.0;
+        A[58] = 0.0;
+        A[59] = 0.0;
+        A[60] = 0.0;
+        A[61] = 0.0;
+        A[62] = 0.0;
+        A[63] = 0.0;
+        A[64] = 0.0;
+        A[65] = 0.0;
+        A[66] = 0.0;
+        A[67] = 0.0;
+        A[68] = 0.0;
+        A[69] = 0.0;
+        A[70] = 0.0;
+        A[71] = 0.0;
+        A[72] = 0.0;
+        A[73] = 0.0;
+        A[74] = 0.0;
+        A[75] = 0.0;
+        A[76] = 0.0;
+        A[77] = 0.0;
+        A[78] = 0.0;
+        A[79] = 0.0;
+        A[80] = 0.0;
+        A[81] = 0.0;
+        A[82] = 0.0;
+        A[83] = 0.0;
+        A[84] = 0.0;
+        A[85] = 0.0;
+        A[86] = 0.0;
+        A[87] = 0.0;
+        A[88] = 0.0;
+        A[89] = 0.0;
+        A[90] = 0.0;
+        A[91] = 0.0;
+        A[92] = 0.0;
+        A[93] = 0.0;
+        A[94] = 0.0;
+        A[95] = 0.0;
+        A[96] = 0.0;
+        A[97] = 0.0;
+        A[98] = 0.0;
+        A[99] = 0.0;
+        A[100] = 0.0;
+        A[101] = 0.0;
+        A[102] = 0.0;
+        A[103] = 0.0;
+        A[104] = 0.0;
+        A[105] = 0.0;
+        A[106] = 0.0;
+        A[107] = 0.0;
+        A[108] = 0.0;
+        A[109] = 0.0;
+        A[110] = 0.0;
+        A[111] = 0.0;
+        A[112] = 0.0;
+        A[113] = 0.0;
+        A[114] = 0.0;
+        A[115] = 0.0;
+        A[116] = 0.0;
+        A[117] = 0.0;
+        A[118] = 0.0;
+        A[119] = 0.0;
+        A[120] = 0.0;
+        A[121] = 0.0;
+        A[122] = 0.0;
+        A[123] = 0.0;
+        A[124] = 0.0;
+        A[125] = 0.0;
+        A[126] = 0.0;
+        A[127] = 0.0;
+        A[128] = 0.0;
+        A[129] = 0.0;
+        A[130] = 0.0;
+        A[131] = 0.0;
+        A[132] = 0.0;
+        A[133] = 0.0;
+        A[134] = 0.0;
+        A[135] = 0.0;
+        A[136] = 0.0;
+        A[137] = 0.0;
+        A[138] = 0.0;
+        A[139] = 0.0;
+        A[140] = 0.0;
+        A[141] = 0.0;
+        A[142] = 0.0;
+        A[143] = 0.0;
+        A[144] = 0.0;
+        A[145] = 0.0;
+        A[146] = 0.0;
+        A[147] = 0.0;
+        A[148] = 0.0;
+        A[149] = 0.0;
+        A[150] = 0.0;
+        A[151] = 0.0;
+        A[152] = 0.0;
+        A[153] = 0.0;
+        A[154] = 0.0;
+        A[155] = 0.0;
+        A[156] = 0.0;
+        A[157] = 0.0;
+        A[158] = 0.0;
+        A[159] = 0.0;
+        A[160] = 0.0;
+        A[161] = 0.0;
+        A[162] = 0.0;
+        A[163] = 0.0;
+        A[164] = 0.0;
+        A[165] = 0.0;
+        A[166] = 0.0;
+        A[167] = 0.0;
+        A[168] = 0.0;
+        A[169] = 0.0;
+        A[170] = 0.0;
+        A[171] = 0.0;
+        A[172] = 0.0;
+        A[173] = 0.0;
+        A[174] = 0.0;
+        A[175] = 0.0;
+        A[176] = 0.0;
+        A[177] = 0.0;
+        A[178] = 0.0;
+        A[179] = 0.0;
+        A[180] = 0.0;
+        A[181] = 0.0;
+        A[182] = 0.0;
+        A[183] = 0.0;
+        A[184] = 0.0;
+        A[185] = 0.0;
+        A[186] = 0.0;
+        A[187] = 0.0;
+        A[188] = 0.0;
+        A[189] = 0.0;
+        A[190] = 0.0;
+        A[191] = 0.0;
+        A[192] = 0.0;
+        A[193] = 0.0;
+        A[194] = 0.0;
+        A[195] = 0.0;
+        A[196] = 0.0;
+        A[197] = 0.0;
+        A[198] = 0.0;
+        A[199] = 0.0;
+        A[200] = 0.0;
+        A[201] = 0.0;
+        A[202] = 0.0;
+        A[203] = 0.0;
+        A[204] = 0.0;
+        A[205] = 0.0;
+        A[206] = 0.0;
+        A[207] = 0.0;
+        A[208] = 0.0;
+        A[209] = 0.0;
+        A[210] = 0.0;
+        A[211] = 0.0;
+        A[212] = 0.0;
+        A[213] = 0.0;
+        A[214] = 0.0;
+        A[215] = 0.0;
+        A[216] = 0.013051146*G3_;
+        A[217] = 0.0024691358*G3_;
+        A[218] = 0.0;
+        A[219] = 0.0;
+        A[220] = 0.0;
+        A[221] = 0.0;
+        A[222] = 0.0;
+        A[223] = 0.0;
+        A[224] = 0.0;
+        A[225] = 0.079012346*G3_;
+        A[226] = -0.016931217*G3_;
+        A[227] = 0.011287478*G3_;
+        A[228] = 0.013051146*G2_;
+        A[229] = 0.0;
+        A[230] = 0.0024691358*G2_;
+        A[231] = 0.0;
+        A[232] = 0.0;
+        A[233] = 0.0;
+        A[234] = 0.079012346*G2_;
+        A[235] = -0.016931217*G2_;
+        A[236] = 0.011287478*G2_;
+        A[237] = 0.0;
+        A[238] = 0.0;
+        A[239] = 0.0;
+        A[240] = -0.0076719577*G3_;
+        A[241] = -0.0076719577*G3_;
+        A[242] = 0.0;
+        A[243] = 0.0;
+        A[244] = 0.0;
+        A[245] = 0.0;
+        A[246] = 0.0;
+        A[247] = 0.0;
+        A[248] = 0.0;
+        A[249] = -0.016931217*G3_;
+        A[250] = 0.082539683*G3_;
+        A[251] = -0.016931217*G3_;
+        A[252] = -0.0076719577*G2_;
+        A[253] = 0.0;
+        A[254] = -0.0076719577*G2_;
+        A[255] = 0.0;
+        A[256] = 0.0;
+        A[257] = 0.0;
+        A[258] = -0.016931217*G2_;
+        A[259] = 0.082539683*G2_;
+        A[260] = -0.016931217*G2_;
+        A[261] = 0.0;
+        A[262] = 0.0;
+        A[263] = 0.0;
+        A[264] = 0.0024691358*G3_;
+        A[265] = 0.013051146*G3_;
+        A[266] = 0.0;
+        A[267] = 0.0;
+        A[268] = 0.0;
+        A[269] = 0.0;
+        A[270] = 0.0;
+        A[271] = 0.0;
+        A[272] = 0.0;
+        A[273] = 0.011287478*G3_;
+        A[274] = -0.016931217*G3_;
+        A[275] = 0.079012346*G3_;
+        A[276] = 0.0024691358*G2_;
+        A[277] = 0.0;
+        A[278] = 0.013051146*G2_;
+        A[279] = 0.0;
+        A[280] = 0.0;
+        A[281] = 0.0;
+        A[282] = 0.011287478*G2_;
+        A[283] = -0.016931217*G2_;
+        A[284] = 0.079012346*G2_;
+        A[285] = 0.0;
+        A[286] = 0.0;
+        A[287] = 0.0;
         A[288] = 0.01287478*G1_;
-        A[289] = -0.00127866*G1_;
-        A[290] = 0.00000000;
-        A[291] = 0.00000000;
-        A[292] = 0.00000000;
-        A[293] = 0.00000000;
-        A[294] = 0.00000000;
-        A[295] = 0.00000000;
-        A[296] = 0.00000000;
-        A[297] = 0.01305115*G1_;
-        A[298] = -0.00767196*G1_;
-        A[299] = 0.00246914*G1_;
+        A[289] = -0.0012786596*G1_;
+        A[290] = 0.0;
+        A[291] = 0.0;
+        A[292] = 0.0;
+        A[293] = 0.0;
+        A[294] = 0.0;
+        A[295] = 0.0;
+        A[296] = 0.0;
+        A[297] = 0.013051146*G1_;
+        A[298] = -0.0076719577*G1_;
+        A[299] = 0.0024691358*G1_;
         A[300] = 0.01287478*G0_;
-        A[301] = 0.00000000;
-        A[302] = -0.00127866*G0_;
-        A[303] = 0.00000000;
-        A[304] = 0.00000000;
-        A[305] = 0.00000000;
-        A[306] = 0.01305115*G0_;
-        A[307] = -0.00767196*G0_;
-        A[308] = 0.00246914*G0_;
-        A[309] = 0.00000000;
-        A[310] = 0.00000000;
-        A[311] = 0.00000000;
-        A[312] = 0.00000000;
-        A[313] = 0.00000000;
-        A[314] = 0.00000000;
-        A[315] = 0.00000000;
-        A[316] = 0.00000000;
-        A[317] = 0.00000000;
-        A[318] = 0.00000000;
-        A[319] = 0.00000000;
-        A[320] = 0.00000000;
-        A[321] = 0.00000000;
-        A[322] = 0.00000000;
-        A[323] = 0.00000000;
-        A[324] = 0.00000000;
-        A[325] = 0.00000000;
-        A[326] = 0.00000000;
-        A[327] = 0.00000000;
-        A[328] = 0.00000000;
-        A[329] = 0.00000000;
-        A[330] = 0.00000000;
-        A[331] = 0.00000000;
-        A[332] = 0.00000000;
-        A[333] = 0.00000000;
-        A[334] = 0.00000000;
-        A[335] = 0.00000000;
-        A[336] = -0.00127866*G1_;
+        A[301] = 0.0;
+        A[302] = -0.0012786596*G0_;
+        A[303] = 0.0;
+        A[304] = 0.0;
+        A[305] = 0.0;
+        A[306] = 0.013051146*G0_;
+        A[307] = -0.0076719577*G0_;
+        A[308] = 0.0024691358*G0_;
+        A[309] = 0.0;
+        A[310] = 0.0;
+        A[311] = 0.0;
+        A[312] = 0.0;
+        A[313] = 0.0;
+        A[314] = 0.0;
+        A[315] = 0.0;
+        A[316] = 0.0;
+        A[317] = 0.0;
+        A[318] = 0.0;
+        A[319] = 0.0;
+        A[320] = 0.0;
+        A[321] = 0.0;
+        A[322] = 0.0;
+        A[323] = 0.0;
+        A[324] = 0.0;
+        A[325] = 0.0;
+        A[326] = 0.0;
+        A[327] = 0.0;
+        A[328] = 0.0;
+        A[329] = 0.0;
+        A[330] = 0.0;
+        A[331] = 0.0;
+        A[332] = 0.0;
+        A[333] = 0.0;
+        A[334] = 0.0;
+        A[335] = 0.0;
+        A[336] = -0.0012786596*G1_;
         A[337] = 0.01287478*G1_;
-        A[338] = 0.00000000;
-        A[339] = 0.00000000;
-        A[340] = 0.00000000;
-        A[341] = 0.00000000;
-        A[342] = 0.00000000;
-        A[343] = 0.00000000;
-        A[344] = 0.00000000;
-        A[345] = 0.00246914*G1_;
-        A[346] = -0.00767196*G1_;
-        A[347] = 0.01305115*G1_;
-        A[348] = -0.00127866*G0_;
-        A[349] = 0.00000000;
+        A[338] = 0.0;
+        A[339] = 0.0;
+        A[340] = 0.0;
+        A[341] = 0.0;
+        A[342] = 0.0;
+        A[343] = 0.0;
+        A[344] = 0.0;
+        A[345] = 0.0024691358*G1_;
+        A[346] = -0.0076719577*G1_;
+        A[347] = 0.013051146*G1_;
+        A[348] = -0.0012786596*G0_;
+        A[349] = 0.0;
         A[350] = 0.01287478*G0_;
-        A[351] = 0.00000000;
-        A[352] = 0.00000000;
-        A[353] = 0.00000000;
-        A[354] = 0.00246914*G0_;
-        A[355] = -0.00767196*G0_;
-        A[356] = 0.01305115*G0_;
-        A[357] = 0.00000000;
-        A[358] = 0.00000000;
-        A[359] = 0.00000000;
-        A[360] = 0.00000000;
-        A[361] = 0.00000000;
-        A[362] = 0.00000000;
-        A[363] = 0.00000000;
-        A[364] = 0.00000000;
-        A[365] = 0.00000000;
-        A[366] = 0.00000000;
-        A[367] = 0.00000000;
-        A[368] = 0.00000000;
-        A[369] = 0.00000000;
-        A[370] = 0.00000000;
-        A[371] = 0.00000000;
-        A[372] = 0.00000000;
-        A[373] = 0.00000000;
-        A[374] = 0.00000000;
-        A[375] = 0.00000000;
-        A[376] = 0.00000000;
-        A[377] = 0.00000000;
-        A[378] = 0.00000000;
-        A[379] = 0.00000000;
-        A[380] = 0.00000000;
-        A[381] = 0.00000000;
-        A[382] = 0.00000000;
-        A[383] = 0.00000000;
-        A[384] = 0.00000000;
-        A[385] = 0.00000000;
-        A[386] = 0.00000000;
-        A[387] = 0.00000000;
-        A[388] = 0.00000000;
-        A[389] = 0.00000000;
-        A[390] = 0.00000000;
-        A[391] = 0.00000000;
-        A[392] = 0.00000000;
-        A[393] = 0.00000000;
-        A[394] = 0.00000000;
-        A[395] = 0.00000000;
-        A[396] = 0.00000000;
-        A[397] = 0.00000000;
-        A[398] = 0.00000000;
-        A[399] = 0.00000000;
-        A[400] = 0.00000000;
-        A[401] = 0.00000000;
-        A[402] = 0.00000000;
-        A[403] = 0.00000000;
-        A[404] = 0.00000000;
-        A[405] = 0.00000000;
-        A[406] = 0.00000000;
-        A[407] = 0.00000000;
-        A[408] = 0.00000000;
-        A[409] = 0.00000000;
-        A[410] = 0.00000000;
-        A[411] = 0.00000000;
-        A[412] = 0.00000000;
-        A[413] = 0.00000000;
-        A[414] = 0.00000000;
-        A[415] = 0.00000000;
-        A[416] = 0.00000000;
-        A[417] = 0.00000000;
-        A[418] = 0.00000000;
-        A[419] = 0.00000000;
-        A[420] = 0.00000000;
-        A[421] = 0.00000000;
-        A[422] = 0.00000000;
-        A[423] = 0.00000000;
-        A[424] = 0.00000000;
-        A[425] = 0.00000000;
-        A[426] = 0.00000000;
-        A[427] = 0.00000000;
-        A[428] = 0.00000000;
-        A[429] = 0.00000000;
-        A[430] = 0.00000000;
-        A[431] = 0.00000000;
-        A[432] = 0.01305115*G1_;
-        A[433] = 0.00246914*G1_;
-        A[434] = 0.00000000;
-        A[435] = 0.00000000;
-        A[436] = 0.00000000;
-        A[437] = 0.00000000;
-        A[438] = 0.00000000;
-        A[439] = 0.00000000;
-        A[440] = 0.00000000;
-        A[441] = 0.07901235*G1_;
-        A[442] = -0.01693122*G1_;
-        A[443] = 0.01128748*G1_;
-        A[444] = 0.01305115*G0_;
-        A[445] = 0.00000000;
-        A[446] = 0.00246914*G0_;
-        A[447] = 0.00000000;
-        A[448] = 0.00000000;
-        A[449] = 0.00000000;
-        A[450] = 0.07901235*G0_;
-        A[451] = -0.01693122*G0_;
-        A[452] = 0.01128748*G0_;
-        A[453] = 0.00000000;
-        A[454] = 0.00000000;
-        A[455] = 0.00000000;
-        A[456] = -0.00767196*G1_;
-        A[457] = -0.00767196*G1_;
-        A[458] = 0.00000000;
-        A[459] = 0.00000000;
-        A[460] = 0.00000000;
-        A[461] = 0.00000000;
-        A[462] = 0.00000000;
-        A[463] = 0.00000000;
-        A[464] = 0.00000000;
-        A[465] = -0.01693122*G1_;
-        A[466] = 0.08253968*G1_;
-        A[467] = -0.01693122*G1_;
-        A[468] = -0.00767196*G0_;
-        A[469] = 0.00000000;
-        A[470] = -0.00767196*G0_;
-        A[471] = 0.00000000;
-        A[472] = 0.00000000;
-        A[473] = 0.00000000;
-        A[474] = -0.01693122*G0_;
-        A[475] = 0.08253968*G0_;
-        A[476] = -0.01693122*G0_;
-        A[477] = 0.00000000;
-        A[478] = 0.00000000;
-        A[479] = 0.00000000;
-        A[480] = 0.00246914*G1_;
-        A[481] = 0.01305115*G1_;
-        A[482] = 0.00000000;
-        A[483] = 0.00000000;
-        A[484] = 0.00000000;
-        A[485] = 0.00000000;
-        A[486] = 0.00000000;
-        A[487] = 0.00000000;
-        A[488] = 0.00000000;
-        A[489] = 0.01128748*G1_;
-        A[490] = -0.01693122*G1_;
-        A[491] = 0.07901235*G1_;
-        A[492] = 0.00246914*G0_;
-        A[493] = 0.00000000;
-        A[494] = 0.01305115*G0_;
-        A[495] = 0.00000000;
-        A[496] = 0.00000000;
-        A[497] = 0.00000000;
-        A[498] = 0.01128748*G0_;
-        A[499] = -0.01693122*G0_;
-        A[500] = 0.07901235*G0_;
-        A[501] = 0.00000000;
-        A[502] = 0.00000000;
-        A[503] = 0.00000000;
-        A[504] = 0.00000000;
-        A[505] = 0.00000000;
-        A[506] = 0.00000000;
-        A[507] = 0.00000000;
-        A[508] = 0.00000000;
-        A[509] = 0.00000000;
-        A[510] = 0.00000000;
-        A[511] = 0.00000000;
-        A[512] = 0.00000000;
-        A[513] = 0.00000000;
-        A[514] = 0.00000000;
-        A[515] = 0.00000000;
-        A[516] = 0.00000000;
-        A[517] = 0.00000000;
-        A[518] = 0.00000000;
-        A[519] = 0.00000000;
-        A[520] = 0.00000000;
-        A[521] = 0.00000000;
-        A[522] = 0.00000000;
-        A[523] = 0.00000000;
-        A[524] = 0.00000000;
-        A[525] = 0.00000000;
-        A[526] = 0.00000000;
-        A[527] = 0.00000000;
-        A[528] = 0.00000000;
-        A[529] = 0.00000000;
-        A[530] = 0.00000000;
-        A[531] = 0.00000000;
-        A[532] = 0.00000000;
-        A[533] = 0.00000000;
-        A[534] = 0.00000000;
-        A[535] = 0.00000000;
-        A[536] = 0.00000000;
-        A[537] = 0.00000000;
-        A[538] = 0.00000000;
-        A[539] = 0.00000000;
-        A[540] = 0.00000000;
-        A[541] = 0.00000000;
-        A[542] = 0.00000000;
-        A[543] = 0.00000000;
-        A[544] = 0.00000000;
-        A[545] = 0.00000000;
-        A[546] = 0.00000000;
-        A[547] = 0.00000000;
-        A[548] = 0.00000000;
-        A[549] = 0.00000000;
-        A[550] = 0.00000000;
-        A[551] = 0.00000000;
-        A[552] = 0.00000000;
-        A[553] = 0.00000000;
-        A[554] = 0.00000000;
-        A[555] = 0.00000000;
-        A[556] = 0.00000000;
-        A[557] = 0.00000000;
-        A[558] = 0.00000000;
-        A[559] = 0.00000000;
-        A[560] = 0.00000000;
-        A[561] = 0.00000000;
-        A[562] = 0.00000000;
-        A[563] = 0.00000000;
-        A[564] = 0.00000000;
-        A[565] = 0.00000000;
-        A[566] = 0.00000000;
-        A[567] = 0.00000000;
-        A[568] = 0.00000000;
-        A[569] = 0.00000000;
-        A[570] = 0.00000000;
-        A[571] = 0.00000000;
-        A[572] = 0.00000000;
-        A[573] = 0.00000000;
-        A[574] = 0.00000000;
-        A[575] = 0.00000000;
+        A[351] = 0.0;
+        A[352] = 0.0;
+        A[353] = 0.0;
+        A[354] = 0.0024691358*G0_;
+        A[355] = -0.0076719577*G0_;
+        A[356] = 0.013051146*G0_;
+        A[357] = 0.0;
+        A[358] = 0.0;
+        A[359] = 0.0;
+        A[360] = 0.0;
+        A[361] = 0.0;
+        A[362] = 0.0;
+        A[363] = 0.0;
+        A[364] = 0.0;
+        A[365] = 0.0;
+        A[366] = 0.0;
+        A[367] = 0.0;
+        A[368] = 0.0;
+        A[369] = 0.0;
+        A[370] = 0.0;
+        A[371] = 0.0;
+        A[372] = 0.0;
+        A[373] = 0.0;
+        A[374] = 0.0;
+        A[375] = 0.0;
+        A[376] = 0.0;
+        A[377] = 0.0;
+        A[378] = 0.0;
+        A[379] = 0.0;
+        A[380] = 0.0;
+        A[381] = 0.0;
+        A[382] = 0.0;
+        A[383] = 0.0;
+        A[384] = 0.0;
+        A[385] = 0.0;
+        A[386] = 0.0;
+        A[387] = 0.0;
+        A[388] = 0.0;
+        A[389] = 0.0;
+        A[390] = 0.0;
+        A[391] = 0.0;
+        A[392] = 0.0;
+        A[393] = 0.0;
+        A[394] = 0.0;
+        A[395] = 0.0;
+        A[396] = 0.0;
+        A[397] = 0.0;
+        A[398] = 0.0;
+        A[399] = 0.0;
+        A[400] = 0.0;
+        A[401] = 0.0;
+        A[402] = 0.0;
+        A[403] = 0.0;
+        A[404] = 0.0;
+        A[405] = 0.0;
+        A[406] = 0.0;
+        A[407] = 0.0;
+        A[408] = 0.0;
+        A[409] = 0.0;
+        A[410] = 0.0;
+        A[411] = 0.0;
+        A[412] = 0.0;
+        A[413] = 0.0;
+        A[414] = 0.0;
+        A[415] = 0.0;
+        A[416] = 0.0;
+        A[417] = 0.0;
+        A[418] = 0.0;
+        A[419] = 0.0;
+        A[420] = 0.0;
+        A[421] = 0.0;
+        A[422] = 0.0;
+        A[423] = 0.0;
+        A[424] = 0.0;
+        A[425] = 0.0;
+        A[426] = 0.0;
+        A[427] = 0.0;
+        A[428] = 0.0;
+        A[429] = 0.0;
+        A[430] = 0.0;
+        A[431] = 0.0;
+        A[432] = 0.013051146*G1_;
+        A[433] = 0.0024691358*G1_;
+        A[434] = 0.0;
+        A[435] = 0.0;
+        A[436] = 0.0;
+        A[437] = 0.0;
+        A[438] = 0.0;
+        A[439] = 0.0;
+        A[440] = 0.0;
+        A[441] = 0.079012346*G1_;
+        A[442] = -0.016931217*G1_;
+        A[443] = 0.011287478*G1_;
+        A[444] = 0.013051146*G0_;
+        A[445] = 0.0;
+        A[446] = 0.0024691358*G0_;
+        A[447] = 0.0;
+        A[448] = 0.0;
+        A[449] = 0.0;
+        A[450] = 0.079012346*G0_;
+        A[451] = -0.016931217*G0_;
+        A[452] = 0.011287478*G0_;
+        A[453] = 0.0;
+        A[454] = 0.0;
+        A[455] = 0.0;
+        A[456] = -0.0076719577*G1_;
+        A[457] = -0.0076719577*G1_;
+        A[458] = 0.0;
+        A[459] = 0.0;
+        A[460] = 0.0;
+        A[461] = 0.0;
+        A[462] = 0.0;
+        A[463] = 0.0;
+        A[464] = 0.0;
+        A[465] = -0.016931217*G1_;
+        A[466] = 0.082539683*G1_;
+        A[467] = -0.016931217*G1_;
+        A[468] = -0.0076719577*G0_;
+        A[469] = 0.0;
+        A[470] = -0.0076719577*G0_;
+        A[471] = 0.0;
+        A[472] = 0.0;
+        A[473] = 0.0;
+        A[474] = -0.016931217*G0_;
+        A[475] = 0.082539683*G0_;
+        A[476] = -0.016931217*G0_;
+        A[477] = 0.0;
+        A[478] = 0.0;
+        A[479] = 0.0;
+        A[480] = 0.0024691358*G1_;
+        A[481] = 0.013051146*G1_;
+        A[482] = 0.0;
+        A[483] = 0.0;
+        A[484] = 0.0;
+        A[485] = 0.0;
+        A[486] = 0.0;
+        A[487] = 0.0;
+        A[488] = 0.0;
+        A[489] = 0.011287478*G1_;
+        A[490] = -0.016931217*G1_;
+        A[491] = 0.079012346*G1_;
+        A[492] = 0.0024691358*G0_;
+        A[493] = 0.0;
+        A[494] = 0.013051146*G0_;
+        A[495] = 0.0;
+        A[496] = 0.0;
+        A[497] = 0.0;
+        A[498] = 0.011287478*G0_;
+        A[499] = -0.016931217*G0_;
+        A[500] = 0.079012346*G0_;
+        A[501] = 0.0;
+        A[502] = 0.0;
+        A[503] = 0.0;
+        A[504] = 0.0;
+        A[505] = 0.0;
+        A[506] = 0.0;
+        A[507] = 0.0;
+        A[508] = 0.0;
+        A[509] = 0.0;
+        A[510] = 0.0;
+        A[511] = 0.0;
+        A[512] = 0.0;
+        A[513] = 0.0;
+        A[514] = 0.0;
+        A[515] = 0.0;
+        A[516] = 0.0;
+        A[517] = 0.0;
+        A[518] = 0.0;
+        A[519] = 0.0;
+        A[520] = 0.0;
+        A[521] = 0.0;
+        A[522] = 0.0;
+        A[523] = 0.0;
+        A[524] = 0.0;
+        A[525] = 0.0;
+        A[526] = 0.0;
+        A[527] = 0.0;
+        A[528] = 0.0;
+        A[529] = 0.0;
+        A[530] = 0.0;
+        A[531] = 0.0;
+        A[532] = 0.0;
+        A[533] = 0.0;
+        A[534] = 0.0;
+        A[535] = 0.0;
+        A[536] = 0.0;
+        A[537] = 0.0;
+        A[538] = 0.0;
+        A[539] = 0.0;
+        A[540] = 0.0;
+        A[541] = 0.0;
+        A[542] = 0.0;
+        A[543] = 0.0;
+        A[544] = 0.0;
+        A[545] = 0.0;
+        A[546] = 0.0;
+        A[547] = 0.0;
+        A[548] = 0.0;
+        A[549] = 0.0;
+        A[550] = 0.0;
+        A[551] = 0.0;
+        A[552] = 0.0;
+        A[553] = 0.0;
+        A[554] = 0.0;
+        A[555] = 0.0;
+        A[556] = 0.0;
+        A[557] = 0.0;
+        A[558] = 0.0;
+        A[559] = 0.0;
+        A[560] = 0.0;
+        A[561] = 0.0;
+        A[562] = 0.0;
+        A[563] = 0.0;
+        A[564] = 0.0;
+        A[565] = 0.0;
+        A[566] = 0.0;
+        A[567] = 0.0;
+        A[568] = 0.0;
+        A[569] = 0.0;
+        A[570] = 0.0;
+        A[571] = 0.0;
+        A[572] = 0.0;
+        A[573] = 0.0;
+        A[574] = 0.0;
+        A[575] = 0.0;
           break;
         }
       case 2:
         {
           A[0] = 0.01287478*G3_;
-        A[1] = -0.00127866*G3_;
-        A[2] = 0.00000000;
-        A[3] = 0.00000000;
-        A[4] = 0.00000000;
-        A[5] = 0.00000000;
-        A[6] = 0.00000000;
-        A[7] = 0.00000000;
-        A[8] = 0.00000000;
-        A[9] = 0.01305115*G3_;
-        A[10] = -0.00767196*G3_;
-        A[11] = 0.00246914*G3_;
+        A[1] = -0.0012786596*G3_;
+        A[2] = 0.0;
+        A[3] = 0.0;
+        A[4] = 0.0;
+        A[5] = 0.0;
+        A[6] = 0.0;
+        A[7] = 0.0;
+        A[8] = 0.0;
+        A[9] = 0.013051146*G3_;
+        A[10] = -0.0076719577*G3_;
+        A[11] = 0.0024691358*G3_;
         A[12] = 0.01287478*G2_;
-        A[13] = -0.00127866*G2_;
-        A[14] = 0.00000000;
-        A[15] = 0.00000000;
-        A[16] = 0.00000000;
-        A[17] = 0.00000000;
-        A[18] = 0.00000000;
-        A[19] = 0.00000000;
-        A[20] = 0.00000000;
-        A[21] = 0.01305115*G2_;
-        A[22] = -0.00767196*G2_;
-        A[23] = 0.00246914*G2_;
-        A[24] = -0.00127866*G3_;
+        A[13] = -0.0012786596*G2_;
+        A[14] = 0.0;
+        A[15] = 0.0;
+        A[16] = 0.0;
+        A[17] = 0.0;
+        A[18] = 0.0;
+        A[19] = 0.0;
+        A[20] = 0.0;
+        A[21] = 0.013051146*G2_;
+        A[22] = -0.0076719577*G2_;
+        A[23] = 0.0024691358*G2_;
+        A[24] = -0.0012786596*G3_;
         A[25] = 0.01287478*G3_;
-        A[26] = 0.00000000;
-        A[27] = 0.00000000;
-        A[28] = 0.00000000;
-        A[29] = 0.00000000;
-        A[30] = 0.00000000;
-        A[31] = 0.00000000;
-        A[32] = 0.00000000;
-        A[33] = 0.00246914*G3_;
-        A[34] = -0.00767196*G3_;
-        A[35] = 0.01305115*G3_;
-        A[36] = -0.00127866*G2_;
+        A[26] = 0.0;
+        A[27] = 0.0;
+        A[28] = 0.0;
+        A[29] = 0.0;
+        A[30] = 0.0;
+        A[31] = 0.0;
+        A[32] = 0.0;
+        A[33] = 0.0024691358*G3_;
+        A[34] = -0.0076719577*G3_;
+        A[35] = 0.013051146*G3_;
+        A[36] = -0.0012786596*G2_;
         A[37] = 0.01287478*G2_;
-        A[38] = 0.00000000;
-        A[39] = 0.00000000;
-        A[40] = 0.00000000;
-        A[41] = 0.00000000;
-        A[42] = 0.00000000;
-        A[43] = 0.00000000;
-        A[44] = 0.00000000;
-        A[45] = 0.00246914*G2_;
-        A[46] = -0.00767196*G2_;
-        A[47] = 0.01305115*G2_;
-        A[48] = 0.00000000;
-        A[49] = 0.00000000;
-        A[50] = 0.00000000;
-        A[51] = 0.00000000;
-        A[52] = 0.00000000;
-        A[53] = 0.00000000;
-        A[54] = 0.00000000;
-        A[55] = 0.00000000;
-        A[56] = 0.00000000;
-        A[57] = 0.00000000;
-        A[58] = 0.00000000;
-        A[59] = 0.00000000;
-        A[60] = 0.00000000;
-        A[61] = 0.00000000;
-        A[62] = 0.00000000;
-        A[63] = 0.00000000;
-        A[64] = 0.00000000;
-        A[65] = 0.00000000;
-        A[66] = 0.00000000;
-        A[67] = 0.00000000;
-        A[68] = 0.00000000;
-        A[69] = 0.00000000;
-        A[70] = 0.00000000;
-        A[71] = 0.00000000;
-        A[72] = 0.00000000;
-        A[73] = 0.00000000;
-        A[74] = 0.00000000;
-        A[75] = 0.00000000;
-        A[76] = 0.00000000;
-        A[77] = 0.00000000;
-        A[78] = 0.00000000;
-        A[79] = 0.00000000;
-        A[80] = 0.00000000;
-        A[81] = 0.00000000;
-        A[82] = 0.00000000;
-        A[83] = 0.00000000;
-        A[84] = 0.00000000;
-        A[85] = 0.00000000;
-        A[86] = 0.00000000;
-        A[87] = 0.00000000;
-        A[88] = 0.00000000;
-        A[89] = 0.00000000;
-        A[90] = 0.00000000;
-        A[91] = 0.00000000;
-        A[92] = 0.00000000;
-        A[93] = 0.00000000;
-        A[94] = 0.00000000;
-        A[95] = 0.00000000;
-        A[96] = 0.00000000;
-        A[97] = 0.00000000;
-        A[98] = 0.00000000;
-        A[99] = 0.00000000;
-        A[100] = 0.00000000;
-        A[101] = 0.00000000;
-        A[102] = 0.00000000;
-        A[103] = 0.00000000;
-        A[104] = 0.00000000;
-        A[105] = 0.00000000;
-        A[106] = 0.00000000;
-        A[107] = 0.00000000;
-        A[108] = 0.00000000;
-        A[109] = 0.00000000;
-        A[110] = 0.00000000;
-        A[111] = 0.00000000;
-        A[112] = 0.00000000;
-        A[113] = 0.00000000;
-        A[114] = 0.00000000;
-        A[115] = 0.00000000;
-        A[116] = 0.00000000;
-        A[117] = 0.00000000;
-        A[118] = 0.00000000;
-        A[119] = 0.00000000;
-        A[120] = 0.00000000;
-        A[121] = 0.00000000;
-        A[122] = 0.00000000;
-        A[123] = 0.00000000;
-        A[124] = 0.00000000;
-        A[125] = 0.00000000;
-        A[126] = 0.00000000;
-        A[127] = 0.00000000;
-        A[128] = 0.00000000;
-        A[129] = 0.00000000;
-        A[130] = 0.00000000;
-        A[131] = 0.00000000;
-        A[132] = 0.00000000;
-        A[133] = 0.00000000;
-        A[134] = 0.00000000;
-        A[135] = 0.00000000;
-        A[136] = 0.00000000;
-        A[137] = 0.00000000;
-        A[138] = 0.00000000;
-        A[139] = 0.00000000;
-        A[140] = 0.00000000;
-        A[141] = 0.00000000;
-        A[142] = 0.00000000;
-        A[143] = 0.00000000;
-        A[144] = 0.00000000;
-        A[145] = 0.00000000;
-        A[146] = 0.00000000;
-        A[147] = 0.00000000;
-        A[148] = 0.00000000;
-        A[149] = 0.00000000;
-        A[150] = 0.00000000;
-        A[151] = 0.00000000;
-        A[152] = 0.00000000;
-        A[153] = 0.00000000;
-        A[154] = 0.00000000;
-        A[155] = 0.00000000;
-        A[156] = 0.00000000;
-        A[157] = 0.00000000;
-        A[158] = 0.00000000;
-        A[159] = 0.00000000;
-        A[160] = 0.00000000;
-        A[161] = 0.00000000;
-        A[162] = 0.00000000;
-        A[163] = 0.00000000;
-        A[164] = 0.00000000;
-        A[165] = 0.00000000;
-        A[166] = 0.00000000;
-        A[167] = 0.00000000;
-        A[168] = 0.00000000;
-        A[169] = 0.00000000;
-        A[170] = 0.00000000;
-        A[171] = 0.00000000;
-        A[172] = 0.00000000;
-        A[173] = 0.00000000;
-        A[174] = 0.00000000;
-        A[175] = 0.00000000;
-        A[176] = 0.00000000;
-        A[177] = 0.00000000;
-        A[178] = 0.00000000;
-        A[179] = 0.00000000;
-        A[180] = 0.00000000;
-        A[181] = 0.00000000;
-        A[182] = 0.00000000;
-        A[183] = 0.00000000;
-        A[184] = 0.00000000;
-        A[185] = 0.00000000;
-        A[186] = 0.00000000;
-        A[187] = 0.00000000;
-        A[188] = 0.00000000;
-        A[189] = 0.00000000;
-        A[190] = 0.00000000;
-        A[191] = 0.00000000;
-        A[192] = 0.00000000;
-        A[193] = 0.00000000;
-        A[194] = 0.00000000;
-        A[195] = 0.00000000;
-        A[196] = 0.00000000;
-        A[197] = 0.00000000;
-        A[198] = 0.00000000;
-        A[199] = 0.00000000;
-        A[200] = 0.00000000;
-        A[201] = 0.00000000;
-        A[202] = 0.00000000;
-        A[203] = 0.00000000;
-        A[204] = 0.00000000;
-        A[205] = 0.00000000;
-        A[206] = 0.00000000;
-        A[207] = 0.00000000;
-        A[208] = 0.00000000;
-        A[209] = 0.00000000;
-        A[210] = 0.00000000;
-        A[211] = 0.00000000;
-        A[212] = 0.00000000;
-        A[213] = 0.00000000;
-        A[214] = 0.00000000;
-        A[215] = 0.00000000;
-        A[216] = 0.01305115*G3_;
-        A[217] = 0.00246914*G3_;
-        A[218] = 0.00000000;
-        A[219] = 0.00000000;
-        A[220] = 0.00000000;
-        A[221] = 0.00000000;
-        A[222] = 0.00000000;
-        A[223] = 0.00000000;
-        A[224] = 0.00000000;
-        A[225] = 0.07901235*G3_;
-        A[226] = -0.01693122*G3_;
-        A[227] = 0.01128748*G3_;
-        A[228] = 0.01305115*G2_;
-        A[229] = 0.00246914*G2_;
-        A[230] = 0.00000000;
-        A[231] = 0.00000000;
-        A[232] = 0.00000000;
-        A[233] = 0.00000000;
-        A[234] = 0.00000000;
-        A[235] = 0.00000000;
-        A[236] = 0.00000000;
-        A[237] = 0.07901235*G2_;
-        A[238] = -0.01693122*G2_;
-        A[239] = 0.01128748*G2_;
-        A[240] = -0.00767196*G3_;
-        A[241] = -0.00767196*G3_;
-        A[242] = 0.00000000;
-        A[243] = 0.00000000;
-        A[244] = 0.00000000;
-        A[245] = 0.00000000;
-        A[246] = 0.00000000;
-        A[247] = 0.00000000;
-        A[248] = 0.00000000;
-        A[249] = -0.01693122*G3_;
-        A[250] = 0.08253968*G3_;
-        A[251] = -0.01693122*G3_;
-        A[252] = -0.00767196*G2_;
-        A[253] = -0.00767196*G2_;
-        A[254] = 0.00000000;
-        A[255] = 0.00000000;
-        A[256] = 0.00000000;
-        A[257] = 0.00000000;
-        A[258] = 0.00000000;
-        A[259] = 0.00000000;
-        A[260] = 0.00000000;
-        A[261] = -0.01693122*G2_;
-        A[262] = 0.08253968*G2_;
-        A[263] = -0.01693122*G2_;
-        A[264] = 0.00246914*G3_;
-        A[265] = 0.01305115*G3_;
-        A[266] = 0.00000000;
-        A[267] = 0.00000000;
-        A[268] = 0.00000000;
-        A[269] = 0.00000000;
-        A[270] = 0.00000000;
-        A[271] = 0.00000000;
-        A[272] = 0.00000000;
-        A[273] = 0.01128748*G3_;
-        A[274] = -0.01693122*G3_;
-        A[275] = 0.07901235*G3_;
-        A[276] = 0.00246914*G2_;
-        A[277] = 0.01305115*G2_;
-        A[278] = 0.00000000;
-        A[279] = 0.00000000;
-        A[280] = 0.00000000;
-        A[281] = 0.00000000;
-        A[282] = 0.00000000;
-        A[283] = 0.00000000;
-        A[284] = 0.00000000;
-        A[285] = 0.01128748*G2_;
-        A[286] = -0.01693122*G2_;
-        A[287] = 0.07901235*G2_;
+        A[38] = 0.0;
+        A[39] = 0.0;
+        A[40] = 0.0;
+        A[41] = 0.0;
+        A[42] = 0.0;
+        A[43] = 0.0;
+        A[44] = 0.0;
+        A[45] = 0.0024691358*G2_;
+        A[46] = -0.0076719577*G2_;
+        A[47] = 0.013051146*G2_;
+        A[48] = 0.0;
+        A[49] = 0.0;
+        A[50] = 0.0;
+        A[51] = 0.0;
+        A[52] = 0.0;
+        A[53] = 0.0;
+        A[54] = 0.0;
+        A[55] = 0.0;
+        A[56] = 0.0;
+        A[57] = 0.0;
+        A[58] = 0.0;
+        A[59] = 0.0;
+        A[60] = 0.0;
+        A[61] = 0.0;
+        A[62] = 0.0;
+        A[63] = 0.0;
+        A[64] = 0.0;
+        A[65] = 0.0;
+        A[66] = 0.0;
+        A[67] = 0.0;
+        A[68] = 0.0;
+        A[69] = 0.0;
+        A[70] = 0.0;
+        A[71] = 0.0;
+        A[72] = 0.0;
+        A[73] = 0.0;
+        A[74] = 0.0;
+        A[75] = 0.0;
+        A[76] = 0.0;
+        A[77] = 0.0;
+        A[78] = 0.0;
+        A[79] = 0.0;
+        A[80] = 0.0;
+        A[81] = 0.0;
+        A[82] = 0.0;
+        A[83] = 0.0;
+        A[84] = 0.0;
+        A[85] = 0.0;
+        A[86] = 0.0;
+        A[87] = 0.0;
+        A[88] = 0.0;
+        A[89] = 0.0;
+        A[90] = 0.0;
+        A[91] = 0.0;
+        A[92] = 0.0;
+        A[93] = 0.0;
+        A[94] = 0.0;
+        A[95] = 0.0;
+        A[96] = 0.0;
+        A[97] = 0.0;
+        A[98] = 0.0;
+        A[99] = 0.0;
+        A[100] = 0.0;
+        A[101] = 0.0;
+        A[102] = 0.0;
+        A[103] = 0.0;
+        A[104] = 0.0;
+        A[105] = 0.0;
+        A[106] = 0.0;
+        A[107] = 0.0;
+        A[108] = 0.0;
+        A[109] = 0.0;
+        A[110] = 0.0;
+        A[111] = 0.0;
+        A[112] = 0.0;
+        A[113] = 0.0;
+        A[114] = 0.0;
+        A[115] = 0.0;
+        A[116] = 0.0;
+        A[117] = 0.0;
+        A[118] = 0.0;
+        A[119] = 0.0;
+        A[120] = 0.0;
+        A[121] = 0.0;
+        A[122] = 0.0;
+        A[123] = 0.0;
+        A[124] = 0.0;
+        A[125] = 0.0;
+        A[126] = 0.0;
+        A[127] = 0.0;
+        A[128] = 0.0;
+        A[129] = 0.0;
+        A[130] = 0.0;
+        A[131] = 0.0;
+        A[132] = 0.0;
+        A[133] = 0.0;
+        A[134] = 0.0;
+        A[135] = 0.0;
+        A[136] = 0.0;
+        A[137] = 0.0;
+        A[138] = 0.0;
+        A[139] = 0.0;
+        A[140] = 0.0;
+        A[141] = 0.0;
+        A[142] = 0.0;
+        A[143] = 0.0;
+        A[144] = 0.0;
+        A[145] = 0.0;
+        A[146] = 0.0;
+        A[147] = 0.0;
+        A[148] = 0.0;
+        A[149] = 0.0;
+        A[150] = 0.0;
+        A[151] = 0.0;
+        A[152] = 0.0;
+        A[153] = 0.0;
+        A[154] = 0.0;
+        A[155] = 0.0;
+        A[156] = 0.0;
+        A[157] = 0.0;
+        A[158] = 0.0;
+        A[159] = 0.0;
+        A[160] = 0.0;
+        A[161] = 0.0;
+        A[162] = 0.0;
+        A[163] = 0.0;
+        A[164] = 0.0;
+        A[165] = 0.0;
+        A[166] = 0.0;
+        A[167] = 0.0;
+        A[168] = 0.0;
+        A[169] = 0.0;
+        A[170] = 0.0;
+        A[171] = 0.0;
+        A[172] = 0.0;
+        A[173] = 0.0;
+        A[174] = 0.0;
+        A[175] = 0.0;
+        A[176] = 0.0;
+        A[177] = 0.0;
+        A[178] = 0.0;
+        A[179] = 0.0;
+        A[180] = 0.0;
+        A[181] = 0.0;
+        A[182] = 0.0;
+        A[183] = 0.0;
+        A[184] = 0.0;
+        A[185] = 0.0;
+        A[186] = 0.0;
+        A[187] = 0.0;
+        A[188] = 0.0;
+        A[189] = 0.0;
+        A[190] = 0.0;
+        A[191] = 0.0;
+        A[192] = 0.0;
+        A[193] = 0.0;
+        A[194] = 0.0;
+        A[195] = 0.0;
+        A[196] = 0.0;
+        A[197] = 0.0;
+        A[198] = 0.0;
+        A[199] = 0.0;
+        A[200] = 0.0;
+        A[201] = 0.0;
+        A[202] = 0.0;
+        A[203] = 0.0;
+        A[204] = 0.0;
+        A[205] = 0.0;
+        A[206] = 0.0;
+        A[207] = 0.0;
+        A[208] = 0.0;
+        A[209] = 0.0;
+        A[210] = 0.0;
+        A[211] = 0.0;
+        A[212] = 0.0;
+        A[213] = 0.0;
+        A[214] = 0.0;
+        A[215] = 0.0;
+        A[216] = 0.013051146*G3_;
+        A[217] = 0.0024691358*G3_;
+        A[218] = 0.0;
+        A[219] = 0.0;
+        A[220] = 0.0;
+        A[221] = 0.0;
+        A[222] = 0.0;
+        A[223] = 0.0;
+        A[224] = 0.0;
+        A[225] = 0.079012346*G3_;
+        A[226] = -0.016931217*G3_;
+        A[227] = 0.011287478*G3_;
+        A[228] = 0.013051146*G2_;
+        A[229] = 0.0024691358*G2_;
+        A[230] = 0.0;
+        A[231] = 0.0;
+        A[232] = 0.0;
+        A[233] = 0.0;
+        A[234] = 0.0;
+        A[235] = 0.0;
+        A[236] = 0.0;
+        A[237] = 0.079012346*G2_;
+        A[238] = -0.016931217*G2_;
+        A[239] = 0.011287478*G2_;
+        A[240] = -0.0076719577*G3_;
+        A[241] = -0.0076719577*G3_;
+        A[242] = 0.0;
+        A[243] = 0.0;
+        A[244] = 0.0;
+        A[245] = 0.0;
+        A[246] = 0.0;
+        A[247] = 0.0;
+        A[248] = 0.0;
+        A[249] = -0.016931217*G3_;
+        A[250] = 0.082539683*G3_;
+        A[251] = -0.016931217*G3_;
+        A[252] = -0.0076719577*G2_;
+        A[253] = -0.0076719577*G2_;
+        A[254] = 0.0;
+        A[255] = 0.0;
+        A[256] = 0.0;
+        A[257] = 0.0;
+        A[258] = 0.0;
+        A[259] = 0.0;
+        A[260] = 0.0;
+        A[261] = -0.016931217*G2_;
+        A[262] = 0.082539683*G2_;
+        A[263] = -0.016931217*G2_;
+        A[264] = 0.0024691358*G3_;
+        A[265] = 0.013051146*G3_;
+        A[266] = 0.0;
+        A[267] = 0.0;
+        A[268] = 0.0;
+        A[269] = 0.0;
+        A[270] = 0.0;
+        A[271] = 0.0;
+        A[272] = 0.0;
+        A[273] = 0.011287478*G3_;
+        A[274] = -0.016931217*G3_;
+        A[275] = 0.079012346*G3_;
+        A[276] = 0.0024691358*G2_;
+        A[277] = 0.013051146*G2_;
+        A[278] = 0.0;
+        A[279] = 0.0;
+        A[280] = 0.0;
+        A[281] = 0.0;
+        A[282] = 0.0;
+        A[283] = 0.0;
+        A[284] = 0.0;
+        A[285] = 0.011287478*G2_;
+        A[286] = -0.016931217*G2_;
+        A[287] = 0.079012346*G2_;
         A[288] = 0.01287478*G1_;
-        A[289] = -0.00127866*G1_;
-        A[290] = 0.00000000;
-        A[291] = 0.00000000;
-        A[292] = 0.00000000;
-        A[293] = 0.00000000;
-        A[294] = 0.00000000;
-        A[295] = 0.00000000;
-        A[296] = 0.00000000;
-        A[297] = 0.01305115*G1_;
-        A[298] = -0.00767196*G1_;
-        A[299] = 0.00246914*G1_;
+        A[289] = -0.0012786596*G1_;
+        A[290] = 0.0;
+        A[291] = 0.0;
+        A[292] = 0.0;
+        A[293] = 0.0;
+        A[294] = 0.0;
+        A[295] = 0.0;
+        A[296] = 0.0;
+        A[297] = 0.013051146*G1_;
+        A[298] = -0.0076719577*G1_;
+        A[299] = 0.0024691358*G1_;
         A[300] = 0.01287478*G0_;
-        A[301] = -0.00127866*G0_;
-        A[302] = 0.00000000;
-        A[303] = 0.00000000;
-        A[304] = 0.00000000;
-        A[305] = 0.00000000;
-        A[306] = 0.00000000;
-        A[307] = 0.00000000;
-        A[308] = 0.00000000;
-        A[309] = 0.01305115*G0_;
-        A[310] = -0.00767196*G0_;
-        A[311] = 0.00246914*G0_;
-        A[312] = -0.00127866*G1_;
+        A[301] = -0.0012786596*G0_;
+        A[302] = 0.0;
+        A[303] = 0.0;
+        A[304] = 0.0;
+        A[305] = 0.0;
+        A[306] = 0.0;
+        A[307] = 0.0;
+        A[308] = 0.0;
+        A[309] = 0.013051146*G0_;
+        A[310] = -0.0076719577*G0_;
+        A[311] = 0.0024691358*G0_;
+        A[312] = -0.0012786596*G1_;
         A[313] = 0.01287478*G1_;
-        A[314] = 0.00000000;
-        A[315] = 0.00000000;
-        A[316] = 0.00000000;
-        A[317] = 0.00000000;
-        A[318] = 0.00000000;
-        A[319] = 0.00000000;
-        A[320] = 0.00000000;
-        A[321] = 0.00246914*G1_;
-        A[322] = -0.00767196*G1_;
-        A[323] = 0.01305115*G1_;
-        A[324] = -0.00127866*G0_;
+        A[314] = 0.0;
+        A[315] = 0.0;
+        A[316] = 0.0;
+        A[317] = 0.0;
+        A[318] = 0.0;
+        A[319] = 0.0;
+        A[320] = 0.0;
+        A[321] = 0.0024691358*G1_;
+        A[322] = -0.0076719577*G1_;
+        A[323] = 0.013051146*G1_;
+        A[324] = -0.0012786596*G0_;
         A[325] = 0.01287478*G0_;
-        A[326] = 0.00000000;
-        A[327] = 0.00000000;
-        A[328] = 0.00000000;
-        A[329] = 0.00000000;
-        A[330] = 0.00000000;
-        A[331] = 0.00000000;
-        A[332] = 0.00000000;
-        A[333] = 0.00246914*G0_;
-        A[334] = -0.00767196*G0_;
-        A[335] = 0.01305115*G0_;
-        A[336] = 0.00000000;
-        A[337] = 0.00000000;
-        A[338] = 0.00000000;
-        A[339] = 0.00000000;
-        A[340] = 0.00000000;
-        A[341] = 0.00000000;
-        A[342] = 0.00000000;
-        A[343] = 0.00000000;
-        A[344] = 0.00000000;
-        A[345] = 0.00000000;
-        A[346] = 0.00000000;
-        A[347] = 0.00000000;
-        A[348] = 0.00000000;
-        A[349] = 0.00000000;
-        A[350] = 0.00000000;
-        A[351] = 0.00000000;
-        A[352] = 0.00000000;
-        A[353] = 0.00000000;
-        A[354] = 0.00000000;
-        A[355] = 0.00000000;
-        A[356] = 0.00000000;
-        A[357] = 0.00000000;
-        A[358] = 0.00000000;
-        A[359] = 0.00000000;
-        A[360] = 0.00000000;
-        A[361] = 0.00000000;
-        A[362] = 0.00000000;
-        A[363] = 0.00000000;
-        A[364] = 0.00000000;
-        A[365] = 0.00000000;
-        A[366] = 0.00000000;
-        A[367] = 0.00000000;
-        A[368] = 0.00000000;
-        A[369] = 0.00000000;
-        A[370] = 0.00000000;
-        A[371] = 0.00000000;
-        A[372] = 0.00000000;
-        A[373] = 0.00000000;
-        A[374] = 0.00000000;
-        A[375] = 0.00000000;
-        A[376] = 0.00000000;
-        A[377] = 0.00000000;
-        A[378] = 0.00000000;
-        A[379] = 0.00000000;
-        A[380] = 0.00000000;
-        A[381] = 0.00000000;
-        A[382] = 0.00000000;
-        A[383] = 0.00000000;
-        A[384] = 0.00000000;
-        A[385] = 0.00000000;
-        A[386] = 0.00000000;
-        A[387] = 0.00000000;
-        A[388] = 0.00000000;
-        A[389] = 0.00000000;
-        A[390] = 0.00000000;
-        A[391] = 0.00000000;
-        A[392] = 0.00000000;
-        A[393] = 0.00000000;
-        A[394] = 0.00000000;
-        A[395] = 0.00000000;
-        A[396] = 0.00000000;
-        A[397] = 0.00000000;
-        A[398] = 0.00000000;
-        A[399] = 0.00000000;
-        A[400] = 0.00000000;
-        A[401] = 0.00000000;
-        A[402] = 0.00000000;
-        A[403] = 0.00000000;
-        A[404] = 0.00000000;
-        A[405] = 0.00000000;
-        A[406] = 0.00000000;
-        A[407] = 0.00000000;
-        A[408] = 0.00000000;
-        A[409] = 0.00000000;
-        A[410] = 0.00000000;
-        A[411] = 0.00000000;
-        A[412] = 0.00000000;
-        A[413] = 0.00000000;
-        A[414] = 0.00000000;
-        A[415] = 0.00000000;
-        A[416] = 0.00000000;
-        A[417] = 0.00000000;
-        A[418] = 0.00000000;
-        A[419] = 0.00000000;
-        A[420] = 0.00000000;
-        A[421] = 0.00000000;
-        A[422] = 0.00000000;
-        A[423] = 0.00000000;
-        A[424] = 0.00000000;
-        A[425] = 0.00000000;
-        A[426] = 0.00000000;
-        A[427] = 0.00000000;
-        A[428] = 0.00000000;
-        A[429] = 0.00000000;
-        A[430] = 0.00000000;
-        A[431] = 0.00000000;
-        A[432] = 0.00000000;
-        A[433] = 0.00000000;
-        A[434] = 0.00000000;
-        A[435] = 0.00000000;
-        A[436] = 0.00000000;
-        A[437] = 0.00000000;
-        A[438] = 0.00000000;
-        A[439] = 0.00000000;
-        A[440] = 0.00000000;
-        A[441] = 0.00000000;
-        A[442] = 0.00000000;
-        A[443] = 0.00000000;
-        A[444] = 0.00000000;
-        A[445] = 0.00000000;
-        A[446] = 0.00000000;
-        A[447] = 0.00000000;
-        A[448] = 0.00000000;
-        A[449] = 0.00000000;
-        A[450] = 0.00000000;
-        A[451] = 0.00000000;
-        A[452] = 0.00000000;
-        A[453] = 0.00000000;
-        A[454] = 0.00000000;
-        A[455] = 0.00000000;
-        A[456] = 0.00000000;
-        A[457] = 0.00000000;
-        A[458] = 0.00000000;
-        A[459] = 0.00000000;
-        A[460] = 0.00000000;
-        A[461] = 0.00000000;
-        A[462] = 0.00000000;
-        A[463] = 0.00000000;
-        A[464] = 0.00000000;
-        A[465] = 0.00000000;
-        A[466] = 0.00000000;
-        A[467] = 0.00000000;
-        A[468] = 0.00000000;
-        A[469] = 0.00000000;
-        A[470] = 0.00000000;
-        A[471] = 0.00000000;
-        A[472] = 0.00000000;
-        A[473] = 0.00000000;
-        A[474] = 0.00000000;
-        A[475] = 0.00000000;
-        A[476] = 0.00000000;
-        A[477] = 0.00000000;
-        A[478] = 0.00000000;
-        A[479] = 0.00000000;
-        A[480] = 0.00000000;
-        A[481] = 0.00000000;
-        A[482] = 0.00000000;
-        A[483] = 0.00000000;
-        A[484] = 0.00000000;
-        A[485] = 0.00000000;
-        A[486] = 0.00000000;
-        A[487] = 0.00000000;
-        A[488] = 0.00000000;
-        A[489] = 0.00000000;
-        A[490] = 0.00000000;
-        A[491] = 0.00000000;
-        A[492] = 0.00000000;
-        A[493] = 0.00000000;
-        A[494] = 0.00000000;
-        A[495] = 0.00000000;
-        A[496] = 0.00000000;
-        A[497] = 0.00000000;
-        A[498] = 0.00000000;
-        A[499] = 0.00000000;
-        A[500] = 0.00000000;
-        A[501] = 0.00000000;
-        A[502] = 0.00000000;
-        A[503] = 0.00000000;
-        A[504] = 0.01305115*G1_;
-        A[505] = 0.00246914*G1_;
-        A[506] = 0.00000000;
-        A[507] = 0.00000000;
-        A[508] = 0.00000000;
-        A[509] = 0.00000000;
-        A[510] = 0.00000000;
-        A[511] = 0.00000000;
-        A[512] = 0.00000000;
-        A[513] = 0.07901235*G1_;
-        A[514] = -0.01693122*G1_;
-        A[515] = 0.01128748*G1_;
-        A[516] = 0.01305115*G0_;
-        A[517] = 0.00246914*G0_;
-        A[518] = 0.00000000;
-        A[519] = 0.00000000;
-        A[520] = 0.00000000;
-        A[521] = 0.00000000;
-        A[522] = 0.00000000;
-        A[523] = 0.00000000;
-        A[524] = 0.00000000;
-        A[525] = 0.07901235*G0_;
-        A[526] = -0.01693122*G0_;
-        A[527] = 0.01128748*G0_;
-        A[528] = -0.00767196*G1_;
-        A[529] = -0.00767196*G1_;
-        A[530] = 0.00000000;
-        A[531] = 0.00000000;
-        A[532] = 0.00000000;
-        A[533] = 0.00000000;
-        A[534] = 0.00000000;
-        A[535] = 0.00000000;
-        A[536] = 0.00000000;
-        A[537] = -0.01693122*G1_;
-        A[538] = 0.08253968*G1_;
-        A[539] = -0.01693122*G1_;
-        A[540] = -0.00767196*G0_;
-        A[541] = -0.00767196*G0_;
-        A[542] = 0.00000000;
-        A[543] = 0.00000000;
-        A[544] = 0.00000000;
-        A[545] = 0.00000000;
-        A[546] = 0.00000000;
-        A[547] = 0.00000000;
-        A[548] = 0.00000000;
-        A[549] = -0.01693122*G0_;
-        A[550] = 0.08253968*G0_;
-        A[551] = -0.01693122*G0_;
-        A[552] = 0.00246914*G1_;
-        A[553] = 0.01305115*G1_;
-        A[554] = 0.00000000;
-        A[555] = 0.00000000;
-        A[556] = 0.00000000;
-        A[557] = 0.00000000;
-        A[558] = 0.00000000;
-        A[559] = 0.00000000;
-        A[560] = 0.00000000;
-        A[561] = 0.01128748*G1_;
-        A[562] = -0.01693122*G1_;
-        A[563] = 0.07901235*G1_;
-        A[564] = 0.00246914*G0_;
-        A[565] = 0.01305115*G0_;
-        A[566] = 0.00000000;
-        A[567] = 0.00000000;
-        A[568] = 0.00000000;
-        A[569] = 0.00000000;
-        A[570] = 0.00000000;
-        A[571] = 0.00000000;
-        A[572] = 0.00000000;
-        A[573] = 0.01128748*G0_;
-        A[574] = -0.01693122*G0_;
-        A[575] = 0.07901235*G0_;
+        A[326] = 0.0;
+        A[327] = 0.0;
+        A[328] = 0.0;
+        A[329] = 0.0;
+        A[330] = 0.0;
+        A[331] = 0.0;
+        A[332] = 0.0;
+        A[333] = 0.0024691358*G0_;
+        A[334] = -0.0076719577*G0_;
+        A[335] = 0.013051146*G0_;
+        A[336] = 0.0;
+        A[337] = 0.0;
+        A[338] = 0.0;
+        A[339] = 0.0;
+        A[340] = 0.0;
+        A[341] = 0.0;
+        A[342] = 0.0;
+        A[343] = 0.0;
+        A[344] = 0.0;
+        A[345] = 0.0;
+        A[346] = 0.0;
+        A[347] = 0.0;
+        A[348] = 0.0;
+        A[349] = 0.0;
+        A[350] = 0.0;
+        A[351] = 0.0;
+        A[352] = 0.0;
+        A[353] = 0.0;
+        A[354] = 0.0;
+        A[355] = 0.0;
+        A[356] = 0.0;
+        A[357] = 0.0;
+        A[358] = 0.0;
+        A[359] = 0.0;
+        A[360] = 0.0;
+        A[361] = 0.0;
+        A[362] = 0.0;
+        A[363] = 0.0;
+        A[364] = 0.0;
+        A[365] = 0.0;
+        A[366] = 0.0;
+        A[367] = 0.0;
+        A[368] = 0.0;
+        A[369] = 0.0;
+        A[370] = 0.0;
+        A[371] = 0.0;
+        A[372] = 0.0;
+        A[373] = 0.0;
+        A[374] = 0.0;
+        A[375] = 0.0;
+        A[376] = 0.0;
+        A[377] = 0.0;
+        A[378] = 0.0;
+        A[379] = 0.0;
+        A[380] = 0.0;
+        A[381] = 0.0;
+        A[382] = 0.0;
+        A[383] = 0.0;
+        A[384] = 0.0;
+        A[385] = 0.0;
+        A[386] = 0.0;
+        A[387] = 0.0;
+        A[388] = 0.0;
+        A[389] = 0.0;
+        A[390] = 0.0;
+        A[391] = 0.0;
+        A[392] = 0.0;
+        A[393] = 0.0;
+        A[394] = 0.0;
+        A[395] = 0.0;
+        A[396] = 0.0;
+        A[397] = 0.0;
+        A[398] = 0.0;
+        A[399] = 0.0;
+        A[400] = 0.0;
+        A[401] = 0.0;
+        A[402] = 0.0;
+        A[403] = 0.0;
+        A[404] = 0.0;
+        A[405] = 0.0;
+        A[406] = 0.0;
+        A[407] = 0.0;
+        A[408] = 0.0;
+        A[409] = 0.0;
+        A[410] = 0.0;
+        A[411] = 0.0;
+        A[412] = 0.0;
+        A[413] = 0.0;
+        A[414] = 0.0;
+        A[415] = 0.0;
+        A[416] = 0.0;
+        A[417] = 0.0;
+        A[418] = 0.0;
+        A[419] = 0.0;
+        A[420] = 0.0;
+        A[421] = 0.0;
+        A[422] = 0.0;
+        A[423] = 0.0;
+        A[424] = 0.0;
+        A[425] = 0.0;
+        A[426] = 0.0;
+        A[427] = 0.0;
+        A[428] = 0.0;
+        A[429] = 0.0;
+        A[430] = 0.0;
+        A[431] = 0.0;
+        A[432] = 0.0;
+        A[433] = 0.0;
+        A[434] = 0.0;
+        A[435] = 0.0;
+        A[436] = 0.0;
+        A[437] = 0.0;
+        A[438] = 0.0;
+        A[439] = 0.0;
+        A[440] = 0.0;
+        A[441] = 0.0;
+        A[442] = 0.0;
+        A[443] = 0.0;
+        A[444] = 0.0;
+        A[445] = 0.0;
+        A[446] = 0.0;
+        A[447] = 0.0;
+        A[448] = 0.0;
+        A[449] = 0.0;
+        A[450] = 0.0;
+        A[451] = 0.0;
+        A[452] = 0.0;
+        A[453] = 0.0;
+        A[454] = 0.0;
+        A[455] = 0.0;
+        A[456] = 0.0;
+        A[457] = 0.0;
+        A[458] = 0.0;
+        A[459] = 0.0;
+        A[460] = 0.0;
+        A[461] = 0.0;
+        A[462] = 0.0;
+        A[463] = 0.0;
+        A[464] = 0.0;
+        A[465] = 0.0;
+        A[466] = 0.0;
+        A[467] = 0.0;
+        A[468] = 0.0;
+        A[469] = 0.0;
+        A[470] = 0.0;
+        A[471] = 0.0;
+        A[472] = 0.0;
+        A[473] = 0.0;
+        A[474] = 0.0;
+        A[475] = 0.0;
+        A[476] = 0.0;
+        A[477] = 0.0;
+        A[478] = 0.0;
+        A[479] = 0.0;
+        A[480] = 0.0;
+        A[481] = 0.0;
+        A[482] = 0.0;
+        A[483] = 0.0;
+        A[484] = 0.0;
+        A[485] = 0.0;
+        A[486] = 0.0;
+        A[487] = 0.0;
+        A[488] = 0.0;
+        A[489] = 0.0;
+        A[490] = 0.0;
+        A[491] = 0.0;
+        A[492] = 0.0;
+        A[493] = 0.0;
+        A[494] = 0.0;
+        A[495] = 0.0;
+        A[496] = 0.0;
+        A[497] = 0.0;
+        A[498] = 0.0;
+        A[499] = 0.0;
+        A[500] = 0.0;
+        A[501] = 0.0;
+        A[502] = 0.0;
+        A[503] = 0.0;
+        A[504] = 0.013051146*G1_;
+        A[505] = 0.0024691358*G1_;
+        A[506] = 0.0;
+        A[507] = 0.0;
+        A[508] = 0.0;
+        A[509] = 0.0;
+        A[510] = 0.0;
+        A[511] = 0.0;
+        A[512] = 0.0;
+        A[513] = 0.079012346*G1_;
+        A[514] = -0.016931217*G1_;
+        A[515] = 0.011287478*G1_;
+        A[516] = 0.013051146*G0_;
+        A[517] = 0.0024691358*G0_;
+        A[518] = 0.0;
+        A[519] = 0.0;
+        A[520] = 0.0;
+        A[521] = 0.0;
+        A[522] = 0.0;
+        A[523] = 0.0;
+        A[524] = 0.0;
+        A[525] = 0.079012346*G0_;
+        A[526] = -0.016931217*G0_;
+        A[527] = 0.011287478*G0_;
+        A[528] = -0.0076719577*G1_;
+        A[529] = -0.0076719577*G1_;
+        A[530] = 0.0;
+        A[531] = 0.0;
+        A[532] = 0.0;
+        A[533] = 0.0;
+        A[534] = 0.0;
+        A[535] = 0.0;
+        A[536] = 0.0;
+        A[537] = -0.016931217*G1_;
+        A[538] = 0.082539683*G1_;
+        A[539] = -0.016931217*G1_;
+        A[540] = -0.0076719577*G0_;
+        A[541] = -0.0076719577*G0_;
+        A[542] = 0.0;
+        A[543] = 0.0;
+        A[544] = 0.0;
+        A[545] = 0.0;
+        A[546] = 0.0;
+        A[547] = 0.0;
+        A[548] = 0.0;
+        A[549] = -0.016931217*G0_;
+        A[550] = 0.082539683*G0_;
+        A[551] = -0.016931217*G0_;
+        A[552] = 0.0024691358*G1_;
+        A[553] = 0.013051146*G1_;
+        A[554] = 0.0;
+        A[555] = 0.0;
+        A[556] = 0.0;
+        A[557] = 0.0;
+        A[558] = 0.0;
+        A[559] = 0.0;
+        A[560] = 0.0;
+        A[561] = 0.011287478*G1_;
+        A[562] = -0.016931217*G1_;
+        A[563] = 0.079012346*G1_;
+        A[564] = 0.0024691358*G0_;
+        A[565] = 0.013051146*G0_;
+        A[566] = 0.0;
+        A[567] = 0.0;
+        A[568] = 0.0;
+        A[569] = 0.0;
+        A[570] = 0.0;
+        A[571] = 0.0;
+        A[572] = 0.0;
+        A[573] = 0.011287478*G0_;
+        A[574] = -0.016931217*G0_;
+        A[575] = 0.079012346*G0_;
           break;
         }
       }
