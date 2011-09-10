@@ -8861,12 +8861,26 @@ public:
   /// Return the number of sub elements (for a mixed element)
   virtual unsigned int num_sub_elements() const
   {
-    return 0;
+    return 2;
   }
 
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(unsigned int i) const
   {
+    switch (i)
+    {
+    case 0:
+      {
+        return new x_element1_finite_element_0();
+        break;
+      }
+    case 1:
+      {
+        return new x_element1_finite_element_0();
+        break;
+      }
+    }
+    
     return 0;
   }
 
@@ -18083,12 +18097,26 @@ public:
   /// Return the number of sub dofmaps (for a mixed element)
   virtual unsigned int num_sub_dofmaps() const
   {
-    return 0;
+    return 2;
   }
 
   /// Create a new dofmap for sub dofmap i (for a mixed element)
   virtual ufc::dofmap* create_sub_dofmap(unsigned int i) const
   {
+    switch (i)
+    {
+    case 0:
+      {
+        return new x_element1_dofmap_0();
+        break;
+      }
+    case 1:
+      {
+        return new x_element1_dofmap_0();
+        break;
+      }
+    }
+    
     return 0;
   }
 
