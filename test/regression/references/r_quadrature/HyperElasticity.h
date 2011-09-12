@@ -626,39 +626,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -678,39 +656,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -730,39 +686,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -782,39 +716,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -977,39 +889,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -1171,39 +1061,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -1365,39 +1233,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -1559,39 +1405,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -2048,39 +1872,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -2100,39 +1902,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -2152,39 +1932,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -2204,39 +1962,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -2256,39 +1992,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -2308,39 +2022,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -2360,39 +2052,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -2412,39 +2082,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -2464,39 +2112,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -2516,39 +2142,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -2568,39 +2172,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -2620,39 +2202,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -2818,39 +2378,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -3012,39 +2550,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -3206,39 +2722,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -3400,39 +2894,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -3594,39 +3066,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -3788,39 +3238,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -3982,39 +3410,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -4176,39 +3582,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -4370,39 +3754,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -4564,39 +3926,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -4758,39 +4098,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \
@@ -4952,39 +4270,17 @@ public:
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 1; r++)
-      {
-        for (unsigned int s = 0; s < 1 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 0; t < 2 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[1] *= std::sqrt(7.5);
       
       // Table(s) of coefficients.
       static const double coefficients0[4] = \

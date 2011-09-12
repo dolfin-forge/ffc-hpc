@@ -149,12 +149,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -164,68 +158,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -245,12 +215,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -260,68 +224,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -341,12 +281,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -356,68 +290,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -437,12 +347,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -452,68 +356,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -533,12 +413,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -548,68 +422,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -629,12 +479,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -644,68 +488,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -725,12 +545,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -740,68 +554,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -821,12 +611,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -836,68 +620,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -917,12 +677,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -932,68 +686,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -1013,12 +743,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -1028,68 +752,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -1109,12 +809,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -1124,68 +818,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -1205,12 +875,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -1220,68 +884,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -1301,12 +941,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -1316,68 +950,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -1397,12 +1007,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -1412,68 +1016,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -1493,12 +1073,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -1508,68 +1082,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -1589,12 +1139,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -1604,68 +1148,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -1685,12 +1205,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -1700,68 +1214,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -1781,12 +1271,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -1796,68 +1280,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -1877,12 +1337,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -1892,68 +1346,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -1973,12 +1403,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -1988,68 +1412,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -2212,12 +1612,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -2227,68 +1621,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -2530,12 +1900,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -2545,68 +1909,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -2848,12 +2188,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -2863,68 +2197,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -3166,12 +2476,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -3181,68 +2485,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -3484,12 +2764,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -3499,68 +2773,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -3802,12 +3052,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -3817,68 +3061,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -4120,12 +3340,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -4135,68 +3349,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -4438,12 +3628,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -4453,68 +3637,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -4756,12 +3916,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -4771,68 +3925,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -5074,12 +4204,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -5089,68 +4213,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -5392,12 +4492,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -5407,68 +4501,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -5710,12 +4780,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -5725,68 +4789,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -6028,12 +5068,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -6043,68 +5077,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -6346,12 +5356,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -6361,68 +5365,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -6664,12 +5644,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -6679,68 +5653,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -6982,12 +5932,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -6997,68 +5941,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -7300,12 +6220,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -7315,68 +6229,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -7618,12 +6508,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -7633,68 +6517,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -7936,12 +6796,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -7951,68 +6805,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
@@ -8254,12 +7084,6 @@ public:
       double basisvalues[20] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
-      unsigned int rr = 0;
-      unsigned int ss = 0;
-      unsigned int tt = 0;
-      double tmp5 = 0.0;
-      double tmp6 = 0.0;
-      double tmp7 = 0.0;
       double tmp0 = 0.5*(2.0 + Y + Z + 2.0*X);
       double tmp1 = 0.25*(Y + Z)*(Y + Z);
       double tmp2 = 0.5*(1.0 + Z + 2.0*Y);
@@ -8269,68 +7093,44 @@ public:
       // Compute basisvalues.
       basisvalues[0] = 1.0;
       basisvalues[1] = tmp0;
-      for (unsigned int r = 1; r < 3; r++)
-      {
-        rr = (r + 1)*((r + 1) + 1)*((r + 1) + 2)/6;
-        ss = r*(r + 1)*(r + 2)/6;
-        tt = (r - 1)*((r - 1) + 1)*((r - 1) + 2)/6;
-        basisvalues[rr] = (basisvalues[ss]*tmp0*(1.0 + 2.0*r)/(1.0 + r) - basisvalues[tt]*tmp1*r/(1.0 + r));
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        rr = (r + 1)*(r + 1 + 1)*(r + 1 + 2)/6 + 1*(1 + 1)/2;
-        ss = r*(r + 1)*(r + 2)/6;
-        basisvalues[rr] = basisvalues[ss]*(r*(1.0 + Y) + (2.0 + Z + 3.0*Y)/2.0);
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 1; s < 3 - r; s++)
-        {
-          rr = (r + (s + 1))*(r + (s + 1) + 1)*(r + (s + 1) + 2)/6 + (s + 1)*((s + 1) + 1)/2;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          tt = (r + (s - 1))*(r + (s - 1) + 1)*(r + (s - 1) + 2)/6 + (s - 1)*((s - 1) + 1)/2;
-          tmp5 = (2.0 + 2.0*r + 2.0*s)*(3.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp6 = (1.0 + 4.0*r*r + 4.0*r)*(2.0 + 2.0*r + 2.0*s)/(2.0*(1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          tmp7 = (1.0 + s + 2.0*r)*(3.0 + 2.0*r + 2.0*s)*s/((1.0 + 2.0*r + 2.0*s)*(1.0 + s)*(2.0 + s + 2.0*r));
-          basisvalues[rr] = (basisvalues[ss]*(tmp2*tmp5 + tmp3*tmp6) - basisvalues[tt]*tmp4*tmp7);
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 3; r++)
-      {
-        for (unsigned int s = 0; s < 3 - r; s++)
-        {
-          rr = (r + s + 1)*(r + s + 1 + 1)*(r + s + 1 + 2)/6 + (s + 1)*(s + 1 + 1)/2 + 1;
-          ss = (r + s)*(r + s + 1)*(r + s + 2)/6 + s*(s + 1)/2;
-          basisvalues[rr] = basisvalues[ss]*(1.0 + r + s + Z*(2.0 + r + s));
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 2; r++)
-      {
-        for (unsigned int s = 0; s < 2 - r; s++)
-        {
-          for (unsigned int t = 1; t < 3 - r - s; t++)
-          {
-            rr = (r + s + t + 1)*(r + s + t + 1 + 1)*(r + s + t + 1 + 2)/6 + (s + t + 1)*(s + t + 1 + 1)/2 + t + 1;
-            ss = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            tt = (r + s + t - 1)*(r + s + t - 1 + 1)*(r + s + t - 1 + 2)/6 + (s + t - 1)*(s + t - 1 + 1)/2 + t - 1;
-            tmp5 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 2.0*r + 2.0*s + 2.0*t)/(2.0*(1.0 + t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp6 = (3.0 + 2.0*r + 2.0*s + 2.0*t)*(4.0 + 4.0*r*r + 4.0*s*s + 8.0*r*s + 8.0*r + 8.0*s)/(2.0*(1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            tmp7 = (2.0 + t + 2.0*r + 2.0*s)*(4.0 + 2.0*r + 2.0*s + 2.0*t)*t/((1.0 + t)*(2.0 + 2.0*r + 2.0*s + 2.0*t)*(3.0 + t + 2.0*r + 2.0*s));
-            basisvalues[rr] = (basisvalues[ss]*(tmp6 + Z*tmp5) - basisvalues[tt]*tmp7);
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
-      for (unsigned int r = 0; r < 4; r++)
-      {
-        for (unsigned int s = 0; s < 4 - r; s++)
-        {
-          for (unsigned int t = 0; t < 4 - r - s; t++)
-          {
-            rr = (r + s + t)*(r + s + t + 1)*(r + s + t + 2)/6 + (s + t)*(s + t + 1)/2 + t;
-            basisvalues[rr] *= std::sqrt((0.5 + r)*(1.0 + r + s)*(1.5 + r + s + t));
-          }// end loop over 't'
-        }// end loop over 's'
-      }// end loop over 'r'
+      basisvalues[4] = 1.5*tmp0*basisvalues[1] - 0.5*tmp1*basisvalues[0];
+      basisvalues[10] = 1.6666667*tmp0*basisvalues[4] - 0.66666667*tmp1*basisvalues[1];
+      basisvalues[2] = 0.5*(2.0 + 3.0*Y + Z)*basisvalues[0];
+      basisvalues[5] = (0.5*(2.0 + 3.0*Y + Z) + 1.0*(1.0 + Y))*basisvalues[1];
+      basisvalues[11] = (0.5*(2.0 + 3.0*Y + Z) + 2.0*(1.0 + Y))*basisvalues[4];
+      basisvalues[7] = (1.6666667*tmp2 + 0.11111111*tmp3)*basisvalues[2] - 0.55555556*tmp4*basisvalues[0];
+      basisvalues[16] = (1.75*tmp2 + 0.05*tmp3)*basisvalues[7] - 0.7*tmp4*basisvalues[2];
+      basisvalues[13] = (2.1*tmp2 + 0.54*tmp3)*basisvalues[5] - 0.56*tmp4*basisvalues[1];
+      basisvalues[3] = (2.0*Z + 1.0)*basisvalues[0];
+      basisvalues[8] = (3.0*Z + 2.0)*basisvalues[2];
+      basisvalues[17] = (4.0*Z + 3.0)*basisvalues[7];
+      basisvalues[6] = (3.0*Z + 2.0)*basisvalues[1];
+      basisvalues[14] = (4.0*Z + 3.0)*basisvalues[5];
+      basisvalues[12] = (4.0*Z + 3.0)*basisvalues[4];
+      basisvalues[9] = basisvalues[3]*(0.3125 + 1.875*Z) - 0.5625*basisvalues[0];
+      basisvalues[19] = basisvalues[9]*(0.15555556 + 1.8666667*Z) - 0.71111111*basisvalues[3];
+      basisvalues[18] = basisvalues[8]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[2];
+      basisvalues[15] = basisvalues[6]*(0.77777778 + 2.3333333*Z) - 0.55555556*basisvalues[1];
+      basisvalues[0] *= std::sqrt(0.75);
+      basisvalues[3] *= std::sqrt(1.25);
+      basisvalues[9] *= std::sqrt(1.75);
+      basisvalues[19] *= std::sqrt(2.25);
+      basisvalues[2] *= std::sqrt(2.5);
+      basisvalues[8] *= std::sqrt(3.5);
+      basisvalues[18] *= std::sqrt(4.5);
+      basisvalues[7] *= std::sqrt(5.25);
+      basisvalues[17] *= std::sqrt(6.75);
+      basisvalues[16] *= std::sqrt(9.0);
+      basisvalues[1] *= std::sqrt(7.5);
+      basisvalues[6] *= std::sqrt(10.5);
+      basisvalues[15] *= std::sqrt(13.5);
+      basisvalues[5] *= std::sqrt(15.75);
+      basisvalues[14] *= std::sqrt(20.25);
+      basisvalues[13] *= std::sqrt(27.0);
+      basisvalues[4] *= std::sqrt(26.25);
+      basisvalues[12] *= std::sqrt(33.75);
+      basisvalues[11] *= std::sqrt(45.0);
+      basisvalues[10] *= std::sqrt(63.0);
       
       // Table(s) of coefficients.
       static const double coefficients0[20] = \
