@@ -202,11 +202,11 @@ Testing dofmap
 ---------------
 178_needs_mesh_entities_0 = 0
 179_needs_mesh_entities_1 = 0
-180_needs_mesh_entities_2 = 1
+180_needs_mesh_entities_2 = 0
 181_init_mesh = 0
 182_init_cell = 0
 183_init_cell_finalize = 0
-184_global_dimension = 10003
+184_global_dimension = 1
 185_local_dimension = 1
 186_max_local_dimension = 1
 187_geometric_dimension = 2
@@ -232,11 +232,11 @@ Testing dofmap
 ---------------
 205_needs_mesh_entities_0 = 0
 206_needs_mesh_entities_1 = 0
-207_needs_mesh_entities_2 = 1
+207_needs_mesh_entities_2 = 0
 208_init_mesh = 0
 209_init_cell = 0
 210_init_cell_finalize = 0
-211_global_dimension = 10003
+211_global_dimension = 1
 212_local_dimension = 1
 213_max_local_dimension = 1
 214_geometric_dimension = 2

@@ -194,7 +194,7 @@ Testing dofmap
 166_init_mesh = 0
 167_init_cell = 0
 168_init_cell_finalize = 0
-169_global_dimension = 20006
+169_global_dimension = 2
 170_local_dimension = 2
 171_max_local_dimension = 2
 172_geometric_dimension = 2
@@ -202,7 +202,7 @@ Testing dofmap
 174_num_entity_dofs_0 = 0
 175_num_entity_dofs_1 = 0
 176_num_entity_dofs_2 = 2
-177_tabulate_dofs = 0 10003
+177_tabulate_dofs = 0 1
 178_tabulate_facet_dofs_0 =
 179_tabulate_facet_dofs_1 =
 180_tabulate_facet_dofs_2 =
@@ -221,11 +221,11 @@ Testing dofmap
 ---------------
 191_needs_mesh_entities_0 = 0
 192_needs_mesh_entities_1 = 0
-193_needs_mesh_entities_2 = 1
+193_needs_mesh_entities_2 = 0
 194_init_mesh = 0
 195_init_cell = 0
 196_init_cell_finalize = 0
-197_global_dimension = 10003
+197_global_dimension = 1
 198_local_dimension = 1
 199_max_local_dimension = 1
 200_geometric_dimension = 2
@@ -251,11 +251,11 @@ Testing dofmap
 ---------------
 218_needs_mesh_entities_0 = 0
 219_needs_mesh_entities_1 = 0
-220_needs_mesh_entities_2 = 1
+220_needs_mesh_entities_2 = 0
 221_init_mesh = 0
 222_init_cell = 0
 223_init_cell_finalize = 0
-224_global_dimension = 10003
+224_global_dimension = 1
 225_local_dimension = 1
 226_max_local_dimension = 1
 227_geometric_dimension = 2

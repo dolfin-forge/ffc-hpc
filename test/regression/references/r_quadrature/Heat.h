@@ -52,7 +52,7 @@ public:
   /// Return a string identifying the finite element
   virtual const char* signature() const
   {
-    return "FiniteElement('Discontinuous Lagrange', Cell('triangle', Space(2)), 0, None)";
+    return "FiniteElement('Real', Cell('triangle', Space(2)), 0, None)";
   }
 
   /// Return the cell shape
@@ -1373,7 +1373,7 @@ public:
   /// Return a string identifying the dofmap
   virtual const char* signature() const
   {
-    return "FFC dofmap for FiniteElement('Discontinuous Lagrange', Cell('triangle', Space(2)), 0, None)";
+    return "FFC dofmap for FiniteElement('Real', Cell('triangle', Space(2)), 0, None)";
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
@@ -1393,7 +1393,7 @@ public:
       }
     case 2:
       {
-        return true;
+        return false;
         break;
       }
     }
@@ -1404,7 +1404,7 @@ public:
   /// Initialize dofmap for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m)
   {
-    _global_dimension = m.num_entities[2];
+    _global_dimension = 1;
     return false;
   }
 
@@ -1487,7 +1487,7 @@ public:
                              const ufc::mesh& m,
                              const ufc::cell& c) const
   {
-    dofs[0] = c.entity_indices[2][0];
+    dofs[0] = 0;
   }
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs

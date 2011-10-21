@@ -148,11 +148,11 @@ Testing dofmap
 ---------------
 127_needs_mesh_entities_0 = 0
 128_needs_mesh_entities_1 = 0
-129_needs_mesh_entities_2 = 1
+129_needs_mesh_entities_2 = 0
 130_init_mesh = 0
 131_init_cell = 0
 132_init_cell_finalize = 0
-133_global_dimension = 10003
+133_global_dimension = 1
 134_local_dimension = 1
 135_max_local_dimension = 1
 136_geometric_dimension = 2
