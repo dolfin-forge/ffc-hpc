@@ -2669,7 +2669,7 @@ public:
   /// Initialize dofmap for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m)
   {
-    _global_dimension = 4.0*m.num_entities[2];
+    _global_dimension = 4*m.num_entities[2];
     return false;
   }
 
