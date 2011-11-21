@@ -1237,22 +1237,21 @@ public:
     
     // Reset values in the element tensor.
     A[0] = 0.0;
-    // Number of operations to compute geometry constants: 8.
-    double G[8];
+    // Number of operations to compute geometry constants: 7.
+    double G[7];
     G[0] = 3.0*det;
-    G[1] = 2.0*det;
-    G[2] = 13.0*det;
-    G[3] = -2.0*det;
-    G[4] = 5.8*det;
-    G[5] = 2.4*det;
-    G[6] = 5.0*det;
-    G[7] = 4.0*det;
+    G[1] = 13.0*det;
+    G[2] = -2.0*det;
+    G[3] = 5.8*det;
+    G[4] = 2.4*det;
+    G[5] = 5.0*det;
+    G[6] = 4.0*det;
     
     // Compute element tensor using UFL quadrature representation
     // Optimisations: ('eliminate zeros', True), ('ignore ones', True), ('ignore zero tables', True), ('optimisation', 'simplify_expressions'), ('remove zero terms', True)
     
     // Loop quadrature points for integral.
-    // Number of operations to compute element tensor for following IP loop = 486
+    // Number of operations to compute element tensor for following IP loop = 600
     for (unsigned int ip = 0; ip < 6; ip++)
     {
       
@@ -1267,10 +1266,10 @@ public:
         F1 += FE0[ip][r]*w[1][r];
       }// end loop over 'r'
       
-      // Number of operations to compute ip constants: 68
+      // Number of operations to compute ip constants: 87
       double I[1];
-      // Number of operations: 68
-      I[0] = W6[ip]*(std::pow(F0, F1)*G[1] + F0*(G[4] + F0*G[2] + F1*G[3]) + F1*G[5] + G[0]*(1.0 + std::pow(F0/(F1), 2.2) + std::pow(F0*F1, 2.2) + std::pow((3.0*F0 - F1), 2.2) + F0*F0*F1) + det*(std::pow(F1, 2.2) + std::abs(F0/(F1)) + std::abs(F0*F1) + std::abs(F0) + std::abs((3.0*F0 - F1)) + F1*F1*(1.0 + F0*(F0-1.0)) + F0*F0/(F1*F1)) + (G[0] + F0*F0*G[0] + F0*G[6])/F1 + (G[7] + F1*G[7] - F1*F1*det)/F0 + G[6]/(F0*F1));
+      // Number of operations: 87
+      I[0] = W6[ip]*(G[0] + F0*(G[3] + F0*(G[1] + F1*G[0]) + F1*G[2]) + F1*G[4] + det*(std::pow(F0/(F1), 2.2) + std::pow(F0/(F1), F0) + std::pow(F0/(F1), F0*F1) + std::pow(F0*F1, 2.2) + std::pow(F0*F1, F0) + std::pow(F0*F1, F0/(F1)) + std::pow(F0, (3.0*F0 - F1)) + std::pow(F0, F1) + std::pow(F1, 2.2) + std::pow((3.0*F0 - F1), 2.2) + std::pow((3.0*F0 - F1), F0) + std::pow((3.0*F0 - F1), F0*F1) + std::abs(F0/(F1)) + std::abs(F0*F1) + std::abs(F0) + std::abs((3.0*F0 - F1)) + F1*F1*(1.0 + F0*(F0-1.0)) + F0*F0/(F1*F1)) + (G[0] + F0*F0*G[0] + F0*G[5])/F1 + (G[6] + F1*G[6] - F1*F1*det)/F0 + G[5]/(F0*F1));
       
       
       // Number of operations for primary indices: 1
