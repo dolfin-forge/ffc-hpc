@@ -1619,6 +1619,8 @@ public:
     // Compute circumradius.
     
     
+    // Facet Area (divide by two because 'det' is scaled by area of reference triangle).
+    
     // Array of quadrature weights.
     static const double W4[4] = {0.041666667, 0.041666667, 0.041666667, 0.041666667};
     // Quadrature points on the UFC reference element: (0.5854102, 0.1381966, 0.1381966), (0.1381966, 0.5854102, 0.1381966), (0.1381966, 0.1381966, 0.5854102), (0.1381966, 0.1381966, 0.1381966)
@@ -1726,6 +1728,8 @@ public:
     
     // Compute circumradius.
     
+    
+    // Facet Area (divide by two because 'det' is scaled by area of reference triangle).
     
     // Array of quadrature weights.
     static const double W4[4] = {0.041666667, 0.041666667, 0.041666667, 0.041666667};
@@ -1835,6 +1839,8 @@ public:
     
     // Compute circumradius.
     
+    
+    // Facet Area (divide by two because 'det' is scaled by area of reference triangle).
     
     // Array of quadrature weights.
     static const double W3[3] = {0.16666667, 0.16666667, 0.16666667};
@@ -2030,6 +2036,8 @@ public:
     
     // Compute circumradius.
     
+    
+    // Facet Area (divide by two because 'det' is scaled by area of reference triangle).
     
     // Array of quadrature weights.
     static const double W3[3] = {0.16666667, 0.16666667, 0.16666667};
@@ -2238,6 +2246,8 @@ public:
     // Compute circumradius.
     
     
+    
+    // Facet Area (divide by two because 'det' is scaled by area of reference triangle).
     
     // Array of quadrature weights.
     static const double W3[3] = {0.16666667, 0.16666667, 0.16666667};
@@ -2730,6 +2740,8 @@ public:
     // Compute circumradius.
     
     
+    
+    // Facet Area (divide by two because 'det' is scaled by area of reference triangle).
     
     // Array of quadrature weights.
     static const double W3[3] = {0.16666667, 0.16666667, 0.16666667};

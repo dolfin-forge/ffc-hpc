@@ -1990,6 +1990,8 @@ public:
     // Compute circumradius, assuming triangle is embedded in 2D.
     
     
+    // Facet Area.
+    
     // Array of quadrature weights.
     static const double W3[3] = {0.16666667, 0.16666667, 0.16666667};
     // Quadrature points on the UFC reference element: (0.16666667, 0.16666667), (0.16666667, 0.66666667), (0.66666667, 0.16666667)
@@ -2120,6 +2122,8 @@ public:
     
     // Compute circumradius, assuming triangle is embedded in 2D.
     
+    
+    // Facet Area.
     
     // Array of quadrature weights.
     static const double W12[12] = {0.025422453, 0.025422453, 0.025422453, 0.058393138, 0.058393138, 0.058393138, 0.041425538, 0.041425538, 0.041425538, 0.041425538, 0.041425538, 0.041425538};
@@ -2257,6 +2261,8 @@ public:
     
     // Compute circumradius, assuming triangle is embedded in 2D.
     
+    
+    // Facet Area.
     
     // Array of quadrature weights.
     static const double W3[3] = {0.27777778, 0.44444444, 0.27777778};

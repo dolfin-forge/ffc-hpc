@@ -2800,6 +2800,8 @@ public:
     // Compute circumradius, assuming triangle is embedded in 2D.
     
     
+    // Facet Area.
+    
     // Array of quadrature weights.
     static const double W2[2] = {0.5, 0.5};
     // Quadrature points on the UFC reference element: (0.21132487), (0.78867513)
@@ -3008,6 +3010,8 @@ public:
     
     
     
+    // Facet Area.
+    
     // Array of quadrature weights.
     static const double W2[2] = {0.5, 0.5};
     // Quadrature points on the UFC reference element: (0.21132487), (0.78867513)
@@ -3164,19 +3168,19 @@ public:
           I[2] = G[3]*W2[ip];
           
           // Number of operations: 1
-          I[3] = G[6]*W2[ip];
+          I[3] = W2[ip]*det;
           
           // Number of operations: 1
-          I[4] = G[5]*W2[ip];
+          I[4] = G[6]*W2[ip];
           
           // Number of operations: 1
-          I[5] = G[2]*W2[ip];
+          I[5] = G[5]*W2[ip];
           
           // Number of operations: 1
-          I[6] = G[7]*W2[ip];
+          I[6] = G[2]*W2[ip];
           
           // Number of operations: 1
-          I[7] = W2[ip]*det;
+          I[7] = G[7]*W2[ip];
           
           // Number of operations: 1
           I[8] = G[0]*W2[ip];
@@ -3194,23 +3198,23 @@ public:
               // Number of operations to compute entry: 3
               A[(nzc1[j] + 3)*6 + nzc0[k]] += FE0_f0[ip][k]*FE0_f0_D01[ip][j]*I[2];
               // Number of operations to compute entry: 3
-              A[nzc0[j]*6 + (nzc2[k] + 3)] += FE0_f0[ip][j]*FE0_f0_D01[ip][k]*I[3];
+              A[(nzc3[j] + 3)*6 + nzc0[k]] += FE0_f0[ip][j]*FE0_f0[ip][k]*I[3];
               // Number of operations to compute entry: 3
-              A[nzc0[j]*6 + nzc1[k]] += FE0_f0[ip][j]*FE0_f0_D01[ip][k]*I[4];
+              A[nzc0[j]*6 + (nzc2[k] + 3)] += FE0_f0[ip][j]*FE0_f0_D01[ip][k]*I[4];
               // Number of operations to compute entry: 3
-              A[(nzc2[j] + 3)*6 + (nzc3[k] + 3)] += FE0_f0[ip][k]*FE0_f0_D01[ip][j]*I[5];
+              A[nzc0[j]*6 + nzc1[k]] += FE0_f0[ip][j]*FE0_f0_D01[ip][k]*I[5];
               // Number of operations to compute entry: 3
-              A[nzc2[j]*6 + nzc0[k]] += FE0_f0[ip][k]*FE0_f0_D01[ip][j]*I[6];
+              A[(nzc2[j] + 3)*6 + (nzc3[k] + 3)] += FE0_f0[ip][k]*FE0_f0_D01[ip][j]*I[6];
+              // Number of operations to compute entry: 3
+              A[nzc2[j]*6 + nzc0[k]] += FE0_f0[ip][k]*FE0_f0_D01[ip][j]*I[7];
               // Number of operations to compute entry: 3
               A[(nzc3[j] + 3)*6 + (nzc1[k] + 3)] += FE0_f0[ip][j]*FE0_f0_D01[ip][k]*I[0];
               // Number of operations to compute entry: 3
-              A[(nzc2[j] + 3)*6 + nzc0[k]] += FE0_f0[ip][k]*FE0_f0_D01[ip][j]*I[3];
+              A[(nzc2[j] + 3)*6 + nzc0[k]] += FE0_f0[ip][k]*FE0_f0_D01[ip][j]*I[4];
               // Number of operations to compute entry: 3
-              A[nzc0[j]*6 + nzc2[k]] += FE0_f0[ip][j]*FE0_f0_D01[ip][k]*I[6];
+              A[nzc0[j]*6 + nzc2[k]] += FE0_f0[ip][j]*FE0_f0_D01[ip][k]*I[7];
               // Number of operations to compute entry: 3
-              A[nzc1[j]*6 + nzc0[k]] += FE0_f0[ip][k]*FE0_f0_D01[ip][j]*I[4];
-              // Number of operations to compute entry: 3
-              A[(nzc3[j] + 3)*6 + nzc0[k]] += FE0_f0[ip][j]*FE0_f0[ip][k]*I[7];
+              A[nzc1[j]*6 + nzc0[k]] += FE0_f0[ip][k]*FE0_f0_D01[ip][j]*I[5];
               // Number of operations to compute entry: 3
               A[(nzc3[j] + 3)*6 + nzc2[k]] += FE0_f0[ip][j]*FE0_f0_D01[ip][k]*I[1];
               // Number of operations to compute entry: 3
@@ -3218,7 +3222,7 @@ public:
               // Number of operations to compute entry: 3
               A[nzc0[j]*6 + (nzc1[k] + 3)] += FE0_f0[ip][j]*FE0_f0_D01[ip][k]*I[2];
               // Number of operations to compute entry: 3
-              A[(nzc3[j] + 3)*6 + (nzc2[k] + 3)] += FE0_f0[ip][j]*FE0_f0_D01[ip][k]*I[5];
+              A[(nzc3[j] + 3)*6 + (nzc2[k] + 3)] += FE0_f0[ip][j]*FE0_f0_D01[ip][k]*I[6];
               // Number of operations to compute entry: 3
               A[nzc1[j]*6 + (nzc3[k] + 3)] += FE0_f0[ip][k]*FE0_f0_D01[ip][j]*I[8];
             }// end loop over 'k'
