@@ -1296,9 +1296,9 @@ public:
     G[0] = det*(K_10*K_10 + K_11*K_11);
     G[1] = det*(K_00*K_10 + K_01*K_11);
     G[2] = det*(K_00*K_00 + K_01*K_01);
-    G[3] = 2.0*W1*det*(K_00*K_00 + K_01*K_01);
+    G[3] = 2.0*W1*det*(K_10*K_10 + K_11*K_11);
     G[4] = 2.0*W1*det*(K_00*K_10 + K_01*K_11);
-    G[5] = 2.0*W1*det*(K_10*K_10 + K_11*K_11);
+    G[5] = 2.0*W1*det*(K_00*K_00 + K_01*K_01);
     
     // Compute element tensor using UFL quadrature representation
     // Optimisations: ('eliminate zeros', True), ('ignore ones', True), ('ignore zero tables', True), ('optimisation', 'simplify_expressions'), ('remove zero terms', True)
@@ -1328,11 +1328,11 @@ public:
           // Number of operations to compute entry: 3
           A[nzc2[j]*3 + nzc2[k]] += FE2_D01[ip][j]*FE2_D01[ip][k]*I[0];
           // Number of operations to compute entry: 3
+          A[nzc2[j]*3 + nzc3[k]] += FE2_D01[ip][j]*FE2_D01[ip][k]*I[1];
+          // Number of operations to compute entry: 3
           A[nzc3[j]*3 + nzc2[k]] += FE2_D01[ip][j]*FE2_D01[ip][k]*I[1];
           // Number of operations to compute entry: 3
           A[nzc3[j]*3 + nzc3[k]] += FE2_D01[ip][j]*FE2_D01[ip][k]*I[2];
-          // Number of operations to compute entry: 3
-          A[nzc2[j]*3 + nzc3[k]] += FE2_D01[ip][j]*FE2_D01[ip][k]*I[1];
         }// end loop over 'k'
       }// end loop over 'j'
     }// end loop over 'ip'
@@ -1369,13 +1369,13 @@ public:
       for (unsigned int k = 0; k < 2; k++)
       {
         // Number of operations to compute entry: 3
-        A[nzc1[j]*3 + nzc1[k]] += FE0_D01[0][j]*FE0_D01[0][k]*G[3];
+        A[nzc0[j]*3 + nzc0[k]] += FE0_D01[0][j]*FE0_D01[0][k]*G[3];
         // Number of operations to compute entry: 3
         A[nzc0[j]*3 + nzc1[k]] += FE0_D01[0][j]*FE0_D01[0][k]*G[4];
         // Number of operations to compute entry: 3
-        A[nzc0[j]*3 + nzc0[k]] += FE0_D01[0][j]*FE0_D01[0][k]*G[5];
-        // Number of operations to compute entry: 3
         A[nzc1[j]*3 + nzc0[k]] += FE0_D01[0][j]*FE0_D01[0][k]*G[4];
+        // Number of operations to compute entry: 3
+        A[nzc1[j]*3 + nzc1[k]] += FE0_D01[0][j]*FE0_D01[0][k]*G[5];
       }// end loop over 'k'
     }// end loop over 'j'
   }
@@ -1485,9 +1485,9 @@ public:
     }// end loop over 'r'
     // Number of operations to compute geometry constants: 27.
     double G[6];
-    G[0] = W1*det*(K_00*K_00 + K_01*K_01);
+    G[0] = W1*det*(K_10*K_10 + K_11*K_11);
     G[1] = W1*det*(K_00*K_10 + K_01*K_11);
-    G[2] = W1*det*(K_10*K_10 + K_11*K_11);
+    G[2] = W1*det*(K_00*K_00 + K_01*K_01);
     G[3] = det*(K_10*K_10 + K_11*K_11);
     G[4] = det*(K_00*K_10 + K_01*K_11);
     G[5] = det*(K_00*K_00 + K_01*K_01);
@@ -1505,13 +1505,13 @@ public:
       for (unsigned int k = 0; k < 2; k++)
       {
         // Number of operations to compute entry: 3
-        A[nzc1[j]*3 + nzc1[k]] += FE0_D01[0][j]*FE0_D01[0][k]*G[0];
+        A[nzc0[j]*3 + nzc0[k]] += FE0_D01[0][j]*FE0_D01[0][k]*G[0];
         // Number of operations to compute entry: 3
         A[nzc0[j]*3 + nzc1[k]] += FE0_D01[0][j]*FE0_D01[0][k]*G[1];
         // Number of operations to compute entry: 3
-        A[nzc0[j]*3 + nzc0[k]] += FE0_D01[0][j]*FE0_D01[0][k]*G[2];
-        // Number of operations to compute entry: 3
         A[nzc1[j]*3 + nzc0[k]] += FE0_D01[0][j]*FE0_D01[0][k]*G[1];
+        // Number of operations to compute entry: 3
+        A[nzc1[j]*3 + nzc1[k]] += FE0_D01[0][j]*FE0_D01[0][k]*G[2];
       }// end loop over 'k'
     }// end loop over 'j'
     
@@ -1540,11 +1540,11 @@ public:
           // Number of operations to compute entry: 3
           A[nzc2[j]*3 + nzc2[k]] += FE1_D01[ip][j]*FE1_D01[ip][k]*I[0];
           // Number of operations to compute entry: 3
+          A[nzc2[j]*3 + nzc3[k]] += FE1_D01[ip][j]*FE1_D01[ip][k]*I[1];
+          // Number of operations to compute entry: 3
           A[nzc3[j]*3 + nzc2[k]] += FE1_D01[ip][j]*FE1_D01[ip][k]*I[1];
           // Number of operations to compute entry: 3
           A[nzc3[j]*3 + nzc3[k]] += FE1_D01[ip][j]*FE1_D01[ip][k]*I[2];
-          // Number of operations to compute entry: 3
-          A[nzc2[j]*3 + nzc3[k]] += FE1_D01[ip][j]*FE1_D01[ip][k]*I[1];
         }// end loop over 'k'
       }// end loop over 'j'
     }// end loop over 'ip'

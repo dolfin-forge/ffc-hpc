@@ -3226,9 +3226,9 @@ public:
     }// end loop over 'r'
     // Number of operations to compute geometry constants: 12.
     double G[3];
-    G[0] = det*(K_00*K_00 + K_01*K_01);
+    G[0] = det*(K_10*K_10 + K_11*K_11);
     G[1] = det*(K_00*K_10 + K_01*K_11);
-    G[2] = det*(K_10*K_10 + K_11*K_11);
+    G[2] = det*(K_00*K_00 + K_01*K_01);
     
     // Compute element tensor using UFL quadrature representation
     // Optimisations: ('eliminate zeros', True), ('ignore ones', True), ('ignore zero tables', True), ('optimisation', 'simplify_expressions'), ('remove zero terms', True)
@@ -3256,13 +3256,13 @@ public:
         for (unsigned int k = 0; k < 9; k++)
         {
           // Number of operations to compute entry: 3
-          A[nzc1[j]*10 + nzc1[k]] += FE0_D10[ip][j]*FE0_D10[ip][k]*I[0];
-          // Number of operations to compute entry: 3
-          A[nzc1[j]*10 + nzc0[k]] += FE0_D01[ip][k]*FE0_D10[ip][j]*I[1];
+          A[nzc0[j]*10 + nzc0[k]] += FE0_D01[ip][j]*FE0_D01[ip][k]*I[0];
           // Number of operations to compute entry: 3
           A[nzc0[j]*10 + nzc1[k]] += FE0_D01[ip][j]*FE0_D10[ip][k]*I[1];
           // Number of operations to compute entry: 3
-          A[nzc0[j]*10 + nzc0[k]] += FE0_D01[ip][j]*FE0_D01[ip][k]*I[2];
+          A[nzc1[j]*10 + nzc0[k]] += FE0_D01[ip][k]*FE0_D10[ip][j]*I[1];
+          // Number of operations to compute entry: 3
+          A[nzc1[j]*10 + nzc1[k]] += FE0_D10[ip][j]*FE0_D10[ip][k]*I[2];
         }// end loop over 'k'
       }// end loop over 'j'
     }// end loop over 'ip'

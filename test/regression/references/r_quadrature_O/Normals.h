@@ -3227,8 +3227,8 @@ public:
     }// end loop over 'r'
     // Number of operations to compute geometry constants: 4.
     double G[2];
-    G[0] = W1*det*n1;
-    G[1] = W1*det*n0;
+    G[0] = W1*det*n0;
+    G[1] = W1*det*n1;
     
     // Compute element tensor using UFL quadrature representation
     // Optimisations: ('eliminate zeros', True), ('ignore ones', True), ('ignore zero tables', True), ('optimisation', 'simplify_expressions'), ('remove zero terms', True)
@@ -3246,9 +3246,9 @@ public:
       for (unsigned int j = 0; j < 2; j++)
       {
         // Number of operations to compute entry: 2
-        A[nzc1[j]] += FE0_f0_C0[0][j]*G[0];
+        A[nzc0[j]] += FE0_f0_C0[0][j]*G[0];
         // Number of operations to compute entry: 2
-        A[nzc0[j]] += FE0_f0_C0[0][j]*G[1];
+        A[nzc1[j]] += FE0_f0_C0[0][j]*G[1];
       }// end loop over 'j'
         break;
       }
@@ -3264,9 +3264,9 @@ public:
       for (unsigned int j = 0; j < 2; j++)
       {
         // Number of operations to compute entry: 2
-        A[nzc3[j]] += FE0_f0_C0[0][j]*G[0];
+        A[nzc2[j]] += FE0_f0_C0[0][j]*G[0];
         // Number of operations to compute entry: 2
-        A[nzc2[j]] += FE0_f0_C0[0][j]*G[1];
+        A[nzc3[j]] += FE0_f0_C0[0][j]*G[1];
       }// end loop over 'j'
         break;
       }
@@ -3282,9 +3282,9 @@ public:
       for (unsigned int j = 0; j < 2; j++)
       {
         // Number of operations to compute entry: 2
-        A[nzc4[j]] += FE0_f0_C0[0][j]*G[1];
+        A[nzc4[j]] += FE0_f0_C0[0][j]*G[0];
         // Number of operations to compute entry: 2
-        A[nzc5[j]] += FE0_f0_C0[0][j]*G[0];
+        A[nzc5[j]] += FE0_f0_C0[0][j]*G[1];
       }// end loop over 'j'
         break;
       }

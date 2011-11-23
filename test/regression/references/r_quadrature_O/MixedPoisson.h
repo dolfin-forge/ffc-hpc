@@ -4844,17 +4844,17 @@ public:
     }// end loop over 'r'
     // Number of operations to compute geometry constants: 58.
     double G[11];
-    G[0] = det*(J_01*K_10 + J_11*K_11)/detJ;
-    G[1] = det*(J_00*K_00 + J_10*K_01)/detJ;
-    G[2] = det*(J_01*J_01 + J_11*J_11)/(detJ*detJ);
-    G[3] = det*(J_00*J_01 + J_10*J_11)/(detJ*detJ);
+    G[0] =  - det*(J_00*K_10 + J_10*K_11)/detJ;
+    G[1] =  - det*(J_01*K_00 + J_11*K_01)/detJ;
+    G[2] =  - det*(J_00*K_00 + J_10*K_01)/detJ;
+    G[3] =  - det*(J_01*K_10 + J_11*K_11)/detJ;
     G[4] = det*(J_00*J_00 + J_10*J_10)/(detJ*detJ);
-    G[5] =  - det*(J_00*K_10 + J_10*K_11)/detJ;
-    G[6] =  - det*(J_01*K_00 + J_11*K_01)/detJ;
+    G[5] = det*(J_00*J_01 + J_10*J_11)/(detJ*detJ);
+    G[6] = det*(J_01*J_01 + J_11*J_11)/(detJ*detJ);
     G[7] = det*(J_00*K_10 + J_10*K_11)/detJ;
     G[8] = det*(J_01*K_00 + J_11*K_01)/detJ;
-    G[9] =  - det*(J_00*K_00 + J_10*K_01)/detJ;
-    G[10] =  - det*(J_01*K_10 + J_11*K_11)/detJ;
+    G[9] = det*(J_00*K_00 + J_10*K_01)/detJ;
+    G[10] = det*(J_01*K_10 + J_11*K_11)/detJ;
     
     // Compute element tensor using UFL quadrature representation
     // Optimisations: ('eliminate zeros', True), ('ignore ones', True), ('ignore zero tables', True), ('optimisation', 'simplify_expressions'), ('remove zero terms', True)
@@ -4904,9 +4904,9 @@ public:
       for (unsigned int k = 0; k < 6; k++)
       {
         // Number of operations to compute entry: 2
-        A[6*7 + nzc4[k]] += FE0_C1_D01[ip][k]*I[0];
+        A[6*7 + nzc2[k]] += FE0_C0_D10[ip][k]*I[9];
         // Number of operations to compute entry: 2
-        A[6*7 + nzc2[k]] += FE0_C0_D10[ip][k]*I[1];
+        A[6*7 + nzc4[k]] += FE0_C1_D01[ip][k]*I[10];
       }// end loop over 'k'
       
       // Number of operations for primary indices: 432
@@ -4915,13 +4915,13 @@ public:
         for (unsigned int k = 0; k < 6; k++)
         {
           // Number of operations to compute entry: 3
-          A[nzc3[j]*7 + nzc3[k]] += FE0_C1[ip][j]*FE0_C1[ip][k]*I[2];
-          // Number of operations to compute entry: 3
-          A[nzc0[j]*7 + nzc3[k]] += FE0_C0[ip][j]*FE0_C1[ip][k]*I[3];
-          // Number of operations to compute entry: 3
           A[nzc0[j]*7 + nzc0[k]] += FE0_C0[ip][j]*FE0_C0[ip][k]*I[4];
           // Number of operations to compute entry: 3
-          A[nzc3[j]*7 + nzc0[k]] += FE0_C0[ip][k]*FE0_C1[ip][j]*I[3];
+          A[nzc0[j]*7 + nzc3[k]] += FE0_C0[ip][j]*FE0_C1[ip][k]*I[5];
+          // Number of operations to compute entry: 3
+          A[nzc3[j]*7 + nzc0[k]] += FE0_C0[ip][k]*FE0_C1[ip][j]*I[5];
+          // Number of operations to compute entry: 3
+          A[nzc3[j]*7 + nzc3[k]] += FE0_C1[ip][j]*FE0_C1[ip][k]*I[6];
         }// end loop over 'k'
       }// end loop over 'j'
       
@@ -4929,9 +4929,9 @@ public:
       for (unsigned int j = 0; j < 2; j++)
       {
         // Number of operations to compute entry: 2
-        A[nzc1[j]*7 + 6] += FE0_C0_D01[ip][j]*I[5];
+        A[nzc1[j]*7 + 6] += FE0_C0_D01[ip][j]*I[0];
         // Number of operations to compute entry: 2
-        A[nzc5[j]*7 + 6] += FE0_C1_D10[ip][j]*I[6];
+        A[nzc5[j]*7 + 6] += FE0_C1_D10[ip][j]*I[1];
       }// end loop over 'j'
       
       // Number of operations for primary indices: 8
@@ -4947,9 +4947,9 @@ public:
       for (unsigned int j = 0; j < 6; j++)
       {
         // Number of operations to compute entry: 2
-        A[nzc2[j]*7 + 6] += FE0_C0_D10[ip][j]*I[9];
+        A[nzc2[j]*7 + 6] += FE0_C0_D10[ip][j]*I[2];
         // Number of operations to compute entry: 2
-        A[nzc4[j]*7 + 6] += FE0_C1_D01[ip][j]*I[10];
+        A[nzc4[j]*7 + 6] += FE0_C1_D01[ip][j]*I[3];
       }// end loop over 'j'
     }// end loop over 'ip'
   }
