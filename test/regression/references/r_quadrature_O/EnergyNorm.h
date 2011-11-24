@@ -1704,7 +1704,7 @@ public:
       // Number of operations to compute ip constants: 18
       double I[1];
       // Number of operations: 18
-      I[0] = W4[ip]*(F0*(F0*G[0] + F2*G[2]) + F1*(F0*G[1] + F1*G[3] + F2*G[4]) + F2*F2*G[5] + F3*F3*det);
+      I[0] = W4[ip]*(F0*F0*G[0] + F1*(F0*G[1] + F1*G[3]) + F2*(F0*G[2] + F1*G[4] + F2*G[5]) + F3*F3*det);
       
       
       // Number of operations for primary indices: 1

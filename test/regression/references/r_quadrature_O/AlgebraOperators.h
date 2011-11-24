@@ -1271,7 +1271,7 @@ public:
       // Number of operations to compute ip constants: 87
       double I[1];
       // Number of operations: 87
-      I[0] = W6[ip]*(G[0] + F0*(G[3] + F0*(G[1] + F1*G[0]) + F1*G[2]) + F1*G[4] + det*(std::pow(F0/(F1), 2.2) + std::pow(F0/(F1), F0) + std::pow(F0/(F1), F0*F1) + std::pow(F0*F1, 2.2) + std::pow(F0*F1, F0) + std::pow(F0*F1, F0/(F1)) + std::pow(F0, (3.0*F0 - F1)) + std::pow(F0, F1) + std::pow(F1, 2.2) + std::pow((3.0*F0 - F1), 2.2) + std::pow((3.0*F0 - F1), F0) + std::pow((3.0*F0 - F1), F0*F1) + std::abs(F0/(F1)) + std::abs(F0*F1) + std::abs(F0) + std::abs((3.0*F0 - F1)) + F1*F1*(1.0 + F0*(F0-1.0)) + F0*F0/(F1*F1)) + (G[0] + F0*F0*G[0] + F0*G[5])/F1 + (G[6] + F1*G[6] - F1*F1*det)/F0 + G[5]/(F0*F1));
+      I[0] = W6[ip]*(G[0] + F0*(G[3] + F0*G[1] + F1*(G[2] + F0*G[0])) + F1*G[4] + det*(std::pow(F0/(F1), 2.2) + std::pow(F0/(F1), F0) + std::pow(F0/(F1), F0*F1) + std::pow(F0*F1, 2.2) + std::pow(F0*F1, F0) + std::pow(F0*F1, F0/(F1)) + std::pow(F0, (3.0*F0 - F1)) + std::pow(F0, F1) + std::pow(F1, 2.2) + std::pow((3.0*F0 - F1), 2.2) + std::pow((3.0*F0 - F1), F0) + std::pow((3.0*F0 - F1), F0*F1) + std::abs(F0/(F1)) + std::abs(F0*F1) + std::abs(F0) + std::abs((3.0*F0 - F1)) + F1*F1*(1.0 + F0*(F0-1.0)) + F0*F0/(F1*F1)) + (G[0] + F0*F0*G[0] + F0*G[5])/F1 + (G[6] + F1*G[6] - F1*F1*det)/F0 + G[5]/(F0*F1));
       
       
       // Number of operations for primary indices: 1
