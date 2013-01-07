@@ -1,4 +1,4 @@
-# Copyright (C) 2005-2011 Anders Logg
+# Copyright (C) 2005-2013 Anders Logg
 #
 # This file is part of FFC.
 #
@@ -20,5 +20,5 @@
 # First added:  2005-05-20
 # Last changed: 2013-01-07
 
-FFC_VERSION = "1.0.1"
+FFC_VERSION = "1.0.1+"
 UFC_VERSION = "2.0.6"
