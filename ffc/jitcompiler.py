@@ -55,7 +55,7 @@ FFC_PARAMETERS_JIT = default_parameters()
 FFC_PARAMETERS_JIT["no-evaluate_basis_derivatives"] = True
 
 # Set debug level for Instant
-instant.set_logging_level("warning")
+instant.set_log_level("warning")
 
 def jit(ufl_object, parameters=None, common_cell=None):
     """Just-in-time compile the given form or element
