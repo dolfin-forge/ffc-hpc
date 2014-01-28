@@ -37,6 +37,7 @@ from ffc.cpp import set_exception_handling
 # FFC code generation modules
 from ffc.evaluatebasis import _evaluate_basis, _evaluate_basis_all
 from ffc.evaluatebasisderivatives import _evaluate_basis_derivatives, _evaluate_basis_derivatives_all
+from ffc.evaluatereferencebasisderivatives import _evaluate_reference_basis_derivatives, _evaluate_reference_basis_derivatives_all
 from ffc.evaluatedof import evaluate_dof_and_dofs, affine_weights
 from ffc.interpolatevertexvalues import interpolate_vertex_values
 
@@ -118,6 +119,8 @@ def _generate_element_code(ir, prefix, parameters):
     code["evaluate_basis_all"] = _evaluate_basis_all(ir["evaluate_basis"])
     code["evaluate_basis_derivatives"] = _evaluate_basis_derivatives(ir["evaluate_basis"])
     code["evaluate_basis_derivatives_all"] = _evaluate_basis_derivatives_all(ir["evaluate_basis"])
+    code["evaluate_reference_basis_derivatives"] = _evaluate_reference_basis_derivatives(ir["evaluate_basis"])
+    code["evaluate_reference_basis_derivatives_all"] = _evaluate_reference_basis_derivatives_all(ir["evaluate_basis"])
     code["evaluate_dof"] = evaluate_dof_code
     code["evaluate_dofs"] = evaluate_dofs_code
     code["interpolate_vertex_values"] = interpolate_vertex_values(ir["interpolate_vertex_values"])
