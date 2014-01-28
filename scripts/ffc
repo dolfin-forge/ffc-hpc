@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python
 
 # This script is the command-line interface to FFC. It parses
 # command-line arguments and wraps the given form file code in a
@@ -35,6 +35,7 @@ import getopt
 from os import curdir
 from os import path
 from os import getcwd
+from os import path
 
 # UFL modules.
 from ufl.log import UFLException
@@ -151,13 +152,13 @@ def main(argv):
     for filepath in args:
 
         # Get filename prefix and suffix
-        filename = path.basename(filepath) 
+	filename = path.basename(filepath)
         prefix = filename.split(".")[0]
         suffix = filename.split(".")[-1]
 
         # Check file suffix and load ufl file
         if suffix == "ufl":
-            ufd = load_ufl_file(filename)
+            ufd = load_ufl_file(filepath)
         elif suffix == "form":
             error("Old style .form files are no longer supported. Use form2ufl to convert to UFL format.")
             return 1
