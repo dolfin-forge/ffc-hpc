@@ -193,6 +193,7 @@ format.update({
     "reference variable":       lambda n: "&%s" % n,
     "call basis":               lambda i, s: "evaluate_basis(%s, %s, coordinates, c);" % (i, s),
     "call basis_derivatives":   lambda i, s: "evaluate_basis_derivatives(%s, n, %s, coordinates, c);" % (i, s),
+    "call reference_basis_derivatives":   lambda i, s: "evaluate_reference_basis_derivatives(%s, n, %s, coordinates, c);" % (i, s),
 
     # quadrature code generators
     "integration points": "ip",

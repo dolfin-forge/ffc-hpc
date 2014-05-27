@@ -44,7 +44,7 @@ def _evaluate_reference_basis_derivatives_all(data):
     f_array       = format["dynamic array"]
     f_dof_vals    = format["dof values"]
     f_comment     = format["comment"]
-    f_derivs      = format["call basis_derivatives"]
+    f_derivs      = format["call reference_basis_derivatives"]
     f_values      = format["argument values"]
     f_int         = format["int"]
     f_num_derivs  = format["num derivatives"]
