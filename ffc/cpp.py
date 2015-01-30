@@ -43,7 +43,7 @@ format.update({
     "block end":      "}",
     "list":           lambda v: format["block"](format["list separator"].join([str(l) for l in v])),
     "switch":         lambda v, cases, default=None, numbers=None: _generate_switch(v, cases, default, numbers),
-    "exception":      lambda v: "throw std::runtime_error(\"%s\");" % v,
+    "exception":      lambda v: "throw std::runtime_error(std::string(\"%s\"));" % v,
     "warning":        lambda v: 'std::cerr << "*** FFC warning: " << "%s" << std::endl;' % v,
     "comment":        lambda v: "// %s" % v,
     "if":             lambda c, v: "if (%s)\n{\n%s\n}\n" % (c, v),
