@@ -43,7 +43,7 @@ format.update({
     "block end":      "}",
     "list":           lambda v: format["block"](format["list separator"].join([str(l) for l in v])),
     "switch":         lambda v, cases, default=None, numbers=None: _generate_switch(v, cases, default, numbers),
-    "exception":      lambda v: "throw std::runtime_error(std::string(\"%s\"));" % v,
+    "exception":      lambda v: "throw std::runtime_error(\"%s\");" % v,
     "warning":        lambda v: 'std::cerr << "*** FFC warning: " << "%s" << std::endl;' % v,
     "comment":        lambda v: "// %s" % v,
     "if":             lambda c, v: "if (%s)\n{\n%s\n}\n" % (c, v),
@@ -193,7 +193,6 @@ format.update({
     "reference variable":       lambda n: "&%s" % n,
     "call basis":               lambda i, s: "evaluate_basis(%s, %s, coordinates, c);" % (i, s),
     "call basis_derivatives":   lambda i, s: "evaluate_basis_derivatives(%s, n, %s, coordinates, c);" % (i, s),
-    "call reference_basis_derivatives":   lambda i, s: "evaluate_reference_basis_derivatives(%s, n, %s, coordinates, c);" % (i, s),
 
     # quadrature code generators
     "integration points": "ip",
@@ -228,7 +227,7 @@ format.update({
 })
 
 # Code snippets
-from codesnippets import *
+from .codesnippets import *
 format.update({
     "cell coordinates":     cell_coordinates,
     "jacobian":             lambda n, r="": jacobian[n] % {"restriction": r},
@@ -414,7 +413,7 @@ def _generate_switch(variable, cases, default=None, numbers=None):
 
     # Create numbers for switch
     if numbers is None:
-        numbers = range(len(cases))
+        numbers = list(range(len(cases)))
 
     # Create switch
     code = "switch (%s)\n{\n" % variable

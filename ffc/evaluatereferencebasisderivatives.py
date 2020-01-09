@@ -44,7 +44,7 @@ def _evaluate_reference_basis_derivatives_all(data):
     f_array       = format["dynamic array"]
     f_dof_vals    = format["dof values"]
     f_comment     = format["comment"]
-    f_derivs      = format["call reference_basis_derivatives"]
+    f_derivs      = format["call basis_derivatives"]
     f_values      = format["argument values"]
     f_int         = format["int"]
     f_num_derivs  = format["num derivatives"]
@@ -437,9 +437,8 @@ def _compute_reference_derivatives(data, dof_data):
 
     f_r, f_s, f_t, f_u = format["free indices"]
 
-    # Get number of components and offset.
+    # Get number of components.
     num_components = dof_data["num_components"]
-    offset = dof_data["offset"]
 
     # Get shape of derivative matrix (they should all have the same shape) and
     # verify that it is a square matrix.
@@ -480,7 +479,7 @@ def _compute_reference_derivatives(data, dof_data):
     # Compute derivatives for all components
     lines_c = []
     for i in range(num_components):
-        name = f_component(f_values, f_matrix_index(offset + i, f_r, f_num_derivs))
+        name = f_component(f_values, f_matrix_index(i, f_r, f_num_derivs))
         coeffs = f_component(f_coefficients(i), f_s)
         dmats = f_component(f_dmats(""), [f_s, f_t])
         basis = f_component(f_basisvalues, f_t)

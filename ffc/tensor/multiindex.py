@@ -28,6 +28,7 @@ import numpy
 # FFC modules.
 from ffc.utils import listcopy
 from ffc.log import error
+from functools import reduce
 
 def build_indices(dims):
     "Create a list of all index combinations."
@@ -54,7 +55,7 @@ def create_multiindex(indices):
             error("Unable to extract all indices.")
 
     # Get dimensions
-    dims = [range(len(index.index_range)) for index in indices]
+    dims = [list(range(len(index.index_range))) for index in indices]
 
     return MultiIndex(dims)
 
