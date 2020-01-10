@@ -27,37 +27,46 @@ from ffc.quadrature.symbolics import create_product, create_sum, create_symbol, 
 def optimize_integral_ir(ir, parameters):
     "Compute optimized intermediate representation of integral."
 
-    # FIXME: input argument "parameters" has been added to optimize_integral_ir
-    # FIXME: which shadows a local parameter
-
-    parameters = ir["optimise_parameters"]
-    if parameters["optimisation"]:
+    opt_params = ir["optimise_parameters"]
+    if opt_params["optimisation"] == True:
         integrals  =  ir["trans_integrals"]
         domain_type = ir["domain_type"]
         num_facets =  ir["num_facets"]
         geo_consts =  ir["geo_consts"]
         psi_tables_map =  ir["psi_tables_map"]
         if domain_type == "cell":
-            info("Optimising expressions for cell integral")
-            if parameters["optimisation"] in ("precompute_ip_const", "precompute_basis_const"):
-                _precompute_expressions(integrals, geo_consts, parameters["optimisation"])
-            else:
+            if opt_params["simplify expressions"] == True:
+                info("Optimising expressions for cell integral: simplify expressions")
                 _simplify_expression(integrals, geo_consts, psi_tables_map)
+            if opt_params["precompute ip const"] == True:
+                info("Optimising expressions for cell integral: precompute ip const")
+                _precompute_expressions(integrals, geo_consts, "precompute_ip_const")
+            if opt_params["precompute basis const"] == True:
+                info("Optimising expressions for cell integral: precompute basis const")
+                _precompute_expressions(integrals, geo_consts, "precompute_basis_const")
         elif domain_type == "exterior_facet":
             for i in range(num_facets):
-                info("Optimising expressions for facet integral %d" % i)
-                if parameters["optimisation"] in ("precompute_ip_const", "precompute_basis_const"):
-                    _precompute_expressions(integrals[i], geo_consts, parameters["optimisation"])
-                else:
+                if opt_params["simplify expressions"] == True:
+                    info("Optimising expressions for facet integral %d: simplify expressions" % i)
                     _simplify_expression(integrals[i], geo_consts, psi_tables_map)
+                if opt_params["precompute ip const"] == True:
+                    info("Optimising expressions for facet integral %d: precompute ip const" % i)
+                    _precompute_expressions(integrals[i], geo_consts, "precompute_ip_const")
+                if opt_params["precompute basis const"] == True:
+                    info("Optimising expressions for facet integral %d: precompute basis const" % i)
+                    _precompute_expressions(integrals[i], geo_consts, "precompute_basis_const")
         elif domain_type == "interior_facet":
             for i in range(num_facets):
                 for j in range(num_facets):
-                    info("Optimising expressions for facet integral (%d, %d)" % (i, j))
-                    if parameters["optimisation"] in ("precompute_ip_const", "precompute_basis_const"):
-                        _precompute_expressions(integrals[i][j], geo_consts,parameters["optimisation"])
-                    else:
+                    if opt_params["simplify expressions"] == True:
+                        info("Optimising expressions for facet integral (%d, %d): simplify expressions" % (i, j))
                         _simplify_expression(integrals[i][j], geo_consts, psi_tables_map)
+                    if opt_params["precompute ip const"] == True:
+                        info("Optimising expressions for facet integral (%d, %d): precompute ip const" % (i, j))
+                        _precompute_expressions(integrals[i][j], geo_consts, "precompute_ip_const")
+                    if opt_params["precompute basis const"] == True:
+                        info("Optimising expressions for facet integral (%d, %d): precompute basis const" % (i, j))
+                        _precompute_expressions(integrals[i][j], geo_consts, "precompute_basis_const")
         else:
             error("Unhandled domain type: " + str(domain_type))
 

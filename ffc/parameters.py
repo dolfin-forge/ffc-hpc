@@ -52,6 +52,13 @@ FFC_PARAMETERS = {
   "error_control":                  False,   # with error control
   "swig_binary":                    "swig",  # swig binary file for the JIT compiler
   "swig_path":                      "",      # path to swig binary for the JIT compiler
+  "eliminate_zeros":                False,
+  "ignore_ones":                    False,
+  "remove_zero_terms":              False,
+  "ignore_zero_tables":             False,
+  "simplify_expressions":           False,
+  "precompute_ip_const":            False,
+  "precompute_basis_const":         False,
 }
 
 def default_parameters():
