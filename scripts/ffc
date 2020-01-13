@@ -123,8 +123,8 @@ def main(argv):
         elif opt in ("-q", "--quadrature-rule"):
             parameters["quadrature_rule"] = arg
         elif opt == "-f":
-            if len(arg.split("=")) == 2:
-                (key, value) = arg.split("=")
+            if len(arg.split("=")) >= 2:
+                (key, value) = arg.split("=",1)
                 parameters[key] = value
             elif len(arg.split("==")) == 1:
                 key = arg.split("=")[0]
