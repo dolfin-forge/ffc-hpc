@@ -194,6 +194,8 @@ class Sum(Expr):
             return create_sum(new_fracs)
         return new_fracs[0]
 
+    __truediv__ = __div__
+
     # Public functions.
     def expand(self):
         "Expand all members of the sum."
@@ -426,7 +428,7 @@ class Sum(Expr):
 
             # Create a new dictionary of terms that should be reduced, if some
             # terms overlap, only pick the one which give the highest reduction to
-            # ensure that a*x*x + b*x*x + x*x*y + 2*y -> x*x*(a + b + y) + 2*y NOT 
+            # ensure that a*x*x + b*x*x + x*x*y + 2*y -> x*x*(a + b + y) + 2*y NOT
             # x*x*(a + b) + y*(2 + x*x).
             reduction_vars = {}
             rejections = {}

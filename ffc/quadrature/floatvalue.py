@@ -151,6 +151,8 @@ class FloatValue(Expr):
         # Nothing left to do.
         return create_fraction(self, other)
 
+    __truediv__ = __div__
+
 # FFC quadrature modules.
 from .symbol     import Symbol
 from .product    import Product
