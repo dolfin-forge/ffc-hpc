@@ -39,7 +39,11 @@ def optimize_ir(ir, parameters):
     begin("Compiler stage 3: Optimizing intermediate representation")
 
     # Check if optimization is requested
-    if not ir[2][1]["optimise_parameters"]["optimisation"] or "no_ferari" in parameters:
+    no_optimization = "no_ferari" in parameters
+    for i in ir[2]:
+        if "optimise_parameters" in i:
+            no_optimization = no_optimization and not i["optimise_parameters"]["optimisation"]
+    if no_optimization:
         info("Skipping optimizations, add -O or -f to enable optimizations")
         end()
         return ir
