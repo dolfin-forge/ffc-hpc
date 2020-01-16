@@ -59,6 +59,7 @@ FFC_PARAMETERS = {
   "simplify_expressions":           False,
   "precompute_ip_const":            False,
   "precompute_basis_const":         False,
+  "simplify_basis":                 False,
 }
 
 def default_parameters():

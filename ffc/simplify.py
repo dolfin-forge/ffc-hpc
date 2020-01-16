@@ -6,54 +6,55 @@ def simplify(code):
 
   # replace array subscripts
   for i,line in enumerate(lines):
-    lines[i][1] = replace_array_subscripts( [line[1]] )[0]
-    lines[i][2] = replace_array_subscripts( [line[2]] )[0]
+    lines[i][1] = replace_array_subscripts( line[1] )
+    lines[i][2] = replace_array_subscripts( line[2] )
 
-  # paste known variables into later occurrences
-  lines = substitute_variables(lines)
+  for i in range(0,2):
+    # paste known variables into later occurrences
+    lines = substitute_variables(lines)
 
-  # compute possible array accesses
-  for l,line in enumerate(lines):
-    for i in range(1,3):
-      while line[i].find('[') > -1:
-        left = line[i].find('[')
-        right = left + line[i][left:].find(']')
-        line[i] = line[i][:left+1] + str(sympy.simplify(line[i][left+1:right])) + line[i][right:]
-        lines[l][i] = replace_array_subscripts( [line[i]] )[0]
+    # compute possible array accesses
+    lines = simplify_array_accesses(lines)
 
-  # paste known variables into later occurrences
-  lines = substitute_variables(lines,ignore=[lines[-1][1]])
+    # paste known variables into later occurrences
+    lines = substitute_variables(lines)
 
-  # simplify lines
-  for l,line in enumerate(lines):
-    lines[l][2] = sympy.factor( sympy.simplify( line[2].replace('std::','') ) )
+    # compute possible array accesses
+    lines = simplify_array_accesses(lines)
+
+    # simplify expressions
+    lines = simplify_expressions(lines)
 
   new_code = []
 
   # get the remaining/last relevant and unique lines
   for line in reversed(lines):
     if line[0] == None:
-      name = replace_array_subscripts( [line[1]], True )[0]
-      expr = replace_array_subscripts( [str(line[2])], True )[0]
-      new_code = [name + ' = ' + expr + ";" ] + new_code
+      name = replace_array_subscripts( line[1], True )
+      expr_cse = sympy.cse(sympy.simplify(line[2]))
+      for cse in expr_cse[0]:
+        tmp = replace_array_subscripts(str(cse[1]), True )
+        new_code.append('const double ' + str(cse[0]) + ' = ' + tmp + ';')
+      tmp = replace_array_subscripts(str(expr_cse[1])[1:-1], True )
+      new_code.append(name + ' = ' + replace_exponents(''.join(tmp)) + ";")
 
   return new_code
 
 def substitute_variables(lines, ignore=[]):
-  special_characters = ["+", "-", "*", "/", "=", ".", " ", ";", "(", ")", "\\", "{", "}", "[","]", "!"]
+  special_characters = ["+", "-", "*", "/", "=", "_", ".", " ", ";", "(", ")", "\\", "{", "}", "[","]", "!"]
   remove = []
   for i,line in enumerate(lines):
     if line[0] in ignore:
       continue
     for l in range(i+1,len(lines)):
-      old = line[1]
-      new  = line[2]
-      phrase  = lines[l][2]
+      old = str(line[1])
+      new = str(line[2])
+      phrase  = str(lines[l][2])
       pos = phrase.find(old)
       while pos != -1 and pos < len(phrase) and old in phrase[pos:]:
         if (pos == 0 or phrase[pos-1] in special_characters) and \
             (pos+len(old) >= len(phrase) or phrase[pos+len(old)] in special_characters):
-          phrase = phrase[:pos] + new + phrase[pos+len(old):]
+          phrase = phrase[:pos] + "(" + new + ")" + phrase[pos+len(old):]
           remove.append(i)
         if not old in phrase[pos+1:]:
           pos = -1
@@ -61,6 +62,7 @@ def substitute_variables(lines, ignore=[]):
           pos = pos + phrase[pos+1:].find(old) + 1
         lines[l][2] = phrase
       if old == lines[l][1]:
+        remove.append(i)
         break
   remove = sorted(list(set(remove)))
   for i in reversed(remove):
@@ -103,6 +105,42 @@ def split_code(code):
       splitcode.append( l )
   return splitcode
 
+def replace_exponents(expr):
+  special_characters = ["+", "-", "*", "/", "(", ")" ]
+  for c in special_characters:
+    expr = expr.replace( c, ' ' + c + ' ')
+  expr = ' '.join(expr.split()).replace('* *', '**').split()
+  new_expr= ''
+  i = 0
+  while i < len(expr):
+    if i+2 < len(expr) and expr[i+1] == '**':
+      new_expr += expr[i]
+      for j in range(1,int(expr[i+2])):
+        new_expr += '*' + expr[i]
+      i += 3
+    else:
+      new_expr += expr[i]
+      i = i + 1
+  return new_expr
+
+def simplify_expressions(lines):
+  for l,line in enumerate(lines):
+    lines[l][2] = str(sympy.simplify( line[2].replace('std::','') ))
+  return lines
+
+def simplify_array_accesses(lines):
+  for l,line in enumerate(lines):
+    for i in range(1,3):
+      line[i] = replace_array_subscripts( line[i], True )
+      while line[i].find('[') > -1:
+        left = line[i].find('[')
+        right = line[i].find(']')
+        line[i] = line[i][:left+1] + str(sympy.simplify(line[i][left+1:right])) + line[i][right:]
+        pos = line[i].find(']')
+        line[i] = replace_array_subscripts( line[i][:pos+1] ) + line[i][pos+1:]
+      lines[l][i] = line[i].replace(' ', '')
+  return lines
+
 def expand_aggregates(line):
   if line[0] != None and line[1].endswith(']') and line[2].startswith('{'):
     num_elements = int( line[1][line[1].find('[')+1:line[1].find(']') ] )
@@ -114,20 +152,8 @@ def expand_aggregates(line):
   else:
     return [line]
 
-def replace_array_subscripts(lines,reversed=False):
-  replacements = [ ['[0]', '_zero_'],   ['[1]', '_one_'],    ['[2]', '_two_'],
-                   ['[3]', '_three_'],  ['[4]', '_four' ],   ['[5]', '_five' ],
-                   ['[6]', '_six_' ],   ['[7]', '_seven_' ], ['[8]', '_eight_' ],
-                   ['[9]', '_nine_' ],  [ '[10]', '_ten_' ], [ '[11]', '_eleven' ],
-                   [ '[12]', '_twelve' ],    [ '[13]', '_thirteen_' ],
-                   [ '[14]', '_fourteen_' ], [ '[15]', '_fifteen_' ],
-                   [ '[16]', '_sixteen_' ],  [ '[17]', '_seventeen_' ],
-                   [ '[18]', '_eighteen_' ], [ '[19]', '_nineteen_' ],
-                   [ '[20]', '_twenty_' ],   [ '[21]', '_twentyone_' ] ]
-  for i in range(len(lines)):
-    for r in replacements:
-      if reversed:
-        lines[i] = lines[i].replace(r[1], r[0])
-      else:
-        lines[i] = lines[i].replace(r[0], r[1])
-  return lines
+def replace_array_subscripts(string,reversed=False):
+  if not reversed:
+    return string.replace("[","_bracketopen_").replace("]","_bracketclose_")
+  else:
+    return string.replace("_bracketclose_","]").replace("_bracketopen_","[")

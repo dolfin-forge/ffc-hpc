@@ -249,7 +249,8 @@ def _generate_dof_code(data, dof_data):
     code += _compute_values(data, dof_data)
 
     # simplify code
-    code = simplify(code)
+    if data["optimize"]:
+        code = simplify(code)
 
     return remove_unused("\n".join(code))
 
@@ -357,8 +358,7 @@ def _compute_values(data, dof_data):
 
 
     # Get number of members of the expansion set.
-    unroll_loop = True
-    if not unroll_loop:
+    if not data["optimize"]:
         num_mem = dof_data["num_expansion_members"]
         loop_vars = [(f_r, 0, num_mem)]
         code += f_loop(lines, loop_vars)

@@ -97,6 +97,13 @@ def _generate_element_code(ir, prefix, parameters):
     create     = format["create foo"]
     exception  = format["exception"]
 
+    # add optimization info to evaluate_basis ir
+    if not isinstance(ir["evaluate_basis"], str):
+        if parameters["optimize"] or parameters["simplify_basis"]:
+            ir["evaluate_basis"]["optimize"] = True
+        else:
+            ir["evaluate_basis"]["optimize"] = False
+
     # Codes generated together
     (evaluate_dof_code, evaluate_dofs_code) = evaluate_dof_and_dofs(ir["evaluate_dof"])
 
