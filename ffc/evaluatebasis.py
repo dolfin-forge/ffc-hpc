@@ -233,6 +233,43 @@ def _evaluate_basis(data):
 
 #    return code
 
+def _evaluate_basis_map_coordinates(data):
+    """Generate run time code to evaluate an element basisfunction at an
+    arbitrary point. The value(s) of the basisfunction is/are
+    computed as in FIAT as the dot product of the coefficients (computed at compile time)
+    and basisvalues which are dependent on the coordinate and thus have to be computed at
+    run time.
+
+    The function should work for all elements supported by FIAT, but it remains
+    untested for tensor valued elements."""
+
+    if isinstance(data, str):
+        return format["exception"]("evaluate_basis: %s" % data)
+
+    # Prefetch formats.
+    f_assign    = format["assign"]
+    f_comment   = format["comment"]
+    f_values    = format["argument values"]
+    f_float     = format["floating point"]
+    f_component = format["component"]
+
+    # Initialise return code.
+    code = []
+
+    # Get the element cell domain and geometric dimension.
+    element_cell_domain = data["cell_domain"]
+    geometric_dimension = data["geometric_dimension"]
+
+    # Get code snippets for Jacobian, Inverse of Jacobian and mapping of
+    # coordinates from physical element to the FIAT reference element.
+    # FIXME: KBO: Change this when supporting R^2 in R^3 elements.
+    code += [format["jacobian and inverse"](geometric_dimension)]
+    code += ["", format["fiat coordinate map"](element_cell_domain).replace('double X', 'X').replace('double Y', 'Y').replace('double Z', 'Z')]
+
+    # Remove unused variables (from transformations and mappings) in code.
+    code = remove_unused("\n".join(code))
+    return code
+
 #def _generate_element_code(data, dof_data):
 def _generate_dof_code(data, dof_data):
     """Generate code for a single basis element as the dot product of

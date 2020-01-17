@@ -39,14 +39,12 @@ def optimize_ir(ir, parameters):
     begin("Compiler stage 3: Optimizing intermediate representation")
 
     # Check if optimization is requested
-    no_optimization = "no_ferari" in parameters
     for i in ir[2]:
         if "optimise_parameters" in i:
-            no_optimization = no_optimization and not i["optimise_parameters"]["optimisation"]
-    if no_optimization:
-        info("Skipping optimizations, add -O or -f to enable optimizations")
-        end()
-        return ir
+            if i["optimise_parameters"]["optimisation"] == False:
+                info("Skipping optimizations, add -O or -f to enable optimizations")
+                end()
+                return ir
 
     # Extract representations
     ir_elements, ir_dofmaps, ir_integrals, ir_forms = ir
