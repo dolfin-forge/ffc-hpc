@@ -270,6 +270,25 @@ def _evaluate_basis_map_coordinates(data):
     code = remove_unused("\n".join(code))
     return code
 
+def _evaluate_basis_from_coordinates(data):
+    # Create code for all basis values (dofs).
+    ndof = 0
+    code = []
+    for dof in data["dof_data"]:
+        c = _generate_dof_code(data, dof)
+        if type(c) == type(str()):
+            # we only have a single line of code
+            code.append( c.replace('values', 'values[' + str(ndof) + ']' ) )
+        else:
+            # we have several lines of code
+            for line in c:
+                code.append( line.replace('values', 'values[' + str(ndof) + ']' ) )
+        ndof = ndof + 1
+
+    # Remove unused variables (from transformations and mappings) in code.
+    code = remove_unused("\n".join(code))
+    return code
+
 #def _generate_element_code(data, dof_data):
 def _generate_dof_code(data, dof_data):
     """Generate code for a single basis element as the dot product of

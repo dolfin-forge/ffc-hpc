@@ -35,7 +35,7 @@ from ffc.cpp import set_exception_handling
 #from ffc.cpp import set_float_formatting, set_exception_handling
 
 # FFC code generation modules
-from ffc.evaluatebasis import _evaluate_basis_map_coordinates, _evaluate_basis, _evaluate_basis_all
+from ffc.evaluatebasis import _evaluate_basis_map_coordinates, _evaluate_basis_from_coordinates, _evaluate_basis, _evaluate_basis_all
 from ffc.evaluatebasisderivatives import _evaluate_basis_derivatives, _evaluate_basis_derivatives_all
 from ffc.evaluatereferencebasisderivatives import _evaluate_reference_basis_derivatives, _evaluate_reference_basis_derivatives_all
 from ffc.evaluatedof import evaluate_dof_and_dofs, affine_weights
@@ -123,6 +123,7 @@ def _generate_element_code(ir, prefix, parameters):
     code["value_rank"] = ret(ir["value_rank"])
     code["value_dimension"] = _value_dimension(ir["value_dimension"])
     code["evaluate_basis_map_coordinates"] = _evaluate_basis_map_coordinates(ir["evaluate_basis"])
+    code["evaluate_basis_from_coordinates"] = _evaluate_basis_from_coordinates(ir["evaluate_basis"])
     code["evaluate_basis"] = _evaluate_basis(ir["evaluate_basis"])
     code["evaluate_basis_all"] = _evaluate_basis_all(ir["evaluate_basis"])
     code["evaluate_basis_derivatives"] = _evaluate_basis_derivatives(ir["evaluate_basis"])
