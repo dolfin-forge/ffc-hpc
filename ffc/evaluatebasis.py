@@ -307,6 +307,8 @@ def _generate_dof_code(data, dof_data):
     # simplify code
     if data["optimize"]:
         code = simplify(code)
+        for i,line in enumerate(code):
+            code[i] = line.replace(' = 0;', ' = 0.0;')
 
     return remove_unused("\n".join(code))
 
