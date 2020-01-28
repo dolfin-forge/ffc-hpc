@@ -276,13 +276,21 @@ def _evaluate_basis_from_coordinates(data):
     code = []
     for dof in data["dof_data"]:
         c = _generate_dof_code(data, dof)
+        if not data["optimize"]:
+            code.append('{')
         if type(c) == type(str()):
             # we only have a single line of code
             code.append( c.replace('values', 'values[' + str(ndof) + ']' ) )
+            if not data["optimize"]:
+                code[-1] = code[-1].replace('basisvalues[' + str(ndof) + ']', 'basisvalues')
         else:
             # we have several lines of code
             for line in c:
                 code.append( line.replace('values', 'values[' + str(ndof) + ']' ) )
+                if not data["optimize"]:
+                    code[-1] = code[-1].replace('basisvalues[' + str(ndof) + ']', 'basisvalues')
+        if not data["optimize"]:
+            code.append('}')
         ndof = ndof + 1
 
     # Remove unused variables (from transformations and mappings) in code.
