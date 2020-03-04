@@ -32,7 +32,7 @@ def simplify(code):
   for line in reversed(lines):
     if line[0] == None:
       name = replace_array_subscripts(line[1], True)
-      expr_cse = sympy.cse(sympy.simplify(line[2]))
+      expr_cse = sympy.cse(sympy.N(sympy.simplify(line[2]), 12))
       for cse in expr_cse[0]:
         tmp = replace_array_subscripts(str(cse[1]), True)
         new_code.append('const double ' +
@@ -136,7 +136,8 @@ def replace_exponents(expr):
 
 def simplify_expressions(lines):
   for l, line in enumerate(lines):
-    lines[l][2] = str(sympy.simplify(line[2].replace('std::', '')))
+    lines[l][2] = str(sympy.N(sympy.nsimplify(sympy.simplify(
+      line[2].replace('std::', '')), tolerance=1e-12), 12))
   return lines
 
 
@@ -148,8 +149,7 @@ def simplify_array_accesses(lines):
         left = line[i].find('[')
         right = line[i].find(']')
         line[i] = line[i][:left+1] + \
-          str(sympy.simplify(
-            line[i][left+1:right])) + line[i][right:]
+          str(sympy.simplify(line[i][left+1:right])) + line[i][right:]
         pos = line[i].find(']')
         line[i] = replace_array_subscripts(
           line[i][:pos+1]) + line[i][pos+1:]
