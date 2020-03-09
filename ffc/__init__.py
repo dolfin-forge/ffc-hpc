@@ -8,7 +8,6 @@ The interface consists of the following functions:
 
   compile_form       - Compilation of forms
   compile_element    - Compilation of finite elements
-  jit                - Just-In-Time compilation of forms and elements
   default_parameters - Default parameter values for FFC
 """
 
@@ -16,9 +15,6 @@ __version__ = "1.0.2"
 
 # Import compiler functions
 from ffc.compiler import compile_form, compile_element
-
-# Import JIT compiler
-from ffc.jitcompiler import jit
 
 # Import default parameters
 from .parameters import default_parameters
