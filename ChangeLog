@@ -1,3 +1,7 @@
+1.1.0 [2020-03-11]
+ - ffc now uses python3 and UFC 2.2.0
+ - reworked "-O" flag, see man page
+ - optimization / simplification of basis functions
 1.0.2 [2014-02-04]
  - Added evaluate_reference_basis_* functions
 1.0.1 [2013-01-07]
