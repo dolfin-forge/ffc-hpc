@@ -54,7 +54,7 @@ from ffc.errorcontrol import compile_with_error_control
 
 def error(msg):
     "Print error message (cannot use log system at top level)."
-    print "\n".join(["*** FFC: " + line for line in msg.split("\n")])
+    print(( "\n".join(["*** FFC: " + line for line in msg.split("\n")]) ))
 
 def info_version():
     "Print version number."
@@ -123,8 +123,8 @@ def main(argv):
         elif opt in ("-q", "--quadrature-rule"):
             parameters["quadrature_rule"] = arg
         elif opt == "-f":
-            if len(arg.split("=")) == 2:
-                (key, value) = arg.split("=")
+            if len(arg.split("=")) >= 2:
+                (key, value) = arg.split("=",1)
                 parameters[key] = value
             elif len(arg.split("==")) == 1:
                 key = arg.split("=")[0]
@@ -152,7 +152,7 @@ def main(argv):
     for filepath in args:
 
         # Get filename prefix and suffix
-	filename = path.basename(filepath)
+        filename = path.basename(filepath)
         prefix = filename.split(".")[0]
         suffix = filename.split(".")[-1]
 
@@ -184,7 +184,7 @@ def main(argv):
                     compile_form(ufd.forms, ufd.object_names, prefix, parameters)
                 else:
                     compile_element(ufd.elements, prefix, parameters)
-            except Exception, exception:
+            except Exception as exception:
                 info("")
                 error(str(exception))
                 error("To get more information about this error, rerun FFC with --verbose.")

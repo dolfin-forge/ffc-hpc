@@ -21,8 +21,8 @@ if platform.system() == "Windows" or "bdist_wininst" in sys.argv:
     scripts.extend(batch_files)
 
 setup(name = "FFC",
-      version = "1.0.2",
-      description = "The FEniCS Form Compiler (Legacy HPC compatible)",
+      version = "1.1.0",
+      description = "The FEniCS Form Compiler (HPC variant)",
       author = "Anders Logg, Kristian Oelgaard, Marie Rognes et al.",
       author_email = "ffc@lists.launchpad.net",
       url = "http://www.fenicsproject.org",

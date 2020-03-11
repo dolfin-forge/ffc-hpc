@@ -143,7 +143,7 @@ def _change_variables(mapping, dim, space_dim):
       g(x) = K^T G(X)              i.e   g_i(x) = K^T_ij G_j(X) = K_ji G_j(X)
     """
 
-    if mapping is "affine":
+    if mapping == "affine":
         change_of_variables = lambda G, i: G[i]
     elif mapping == "contravariant piola":
         change_of_variables = lambda G, i: [multiply([invdetJ, inner([J(i, j) for j in range(dim)],
@@ -154,5 +154,5 @@ def _change_variables(mapping, dim, space_dim):
                                                   [G[j][index] for j in range(dim)])
                                             for index in range(space_dim)]
     else:
-        raise Exception, "No such mapping: %s accepted" % mapping
+        raise Exception("No such mapping: %s accepted" % mapping)
     return change_of_variables

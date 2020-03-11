@@ -38,6 +38,7 @@ from ffc.log import error
 from ffc.cpp import remove_unused, indent, format
 from ffc.quadrature.symbolics import create_float, create_float, create_symbol,\
                                      create_product, create_sum, create_fraction, CONST
+from ffc.simplify import simplify
 
 def _evaluate_basis_all(data):
     """Like evaluate_basis, but return the values of all basis functions (dofs)."""
@@ -149,17 +150,6 @@ def _evaluate_basis(data):
     code += [format["jacobian and inverse"](geometric_dimension)]
     code += ["", format["fiat coordinate map"](element_cell_domain)]
 
-    # Get value shape and reset values. This should also work for TensorElement,
-    # scalar are empty tuples, therefore (1,) in which case value_shape = 1.
-    value_size = data["value_size"]
-    code += ["", f_comment("Reset values.")]
-    if value_size == 1:
-        # Reset values as a pointer.
-        code += [f_assign(format["dereference pointer"](f_values), f_float(0.0))]
-    else:
-        # Reset all values.
-        code += [f_assign(f_component(f_values, i), f_float(0.0)) for i in range(value_size)]
-
     # Create code for all basis values (dofs).
     dof_cases = []
     for dof in data["dof_data"]:
@@ -243,6 +233,70 @@ def _evaluate_basis(data):
 
 #    return code
 
+def _evaluate_basis_map_coordinates(data):
+    """Generate run time code to evaluate an element basisfunction at an
+    arbitrary point. The value(s) of the basisfunction is/are
+    computed as in FIAT as the dot product of the coefficients (computed at compile time)
+    and basisvalues which are dependent on the coordinate and thus have to be computed at
+    run time.
+
+    The function should work for all elements supported by FIAT, but it remains
+    untested for tensor valued elements."""
+
+    if isinstance(data, str):
+        return format["exception"]("evaluate_basis: %s" % data)
+
+    # Prefetch formats.
+    f_assign    = format["assign"]
+    f_comment   = format["comment"]
+    f_values    = format["argument values"]
+    f_float     = format["floating point"]
+    f_component = format["component"]
+
+    # Initialise return code.
+    code = []
+
+    # Get the element cell domain and geometric dimension.
+    element_cell_domain = data["cell_domain"]
+    geometric_dimension = data["geometric_dimension"]
+
+    # Get code snippets for Jacobian, Inverse of Jacobian and mapping of
+    # coordinates from physical element to the FIAT reference element.
+    # FIXME: KBO: Change this when supporting R^2 in R^3 elements.
+    code += [format["jacobian and inverse"](geometric_dimension)]
+    code += ["", format["fiat coordinate map"](element_cell_domain).replace('double X', 'X').replace('double Y', 'Y').replace('double Z', 'Z')]
+
+    # Remove unused variables (from transformations and mappings) in code.
+    code = remove_unused("\n".join(code))
+    return code
+
+def _evaluate_basis_from_coordinates(data):
+    # Create code for all basis values (dofs).
+    ndof = 0
+    code = []
+    for dof in data["dof_data"]:
+        c = _generate_dof_code(data, dof)
+        if not data["optimize"]:
+            code.append('{')
+        if type(c) == type(str()):
+            # we only have a single line of code
+            code.append( c.replace('values', 'values[' + str(ndof) + ']' ) )
+            if not data["optimize"]:
+                code[-1] = code[-1].replace('basisvalues[' + str(ndof) + ']', 'basisvalues')
+        else:
+            # we have several lines of code
+            for line in c:
+                code.append( line.replace('values', 'values[' + str(ndof) + ']' ) )
+                if not data["optimize"]:
+                    code[-1] = code[-1].replace('basisvalues[' + str(ndof) + ']', 'basisvalues')
+        if not data["optimize"]:
+            code.append('}')
+        ndof = ndof + 1
+
+    # Remove unused variables (from transformations and mappings) in code.
+    code = remove_unused("\n".join(code))
+    return code
+
 #def _generate_element_code(data, dof_data):
 def _generate_dof_code(data, dof_data):
     """Generate code for a single basis element as the dot product of
@@ -257,6 +311,12 @@ def _generate_dof_code(data, dof_data):
     # Compute the value of the basisfunction as the dot product of the coefficients
     # and basisvalues and apply transformation.
     code += _compute_values(data, dof_data)
+
+    # simplify code
+    if data["optimize"]:
+        code = simplify(code)
+        for i,line in enumerate(code):
+            code[i] = line.replace(' = 0;', ' = 0.0;')
 
     return remove_unused("\n".join(code))
 
@@ -315,6 +375,9 @@ def _compute_values(data, dof_data):
     f_coefficients  = format["coefficients"]
     f_basisvalues   = format["basisvalues"]
     f_r             = format["free indices"][0]
+    f_decl          = format["declaration"]
+    f_uint          = format["uint declaration"]
+    f_int           = format["int"]
 #    f_dof           = format["local dof"]
     f_deref_pointer = format["dereference pointer"]
     f_detJ          = format["det(J)"]
@@ -328,6 +391,7 @@ def _compute_values(data, dof_data):
     f_const_float   = format["const float declaration"]
     f_trans         = format["transform"]
     f_inner         = format["inner product"]
+    f_float         = format["floating point"]
 
     # Initialise return code.
     code = [f_comment("Compute value(s).")]
@@ -345,26 +409,31 @@ def _compute_values(data, dof_data):
 #    else:
 #        error("Tensor valued elements are not supported yet: %d " % shape)
 
+    # Reset all values.
+    code += [f_assign(f_component(f_values, i), f_float(0.0)) for i in range(data["value_size"])]
+
     lines = []
-    if data["value_size"] != 1:
-        # Loop number of components.
-        for i in range(num_components):
-            # Generate name and value to create matrix vector multiply.
-            name = f_component(f_values, i + offset)
-            value = f_mul([f_component(f_coefficients(i), f_r),\
-                    f_component(f_basisvalues, f_r)])
-            lines += [f_iadd(name, value)]
-    else:
+    # if data["value_size"] != 1:
+    # Loop number of components.
+    for i in range(num_components):
         # Generate name and value to create matrix vector multiply.
-        name = f_deref_pointer(f_values)
-        value = f_mul([f_component(f_coefficients(0), f_r),\
+        name = f_component(f_values, i + offset)
+        value = f_mul([f_component(f_coefficients(i), f_r),\
                 f_component(f_basisvalues, f_r)])
-        lines = [f_iadd(name, value)]
+        lines += [f_iadd(name, value)]
+
 
     # Get number of members of the expansion set.
-    num_mem = dof_data["num_expansion_members"]
-    loop_vars = [(f_r, 0, num_mem)]
-    code += f_loop(lines, loop_vars)
+    if not data["optimize"]:
+        num_mem = dof_data["num_expansion_members"]
+        loop_vars = [(f_r, 0, num_mem)]
+        code += f_loop(lines, loop_vars)
+    else:
+        code += [f_decl(f_uint, f_r, f_int(0))]
+        for i in range(dof_data["num_expansion_members"]):
+            code += lines
+            if i+1 < dof_data["num_expansion_members"]:
+                code += [f_iadd(f_r,str(1))]
 
     # Apply transformation if applicable.
     mapping = dof_data["mapping"]
@@ -654,7 +723,7 @@ def _compute_basisvalues(data, dof_data):
         code += [f_assign(f_component(f_basisvalue, 0), f_float(1.0))]
 
         def _idx2d(p, q):
-            return (p+q)*(p+q+1)/2 + q
+            return (p+q)*(p+q+1)//2 + q
 
         # Only continue if the embedded degree is larger than zero.
         if embedded_degree > 0:
@@ -746,7 +815,7 @@ def _compute_basisvalues(data, dof_data):
         # def idx(p,q,r):
         #     return (p+q+r)*(p+q+r+1)*(p+q+r+2)/6 + (q+r)*(q+r+1)/2 + r
         def _idx3d(p, q, r):
-            return (p+q+r)*(p+q+r+1)*(p+q+r+2)/6 + (q+r)*(q+r+1)/2 + r
+            return (p+q+r)*(p+q+r+1)*(p+q+r+2)//6 + (q+r)*(q+r+1)//2 + r
 
         # FIAT_NEW.expansions.TetrahedronExpansionSet.
 

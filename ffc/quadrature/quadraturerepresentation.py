@@ -73,37 +73,66 @@ def compute_integral_ir(domain_type,
     ir["prim_idims"] = prim_idims
 
     # Create optimise parameters.
-    optimise_parameters = {"eliminate zeros":     False,
-                           "ignore ones":         False,
-                           "remove zero terms":   False,
-                           "optimisation":        False,
-                           "ignore zero tables":  False}
+    optimise_parameters = {"optimisation":           False,
+                           "eliminate zeros":        False,
+                           "ignore ones":            False,
+                           "remove zero terms":      False,
+                           "ignore zero tables":     False,
+                           "simplify expressions":   False,
+                           "precompute ip const":    False,
+                           "precompute basis const": False}
 
-    if parameters["optimize"]:
-        optimise_parameters["ignore ones"]        = True
-        optimise_parameters["remove zero terms"]  = True
-        optimise_parameters["ignore zero tables"] = True
+    # By default all optimizations are deactivated. "-O" will activate ALL
+    # optimizations If "-O" is not set optimizations can be activated
+    # separately by using the according "-f" option
+    if "optimize" in parameters and parameters["optimize"] == True:
+        # set all optimizations to true
+        optimise_parameters["optimisation"]           = True
+        optimise_parameters["eliminate zeros"]        = True
+        optimise_parameters["ignore ones"]            = True
+        optimise_parameters["remove zero terms"]      = True
+        optimise_parameters["ignore zero tables"]     = True
+        optimise_parameters["simplify expressions"]   = True
+        optimise_parameters["precompute ip const"]    = True
+        optimise_parameters["precompute basis const"] = True
 
-        # Do not include this in below if/else clause since we want to be
-        # able to switch on this optimisation in addition to the other
-        # optimisations.
-        if "eliminate_zeros" in parameters:
+        # also set all optimizations to true in the parameters so that they
+        # get correctly printed in the .h/.c header
+        parameters["eliminate_zeros"]        = True
+        parameters["ignore_ones"]            = True
+        parameters["remove_zero_terms"]      = True
+        parameters["ignore_zero_tables"]     = True
+        parameters["simplify_expressions"]   = True
+        parameters["precompute_ip_const"]    = True
+        parameters["precompute_basis_const"] = True
+    else:
+        if parameters["eliminate_zeros"] == True:
+            optimise_parameters["optimisation"]    = True
             optimise_parameters["eliminate zeros"] = True
 
-        if "simplify_expressions" in parameters:
-            optimise_parameters["optimisation"] = "simplify_expressions"
-        elif "precompute_ip_const" in parameters:
-            optimise_parameters["optimisation"] = "precompute_ip_const"
-        elif "precompute_basis_const" in parameters:
-            optimise_parameters["optimisation"] = "precompute_basis_const"
-        # The current default optimisation (for -O) is equal to
-        # '-feliminate_zeros -fsimplify_expressions'.
-        else:
-            # If '-O -feliminate_zeros' was given on the command line, do not
-            # simplify expressions
-            if not "eliminate_zeros" in parameters:
-                optimise_parameters["eliminate zeros"] = True
-                optimise_parameters["optimisation"]    = "simplify_expressions"
+        if parameters["ignore_ones"] == True:
+            optimise_parameters["optimisation"] = True
+            optimise_parameters["ignore ones"]  = True
+
+        if parameters["remove_zero_terms"] == True:
+            optimise_parameters["optimisation"]      = True
+            optimise_parameters["remove zero terms"] = True
+
+        if parameters["ignore_zero_tables"] == True:
+            optimise_parameters["optimisation"]       = True
+            optimise_parameters["ignore zero tables"] = True
+
+        if parameters["simplify_expressions"] == True:
+            optimise_parameters["optimisation"]         = True
+            optimise_parameters["simplify expressions"] = True
+
+        if parameters["precompute_ip_const"] == True:
+            optimise_parameters["optimisation"]        = True
+            optimise_parameters["precompute ip const"] = True
+
+        if parameters["precompute_basis_const"] == True:
+            optimise_parameters["optimisation"]           = True
+            optimise_parameters["precompute basis const"] = True
 
     # Save the optisation parameters.
     ir["optimise_parameters"] = optimise_parameters
@@ -166,7 +195,7 @@ def _tabulate_basis(sorted_integrals, domain_type, num_facets, common_cell=None)
     integrals = {}
 
     # Loop the quadrature points and tabulate the basis values.
-    for pr, integral in sorted_integrals.iteritems():
+    for pr, integral in sorted_integrals.items():
 
         # Extract number of points and the rule.
         # TODO: The rule is currently unused because the fiatinterface does not
@@ -286,7 +315,7 @@ def _sort_integrals(integrals, metadata, form_data):
         else:
             sorted_integrals[(degree, rule)] += form
     # Extract integrals form forms.
-    for key, val in sorted_integrals.items():
+    for key, val in list(sorted_integrals.items()):
         if len(val.integrals()) != 1:
             error("Only expected one integral over one subdomain: %s" % repr(val))
         sorted_integrals[key] = val.integrals()[0]
@@ -296,7 +325,7 @@ def _sort_integrals(integrals, metadata, form_data):
 def _transform_integrals(transformer, integrals, domain_type):
     "Transform integrals from UFL expression to quadrature representation."
     transformed_integrals = []
-    for point, integral in integrals.items():
+    for point, integral in list(integrals.items()):
         transformer.update_points(point)
         integrand = integral.integrand()
         if domain_type == "interior_facet":

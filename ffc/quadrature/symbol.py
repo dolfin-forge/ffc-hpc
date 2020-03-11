@@ -24,12 +24,12 @@
 from ffc.log import error
 
 # FFC quadrature modules.
-from symbolics import type_to_string
-from symbolics import create_float
-from symbolics import create_product
-from symbolics import create_sum
-from symbolics import create_fraction
-from expr import Expr
+from .symbolics import type_to_string
+from .symbolics import create_float
+from .symbolics import create_product
+from .symbolics import create_sum
+from .symbolics import create_fraction
+from .expr import Expr
 
 class Symbol(Expr):
     __slots__ = ("v", "base_expr", "base_op", "exp", "cond")
@@ -208,6 +208,8 @@ class Symbol(Expr):
         # x / 2.0 -> 0.5*x.
         return num.expand()
 
+    __truediv__ = __div__
+
     # Public functions.
     def get_unique_vars(self, var_type):
         "Get unique variables (Symbols) as a set."
@@ -237,8 +239,8 @@ class Symbol(Expr):
             return self.base_op + self.cond[0].ops() + self.cond[2].ops() + 1
         return self.base_op
 
-from floatvalue import FloatValue
-from product    import Product
-from sumobj    import Sum
-from fraction   import Fraction
+from .floatvalue import FloatValue
+from .product    import Product
+from .sumobj    import Sum
+from .fraction   import Fraction
 

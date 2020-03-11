@@ -27,14 +27,12 @@ import sys
 import numpy
 import math
 import os
-import instant
 from time import time
 
 sys.path.append(os.path.join(os.pardir, os.pardir))
 
 from ufl import *
 from ffc.fiatinterface import create_element as create
-from ffc import jit
 
 interval = [(0,), (1,)]
 triangle = [(0, 0), (1, 0), (0, 1)]
@@ -86,7 +84,7 @@ class FunctionValueTests(unittest.TestCase):
     def _check_function_values(self, points, element, reference):
         for x in points:
             table = element.tabulate(0, (x,))
-            basis = table[table.keys()[0]]
+            basis = table[list(table.keys())[0]]
             for i in range(len(basis)):
                 if element.value_shape() == ():
                     self.assertAlmostEqual(basis[i], reference[i](x))
@@ -266,56 +264,6 @@ class FunctionValueTests(unittest.TestCase):
                       ]
         points = [random_point(tetrahedron) for i in range(num_points)]
         self._check_function_values(points, element, reference)
-
-class JITTests(unittest.TestCase):
-
-    def testPoisson(self):
-        "Test that JIT compiler is fast enough."
-
-        # FIXME: Use local cache: cache_dir argument to instant.build_module
-        #options = {"log_level": INFO + 5}
-        #options = {"log_level": 5}
-        options = {"log_level": WARNING}
-
-        # Define two forms with the same signatures
-        element = FiniteElement("Lagrange", "triangle", 1)
-        v = TestFunction(element)
-        u = TrialFunction(element)
-        f = Coefficient(element)
-        g = Coefficient(element)
-        a0 = f*dot(grad(v), grad(u))*dx
-        a1 = g*dot(grad(v), grad(u))*dx
-
-        # Strange this needs to be done twice
-
-        # Compile a0 so it will be in the cache (both in-memory and disk)
-        jit(a0, options)
-        jit(a0, options)
-
-        # Compile a0 again (should be really fast, using in-memory cache)
-        t = time()
-        jit(a0, options)
-        dt0 = time() - t
-
-        print ""
-
-        # Compile a1 (should be fairly fast, using disk cache)
-        t = time()
-        jit(a1, options)
-        dt1 = time() - t
-
-        # Good values
-        dt0_good = 0.005
-        dt1_good = 0.01
-
-        print ""
-        print "JIT in-memory cache:", dt0
-        print "JIT disk cache:     ", dt1
-        print "Reasonable values are %g and %g" % (dt0_good, dt1_good)
-
-        # Check times
-        self.assertTrue(dt0 < 10*dt0_good)
-        self.assertTrue(dt1 < 10*dt1_good)
 
 if __name__ == "__main__":
     unittest.main()

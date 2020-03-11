@@ -25,11 +25,12 @@ from ffc.log import error
 from ffc.cpp import format
 
 # FFC quadrature modules.
-from symbolics import create_float
-from symbolics import create_product
-from symbolics import create_sum
-from symbolics import create_fraction
-from expr import Expr
+from .symbolics import create_float
+from .symbolics import create_product
+from .symbolics import create_sum
+from .symbolics import create_fraction
+from .expr import Expr
+from functools import reduce
 
 #class Product(object):
 class Product(Expr):
@@ -267,6 +268,8 @@ class Product(Expr):
         # If we no longer have a denominater, just return the numerator.
         return num
 
+    __truediv__ = __div__
+
     # Public functions.
     def expand(self):
         "Expand all members of the product."
@@ -404,8 +407,8 @@ class Product(Expr):
         return [(found, remains)]
 
 # FFC quadrature modules.
-from floatvalue import FloatValue
-from symbol     import Symbol
-from sumobj    import Sum
-from fraction   import Fraction
+from .floatvalue import FloatValue
+from .symbol     import Symbol
+from .sumobj    import Sum
+from .fraction   import Fraction
 

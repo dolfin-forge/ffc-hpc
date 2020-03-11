@@ -24,7 +24,8 @@
 import operator
 
 # FFC modules.
-from log import error
+from .log import error
+from functools import reduce
 
 def product(sequence):
     "Return the product of all elements in a sequence."
