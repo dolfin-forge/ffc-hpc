@@ -90,7 +90,8 @@ def split_code(code):
            ["const", "unsigned", "int"]]
   splitcode = []
   code = [line.replace('\\\n', '') for line in code if not (
-    len(line) == 0 or line.startswith("//"))]
+    len(line) == 0 or line == '' or line.startswith("//"))]
+  code = unroll_loops( code )
   for line in code:
     type = None
     name = None
@@ -113,6 +114,28 @@ def split_code(code):
     for l in expand_aggregates([type, name, expr]):
       splitcode.append(l)
   return splitcode
+
+
+def unroll_loops( code ):
+  unrolled = []
+  # for i, line in enumerate( code ):
+  #   if line.find( "for (" ) > -1:
+  #     for_line = line
+  #     loop_body = []
+  #     if not code[i+1].startswith( "{" ):
+  #       print ( "ERROR: " + code[i+1] )
+  #     index = i+2
+  #     while not code[index].startswith("}"):
+  #       loop_body.append( code[index] )
+  #       index = index + 1
+  #       loop_var = for_line[for_line.find("; "): ]
+  #       print( "loop:" )
+  #       print( for_line )
+  #       print( loop_body )
+  #   else:
+  #     unrolled.append( line )
+  # return unrolled
+  return code
 
 
 def replace_exponents(expr):
