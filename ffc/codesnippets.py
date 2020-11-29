@@ -53,10 +53,12 @@ header_h = """\
 #ifndef __%(prefix_upper)s_H
 #define __%(prefix_upper)s_H
 
+#include <ufc.h>
+
 #include <cmath>
 #include <stdexcept>
 #include <fstream>
-#include <ufc.h>
+#include <tuple>
 """
 
 header_c = """\

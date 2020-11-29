@@ -455,6 +455,19 @@ def _tabulate_entity_dofs(ir):
 
 #--- Utility functions ---
 
+def _create_types(prefix, class_name, postfix, numbers=None):
+    "Generate code for create_<foo>."
+    # f_i    = format["argument sub"]
+    # ret    = format["return"]
+    # create = format["create foo"]
+
+    class_names = ["%s_%s_%d" % (prefix.lower(), class_name, i) for i in postfix]
+    # cases = [ret(create(name)) for name in class_names]
+    # default = ret(0)
+    # return format["switch"](f_i, cases, default=default, numbers=numbers)
+    print( ", ".join( class_names ) )
+    return ", ".join( class_names )
+
 def _create_foo(prefix, class_name, postfix, numbers=None):
     "Generate code for create_<foo>."
     # f_i    = format["argument sub"]
