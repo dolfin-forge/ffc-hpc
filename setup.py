@@ -5,7 +5,6 @@ import subprocess
 import string
 
 from setuptools import setup, find_packages
-from setuptools.command.install import install as _install
 
 if sys.version_info < (3, 5):
     print("Python 3.5 or higher required, please upgrade.")
@@ -53,41 +52,12 @@ Topic :: Software Development :: Libraries :: Python Modules
 Topic :: Software Development :: Code Generators
 """
 
-class install(_install):
-    def run(self):
-        _install.run(self)
-        _install_prefix = get_installation_prefix()
-        _install_pc = get_pc_prefix()
-        pkg_cfg_file  = "Name: UFC\n"
-        pkg_cfg_file += "Description: Unified Form-assembly Code\n"
-        pkg_cfg_file += "Version: 2.4.0\n"
-        pkg_cfg_file += "Cflags:  -I" + _install_prefix + "/include/\n"
-        pkg_cfg_file_name = _install_pc + "/lib/pkgconfig/ufc-1.pc"
-        os.mkdir(_install_pc + "/lib/pkgconfig/" )
-        with open( pkg_cfg_file_name , "w" ) as a:
-            a.write( pkg_cfg_file )
-
 
 def tarball():
     if "dev" in VERSION:
         return None
     return URL + "downloads/fenics-ffc-%s.tar.gz" % VERSION
 
-
-def get_pc_prefix():
-    "Get root prefix"
-    prefix = sys.prefix
-    for arg in sys.argv[1:]:
-        if "--root=" in arg:
-            prefix = arg.split("=")[1]
-            break
-
-    for arg in sys.argv[1:]:
-        if "--prefix=" in arg:
-            prefix = prefix + arg.split("=")[1]
-            break
-
-    return os.path.abspath(os.path.expanduser(prefix))
 
 def get_installation_prefix():
     "Get installation prefix"
@@ -153,12 +123,23 @@ def run_install():
     # Generate module with git hash from template
     generate_git_hash_file(GIT_COMMIT_HASH)
 
+    # generate pc file
+    _install_prefix = get_installation_prefix()
+    pkg_cfg_file  = "Name: UFC\n"
+    pkg_cfg_file += "Description: Unified Form-assembly Code\n"
+    pkg_cfg_file += "Version: 2.4.0\n"
+    pkg_cfg_file += "Cflags:  -I" + get_installation_prefix() + "/include/\n"
+    with open( "ufc-1.pc" , "w" ) as a:
+        a.write( pkg_cfg_file )
+
     # FFC data files
     data_files = [(os.path.join("share", "man", "man1"),
                    [os.path.join("doc", "man", "man1", "ffc.1.gz")]),
                   (os.path.join("include"),
                    [os.path.join("ffc", "backends", "ufc", "ufc.h"),
-                    os.path.join("ffc", "backends", "ufc", "ufc_geometry.h")])]
+                    os.path.join("ffc", "backends", "ufc", "ufc_geometry.h")]),
+                  (os.path.join("lib", "pkgconfig"),
+                   [os.path.join("ufc-1.pc")])]
 
     # Call distutils to perform installation
     setup(name="ffc",
@@ -179,9 +160,7 @@ def run_install():
           entry_points=entry_points,
           data_files=data_files,
           install_requires=REQUIREMENTS,
-          zip_safe=False,
-          # Overwriting install and sdist to enforce cache distribution with package
-          cmdclass={'install': install})
+          zip_safe=False)
 
 
 if __name__ == "__main__":
