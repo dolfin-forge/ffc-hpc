@@ -45,7 +45,7 @@ For more information about UFC and the FEniCS Project, visit
 
 __author__ = "Martin Sandve Alnæs, Anders Logg, Kent-Andre Mardal, Ola Skavhaug, and Hans Petter Langtangen"
 __date__ = "2017-05-09"
-__version__ = "2018.1.0"
+__version__ = "2.4.0"
 __license__ = "This code is released into the public domain"
 
 import os
@@ -188,13 +188,13 @@ def get_ufc_templates_signature():
 
 
 def get_ufc_cxx_flags():
-    """Return C++ flags for compiling UFC C++11 code.
+    """Return C++ flags for compiling UFC C++14 code.
 
     Return type is a list of strings.
 
     Used internally in some tests.
     """
-    return ["-std=c++11"]
+    return ["-std=c++14"]
 
 
 # ufc_signature() already introduced to FFC standard in 1.7.0dev,
