@@ -19,8 +19,8 @@ if on_rtd:
 else:
     REQUIREMENTS = [
         "numpy",
-        "fiat%s" % 1.6.0,
-        "ufl%s" % 1.2.0,
+        "fiat%s" % "1.6.0",
+        "ufl%s" % "1.2.0",
     ]
 
 URL = "https://bitbucket.org/fenics-project/ffc/"
