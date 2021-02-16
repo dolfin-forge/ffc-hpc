@@ -125,7 +125,10 @@ def run_install():
 
     # FFC data files
     data_files = [(os.path.join("share", "man", "man1"),
-                  [os.path.join("doc", "man", "man1", "ffc.1.gz")])]
+                   [os.path.join("doc", "man", "man1", "ffc.1.gz")]),
+                  (os.path.join("usr", "include"),
+                   [os.path.join("ffc", "backends", "ufc" "ufc.h"),
+                    os.path.join("ffc", "backends", "ufc" "ufc_geometry.h")])]
 
     # Call distutils to perform installation
     setup(name="ffc",

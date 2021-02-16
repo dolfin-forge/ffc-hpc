@@ -6,6 +6,8 @@ include ChangeLog.uflacs
 include INSTALL
 include LICENSE
 include requirements.txt
+include ffc/backends/ufc/ufc.h
+include ffc/backends/ufc/ufc_geometry.h
 recursive-include bench *
 recursive-include demo *
 recursive-include doc *
