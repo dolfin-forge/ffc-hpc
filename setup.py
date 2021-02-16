@@ -13,15 +13,14 @@ if sys.version_info < (3, 5):
 on_rtd = os.environ.get('READTHEDOCS') == 'True'
 
 VERSION = "1.2.0"
-RESTRICT_REQUIREMENTS = ">=2019.1.0.dev0,<2019.3"
 
 if on_rtd:
     REQUIREMENTS = []
 else:
     REQUIREMENTS = [
         "numpy",
-        "fenics-fiat%s" % RESTRICT_REQUIREMENTS,
-        "fenics-ufl%s" % RESTRICT_REQUIREMENTS,
+        "fiat%s" % 1.6.0,
+        "ufl%s" % 1.2.0,
     ]
 
 URL = "https://bitbucket.org/fenics-project/ffc/"
@@ -129,7 +128,7 @@ def run_install():
                   [os.path.join("doc", "man", "man1", "ffc.1.gz")])]
 
     # Call distutils to perform installation
-    setup(name="fenics-ffc",
+    setup(name="ffc",
           description="The FEniCS Form Compiler",
           version=VERSION,
           author=AUTHORS,
