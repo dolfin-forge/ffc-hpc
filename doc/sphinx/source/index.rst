@@ -1,18 +1,37 @@
+.. title:: FFC
 
 
-#############################################
-Documentation for FFC v1.0-beta2
-#############################################
+=============================
+FFC: The FEniCS Form Compiler
+=============================
 
-FFC Library Reference
-=====================
+FFC is a compiler for finite element variational forms. From a
+high-level description of the form, it generates efficient low-level
+C++ code that can be used to assemble the corresponding discrete
+operator (tensor). In particular, a bilinear form may be assembled
+into a matrix and a linear form may be assembled into a vector.  FFC
+may be used either from the command line (by invoking the ``ffc``
+command) or as a Python module (``import ffc``).
 
-* :ref:`FFC Programmer's Reference <ffc_package>` (Packages and Modules. Everything.)
+FFC is part of the FEniCS Project.
+
+For more information, visit http://www.fenicsproject.org
+
+
+Documentation
+=============
 
 .. toctree::
-   :hidden:
+   :titlesonly:
    :maxdepth: 1
 
-   modules
+   installation
+   manual
+   API reference (FFC) <api-doc/ffc>
+   API reference (UFLACS) <api-doc/uflacs>
+   releases
 
+[FIXME: These links don't belong here, should go under API reference somehow.]
 
+* :ref:`genindex`
+* :ref:`modindex`

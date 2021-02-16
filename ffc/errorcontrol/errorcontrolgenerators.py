@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 This module provides an abstract ErrorControlGenerator class for
 generating forms required for goal-oriented error control and a
@@ -21,13 +22,11 @@ forms.
 #
 # You should have received a copy of the GNU Lesser General Public License
 # along with FFC. If not, see <http://www.gnu.org/licenses/>.
-#
-# Last changed: 2011-06-29
 
 from ufl import inner, dx, ds, dS, avg, replace, action
-from ufl.algorithms.analysis import extract_arguments
 
 __all__ = ["ErrorControlGenerator", "UFLErrorControlGenerator"]
+
 
 class ErrorControlGenerator:
 
@@ -61,7 +60,7 @@ class ErrorControlGenerator:
             self.lhs, self.rhs = F
             try:
                 self.goal = action(M, u)
-            except:
+            except Exception:
                 self.goal = M    # Allow functionals as input as well
             self.weak_residual = self.rhs - action(self.lhs, u)
         else:
@@ -71,10 +70,22 @@ class ErrorControlGenerator:
             self.weak_residual = - F
 
         # At least check that final forms have correct rank
-        assert(len(extract_arguments(self.lhs)) == 2)
-        assert(len(extract_arguments(self.rhs)) == 1)
-        assert(len(extract_arguments(self.goal)) == 0)
-        assert(len(extract_arguments(self.weak_residual)) == 1)
+        assert(len(self.lhs.arguments()) == 2)
+        assert(len(self.rhs.arguments()) == 1)
+        assert(len(self.goal.arguments()) == 0)
+        assert(len(self.weak_residual.arguments()) == 1)
+
+        # Get the domain
+        self.domain = self.weak_residual.ufl_domain()
+
+        # Store map from identifiers to names for forms and generated
+        # coefficients
+        self.ec_names = {}
+
+        # Use predefined names for the forms in the primal problem
+        self.ec_names[id(self.lhs)] = "lhs"
+        self.ec_names[id(self.rhs)] = "rhs"
+        self.ec_names[id(self.goal)] = "goal"
 
         # Initialize other required data
         self.initialize_data()
@@ -109,6 +120,10 @@ class ErrorControlGenerator:
         # Generate form for computing error indicators
         eta_T = self.error_indicators()
 
+        # Paranoid checks added after introduction of multidomain features in ufl:
+        for i, form in enumerate((a_star, L_star, eta_h, a_R_T, L_R_T, a_R_dT, L_R_dT, eta_T)):
+            assert form.ufl_domain() is not None
+
         # Return all generated forms in CERTAIN order matching
         # constructor of dolfin/adaptivity/ErrorControl.h
         return (a_star, L_star, eta_h, a_R_T, L_R_T, a_R_dT, L_R_dT, eta_T)
@@ -139,12 +154,12 @@ class ErrorControlGenerator:
         v = self.module.TestFunction(self._dV)
 
         # Extract original test function in the weak residual
-        v_h = extract_arguments(self.weak_residual)[0]
+        v_h = self.weak_residual.arguments()[0]
 
         # Define forms defining linear variational problem for cell
         # residual
-        v_T = self._b_T*v
-        a_R_T = inner(v_T, R_T)*dx
+        v_T = self._b_T * v
+        a_R_T = inner(v_T, R_T) * dx(self.domain)
         L_R_T = replace(self.weak_residual, {v_h: v_T})
 
         return (a_R_T, L_R_T)
@@ -160,15 +175,16 @@ class ErrorControlGenerator:
         v = self.module.TestFunction(self._dV)
 
         # Extract original test function in the weak residual
-        v_h = extract_arguments(self.weak_residual)[0]
+        v_h = self.weak_residual.arguments()[0]
 
         # Define forms defining linear variational problem for facet
         # residual
-        v_e = self._b_e*v
-        a_R_dT = ((inner(v_e('+'), R_e('+')) + inner(v_e('-'), R_e('-')))*dS
-                  + inner(v_e, R_e)*ds)
-        L_R_dT = (replace(self.weak_residual, {v_h: v_e})
-                  - inner(v_e, self._R_T)*dx)
+        v_e = self._b_e * v
+        a_R_dT = ((inner(v_e('+'), R_e('+')) +
+                   inner(v_e('-'), R_e('-'))) * dS(self.domain) +
+                  inner(v_e, R_e) * ds(self.domain))
+        L_R_dT = (replace(self.weak_residual, {v_h: v_e}) -
+                  inner(v_e, self._R_T) * dx(self.domain))
 
         return (a_R_dT, L_R_dT)
 
@@ -192,14 +208,16 @@ class ErrorControlGenerator:
 
         # Define linear form for computing error indicators
         v = self.module.TestFunction(self._DG0)
-        eta_T = (v*inner(R_T, z - z_h)*dx
-                 + avg(v)*(inner(R_dT('+'), (z - z_h)('+'))
-                           + inner(R_dT('-'), (z - z_h)('-')))*dS
-                 + v*inner(R_dT, z - z_h)*ds)
+        eta_T = (v * inner(R_T, z - z_h) * dx(self.domain) +
+                 avg(v)*(inner(R_dT('+'), (z - z_h)('+')) +
+                         inner(R_dT('-'), (z - z_h)('-'))) * dS(self.domain) +
+                 v * inner(R_dT, z - z_h) * ds(self.domain))
 
         return eta_T
 
+
 class UFLErrorControlGenerator(ErrorControlGenerator):
+
     """
     This class provides a realization of ErrorControlGenerator for use
     with pure UFL forms
@@ -218,8 +236,6 @@ class UFLErrorControlGenerator(ErrorControlGenerator):
             u (Coefficient)
               The coefficient considered as the unknown.
         """
-        # Store map of ids to names for generated Coefficients
-        self.ec_names = {}
 
         ErrorControlGenerator.__init__(self, __import__("ufl"), F, M, u)
 
@@ -235,30 +251,33 @@ class UFLErrorControlGenerator(ErrorControlGenerator):
         # coefficients are defined matters and should be considered
         # fixed.
 
-        from ufl import FiniteElement, Coefficient
+        from ufl import FiniteElement, FunctionSpace, Coefficient
         from ufl.algorithms.elementtransformations import tear, increase_order
 
         # Primal trial element space
-        self._V = self.u.element()
+        self._V = self.u.ufl_function_space()
+
+        # Extract domain
+        domain = self.u.ufl_domain()
 
         # Primal test space == Dual trial space
-        Vhat = extract_arguments(self.weak_residual)[0].element()
+        Vhat = self.weak_residual.arguments()[0].ufl_function_space()
 
         # Discontinuous version of primal trial element space
-        self._dV = tear(self._V)
+        self._dV = FunctionSpace(domain, tear(self._V.ufl_element()))
 
-        # Extract cell and geometric dimension
-        cell = self._V.cell()
-        g_dim = cell.geometric_dimension()
+        # Extract geometric dimension
+        gdim = domain.geometric_dimension()
 
         # Coefficient representing improved dual
-        E = increase_order(Vhat)
+        E = FunctionSpace(domain, increase_order(Vhat.ufl_element()))
         self._Ez_h = Coefficient(E)
         self.ec_names[id(self._Ez_h)] = "__improved_dual"
 
         # Coefficient representing cell bubble function
-        B = FiniteElement("B", cell, g_dim + 1)
-        self._b_T = Coefficient(B)
+        Belm = FiniteElement("B", domain.ufl_cell(), gdim + 1)
+        Bfs = FunctionSpace(domain, Belm)
+        self._b_T = Coefficient(Bfs)
         self.ec_names[id(self._b_T)] = "__cell_bubble"
 
         # Coefficient representing strong cell residual
@@ -266,8 +285,9 @@ class UFLErrorControlGenerator(ErrorControlGenerator):
         self.ec_names[id(self._R_T)] = "__cell_residual"
 
         # Coefficient representing cell cone function
-        C = FiniteElement("DG", cell, g_dim)
-        self._b_e = Coefficient(C)
+        Celm = FiniteElement("DG", domain.ufl_cell(), gdim)
+        Cfs = FunctionSpace(domain, Celm)
+        self._b_e = Coefficient(Cfs)
         self.ec_names[id(self._b_e)] = "__cell_cone"
 
         # Coefficient representing strong facet residual
@@ -279,4 +299,5 @@ class UFLErrorControlGenerator(ErrorControlGenerator):
         self.ec_names[id(self._z_h)] = "__discrete_dual_solution"
 
         # Piecewise constants for assembling indicators
-        self._DG0 = FiniteElement("DG", cell, 0)
+        self._DG0 = FunctionSpace(domain, FiniteElement("DG",
+                                                        domain.ufl_cell(), 0))

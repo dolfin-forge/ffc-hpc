@@ -1,6 +1,7 @@
+# -*- coding: utf-8 -*-
 "Quadrature representation class for UFL"
 
-# Copyright (C) 2009-2010 Kristian B. Oelgaard
+# Copyright (C) 2009-2017 Kristian B. Oelgaard
 #
 # This file is part of FFC.
 #
@@ -17,321 +18,241 @@
 # You should have received a copy of the GNU Lesser General Public License
 # along with FFC. If not, see <http://www.gnu.org/licenses/>.
 #
-# Modified by Anders Logg, 2009.
-#
-# First added:  2009-01-07
-# Last changed: 2010-05-18
+# Modified by Anders Logg 2009, 2014
+# Modified by Martin Sandve Alnæs 2013-2017
+
+# Python modules
+import collections
 
 # UFL modules
-from ufl.classes import Form, Integral, SpatialDerivative
-from ufl.algorithms import extract_unique_elements, extract_type, extract_elements, propagate_restrictions
+from ufl.classes import Integral
+from ufl.sorting import sorted_expr_sum
+from ufl import custom_integral_types
 
 # FFC modules
 from ffc.log import ffc_assert, info, error
+from ffc.utils import product
 from ffc.fiatinterface import create_element
-from ffc.fiatinterface import map_facet_points
+
+from ffc.quadrature.cpp import set_float_formatting
+
+from ffc.representationutils import initialize_integral_ir
+from ffc.quadrature.tabulate_basis import tabulate_basis
+from ffc.quadrature.parameters import parse_optimise_parameters
+from ffc.quadrature.deprecation import issue_deprecation_warning
+
 from ffc.quadrature.quadraturetransformer import QuadratureTransformer
 from ffc.quadrature.optimisedquadraturetransformer import QuadratureTransformerOpt
-from ffc.quadrature_schemes import create_quadrature
 
-def compute_integral_ir(domain_type,
-                        domain_id,
-                        integrals,
-                        metadata,
+
+def compute_integral_ir(itg_data,
                         form_data,
                         form_id,
-                        parameters,
-                        common_cell=None):
+                        element_numbers,
+                        classnames,
+                        parameters):
     "Compute intermediate represention of integral."
 
     info("Computing quadrature representation")
 
+    issue_deprecation_warning()
+
+    set_float_formatting(parameters["precision"])
+
     # Initialise representation
-    num_facets = form_data.num_facets
-    ir = {"representation":       "quadrature",
-          "domain_type":          domain_type,
-          "domain_id":            domain_id,
-          "form_id":              form_id,
-          "geometric_dimension":  form_data.geometric_dimension,
-          "num_facets":           num_facets,
-          "geo_consts":           {}}
+    ir = initialize_integral_ir("quadrature", itg_data, form_data, form_id)
 
-    # Sort integrals and tabulate basis.
-    sorted_integrals = _sort_integrals(integrals, metadata, form_data)
-    integrals_dict, psi_tables, quad_weights = \
-        _tabulate_basis(sorted_integrals,
-                        domain_type,
-                        form_data.num_facets,
-                        common_cell)
+    # Create and save the optisation parameters.
+    ir["optimise_parameters"] = parse_optimise_parameters(parameters, itg_data)
 
-    # Create dimensions of primary indices, needed to reset the argument 'A'
-    # given to tabulate_tensor() by the assembler.
-    prim_idims = []
-    for argument in form_data.arguments:
-        element = create_element(argument.element())
-        prim_idims.append(element.space_dimension())
-    ir["prim_idims"] = prim_idims
+    # Sort integrals into a dict with quadrature degree and rule as
+    # key
+    sorted_integrals = sort_integrals(itg_data.integrals,
+                                      itg_data.metadata["quadrature_degree"],
+                                      itg_data.metadata["quadrature_rule"])
 
-    # Create optimise parameters.
-    optimise_parameters = {"optimisation":           False,
-                           "eliminate zeros":        False,
-                           "ignore ones":            False,
-                           "remove zero terms":      False,
-                           "ignore zero tables":     False,
-                           "simplify expressions":   False,
-                           "precompute ip const":    False,
-                           "precompute basis const": False}
+    # Tabulate quadrature points and basis function values in these
+    # points
+    integrals_dict, psi_tables, quadrature_rules = \
+        tabulate_basis(sorted_integrals, form_data, itg_data)
 
-    # By default all optimizations are deactivated. "-O" will activate ALL
-    # optimizations If "-O" is not set optimizations can be activated
-    # separately by using the according "-f" option
-    if "optimize" in parameters and parameters["optimize"] == True:
-        # set all optimizations to true
-        optimise_parameters["optimisation"]           = True
-        optimise_parameters["eliminate zeros"]        = True
-        optimise_parameters["ignore ones"]            = True
-        optimise_parameters["remove zero terms"]      = True
-        optimise_parameters["ignore zero tables"]     = True
-        optimise_parameters["simplify expressions"]   = True
-        optimise_parameters["precompute ip const"]    = True
-        optimise_parameters["precompute basis const"] = True
+    # Save tables for quadrature weights and points
+    ir["quadrature_rules"] = quadrature_rules
 
-        # also set all optimizations to true in the parameters so that they
-        # get correctly printed in the .h/.c header
-        parameters["eliminate_zeros"]        = True
-        parameters["ignore_ones"]            = True
-        parameters["remove_zero_terms"]      = True
-        parameters["ignore_zero_tables"]     = True
-        parameters["simplify_expressions"]   = True
-        parameters["precompute_ip_const"]    = True
-        parameters["precompute_basis_const"] = True
+    # Create dimensions of primary indices, needed to reset the
+    # argument 'A' given to tabulate_tensor() by the assembler.
+    ir["prim_idims"] = [create_element(ufl_element).space_dimension()
+                        for ufl_element in form_data.argument_elements]
+
+    # Select transformer
+    if ir["optimise_parameters"]["optimisation"]:
+        QuadratureTransformerClass = QuadratureTransformerOpt
     else:
-        if parameters["eliminate_zeros"] == True:
-            optimise_parameters["optimisation"]    = True
-            optimise_parameters["eliminate zeros"] = True
+        QuadratureTransformerClass = QuadratureTransformer
 
-        if parameters["ignore_ones"] == True:
-            optimise_parameters["optimisation"] = True
-            optimise_parameters["ignore ones"]  = True
-
-        if parameters["remove_zero_terms"] == True:
-            optimise_parameters["optimisation"]      = True
-            optimise_parameters["remove zero terms"] = True
-
-        if parameters["ignore_zero_tables"] == True:
-            optimise_parameters["optimisation"]       = True
-            optimise_parameters["ignore zero tables"] = True
-
-        if parameters["simplify_expressions"] == True:
-            optimise_parameters["optimisation"]         = True
-            optimise_parameters["simplify expressions"] = True
-
-        if parameters["precompute_ip_const"] == True:
-            optimise_parameters["optimisation"]        = True
-            optimise_parameters["precompute ip const"] = True
-
-        if parameters["precompute_basis_const"] == True:
-            optimise_parameters["optimisation"]           = True
-            optimise_parameters["precompute basis const"] = True
-
-    # Save the optisation parameters.
-    ir["optimise_parameters"] = optimise_parameters
-
-    # Create transformer.
-    if optimise_parameters["optimisation"]:
-        transformer = QuadratureTransformerOpt(psi_tables,
-                                               quad_weights,
-                                               form_data.geometric_dimension,
-                                               optimise_parameters)
-    else:
-        transformer = QuadratureTransformer(psi_tables,
-                                            quad_weights,
-                                            form_data.geometric_dimension,
-                                            optimise_parameters)
-
-    # Add tables for weights, name_map and basis values.
-    ir["quadrature_weights"]  = quad_weights
-    ir["name_map"] = transformer.name_map
-    ir["unique_tables"] = transformer.unique_tables
+    # Create transformer
+    transformer = QuadratureTransformerClass(psi_tables,
+                                             quadrature_rules,
+                                             itg_data.domain.geometric_dimension(),
+                                             itg_data.domain.topological_dimension(),
+                                             ir["entitytype"],
+                                             form_data.function_replace_map,
+                                             ir["optimise_parameters"])
 
     # Transform integrals.
-    if domain_type == "cell":
+    cell = itg_data.domain.ufl_cell()
+    ir["trans_integrals"] = _transform_integrals_by_type(ir, transformer,
+                                                         integrals_dict,
+                                                         itg_data.integral_type,
+                                                         cell)
+
+    # Save tables populated by transformer
+    ir["name_map"] = transformer.name_map
+    ir["unique_tables"] = transformer.unique_tables  # Basis values?
+
+    # Save tables map, to extract table names for optimisation option
+    # -O.
+    ir["psi_tables_map"] = transformer.psi_tables_map
+    ir["additional_includes_set"] = transformer.additional_includes_set
+
+    # Insert empty data which will be populated if optimization is
+    # turned on
+    ir["geo_consts"] = {}
+
+    # Extract element data for psi_tables, needed for runtime
+    # quadrature.  This is used by integral type custom_integral.
+    ir["element_data"] = _extract_element_data(transformer.element_map, classnames)
+
+    return ir
+
+
+def sort_integrals(integrals, default_scheme, default_degree):
+    """Sort and accumulate integrals according to the number of quadrature
+    points needed per axis.
+
+    All integrals should be over the same (sub)domain.
+    """
+
+    if not integrals:
+        return {}
+
+    # Get domain properties from first integral, assuming all are the
+    # same
+    integral_type = integrals[0].integral_type()
+    subdomain_id = integrals[0].subdomain_id()
+    domain = integrals[0].ufl_domain()
+    ffc_assert(all(integral_type == itg.integral_type() for itg in integrals),
+               "Expecting only integrals of the same type.")
+    ffc_assert(all(domain == itg.ufl_domain() for itg in integrals),
+               "Expecting only integrals on the same domain.")
+    ffc_assert(all(subdomain_id == itg.subdomain_id() for itg in integrals),
+               "Expecting only integrals on the same subdomain.")
+
+    sorted_integrands = collections.defaultdict(list)
+    for integral in integrals:
+        # Override default degree and rule if specified in integral
+        # metadata
+        integral_metadata = integral.metadata() or {}
+        degree = integral_metadata.get("quadrature_degree", default_degree)
+        scheme = integral_metadata.get("quadrature_rule", default_scheme)
+        assert isinstance(degree, int)
+        # Add integrand to dictionary according to degree and scheme.
+        rule = (scheme, degree)
+        sorted_integrands[rule].append(integral.integrand())
+
+    # Create integrals from accumulated integrands.
+    sorted_integrals = {}
+    for rule, integrands in list(sorted_integrands.items()):
+        # Summing integrands in a canonical ordering defined by UFL
+        integrand = sorted_expr_sum(integrands)
+        sorted_integrals[rule] = Integral(integrand, integral_type, domain,
+                                          subdomain_id, {}, None)
+    return sorted_integrals
+
+
+def _transform_integrals_by_type(ir, transformer, integrals_dict,
+                                 integral_type, cell):
+    num_facets = cell.num_facets()
+    num_vertices = cell.num_vertices()
+
+    if integral_type == "cell":
         # Compute transformed integrals.
         info("Transforming cell integral")
-        transformer.update_facets(None, None)
-        ir["trans_integrals"] = _transform_integrals(transformer, integrals_dict, domain_type)
-    elif domain_type == "exterior_facet":
+        transformer.update_cell()
+        terms = _transform_integrals(transformer, integrals_dict, integral_type)
+
+    elif integral_type == "exterior_facet":
         # Compute transformed integrals.
-        terms = [None for i in range(num_facets)]
+        terms = [None]*num_facets
         for i in range(num_facets):
             info("Transforming exterior facet integral %d" % i)
             transformer.update_facets(i, None)
-            terms[i] = _transform_integrals(transformer, integrals_dict, domain_type)
-        ir["trans_integrals"] = terms
-    elif domain_type == "interior_facet":
+            terms[i] = _transform_integrals(transformer, integrals_dict,
+                                            integral_type)
+
+    elif integral_type == "interior_facet":
         # Compute transformed integrals.
-        terms = [[None for j in range(num_facets)] for i in range(num_facets)]
+        terms = [[None]*num_facets for i in range(num_facets)]
         for i in range(num_facets):
             for j in range(num_facets):
                 info("Transforming interior facet integral (%d, %d)" % (i, j))
                 transformer.update_facets(i, j)
-                terms[i][j] = _transform_integrals(transformer, integrals_dict, domain_type)
-        ir["trans_integrals"] = terms
+                terms[i][j] = _transform_integrals(transformer, integrals_dict,
+                                                   integral_type)
+
+    elif integral_type == "vertex":
+        # Compute transformed integrals.
+        terms = [None]*num_vertices
+        for i in range(num_vertices):
+            info("Transforming vertex integral (%d)" % i)
+            transformer.update_vertex(i)
+            terms[i] = _transform_integrals(transformer, integrals_dict,
+                                            integral_type)
+
+    elif integral_type in custom_integral_types:
+
+        # Compute transformed integrals: same as for cell integrals
+        info("Transforming custom integral")
+        transformer.update_cell()
+        terms = _transform_integrals(transformer, integrals_dict, integral_type)
+
     else:
-        error("Unhandled domain type: " + str(domain_type))
+        error("Unhandled domain type: " + str(integral_type))
+    return terms
 
-    # Save tables map, to extract table names for optimisation option -O.
-    ir["psi_tables_map"] = transformer.psi_tables_map
-    ir["additional_includes_set"] = transformer.additional_includes_set
 
-    return ir
-
-def _tabulate_basis(sorted_integrals, domain_type, num_facets, common_cell=None):
-    "Tabulate the basisfunctions and derivatives."
-
-    # Initialise return values.
-    quadrature_weights = {}
-    psi_tables = {}
-    integrals = {}
-
-    # Loop the quadrature points and tabulate the basis values.
-    for pr, integral in sorted_integrals.items():
-
-        # Extract number of points and the rule.
-        # TODO: The rule is currently unused because the fiatinterface does not
-        # implement support for other rules than those defined in FIAT_NEW
-        degree, rule = pr
-
-        # Get all unique elements in integral.
-        elements = extract_unique_elements(integral)
-
-        # Create a list of equivalent FIAT elements (with same ordering of elements).
-        fiat_elements = [create_element(e) for e in elements]
-
-        # Get cell and facet domains.
-        if common_cell is None:
-            cell = integral.integrand().cell()
-        else:
-            cell = common_cell
-        cell_domain = cell.domain()
-        facet_domain = cell.facet_domain()
-
-        # Make quadrature rule and get points and weights.
-        # FIXME: Make create_quadrature() take a rule argument.
-        if domain_type == "cell":
-            (points, weights) = create_quadrature(cell_domain, degree, rule)
-        elif domain_type == "exterior_facet" or domain_type == "interior_facet":
-            (points, weights) = create_quadrature(facet_domain, degree, rule)
-        else:
-            error("Unknown integral type: " + str(domain_type))
-
-        # Add points and rules to dictionary.
-        len_weights = len(weights) # The TOTAL number of weights/points
-        # TODO: This check should not be needed, remove later.
-        ffc_assert(len_weights not in quadrature_weights, \
-                    "This number of points is already present in the weight table: " + repr(quadrature_weights))
-        quadrature_weights[len_weights] = (weights, points)
-
-        # Add the number of points to the psi tables dictionary.
-        # TODO: This check should not be needed, remove later.
-        ffc_assert(len_weights not in psi_tables, \
-                    "This number of points is already present in the psi table: " + repr(psi_tables))
-        psi_tables[len_weights] = {}
-
-        # Add the integral with the number of points as a key to the return integrals.
-        # TODO: This check should not be needed, remove later.
-        ffc_assert(len_weights not in integrals, \
-                    "This number of points is already present in the integrals: " + repr(integrals))
-        integrals[len_weights] = integral
-
-        # TODO: This is most likely not the best way to get the highest
-        # derivative of an element.
-        # Initialise dictionary of elements and the number of derivatives.
-        num_derivatives = dict([(e, 0) for e in elements])
-        # Extract the derivatives from the integral.
-        derivatives = set(extract_type(integral, SpatialDerivative))
-
-        # Loop derivatives and extract multiple derivatives.
-        for d in list(derivatives):
-            num_deriv = len(extract_type(d, SpatialDerivative))
-
-            # TODO: Safety check, SpatialDerivative only has one operand,
-            # and there should be only one element?!
-            elem = extract_elements(d.operands()[0])
-            ffc_assert(len(elem) == 1, "SpatialDerivative has more than one element: " + repr(elem))
-            elem = elem[0]
-            # Set the number of derivatives to the highest value
-            # encountered so far.
-            num_derivatives[elem] = max(num_derivatives[elem], num_deriv)
-
-        # Loop FIAT elements and tabulate basis as usual.
-        for i, element in enumerate(fiat_elements):
-            # Get order of derivatives.
-            deriv_order = num_derivatives[elements[i]]
-
-            # Tabulate for different integral types and insert table into
-            # dictionary based on UFL elements.
-            if domain_type == "cell":
-                psi_tables[len_weights][elements[i]] =\
-                {None: element.tabulate(deriv_order, points)}
-            elif domain_type == "exterior_facet" or domain_type == "interior_facet":
-                psi_tables[len_weights][elements[i]] = {}
-                for facet in range(num_facets):
-                    psi_tables[len_weights][elements[i]][facet] =\
-                        element.tabulate(deriv_order, map_facet_points(points, facet))
-            else:
-                error("Unknown domain_type: %s" % domain_type)
-
-    return (integrals, psi_tables, quadrature_weights)
-
-def _sort_integrals(integrals, metadata, form_data):
-    """Sort integrals according to the number of quadrature points needed per axis.
-    Only consider those integrals defined on the given domain."""
-
-    sorted_integrals = {}
-    # TODO: We might want to take into account that a form like
-    # a = f*g*h*v*u*dx(0, quadrature_order=4) + f*v*u*dx(0, quadrature_order=2),
-    # although it involves two integrals of different order, will most
-    # likely be integrated faster if one does
-    # a = (f*g*h + f)*v*u*dx(0, quadrature_order=4)
-    # It will of course only work for integrals defined on the same
-    # subdomain and representation.
-    for integral in integrals:
-        # Get default degree and rule.
-        degree = metadata["quadrature_degree"]
-        rule  = metadata["quadrature_rule"]
-        integral_metadata = integral.measure().metadata()
-        # Override if specified in integral metadata
-        if not integral_metadata is None:
-            if "quadrature_degree" in integral_metadata:
-                degree = integral_metadata["quadrature_degree"]
-            if "quadrature_rule" in integral_metadata:
-                rule = integral_metadata["quadrature_rule"]
-
-        # Create form and add to dictionary according to degree and rule.
-        form = Form([Integral(integral.integrand(), integral.measure().reconstruct(metadata={}))])
-        if not (degree, rule) in sorted_integrals:
-            sorted_integrals[(degree, rule)] = form
-        else:
-            sorted_integrals[(degree, rule)] += form
-    # Extract integrals form forms.
-    for key, val in list(sorted_integrals.items()):
-        if len(val.integrals()) != 1:
-            error("Only expected one integral over one subdomain: %s" % repr(val))
-        sorted_integrals[key] = val.integrals()[0]
-
-    return sorted_integrals
-
-def _transform_integrals(transformer, integrals, domain_type):
+def _transform_integrals(transformer, integrals, integral_type):
     "Transform integrals from UFL expression to quadrature representation."
     transformed_integrals = []
-    for point, integral in list(integrals.items()):
+    for point, integral in sorted(integrals.items()):
         transformer.update_points(point)
-        integrand = integral.integrand()
-        if domain_type == "interior_facet":
-            integrand = propagate_restrictions(integrand)
-        terms = transformer.generate_terms(integrand)
-        transformed_integrals.append((point, terms, transformer.functions, \
-                                      {}, transformer.coordinate, transformer.conditionals))
+        terms = transformer.generate_terms(integral.integrand(), integral_type)
+        transformed_integrals.append((point, terms, transformer.function_data,
+                                      {}, transformer.coordinate,
+                                      transformer.conditionals))
     return transformed_integrals
 
+
+def _extract_element_data(element_map, classnames):
+    "Extract element data for psi_tables"
+
+    # Iterate over map
+    element_data = {}
+    for elements in element_map.values():
+        for ufl_element, counter in elements.items():
+
+            # Create corresponding FIAT element
+            fiat_element = create_element(ufl_element)
+
+            # Compute value size
+            value_size = product(ufl_element.value_shape())
+
+            # Get element classname
+            element_classname = classnames["finite_element"][ufl_element]
+
+            # Store data
+            element_data[counter] = {"physical_value_size": value_size,
+                                     "num_element_dofs": fiat_element.space_dimension(),
+                                     "classname": element_classname}
+
+    return element_data

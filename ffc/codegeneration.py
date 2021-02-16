@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 Compiler stage 4: Code generation
 ---------------------------------
@@ -6,7 +7,8 @@ This module implements the generation of C++ code for the body of each
 UFC function from an (optimized) intermediate representation (OIR).
 """
 
-# Copyright (C) 2009 Anders Logg
+# Copyright (C) 2009-2017 Anders Logg, Martin Sandve Alnæs, Marie E. Rognes,
+# Kristian B. Oelgaard, and others
 #
 # This file is part of FFC.
 #
@@ -22,471 +24,268 @@ UFC function from an (optimized) intermediate representation (OIR).
 #
 # You should have received a copy of the GNU Lesser General Public License
 # along with FFC. If not, see <http://www.gnu.org/licenses/>.
-#
-# Modified by Mehdi Nikbakht, 2010
-#
-# First added:  2009-12-16
-# Last changed: 2011-11-28
+
+from itertools import chain
+from ufl import product
 
 # FFC modules
-from ffc.log import info, begin, end, debug_code
-from ffc.cpp import format, indent
-from ffc.cpp import set_exception_handling
-#from ffc.cpp import set_float_formatting, set_exception_handling
+from ffc.log import info, begin, end, debug_code, dstr
 
 # FFC code generation modules
-from ffc.evaluatebasis import _evaluate_basis_map_coordinates, _evaluate_basis_from_coordinates, _evaluate_basis, _evaluate_basis_all
-from ffc.evaluatebasisderivatives import _evaluate_basis_derivatives, _evaluate_basis_derivatives_all
-from ffc.evaluatereferencebasisderivatives import _evaluate_reference_basis_derivatives, _evaluate_reference_basis_derivatives_all
-from ffc.evaluatedof import evaluate_dof_and_dofs, affine_weights
-from ffc.interpolatevertexvalues import interpolate_vertex_values
+from ffc.representation import pick_representation, ufc_integral_types
 
-# FFC specialized code generation modules
-from ffc import quadrature
-from ffc import tensor
+import ffc.uflacs.language.cnodes as L
+from ffc.uflacs.language.format_lines import format_indented_lines
+from ffc.uflacs.backends.ufc.utils import generate_error
+from ffc.uflacs.backends.ufc.generators import ufc_integral, ufc_finite_element, ufc_dofmap, ufc_coordinate_mapping, ufc_form
 
-# Errors issued for non-implemented functions
-map_from_reference_cell = "map_from_reference_cell not yet implemented (introduced in UFC 2.0)."
-map_to_reference_cell = "map_to_reference_cell not yet implemented (introduced in UFC 2.0)."
-
-def generate_code(ir, prefix, parameters):
+def generate_code(ir, parameters):
     "Generate code from intermediate representation."
 
     begin("Compiler stage 4: Generating code")
 
-    # FIXME: Document option -fconvert_exceptions_to_warnings
-    # FIXME: Remove option epsilon and just rely on precision?
+    full_ir = ir
 
+    # FIXME: This has global side effects
     # Set code generation parameters
-#    set_float_formatting(int(parameters["precision"]))
-    set_exception_handling(parameters["convert_exceptions_to_warnings"])
+    # set_float_formatting(parameters["precision"])
+    # set_exception_handling(parameters["convert_exceptions_to_warnings"])
 
     # Extract representations
-    ir_elements, ir_dofmaps, ir_integrals, ir_forms = ir
+    ir_finite_elements, ir_dofmaps, ir_coordinate_mappings, ir_integrals, ir_forms = ir
 
-    # Generate code for elements
-    info("Generating code for %d element(s)" % len(ir_elements))
-    code_elements = [_generate_element_code(ir, prefix, parameters) for ir in ir_elements]
+    # Generate code for finite_elements
+    info("Generating code for %d finite_element(s)" % len(ir_finite_elements))
+    code_finite_elements = [_generate_finite_element_code(ir, parameters)
+                            for ir in ir_finite_elements]
 
     # Generate code for dofmaps
     info("Generating code for %d dofmap(s)" % len(ir_dofmaps))
-    code_dofmaps = [_generate_dofmap_code(ir, prefix, parameters) for ir in ir_dofmaps]
+    code_dofmaps = [_generate_dofmap_code(ir, parameters)
+                    for ir in ir_dofmaps]
+
+    # Generate code for coordinate_mappings
+    info("Generating code for %d coordinate_mapping(s)" % len(ir_coordinate_mappings))
+    code_coordinate_mappings = [_generate_coordinate_mapping_code(ir, parameters)
+                                for ir in ir_coordinate_mappings]
 
     # Generate code for integrals
     info("Generating code for integrals")
-    code_integrals = [_generate_integral_code(ir, prefix, parameters) for ir in ir_integrals]
+    code_integrals = [_generate_integral_code(ir, parameters)
+                      for ir in ir_integrals]
 
     # Generate code for forms
     info("Generating code for forms")
-    code_forms = [_generate_form_code(ir, prefix, parameters) for ir in ir_forms]
+    code_forms = [_generate_form_code(ir, parameters)
+                  for ir in ir_forms]
+
+    # Extract additional includes
+    includes = _extract_includes(full_ir, code_integrals)
 
     end()
 
-    return code_elements, code_dofmaps, code_integrals, code_forms
+    return (code_finite_elements, code_dofmaps, code_coordinate_mappings,
+            code_integrals, code_forms, includes)
 
-def _generate_element_code(ir, prefix, parameters):
-    "Generate code for finite element from intermediate representation."
 
-    # Skip code generation if ir is None
-    if ir is None: return None
+def _extract_includes(full_ir, code_integrals):
+    ir_finite_elements, ir_dofmaps, ir_coordinate_mappings, ir_integrals, ir_forms = full_ir
 
-    # Prefetch formatting to speedup code generation
-    ret        = format["return"]
-    classname  = format["classname finite_element"]
-    do_nothing = format["do nothing"]
-    create     = format["create foo"]
-    exception  = format["exception"]
+    # Includes added by representations
+    includes = set()
+    for code in code_integrals:
+        includes.update(code["additional_includes_set"])
 
-    # add optimization info to evaluate_basis ir
-    if not isinstance(ir["evaluate_basis"], str):
-        if parameters["optimize"] or parameters["simplify_basis"]:
-            ir["evaluate_basis"]["optimize"] = True
-        else:
-            ir["evaluate_basis"]["optimize"] = False
+    # Includes for dependencies in jit mode
+    jit = any(full_ir[i][j]["jit"]
+              for i in range(len(full_ir))
+              for j in range(len(full_ir[i])))
+    if jit:
+        dep_includes = set()
+        for ir in ir_finite_elements:
+            dep_includes.update(_finite_element_jit_includes(ir))
+        for ir in ir_dofmaps:
+            dep_includes.update(_dofmap_jit_includes(ir))
+        for ir in ir_coordinate_mappings:
+            dep_includes.update(_coordinate_mapping_jit_includes(ir))
+        #for ir in ir_integrals:
+        #    dep_includes.update(_integral_jit_includes(ir))
+        for ir in ir_forms:
+            dep_includes.update(_form_jit_includes(ir))
+        includes.update(['#include "%s"' % inc for inc in dep_includes])
 
-    # Codes generated together
-    (evaluate_dof_code, evaluate_dofs_code) = evaluate_dof_and_dofs(ir["evaluate_dof"])
+    return includes
 
-    # Generate code
-    code = {}
-    code["classname"] = classname(prefix, ir["id"])
-    code["members"] = ""
-    code["constructor"] = do_nothing
-    code["constructor_arguments"] = ""
-    code["initializer_list"] = ""
-    code["destructor"] = do_nothing
-    code["signature"] = ret('"%s"' % ir["signature"])
-    code["cell_shape"] = ret(format["cell"](ir["cell_shape"]))
-    code["topological_dimension"] = ret(ir["topological_dimension"])
-    code["geometric_dimension"] = ret(ir["geometric_dimension"])
-    code["space_dimension"] = ret(ir["space_dimension"])
-    code["value_rank"] = ret(ir["value_rank"])
-    code["value_dimension"] = _value_dimension(ir["value_dimension"])
-    code["evaluate_basis_map_coordinates"] = _evaluate_basis_map_coordinates(ir["evaluate_basis"])
-    code["evaluate_basis_from_coordinates"] = _evaluate_basis_from_coordinates(ir["evaluate_basis"])
-    code["evaluate_basis"] = _evaluate_basis(ir["evaluate_basis"])
-    code["evaluate_basis_all"] = _evaluate_basis_all(ir["evaluate_basis"])
-    code["evaluate_basis_derivatives"] = _evaluate_basis_derivatives(ir["evaluate_basis"])
-    code["evaluate_basis_derivatives_all"] = _evaluate_basis_derivatives_all(ir["evaluate_basis"])
-    code["evaluate_reference_basis_derivatives"] = _evaluate_reference_basis_derivatives(ir["evaluate_basis"])
-    code["evaluate_reference_basis_derivatives_all"] = _evaluate_reference_basis_derivatives_all(ir["evaluate_basis"])
-    code["evaluate_dof"] = evaluate_dof_code
-    code["evaluate_dofs"] = evaluate_dofs_code
-    code["interpolate_vertex_values"] = interpolate_vertex_values(ir["interpolate_vertex_values"])
-    code["map_from_reference_cell"] = exception(map_from_reference_cell)
-    code["map_to_reference_cell"] = exception(map_to_reference_cell)
-    code["num_sub_elements"] = ret(ir["num_sub_elements"])
-    code["create_sub_element"] = _create_foo(prefix, "finite_element", ir["create_sub_element"])
-    code["create"] = ret(create(code["classname"]))
 
-    # Postprocess code
-    _postprocess_code(code, parameters)
+def _finite_element_jit_includes(ir):
+    classnames = ir["create_sub_element"]
+    postfix = "_finite_element"
+    return [classname.rpartition(postfix)[0] + ".h"
+            for classname in classnames]
 
-    return code
 
-def _generate_dofmap_code(ir, prefix, parameters):
-    "Generate code for dofmap from intermediate representation."
+def _dofmap_jit_includes(ir):
+    classnames = ir["create_sub_dofmap"]
+    postfix = "_dofmap"
+    return [classname.rpartition(postfix)[0] + ".h"
+            for classname in classnames]
 
-    # Skip code generation if ir is None
-    if ir is None: return None
 
-    # Prefetch formatting to speedup code generation
-    ret        = format["return"]
-    classname  = format["classname dofmap"]
-    declare    = format["declaration"]
-    assign     = format["assign"]
-    do_nothing = format["do nothing"]
-    switch     = format["switch"]
-    f_int      = format["int"]
-    f_d        = format["argument dimension"]
-    create     = format["create foo"]
+def _coordinate_mapping_jit_includes(ir):
+    classnames = [
+        ir["coordinate_finite_element_classname"],
+        ir["scalar_coordinate_finite_element_classname"]
+        ]
+    postfix = "_finite_element"
+    return [classname.rpartition(postfix)[0] + ".h"
+            for classname in classnames]
 
-    # Generate code
-    code = {}
-    code["classname"] = classname(prefix, ir["id"])
-    code["members"] = "\nprivate:\n\n  " + declare("unsigned int", "_global_dimension")
-    code["constructor"] = assign("_global_dimension", f_int(0))
-    code["constructor_arguments"] = ""
-    code["initializer_list"] = ""
-    code["destructor"] = do_nothing
-    code["signature"] = ret('"%s"' % ir["signature"])
-    code["needs_mesh_entities"] = _needs_mesh_entities(ir["needs_mesh_entities"])
-    code["init_mesh"] = _init_mesh(ir["init_mesh"])
-    code["init_cell"] = do_nothing
-    code["init_cell_finalize"] = do_nothing
-    code["topological_dimension"] = ret(ir["topological_dimension"])
-    code["geometric_dimension"] = ret(ir["geometric_dimension"])
-    code["global_dimension"] = ret("_global_dimension")
-    code["local_dimension"] = ret(ir["local_dimension"])
-    code["max_local_dimension"] = ret(ir["max_local_dimension"])
-    code["num_facet_dofs"] = ret(ir["num_facet_dofs"])
-    code["num_entity_dofs"] = switch(f_d, [ret(num) for num in ir["num_entity_dofs"]], ret(f_int(0)))
-    code["tabulate_dofs"] = _tabulate_dofs(ir["tabulate_dofs"])
-    code["tabulate_facet_dofs"] = _tabulate_facet_dofs(ir["tabulate_facet_dofs"])
-    code["tabulate_entity_dofs"] = _tabulate_entity_dofs(ir["tabulate_entity_dofs"])
-    code["tabulate_coordinates"] = _tabulate_coordinates(ir["tabulate_coordinates"])
-    code["num_sub_dofmaps"] = ret(ir["num_sub_dofmaps"])
-    code["create_sub_dofmap"] = _create_foo(prefix, "dofmap", ir["create_sub_dofmap"])
-    code["create"] = ret(create(code["classname"]))
 
-    # Postprocess code
-    _postprocess_code(code, parameters)
+def _form_jit_includes(ir):
+    # Gather all header names for classes that are separately compiled
+    # For finite_element and dofmap the module and header name is the prefix,
+    # extracted here with .split, and equal for both classes so we skip dofmap here:
+    classnames = list(chain(
+        ir["create_finite_element"],
+        ir["create_coordinate_finite_element"]
+        ))
+    postfix = "_finite_element"
+    includes = [classname.rpartition(postfix)[0] + ".h"
+                for classname in classnames]
 
-    return code
+    classnames = ir["create_coordinate_mapping"]
+    postfix = "_coordinate_mapping"
+    includes += [classname.rpartition(postfix)[0] + ".h"
+                 for classname in classnames]
+    return includes
 
-def _generate_integral_code(ir, prefix, parameters):
+
+tt_timing_template = """
+    // Initialize timing variables
+    static const std::size_t _tperiod = 10000;
+    static std::size_t _tcount = 0;
+    static auto _tsum = std::chrono::nanoseconds::zero();
+    static auto _tavg_best = std::chrono::nanoseconds::max();
+    static auto _tmin = std::chrono::nanoseconds::max();
+    static auto _tmax = std::chrono::nanoseconds::min();
+
+    // Measure single kernel time
+    auto _before = std::chrono::high_resolution_clock::now();
+    { // Begin original kernel
+%s
+    } // End original kernel
+    // Measure single kernel time
+    auto _after = std::chrono::high_resolution_clock::now();
+
+    // Update time stats
+    const std::chrono::seconds _s(1);
+    auto _tsingle = _after - _before;
+    ++_tcount;
+    _tsum += _tsingle;
+    _tmin = std::min(_tmin, _tsingle);
+    _tmax = std::max(_tmax, _tsingle);
+
+    if (_tcount %% _tperiod == 0 || _tsum > _s)
+    {
+        // Record best average across batches
+        std::chrono::nanoseconds _tavg = _tsum / _tcount;
+        if (_tavg_best > _tavg)
+            _tavg_best = _tavg;
+
+        // Convert to ns
+        auto _tot_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(_tsum).count();
+        auto _avg_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(_tavg).count();
+        auto _min_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(_tmin).count();
+        auto _max_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(_tmax).count();
+        auto _avg_best_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(_tavg_best).count();
+
+        // Print report
+        std::cout << "FFC tt time:"
+                  << "  avg_best = " << _avg_best_ns << " ns,"
+                  << "  avg = " << _avg_ns << " ns,"
+                  << "  min = " << _min_ns << " ns,"
+                  << "  max = " << _max_ns << " ns,"
+                  << "  tot = " << _tot_ns << " ns,"
+                  << "  n = " << _tcount
+                  << std::endl;
+
+        // Reset statistics for next batch
+        _tcount = 0;
+        _tsum = std::chrono::nanoseconds(0);
+        _tmin = std::chrono::nanoseconds::max();
+        _tmax = std::chrono::nanoseconds::min();
+    }
+"""
+
+
+def _generate_tabulate_tensor_comment(ir, parameters):
+    "Generate comment for tabulate_tensor."
+
+    r = ir["representation"]
+    integrals_metadata = ir["integrals_metadata"]
+    integral_metadata = ir["integral_metadata"]
+
+    comment  = [ L.Comment("This function was generated using '%s' representation" % r),
+                 L.Comment("with the following integrals metadata:"),
+                 L.Comment(""),
+                 L.Comment("\n".join(dstr(integrals_metadata).split("\n")[:-1]))
+                 ]
+    for i, metadata in enumerate(integral_metadata):
+        comment += [ L.Comment(""),
+                     L.Comment("and the following integral %d metadata:" % i),
+                     L.Comment(""),
+                     L.Comment("\n".join(dstr(metadata).split("\n")[:-1]))
+                   ]
+
+    return format_indented_lines(L.StatementList(comment).cs_format(0), 1)
+
+def _generate_integral_code(ir, parameters):
     "Generate code for integrals from intermediate representation."
-
-    # Skip code generation if ir is None
-    if ir is None: return None
-
     # Select representation
-    if ir["representation"] == "quadrature":
-        r = quadrature
-    elif ir["representation"] == "tensor":
-        r = tensor
-    else:
-        error("Unknown representation: %s" % ir["representation"])
+    r = pick_representation(ir["representation"])
 
     # Generate code
-    code = r.generate_integral_code(ir, prefix, parameters)
+    # TODO: Drop prefix argument and get from ir:
+    code = r.generate_integral_code(ir, ir["prefix"], parameters)
 
-    # Indent code (unused variables should already be removed)
-    _indent_code(code)
+    # Hack for benchmarking overhead in assembler with empty
+    # tabulate_tensor
+    if parameters["generate_dummy_tabulate_tensor"]:
+        code["tabulate_tensor"] = ""
 
-    return code
+    # Wrapping tabulate_tensor in a timing snippet for benchmarking
+    if parameters["add_tabulate_tensor_timing"]:
+        code["tabulate_tensor"] = tt_timing_template % code["tabulate_tensor"]
+        code["additional_includes_set"] = code.get("additional_includes_set", set())
+        code["additional_includes_set"].add("#include <chrono>")
+        code["additional_includes_set"].add("#include <iostream>")
 
-def _generate_form_code(ir, prefix, parameters):
-    "Generate code for form from intermediate representation."
-
-    # Skip code generation if ir is None
-    if ir is None: return None
-
-    # Prefetch formatting to speedup code generation
-    ret =         format["return"]
-    classname =   format["classname form"]
-    do_nothing =  format["do nothing"]
-
-    # Generate code
-    code = {}
-    code["classname"] = classname(prefix, ir["id"])
-    code["members"] = ""
-    code["constructor"] = do_nothing
-    code["constructor_arguments"] = ""
-    code["initializer_list"] = ""
-    code["destructor"] = do_nothing
-    code["signature"] = ret('"%s"' % ir["signature"])
-    code["rank"] = ret(ir["rank"])
-    code["num_coefficients"] = ret(ir["num_coefficients"])
-    code["num_cell_domains"] = ret(ir["num_cell_domains"])
-    code["num_exterior_facet_domains"] = ret(ir["num_exterior_facet_domains"])
-    code["num_interior_facet_domains"] = ret(ir["num_interior_facet_domains"])
-    code["create_finite_element"] = _create_foo(prefix, "finite_element", ir["create_finite_element"])
-    code["create_dofmap"] = _create_foo(prefix, "dofmap", ir["create_dofmap"])
-    code["create_cell_integral"] = _create_foo_integral(ir, "cell", prefix)
-    code["create_exterior_facet_integral"] = _create_foo_integral(ir, "exterior_facet", prefix)
-    code["create_interior_facet_integral"] = _create_foo_integral(ir, "interior_facet", prefix)
-
-    # Postprocess code
-    _postprocess_code(code, parameters)
-    #debug_code(code, "form")
+    # Generate comment
+    code["tabulate_tensor_comment"] = _generate_tabulate_tensor_comment(ir, parameters)
 
     return code
 
-#--- Code generation for non-trivial functions ---
+# TODO: Replace the above with this, currently something is not working
+def _new_generate_integral_code(ir, parameters):
+    "Generate code for integrals from intermediate representation."
+    return ufc_integral(ir["integral_type"]).generate_snippets(L, ir, parameters)
 
-def _value_dimension(ir):
-    "Generate code for value_dimension."
-    ret =   format["return"]
-    axis =  format["argument axis"]
-    f_int = format["int"]
 
-    if ir == ():
-        return ret(1)
-    return format["switch"](axis, [ret(n) for n in ir], ret(f_int(0)))
+def _generate_finite_element_code(ir, parameters):
+    "Generate code for finite_element from intermediate representation."
+    return ufc_finite_element().generate_snippets(L, ir, parameters)
 
-def _needs_mesh_entities(ir):
-    """
-    Generate code for needs_mesh_entities. ir is a list of num dofs
-    per entity.
-    """
-    ret =       format["return"]
-    boolean =   format["bool"]
-    dimension = format["argument dimension"]
 
-    return format["switch"](dimension, [ret(boolean(c)) for c in ir], ret(boolean(False)))
+def _generate_dofmap_code(ir, parameters):
+    "Generate code for dofmap from intermediate representation."
+    return ufc_dofmap().generate_snippets(L, ir, parameters)
 
-def _init_mesh(ir):
-    """Generate code for init_mesh. ir[0] is a list of num dofs per
-    entity."""
 
-    num_dofs = ir[0]
-    component = format["component"]
-    entities =  format["num entities"]
-    dimension = format["inner product"]([format["int"](d) for d in num_dofs],
-                                        [component(entities, d)
-                                         for d in range(len(num_dofs))])
-    # Handle global "elements" if any
-    if ir[1]:
-        dimension = format["add"]([dimension, format["int"](ir[1])])
-        try:
-            dimension = format["int"](eval(dimension))
-        except:
-            pass
+def _generate_coordinate_mapping_code(ir, parameters):
+    "Generate code for coordinate_mapping from intermediate representation."
+    return ufc_coordinate_mapping().generate_snippets(L, ir, parameters)
 
-    code = "\n".join([format["assign"](format["member global dimension"], dimension),
-                      format["return"](format["bool"](False))])
-    return code
 
-def _tabulate_facet_dofs(ir):
-    "Generate code for tabulate_facet_dofs."
-
-    assign =    format["assign"]
-    component = format["component"]
-    dofs =      format["argument dofs"]
-    cases = ["\n".join(assign(component(dofs, i), dof)
-                       for (i, dof) in enumerate(facet))
-             for facet in ir]
-    return format["switch"](format["facet"](None), cases)
-
-def _tabulate_dofs(ir):
-    "Generate code for tabulate_dofs."
-
-    # Prefetch formats
-    add =                 format["addition"]
-    iadd =                format["iadd"]
-    multiply =            format["multiply"]
-    assign =              format["assign"]
-    component =           format["component"]
-    entity_index =        format["entity index"]
-    num_entities_format = format["num entities"]
-    unsigned_int =        format["uint declaration"]
-    dofs_variable =       format["argument dofs"]
-
-    if ir is None:
-        return assign(component(dofs_variable, 0), 0)
-
-    # Extract representation
-    (dofs_per_element, num_dofs_per_element, num_entities, need_offset, fakes) = ir
-
-    # Declare offset if needed
-    code = []
-    offset_name = "0"
-    if need_offset:
-        offset_name = "offset"
-        code.append(format["declaration"](unsigned_int, offset_name, 0))
-
-    # Generate code for each element
-    i = 0
-    for (no, num_dofs) in enumerate(dofs_per_element):
-
-        # Handle fakes (Space of reals)
-        if fakes[no] and num_dofs_per_element[no] == 1:
-            code.append(assign(component(dofs_variable, i), offset_name))
-            if offset_name != "0":
-                code.append(iadd(offset_name, 1))
-            i += 1
-            continue
-
-        # Generate code for each degree of freedom for each dimension
-        for (dim, num) in enumerate(num_dofs):
-
-            # Ignore if no dofs for this dimension
-            if not num[0]: continue
-
-            for (k, dofs) in enumerate(num):
-                v = multiply([len(num[k]), component(entity_index, (dim, k))])
-                for (j, dof) in enumerate(dofs):
-                    value = add([offset_name, v, j])
-                    code.append(assign(component(dofs_variable, dof+i), value))
-
-            # Update offset corresponding to mesh entity:
-            if need_offset:
-                addition = multiply([len(num[0]),
-                                     component(num_entities_format, dim)])
-                code.append(iadd("offset", addition))
-
-        i += num_dofs_per_element[no]
-
-    return "\n".join(code)
-
-def _tabulate_coordinates(ir):
-    "Generate code for tabulate_coordinates."
-
-    # Raise error if tabulate_coordinates is ill-defined
-    if not ir:
-        msg = "tabulate_coordinates is not defined for this element"
-        return format["exception"](msg)
-
-    # Extract formats:
-    inner_product = format["inner product"]
-    component =     format["component"]
-    precision =     format["float"]
-    assign =        format["assign"]
-    f_x =           format["coordinates"]
-    coordinates =   format["argument coordinates"]
-
-    # Extract coordinates and cell dimension
-    cell_dim = len(ir[0])
-
-    # Aid mapping points from reference to physical element
-    coefficients = affine_weights(cell_dim)
-
-    # Start with code for coordinates for vertices of cell
-    code = [format["cell coordinates"]]
-
-    # Generate code for each point and each component
-    for (i, coordinate) in enumerate(ir):
-
-        w = coefficients(coordinate)
-        for j in range(cell_dim):
-            # Compute physical coordinate
-            coords = [component(f_x(), (k, j)) for k in range(cell_dim + 1)]
-            value = inner_product(w, coords)
-
-            # Assign coordinate
-            code.append(assign(component(coordinates, (i, j)), value))
-
-    return "\n".join(code)
-
-def _tabulate_entity_dofs(ir):
-    "Generate code for tabulate_entity_dofs."
-
-    # Extract variables from ir
-    entity_dofs, num_dofs_per_entity = ir
-
-    # Prefetch formats
-    assign =    format["assign"]
-    component = format["component"]
-    f_d =       format["argument dimension"]
-    f_i =       format["argument entity"]
-    dofs =      format["argument dofs"]
-
-    # Add check that dimension and number of mesh entities is valid
-    dim = len(num_dofs_per_entity)
-    excpt = format["exception"]("%s is larger than dimension (%d)" % (f_d, dim - 1))
-    code = [format["if"]("%s > %d" % (f_d, dim-1), excpt)]
-
-    # Generate cases for each dimension:
-    all_cases = ["" for d in range(dim)]
-    for d in range(dim):
-
-        # Ignore if no entities for this dimension
-        if num_dofs_per_entity[d] == 0: continue
-
-        # Add check that given entity is valid:
-        num_entities = len(list(entity_dofs[d].keys()))
-        excpt = format["exception"]("%s is larger than number of entities (%d)"
-                                    % (f_i, num_entities - 1))
-        check = format["if"]("%s > %d" % (f_i, num_entities - 1), excpt)
-
-        # Generate cases for each mesh entity
-        cases = ["\n".join(assign(component(dofs, j), dof)
-                           for (j, dof) in enumerate(entity_dofs[d][entity]))
-                 for entity in range(num_entities)]
-
-        # Generate inner switch with preceding check
-        all_cases[d] = "\n".join([check, format["switch"](f_i, cases)])
-
-    # Generate outer switch
-    code.append(format["switch"](f_d, all_cases))
-
-    return "\n".join(code)
-
-#--- Utility functions ---
-
-def _create_foo(prefix, class_name, postfix, numbers=None):
-    "Generate code for create_<foo>."
-    f_i    = format["argument sub"]
-    ret    = format["return"]
-    create = format["create foo"]
-
-    class_names = ["%s_%s_%d" % (prefix.lower(), class_name, i) for i in postfix]
-    cases = [ret(create(name)) for name in class_names]
-    default = ret(0)
-    return format["switch"](f_i, cases, default=default, numbers=numbers)
-
-def _create_foo_integral(ir, integral_type, prefix):
-    "Generate code for create_<foo>_integral."
-    class_name = integral_type + "_integral_" + str(ir["id"])
-    postfix = ir["create_" + integral_type + "_integral"]
-    return _create_foo(prefix, class_name, postfix, numbers=postfix)
-
-def _postprocess_code(code, parameters):
-    "Postprocess generated code."
-    _indent_code(code)
-    _remove_code(code, parameters)
-
-def _indent_code(code):
-    "Indent code that should be indented."
-    for key in code:
-        if not key in ("classname", "members", "constructor_arguments", "initializer_list", "additional_includes_set"):
-            code[key] = indent(code[key], 4)
-
-def _remove_code(code, parameters):
-    "Remove code that should not be generated."
-    for key in code:
-        flag = "no-" + key
-        if flag in parameters and parameters[flag]:
-            msg = "// Function %s not generated (compiled with -f%s)" % (key, flag)
-            code[key] = format["exception"](msg)
+def _generate_form_code(ir, parameters):
+    "Generate code for coordinate_mapping from intermediate representation."
+    return ufc_form().generate_snippets(L, ir, parameters)

@@ -1,4 +1,6 @@
-# Copyright (C) 2010 Anders Logg
+# -*- coding: utf-8 -*-
+
+# Copyright (C) 2010-2017 Anders Logg
 #
 # This file is part of FFC.
 #
@@ -14,9 +16,6 @@
 #
 # You should have received a copy of the GNU Lesser General Public License
 # along with FFC. If not, see <http://www.gnu.org/licenses/>.
-#
-# First added:  2010-01-18
-# Last changed: 2011-03-22
 
 # Python modules
 from itertools import chain
@@ -24,99 +23,120 @@ from itertools import chain
 # FFC modules
 from ffc.log import begin, end, info, error
 from ffc.utils import all_equal
-from ffc.cpp import format
+from ffc.classname import make_classname
+from ffc.backends.dolfin.wrappers import generate_dolfin_code
+from ffc.backends.dolfin.capsules import UFCElementNames, UFCFormNames
+from ffc.backends.dolfin_hpc.wrappers import generate_dolfin_hpc_code
+from ffc.backends.dolfin_hpc.capsules import UFCElementNames as UFC_HPC_ElementNames
+from ffc.backends.dolfin_hpc.capsules import UFCFormNames as UFC_HPC_FormNames
 
 __all__ = ["generate_wrapper_code"]
 
 # FIXME: More clean-ups needed here.
 
-def generate_wrapper_code(analysis, prefix, parameters):
+
+def generate_wrapper_code(analysis, prefix, object_names, parameters):
     "Generate code for additional wrappers."
 
     # Skip if wrappers not requested
-    if not parameters["format"] == "dolfin":
+    if not ( parameters["format"] == "dolfin" or parameters["format"] == "dolfin_hpc" ):
         return None
 
-    # Check that we can import wrappers from dolfin
-    try:
-        import dolfin_utils.wrappers
-    except:
-        error("Unable to generate new DOLFIN wrappers, missing module dolfin_utils.wrappers.")
-
     # Return dolfin wrapper
-    return _generate_dolfin_wrapper(analysis, prefix, parameters)
+    return _generate_dolfin_wrapper(analysis, prefix, object_names, parameters)
 
-def _generate_dolfin_wrapper(analysis, prefix, parameters):
+
+def _generate_dolfin_wrapper(analysis, prefix, object_names, parameters):
 
     begin("Compiler stage 4.1: Generating additional wrapper code")
 
     # Encapsulate data
-    (capsules, common_space) = _encapsulate(prefix, analysis, parameters)
+    (capsules, common_space) = _encapsulate(prefix, object_names, analysis, parameters)
 
     # Generate code
-    info("Generating wrapper code for DOLFIN")
-    from dolfin_utils.wrappers import generate_dolfin_code
-    code = generate_dolfin_code(prefix, "", capsules, common_space,
-                                error_control=parameters["error_control"])
+    if parameters["format"] == "dolfin":
+        info("Generating wrapper code for DOLFIN")
+        code = generate_dolfin_code(prefix, "",
+                                    capsules, common_space,
+                                    error_control=parameters["error_control"])
+    elif parameters["format"] == "dolfin_hpc":
+        info("Generating wrapper code for DOLFIN-HPC")
+        code = generate_dolfin_hpc_code(prefix, "",
+                                        capsules, common_space,
+                                        error_control=parameters["error_control"])
+
     code += "\n\n"
     end()
 
     return code
 
-def _encapsulate(prefix, analysis, parameters):
+
+def _encapsulate(prefix, object_names, analysis, parameters):
 
     # Extract data from analysis
-    form_datas, elements, element_map = analysis
+    form_datas, elements, element_map, domains = analysis
+
+    # FIXME: Encapsulate domains?
 
     num_form_datas = len(form_datas)
     common_space = False
 
     # Special case: single element
     if num_form_datas == 0:
-        capsules = _encapsule_element(prefix, elements)
+        capsules = _encapsule_element(prefix, elements, parameters)
 
     # Special case: with error control
-    elif (parameters["error_control"] and num_form_datas == 11):
-        capsules = [_encapsule_form(prefix, form_data, i, element_map) for
-                    (i, form_data) in enumerate(form_datas[:num_form_datas-1])]
-        capsules += [_encapsule_form(prefix, form_datas[-1], num_form_datas-1,
-                                     element_map, "GoalFunctional")]
-
+    elif parameters["error_control"] and num_form_datas == 11:
+        capsules = [_encapsule_form(prefix, object_names, form_data, i, element_map, parameters)
+                    for (i, form_data) in enumerate(form_datas[:num_form_datas - 1])]
+        capsules += [_encapsule_form(prefix, object_names, form_datas[-1], num_form_datas - 1,
+                                     element_map, parameters, "GoalFunctional")]
     # Otherwise: generate standard capsules for each form
     else:
-        capsules = [_encapsule_form(prefix, form_data, i, element_map) for
+        capsules = [_encapsule_form(prefix, object_names, form_data, i, element_map, parameters) for
                     (i, form_data) in enumerate(form_datas)]
-
-        # Check if all elements are equal
+        # Check if all argument elements are equal
         elements = []
         for form_data in form_datas:
-            elements += form_data.elements[:form_data.rank]
+            elements += form_data.argument_elements
         common_space = all_equal(elements)
 
     return (capsules, common_space)
 
 
-def _encapsule_form(prefix, form_data, i, element_map, superclassname=None):
-    element_numbers = [element_map[e] for e in form_data.elements]
+def _encapsule_form(prefix, object_names, form_data, i, element_map, parameters, superclassname=None):
+    element_numbers = [element_map[e] for e in form_data.argument_elements + form_data.coefficient_elements]
 
     if superclassname is None:
         superclassname = "Form"
 
-    from dolfin_utils.wrappers import UFCFormNames
-    form_names = UFCFormNames("%d" % i,
-                              form_data.coefficient_names,
-                              format["classname form"](prefix, i),
-                              [format["classname finite_element"](prefix, j)
-                               for j in element_numbers],
-                              [format["classname dofmap"](prefix, j)
-                               for j in element_numbers],
-                              superclassname)
+    if parameters["format"] == "dolfin":
+        form_names = UFCFormNames(
+            object_names.get(id(form_data.original_form), "%d" % i),
+            [object_names.get(id(obj), "w%d" % j) for j, obj in enumerate(form_data.reduced_coefficients)],
+            make_classname(prefix, "form", i),
+            [make_classname(prefix, "finite_element", j) for j in element_numbers],
+            [make_classname(prefix, "dofmap", j) for j in element_numbers],
+            superclassname)
+    elif parameters["format"] == "dolfin_hpc":
+        form_names = UFC_HPC_FormNames(
+            object_names.get(id(form_data.original_form), "%d" % i),
+            [object_names.get(id(obj), "w%d" % j) for j, obj in enumerate(form_data.reduced_coefficients)],
+            make_classname(prefix, "form", i),
+            [make_classname(prefix, "finite_element", j) for j in element_numbers],
+            [make_classname(prefix, "dofmap", j) for j in element_numbers],
+            superclassname)
+
     return form_names
 
-def _encapsule_element(prefix, elements):
-    element_number = len(elements) - 1
+
+def _encapsule_element(prefix, elements, parameters):
+    element_number = len(elements) - 1  # eh? this doesn't make any sense
     args = ("0",
-            [format["classname finite_element"](prefix, element_number)],
-            [format["classname dofmap"](prefix, element_number)])
-    from dolfin_utils.wrappers import UFCElementNames
-    return UFCElementNames(*args)
+            [make_classname(prefix, "finite_element", element_number)],
+            [make_classname(prefix, "dofmap", element_number)])
+
+    if parameters["format"] == "dolfin":
+        return UFCElementNames(*args)
+    elif parameters["format"] == "dolfin_hpc":
+        return UFC_HPC_ElementNames(*args)
