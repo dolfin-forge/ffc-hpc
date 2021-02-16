@@ -5,6 +5,7 @@ import subprocess
 import string
 
 from setuptools import setup, find_packages
+from setuptools.command.install import install as _install
 
 if sys.version_info < (3, 5):
     print("Python 3.5 or higher required, please upgrade.")
