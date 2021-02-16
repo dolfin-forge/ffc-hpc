@@ -1,12 +1,6 @@
-"""
-Compiler stage 5: optimization
-------------------------------
+# -*- coding: utf-8 -*-
 
-This module implements the optimization of an intermediate code
-representation.
-"""
-
-# Copyright (C) 2009 Anders Logg
+# Copyright (C) 2009-2017 Anders Logg
 #
 # This file is part of FFC.
 #
@@ -23,51 +17,45 @@ representation.
 # You should have received a copy of the GNU Lesser General Public License
 # along with FFC. If not, see <http://www.gnu.org/licenses/>.
 #
-# First added:  2009-12-22
-# Last changed: 2011-01-11
+# Modified by Martin Sandve Alnæs, 2013
+
+"""
+Compiler stage 5: optimization
+------------------------------
+
+This module implements the optimization of an intermediate code
+representation.
+"""
 
 # FFC modules
 from ffc.log import info, begin, end
+from ffc.representation import pick_representation
 
-# FFC specialized code generation modules
-from ffc import quadrature
-from ffc import tensor
 
 def optimize_ir(ir, parameters):
     "Optimize intermediate form representation."
 
     begin("Compiler stage 3: Optimizing intermediate representation")
 
-    # Check if optimization is requested
-    for i in ir[2]:
-        if "optimise_parameters" in i:
-            if i["optimise_parameters"]["optimisation"] == False:
-                info("Skipping optimizations, add -O or -f to enable optimizations")
-                end()
-                return ir
-
     # Extract representations
-    ir_elements, ir_dofmaps, ir_integrals, ir_forms = ir
+    ir_elements, ir_dofmaps, ir_coordinate_mappings, ir_integrals, ir_forms = ir
 
-    # Iterate over integrals
-    oir_integrals = [_optimize_integral_ir(ir, parameters) for ir in ir_integrals]
+    # Check if optimization is requested
+    if not any(ir["integrals_metadata"]["optimize"] for ir in ir_integrals):
+        info(r"Skipping optimizations, add -O or attach {'optimize': True} "
+             "metadata to integrals")
+
+    # Call on every bunch of integrals wich are compiled together
+    oir_integrals = [_optimize_integral_ir(ir, parameters)
+                     if ir["integrals_metadata"]["optimize"] else ir
+                     for ir in ir_integrals]
 
     end()
 
-    return ir_elements, ir_dofmaps, oir_integrals, ir_forms
+    return ir_elements, ir_dofmaps, ir_coordinate_mappings, oir_integrals, ir_forms
+
 
 def _optimize_integral_ir(ir, parameters):
     "Compute optimized intermediate represention of integral."
-
-    # Select representation
-    if ir["representation"] == "quadrature":
-        r = quadrature
-    elif ir["representation"] == "tensor":
-        r = tensor
-    else:
-        error("Unknown representation: %s" % ir["representation"])
-
-    # Optimize representation
-    oir = r.optimize_integral_ir(ir, parameters)
-
-    return oir
+    r = pick_representation(ir["representation"])
+    return r.optimize_integral_ir(ir, parameters)

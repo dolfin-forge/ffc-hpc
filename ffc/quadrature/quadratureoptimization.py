@@ -1,4 +1,5 @@
-# Copyright (C) 2010 Kristian B. Oelgaard
+# -*- coding: utf-8 -*-
+# Copyright (C) 2013 Kristian B. Oelgaard
 #
 # This file is part of FFC.
 #
@@ -15,62 +16,73 @@
 # You should have received a copy of the GNU Lesser General Public License
 # along with FFC. If not, see <http://www.gnu.org/licenses/>.
 #
-# First added:  2010-02-08
-# Last changed: 2011-01-11
+# Modified by Marie E. Rognes, 2013
+# Modified by Martin Sandve Alnæs, 2013-2014
+
+from ufl.utils.sorting import sorted_by_key
 
 # FFC modules
-from ffc.log import info
-from ffc.cpp import format
-from ffc.quadrature.symbolics import optimise_code, BASIS, IP, GEO, CONST
+from ffc.log import info, error
+from ffc.quadrature.cpp import format
+from ffc.quadrature.symbolics import optimise_code, BASIS, IP, GEO
 from ffc.quadrature.symbolics import create_product, create_sum, create_symbol, create_fraction
+
 
 def optimize_integral_ir(ir, parameters):
     "Compute optimized intermediate representation of integral."
 
-    opt_params = ir["optimise_parameters"]
-    if opt_params["optimisation"] == True:
-        integrals  =  ir["trans_integrals"]
-        domain_type = ir["domain_type"]
-        num_facets =  ir["num_facets"]
-        geo_consts =  ir["geo_consts"]
-        psi_tables_map =  ir["psi_tables_map"]
-        if domain_type == "cell":
-            if opt_params["simplify expressions"] == True:
-                info("Optimising expressions for cell integral: simplify expressions")
+    # FIXME: input argument "parameters" has been added to optimize_integral_ir
+    # FIXME: which shadows a local parameter
+
+    # Get integral type and optimization parameters
+    integral_type = ir["integral_type"]
+    parameters = ir["optimise_parameters"]
+
+    # Check whether we should optimize
+    if parameters["optimisation"]:
+
+        # Get parameters
+        integrals = ir["trans_integrals"]
+        integral_type = ir["integral_type"]
+        num_facets = ir["num_facets"]
+        num_vertices = ir["num_vertices"]
+        geo_consts = ir["geo_consts"]
+        psi_tables_map = ir["psi_tables_map"]
+
+        # Optimize based on integral type
+        if integral_type == "cell":
+            info("Optimising expressions for cell integral")
+            if parameters["optimisation"] in ("precompute_ip_const", "precompute_basis_const"):
+                _precompute_expressions(integrals, geo_consts, parameters["optimisation"])
+            else:
                 _simplify_expression(integrals, geo_consts, psi_tables_map)
-            if opt_params["precompute ip const"] == True:
-                info("Optimising expressions for cell integral: precompute ip const")
-                _precompute_expressions(integrals, geo_consts, "precompute_ip_const")
-            if opt_params["precompute basis const"] == True:
-                info("Optimising expressions for cell integral: precompute basis const")
-                _precompute_expressions(integrals, geo_consts, "precompute_basis_const")
-        elif domain_type == "exterior_facet":
+        elif integral_type == "exterior_facet":
             for i in range(num_facets):
-                if opt_params["simplify expressions"] == True:
-                    info("Optimising expressions for facet integral %d: simplify expressions" % i)
+                info("Optimising expressions for facet integral %d" % i)
+                if parameters["optimisation"] in ("precompute_ip_const", "precompute_basis_const"):
+                    _precompute_expressions(integrals[i], geo_consts, parameters["optimisation"])
+                else:
                     _simplify_expression(integrals[i], geo_consts, psi_tables_map)
-                if opt_params["precompute ip const"] == True:
-                    info("Optimising expressions for facet integral %d: precompute ip const" % i)
-                    _precompute_expressions(integrals[i], geo_consts, "precompute_ip_const")
-                if opt_params["precompute basis const"] == True:
-                    info("Optimising expressions for facet integral %d: precompute basis const" % i)
-                    _precompute_expressions(integrals[i], geo_consts, "precompute_basis_const")
-        elif domain_type == "interior_facet":
+        elif integral_type == "interior_facet":
             for i in range(num_facets):
                 for j in range(num_facets):
-                    if opt_params["simplify expressions"] == True:
-                        info("Optimising expressions for facet integral (%d, %d): simplify expressions" % (i, j))
+                    info("Optimising expressions for facet integral (%d, %d)" % (i, j))
+                    if parameters["optimisation"] in ("precompute_ip_const", "precompute_basis_const"):
+                        _precompute_expressions(integrals[i][j], geo_consts, parameters["optimisation"])
+                    else:
                         _simplify_expression(integrals[i][j], geo_consts, psi_tables_map)
-                    if opt_params["precompute ip const"] == True:
-                        info("Optimising expressions for facet integral (%d, %d): precompute ip const" % (i, j))
-                        _precompute_expressions(integrals[i][j], geo_consts, "precompute_ip_const")
-                    if opt_params["precompute basis const"] == True:
-                        info("Optimising expressions for facet integral (%d, %d): precompute basis const" % (i, j))
-                        _precompute_expressions(integrals[i][j], geo_consts, "precompute_basis_const")
+        elif integral_type == "vertex":
+            for i in range(num_vertices):
+                info("Optimising expressions for poin integral %d" % i)
+                if parameters["optimisation"] in ("precompute_ip_const", "precompute_basis_const"):
+                    _precompute_expressions(integrals[i], geo_consts, parameters["optimisation"])
+                else:
+                    _simplify_expression(integrals[i], geo_consts, psi_tables_map)
         else:
-            error("Unhandled domain type: " + str(domain_type))
+            error("Unhandled domain type: " + str(integral_type))
 
     return ir
+
 
 def _simplify_expression(integral, geo_consts, psi_tables_map):
     for points, terms, functions, ip_consts, coordinate, conditionals in integral:
@@ -78,7 +90,7 @@ def _simplify_expression(integral, geo_consts, psi_tables_map):
         # but it might be inefficient for speed.
         # A solution could be to only compare the output of evaluating the
         # integral, not the header files.
-        for loop, (data, entry_vals) in sorted(terms.items()):
+        for loop, (data, entry_vals) in sorted_by_key(terms):
             t_set, u_weights, u_psi_tables, u_nzcs, basis_consts = data
             new_entry_vals = []
             psi_tables = set()
@@ -96,9 +108,10 @@ def _simplify_expression(integral, geo_consts, psi_tables_map):
             terms[loop][0][2] = psi_tables
             terms[loop][1] = new_entry_vals
 
+
 def _precompute_expressions(integral, geo_consts, optimisation):
     for points, terms, functions, ip_consts, coordinate, conditionals in integral:
-        for loop, (data, entry_vals) in terms.items():
+        for loop, (data, entry_vals) in sorted_by_key(terms):
             t_set, u_weights, u_psi_tables, u_nzcs, basis_consts = data
             new_entry_vals = []
             for entry, val, ops in entry_vals:
@@ -107,6 +120,7 @@ def _precompute_expressions(integral, geo_consts, optimisation):
                 if value.val:
                     new_entry_vals.append((entry, value, value.ops()))
             terms[loop][1] = new_entry_vals
+
 
 def _extract_variables(val, basis_consts, ip_consts, geo_consts, t_set, optimisation):
     f_G = format["geometry constant"]
@@ -119,8 +133,7 @@ def _extract_variables(val, basis_consts, ip_consts, geo_consts, t_set, optimisa
         if val.base_expr is None:
             return val
         new_base = _extract_variables(val.base_expr, basis_consts, ip_consts, geo_consts, t_set, optimisation)
-        new_sym = create_symbol(val.v, val.t, new_base, val.base_op, val.exp, val.cond)
-        new_sym.exp = val.exp
+        new_sym = create_symbol(val.v, val.t, new_base, val.base_op)
         if new_sym.t == BASIS:
             return _reduce_expression(new_sym, [], basis_consts, f_B, True)
         elif new_sym.t == IP:
@@ -209,7 +222,7 @@ def _extract_variables(val, basis_consts, ip_consts, geo_consts, t_set, optimisa
 #            new_sum = create_sum(vrs)
 #            if new_sum.t == BASIS:
 #                return new_sum
-##                return _reduce_expression(new_sum, [], basis_consts, f_B, True)
+# return _reduce_expression(new_sum, [], basis_consts, f_B, True)
 #            elif new_sum.t == IP:
 #                return _reduce_expression(new_sum, [], ip_consts, f_I, True)
 #            elif new_sum.t == GEO:
@@ -217,6 +230,7 @@ def _extract_variables(val, basis_consts, ip_consts, geo_consts, t_set, optimisa
 #        return vrs[0]
 #    else:
 #        error("Must have product or sum here: %s" % repr(new_val))
+
 
 def _reduce_expression(expr, symbols, const_dict, f_name, use_expr_type=False):
     if use_expr_type:
@@ -236,4 +250,3 @@ def _reduce_expression(expr, symbols, const_dict, f_name, use_expr_type=False):
         s = create_symbol(f_name(const_dict[new_sym]), sym_type)
         return [s]
     return symbols
-

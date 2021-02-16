@@ -35,15 +35,16 @@ B  = Coefficient(element)       # Body force per unit mass
 T  = Coefficient(element)       # Traction force on the boundary
 
 # Kinematics
-I = Identity(v.cell().d)        # Identity tensor
+d = len(u)
+I = Identity(d)                 # Identity tensor
 F = I + grad(u)                 # Deformation gradient
 C = F.T*F                       # Right Cauchy-Green tensor
 E = (C - I)/2                   # Euler-Lagrange strain tensor
 E = variable(E)
 
 # Material constants
-mu    = Constant(tetrahedron) # Lame's constants
-lmbda = Constant(tetrahedron)
+mu = Coefficient(FiniteElement("Real", tetrahedron, 0))  # Lame's constants
+lmbda = Coefficient(FiniteElement("Real", tetrahedron, 0))
 
 # Strain energy function (material model)
 psi = lmbda/2*(tr(E)**2) + mu*tr(E*E)

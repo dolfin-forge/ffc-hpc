@@ -25,8 +25,8 @@ v = TestFunction(element)
 u = TrialFunction(element)
 f = Coefficient(element)
 
-c = Constant(triangle)
-d = VectorConstant(triangle)
+c = Coefficient(FiniteElement("Real", triangle, 0))
+d = Coefficient(VectorElement("Real", triangle, 0))
 
 a = c*inner(grad(u), grad(v))*dx
 L = inner(d, grad(v))*dx

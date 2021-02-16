@@ -27,7 +27,7 @@ u0 = Coefficient(element)      # Value at t_n-1
 v  = TestFunction(element)     # Test function
 c  = Coefficient(element)      # Heat conductivity
 f  = Coefficient(element)      # Heat source
-k  = Constant(triangle)        # Time step
+k  = Coefficient(FiniteElement("Real", triangle, 0)) # Time step
 
 a = u1*v*dx + k*c*inner(grad(u1), grad(v))*dx
 L = u0*v*dx + k*f*v*dx

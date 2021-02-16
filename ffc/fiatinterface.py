@@ -1,4 +1,6 @@
-# Copyright (C) 2009-2010 Kristian B. Oelgaard and Anders Logg
+# -*- coding: utf-8 -*-
+
+# Copyright (C) 2009-2017 Kristian B. Oelgaard and Anders Logg
 #
 # This file is part of FFC.
 #
@@ -16,42 +18,72 @@
 # along with FFC. If not, see <http://www.gnu.org/licenses/>.
 #
 # Modified by Garth N. Wells, 2009.
-# Modified by Marie Rognes, 2009-2010.
-#
-# First added:  2009-03-06
-# Last changed: 2011-01-13
+# Modified by Marie Rognes, 2009-2013.
+# Modified by Martin Sandve Alnæs, 2013
+# Modified by Lizao Li, 2015, 2016
 
 # Python modules
+import numpy
 from numpy import array
 
 # UFL and FIAT modules
 import ufl
 import FIAT
+from FIAT.enriched import EnrichedElement
+from FIAT.nodal_enriched import NodalEnrichedElement
+from FIAT.hdiv_trace import HDivTrace
+from FIAT.mixed import MixedElement
+from FIAT.P0 import P0
+from FIAT.restricted import RestrictedElement
+from FIAT.quadrature_element import QuadratureElement
+from FIAT.tensor_product import FlattenedDimensions
 
 # FFC modules
 from ffc.log import debug, error
-from ffc.quadratureelement import QuadratureElement as FFCQuadratureElement
 
-from ffc.mixedelement import MixedElement
-from ffc.restrictedelement import RestrictedElement
-from ffc.enrichedelement import EnrichedElement, SpaceOfReals
+# Dictionary mapping from cellname to dimension
+from ufl.cell import cellname2dim
 
-# Dictionary mapping from domain (cell) to dimension
-from ufl.geometry import domain2dim
-
-# Mapping from dimension to number of mesh sub-entities. (In principle,
-# ufl.geometry.domain2num_facets contains the same information, but
-# with string keys.)
-entities_per_dim = {1: [2, 1], 2: [3, 3, 1], 3: [4, 6, 4, 1]}
+# Element families supported by FFC
+supported_families = ("Brezzi-Douglas-Marini",
+                      "Brezzi-Douglas-Fortin-Marini",
+                      "Crouzeix-Raviart",
+                      "Discontinuous Lagrange",
+                      "Discontinuous Raviart-Thomas",
+                      "HDiv Trace",
+                      "Lagrange",
+                      "Lobatto",
+                      "Nedelec 1st kind H(curl)",
+                      "Nedelec 2nd kind H(curl)",
+                      "Radau",
+                      "Raviart-Thomas",
+                      "Real",
+                      "Bubble",
+                      "Quadrature",
+                      "Regge",
+                      "Hellan-Herrmann-Johnson",
+                      "Q",
+                      "DQ",
+                      "TensorProductElement")
 
 # Cache for computed elements
 _cache = {}
 
-def reference_cell(dim):
-    if isinstance(dim, int):
-        return FIAT.ufc_simplex(dim)
-    else:
-        return FIAT.ufc_simplex(domain2dim[dim])
+
+class SpaceOfReals(object):
+    """Constant over the entire domain, rather than just cellwise."""
+
+
+def reference_cell(cellname):
+    "Return FIAT reference cell"
+    return FIAT.ufc_cell(cellname)
+
+
+def reference_cell_vertices(cellname):
+    "Return dict of coordinates of reference cell vertices for this 'cellname'."
+    cell = reference_cell(cellname)
+    return cell.get_vertices()
+
 
 def create_element(ufl_element):
 
@@ -72,12 +104,17 @@ def create_element(ufl_element):
         elements = _extract_elements(ufl_element)
         element = MixedElement(elements)
 
-    # Create element union (implemented by FFC)
+    # Create element union
     elif isinstance(ufl_element, ufl.EnrichedElement):
         elements = [create_element(e) for e in ufl_element._elements]
-        element = EnrichedElement(elements)
+        element = EnrichedElement(*elements)
 
-    # Create restricted element(implemented by FFC)
+    # Create nodal element union
+    elif isinstance(ufl_element, ufl.NodalEnrichedElement):
+        elements = [create_element(e) for e in ufl_element._elements]
+        element = NodalEnrichedElement(*elements)
+
+    # Create restricted element
     elif isinstance(ufl_element, ufl.RestrictedElement):
         element = _create_restricted_element(ufl_element)
 
@@ -89,61 +126,134 @@ def create_element(ufl_element):
 
     return element
 
+
 def _create_fiat_element(ufl_element):
     "Create FIAT element corresponding to given finite element."
 
     # Get element data
     family = ufl_element.family()
     cell = ufl_element.cell()
+    cellname = cell.cellname()
     degree = ufl_element.degree()
+
+    # Check that FFC supports this element
+    if family not in supported_families:
+        error("This element family (%s) is not supported by FFC." % family)
+
+    # Create FIAT cell
+    fiat_cell = reference_cell(cellname)
 
     # Handle the space of the constant
     if family == "Real":
-        dg0_element = ufl.FiniteElement("DG", cell, 0)
-        constant = _create_fiat_element(dg0_element)
-        return SpaceOfReals(constant)
+        element = _create_fiat_element(ufl.FiniteElement("DG", cell, 0))
+        element.__class__ = type('SpaceOfReals', (type(element), SpaceOfReals), {})
+        return element
+
+    # Handle quadrilateral case by reconstructing the element with cell TensorProductCell (interval x interval)
+    if cellname == "quadrilateral":
+        quadrilateral_tpc = ufl.TensorProductCell(ufl.Cell("interval"), ufl.Cell("interval"))
+        return FlattenedDimensions(_create_fiat_element(ufl_element.reconstruct(cell = quadrilateral_tpc)))
+
+    # Handle hexahedron case by reconstructing the element with cell TensorProductCell (quadrilateral x interval)
+    # This creates TensorProductElement(TensorProductElement(interval, interval), interval)
+    # Therefore dof entities consists of nested tuples, example: ((0, 1), 1)
+    elif cellname == "hexahedron":
+        hexahedron_tpc = ufl.TensorProductCell(ufl.Cell("quadrilateral"), ufl.Cell("interval"))
+        return FlattenedDimensions(_create_fiat_element(ufl_element.reconstruct(cell = hexahedron_tpc)))
 
     # FIXME: AL: Should this really be here?
     # Handle QuadratureElement
     if family == "Quadrature":
-        return FFCQuadratureElement(ufl_element)
+        # Compute number of points per axis from the degree of the element
+        scheme = ufl_element.quadrature_scheme()
+        assert degree is not None
+        assert scheme is not None
 
-    # Create FIAT cell
-    fiat_cell = reference_cell(cell.domain())
+        # Create quadrature (only interested in points)
+        # TODO: KBO: What should we do about quadrature functions that live on ds, dS?
+        # Get cell and facet names.
+        points, weights = create_quadrature(cellname, degree, scheme)
 
-    # Handle Bubble element as RestrictedElement of P_{k} to interior
-    if family == "Bubble":
-        V = FIAT.supported_elements["Lagrange"](fiat_cell, degree)
-        dim = cell.geometric_dimension()
-        return RestrictedElement(V, _indices(V, "interior", dim), None)
+        # Make element
+        element = QuadratureElement(fiat_cell, points)
 
-    # Check if finite element family is supported by FIAT
-    if not family in FIAT.supported_elements:
-        error("Sorry, finite element of type \"%s\" are not supported by FIAT.", family)
-
-    # Create FIAT finite element
-    ElementClass = FIAT.supported_elements[family]
-    if degree is None:
-        element = ElementClass(fiat_cell)
     else:
-        element = ElementClass(fiat_cell, degree)
+        # Check if finite element family is supported by FIAT
+        if family not in FIAT.supported_elements:
+            error("Sorry, finite element of type \"%s\" are not supported by FIAT.", family)
+
+        ElementClass = FIAT.supported_elements[family]
+
+        # Create tensor product FIAT finite element
+        if isinstance(ufl_element, ufl.TensorProductElement):
+            A = create_element(ufl_element.sub_elements()[0])
+            B = create_element(ufl_element.sub_elements()[1])
+            element = ElementClass(A, B)
+
+        # Create normal FIAT finite element
+        else:
+            if degree is None:
+                element = ElementClass(fiat_cell)
+            else:
+                element = ElementClass(fiat_cell, degree)
+
+    # Consistency check between UFL and FIAT elements.
+    if element.value_shape() != ufl_element.reference_value_shape():
+        error("Something went wrong in the construction of FIAT element from UFL element." +
+              "Shapes are %s and %s." % (element.value_shape(), ufl_element.reference_value_shape()))
 
     return element
 
-def create_quadrature(shape, num_points):
+
+def create_quadrature(shape, degree, scheme="default"):
     """
-    Generate quadrature rule (points, weights) for given shape with
-    num_points points in each direction.
+    Generate quadrature rule (points, weights) for given shape
+    that will integrate an polynomial of order 'degree' exactly.
     """
+    if isinstance(shape, int) and shape == 0:
+        return (numpy.zeros((1, 0)), numpy.ones((1,)))
 
-    # FIXME: KBO: Can this be handled more elegantly?
-    if isinstance(shape, int) and shape == 0 or domain2dim[shape] == 0:
-        return ([()], array([1.0,]))
+    if shape in cellname2dim and cellname2dim[shape] == 0:
+        return (numpy.zeros((1, 0)), numpy.ones((1,)))
 
-    quad_rule = FIAT.make_quadrature(reference_cell(shape), num_points)
-    return quad_rule.get_points(), quad_rule.get_weights()
+    if scheme == "vertex":
+        # The vertex scheme, i.e., averaging the function value in the vertices
+        # and multiplying with the simplex volume, is only of order 1 and
+        # inferior to other generic schemes in terms of error reduction.
+        # Equation systems generated with the vertex scheme have some
+        # properties that other schemes lack, e.g., the mass matrix is
+        # a simple diagonal matrix. This may be prescribed in certain cases.
+        if degree > 1:
+            from warnings import warn
+            warn(("Explicitly selected vertex quadrature (degree 1), "
+                 + "but requested degree is %d.") % degree)
+        if shape == "tetrahedron":
+            return (array([[0.0, 0.0, 0.0],
+                           [1.0, 0.0, 0.0],
+                           [0.0, 1.0, 0.0],
+                           [0.0, 0.0, 1.0]]),
+                    array([1.0 / 24.0, 1.0 / 24.0, 1.0 / 24.0, 1.0 / 24.0])
+                    )
+        elif shape == "triangle":
+            return (array([[0.0, 0.0],
+                           [1.0, 0.0],
+                           [0.0, 1.0]]),
+                    array([1.0 / 6.0, 1.0 / 6.0, 1.0 / 6.0])
+                    )
+        elif shape == "interval":
+            # Trapezoidal rule.
+            return (array([[0.0],
+                           [1.0]]),
+                    array([1.0 / 2.0, 1.0 / 2.0])
+                    )
 
-def map_facet_points(points, facet):
+    quad_rule = FIAT.create_quadrature(reference_cell(shape), degree, scheme)
+    points = numpy.asarray(quad_rule.get_points())
+    weights = numpy.asarray(quad_rule.get_weights())
+    return points, weights
+
+
+def map_facet_points(points, facet, cellname):
     """
     Map points from the e (UFC) reference simplex of dimension d - 1
     to a given facet on the (UFC) reference simplex of dimension d.
@@ -152,53 +262,64 @@ def map_facet_points(points, facet):
     tetrahedron.
     """
 
-    # Special case, don't need to map coordinates on vertices
+    # Extract the geometric dimension of the points we want to map
     dim = len(points[0]) + 1
+
+    # Special case, don't need to map coordinates on vertices
     if dim == 1:
         return [[(0.0,), (1.0,)][facet]]
 
-    # Vertex coordinates
-    vertex_coordinates = \
-        {1: ((0.,), (1.,)),
-         2: ((0., 0.), (1., 0.), (0., 1.)),
-         3: ((0., 0., 0.), (1., 0., 0.),(0., 1., 0.), (0., 0., 1))}
+    # Get the FIAT reference cell
+    fiat_cell = reference_cell(cellname)
+
+    # Extract vertex coordinates from cell and map of facet index to
+    # indicent vertex indices
+    coordinate_dofs = fiat_cell.get_vertices()
+    facet_vertices = fiat_cell.get_topology()[dim - 1]
+
+    # coordinate_dofs = \
+    #    {1: ((0.,), (1.,)),
+    #     2: ((0., 0.), (1., 0.), (0., 1.)),
+    #     3: ((0., 0., 0.), (1., 0., 0.),(0., 1., 0.), (0., 0., 1))}
 
     # Facet vertices
-    facet_vertices = \
-        {2: ((1, 2), (0, 2), (0, 1)),
-         3: ((1, 2, 3), (0, 2, 3), (0, 1, 3), (0, 1, 2))}
+    # facet_vertices = \
+    #    {2: ((1, 2), (0, 2), (0, 1)),
+    #     3: ((1, 2, 3), (0, 2, 3), (0, 1, 3), (0, 1, 2))}
 
-    # Compute coordinates and map
-    coordinates = [vertex_coordinates[dim][v] for v in facet_vertices[dim][facet]]
+    # Compute coordinates and map the points
+    coordinates = [coordinate_dofs[v] for v in facet_vertices[facet]]
     new_points = []
     for point in points:
         w = (1.0 - sum(point),) + tuple(point)
-        x = tuple(sum([w[i]*array(coordinates[i]) for i in range(len(w))]))
+        x = tuple(sum([w[i] * array(coordinates[i]) for i in range(len(w))]))
         new_points += [x]
 
     return new_points
 
-def _extract_elements(ufl_element, domain=None):
+
+def _extract_elements(ufl_element, restriction_domain=None):
     "Recursively extract un-nested list of (component) elements."
 
     elements = []
     if isinstance(ufl_element, ufl.MixedElement):
         for sub_element in ufl_element.sub_elements():
-            elements += _extract_elements(sub_element, domain)
+            elements += _extract_elements(sub_element, restriction_domain)
         return elements
 
     # Handle restricted elements since they might be mixed elements too.
     if isinstance(ufl_element, ufl.RestrictedElement):
-        base_element = ufl_element.element()
-        restriction = ufl_element.domain_restriction()
-        return _extract_elements(base_element, restriction)
+        base_element = ufl_element.sub_element()
+        restriction_domain = ufl_element.restriction_domain()
+        return _extract_elements(base_element, restriction_domain)
 
-    if domain:
-        ufl_element = ufl.RestrictedElement(ufl_element, domain)
+    if restriction_domain:
+        ufl_element = ufl.RestrictedElement(ufl_element, restriction_domain)
 
     elements += [create_element(ufl_element)]
 
     return elements
+
 
 def _create_restricted_element(ufl_element):
     "Create an FFC representation for an UFL RestrictedElement."
@@ -206,55 +327,17 @@ def _create_restricted_element(ufl_element):
     if not isinstance(ufl_element, ufl.RestrictedElement):
         error("create_restricted_element expects an ufl.RestrictedElement")
 
-    base_element = ufl_element.element()
-    domain = ufl_element.domain_restriction()
+    base_element = ufl_element.sub_element()
+    restriction_domain = ufl_element.restriction_domain()
 
     # If simple element -> create RestrictedElement from fiat_element
     if isinstance(base_element, ufl.FiniteElement):
         element = _create_fiat_element(base_element)
-        return RestrictedElement(element, _indices(element, domain), domain)
+        return RestrictedElement(element, restriction_domain=restriction_domain)
 
     # If restricted mixed element -> convert to mixed restricted element
     if isinstance(base_element, ufl.MixedElement):
-        elements = _extract_elements(base_element, domain)
+        elements = _extract_elements(base_element, restriction_domain)
         return MixedElement(elements)
 
     error("Cannot create restricted element from %s" % str(ufl_element))
-
-def _indices(element, domain, dim=0):
-    "Extract basis functions indices that correspond to domain."
-
-    # FIXME: The domain argument in FFC/UFL needs to be re-thought and
-    # cleaned-up.
-
-    # If domain is "interior", pick basis functions associated with
-    # cell.
-    if domain == "interior" and dim:
-        return element.entity_dofs()[dim][0]
-
-    # If domain is a ufl.Cell, pick basis functions associated with
-    # the topological degree of the domain and of all lower
-    # dimensions.
-    if isinstance(domain, ufl.Cell):
-        dim = domain.topological_dimension()
-        entity_dofs = element.entity_dofs()
-        indices = []
-        for dim in range(domain.topological_dimension() + 1):
-            entities = entity_dofs[dim]
-            for (entity, index) in entities.items():
-                indices += index
-        return indices
-
-    # Just extract all indices to make handling in RestrictedElement
-    # uniform.
-    elif isinstance(domain, ufl.Measure):
-        indices = []
-        entity_dofs = element.entity_dofs()
-        for dim, entities in list(entity_dofs.items()):
-            for entity, index in list(entities.items()):
-                indices += index
-        return indices
-
-    else:
-        error("Restriction to domain: %s, is not supported." % repr(domain))
-
