@@ -62,8 +62,8 @@ class install(_install):
         pkg_cfg_file += "Description: Unified Form-assembly Code\n"
         pkg_cfg_file += "Version: " + VERSION + "\n"
         pkg_cfg_file += "Cflags:  -I" + _install_prefix + "/include/\n"
-        pkg_cfg_file_name = _install_root + "/lib/pkgconfig/ufc-1.pc"
-        os.mkdir(_install_root + "/lib/pkgconfig/")
+        pkg_cfg_file_name = _install_root + "/usr/lib/pkgconfig/ufc-1.pc"
+        os.mkdir(_install_root + "/usr/lib/pkgconfig/")
         with open( pkg_cfg_file_name , "w" ) as a:
             a.write( pkg_cfg_file )
 
