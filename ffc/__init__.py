@@ -14,9 +14,7 @@ The interface consists of the following functions:
   ufc_signature      - Signature of UFC interface (SHA-1 hash of ufc.h)
 """
 
-import pkg_resources
-
-__version__ = pkg_resources.get_distribution("ffc").version
+__version__ = 1.2.0
 
 from ffc.git_commit_hash import git_commit_hash
 
