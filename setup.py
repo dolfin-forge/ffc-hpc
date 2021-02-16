@@ -160,7 +160,9 @@ def run_install():
           entry_points=entry_points,
           data_files=data_files,
           install_requires=REQUIREMENTS,
-          zip_safe=False)
+          zip_safe=False,
+          # Overwriting install and sdist to enforce cache distribution with package
+          cmdclass={'install': install})
 
 
 if __name__ == "__main__":
