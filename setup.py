@@ -52,6 +52,17 @@ Topic :: Software Development :: Libraries :: Python Modules
 Topic :: Software Development :: Code Generators
 """
 
+class install(_install):
+    def run(self):
+        _install.run(self)
+        _install_prefix = get_installation_prefix()
+        pkg_cfg_file  = "Name: UFC\n"
+        pkg_cfg_file += "Description: Unified Form-assembly Code\n"
+        pkg_cfg_file += "Version: " + VERSION + "\n"
+        pkg_cfg_file += "Cflags:  -I" + _install_prefix + "/include/\n"
+        pkg_cfg_file_name = _install_prefix + "lib/pkgconfig/ufc-1.pc"
+        with open( pkg_cfg_file_name , "w" ) as a:
+            a.write( pkg_cfg_file )
 
 def tarball():
     if "dev" in VERSION:
