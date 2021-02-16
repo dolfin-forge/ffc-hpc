@@ -57,11 +57,12 @@ class install(_install):
     def run(self):
         _install.run(self)
         _install_prefix = get_installation_prefix()
+        _install_root = get_root_prefix()
         pkg_cfg_file  = "Name: UFC\n"
         pkg_cfg_file += "Description: Unified Form-assembly Code\n"
         pkg_cfg_file += "Version: " + VERSION + "\n"
         pkg_cfg_file += "Cflags:  -I" + _install_prefix + "/include/\n"
-        pkg_cfg_file_name = _install_prefix + "/lib/pkgconfig/ufc-1.pc"
+        pkg_cfg_file_name = _install_root + "/lib/pkgconfig/ufc-1.pc"
         with open( pkg_cfg_file_name , "w" ) as a:
             a.write( pkg_cfg_file )
 
@@ -70,6 +71,17 @@ def tarball():
         return None
     return URL + "downloads/fenics-ffc-%s.tar.gz" % VERSION
 
+
+
+def get_root_prefix():
+    "Get root prefix"
+    prefix = sys.prefix
+    for arg in sys.argv[1:]:
+        if "--root=" in arg:
+            prefix = arg.split("=")[1]
+            break
+
+    return os.path.abspath(os.path.expanduser(prefix))
 
 def get_installation_prefix():
     "Get installation prefix"
