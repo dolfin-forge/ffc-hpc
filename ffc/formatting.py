@@ -59,13 +59,37 @@ format_template = { "ufc comment" : """\
                     "header_h" : """\
 #ifndef __%(prefix_upper)s_H
 #define __%(prefix_upper)s_H
+
+#ifdef __GNUG__
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#elif __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wunused-parameter"
+#endif
+
 """,
 
                     "header_c" : """\
 #include "%(prefix)s.h"
+
+#ifdef __GNUG__
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#elif __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wunused-parameter"
+#endif
+
 """,
 
                     "footer" : """\
+#ifdef __GNUG__
+#pragma GCC diagnostic pop
+#elif __clang__
+#pragma clang diagnostic pop
+#endif
+
 #endif
 """
                     }

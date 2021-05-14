@@ -187,7 +187,7 @@ def generate_dolfin_hpc_code(prefix, header, forms,
     #        namespace]
 
     #code = ["#ifndef UFC_BACKWARD_COMPATIBILITY \n"] + code
-    code = ["/// Code generated with DOLFIN-HPC 0.9.3 wrappers."]
+    code = ["/// Code generated with DOLFIN-HPC 0.9.5 wrappers."]
     # Add ifdefs/endifs if specified
     if add_guards:
         guard_name = ("%s_h" % prefix).upper()
